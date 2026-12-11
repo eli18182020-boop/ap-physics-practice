@@ -82,6 +82,8 @@
       out.push('PART ' + p.label + ' (' + p.points + ' point' + (p.points === 1 ? '' : 's') + '): ' + plain(p.prompt) + figs(p.figures))
       p.rubric.forEach(function (r, k) { out.push('  Rubric line ' + (k + 1) + ' (' + r.pts + ' pt): ' + plain(r.criterion)) })
       out.push('  Model answer: ' + plain(p.model))
+      if (p.form) out.push('  Answer form: ' + (p.form.kind === 'rank' ? 'a ranking of ' + p.form.items.join(', ') + ' from greatest to least written like "B > A = C", or one of: ' + p.form.alts.join(' | ')
+        : p.form.kind === 'check' ? 'tick boxes (every one that applies) from: ' + p.form.options.join(', ') : 'choose one of: ' + p.form.options.join(', ')) + '. The student response is what they chose.')
       out.push('  Student response: """' + String((text && text[p.label]) || '').slice(0, 2500) + '"""' + (p.numeric && num && String(num[p.label] || '').trim() ? '  Final numeric answer entered: ' + String(num[p.label]).slice(0, 40) : ''))
       out.push('')
     })

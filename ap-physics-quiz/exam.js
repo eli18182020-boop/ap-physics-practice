@@ -173,11 +173,20 @@
     svgEl('line', { x1: x1, y1: y1, x2: bx, y2: by, class: 'pad-axis' }, parent)
     svgEl('polygon', { points: x2 + ',' + y2 + ' ' + (bx + px) + ',' + (by + py) + ' ' + (bx - px) + ',' + (by - py), class: 'pad-axis-head' }, parent)
   }
-  /** One drawing pad. pad: {id, kind:'dot'|'axes', cap, xl, yl}. strokes: [["x,y", …], …]. onChange(strokes) is called after each stroke; null makes it read-only. */
+  /** One drawing pad. pad: {id, kind:'dot'|'grid'|'axes', cap, xl, yl}. 'grid' is square graph paper with heavier centre lines, as on a
+      printed test's free-body-diagram grids. strokes: [["x,y", …], …]. onChange(strokes) is called after each stroke; null makes it read-only. */
   App.renderPad = function (pad, strokes, onChange) {
     strokes = strokes || []
     var svg = svgEl('svg', { class: 'pad' + (onChange ? '' : ' pad-ro'), viewBox: '0 0 ' + PAD_W + ' ' + PAD_H, role: 'img', 'aria-label': (onChange ? 'Drawing pad: ' : 'Your drawing: ') + pad.cap })
     if (pad.kind === 'dot') svgEl('circle', { cx: 160, cy: 105, r: 6, class: 'pad-dot' }, svg)
+    else if (pad.kind === 'grid') {
+      for (var gi = 0; gi <= 12; gi++) {
+        var gp = 7 + gi * 16, mid = gi === 6
+        svgEl('line', { x1: 64, y1: gp, x2: 256, y2: gp, class: mid ? 'pad-axis' : 'pad-grid' }, svg)
+        svgEl('line', { x1: 64 + gi * 16, y1: 7, x2: 64 + gi * 16, y2: 199, class: mid ? 'pad-axis' : 'pad-grid' }, svg)
+      }
+      svgEl('circle', { cx: 160, cy: 103, r: 4, class: 'pad-dot' }, svg)
+    }
     else {
       arrow(svg, 38, 180, 38, 16); arrow(svg, 38, 180, 306, 180)
       var yl = svgEl('text', { x: 46, y: 20, class: 'pad-label' }, svg); yl.textContent = pad.yl || ''
@@ -198,6 +207,56 @@
       var undo = UI.btn('Undo', { kind: 'ghost', cls: 'btn-sm', onclick: function () { strokes.pop(); draw(); onChange(strokes) } })
     }
     return h('figure', { class: 'pad-fig' }, svg, h('figcaption', null, h('span', { rich: pad.cap }), onChange ? h('span', { class: 'pad-acts' }, undo, clear) : null))
+  }
+  /** An answer form for a free-response part, in place of the text box: the printed test's tick boxes, agree or disagree
+      blanks, or a Greatest-to-Least ranking table with "Or" alternatives. The choice is kept as plain text in the part's
+      answer (for example "Gravity", "Disagree", "B > A = C" or "All zero"), so saving, reviewing and Claude's checking
+      read it like a typed answer. form: { kind: 'check'|'pick', options } or { kind: 'rank', items, alts }. */
+  App.renderForm = function (form, value, label, onChange) {
+    value = String(value || '')
+    var name = 'fm' + Math.random().toString(36).slice(2, 9)
+    if (form.kind === 'check' || form.kind === 'pick') {
+      var picked = value ? value.split(/\s*,\s*/) : []
+      var inputs = form.options.map(function (op) {
+        var inp = h('input', { type: form.kind === 'check' ? 'checkbox' : 'radio', name: name, value: op, onchange: function () {
+          onChange(inputs.filter(function (x) { return x.checked }).map(function (x) { return x.value }).join(', '))
+        } })
+        inp.checked = picked.indexOf(op) >= 0
+        return inp
+      })
+      return h('fieldset', { class: 'fm fm-' + form.kind },
+        h('legend', { class: 'fine', text: form.kind === 'check' ? 'Tick every one that applies' : 'Choose one' }),
+        h('div', { class: 'fm-opts' }, inputs.map(function (inp, i) { return h('label', { class: 'fm-opt' }, inp, h('span', { text: form.options[i] })) })))
+    }
+    // rank: one box per position, Greatest to Least; equal items share a box ("A = C"); or one of the alternatives
+    var alt = form.alts.indexOf(value) >= 0 ? value : ''
+    var parts = alt ? [] : value.split(/\s*>\s*/).filter(Boolean)
+    var boxes = form.items.map(function (x, i) {
+      var inp = h('input', { type: 'text', class: 'fm-box', maxlength: 9, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false',
+        'aria-label': 'Rank position ' + (i + 1) + (i === 0 ? ', greatest' : i === form.items.length - 1 ? ', least' : ''),
+        oninput: function () { if (altBtns.some(function (b) { return b.getAttribute('aria-pressed') === 'true' })) setAlt(''); emit() } })
+      inp.value = parts[i] || ''
+      return inp
+    })
+    function clean(v) { return String(v).toUpperCase().replace(/[^A-Z=]/g, '').replace(/=+/g, ' = ').replace(/^ = | = $/g, '') }
+    function emit() { var a = altBtns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true' })[0]; onChange(a ? a.dataset.alt : boxes.map(function (b) { return clean(b.value) }).filter(Boolean).join(' > ')) }
+    function setAlt(v) { altBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.alt === v)) }); if (v) boxes.forEach(function (b) { b.value = '' }) }
+    var altBtns = form.alts.map(function (a) {
+      var b = h('button', { type: 'button', class: 'fm-alt', 'aria-pressed': String(a === alt), text: a, onclick: function () { setAlt(b.getAttribute('aria-pressed') === 'true' ? '' : a); emit() } })
+      b.dataset.alt = a
+      return b
+    })
+    var n = form.items.length
+    return h('fieldset', { class: 'fm fm-rank' },
+      h('legend', { class: 'fine', text: 'Rank ' + form.items.join(', ') + ' from greatest to least. Put equal ones in one box, like A = C. Or choose one of the boxes after “Or”.' }),
+      h('div', { class: 'fm-rank-row' },
+        h('div', { class: 'fm-table', role: 'group', 'aria-label': 'Ranking, greatest to least' },
+          h('div', { class: 'fm-cells', style: { 'grid-template-columns': 'repeat(' + n + ', minmax(0, 1fr))' } }, boxes),
+          h('div', { class: 'fm-cells fm-scale', style: { 'grid-template-columns': 'repeat(' + n + ', minmax(0, 1fr))' } }, form.items.map(function (x, i) {
+            return h('span', { text: i === 0 ? 'Greatest' : i === n - 1 ? 'Least' : '→' })
+          }))),
+        h('span', { class: 'fm-or', text: 'Or' }),
+        h('div', { class: 'fm-alts', role: 'group', 'aria-label': 'Or choose one' }, altBtns)))
   }
   function autosize(ta) { ta.style.height = 'auto'; ta.style.height = Math.min(520, Math.max(96, ta.scrollHeight + 2)) + 'px' }
 
@@ -223,8 +282,8 @@
         h('div', { class: 'read', rich: p.prompt }),
         p.figures && p.figures.length ? Fig.renderAll(p.figures) : null,
         p.pads && p.pads.length ? h('div', { class: 'pads' }, p.pads.map(function (pd) { return App.renderPad(pd, ((o.pads || {})[pd.id] || []).slice(), o.onPad ? function (st) { o.onPad(pd.id, st) } : null) })) : null,
-        h('div', { class: 'frq-answer' }, ta, numRow)))
-      setTimeout(function () { autosize(ta) }, 0)
+        h('div', { class: 'frq-answer' }, p.form ? App.renderForm(p.form, (o.text && o.text[p.label]) || '', p.label, function (v) { o.onText(p.label, v) }) : ta, numRow)))
+      if (!p.form) setTimeout(function () { autosize(ta) }, 0)
     })
     return wrap
   }

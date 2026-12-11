@@ -535,6 +535,25 @@ svg.pad.pad-ro { cursor: default; touch-action: auto; }
 .pad-axis-head { fill: var(--ink); }
 .pad-label { font-family: var(--font-ui); font-size: 12px; fill: var(--ink); }
 .pad-ink polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.pad-grid { stroke: var(--line); stroke-width: 1; }
+/* answer forms in free response: tick boxes, agree or disagree, and the Greatest-to-Least ranking table */
+.fm { margin: 0; }
+.fm > legend { margin-bottom: 8px; }
+.fm-opts { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.fm-opt { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; min-height: 42px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); cursor: pointer; }
+.fm-opt input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.fm-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.fm-rank-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.fm-table { flex: 1 1 240px; max-width: 380px; border: 1px solid var(--ink-2); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.fm-cells { display: grid; }
+.fm .fm-box { width: 100%; min-width: 0; text-align: center; font-weight: 600; font-size: 1.05rem; border: 0; border-right: 1px solid var(--line); border-radius: 0; padding: 12px 4px; background: transparent; }
+.fm-cells > :last-child { border-right: 0; }
+.fm-scale > span { text-align: center; font-size: .82rem; color: var(--ink-2); padding: 6px 4px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); }
+.fm-or { font-weight: 600; color: var(--ink-2); }
+.fm-alts { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 260px; }
+.fm-alt { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 9px; padding: 8px 12px; min-height: 42px; font-size: .9rem; }
+.fm-alt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+@media (max-width: 560px) { .fm-table { flex-basis: 100%; max-width: none; } }
 
 /* free-body diagram tab */
 .tasks { display: flex; flex-wrap: wrap; gap: 6px; }

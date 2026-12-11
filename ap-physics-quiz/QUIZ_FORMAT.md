@@ -58,7 +58,7 @@ The tab bar is fixed: **Multiple choice, Adaptive practice, Free-body diagrams (
 
 ## Class quiz formats
 
-Questions should also look like the student's class quizzes, because the class's own tests use these formats. The formats are recorded in `examples/class-quizzes-units-1-2.md`. The app supports all of them:
+Questions should also look like the student's class quizzes and tests, because the class's own tests use these formats. The formats are recorded in `examples/class-quizzes-units-1-2.md` (four quizzes) and `examples/unit-2-test.md` (the Unit 2 test). The app supports all of them:
 
 - three choices when only three outcomes exist (Increases / Decreases / Stays the same)
 - table choices: `cols` holds the column headings and `cells` holds each choice's cells (for example signs on the way up, at the top and on the way down)
@@ -66,6 +66,8 @@ Questions should also look like the student's class quizzes, because the class's
 - a "None of the choices B–D …" text choice next to three graph choices. Make "None" the right answer only some of the time; otherwise it can be picked on sight
 - "We cannot determine, …" choices with a stated reason, comparison chains, ordered pairs that share one value, multiples of a symbol, and numbers with three significant figures
 - written questions with command words in bold (identify, solve, list assumptions, plot, sketch, draw and label, compose second-law equations for each dimension), a stated sign convention (sometimes down or left positive), and a last part asking how a change affects earlier answers
+- from the Unit 2 test: skill verbs in the stem (**Predict**, **Identify**, **Rank**); "The procedure is repeated … with the exception that … is doubled" with proportional choices; four single arrows as direction choices; choosing the free-body diagram with the right relative arrow lengths; graphs of three objects or springs A–C with "There is not enough information …" as the last choice (keep `ordered: true`, and make it right only some of the time); inequality chains with grouping such as ΣF<sub>1</sub> &lt; (ΣF<sub>2</sub> = ΣF<sub>3</sub>); "will need to increase proportionally to …" completions
+- written parts from the Unit 2 test, as answer forms in place of the text box (part field `form`): **Indicate** the force(s) with tick boxes (`{"kind": "check", "options": ["Friction", "Normal", "Tension", "Gravity"]}`), agree or disagree with a student's claim (`{"kind": "pick", "options": ["Agree", "Disagree"]}`), and **Rank** in a Greatest → Least table **Or** one of three alternatives (`{"kind": "rank", "items": ["A", "B", "C"], "alts": ["All equal to …", "All zero", "Cannot be determined"]}`). Each is followed by its own **Justify** part. Free-body diagrams go on square graph paper (pad `"kind": "grid"`), and **Derive** asks for an expression "in terms of … and physical constants"
 
 Class-style questions carry `style: "class"` (multiple choice in `data/mcq.json`, written questions in `data/frq.json`). Keep adding to both when writing new material.
 
