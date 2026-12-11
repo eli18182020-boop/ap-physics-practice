@@ -217,7 +217,7 @@ blobs.add('b_seed')
   const ph = await (await b.newContext({ viewport: { width: 375, height: 800 } })).newPage()
   await ph.goto(base + '#ask'); await ph.waitForTimeout(1200)
   const nav = await ph.$$eval('.top-nav a', a => a.map(x => { const r = x.getBoundingClientRect(); return [r.left >= 0 && r.right <= 376, r.height] }))
-  ok(nav.length === 8 && nav.every(n => n[0] && n[1] <= 48), 'on a phone every tab is visible: ' + JSON.stringify(nav))
+  ok(nav.length === 9 && nav.every(n => n[0] && n[1] <= 48), 'on a phone every tab is visible: ' + JSON.stringify(nav))
   ok(await ph.evaluate(() => document.documentElement.scrollWidth <= 376), 'the Ask tab does not scroll sideways on a phone')
 
   const real = errs.filter(e => !/Failed to load resource/.test(e))

@@ -15,7 +15,7 @@ The quizzes are for mastering course units ahead of a final exam. Every feature 
 
 ## Layout: one tab bar, test options inside the Multiple choice tab
 
-The tab bar is fixed: **Multiple choice, Adaptive practice, Free-body diagrams (or the subject's diagram tasks), Free response, Study guide, Ask a question, Teacher format, Results.** The user asked to keep this tab system and to choose from the full set of test options, and added the two tabs for friends (items 10 and 11) as two separate tabs.
+The tab bar is fixed: **Multiple choice, Adaptive practice, Free-body diagrams (or the subject's diagram tasks), Free response, Study guide, Formula sheet, Ask a question, Teacher format, Results.** The user asked to keep this tab system and to choose from the full set of test options, added the two tabs for friends (items 10 and 11) as two separate tabs, and added the Formula sheet tab (item 12) while keeping the equation-sheet pop-up in the exam player.
 
 1. **Multiple choice tab** (the home page):
    - a "Pick up where you left off" card for an unfinished test
@@ -54,6 +54,7 @@ The tab bar is fixed: **Multiple choice, Adaptive practice, Free-body diagrams (
 9. **Claude help, when the page has it**: "Ask Claude" about a question, "Check my answers with Claude" for free response, and "Study plan from Claude" on a test review. These need the artifact's `sample` capability and stay hidden without it.
 10. **Ask a question** (for the owner and friends): type a question or add photos of it. Claude explains it step by step right away, labelled as not checked. Then a practice card offers checked questions on that topic: a short practice quiz, adaptive practice on the topic, and its review card. The topic also leads the student's next follow-up quizzes for three weeks. Each person's questions are kept in their own progress. The owner sees friends' questions, photos and Claude's answers in a list only they can see, when the platform lets that friend save (Contributors inside the owner's organization, or Editors). Other friends are told their questions stay private.
 11. **Teacher format** (photos for the owner to approve): friends who may save send photos of how their teacher writes questions, with the unit, the kind of paper, an optional topic and a note. The owner approves, rejects or deletes each one in a review queue only they see, and can add their own photos, which are approved straight away. Approving changes nothing by itself. Friends who cannot send are told to give the photos to the owner directly. Photos teach format only; their questions are never copied.
+12. **Formula sheet**: every formula the units use, grouped by topic. Each card says whether the exam's equation sheet gives it (the rest must be memorized or derived), what the symbols mean, when to use it and the usual trap. Filters for unit and on or off the sheet, a search box, a "Quiz yourself" mode that hides each formula until the student tries it, a button that opens the same equation-sheet pop-up as the exam player, and a review card and practice button for each topic. Nothing outside the course scope (no energy, momentum or rotation). The pop-up in the exam player stays; the tab is an extra place to study the formulas.
 
 ## Class quiz formats
 

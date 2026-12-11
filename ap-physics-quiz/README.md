@@ -2,7 +2,7 @@
 
 A study site for an AP Physics 1 final on Units 1 (kinematics) and 2 (forces and translational dynamics). It is published as a private Claude artifact and kept here as source. `QUIZ_FORMAT.md` describes what the site must include; `examples/` holds the class quiz formats it copies.
 
-Tabs: Multiple choice (exam or study mode; full practice final, half-length exam, quick check, class-style test, build your own, follow-up quizzes), Adaptive practice, Free-body diagrams, Free response, Study guide, Ask a question (Claude explains a typed or photographed question step by step, then practice on its topic), Teacher format (photos of how a teacher writes questions, for the owner to approve), Results (past tests with full reviews).
+Tabs: Multiple choice (exam or study mode; full practice final, half-length exam, quick check, class-style test, build your own, follow-up quizzes), Adaptive practice, Free-body diagrams, Free response, Study guide, Formula sheet (every Unit 1 and 2 formula by topic, marked as on or off the exam's equation sheet, with a quiz-yourself mode; the equation-sheet pop-up in tests stays as it is), Ask a question (Claude explains a typed or photographed question step by step, then practice on its topic), Teacher format (photos of how a teacher writes questions, for the owner to approve), Results (past tests with full reviews).
 
 ## Files
 
@@ -12,7 +12,7 @@ Tabs: Multiple choice (exam or study mode; full practice final, half-length exam
 | `styles.css` | all styles, light and dark |
 | `rich.js` | safe rendering of the small HTML subset used in the data |
 | `fig.js` | figures: inline SVG, tables, graphs |
-| `ref.js` | the equation sheet |
+| `ref.js` | the equation sheet (the pop-up shown in tests) |
 | `gen.js`, `gen-u*.js` | framework and generators for fresh-number questions (`docs/GEN_GUIDE.md`) |
 | `engine.js` | test building, scoring, analysis and follow-up quizzes (no page code) |
 | `store.js` | saving progress: artifact storage (a copy stays on the device until each save is confirmed; each save first merges in what another open device or tab saved since, and the page catches up when it comes back into view), or `localStorage` as a fallback |
@@ -22,6 +22,7 @@ Tabs: Multiple choice (exam or study mode; full practice final, half-length exam
 | `results.js` | the full review of one finished test |
 | `tabs.js` | Adaptive practice, Free-body diagrams, Free response gallery, Study guide |
 | `ai.js` | optional Claude help (needs the artifact's `sample` capability) |
+| `formulas.js` | the Formula sheet tab: every formula with what the symbols mean, when to use it and the usual trap (data checked by `tools/test-engine.js`) |
 | `community.js` | the Ask a question and Teacher format tabs: questions and photos friends send to the owner (database paths `asks/`, `formats/`, `reviews/`, described at the top of the file; photos as artifact assets) |
 | `data/` | `topics.json`, `mcq.json`, `frq.json`, `sets.json`, `notes.json` |
 | `docs/` | scope (`TOPICS.md`) and writing guides for generators and review cards |
@@ -52,6 +53,7 @@ node tools/browser-test-tabs.js      # adaptive practice, free-body checking, fr
 node tools/browser-test-no-write.js  # a visitor who may not save to the database: no warning, saved in their browser
 node tools/browser-test-two-devices.js # two devices open at once: neither overwrites the other, a test finished on one closes on the other
 node tools/browser-test-community.js # Ask a question and Teacher format as the owner, a friend who may save and a friend who may not
+node tools/browser-test-formulas.js  # Formula sheet: filters, search, quiz yourself, the equation-sheet pop-up, practice links, tab bar at every width
 ```
 
 Set `BASE` to test another address and `SHOTS` for the screenshot folder.

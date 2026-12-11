@@ -152,5 +152,20 @@ for (const c of [{ units: [1], topics: ['1.4'], style: 'trap', nMcq: 20 }, { uni
   check(keys.indexOf('asked') < 0, 'a question asked more than three weeks ago no longer counts')
   const s4 = fresh(); s4.asked = { '1.3': { n: 1, last: today } }
   check(E.recommend(s4, null).quizzes[0].key === 'asked', 'with no weak topics, the questions quiz comes first') }
+// The Formula sheet tab's data: every entry on a real topic, every topic covered, and only the small markup the page renders.
+{ const ok = /^(?:[^<]|<\/?(?:i|b|sub|sup)>)*$/
+  require(dir + '/formulas.js')
+  const F = globalThis.Formulas, ids = rd('topics.json').topics.map(t => t.id)
+  check(F && Array.isArray(F.list) && F.list.length >= 40, 'formulas.js loads its list: ' + (F && F.list && F.list.length))
+  const bad = F.list.filter(x => ids.indexOf(x.t) < 0 || typeof x.sheet !== 'boolean' || ['name', 'f', 'sym', 'use', 'trap'].some(k => typeof x[k] !== 'string' || !x[k].trim()))
+  check(!bad.length, 'every formula has a real topic, a yes/no sheet flag and all its text: ' + bad.map(x => x.name).join(', '))
+  const none = ids.filter(id => !F.list.some(x => x.t === id))
+  check(!none.length, 'every topic has at least one formula: ' + none.join(', '))
+  const names = F.list.map(x => x.t + ' ' + x.name)
+  check(new Set(names).size === names.length, 'no formula is listed twice in a topic')
+  const marks = F.list.flatMap(x => ['name', 'f', 'sym', 'use', 'trap'].filter(k => !ok.test(x[k])).map(k => x.name + '.' + k))
+    .concat(F.general.flatMap(gr => gr.rows.filter(r => !ok.test(r)).map(() => gr.name)))
+  check(!marks.length, 'formula text uses only <i>, <b>, <sub> and <sup>: ' + marks.join(', '))
+  check(F.list.some(x => x.sheet) && F.list.some(x => !x.sheet), 'some formulas are on the sheet and some are not') }
 console.log(fails ? fails + ' check(s) failed' : 'all checks passed')
 if (fails) process.exitCode = 1
