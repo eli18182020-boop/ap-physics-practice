@@ -15,7 +15,7 @@ Tabs: Multiple choice (exam or study mode; full practice final, half-length exam
 | `ref.js` | the equation sheet |
 | `gen.js`, `gen-u*.js` | framework and generators for fresh-number questions (`docs/GEN_GUIDE.md`) |
 | `engine.js` | test building, scoring, analysis and follow-up quizzes (no page code) |
-| `store.js` | saving progress: artifact storage (a copy stays on the device until each save is confirmed, and a newer save from another device wins), or `localStorage` as a fallback |
+| `store.js` | saving progress: artifact storage (a copy stays on the device until each save is confirmed; each save first merges in what another open device or tab saved since, and the page catches up when it comes back into view), or `localStorage` as a fallback |
 | `ui.js` | buttons, dialogs, toasts, icons, calculator and equation sheet dialogs |
 | `app.js` | start-up, routing, the Multiple choice tab, test builder, Results tab, carry-over of old progress |
 | `exam.js` | the exam player (multiple choice and free response) |
@@ -43,12 +43,13 @@ The data is loaded with `fetch`, so opening `index.html` as a file does not work
 ```sh
 node tools/test-engine.js            # test building, unit filters, class tests, scoring, follow-ups
 node tools/test-gen.js               # every generator: structure, text, determinism, variety (add an id prefix to filter)
-node tools/test-store.js             # saving: tabs closed mid-save, two devices, visitors who may not save (about 30 s)
+node tools/test-store.js             # saving: tabs closed mid-save, two devices open at once, visitors who may not save (about 30 s)
 # with the local server running (Playwright and Chromium installed):
 node tools/browser-smoke.js          # every tab loads with the right heading and no console errors
 node tools/browser-test-flow.js      # a full class-style test in study mode, through free response and the review
 node tools/browser-test-tabs.js      # adaptive practice, free-body checking, free response gallery, builder, results, phone width
 node tools/browser-test-no-write.js  # a visitor who may not save to the database: no warning, saved in their browser
+node tools/browser-test-two-devices.js # two devices open at once: neither overwrites the other, a test finished on one closes on the other
 ```
 
 Set `BASE` to test another address and `SHOTS` for the screenshot folder.

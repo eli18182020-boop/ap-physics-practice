@@ -15,6 +15,11 @@
    - Copies of other documents (past attempts) that are left over are sent on, or dropped if another device changed
      the stored document since, shortly after a database open.
    - One write at a time per document; a newer value waits and replaces any older one that is still waiting.
+   - Two devices open at once: before writing a document opened with open(), the stored copy is read again. If another
+     device saved it since this one last read or wrote it, the two are merged (opts.merge gets { stale: true, base },
+     base being the version this device last saw, for a three-way merge), the merged value is written, and onRemote
+     listeners get it so the page can show it. refresh() does the same check without a write, for when the page
+     comes back into view.
    - A write that has not answered after HUNG_MS is reported through error()/onChange, and the copy stays.
    - Someone who may read but not write the database (a Viewer, or anyone from outside the owner's organization,
      whatever the share menu says) saves in this browser instead: the page switches to local mode when the platform
@@ -28,6 +33,7 @@
   var HUNG_MS = 10000, RECHECK_MS = 3 * 86400000, uidNow = null
   var known = {}, sent = {} // per document: the stored version last read or confirmed; versions sent, not yet confirmed
   var dropLocal = {} // local-mode copies merged into a database document, removed once that document is written
+  var tracked = [], mergeFn = null, baseJson = {}, remotes = [] // documents checked for other devices' saves
 
   function lsGet(k) { try { var v = g.localStorage.getItem(LS + k); return v ? JSON.parse(v) : null } catch (e) { return null } }
   function lsSet(k, v) { try { if (v === null) g.localStorage.removeItem(LS + k); else g.localStorage.setItem(LS + k, JSON.stringify(v)); return true } catch (e) { return false } }
@@ -126,6 +132,7 @@
       r.snaps.forEach(function (snap, i) {
         var n = names[i], v = snap.exists ? parse(snap) : null, at = atOf(snap), k = kept[n], loc = local[n], touched = false
         known[n] = at
+        baseJson[n] = snap.exists ? JSON.stringify(v) : 'null'
         if (isKept(k)) { // left over from a database visit whose last write was never confirmed
           var mine = builtOn(k, at)
           if (Array.isArray(k.sent)) sent[n] = k.sent.slice(-5)
@@ -138,6 +145,8 @@
       })
       col = r.c
       mode = 'db'
+      tracked = names.slice()
+      mergeFn = opts.merge || null
       merged.forEach(function (n) {
         if (local[n] !== null && local[n] !== undefined) dropLocal[n] = true // removed once the merged value is written
         save(n, docs[n]) // keeps a sync copy of the merged value until the database confirms it
@@ -173,6 +182,42 @@
     })
   }
 
+  /** Reads a tracked document again. Resolves the snapshot, or null when the answer is missing, late or cached. */
+  function fresh(name) {
+    return withTimeout(col.doc(name).get(), 8000).then(function (snap) { return snap && !(snap.metadata && snap.metadata.fromCache) ? snap : null }, function () { return null })
+  }
+  /** Whether a fresh snapshot shows a save from another device since this one last read or wrote the document. */
+  function savedElsewhere(name, snap) {
+    var at = atOf(snap)
+    return at !== (known[name] || 0) && (sent[name] || []).indexOf(at) < 0
+  }
+  /** Merges another device's save into this device's value; the result becomes what this device builds on. */
+  function mergeIn(name, snap, local) {
+    var stored = snap.exists ? parse(snap) : null, base
+    try { base = baseJson[name] === undefined ? undefined : JSON.parse(baseJson[name]) } catch (e) { base = undefined }
+    var out = mergeFn ? mergeFn(name, stored, local, { stale: true, base: base }) : local
+    known[name] = atOf(snap)
+    baseJson[name] = snap.exists ? JSON.stringify(stored) : 'null'
+    return { value: out, stored: stored }
+  }
+  function tellRemote(name, value) { remotes.forEach(function (f) { try { f(name, value) } catch (e) {} }) }
+  /** Checks the tracked documents for saves from another device (for when the page comes back into view). getLocal(name)
+      gives this device's current value. Merged values go to onRemote listeners, and are written when this device had
+      changes the database does not have. Resolves the names that changed. */
+  function refresh(getLocal) {
+    if (mode !== 'db' || !col || !mergeFn) return Promise.resolve([])
+    return Promise.all(tracked.map(function (name) {
+      if (name in pending || writing[name]) return null // the write will check
+      return fresh(name).then(function (snap) {
+        if (!snap || mode !== 'db' || name in pending || writing[name] || !savedElsewhere(name, snap)) return null
+        var m = mergeIn(name, snap, getLocal(name))
+        tellRemote(name, m.value)
+        if (JSON.stringify(m.value) !== JSON.stringify(m.stored)) save(name, m.value)
+        return name
+      })
+    })).then(function (list) { return list.filter(Boolean) })
+  }
+
   // Documents are stored as one JSON string so that nested answer maps and arrays round-trip exactly.
   function flush(name) {
     if (!(name in pending)) return
@@ -187,10 +232,26 @@
     sent[name] = (sent[name] || []).concat([at]).slice(-5)
     keep(name, value) // kept on this device, with the version being sent, until the database confirms it
     var hung = setTimeout(function () { if (mode === 'db') { lastError = new Error('Saving is taking longer than usual.'); notify() } }, HUNG_MS)
-    var p
-    try { p = value === null ? col.doc(name).delete() : col.doc(name).set({ json: JSON.stringify(value), at: at }) } catch (e) { p = Promise.reject(e) }
-    Promise.resolve(p).then(function () {
+    var check = value !== null && mergeFn && tracked.indexOf(name) >= 0 ? fresh(name) : Promise.resolve(null)
+    var json
+    check.then(function (snap) {
+      if (mode !== 'db') throw { code: 'switched' }
+      if (snap && savedElsewhere(name, snap)) { // another device saved since: write the merge of both
+        var before = value, m = mergeIn(name, snap, value)
+        value = m.value
+        if (name in pending) pending[name] = mergeFn(name, value, pending[name], { stale: true, base: before })
+        keep(name, name in pending ? pending[name] : value)
+        tellRemote(name, value)
+      } else if (snap && atOf(snap) !== (known[name] || 0)) { // an earlier write of ours landed
+        known[name] = atOf(snap)
+        baseJson[name] = snap.exists ? JSON.stringify(parse(snap)) : 'null'
+      }
+      if (value === null && at !== 0) { at = 0; sent[name] = (sent[name] || []).concat([0]).slice(-5) } // the merge removed it
+      json = value === null ? null : JSON.stringify(value)
+      return value === null ? col.doc(name).delete() : col.doc(name).set({ json: json, at: at })
+    }).then(function () {
       if (mode !== 'db') return
+      baseJson[name] = json === null ? 'null' : json
       known[name] = at
       sent[name] = []
       if (dropLocal[name]) { lsSet(name, null); delete dropLocal[name] }
@@ -198,6 +259,7 @@
       else lsSet(SYNC + name, null) // the newest value is in the database
       if (lastError) { lastError = null; notify() }
     }, function (e) {
+      if (e && e.code === 'switched') return
       if (mode === 'db' && refused(e, value)) goLocal()
       else if (mode === 'db') { lastError = e; notify() }
     }).then(function () {
@@ -231,5 +293,5 @@
     }).catch(fallback)
   }
 
-  g.Store = { open: open, save: save, read: read, flushAll: flushAll, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) } }
+  g.Store = { open: open, save: save, read: read, flushAll: flushAll, refresh: refresh, onRemote: function (f) { remotes.push(f) }, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) } }
 })(typeof window !== 'undefined' ? window : globalThis)

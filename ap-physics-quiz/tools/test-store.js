@@ -6,6 +6,7 @@ const file = path.join(dir, 'store.js')
 const appSrc = fs.readFileSync(path.join(dir, 'app.js'), 'utf8')
 const from = appSrc.indexOf('function normalizeState'), to = appSrc.indexOf('/** A saved test or attempt is usable')
 if (from < 0 || to < 0) { console.log('FAIL could not find mergeDoc in app.js'); process.exit(1) }
+globalThis.Engine = globalThis.Engine || { emptyState: () => ({ v: 1, seen: {}, frqSeen: {}, topics: {}, history: [], seq: 1, prefs: {}, ad: null, fbd: {}, frqWork: {} }) }
 const mergeDoc = new Function(appSrc.slice(from, to) + '\nreturn mergeDoc')()
 
 let pass = 0, fails = 0
@@ -15,7 +16,7 @@ const tick = ms => new Promise(r => setTimeout(r, ms))
 // one shared database; each "device" has its own localStorage; set/delete can land, hang or fail
 const server = {}
 let netMode = 'ok' // ok | hang (never answers, not written) | land-hang (written, never answers) | fail | refuse (not allowed)
-let reachable = true, canWrite = null, setCalls = 0
+let reachable = true, canWrite = null, setCalls = 0, getDelay = 0
 function fakeLS() {
   const m = {}
   return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v) }, removeItem: k => { delete m[k] },
@@ -30,10 +31,12 @@ function act(write) {
   return netMode === 'land-hang' ? new Promise(() => {}) : Promise.resolve()
 }
 const col = { doc: n => ({
-  get: () => Promise.resolve({ exists: n in server, data: () => server[n], metadata: { fromCache: false } }),
+  get: () => { const v = { exists: n in server, data: (d => () => d)(server[n]), metadata: { fromCache: false } }; return getDelay ? new Promise(r => setTimeout(() => r(v), getDelay)) : Promise.resolve(v) },
   set: v => act(() => { server[n] = v }),
   delete: () => act(() => { delete server[n] }) }) }
 globalThis.claude = { use: k => (reachable ? Promise.resolve(k === 'db' ? { collection: () => col } : { id: () => 'u1', can: () => canWrite }) : new Promise(() => {})) }
+// a separate page (its own window and localStorage), so two devices can be open at the same time
+function loadW(ls) { const w = { localStorage: ls, claude: globalThis.claude }; globalThis.window = w; delete require.cache[require.resolve(file)]; require(file); delete globalThis.window; return w.Store }
 function load(ls) { globalThis.localStorage = ls; delete require.cache[require.resolve(file)]; delete globalThis.Store; require(file); return globalThis.Store }
 const srv = n => (server[n] ? JSON.parse(server[n].json) : null)
 const copy = (ls, n) => (ls._m['ap1-final.sync.' + n] ? JSON.parse(ls._m['ap1-final.sync.' + n]) : null)
@@ -181,6 +184,51 @@ const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMod
   reset(); netMode = 'refuse'; ls = fakeLS(); S = load(ls); await open(S)
   S.save('state', Object.assign(st(['big']), { pad: 'x'.repeat(300000) })); await tick(5)
   ok(S.mode() === 'db' && S.error() && S.error().code === 'invalid_argument', 'an over-large document is reported as a saving problem')
+
+  // 16. two devices open at the same time: each save merges in what the other saved since
+  reset(); const lA = fakeLS(), lB = fakeLS()
+  server.state = { json: JSON.stringify(st(['a'])), at: 1000 }
+  server.session = { json: JSON.stringify(ses('s1', 1)), at: 1000 }
+  const PA = loadW(lA), PB = loadW(lB), gotA = [], gotB = []
+  PA.onRemote((n, v) => gotA.push([n, v])); PB.onRemote((n, v) => gotB.push([n, v]))
+  await PA.open(['state', 'session'], { merge: mergeDoc }); await PB.open(['state', 'session'], { merge: mergeDoc })
+  PA.save('state', st(['a', 'fromA'], { theme: 'dark' })); await tick(5)
+  PB.save('state', st(['a', 'fromB'])); await tick(5)
+  const hs = srv('state').history.map(e => e.id).sort().join()
+  ok(hs === 'a,fromA,fromB' && srv('state').prefs.theme === 'dark', 'tests saved on both devices are kept, and a setting changed on one stays: ' + hs + ' ' + srv('state').prefs.theme)
+  ok(gotB.length === 1 && gotB[0][0] === 'state' && gotB[0][1].history.length === 3, 'the page on the second device is given the merged progress')
+  // a removal on one device and an addition on the other
+  const aState = st(['fromA', 'fromB'], { theme: 'dark' }) // A drops 'a'
+  PA.save('state', aState); await tick(5)
+  PB.save('state', Object.assign(st(['a', 'fromA', 'fromB', 'b2'], { theme: 'dark' }))); await tick(5)
+  ok(srv('state').history.map(e => e.id).sort().join() === 'b2,fromA,fromB', 'a test removed on one device stays removed while one added on the other is kept: ' + srv('state').history.map(e => e.id).sort().join())
+  // the same test answered on both
+  PB.save('session', ses('s1', 5, { 0: 1, 1: 2, 2: 3 })); await tick(5)
+  PA.save('session', ses('s1', 6, { 5: 4 })); await tick(5)
+  ok(Object.keys(srv('session').answers).sort().join() === '0,1,2,5', 'answers given on both devices in the same test are all kept: ' + Object.keys(srv('session').answers).join())
+  // finished on one device, then the other (still showing it) saves a change
+  PB.save('session', null); await tick(5)
+  gotA.length = 0
+  PA.save('session', ses('s1', 9, { 0: 1, 1: 2, 2: 3, 5: 4, 6: 1 })); await tick(5)
+  ok(srv('session') === null && gotA.some(x => x[0] === 'session' && x[1] === null), 'a test finished on one device is not brought back by the other, which is told it is gone')
+  // coming back to an idle page: refresh picks up the other device's save without writing
+  PB.save('state', st(['b2', 'fromA', 'fromB', 'b3'], { theme: 'dark' })); await tick(5)
+  gotA.length = 0; setCalls = 0
+  let mine = JSON.parse(srv('state') ? JSON.stringify(st(['b2', 'fromA', 'fromB'], { theme: 'dark' })) : 'null')
+  const changed = await PA.refresh(n => (n === 'state' ? mine : null)); await tick(5)
+  ok(changed.join() === 'state' && gotA.length === 1 && gotA[0][1].history.some(e => e.id === 'b3') && setCalls === 0, 'returning to an idle page brings in the other device\'s progress, with no write: ' + changed)
+  const again = await PA.refresh(n => (n === 'state' ? gotA[0][1] : null))
+  ok(again.length === 0, 'nothing more to bring in once it is up to date')
+  // a newer save made while the other device's progress is being read is merged too
+  PB.save('state', st(['b2', 'fromA', 'fromB', 'b3', 'b4'], { theme: 'dark' })); await tick(5)
+  getDelay = 30
+  PA.save('state', st(['b2', 'fromA', 'fromB', 'b3', 'a5'], { theme: 'dark' })); await tick(5)
+  PA.save('state', st(['b2', 'fromA', 'fromB', 'b3', 'a5', 'a6'], { theme: 'dark' })); await tick(120)
+  getDelay = 0
+  ok(srv('state').history.map(e => e.id).sort().join() === 'a5,a6,b2,b3,b4,fromA,fromB', 'a save made during the check is merged as well: ' + srv('state').history.map(e => e.id).sort().join())
+  // no merge when nothing was saved elsewhere
+  gotA.length = 0; PA.save('state', st(['b2', 'fromA', 'fromB', 'b3', 'a4'], { theme: 'dark' })); await tick(5)
+  ok(gotA.length === 0 && srv('state').history.length === 5, 'a normal save on one device does not trigger a merge')
 
   console.log(pass + ' passed, ' + fails + ' failed')
   process.exit(fails ? 1 : 0)

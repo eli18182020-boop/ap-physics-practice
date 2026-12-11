@@ -36,6 +36,7 @@
   function mergeDoc(name, stored, local, info) {
     var stale = info ? info.stale : null
     if (stale === false) return local
+    if (info && 'base' in info) return name === 'state' ? mergeState3(stored, local, info.base) : name === 'session' ? mergeSession3(stored, local, info.base) : stored
     if (!local) return stored
     if (!stored) return stale && name === 'session' ? null : local // a test finished or discarded on another device stays gone
     if (name === 'session') {
@@ -58,6 +59,58 @@
     if (!stale) Object.keys(b.prefs).forEach(function (k) { a.prefs[k] = b.prefs[k] }) // settings changed elsewhere since win
     return a
   }
+  // Two devices open at once: a three-way merge against base, the version both last agreed on, keeps each change
+  // made on either device since. Where both changed the same thing, this device's change wins.
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b) }
+  function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x) }
+  function merge3(stored, local, base, depth) {
+    if (same(local, base)) return stored
+    if (same(stored, base) || same(stored, local)) return local
+    if (depth > 0 && isObj(stored) && isObj(local)) {
+      var b = isObj(base) ? base : {}, out = {}
+      Object.keys(Object.assign({}, stored, local)).forEach(function (k) {
+        var v = merge3(stored[k], local[k], b[k], depth - 1)
+        if (v !== undefined) out[k] = v
+      })
+      return out
+    }
+    return local
+  }
+  /** Lists of items (or of ids): additions from both devices are kept, and so are removals. */
+  function mergeList(stored, local, base, key) {
+    function id(x) { return key ? x && x[key] : x }
+    var inB = {}, inS = {}, inL = {}, seen = {}, out = []
+    ;(base || []).forEach(function (x) { inB[id(x)] = x })
+    stored.forEach(function (x) { inS[id(x)] = x })
+    local.forEach(function (x) { inL[id(x)] = x })
+    stored.concat(local).forEach(function (x) {
+      var k = id(x)
+      if (seen[k]) return
+      seen[k] = 1
+      if (k in inB && (!(k in inS) || !(k in inL))) return // removed on one device
+      out.push(k in inS && k in inL ? merge3(inS[k], inL[k], inB[k], 1) : x)
+    })
+    return out
+  }
+  function mergeState3(stored, local, base) {
+    var s = normalizeState(stored), l = normalizeState(local), b = normalizeState(base ? JSON.parse(JSON.stringify(base)) : null)
+    var out = merge3(s, l, b, 2)
+    if (out === s || out === l) out = Object.assign({}, out)
+    out.history = mergeList(s.history, l.history, b.history, 'id').sort(function (x, y) { return x.at - y.at })
+    out.kept = mergeList(s.kept, l.kept, b.kept)
+    out.ad = merge3(s.ad, l.ad, b.ad, 0) // adaptive practice moves as a whole
+    out.seq = Math.max(s.seq || 1, l.seq || 1)
+    return normalizeState(out)
+  }
+  function mergeSession3(stored, local, base) {
+    var bid = base ? base.id : null, sid = stored ? stored.id : null, lid = local ? local.id : null
+    if (lid === bid && sid === bid) return stored && local ? merge3(stored, local, base, 2) : null // the same test on both
+    if (lid === bid) return stored // the other device finished it, discarded it or started another
+    if (sid === bid) return local // this device did
+    if (!stored || !local) return stored || local // both did: keep the test still in progress
+    return (local.updated || 0) >= (stored.updated || 0) ? local : stored
+  }
+
   /** A saved test or attempt is usable only if every question in it still exists in the bank. */
   function usable(s) {
     if (!s || !Array.isArray(s.items) || !Array.isArray(s.frqs)) return false
@@ -734,6 +787,39 @@
     if (g.console) console.error(e)
   }
   function getJson(name) { return fetch('data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.json() }) }
+  // ---------- progress saved on another device or tab while this page was open ----------
+  var lastCatchUp = 0, remoteTimer = null
+  /** Asks the store for saves made elsewhere (when the page comes back into view or gets focus). */
+  function catchUp() {
+    if (!S.ready || Date.now() - lastCatchUp < 5000) return
+    lastCatchUp = Date.now()
+    Store.refresh(function (n) { return n === 'state' ? S.state : S.session })
+  }
+  /** Replaces the contents of obj with those of next, keeping obj itself (views hold on to it). */
+  function replaceInPlace(obj, next) {
+    if (obj === next) return
+    Object.keys(obj).forEach(function (k) { delete obj[k] })
+    Object.assign(obj, next)
+  }
+  /** Takes in a merged document from the store: another device's progress combined with this one's. */
+  function takeRemote(name, v) {
+    if (!S.ready) return
+    if (name === 'state') replaceInPlace(S.state, normalizeState(v))
+    else if (name === 'session') {
+      if (v && v.stage !== 'done' && usable(v)) { if (S.session && S.session.id === v.id) replaceInPlace(S.session, v); else S.session = v }
+      else S.session = null
+    }
+    clearTimeout(remoteTimer)
+    remoteTimer = setTimeout(showRemote, 80)
+  }
+  function showRemote() {
+    if (S.view === 'exam' && !S.session) { App.go('quiz'); UI.toast('That test was finished or discarded on another device.'); return }
+    var a = document.activeElement
+    var typing = a && (a.tagName === 'TEXTAREA' || a.isContentEditable || (a.tagName === 'INPUT' && /^(text|number|search)$/.test(a.type)))
+    if (!typing && !document.hidden) App.rerender(true)
+    UI.toast('Updated with progress from another device or tab.')
+  }
+
   var storeOpen = null
   function boot() {
     root = document.getElementById('view')
@@ -756,7 +842,9 @@
     initTheme()
     g.addEventListener('hashchange', route)
     g.addEventListener('pagehide', function () { if (S.session) App.saveSession(0); Store.flushAll() })
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { if (S.session) App.saveSession(0); Store.flushAll() } })
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { if (S.session) App.saveSession(0); Store.flushAll() } else catchUp() })
+    g.addEventListener('focus', catchUp)
+    Store.onRemote(takeRemote)
     Store.onChange(function (mode, err) { var note = document.querySelector('.save-note'); if (note) note.textContent = savedText(); if (err && mode !== 'loading' && S.ready && !S.warned) { S.warned = true; UI.toast('Saving ran into a problem. Your work is kept on this device for now.') } })
     if (g.claude && typeof g.claude.use === 'function') {
       Promise.resolve(g.claude.use('sample')).then(function (fn) { if (fn) { S.sample = fn; document.documentElement.classList.add('has-ai') } }).catch(function () {})
