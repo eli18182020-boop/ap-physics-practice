@@ -9,7 +9,7 @@
     // ---------- Unit 1 ----------
     { t: '1.1', name: 'Components of a vector', sheet: true, f: '<i>A</i><sub>x</sub> = <i>A</i> cos <i>θ</i>, <i>A</i><sub>y</sub> = <i>A</i> sin <i>θ</i>',
       sym: '<i>A</i> = magnitude, <i>θ</i> = angle measured from the +<i>x</i> axis', use: 'Splitting a velocity, displacement or force into perpendicular parts.',
-      trap: 'If the angle is measured from the vertical (or from the incline), sine and cosine swap. Draw the triangle first.' },
+      trap: 'The part next to the angle gets cos. If the angle is measured from the vertical, or on an incline from the line perpendicular to the slope (as for the weight), sine and cosine swap. Draw the triangle first.' },
     { t: '1.1', name: 'Magnitude and direction from components', sheet: false, f: '<i>A</i> = √(<i>A</i><sub>x</sub><sup>2</sup> + <i>A</i><sub>y</sub><sup>2</sup>), tan <i>θ</i> = <i>A</i><sub>y</sub> / <i>A</i><sub>x</sub>',
       sym: 'From the right-triangle rules on the sheet', use: 'Putting parts back together into one vector: a resultant velocity or a net force.',
       trap: 'A calculator’s tan⁻¹ cannot tell which way the vector points when a component is negative. Check the angle against your sketch.' },
@@ -22,7 +22,7 @@
       trap: 'Distance (total path length) is a scalar and never negative. A round trip has zero displacement but not zero distance.' },
     { t: '1.2', name: 'Average velocity and average acceleration', sheet: true, f: '<i>v</i><sub>avg</sub> = Δ<i>x</i> / Δ<i>t</i>, <i>a</i><sub>avg</sub> = Δ<i>v</i> / Δ<i>t</i>',
       sym: 'Δ means final minus initial', use: 'Over any time interval, even when the acceleration is not constant.',
-      trap: 'Average speed is total distance ÷ time. It equals the size of the average velocity only if the object never turns around.' },
+      trap: 'Average speed is total distance ÷ time. It equals the size of the average velocity only if the object moves one way along a straight line; a round trip or a curved path makes the distance larger.' },
     { t: '1.2', name: 'Velocity and time', sheet: true, f: '<i>v</i><sub>x</sub> = <i>v</i><sub>x0</sub> + <i>a</i><sub>x</sub><i>t</i>',
       sym: '<i>v</i><sub>x0</sub> = starting velocity, <i>a</i><sub>x</sub> = constant acceleration', use: 'Constant acceleration, when the displacement is neither given nor asked for.',
       trap: 'Only for constant acceleration. Pick a positive direction and give every velocity and acceleration its sign.' },
@@ -70,8 +70,8 @@
     { t: '2.1', name: 'Center of mass', sheet: true, f: '<i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub> / Σ<i>m</i><sub>i</sub>',
       sym: '<i>m</i><sub>i</sub>, <i>x</i><sub>i</sub> = the mass and position of each object', use: 'Where the center of mass of a system is. Choose the origin to make the numbers easy.',
       trap: 'It sits closer to the heavier object, and it can be in empty space between objects.' },
-    { t: '2.1', name: 'A system as one object', sheet: false, f: '<i>a</i><sub>sys</sub> = <i>F</i><sub>net, external</sub> / <i>m</i><sub>total</sub>',
-      sym: 'forces between objects inside the system cancel in pairs', use: 'Several objects moving together: find their shared acceleration first, then look at one object.',
+    { t: '2.1', name: 'A system as one object', sheet: true, f: '<i>a</i><sub>sys</sub> = <i>F</i><sub>net, external</sub> / <i>m</i><sub>total</sub>',
+      sym: 'the sheet’s <i>a</i><sub>sys</sub> = Σ<i>F</i> / <i>m</i><sub>sys</sub> applied to the whole system; forces between objects inside it cancel in pairs, so only outside forces count', use: 'Several objects moving together: find their shared acceleration first, then look at one object.',
       trap: 'Leaving an internal force (such as tension between two carts) in the system’s net force.' },
 
     { t: '2.2', name: 'Weight', sheet: true, f: '<i>F</i><sub>g</sub> = <i>mg</i>',
@@ -105,7 +105,7 @@
       sym: '<i>m</i><sub>1</sub> is the heavier mass; light rope, ideal pulley', use: 'Checking an answer. On the exam, write Newton’s second law for each mass and solve them together.',
       trap: 'The tension is between the two weights: more than <i>m</i><sub>2</sub><i>g</i> and less than <i>m</i><sub>1</sub><i>g</i>, not equal to either.' },
     { t: '2.5', name: 'Block on a table pulled by a hanging mass', sheet: false, f: '<i>a</i> = (<i>m</i><sub>h</sub> − <i>μ</i><sub>k</sub><i>m</i><sub>t</sub>)<i>g</i> / (<i>m</i><sub>h</sub> + <i>m</i><sub>t</sub>)',
-      sym: '<i>m</i><sub>h</sub> = hanging mass, <i>m</i><sub>t</sub> = mass on the table; use <i>μ</i><sub>k</sub> = 0 for a frictionless table', use: 'Checking an answer for the classic table-and-pulley setup.',
+      sym: '<i>m</i><sub>h</sub> = hanging mass, <i>m</i><sub>t</sub> = mass on the table; light rope, ideal pulley; only while the block slides (from rest it starts only if <i>m</i><sub>h</sub> > <i>μ</i><sub>s</sub><i>m</i><sub>t</sub>, otherwise <i>a</i> = 0); use <i>μ</i><sub>k</sub> = 0 for a frictionless table', use: 'Checking an answer for the classic table-and-pulley setup.',
       trap: 'The tension is less than <i>m</i><sub>h</sub><i>g</i> while the hanging mass accelerates downward.' },
     { t: '2.5', name: 'Blocks pushed together', sheet: false, f: '<i>a</i> = <i>F</i> / (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>), force between them = <i>m</i><sub>2</sub><i>F</i> / (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)',
       sym: 'force <i>F</i> pushes <i>m</i><sub>1</sub>, which pushes <i>m</i><sub>2</sub>; frictionless surface', use: 'Contact-force questions: the force between blocks pushes only the block in front.',
@@ -120,9 +120,6 @@
     { t: '2.6', name: 'Gravitational field', sheet: true, f: '<i>g</i> = <i>G</i><i>M</i> / <i>r</i><sup>2</sup>',
       sym: '<i>M</i> = the planet’s mass, <i>r</i> = distance from its center', use: 'The value of <i>g</i> on another planet or at a height above Earth.',
       trap: 'At the surface <i>r</i> is the planet’s radius. Twice the radius with the same mass gives ¼ the surface <i>g</i>.' },
-    { t: '2.6', name: 'Speed in a circular orbit', sheet: false, f: '<i>v</i> = √(<i>G</i><i>M</i> / <i>r</i>)',
-      sym: 'from <i>G</i><i>M</i><i>m</i>/<i>r</i><sup>2</sup> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i>; the period is <i>T</i> = 2π<i>r</i>/<i>v</i>', use: 'Satellites and moons in circular orbits.',
-      trap: 'The satellite’s own mass cancels. Astronauts in orbit feel weightless because they are in free fall, not because gravity is gone.' },
 
     { t: '2.7', name: 'Kinetic friction', sheet: true, f: '<i>F</i><sub>f</sub> = <i>μ</i><sub>k</sub><i>F</i><sub>N</sub>',
       sym: '<i>μ</i><sub>k</sub> = coefficient of kinetic friction; from |<i>F</i><sub>f</sub>| ≤ <i>μ</i>|<i>F</i><sub>N</sub>| on the sheet', use: 'Whenever surfaces slide over each other. It points against the sliding.',
@@ -158,18 +155,24 @@
       trap: 'At the slowest possible speed the normal force (or tension) is zero and gravity alone provides the inward force.' },
     { t: '2.9', name: 'Bottom of a vertical circle', sheet: false, f: '<i>F</i><sub>N</sub> (or <i>T</i>) − <i>mg</i> = <i>m</i><i>v</i><sup>2</sup> / <i>r</i>',
       sym: 'the normal force (or tension) points up, toward the center', use: 'The bottom of a loop or swing, where a rider feels heaviest.',
-      trap: 'Here the normal force is larger than <i>mg</i>, so a string is most likely to break at the bottom.' },
+      trap: 'Here the normal force (or tension) is larger than <i>mg</i>, so a string is most likely to break at the bottom.' },
     { t: '2.9', name: 'Over the top of a hill', sheet: false, f: '<i>mg</i> − <i>F</i><sub>N</sub> = <i>m</i><i>v</i><sup>2</sup> / <i>r</i>; leaves the road when <i>v</i> > √(<i>gr</i>)',
       sym: 'the center of the circle is below the car', use: 'Cars over a rounded hilltop, where a rider feels lighter.',
       trap: 'The normal force is less than <i>mg</i> at the top of a hill, not equal to it.' },
     { t: '2.9', name: 'Flat curve held by friction', sheet: false, f: '<i>v</i><sub>max</sub> = √(<i>μ</i><sub>s</sub><i>gr</i>)',
       sym: 'static friction provides the inward force: <i>μ</i><sub>s</sub><i>mg</i> ≥ <i>m</i><i>v</i><sup>2</sup>/<i>r</i>', use: 'A car turning on a flat road, or a coin on a turntable.',
-      trap: 'The friction points toward the center of the curve, not backward. The mass cancels.' }
+      trap: 'The friction points toward the center of the curve, not backward. The mass cancels.' },
+    { t: '2.9', name: 'Speed in a circular orbit', sheet: false, f: '<i>v</i> = √(<i>G</i><i>M</i> / <i>r</i>)',
+      sym: '<i>M</i> = the planet’s mass, <i>r</i> = orbit radius from the planet’s center (planet’s radius + altitude); from <i>G</i><i>M</i><i>m</i>/<i>r</i><sup>2</sup> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i>, with gravity the only force; the period is <i>T</i> = 2π<i>r</i>/<i>v</i>', use: 'Satellites and moons in circular orbits.',
+      trap: 'The satellite’s own mass cancels. Astronauts in orbit feel weightless because they are in free fall, not because gravity is gone.' },
+    { t: '2.9', name: 'Conical pendulum', sheet: false, f: '<i>F</i><sub>T</sub> cos <i>θ</i> = <i>mg</i>, <i>F</i><sub>T</sub> sin <i>θ</i> = <i>m</i><i>v</i><sup>2</sup> / <i>r</i>, so tan <i>θ</i> = <i>v</i><sup>2</sup> / (<i>g</i><i>r</i>)',
+      sym: '<i>F</i><sub>T</sub> = tension, <i>θ</i> = angle of the string from the vertical, <i>r</i> = radius of the horizontal circle (<i>r</i> = <i>L</i> sin <i>θ</i> for a string of length <i>L</i>)', use: 'A ball on a string swung in a horizontal circle, or a swing ride.',
+      trap: 'The tension is always larger than <i>mg</i>, because only its vertical part holds the ball up. The radius is not the string length.' }
   ]
   var GENERAL = [
     { name: 'Units', rows: ['1 N = 1 kg·m/s<sup>2</sup>', 'km/h ÷ 3.6 = m/s', '1 min = 60 s, 1 h = 3600 s'] },
     { name: 'Constants on the sheet', rows: ['<i>g</i> = 9.8 m/s<sup>2</sup> = 9.8 N/kg at Earth’s surface (10 m/s<sup>2</sup> when your class or the question says so)', '<i>G</i> = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>'] },
-    { name: 'Math on the sheet', rows: ['<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>, sin <i>θ</i> = <i>a</i>/<i>c</i>, cos <i>θ</i> = <i>b</i>/<i>c</i>, tan <i>θ</i> = <i>a</i>/<i>b</i>', 'circumference = 2π<i>r</i>, area = π<i>r</i><sup>2</sup>', 'kilo 10<sup>3</sup>, centi 10<sup>−2</sup>, milli 10<sup>−3</sup>, micro 10<sup>−6</sup>'] }
+    { name: 'Math on the sheet', rows: ['right triangle with hypotenuse <i>c</i>, side <i>a</i> opposite <i>θ</i> and side <i>b</i> next to it: <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>, sin <i>θ</i> = <i>a</i>/<i>c</i>, cos <i>θ</i> = <i>b</i>/<i>c</i>, tan <i>θ</i> = <i>a</i>/<i>b</i>', 'circumference = 2π<i>r</i>, area = π<i>r</i><sup>2</sup>', 'kilo 10<sup>3</sup>, centi 10<sup>−2</sup>, milli 10<sup>−3</sup>, micro 10<sup>−6</sup>'] }
   ]
   g.Formulas = { list: LIST, general: GENERAL }
 

@@ -48,6 +48,11 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   const nav = await ph.$$eval('.top-nav a', a => a.map(x => { const r = x.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), r.right <= 376] }))
   ok(nav.length === 9 && nav.every(n => n[2]) && new Set(nav.map(n => n[1])).size === 3, 'on a phone all nine tabs show in three rows')
   ok(await ph.evaluate(() => document.documentElement.scrollWidth <= 376), 'the Formula sheet does not scroll sideways on a phone')
+  const narrow = await (await b.newContext({ viewport: { width: 320, height: 700 } })).newPage()
+  await narrow.goto(base + '#formulas'); await narrow.waitForTimeout(900)
+  const segRows = await narrow.$$eval('.fx-controls .seg', s => s.map(g => new Set([...g.querySelectorAll('.seg-b')].map(x => Math.round(x.getBoundingClientRect().top))).size))
+  ok(segRows.length === 2 && segRows.every(n => n === 1) && await narrow.evaluate(() => document.documentElement.scrollWidth <= 320), 'at 320 px each filter row stays on one line: ' + JSON.stringify(segRows))
+  await narrow.context().close()
   for (const w of [1440, 1280, 1200, 1181, 1180, 1100, 1024, 900, 768, 600, 561]) {
     const pg = await (await b.newContext({ viewport: { width: w, height: 800 } })).newPage()
     await pg.goto(base + '#formulas'); await pg.waitForTimeout(900)
