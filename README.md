@@ -30,7 +30,8 @@ There is no build step. The site is plain HTML, CSS and ES5 JavaScript files, an
 cd ap-physics-quiz
 python3 -m http.server 8766 --bind 127.0.0.1     # then open http://127.0.0.1:8766/index.html
 node tools/test-engine.js                         # test building, scoring, follow-up quizzes
-node tools/test-gen.js                            # generators (when gen-u*.js files exist)
+node tools/test-gen.js                            # every fresh-number generator
+node tools/test-store.js                          # saving, tabs closed mid-save, two devices
 node tools/browser-smoke.js                       # needs the server and Playwright with Chromium
 node tools/browser-test-flow.js
 node tools/browser-test-tabs.js

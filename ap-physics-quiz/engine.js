@@ -83,9 +83,14 @@
     ctx.usedGen[def.id] = (ctx.usedGen[def.id] || 0) + 1
     return { id: q.id, gen: def.id, seed: seed, topic: q.topic, unit: unitOf(q.topic), perm: range(q.choices.length), q: q }
   }
+  /** Whether a bank question fits a style filter: 'ap' leaves out the class-format questions, 'trap' keeps only the
+      trick questions. 'class' and 'mixed' filter nothing ('class' only changes the order). */
+  function styleOk(style, q) { return style === 'ap' ? q.style !== 'class' : style === 'trap' ? !!q.trap : true }
+  /** The questions of a set that a test can still take: unused, and fitting the test's style filter. */
+  function setMembers(ctx, setId) { return B.setQs[setId].filter(function (id) { return !ctx.used[id] && styleOk(ctx.style, B.q[id]) }) }
   /** A set brings 2–3 questions at once. It fits when the questions that do not fill a still-needed topic can use spare slots. */
   function setFits(ctx, setId) {
-    var ids = B.setQs[setId].filter(function (id) { return !ctx.used[id] }), gain = 0, tmp = {}, demand = 0, t
+    var ids = setMembers(ctx, setId), gain = 0, tmp = {}, demand = 0, t
     if (ctx.units && ids.some(function (id) { return ctx.units.indexOf(B.q[id].unit) < 0 })) return false
     if (!ctx.quota) return ids.length <= ctx.n - ctx.count
     ids.forEach(function (id) { var tp = B.q[id].topic; if ((ctx.perTopic[tp] || 0) + (tmp[tp] || 0) < (ctx.quota[tp] || 0)) gain++; tmp[tp] = (tmp[tp] || 0) + 1 })
@@ -95,39 +100,40 @@
   /** One more block for a topic, or null. opts: { conv, noSet, noGen, preferGen, onlyGen, noAlso } */
   function pickBlock(ctx, topic, opts) {
     opts = opts || {}
-    var r = ctx.r, pool = (B.byTopic[topic] || []).filter(function (q) { return !ctx.used[q.id] && (!opts.conv || q.conv) })
-    if (ctx.style === 'ap') pool = pool.filter(function (q) { return q.style !== 'class' })
-    if (ctx.style === 'trap') pool = pool.filter(function (q) { return q.trap })
+    var r = ctx.r, pool = (B.byTopic[topic] || []).filter(function (q) { return !ctx.used[q.id] && (!opts.conv || q.conv) && styleOk(ctx.style, q) })
     if (opts.noSet) pool = pool.filter(function (q) { return !q.set })
     else pool = pool.filter(function (q) { return !q.set || setFits(ctx, q.set) })
     var gl = gens(topic).filter(function (d) { return !opts.conv || d.conv })
     var freshGen = gl.filter(function (d) { return !ctx.usedGen[d.id] })
-    var tiers = [[], [], []]
-    pool.forEach(function (q) { tiers[tier(ctx, q)].push(q) })
-    // A class-style test uses the questions written in the class format first, while unseen ones are left.
-    if (ctx.style === 'class') { var cls0 = tiers[0].filter(function (q) { return q.style === 'class' }); if (cls0.length) tiers[0] = cls0 }
+    // Freshness tiers: unseen, missed last time, seen and right.
+    var tiers = [[], [], []], cls = [[], [], []]
+    pool.forEach(function (q) { (ctx.style === 'class' && q.style === 'class' ? cls : tiers)[tier(ctx, q)].push(q) })
+    // A class-style test takes the questions written in the class format first (unseen, then missed, then the ones
+    // seen longest ago), and other questions only when none of those are left.
+    var order = ctx.style === 'class' ? cls.concat(tiers) : tiers
+    var hasClass = cls[0].length + cls[1].length + cls[2].length > 0
     var useGen = false
     if (gl.length && !opts.noGen && ctx.style !== 'trap') {
       if (opts.onlyGen || !pool.length) useGen = true
       else if (opts.preferGen) useGen = r() < 0.75
+      else if (hasClass) useGen = r() < ctx.genShare
       else if (!tiers[0].length) useGen = r() < 0.6
       else useGen = r() < ctx.genShare
     }
     if (useGen) { var d = (freshGen.length ? freshGen : gl)[Math.floor(r() * (freshGen.length ? freshGen.length : gl.length))]; return { items: [genItem(ctx, d)] } }
     if (opts.onlyGen) return null
-    for (var t = 0; t < 3; t++) {
-      if (!tiers[t].length) continue
-      var list = tiers[t]
-      if (t > 0) { // seen before: prefer the ones seen longest ago
-        list = list.slice().sort(function (a, b) { return (ctx.state.seen[a.id].last || 0) - (ctx.state.seen[b.id].last || 0) }).slice(0, Math.max(t === 1 ? 1 : 2, Math.ceil(list.length / 2)))
+    for (var t = 0; t < order.length; t++) {
+      if (!order[t].length) continue
+      var list = order[t], tt = t % 3
+      if (tt > 0) { // seen before: prefer the ones seen longest ago
+        list = list.slice().sort(function (a, b) { return (ctx.state.seen[a.id].last || 0) - (ctx.state.seen[b.id].last || 0) }).slice(0, Math.max(tt === 1 ? 1 : 2, Math.ceil(list.length / 2)))
       }
-      // A class-style test strongly prefers the questions written in the teacher's format.
-      var q = weighted(list, function (x) { return (ctx.diff[x.difficulty] || 1) * (ctx.style === 'class' ? (x.style === 'class' ? 6 : 1) : 1) }, r)
-      if (q.set) return { set: q.set, items: B.setQs[q.set].filter(function (id) { return !ctx.used[id] }).map(function (id) { return bankItem(ctx, B.q[id]) }) }
+      var q = weighted(list, function (x) { return ctx.diff[x.difficulty] || 1 }, r)
+      if (q.set) return { set: q.set, items: setMembers(ctx, q.set).map(function (id) { return bankItem(ctx, B.q[id]) }) }
       return { items: [bankItem(ctx, q)] }
     }
     if (!opts.conv && !opts.noAlso) { // nothing left under this topic: a question from another topic that also exercises it
-      var alt = (B.also[topic] || []).filter(function (q) { return !ctx.used[q.id] && !q.set && (!ctx.units || ctx.units.indexOf(q.unit) >= 0) })
+      var alt = (B.also[topic] || []).filter(function (q) { return !ctx.used[q.id] && !q.set && styleOk(ctx.style, q) && (!ctx.units || ctx.units.indexOf(q.unit) >= 0) })
       if (alt.length) return { items: [bankItem(ctx, alt[Math.floor(r() * alt.length)])] }
     }
     return null
@@ -137,8 +143,8 @@
   function quotas(config, state, r) {
     var allowed = B.topics.filter(function (t) { return config.units.indexOf(t.unit) >= 0 && (!config.topics || config.topics.indexOf(t.id) >= 0) })
     var stats = {}, q = {}, n = config.nMcq
+    if (!allowed.length || !(n > 0)) return q
     topicStats(state).forEach(function (s) { stats[s.id] = s })
-    if (!allowed.length) return q
     function score(t) { return need(stats[t.id]) + (HIGH_YIELD.indexOf(t.id) >= 0 ? 0.15 : 0) + r() * 0.25 }
     if (n >= allowed.length) {
       allowed.forEach(function (t) { q[t.id] = 1 })
@@ -147,14 +153,15 @@
       for (var i = 0; extra > 0; i++, extra--) q[order[i % order.length].id]++
       return q
     }
-    // Fewer questions than topics: share them among the units by size, then take the neediest topics of each unit.
+    // Fewer questions than topics: share them among the units by size (every unit gets one when there are enough
+    // questions to go round), then take the neediest topics of each unit.
     var byUnit = {}
     allowed.forEach(function (t) { (byUnit[t.unit] = byUnit[t.unit] || []).push(t) })
-    var us = Object.keys(byUnit), share = {}, given = 0
-    us.forEach(function (u) { share[u] = Math.max(1, Math.floor(n * byUnit[u].length / allowed.length)); given += share[u] })
+    var us = Object.keys(byUnit), share = {}, given = 0, least = n >= us.length ? 1 : 0
+    us.forEach(function (u) { share[u] = Math.max(least, Math.floor(n * byUnit[u].length / allowed.length)); given += share[u] })
     var rest = us.slice().sort(function (a, b) { return (n * byUnit[b].length / allowed.length) % 1 - (n * byUnit[a].length / allowed.length) % 1 })
     for (var k = 0; given < n; k++, given++) share[rest[k % rest.length]]++
-    for (k = 0; given > n; k++) { var u = rest[rest.length - 1 - (k % rest.length)]; if (share[u] > 1) { share[u]--; given-- } if (k > 50) break }
+    for (k = 0; given > n; k++) { var u = rest[rest.length - 1 - (k % rest.length)]; if (share[u] > least) { share[u]--; given-- } if (k > 50) break }
     us.forEach(function (u2) {
       var list = byUnit[u2].slice().sort(function (a, b) { return score(b) - score(a) })
       for (var j = 0; j < share[u2]; j++) { var t = list[j % list.length]; q[t.id] = (q[t.id] || 0) + 1 }
@@ -197,35 +204,83 @@
     }
   }
 
-  /** Free-response questions for an exam: the ones closest to the wanted topics and least practised first, with a
-      different AP question type each time (a full final gets one of each of the four types). */
+  /** The free-response questions a test may use, after the style filter ('ap' leaves out the class-format ones):
+      strict = every topic inside the chosen units, loose = touches the chosen units and also another one. */
+  function frqTiers(config) {
+    var units = config.frqUnits || config.units || UNITS, style = config.style || 'mixed'
+    function inUnits(u) { return units.indexOf(u) >= 0 }
+    var ok = B.frqList.filter(function (f) { return style !== 'ap' || f.style !== 'class' })
+    return { strict: ok.filter(function (f) { return frqUnits(f).every(inUnits) }), loose: ok.filter(function (f) { var us = frqUnits(f); return !us.every(inUnits) && us.some(inUnits) }) }
+  }
+  /** Every free-response question a test with this config can draw (config: units or frqUnits, style). The builder
+      offers at most this many, so it never promises more than buildExam delivers. */
+  function frqPool(config) { var t = frqTiers(config || {}); return t.strict.concat(t.loose) }
+  /** The distinct AP free-response types in a list (default: the whole bank). Class-format questions are not one. */
+  function apTypes(list) { return uniq((list || B.frqList).filter(function (f) { return f.style !== 'class' }).map(function (f) { return f.type })) }
+
+  /** Free-response questions for an exam. Rules, in order:
+      - Inside the chosen units first; FRQs that also touch another unit only top up a short pool.
+      - Four or more (a full final) without style 'class': exactly one of each AP type, least practised first.
+      - Style 'class': the class-format questions first; others only when none are left.
+      - Otherwise the ones closest to the wanted topics and least practised, a different AP type each time. */
   function pickFrqs(config, state, r) {
-    var n = (config.long || 0) + (config.short || 0), out = []
+    var n = (config.long || 0) + (config.short || 0), out = [], types = {}
     if (!n) return out
+    var want = config.frqTopics || config.topics || null, style = config.style || 'mixed', ft = frqTiers(config)
     function seenN(f) { var s = state.frqSeen[f.id]; return s ? s.n : 0 }
-    var units = config.frqUnits || config.units || UNITS, want = config.frqTopics || null, style = config.style || 'mixed'
-    var pool = B.frqList.filter(function (f) { return frqUnits(f).every(function (u) { return units.indexOf(u) >= 0 }) })
-    if (!pool.length) pool = B.frqList.filter(function (f) { return frqUnits(f).some(function (u) { return units.indexOf(u) >= 0 }) })
-    if (style === 'ap') pool = pool.filter(function (f) { return f.style !== 'class' })
-    var types = {}
-    while (out.length < n) {
-      var left = pool.filter(function (f) { return out.indexOf(f.id) < 0 })
-      if (!left.length) break
-      var best = shuffle(left, r).sort(function (x, y) {
-        function key(f) {
-          var k = 0
-          if (want) k -= 3 * f.topics.filter(function (t) { return want.indexOf(t) >= 0 }).length
-          if (style === 'class') k += f.style === 'class' ? -4 : 0
-          else if (n >= 3 && f.style === 'class') k += 2 // a full final uses the four AP question types first
-          if (types[f.type]) k += 3
-          return k + seenN(f)
+    function hits(f) { return want ? f.topics.filter(function (t) { return want.indexOf(t) >= 0 }).length : 0 }
+    function isClass(f) { return f.style === 'class' }
+    function notClass(f) { return !isClass(f) }
+    function fresh(f) { return out.indexOf(f.id) < 0 }
+    function take(f) { out.push(f.id); types[f.type] = 1 }
+    // The pools, in the order they are drawn from.
+    var groups = style === 'class' ? [ft.strict.filter(isClass), ft.strict.filter(notClass), ft.loose.filter(isClass), ft.loose.filter(notClass)] : [ft.strict, ft.loose]
+    var gi
+    if (n >= 4 && style !== 'class') {
+      apTypes().forEach(function (tp) {
+        for (gi = 0; gi < groups.length; gi++) {
+          var c = groups[gi].filter(function (f) { return f.type === tp && notClass(f) && fresh(f) })
+          if (c.length) { take(shuffle(c, r).sort(function (x, y) { return seenN(x) - seenN(y) || hits(y) - hits(x) })[0]); return }
         }
-        return key(x) - key(y)
-      })[0]
-      out.push(best.id); types[best.type] = 1
+      })
+    }
+    function key(f) { return -3 * hits(f) + (types[f.type] ? 3 : 0) + (n >= 3 && isClass(f) ? 2 : 0) + seenN(f) }
+    for (gi = 0; gi < groups.length && out.length < n; gi++) {
+      while (out.length < n) {
+        var left = groups[gi].filter(fresh)
+        if (!left.length) break
+        take(shuffle(left, r).sort(function (x, y) { return key(x) - key(y) })[0])
+      }
     }
     var order = B.frqList.map(function (f) { return f.id })
     return out.sort(function (x, y) { return order.indexOf(x) - order.indexOf(y) })
+  }
+  /** How many multiple-choice questions a test with this config can hold (config: units, topics, style): the bank
+      questions that fit, or Infinity when generated questions can fill any gap. */
+  function mcqPool(config) {
+    config = config || {}
+    var units = config.units || UNITS, style = config.style || 'mixed', ids = {}, n = 0, gen = false
+    B.topics.forEach(function (t) {
+      if (units.indexOf(t.unit) < 0 || (config.topics && config.topics.indexOf(t.id) < 0)) return
+      if (style !== 'trap' && gens(t.id).length) gen = true
+      B.byTopic[t.id].forEach(function (q) { if (styleOk(style, q)) ids[q.id] = 1 })
+      B.also[t.id].forEach(function (q) { if (!q.set && units.indexOf(q.unit) >= 0 && styleOk(style, q)) ids[q.id] = 1 })
+    })
+    for (var k in ids) n++
+    return gen ? Infinity : n
+  }
+  /** Puts the questions of a stimulus set next to each other (where the first of them stands), so they keep their
+      shared stimulus and the "Questions x–y refer to" label. */
+  function groupSets(ids) {
+    var out = [], done = {}
+    ids.forEach(function (id) {
+      var q = B.q[id]
+      if (!q || !q.set || !B.setQs[q.set]) { out.push(id); return }
+      if (done[q.set]) return
+      done[q.set] = 1
+      B.setQs[q.set].forEach(function (m) { if (ids.indexOf(m) >= 0) out.push(m) })
+    })
+    return out
   }
 
   /** Builds an exam. config: { kind, title, units, topics?, nMcq, long, short, difficulty, order, mode, timed, focus?, ids?, trapDrill?, classUnits?, style? } */
@@ -233,9 +288,15 @@
     var r = rng(seed === undefined ? Date.now() : seed), ctx = makeCtx(state, config, r), quota
     config = Object.assign({ units: UNITS.slice(), difficulty: 'standard', order: 'mixed', mode: 'exam', timed: true, long: 0, short: 0 }, config)
     if (config.ids) { // retry: these exact questions, with choices re-shuffled
+      var retryItem = function (q) { var it = bankItem(ctx, q); if (!q.ordered) it.perm = shuffle(range(q.choices.length), r); return it }
+      var setDone = {}
       config.ids.forEach(function (id) {
         var q = B.q[id]
-        if (q) { var it = bankItem(ctx, q); if (!q.ordered) it.perm = shuffle(range(q.choices.length), r); addBlock(ctx, { items: [it] }) }
+        if (q && q.set && B.sets[q.set]) { // questions that share a stimulus come back together, with it
+          if (setDone[q.set]) return
+          setDone[q.set] = 1
+          addBlock(ctx, { set: q.set, items: B.setQs[q.set].filter(function (m) { return config.ids.indexOf(m) >= 0 }).map(function (m) { return retryItem(B.q[m]) }) })
+        } else if (q) addBlock(ctx, { items: [retryItem(q)] })
         else if (/^g\./.test(id) && g.Gen) { var def = g.Gen.get(id.split('.')[1]); if (def) addBlock(ctx, { items: [genItem(ctx, def)] }) } // a generated question comes back with new numbers
       })
       ctx.n = ctx.count
@@ -256,14 +317,11 @@
       ctx.n = config.nMcq = Object.keys(quota).reduce(function (t, key) { return t + quota[key] }, 0)
       ctx.genShare = 0.35
       fillTopics(ctx, quota, { conv: false })
-    } else if (config.style === 'class') {
-      // A class-style test stays inside the chosen unit(s), the way a quiz from class does.
-      quota = quotas(Object.assign({}, config, { topics: null }), state, r)
-      fillTopics(ctx, quota, config)
-    } else {
+    } else if (config.nMcq > 0) {
+      // Inside the chosen units and topics. A class-style test orders its picks by format (see pickBlock).
       quota = quotas(config, state, r)
       fillTopics(ctx, quota, config)
-    }
+    } // nMcq 0: a free-response-only test, with no multiple-choice questions at all
     var blocks = ctx.blocks
     if (config.order === 'unit') blocks = blocks.slice().sort(function (a, b) { return a.items[0].unit - b.items[0].unit || parseFloat(a.items[0].topic.split('.')[1]) - parseFloat(b.items[0].topic.split('.')[1]) })
     else if (!config.ids) blocks = shuffle(blocks, r)
@@ -367,7 +425,7 @@
       var fr = res.frq.per[id], s = state.frqSeen[id] || (state.frqSeen[id] = { n: 1 })
       if (!fr.scored || session.frqFolded[id]) return
       session.frqFolded[id] = true
-      s.pts = fr.pts; s.max = fr.max
+      s.pts = fr.pts; s.max = fr.max; s.att = session.id
       Object.keys(fr.parts).forEach(function (label) {
         var p = fr.parts[label], ts = state.topics[p.topic] || (state.topics[p.topic] = { a: 0, c: 0, recent: [] })
         ts.fa = (ts.fa || 0) + p.max; ts.fc = (ts.fc || 0) + p.pts
@@ -425,7 +483,7 @@
     }
     var missedIds = Object.keys(state.seen).filter(function (id) { return state.seen[id].lastOk === false && (B.q[id] || /^g\./.test(id)) })
     if (missedIds.length >= 3) out.push({ key: 'retry', title: 'Second chance', detail: missedIds.length + ' questions you missed', why: 'The questions you got wrong, with the choices in a new order (and new numbers where the question is generated). Getting them right now is what makes the fix stick.',
-      config: { kind: 'retry', title: 'Second chance', ids: shuffle(missedIds, rng(missedIds.length * 31 + (state.seq || 1))).slice(0, 20), mode: 'study', timed: false } })
+      config: { kind: 'retry', title: 'Second chance', ids: groupSets(shuffle(missedIds, rng(missedIds.length * 31 + (state.seq || 1))).slice(0, 20)), mode: 'study', timed: false } })
     if (an.untried.length && an.untried.length < B.topics.length) {
       var un = an.untried.slice(0, 12), fq = {}
       un.forEach(function (s) { fq[s.id] = 1 })
@@ -438,6 +496,6 @@
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i }) }
   function sum(list) { return list.reduce(function (t, s) { return t + s.priority }, 0) }
 
-  g.Engine = { init: init, bank: function () { return B }, PRESETS: PRESETS, SKILLS: SKILLS, UNITS: UNITS, MIN_PER_MCQ: MIN_PER_MCQ, MIN_PER_FRQ: MIN_PER_FRQ, emptyState: emptyState, buildExam: buildExam, question: question, keyPos: keyPos, isMulti: isMulti, isRight: isRight, isBlank: isBlank, score: score, record: record, foldFrq: foldFrq, need: need, level: level, weighted: weighted,
+  g.Engine = { init: init, bank: function () { return B }, PRESETS: PRESETS, SKILLS: SKILLS, UNITS: UNITS, MIN_PER_MCQ: MIN_PER_MCQ, MIN_PER_FRQ: MIN_PER_FRQ, emptyState: emptyState, buildExam: buildExam, frqPool: frqPool, apTypes: apTypes, mcqPool: mcqPool, groupSets: groupSets, question: question, keyPos: keyPos, isMulti: isMulti, isRight: isRight, isBlank: isBlank, score: score, record: record, foldFrq: foldFrq, need: need, level: level, weighted: weighted,
     analyze: analyze, recommend: recommend, topicStats: topicStats, mastery: mastery, apBand: apBand, rng: rng, shuffle: shuffle }
 })(typeof window !== 'undefined' ? window : globalThis)

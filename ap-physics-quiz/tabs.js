@@ -256,8 +256,8 @@ const STUDY=`
 <section class="card guide">
 <h2>Unit 2: Force and translational dynamics</h2>
 <h3>2.1 Systems and center of mass</h3>
-<ul><li><span class="eq">x_cm = (m₁x₁ + m₂x₂ + …) / (m₁ + m₂ + …)</span>. It lies closer to the larger mass.</li>
-<li>Only external forces change the motion of the center of mass: <span class="eq">a_cm = F_net,external / m_total</span>. Internal forces cancel in pairs.</li></ul>
+<ul><li><span class="eq">x<sub>cm</sub> = (m₁x₁ + m₂x₂ + …) / (m₁ + m₂ + …)</span>. It lies closer to the larger mass.</li>
+<li>Only external forces change the motion of the center of mass: <span class="eq">a<sub>cm</sub> = F<sub>net,external</sub> / m<sub>total</sub></span>. Internal forces cancel in pairs.</li></ul>
 <h3>2.2 Forces and free-body diagrams</h3>
 <ul><li>Every force needs an object that exerts it: gravity, normal, tension, friction, spring, or a named push or pull.</li>
 <li>Draw the object as a dot. Arrows start on the dot and point away. Draw whole forces, not components, and make the relative lengths sensible.</li>
@@ -269,30 +269,29 @@ const STUDY=`
 <h3>2.4 Newton’s first law</h3>
 <ul><li>Zero net force means constant velocity, which includes rest. Motion does not need a force. A change in motion does.</li></ul>
 <h3>2.5 Newton’s second law</h3>
-<ul><li><span class="eq">a = F_net / m</span>, in the direction of the net force. Choose axes along the acceleration.</li>
+<ul><li><span class="eq">a = F<sub>net</sub> / m</span>, in the direction of the net force. Choose axes along the acceleration.</li>
 <li>For connected objects, treat them as one system to find the acceleration, then isolate one object to find the tension or contact force.</li>
 <li>Scale reading is the normal force. It is above ${v('mg')} when the acceleration is upward and below ${v('mg')} when it is downward, whichever way the elevator moves.</li>
 <li>On an incline: ${v('mg')} sin ${v('θ')} along the surface, ${v('mg')} cos ${v('θ')} perpendicular to it.</li></ul>
 <h3>2.6 Gravitational force</h3>
-<ul><li><span class="eq">F_g = G m₁m₂ / r²</span> and <span class="eq">g = GM / r²</span>, with ${v('r')} measured from center to center.</li>
+<ul><li><span class="eq">F<sub>g</sub> = G m₁m₂ / r²</span> and <span class="eq">g = GM / r²</span>, with ${v('r')} measured from center to center.</li>
 <li>Astronauts in orbit are not beyond gravity. They are in free fall, so nothing pushes on them.</li>
 <li>Inertial mass (resistance to acceleration) and gravitational mass (strength of the gravitational pull) are equal.</li></ul>
 <h3>2.7 Kinetic and static friction</h3>
-<ul><li>Static friction adjusts to whatever is needed, up to a maximum: <span class="eq">f_s ≤ μ_s F_N</span>. Kinetic friction is <span class="eq">f_k = μ_k F_N</span>.</li>
+<ul><li>Static friction adjusts to whatever is needed, up to a maximum: <span class="eq">f<sub>s</sub> ≤ μ<sub>s</sub> F<sub>N</sub></span>. Kinetic friction is <span class="eq">f<sub>k</sub> = μ<sub>k</sub> F<sub>N</sub></span>.</li>
 <li>Friction opposes sliding, or the tendency to slide, between two surfaces. It can point in the direction of motion, as it does on a walking shoe or on a crate riding on a truck.</li>
 <li>Friction does not depend on contact area or sliding speed.</li>
 <li>A block stays on an incline when tan ${v('θ')} ≤ ${v('μ','s')}.</li></ul>
 <h3>2.8 Spring forces</h3>
 <ul><li>Hooke’s law: the spring force has magnitude <span class="eq">k|Δx|</span>, measured from the relaxed length, and points back toward the relaxed position.</li>
 <li>The slope of a force–stretch graph is the spring constant.</li>
-<li>Springs side by side (parallel) add: <span class="eq">k_eq = k₁ + k₂</span>. Springs end to end (series) are softer: <span class="eq">1/k_eq = 1/k₁ + 1/k₂</span>. Half a spring has twice the spring constant.</li></ul>
+<li>Springs side by side (parallel) add: <span class="eq">k<sub>eq</sub> = k₁ + k₂</span>. Springs end to end (series) are softer: <span class="eq">1/k<sub>eq</sub> = 1/k₁ + 1/k₂</span>. Half a spring has twice the spring constant.</li></ul>
 <h3>2.9 Circular motion and orbits</h3>
-<ul><li>Centripetal acceleration is <span class="eq">a_c = v² / r</span>, toward the center. The net force toward the center is <span class="eq">mv² / r</span>, and real forces supply it.</li>
+<ul><li>Centripetal acceleration is <span class="eq">a<sub>c</sub> = v² / r</span>, toward the center. The net force toward the center is <span class="eq">mv² / r</span>, and real forces supply it.</li>
 <li>Speed around a circle: <span class="eq">v = 2πr / T</span>.</li>
 <li>Vertical circle, bottom: tension or normal force minus ${v('mg')} equals ${v('mv')}²/${v('r')}. Top of the inside of a loop: normal force plus ${v('mg')} equals ${v('mv')}²/${v('r')}. The minimum speed at the top is √(${v('gr')}).</li>
 <li>Top of a hill: ${v('mg')} minus the normal force equals ${v('mv')}²/${v('r')}.</li>
 <li>Flat curve: static friction is the centripetal force, so the top speed is √(${v('μ','s')}${v('gr')}), whatever the mass.</li>
-<li>If the speed is changing, the net force also has a component along the path.</li>
 <li>Orbits: <span class="eq">v = √(GM / r)</span> and <span class="eq">T² = 4π²r³ / (GM)</span>. Neither depends on the satellite’s mass.</li>
 <li>Banked curves are part of this topic in the official course outline. They are left out here because your class has not covered them.</li></ul>
 <div class="trapbox"><b>Unit 2 traps.</b> Static friction equals ${v('μ','s')}${v('F','N')} only at the point of slipping. The tension in a string is not the hanging weight when the system accelerates. A normal force and a weight are never a third-law pair. At the top of a loop at minimum speed the net force is ${v('mg')}, not zero. A height of ${v('R')} above the surface is a distance of 2${v('R')} from the center. A spring scale between two equal weights reads one weight.</div>
@@ -430,7 +429,7 @@ const STUDY=`
     else { A.cur = t ? adQuestion(A, t) : null; if (!A.cur) A.end = true }
     A.perm = A.cur ? permFor(qOf(A.cur)) : null
   }
-  function item(A) { var q = qOf(A.cur); return { id: q.id, topic: q.topic, unit: q.unit, perm: A.perm && A.perm.length === q.choices.length ? A.perm : permFor(q) } }
+  function item(A) { var q = qOf(A.cur); return { id: q.id, topic: q.topic, unit: q.unit, set: q.set, perm: A.perm && A.perm.length === q.choices.length ? A.perm : permFor(q) } }
   /** Folds one adaptive answer into the shared record, the same way a test question counts. */
   function recordOne(q, ok) {
     var st = S().state, day = Math.floor(Date.now() / 86400000), s = st.seen[q.id] || (st.seen[q.id] = { n: 0, c: 0 })
@@ -573,7 +572,8 @@ const STUDY=`
     t.req.forEach(function (r) {
       var f = forces[r.k], nm = FORCES[r.k].n
       if (!f) { ok = false; out.push([0, 'Missing: ' + nm.toLowerCase() + '.']) }
-      else if (diff(f.a, r.a) > 15) { ok = false; out.push([0, nm + ' is on the diagram but points the wrong way.']) }
+      else if (diff(f.a, r.a) === 15) { ok = false; out.push([0, nm + ' is close, but its direction is one step off. Check the angle relative to the surface or the vertical.']) }
+      else if (diff(f.a, r.a) !== 0) { ok = false; out.push([0, nm + ' is on the diagram but points the wrong way.']) }
       else out.push([1, nm + ': direction correct.'])
     })
     Object.keys(forces).forEach(function (k) {
@@ -606,7 +606,7 @@ const STUDY=`
       h('div', { class: 'fbd-area' }, h('div', null, canvas),
         h('div', { class: 'stack', style: { gap: '12px', 'min-width': 0 } },
           h('div', null, h('div', { class: 'fine', style: { 'margin-bottom': '6px' }, text: '1. Pick a force' }), chips),
-          h('div', null, h('div', { class: 'fine', style: { 'margin-bottom': '4px' }, text: '2. Drag on the diagram, or type an angle (0° is right, 90° is up) and a length' }), rows),
+          h('div', null, h('div', { class: 'fine', style: { 'margin-bottom': '4px' }, text: '2. Drag from the dot on the diagram, or type an angle (0° is right, 90° is up) and a length. With the keyboard, pressing a force adds it at 0°; then type its angle.' }), rows),
           h('div', { class: 'row' },
             UI.btn('Check diagram', { kind: 'primary', icon: 'check', onclick: function () { st.res = checkFbd(t, st.forces); save(); drawFb(); drawTasks() } }),
             UI.btn('Clear', { onclick: function () { st.forces = {}; st.res = null; st.shown = false; active = null; save(); drawAll() } }),
@@ -624,7 +624,11 @@ const STUDY=`
     function drawChips() {
       UI.clear(chips)
       Object.keys(FORCES).forEach(function (k) {
-        chips.appendChild(h('button', { type: 'button', class: (k === active ? 'act ' : '') + (st.forces[k] ? 'placed' : ''), 'aria-pressed': k === active ? 'true' : 'false', text: FORCES[k].n, onclick: function () { active = active === k ? null : k; drawChips(); drawCanvas() } }))
+        chips.appendChild(h('button', { type: 'button', 'data-k': k, class: (k === active ? 'act ' : '') + (st.forces[k] ? 'placed' : ''), 'aria-pressed': k === active ? 'true' : 'false', text: FORCES[k].n, onclick: function (ev) {
+          // a keyboard press (no pointer, so detail is 0) adds the force at once, so its angle and length can be typed
+          if (ev && ev.detail === 0 && !st.forces[k]) { active = k; st.forces[k] = { a: 0, l: 60 }; st.res = null; save(); drawAll(); focusIn('#ang-' + k); return }
+          active = active === k ? null : k; drawChips(); drawCanvas(); focusIn('.fchips button[data-k="' + k + '"]')
+        } }))
       })
     }
     function drawCanvas() {
@@ -652,6 +656,7 @@ const STUDY=`
       fb.innerHTML = s
     }
     function drawAll() { drawChips(); drawCanvas(); drawRows(); drawFb(); drawTasks() }
+    function focusIn(sel) { var e = sheet.querySelector(sel); if (e) e.focus() }
     function upd(e) {
       var r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 300 - 150, y = (e.clientY - r.top) / r.height * 300 - 150
       var a = Math.round(Math.atan2(-y, x) * 180 / Math.PI / 15) * 15
@@ -690,7 +695,7 @@ const STUDY=`
       UI.btn('Start', { kind: 'primary', iconEnd: 'right', onclick: function () { App.start({ kind: 'frq', title: 'Free-response section', tab: 'frq', ids: [], long: 4, nMcq: 0, mode: 'exam', timed: true, style: 'ap' }) } })))
     var grid = h('div', { class: 'grid grid-cards', style: { 'margin-top': '16px' } })
     b.frqList.forEach(function (f, i) {
-      var seen = st.frqSeen[f.id], draft = st.frqDrafts[f.id]
+      var seen = st.frqSeen[f.id], draft = st.frqDrafts[f.id] || (st.numDrafts && st.numDrafts[f.id]) || f.parts.some(function (p) { return (p.pads || []).some(function (pd) { var k = st.padDrafts[pd.id]; return k && k.length }) })
       grid.appendChild(h('article', { class: 'card frq-card' },
         h('p', { class: 'fine', style: { margin: 0, 'font-weight': 600 }, text: 'Question ' + (i + 1) + ' · ' + f.type }),
         h('h3', { text: f.title }),
@@ -716,8 +721,8 @@ const STUDY=`
     page.appendChild(hd.el)
     var toc = h('nav', { class: 'row toc', 'aria-label': 'On this page' },
       h('a', { class: 'btn btn-sm', href: '#study', onclick: function (e) { e.preventDefault(); var t = document.getElementById('guide-top'); if (t) t.scrollIntoView({ block: 'start' }) }, text: 'How to use this site' }),
-      h('a', { class: 'btn btn-sm', href: '#unit-1', text: 'Unit 1 review cards' }),
-      h('a', { class: 'btn btn-sm', href: '#unit-2', text: 'Unit 2 review cards' }))
+      h('a', { class: 'btn btn-sm', href: '#unit-1', onclick: function (e) { var t = document.getElementById('unit-sec-1'); if (!t) return; e.preventDefault(); t.scrollIntoView({ block: 'start' }) }, text: 'Unit 1 review cards' }),
+      h('a', { class: 'btn btn-sm', href: '#unit-2', onclick: function (e) { var t = document.getElementById('unit-sec-2'); if (!t) return; e.preventDefault(); t.scrollIntoView({ block: 'start' }) }, text: 'Unit 2 review cards' }))
     page.appendChild(toc)
     var guide = html('guide-wrap', STUDY)
     guide.id = 'guide-top'

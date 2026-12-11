@@ -5,12 +5,24 @@
    - Nothing is written before the first read has answered, so an empty or slow read cannot overwrite real progress.
    - The database is trusted only when every read answered for certain. A timeout, an error, or "nothing found" that
      came from a cache puts this visit in local mode; what it saves locally is merged in on the next visit.
-   - In database mode a local copy exists only for a write that failed. It is merged on the next open and then removed. */
+   - In database mode this browser keeps a copy of the newest value of a document (key "sync.<name>") while a write of
+     it is queued, in flight, hung or failed, so closing the tab cannot lose it. The copy goes once the newest value is
+     confirmed written. The copy also records which stored version it was built on (base) and the versions this
+     browser sent but never heard back about (sent). On the next open, a copy whose stored version is still base or one
+     of sent is newer than what is stored and wins outright; otherwise another device saved since, and the copy is
+     only merged in (merge gets { stale: true }). A copy saved in local mode (key "<name>") has no such record and is
+     merged with { stale: null }.
+   - Copies of other documents (past attempts) that are left over are sent on, or dropped if another device changed
+     the stored document since, shortly after a database open.
+   - One write at a time per document; a newer value waits and replaces any older one that is still waiting.
+   - A write that has not answered after HUNG_MS is reported through error()/onChange, and the copy stays. */
 (function (g) {
   'use strict'
-  var LS = 'ap1-final.'
+  var LS = 'ap1-final.', SYNC = 'sync.'
   var mode = 'loading' // loading | db | local | memory
   var col = null, pending = {}, writing = {}, timers = {}, listeners = [], lastError = null, mem = {}
+  var HUNG_MS = 10000
+  var known = {}, sent = {} // per document: the stored version last read or confirmed; versions sent, not yet confirmed
 
   function lsGet(k) { try { var v = g.localStorage.getItem(LS + k); return v ? JSON.parse(v) : null } catch (e) { return null } }
   function lsSet(k, v) { try { if (v === null) g.localStorage.removeItem(LS + k); else g.localStorage.setItem(LS + k, JSON.stringify(v)); return true } catch (e) { return false } }
@@ -19,6 +31,14 @@
   function withTimeout(p, ms) { return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error('timeout')) }, ms); Promise.resolve(p).then(function (v) { clearTimeout(t); res(v) }, function (e) { clearTimeout(t); rej(e) }) }) }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
   function parse(snap) { var d = snap.data(); return d && typeof d.json === 'string' ? JSON.parse(d.json) : null }
+  /** The stored version of a document: the time it was written, or 0 when it does not exist. */
+  function atOf(snap) { var d = snap.exists && snap.data(); return d ? (typeof d.at === 'number' ? d.at : 1) : 0 }
+  function lsKeys() { var out = []; try { for (var i = 0; i < g.localStorage.length; i++) { var k = g.localStorage.key(i); if (k && k.indexOf(LS) === 0) out.push(k.slice(LS.length)) } } catch (e) {} return out }
+  /** Database mode: keeps the newest value of a document on this device until the database confirms it. */
+  function keep(name, value) { return lsSet(SYNC + name, { v: value, base: known[name] || 0, sent: (sent[name] || []).slice(-5) }) }
+  /** Whether a kept copy was built on the stored version at (or sent it), so nothing newer came from elsewhere. */
+  function builtOn(k, at) { return at === (k.base || 0) || (Array.isArray(k.sent) && k.sent.indexOf(at) >= 0) }
+  function isKept(k) { return !!k && typeof k === 'object' && 'v' in k }
   /** A read is certain when the document was found, or when "not found" did not come from a cache. */
   function certain(snap) { return snap.exists || !(snap.metadata && snap.metadata.fromCache) }
   function getSure(ref, tries) {
@@ -29,15 +49,26 @@
     })
   }
 
-  /** Reads the named documents. opts.merge(name, stored, local) combines a stored value with a local one that was
-      never synced. Resolves { docs: {name: value|null}, mode, merged: [names] }. Never rejects. */
+  /** Reads the named documents. opts.merge(name, stored, local, info) combines a stored value with one that was never
+      synced; info.stale is false when nothing was saved elsewhere since that value was made (it should win), true
+      when another device saved since, and null when unknown. Resolves { docs: {name: value|null}, mode,
+      merged: [names] }. Never rejects. */
   function open(names, opts) {
     opts = opts || {}
-    var docs = {}, hasLs = lsOk(), local = {}
-    names.forEach(function (n) { local[n] = hasLs ? lsGet(n) : null })
+    var docs = {}, hasLs = lsOk(), local = {}, kept = {}
+    names.forEach(function (n) { local[n] = hasLs ? lsGet(n) : null; kept[n] = hasLs ? lsGet(SYNC + n) : null })
+    function combine(n, stored, loc, stale) {
+      if (opts.merge) return opts.merge(n, stored, loc, { stale: stale })
+      return stale === false ? loc : (stored === null ? loc : stored)
+    }
     function useLocal() {
       mode = hasLs ? 'local' : 'memory'
-      names.forEach(function (n) { docs[n] = local[n] })
+      names.forEach(function (n) {
+        var v = local[n], k = kept[n]
+        // a copy from a database visit that never reached it: use it too (it stays for the next database visit)
+        if (isKept(k) && k.v !== null) v = v === null ? k.v : combine(n, v, k.v, null)
+        docs[n] = v
+      })
       notify()
       return { docs: docs, mode: mode, merged: [] }
     }
@@ -55,31 +86,79 @@
       if (mode !== 'loading') return { docs: docs, mode: mode, merged: [] } // the timeout already answered
       var merged = []
       r.snaps.forEach(function (snap, i) {
-        var n = names[i], stored = snap.exists ? parse(snap) : null, loc = local[n]
-        if (loc !== null && loc !== undefined) { // left over from a visit that could not reach the database
-          docs[n] = opts.merge ? opts.merge(n, stored, loc) : (stored === null ? loc : stored)
-          merged.push(n)
-        } else docs[n] = stored
+        var n = names[i], v = snap.exists ? parse(snap) : null, at = atOf(snap), k = kept[n], loc = local[n], touched = false
+        known[n] = at
+        if (isKept(k)) { // left over from a database visit whose last write was never confirmed
+          var mine = builtOn(k, at)
+          if (Array.isArray(k.sent)) sent[n] = k.sent.slice(-5)
+          v = combine(n, v, k.v, !mine)
+          touched = true
+        }
+        if (loc !== null && loc !== undefined) { v = combine(n, v, loc, null); touched = true } // from a local-mode visit
+        docs[n] = v
+        if (touched) merged.push(n)
       })
       col = r.c
       mode = 'db'
-      merged.forEach(function (n) { save(n, docs[n]) }) // on success the local copy is removed
+      merged.forEach(function (n) {
+        save(n, docs[n]) // keeps a sync copy of the merged value until the database confirms it
+        lsSet(n, null)
+      })
+      names.forEach(function (n) { if (merged.indexOf(n) < 0 && kept[n] !== null) lsSet(SYNC + n, null) })
       notify()
+      setTimeout(function () { sweep(names) }, 1500)
       return { docs: docs, mode: mode, merged: merged }
     }).catch(function (e) { col = null; lastError = e; return mode === 'loading' ? useLocal() : { docs: docs, mode: mode, merged: [] } })
   }
 
+  /** Past attempts left on this device by an earlier visit: sends each on, or drops it if the stored copy changed
+      elsewhere since (a copy saved in local mode is sent only when nothing is stored under its name). */
+  function sweep(skip) {
+    if (mode !== 'db' || !col) return
+    lsKeys().forEach(function (key) {
+      var isSync = key.indexOf(SYNC) === 0, name = isSync ? key.slice(SYNC.length) : key
+      if (name.indexOf('att-') !== 0 || skip.indexOf(name) >= 0) return
+      withTimeout(getSure(col.doc(name), 1), 10000).then(function (snap) {
+        if (name in pending || writing[name] || name in mem) return // this visit has saved it since
+        var val = lsGet(key), at = atOf(snap)
+        if (val === null) return
+        if (isSync) {
+          if (!isKept(val) || !builtOn(val, at)) { lsSet(key, null); return }
+          known[name] = at
+          if (Array.isArray(val.sent)) sent[name] = val.sent.slice(-5)
+          save(name, val.v)
+        } else {
+          if (!snap.exists) { known[name] = 0; save(name, val) }
+          lsSet(key, null)
+        }
+      }).catch(function () {}) // left for a later visit
+    })
+  }
+
   // Documents are stored as one JSON string so that nested answer maps and arrays round-trip exactly.
   function flush(name) {
-    if (writing[name] || !(name in pending)) return
-    var value = pending[name]
-    delete pending[name]
-    if (mode === 'local') { if (!lsSet(name, value) && value !== null) { lastError = new Error('This browser could not save (storage is full or blocked).'); notify() } return }
+    if (!(name in pending)) return
+    var value
+    if (mode === 'local') { value = pending[name]; delete pending[name]; if (!lsSet(name, value) && value !== null) { lastError = new Error('This browser could not save (storage is full or blocked).'); notify() } return }
     if (mode !== 'db' || !col) return
+    if (writing[name]) { keep(name, pending[name]); return } // one write at a time; this value goes when the current one answers
+    value = pending[name]
+    delete pending[name]
     writing[name] = true
+    var at = value === null ? 0 : Math.max(Date.now(), (known[name] || 0) + 1)
+    sent[name] = (sent[name] || []).concat([at]).slice(-5)
+    keep(name, value) // kept on this device, with the version being sent, until the database confirms it
+    var hung = setTimeout(function () { lastError = new Error('Saving is taking longer than usual.'); notify() }, HUNG_MS)
     var p
-    try { p = value === null ? col.doc(name).delete() : col.doc(name).set({ json: JSON.stringify(value), at: Date.now() }) } catch (e) { p = Promise.reject(e) }
-    Promise.resolve(p).then(function () { lastError = null; lsSet(name, null) }, function (e) { lastError = e; lsSet(name, value); notify() }).then(function () {
+    try { p = value === null ? col.doc(name).delete() : col.doc(name).set({ json: JSON.stringify(value), at: at }) } catch (e) { p = Promise.reject(e) }
+    Promise.resolve(p).then(function () {
+      known[name] = at
+      sent[name] = []
+      if (name in pending) keep(name, pending[name]) // a newer value waits: its copy now builds on this version
+      else lsSet(SYNC + name, null) // the newest value is in the database
+      if (lastError) { lastError = null; notify() }
+    }, function (e) { lastError = e; notify() }).then(function () {
+      clearTimeout(hung)
       writing[name] = false
       if (name in pending) flush(name)
     })
@@ -89,6 +168,7 @@
     mem[name] = value
     if (mode === 'loading' || mode === 'memory') return
     pending[name] = value
+    if (mode === 'db' && writing[name]) keep(name, value) // a write is in flight: the newest value is kept here too
     clearTimeout(timers[name])
     if (delay) timers[name] = setTimeout(function () { flush(name) }, delay)
     else flush(name)
@@ -99,7 +179,13 @@
     if (name in mem && mem[name] !== null) return Promise.resolve(mem[name])
     if (mode === 'local') return Promise.resolve(lsGet(name))
     if (mode !== 'db' || !col) return Promise.resolve(null)
-    return withTimeout(col.doc(name).get(), 10000).then(function (snap) { return snap.exists ? parse(snap) : lsGet(name) }).catch(function () { return lsGet(name) })
+    function fallback() { var k = lsGet(SYNC + name); return isKept(k) ? k.v : lsGet(name) }
+    return withTimeout(col.doc(name).get(), 10000).then(function (snap) {
+      if (!snap.exists) return fallback()
+      var k = lsGet(SYNC + name)
+      if (isKept(k) && builtOn(k, atOf(snap)) && k.v !== null) return k.v // a newer value from this device is still unsent
+      return parse(snap)
+    }).catch(fallback)
   }
 
   g.Store = { open: open, save: save, read: read, flushAll: flushAll, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) } }

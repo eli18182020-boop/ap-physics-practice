@@ -598,6 +598,11 @@ svg.canvas { width: 100%; max-width: 300px; aspect-ratio: 1; border: 1px solid v
   .cells-head { display: none; }
 }
 @media (max-width: 1040px) { .top-nav { order: 3; flex: 1 1 100%; } }
+/* phones: show all six tabs as a 3 x 2 grid instead of a row that hides half of them */
+@media (max-width: 560px) {
+  .top-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; overflow: visible; }
+  .top-nav a { white-space: normal; text-align: center; padding: 6px 4px; font-size: .84rem; line-height: 1.2; display: flex; align-items: center; justify-content: center; min-height: 40px; }
+}
 h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 .frq-card .row { margin-top: auto; }
 .frq-card { display: flex; flex-direction: column; gap: 8px; }

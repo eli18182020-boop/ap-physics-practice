@@ -158,7 +158,7 @@
       if (c === '(') { i++; var v = expr(); if (peek() !== ')') fail('Missing )'); i++; return v }
       if (c === '-') { i++; return -power() }
       if (c === '+') { i++; return power() }
-      var f = /^(sqrt|ln|log|exp|abs|ans|pi)/.exec(s.slice(i))
+      var f = /^(asin|acos|atan|sin|cos|tan|sqrt|ln|log|exp|abs|ans|pi)/.exec(s.slice(i))
       if (f) {
         i += f[0].length
         if (f[0] === 'ans') return ans
@@ -168,7 +168,12 @@
         var a = expr()
         if (peek() !== ')') fail('Missing )')
         i++
-        return f[0] === 'sqrt' ? Math.sqrt(a) : f[0] === 'ln' ? Math.log(a) : f[0] === 'log' ? Math.log10(a) : f[0] === 'exp' ? Math.exp(a) : Math.abs(a)
+        var deg = Math.PI / 180, fn = f[0]
+        // angles in degrees, as in AP Physics 1 problems
+        if (fn === 'sin' || fn === 'cos' || fn === 'tan') { var r = fn === 'sin' ? Math.sin(a * deg) : fn === 'cos' ? Math.cos(a * deg) : Math.tan(a * deg); return Math.abs(r) < 1e-12 ? 0 : r }
+        if (fn === 'asin' || fn === 'acos') { if (a < -1 || a > 1) fail(fn + ' needs a value from −1 to 1'); return (fn === 'asin' ? Math.asin(a) : Math.acos(a)) / deg }
+        if (fn === 'atan') return Math.atan(a) / deg
+        return fn === 'sqrt' ? Math.sqrt(a) : fn === 'ln' ? Math.log(a) : fn === 'log' ? Math.log10(a) : fn === 'exp' ? Math.exp(a) : Math.abs(a)
       }
       return number()
     }
@@ -190,7 +195,7 @@
   }
   var calcState = { ans: 0, tape: [] }
   function openCalculator() {
-    var input = h('input', { class: 'calc-in', type: 'text', inputmode: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Expression', placeholder: 'e.g. 0.250*1000*0.385*(41.0-24.5)/1000', 'data-autofocus': true })
+    var input = h('input', { class: 'calc-in', type: 'text', inputmode: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Expression', placeholder: 'e.g. 20*cos(30) or sqrt(2*9.8*1.25)', 'data-autofocus': true })
     var tape = h('ol', { class: 'calc-tape', 'aria-live': 'polite' })
     function draw() { clear(tape); calcState.tape.slice(-6).forEach(function (t) { tape.appendChild(h('li', null, h('span', { class: 'calc-e', text: t.e }), h('span', { class: 'calc-v', text: t.v }))) }) }
     function run() {
@@ -201,13 +206,13 @@
     }
     function ins(t) { var st = input.selectionStart === null ? input.value.length : input.selectionStart, en = input.selectionEnd === null ? st : input.selectionEnd; input.value = input.value.slice(0, st) + t + input.value.slice(en); input.focus(); var p = st + t.length; try { input.setSelectionRange(p, p) } catch (e) {} }
     input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); run() } ev.stopPropagation() })
-    var keys = ['7', '8', '9', '÷', 'sqrt(', '4', '5', '6', '×', 'ln(', '1', '2', '3', '−', 'log(', '0', '.', 'e', '+', '^', '(', ')', 'Ans', 'C', '=']
+    var keys = ['sin(', 'cos(', 'tan(', 'sqrt(', '^', '7', '8', '9', '÷', '(', '4', '5', '6', '×', ')', '1', '2', '3', '−', 'Ans', '0', '.', 'e', '+', 'C', 'pi', 'asin(', 'acos(', 'atan(', '=']
     var pad = h('div', { class: 'calc-pad' }, keys.map(function (k) {
-      return h('button', { type: 'button', class: 'calc-k' + (k === '=' ? ' calc-eq' : ''), text: k === 'e' ? 'EE' : k, title: k === 'e' ? 'Times ten to the power: 6.022e23' : null,
+      return h('button', { type: 'button', class: 'calc-k' + (k === '=' ? ' calc-eq' : ''), text: k === 'e' ? 'EE' : k, title: k === 'e' ? 'Times ten to the power: 6.67e-11' : null,
         onclick: function () { if (k === '=') run(); else if (k === 'C') { input.value = ''; input.focus() } else ins(k === 'Ans' ? 'ans' : k) } })
     }))
     draw()
-    return dialog({ title: 'Calculator', side: true, body: h('div', { class: 'calc' }, tape, input, pad, h('p', { class: 'fine', text: 'Type or tap. EE enters a power of ten (6.022e23). Functions: sqrt, ln, log, exp. “Ans” is the last result.' })) })
+    return dialog({ title: 'Calculator', side: true, body: h('div', { class: 'calc' }, tape, input, pad, h('p', { class: 'fine', text: 'Type or tap. Angles are in degrees. EE enters a power of ten (6.67e-11). Functions: sin, cos, tan, asin, acos, atan, sqrt, ln, log, exp. “Ans” is the last result.' })) })
   }
 
   g.UI = { h: h, add: add, clear: clear, icon: icon, btn: btn, fmtTime: fmtTime, fmtMins: fmtMins, pct: pct, fmtDate: fmtDate, toast: toast, dialog: dialog, confirm: confirmDlg, layerOpen: layerOpen,

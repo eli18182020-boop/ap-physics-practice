@@ -15,7 +15,7 @@ Tabs: Multiple choice (exam or study mode; full practice final, half-length exam
 | `ref.js` | the equation sheet |
 | `gen.js`, `gen-u*.js` | framework and generators for fresh-number questions (`docs/GEN_GUIDE.md`) |
 | `engine.js` | test building, scoring, analysis and follow-up quizzes (no page code) |
-| `store.js` | saving progress: artifact storage, or `localStorage` as a fallback |
+| `store.js` | saving progress: artifact storage (a copy stays on the device until each save is confirmed, and a newer save from another device wins), or `localStorage` as a fallback |
 | `ui.js` | buttons, dialogs, toasts, icons, calculator and equation sheet dialogs |
 | `app.js` | start-up, routing, the Multiple choice tab, test builder, Results tab, carry-over of old progress |
 | `exam.js` | the exam player (multiple choice and free response) |
@@ -43,6 +43,7 @@ The data is loaded with `fetch`, so opening `index.html` as a file does not work
 ```sh
 node tools/test-engine.js            # test building, unit filters, class tests, scoring, follow-ups
 node tools/test-gen.js               # every generator: structure, text, determinism, variety (add an id prefix to filter)
+node tools/test-store.js             # saving: confirmed writes, tabs closed mid-save, two devices (about 15 s)
 # with the local server running (Playwright and Chromium installed):
 node tools/browser-smoke.js          # every tab loads with the right heading and no console errors
 node tools/browser-test-flow.js      # a full class-style test in study mode, through free response and the review

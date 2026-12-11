@@ -1,0 +1,815 @@
+/* Unit 2 generators, part A (ids u2-a-…): systems and center of mass, normal forces and rope tensions in free-body
+   diagrams, Newton's third law (contact forces, push-offs), Newton's first law (v–t graphs, coasting once a force
+   stops) and Newton's second law (pulley systems, elevators and apparent weight). */
+(function (g) {
+  'use strict'
+  var Gen = g.Gen
+
+  var MS2 = 'm/s<sup>2</sup>'
+  function gOf(h) { return h.chance(0.5) ? 9.8 : 10 }
+  function gStr(gv) { return gv === 10 ? '10' : '9.8' }
+  function useG(h, gv) { return 'Use ' + h.v('g') + ' = ' + gStr(gv) + ' ' + MS2 + '.' }
+  function deg(h, a) { return h.fix(a, 0) + '°' }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1) }
+  function rad(d) { return d * Math.PI / 180 }
+  /** 'a' or 'an' before a number written as text ("an 8.0 kg", "an 11 kg", "a 180 g"). */
+  function art(txt) { var ip = String(txt).replace(/<[^>]+>/g, '').split(/[.\s]/)[0]; return /^8/.test(ip) || ((ip.length === 2 || ip.length === 5) && /^1[18]/.test(ip)) ? 'an' : 'a' }
+  function Art(txt) { return cap(art(txt)) }
+  /** Drops numeric distractors closer than tol to the right value or to a distractor already kept, so no two choices
+      differ only by rounding (a student who rounds an intermediate step must not land on a wrong choice). */
+  function apart(list, cv, tol) {
+    var kept = []
+    list.forEach(function (w) {
+      if (typeof w.v !== 'number') { kept.push(w); return }
+      if (Math.abs(w.v - cv) < tol) return
+      if (kept.some(function (k) { return typeof k.v === 'number' && Math.abs(k.v - w.v) < tol })) return
+      kept.push(w)
+    })
+    return kept
+  }
+  /** A weight m·g written exactly (m is a whole number of kilograms, so 9.8 m gives at most one decimal place). */
+  function wN(h, x) { return h.fix(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 1) + ' N' }
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // 2.1  u2-a-cm-rod: center of mass of a uniform stick carrying two small objects (find it, or place an object).
+  var RODS = [
+    { what: 'uniform meter stick', short: 'stick', L: [100, 100, 1], lu: 'cm', grid: 5, M: [100, 200, 10], mu: 'g', m: [50, 400, 25], loads: ['clamp', 'hanging mass', 'lump of clay'] },
+    { what: 'uniform wooden plank', short: 'plank', L: [3.0, 5.0, 0.5], lu: 'm', grid: 0.25, M: [8, 24, 1], mu: 'kg', m: [2, 15, 1], loads: ['paint can', 'toolbox', 'bucket of sand'] },
+    { what: 'uniform aluminum bar', short: 'bar', L: [1.2, 2.0, 0.2], lu: 'm', grid: 0.1, M: [0.6, 2.0, 0.1], mu: 'kg', m: [0.2, 1.5, 0.1], loads: ['clamp', 'small weight', 'motion sensor'] }
+  ]
+  Gen.define({
+    id: 'u2-a-cm-rod', topic: '2.1', skill: 'setup', difficulty: 2,
+    title: 'Center of mass of a uniform stick carrying small objects (find it, or place an object)',
+    make: function (h) {
+      var S = h.pick(RODS)
+      var L = h.step(S.L[0], S.L[1], S.L[2]), M = h.step(S.M[0], S.M[1], S.M[2]), n = Math.round(L / S.grid)
+      var nm = h.sample(S.loads, 2)
+      var m1 = h.step(S.m[0], S.m[1], S.m[2]), m2 = h.step(S.m[0], S.m[1], S.m[2])
+      var half = h.clean(L / 2), Mt = h.clean(M + m1 + m2)
+      var X = h.v('x'), Xc = h.v('x', 'cm')
+      function P(x) { return h.sig(x, 3) + ' ' + S.lu }
+      function Ms(x) { return h.sig(x, 3) + ' ' + S.mu }
+      var intro = Art(Ms(M)) + ' ' + Ms(M) + ' ' + S.what + ' is ' + P(L) + ' long. Positions are measured from its left end (' + X + ' = 0). '
+      var stickWhy = 'A uniform ' + S.short + '’s mass acts at its center, ' + X + ' = ' + P(half) + '.'
+
+      if (h.chance(0.6)) {
+        // Find the center of mass.
+        var x1 = h.clean(S.grid * h.int(0, n)), x2 = h.clean(S.grid * h.int(0, n))
+        if (x1 === x2 || (Math.abs(x1 - half) < S.grid && Math.abs(x2 - half) < S.grid)) return null
+        var num = M * half + m1 * x1 + m2 * x2, xc = num / Mt
+        var stem = '<p>' + intro + Art(Ms(m1)) + ' ' + Ms(m1) + ' ' + nm[0] + ' is attached at ' + X + ' = ' + P(x1) + ', and ' + art(Ms(m2)) + ' ' + Ms(m2) + ' ' + nm[1] +
+          ' is attached at ' + X + ' = ' + P(x2) + '. Treat the two attached objects as point masses.</p><p>Where is the center of mass of the ' + S.short + ' and the two objects together?</p>'
+        var wrong = [
+          { text: P((m1 * x1 + m2 * x2) / (m1 + m2)), v: (m1 * x1 + m2 * x2) / (m1 + m2), why: 'This leaves out the ' + Ms(M) + ' ' + S.short + ' itself. The ' + S.short + ' is part of the system, and its mass acts at its center, ' + X + ' = ' + P(half) + '.' },
+          { text: P((m1 * x1 + m2 * x2) / Mt), v: (m1 * x1 + m2 * x2) / Mt, why: 'This counts the ' + S.short + '’s mass in the total but gives it position zero, as if all of it sat at the left end. ' + stickWhy },
+          { text: P((half + x1 + x2) / 3), v: (half + x1 + x2) / 3, why: 'This averages the three positions (' + P(half) + ', ' + P(x1) + ' and ' + P(x2) + ') without weighting them by mass. The center of mass lies closer to the heavier parts of the system.' },
+          { text: P((M * L + m1 * x1 + m2 * x2) / Mt), v: (M * L + m1 * x1 + m2 * x2) / Mt, why: 'This places the ' + S.short + '’s mass at its far end, ' + X + ' = ' + P(L) + ', instead of at its midpoint. ' + stickWhy }
+        ]
+        var dn = num / (m1 + m2)
+        if (dn <= L) wrong.push({ text: P(dn), v: dn, why: 'This puts the ' + S.short + '’s term ' + Ms(M) + ' × ' + P(half) + ' in the numerator but leaves its mass out of the total mass in the denominator. Divide by the mass of the whole system, ' + Ms(Mt) + '.' })
+        wrong = apart(wrong, xc, 0.015 * L)
+        return {
+          stem: stem,
+          correct: { text: P(xc), v: xc, why: 'The ' + S.short + '’s mass acts at its center, and every mass is weighted by its position: ' + Xc + ' = (' + Ms(M) + ' × ' + P(half) + ' + ' + Ms(m1) + ' × ' + P(x1) + ' + ' + Ms(m2) + ' × ' + P(x2) + ') ÷ ' + Ms(Mt) + ' = ' + P(xc) + '.' },
+          wrong: wrong,
+          solution: '<p>Choose the system: the ' + S.short + ' and both objects. ' + stickWhy + ' Each attached object is a point mass at its own position.</p><p>' + Xc + ' = Σ' + h.v('m') + h.v('x') + ' ÷ Σ' + h.v('m') + ' = (' + Ms(M) + ' × ' + P(half) + ' + ' + Ms(m1) + ' × ' + P(x1) + ' + ' + Ms(m2) + ' × ' + P(x2) + ') ÷ (' + Ms(M) + ' + ' + Ms(m1) + ' + ' + Ms(m2) + ') = ' + P(xc) + '.</p><p>Check: the answer lies between the parts of the system and nearer the heavier ones.</p>',
+          takeaway: 'A uniform object’s mass acts at its geometric center; include it in the system and weight every position by its mass.'
+        }
+      }
+
+      // Place the second object so the center of mass lands on a target point.
+      var xa = h.clean(S.grid * h.int(0, n)), xb = h.clean(S.grid * h.int(1, n - 1))
+      if (xa === xb) return null
+      var xt = (M * half + m1 * xa + m2 * xb) / Mt, xtR = h.roundSig(xt, 3)
+      if (Math.abs(xtR - xa) < S.grid || Math.abs(xtR - half) < S.grid / 2) return null
+      var x2c = (xtR * Mt - M * half - m1 * xa) / m2
+      if (x2c < 0 || x2c > L) return null
+      var stem2 = '<p>' + intro + Art(Ms(m1)) + ' ' + Ms(m1) + ' ' + nm[0] + ' is attached at ' + X + ' = ' + P(xa) + '. ' + Art(Ms(m2)) + ' ' + Ms(m2) + ' ' + nm[1] + ' is to be attached so that the center of mass of the whole system (the ' + S.short +
+        ' and both objects) is at ' + X + ' = ' + P(xtR) + '. Treat the attached objects as point masses.</p><p>At what position must the ' + nm[1] + ' be attached?</p>'
+      var cand = [
+        { v: (xtR * (m1 + m2) - m1 * xa) / m2, why: 'This leaves the ' + S.short + ' out of the system. Its ' + Ms(M) + ' acting at its center, ' + X + ' = ' + P(half) + ', also shifts the center of mass.' },
+        { v: (xtR * Mt - m1 * xa) / m2, why: 'This counts the ' + S.short + '’s mass in the total but gives it position zero, as if it all sat at the left end. ' + stickWhy },
+        { v: 2 * xtR - xa, why: 'This places the ' + nm[1] + ' as far past the target point as the ' + nm[0] + ' is on the other side. That balances only two equal masses, and it ignores the ' + S.short + '.' },
+        { v: (xtR * (m1 + m2) - M * half - m1 * xa) / m2, why: 'This keeps the ' + S.short + '’s term ' + Ms(M) + ' × ' + P(half) + ' but leaves its mass out of the total mass that multiplies ' + P(xtR) + '. The total must include every part of the system.' },
+        { v: (xtR * Mt - M * L - m1 * xa) / m2, why: 'This places the ' + S.short + '’s mass at its far end, ' + X + ' = ' + P(L) + ', instead of at its midpoint. ' + stickWhy }
+      ]
+      var wrong2 = apart(cand.filter(function (c) { return c.v >= 0 && c.v <= L }).map(function (c) { return { text: P(c.v), v: c.v, why: c.why } }), x2c, 0.015 * L)
+      return {
+        stem: stem2,
+        correct: { text: P(x2c), v: x2c, why: 'The target position times the total mass must equal Σ' + h.v('m') + h.v('x') + ', with the ' + S.short + '’s mass at its center: ' + P(xtR) + ' × ' + Ms(Mt) + ' = ' + Ms(M) + ' × ' + P(half) + ' + ' + Ms(m1) + ' × ' + P(xa) + ' + ' + Ms(m2) + ' × ' + h.v('x') + ', so ' + h.v('x') + ' = ' + P(x2c) + '.' },
+        wrong: wrong2,
+        solution: '<p>The system is the ' + S.short + ' and both objects. ' + stickWhy + '</p><p>' + Xc + ' × (total mass) = Σ' + h.v('m') + h.v('x') + ', so ' + P(xtR) + ' × ' + Ms(Mt) + ' = ' + Ms(M) + ' × ' + P(half) + ' + ' + Ms(m1) + ' × ' + P(xa) + ' + ' + Ms(m2) + ' × ' + h.v('x') + '.</p><p>' +
+          h.v('x') + ' = (' + P(xtR) + ' × ' + Ms(Mt) + ' − ' + Ms(M) + ' × ' + P(half) + ' − ' + Ms(m1) + ' × ' + P(xa) + ') ÷ ' + Ms(m2) + ' = ' + P(x2c) + '.</p>',
+        takeaway: 'Work backward from the definition: target position × total mass must equal Σmx, with the uniform stick’s mass at its center.'
+      }
+    }
+  })
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // 2.1  u2-a-cm-meet: internal forces only, so the center of mass stays at rest (where do two objects meet?).
+  var MEET = [
+    { pull: true, A: 'skater A', B: 'skater B', both: 'the skaters', m1: [40, 95, 1], m2: [40, 95, 1], d: [4.0, 12.0, 0.5], mf: 0, df: 1, u: 'm',
+      stem: function (a, b, d) { return 'Skater A (' + a + ') and skater B (' + b + ') stand at rest on frictionless ice, ' + d + ' apart, each holding one end of a light rope. Skater A pulls the rope in hand over hand, while skater B just holds on.' },
+      force: 'the rope' },
+    { pull: true, A: 'the astronaut', B: 'the crate', both: 'the astronaut and the crate', m1: [80, 130, 1], m2: [30, 260, 5], d: [5.0, 20.0, 0.5], mf: 0, df: 1, u: 'm',
+      stem: function (a, b, d) { return 'An astronaut of mass ' + a + ' (including her suit) floats at rest in deep space, ' + d + ' from ' + art(b) + ' ' + b + ' supply crate that is also at rest. A light tether joins them, and she reels the tether in.' },
+      force: 'the tether' },
+    { pull: false, A: 'cart A', B: 'cart B', both: 'the carts', m1: [0.25, 1.50, 0.05], m2: [0.25, 1.50, 0.05], d: [30, 90, 5], mf: 2, df: 0, u: 'cm',
+      stem: function (a, b, d) { return 'Cart A (' + a + ') and cart B (' + b + ') are held at rest ' + d + ' apart on a level track with negligible friction. Magnets on the carts attract each other, and both carts are released at the same moment.' },
+      force: 'the magnetic force' }
+  ]
+  Gen.define({
+    id: 'u2-a-cm-meet', topic: '2.1', also: ['2.3'], skill: 'concept', difficulty: 2,
+    title: 'Two objects pull together with internal forces: the center of mass stays put',
+    make: function (h) {
+      var S = h.pick(MEET)
+      var m1 = h.step(S.m1[0], S.m1[1], S.m1[2]), m2 = h.step(S.m2[0], S.m2[1], S.m2[2]), d = h.step(S.d[0], S.d[1], S.d[2])
+      if (Math.max(m1, m2) / Math.min(m1, m2) < 1.25) return null
+      function kg(x) { return h.fix(x, S.mf) + ' kg' }
+      function D(x) { return x === 0 ? '0 ' + S.u : h.sig(x, 3) + ' ' + S.u }
+      var dTxt = h.fix(d, S.df) + ' ' + S.u
+      var A = S.A, B = S.B, heavyA = m1 > m2
+      var base = '<p>' + S.stem(kg(m1), kg(m2), dTxt) + '</p>'
+      var cmWhy = 'The only horizontal forces are between ' + S.both + ' (' + S.force + ' pulls on both, equally and oppositely), so they are internal to the system. The system’s center of mass starts at rest and stays at rest.'
+
+      if (h.chance(0.6)) {
+        var dA = d * m2 / (m1 + m2)
+        var wrong = [
+          { text: D(d / 2), v: d / 2, why: 'This assumes both move the same distance and meet at the midpoint. The forces on them are equal, but the lighter one gets the larger acceleration and covers more of the gap.' },
+          { text: D(d * m1 / (m1 + m2)), v: d * m1 / (m1 + m2), why: 'This gives the heavier one the larger share of the distance. Equal forces give the lighter one the larger acceleration, so they meet closer to the heavier one’s starting point.' }
+        ]
+        if (S.pull) {
+          wrong.push({ text: D(0), v: 0, why: 'This assumes ' + A + ', who does the pulling, stays put while only ' + B + ' moves. ' + cap(S.force) + ' pulls on ' + A + ' just as hard as on ' + B + ' (Newton’s third law), so both move.' })
+          wrong.push({ text: D(d), v: d, why: 'This assumes only ' + A + ' moves, as if hauling herself along a fixed line. ' + cap(S.force) + ' also pulls ' + B + ' toward ' + A + ', so ' + B + ' moves too.' })
+        } else {
+          wrong.push({ text: D(heavyA ? 0 : d), v: heavyA ? 0 : d, why: 'This assumes the heavier cart stays still while the lighter one does all the moving. The magnetic forces on the two carts are equal and opposite, so both carts accelerate.' })
+        }
+        return {
+          stem: base + '<p>Where do ' + S.both + ' meet? Give the distance from ' + A + '’s starting position.</p>',
+          correct: { text: D(dA), v: dA, why: cmWhy + ' They meet at the center of mass, ' + dTxt + ' × ' + kg(m2) + ' ÷ (' + kg(m1) + ' + ' + kg(m2) + ') = ' + D(dA) + ' from ' + A + '’s start.' },
+          wrong: wrong,
+          solution: '<p>Take ' + S.both + ' as the system. ' + cmWhy + '</p><p>Put ' + A + ' at ' + h.v('x') + ' = 0 and ' + B + ' at ' + h.v('x') + ' = ' + dTxt + ': ' + h.v('x', 'cm') + ' = (' + kg(m1) + ' × 0 + ' + kg(m2) + ' × ' + dTxt + ') ÷ (' + kg(m1) + ' + ' + kg(m2) + ') = ' + D(dA) + '.</p><p>They meet there, nearer the heavier one, because the lighter one has the larger acceleration.</p>',
+          takeaway: 'Internal forces cannot move a system’s center of mass; objects that pull on each other meet at their original center of mass.'
+        }
+      }
+
+      // How far has B moved when A has moved s?
+      var s = h.roundSig(h.step(0.2, 0.7, 0.05) * d * m2 / (m1 + m2), 2)
+      var sB = s * m1 / m2
+      if (s <= 0 || s + sB >= 0.9 * d) return null
+      if (s < 0.08 * d) return null
+      var sT = h.sig(s, 2) + ' ' + S.u
+      var wrong2 = [
+        { text: D(s), v: s, why: 'This assumes they move equal distances. The forces are equal, but the accelerations are not: the distances moved are inversely proportional to the masses.' },
+        { text: D(s * m2 / m1), v: s * m2 / m1, why: 'This inverts the mass ratio, giving the heavier one the larger distance. The center of mass stays fixed, so ' + kg(m1) + ' × ' + sT + ' = ' + kg(m2) + ' × (distance ' + B + ' moves).' },
+        { text: D(d - s), v: d - s, why: 'This assumes they have already met, so that ' + B + ' covered the rest of the gap. When ' + A + ' has moved only ' + sT + ', they are still apart.' },
+        { text: D(s * m1 / (m1 + m2)), v: s * m1 / (m1 + m2), why: 'This multiplies by ' + kg(m1) + ' ÷ ' + kg(m1 + m2) + ', the mass fraction used to locate a center of mass, instead of by the mass ratio ' + kg(m1) + ' ÷ ' + kg(m2) + '.' }
+      ]
+      if (S.pull) wrong2.push({ text: D(0), v: 0, why: 'This assumes ' + B + ' does not move because only ' + A + ' is pulling. ' + cap(S.force) + ' pulls on ' + B + ' as hard as on ' + A + ', so ' + B + ' moves too.' })
+      else if (!heavyA) wrong2.push({ text: D(0), v: 0, why: 'This assumes the heavier cart stays still. The magnetic forces on the two carts are equal and opposite, so the heavier cart moves too, only less.' })
+      return {
+        stem: base + '<p>At the moment ' + A + ' has moved ' + sT + ' toward ' + B + ', how far has ' + B + ' moved?</p>',
+        correct: { text: D(sB), v: sB, why: cmWhy + ' So ' + kg(m1) + ' × ' + sT + ' = ' + kg(m2) + ' × (distance ' + B + ' moves), which gives ' + D(sB) + '.' },
+        wrong: wrong2,
+        solution: '<p>' + cmWhy + '</p><p>For the center of mass not to move, the mass-weighted displacements must cancel: (mass of ' + A + ') × (distance ' + A + ' moves) = (mass of ' + B + ') × (distance ' + B + ' moves).</p><p>' + kg(m1) + ' × ' + sT + ' = ' + kg(m2) + ' × ' + h.v('d') + ', so ' + h.v('d') + ' = ' + D(sB) + '.</p>',
+        takeaway: 'With only internal forces the center of mass stays put, so each object’s mass times its distance moved is the same: the lighter one moves farther.'
+      }
+    }
+  })
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // 2.2  u2-a-fbd-normal: the normal force is not always mg (angled pull or push, incline, stacked boxes with a push).
+  Gen.define({
+    id: 'u2-a-fbd-normal', topic: '2.2', skill: 'forces', difficulty: 2,
+    title: 'Normal force when it does not equal the weight',
+    make: function (h) {
+      var gv = gOf(h), mode = h.pick(['pull', 'pull', 'push', 'push', 'incline', 'stack', 'stack'])
+      var FN = h.v('F', 'N'), th = h.v('θ'), mgS = h.v('m') + h.v('g')
+      function N(x) { return h.sig(x, 3) + ' N' }
+      var G = useG(h, gv)
+
+      if (mode === 'pull' || mode === 'push') {
+        var up = mode === 'pull'
+        var OB = up ? h.pick([['crate', 'crate'], ['suitcase', 'suitcase'], ['box of books', 'box'], ['sled loaded with firewood', 'sled']]) : h.pick([['box', 'box'], ['crate', 'crate'], ['loaded cart', 'cart'], ['carton of tiles', 'carton']])
+        var obj = OB[1]
+        var m = h.int(10, 40), ang = h.int(15, 70)
+        if (ang >= 42 && ang <= 48) return null
+        var W = m * gv, F = h.roundSig(h.step(0.2, 0.7, 0.05) * W, 2)
+        var s = Math.sin(rad(ang)), c = Math.cos(rad(ang))
+        var Nc = up ? W - F * s : W + F * s
+        if (Nc < 0.2 * W) return null
+        var place = obj === 'sled' ? 'across level snow' : 'along a level floor', Ft = h.sig(F, 2) + ' N', mT = h.fix(m, 0) + ' kg'
+        var stem = up
+          ? '<p>' + Art(mT) + ' ' + mT + ' ' + OB[0] + ' is pulled ' + place + ' by a rope that pulls with a force of ' + Ft + ', angled upward at ' + deg(h, ang) + ' from the horizontal. The ' + obj + ' stays in contact with the ground. ' + G + '</p><p>What is the magnitude of the normal force on the ' + obj + ' from the ground?</p>'
+          : '<p>A student pushes ' + art(mT) + ' ' + mT + ' ' + OB[0] + ' along a level floor with a force of ' + Ft + ' directed downward at ' + deg(h, ang) + ' below the horizontal. ' + G + '</p><p>What is the magnitude of the normal force on the ' + obj + ' from the floor?</p>'
+        var Fy = F * s, sgn = up ? '−' : '+'
+        var wrong = [
+          { text: N(W), v: W, why: 'This assumes the normal force always equals the weight, ' + mgS + ' = ' + N(W) + '. The ' + (up ? 'rope' : 'push') + ' has a vertical component of ' + N(Fy) + ' that ' + (up ? 'carries part of the weight' : 'presses the ' + obj + ' into the floor') + ', so the normal force changes.' },
+          { text: N(up ? W + Fy : W - Fy), v: up ? W + Fy : W - Fy, why: (up ? 'This adds the rope’s vertical component. The rope pulls up, so the ground needs to push up less, not more: ' : 'This subtracts the push’s vertical component. The push points down into the floor, so the floor must push up more: ') + FN + ' = ' + mgS + ' ' + sgn + ' ' + h.v('F') + ' sin ' + th + '.' },
+          { text: N(up ? W - F * c : W + F * c), v: up ? W - F * c : W + F * c, why: 'This uses ' + h.v('F') + ' cos ' + th + ' = ' + N(F * c) + ' as the vertical component. With ' + th + ' measured from the horizontal, cos gives the horizontal part; the vertical part is ' + h.v('F') + ' sin ' + th + ' = ' + N(Fy) + '.' },
+          { text: N(up ? W - F : W + F), v: up ? W - F : W + F, why: 'This ' + (up ? 'subtracts' : 'adds') + ' the whole ' + Ft + ' force, as if it were vertical. Only its vertical component, ' + h.v('F') + ' sin ' + th + ' = ' + N(Fy) + ', affects the normal force.' },
+          { text: N(up ? m - Fy : m + Fy), v: up ? m - Fy : m + Fy, why: 'This uses the mass, ' + h.fix(m, 0) + ' kg, as if it were the weight in newtons. The weight is ' + mgS + ' = ' + h.fix(m, 0) + ' kg × ' + gStr(gv) + ' ' + MS2 + ' = ' + N(W) + '.' }
+        ].filter(function (w) { return w.v > 0 })
+        return {
+          stem: stem,
+          correct: { text: N(Nc), v: Nc, why: 'The ' + obj + ' does not accelerate vertically, so the vertical forces balance: ' + FN + ' = ' + mgS + ' ' + sgn + ' ' + h.v('F') + ' sin ' + th + ' = ' + wN(h, W) + ' ' + sgn + ' ' + N(Fy) + ' = ' + N(Nc) + '.' },
+          wrong: wrong,
+          solution: '<p>Free-body diagram: gravity ' + mgS + ' (down, from Earth), the normal force ' + FN + ' (up, from the ground) and the ' + (up ? 'rope’s pull, angled up' : 'push, angled down') + '. Any friction acts along the floor and does not enter the vertical balance.</p><p>Vertical component of the ' + (up ? 'pull' : 'push') + ': ' + Ft + ' × sin ' + deg(h, ang) + ' = ' + N(Fy) + ', ' + (up ? 'upward' : 'downward') + '.</p><p>No vertical acceleration: ' + FN + ' = ' + wN(h, W) + ' ' + sgn + ' ' + N(Fy) + ' = ' + N(Nc) + '.</p>',
+          takeaway: 'The normal force is whatever balances the other perpendicular forces: an upward pull reduces it, a downward push increases it.'
+        }
+      }
+
+      if (mode === 'incline') {
+        var mi = h.step(2.0, 20.0, 0.5), ai = h.int(15, 65)
+        if (ai >= 42 && ai <= 48) return null
+        var Wi = mi * gv, si = Math.sin(rad(ai)), ci = Math.cos(rad(ai)), Ni = Wi * ci
+        return {
+          stem: '<p>' + Art(h.sig(mi, 3)) + ' ' + h.sig(mi, 3) + ' kg block is held at rest on a smooth ramp inclined at ' + deg(h, ai) + ' to the horizontal by a cord parallel to the ramp. ' + G + '</p><p>What is the magnitude of the normal force on the block from the ramp?</p>',
+          correct: { text: N(Ni), v: Ni, why: 'Perpendicular to the ramp, only the normal force and the perpendicular component of gravity act (the cord is parallel to the ramp), so ' + FN + ' = ' + mgS + ' cos ' + th + ' = ' + N(Wi) + ' × cos ' + deg(h, ai) + ' = ' + N(Ni) + '.' },
+          wrong: [
+            { text: N(Wi), v: Wi, why: 'This assumes the normal force equals the weight. On a ramp the normal force balances only the part of gravity perpendicular to the surface, ' + mgS + ' cos ' + th + '.' },
+            { text: N(Wi * si), v: Wi * si, why: 'This is ' + mgS + ' sin ' + th + ', the component of gravity along the ramp (balanced here by the cord). The component into the ramp is ' + mgS + ' cos ' + th + '.' },
+            { text: N(Wi / ci), v: Wi / ci, why: 'This divides the weight by cos ' + th + ', which treats the weight as a component of the normal force. The normal force is the component of the weight: ' + mgS + ' cos ' + th + '.' },
+            { text: N(mi * ci), v: mi * ci, why: 'This multiplies the mass by cos ' + th + ' and forgets g. The weight is ' + mgS + ' = ' + N(Wi) + ', and the normal force is ' + N(Wi) + ' × cos ' + deg(h, ai) + '.' }
+          ],
+          solution: '<p>Forces on the block: gravity ' + mgS + ' straight down, the normal force perpendicular to the ramp, and the cord’s tension along the ramp.</p><p>Tilt the axes to match the ramp. Gravity splits into ' + mgS + ' sin ' + th + ' along the ramp and ' + mgS + ' cos ' + th + ' into the ramp. The block does not accelerate perpendicular to the ramp, so ' + FN + ' = ' + mgS + ' cos ' + th + ' = ' + h.sig(mi, 3) + ' kg × ' + gStr(gv) + ' ' + MS2 + ' × cos ' + deg(h, ai) + ' = ' + N(Ni) + '.</p>',
+          takeaway: 'On an incline the normal force balances only the perpendicular component of gravity, mg cos θ, which is less than the weight.'
+        }
+      }
+
+      // stack: box B on box A on the floor, with a downward push P on B
+      var mA = h.int(5, 30), mB = h.int(2, 20), Pp = h.step(10, 80, 5)
+      var WA = mA * gv, WB = mB * gv
+      var baseS = '<p>' + Art(h.fix(mB, 0)) + ' ' + h.fix(mB, 0) + ' kg box B rests on top of ' + art(h.fix(mA, 0)) + ' ' + h.fix(mA, 0) + ' kg box A, which rests on a level floor. A student presses straight down on box B with a force of ' + h.fix(Pp, 0) + ' N. Nothing moves. ' + G + '</p>'
+      var Pt = h.fix(Pp, 0) + ' N'
+      if (h.chance(0.55)) {
+        var Nf = WA + WB + Pp
+        return {
+          stem: baseS + '<p>What is the magnitude of the normal force exerted by the floor on box A?</p>',
+          correct: { text: N(Nf), v: Nf, why: 'Take boxes A and B together as the system. The floor must hold up both weights and the push: ' + FN + ' = ' + wN(h, WA) + ' + ' + wN(h, WB) + ' + ' + Pt + ' = ' + N(Nf) + '.' },
+          wrong: [
+            { text: N(WA), v: WA, why: 'This counts only box A’s own weight. Box B presses down on A with a force equal to B’s weight plus the push, so the floor must push up on A harder than A’s weight.' },
+            { text: N(WA + WB), v: WA + WB, why: 'This includes both weights but leaves out the student’s ' + Pt + ' push, which is passed down through B and A to the floor.' },
+            { text: N(WA + Pp), v: WA + Pp, why: 'This adds the push to A’s weight but leaves out box B’s weight. B presses on A with its own weight plus the push, ' + wN(h, WB) + ' + ' + Pt + '.' },
+            { text: N(WA + 2 * WB + Pp), v: WA + 2 * WB + Pp, why: 'This counts box B’s weight twice, once as B’s weight and again as the force B exerts on A. For the A + B system the force between the boxes is internal and drops out.' },
+            { text: N(WA + WB + 2 * Pp), v: WA + WB + 2 * Pp, why: 'This counts the push twice, once on B and again on A. The student pushes only on B; the push reaches A as part of the force B exerts on A.' }
+          ],
+          solution: '<p>Choose boxes A and B together as the system. External vertical forces: the weights ' + wN(h, WA) + ' and ' + wN(h, WB) + ' and the ' + Pt + ' push (all down), and the floor’s normal force (up). The force between the boxes is internal.</p><p>Nothing accelerates, so ' + FN + ' = ' + wN(h, WA) + ' + ' + wN(h, WB) + ' + ' + Pt + ' = ' + N(Nf) + '.</p>',
+          takeaway: 'Choosing the right system makes internal forces drop out; the floor supports everything above it plus any extra downward push.'
+        }
+      }
+      var Nab = WB + Pp
+      return {
+        stem: baseS + '<p>What is the magnitude of the normal force exerted by box A on box B?</p>',
+        correct: { text: N(Nab), v: Nab, why: 'Forces on box B alone: its weight ' + wN(h, WB) + ' and the ' + Pt + ' push (down), and the normal force from A (up). B does not accelerate, so the force from A is ' + wN(h, WB) + ' + ' + Pt + ' = ' + N(Nab) + '.' },
+        wrong: [
+          { text: N(WB), v: WB, why: 'This balances only box B’s weight. The student’s ' + Pt + ' push also presses B down onto A, so A must push up harder.' },
+          { text: N(Pp), v: Pp, why: 'This balances only the push. Box B’s own weight, ' + wN(h, WB) + ', also presses it down onto box A.' },
+          { text: N(WA + WB + Pp), v: WA + WB + Pp, why: 'This is the force the floor exerts on box A. Box A pushes up on B only enough to balance what acts on B: B’s weight and the push.' },
+          { text: N(WA + Pp), v: WA + Pp, why: 'This uses box A’s weight instead of box B’s. The normal force from A on B must balance the forces on B: B’s weight and the push.' },
+          { text: N(WA + WB), v: WA + WB, why: 'This adds the weights of both boxes and leaves out the push. Box A’s weight acts on A, not on B; the forces pressing B onto A are B’s weight and the ' + Pt + ' push.' }
+        ],
+        solution: '<p>Draw the free-body diagram of box B alone: weight ' + wN(h, WB) + ' (down, from Earth), the push ' + Pt + ' (down, from the student) and the normal force from A (up).</p><p>B is at rest, so the upward force equals the total downward force: ' + FN + ' = ' + wN(h, WB) + ' + ' + Pt + ' = ' + N(Nab) + '. Box A’s weight acts on A, not on B, so it does not appear.</p>',
+        takeaway: 'A normal force balances whatever presses the two surfaces together; draw the free-body diagram of one object and include only forces acting on it.'
+      }
+    }
+  })
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // 2.2  u2-a-fbd-cables: tensions in angled cables holding a hanging object (angle from horizontal or from vertical).
+  var HANG = [
+    { n: 'traffic light', m: [12, 30, 1] }, { n: 'sign', m: [4, 20, 1] }, { n: 'lantern', m: [1.5, 6.0, 0.5] },
+    { n: 'bird feeder', m: [1.0, 4.0, 0.5] }, { n: 'flower basket', m: [3, 12, 1] }
+  ]
+  Gen.define({
+    id: 'u2-a-fbd-cables', topic: '2.2', also: ['1.1'], skill: 'vector', difficulty: 2,
+    title: 'Tension in angled cables holding up a hanging object',
+    make: function (h) {
+      var gv = gOf(h), O = h.pick(HANG), m = h.step(O.m[0], O.m[1], O.m[2])
+      var thH = h.int(20, 70)
+      if (thH >= 40 && thH <= 50) return null
+      var fromH = h.chance(0.5), phi = fromH ? thH : 90 - thH, ref = fromH ? 'horizontal' : 'vertical'
+      var c = Math.sin(rad(thH)), cc = Math.cos(rad(thH))          // vertical and horizontal fractions of a cable's tension
+      var vf = fromH ? 'sin' : 'cos', hf = fromH ? 'cos' : 'sin'
+      var W = m * gv, mgS = h.v('m') + h.v('g'), T = h.v('T'), ph = h.v('φ')
+      function N(x) { return h.sig(x, 3) + ' N' }
+      var mTxt = h.sig(m, 2) + ' kg', G = useG(h, gv)
+      var phTxt = deg(h, phi)
+
+      if (h.chance(0.45)) {
+        var Ts = W / (2 * c)
+        return {
+          stem: '<p>' + Art(mTxt) + ' ' + mTxt + ' ' + O.n + ' hangs at rest from two cables of equal length, attached symmetrically. Each cable makes an angle ' + ph + ' = ' + phTxt + ' with the ' + ref + '. ' + G + '</p><p>What is the tension in each cable?</p>',
+          correct: { text: N(Ts), v: Ts, why: 'Only the vertical components hold up the weight. With ' + ph + ' measured from the ' + ref + ', each vertical component is ' + T + ' ' + vf + ' ' + ph + ', so 2' + T + ' ' + vf + ' ' + ph + ' = ' + mgS + ' and ' + T + ' = ' + N(W) + ' ÷ (2 × ' + vf + ' ' + phTxt + ') = ' + N(Ts) + '.' },
+          wrong: [
+            { text: N(W / 2), v: W / 2, why: 'This shares the weight equally but ignores the angle. Only the vertical component of each tension, ' + T + ' ' + vf + ' ' + ph + ', holds up the weight, so each tension is more than ' + mgS + '/2.' },
+            { text: N(W / (2 * cc)), v: W / (2 * cc), why: 'This uses ' + hf + ' ' + ph + ' for the vertical component. With the angle measured from the ' + ref + ', the vertical component of each tension is ' + T + ' ' + vf + ' ' + ph + '.' },
+            { text: N(W / c), v: W / c, why: 'This lets one cable hold the whole weight. The two cables share it: 2' + T + ' ' + vf + ' ' + ph + ' = ' + mgS + '.' },
+            { text: N(W * c / 2), v: W * c / 2, why: 'This multiplies by ' + vf + ' ' + ph + ' instead of dividing. The condition is 2' + T + ' ' + vf + ' ' + ph + ' = ' + mgS + ', so ' + T + ' = ' + mgS + ' ÷ (2 ' + vf + ' ' + ph + ').' },
+            { text: N(W), v: W, why: 'This assumes each cable’s tension equals the weight of the ' + O.n + '. The tension depends on the angle: 2' + T + ' ' + vf + ' ' + ph + ' = ' + mgS + '.' }
+          ],
+          solution: '<p>Forces on the ' + O.n + ': its weight ' + mgS + ' = ' + N(W) + ' (down) and two equal tensions along the cables. The horizontal components cancel by symmetry.</p><p>With ' + ph + ' measured from the ' + ref + ', the vertical component of each tension is ' + T + ' ' + vf + ' ' + ph + '. Vertical balance: 2' + T + ' ' + vf + ' ' + phTxt + ' = ' + N(W) + ', so ' + T + ' = ' + N(Ts) + '.</p>',
+          takeaway: 'Only vertical components hold up a weight; check whether the angle is measured from the horizontal or the vertical before choosing sin or cos.'
+        }
+      }
+
+      // One horizontal rope and one angled cable.
+      var Tc = W / c, Tr = W * cc / c
+      var stem = '<p>' + Art(mTxt) + ' ' + mTxt + ' ' + O.n + ' hangs at rest from two lines tied to the same point on it: a horizontal rope that runs to a wall, and a cable that runs up to the ceiling at an angle ' + ph + ' = ' + phTxt + ' from the ' + ref + '. ' + G + '</p>'
+      if (h.chance(0.5)) {
+        return {
+          stem: stem + '<p>What is the tension in the angled cable?</p>',
+          correct: { text: N(Tc), v: Tc, why: 'The horizontal rope has no vertical component, so the cable’s vertical component alone holds up the weight: ' + T + ' ' + vf + ' ' + ph + ' = ' + mgS + ', giving ' + T + ' = ' + N(W) + ' ÷ ' + vf + ' ' + phTxt + ' = ' + N(Tc) + '.' },
+          wrong: [
+            { text: N(W), v: W, why: 'This assumes the cable’s tension equals the weight. Only its vertical component, ' + T + ' ' + vf + ' ' + ph + ', holds up the weight, so the tension must be larger than ' + N(W) + '.' },
+            { text: N(W / cc), v: W / cc, why: 'This uses ' + hf + ' ' + ph + ' for the vertical component. With the angle measured from the ' + ref + ', the vertical component is ' + T + ' ' + vf + ' ' + ph + '.' },
+            { text: N(W * c), v: W * c, why: 'This multiplies the weight by ' + vf + ' ' + ph + ' instead of dividing. The condition is ' + T + ' ' + vf + ' ' + ph + ' = ' + mgS + ', so ' + T + ' = ' + mgS + ' ÷ ' + vf + ' ' + ph + '.' },
+            { text: N(Tr), v: Tr, why: 'This is the tension in the horizontal rope, which balances the horizontal component of the cable’s pull. The question asks for the cable’s tension.' },
+            { text: N(W / (2 * c)), v: W / (2 * c), why: 'This shares the weight between the two lines. The horizontal rope has no vertical component, so the cable alone holds up the weight.' }
+          ],
+          solution: '<p>Forces on the ' + O.n + ': weight ' + N(W) + ' down, the rope’s tension horizontally, and the cable’s tension ' + T + ' along the cable.</p><p>Vertical balance involves only the cable. With ' + ph + ' measured from the ' + ref + ', its vertical component is ' + T + ' ' + vf + ' ' + ph + ', so ' + T + ' = ' + N(W) + ' ÷ ' + vf + ' ' + phTxt + ' = ' + N(Tc) + '.</p><p>(Horizontal balance then gives the rope’s tension, ' + T + ' ' + hf + ' ' + ph + ' = ' + N(Tr) + '.)</p>',
+          takeaway: 'A horizontal line cannot hold up any weight, so the angled cable’s vertical component must equal the whole weight.'
+        }
+      }
+      return {
+        stem: stem + '<p>What is the tension in the horizontal rope?</p>',
+        correct: { text: N(Tr), v: Tr, why: 'The cable’s tension follows from vertical balance, ' + T + ' = ' + mgS + ' ÷ ' + vf + ' ' + ph + ' = ' + N(Tc) + '. The rope balances the cable’s horizontal component: ' + N(Tc) + ' × ' + hf + ' ' + phTxt + ' = ' + N(Tr) + '.' },
+        wrong: [
+          { text: '0 N', v: 0, why: 'This assumes a horizontal rope carries no force because it cannot hold up any weight. It holds none of the weight, but it must balance the cable’s horizontal pull, ' + T + ' ' + hf + ' ' + ph + '.' },
+          { text: N(W), v: W, why: 'This sets the rope’s tension equal to the weight. The rope is horizontal, so it balances the horizontal component of the cable’s tension, not the weight.' },
+          { text: N(Tc), v: Tc, why: 'This is the tension in the angled cable. The horizontal rope balances only the cable’s horizontal component, ' + T + ' ' + hf + ' ' + ph + '.' },
+          { text: N(W * c / cc), v: W * c / cc, why: 'This inverts the ratio of components. Vertical balance gives ' + T + ' ' + vf + ' ' + ph + ' = ' + mgS + ', and the rope balances ' + T + ' ' + hf + ' ' + ph + ', so the rope’s tension is ' + mgS + ' × ' + hf + ' ' + ph + ' ÷ ' + vf + ' ' + ph + '.' },
+          { text: N(W * cc), v: W * cc, why: 'This takes the cable’s tension to be ' + mgS + ' and then finds its horizontal component. The cable’s tension is larger than ' + mgS + ', because only its vertical component holds up the weight.' }
+        ],
+        solution: '<p>Forces on the ' + O.n + ': weight ' + N(W) + ' down, the rope’s tension horizontally, and the cable’s tension along the cable at ' + phTxt + ' from the ' + ref + '.</p><p>Vertical: ' + T + ' ' + vf + ' ' + phTxt + ' = ' + N(W) + ', so the cable’s tension is ' + N(Tc) + '.</p><p>Horizontal: rope tension = ' + T + ' ' + hf + ' ' + phTxt + ' = ' + N(Tc) + ' × ' + hf + ' ' + phTxt + ' = ' + N(Tr) + '.</p>',
+        takeaway: 'Use vertical balance to find the angled tension first, then horizontal balance gives the horizontal rope’s tension.'
+      }
+    }
+  })
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // 2.3  u2-a-n3-contact: blocks pushed in a row; the force each exerts on its neighbour (third-law pairs).
+  Gen.define({
+    id: 'u2-a-n3-contact', topic: '2.3', also: ['2.5'], skill: 'forces', difficulty: 2,
+    title: 'Contact forces between blocks pushed in a row',
+    make: function (h) {
+      var surf = h.pick(['a level, frictionless floor', 'a level floor with negligible friction', 'smooth, level ice (friction negligible)'])
+      var thing = h.pick(['block', 'crate'])
+      function N(x) { return h.sig(x, 3) + ' N' }
+      function kg(x) { return h.fix(x, 1) + ' kg' }   // masses are multiples of 0.5 kg: show them (and their sums) exactly
+      var aS = h.v('a')
+
+      if (h.chance(0.55)) {
+        var m1 = h.step(1.0, 12.0, 0.5), m2 = h.step(1.0, 12.0, 0.5)
+        if (Math.abs(m1 - m2) < 1) return null
+        var F = h.step(6, 60, 2), M = m1 + m2, a = F / M, C = m2 * a, Ft = h.fix(F, 0) + ' N'
+        var bOnA = h.chance(0.5)
+        var ask = bOnA ? thing + ' B exerts on ' + thing + ' A' : thing + ' A exerts on ' + thing + ' B'
+        var wrong = [
+          { text: N(F), v: F, why: 'This assumes the whole ' + Ft + ' push is passed on. Part of the push accelerates ' + thing + ' A itself; only m<sub>B</sub>' + aS + ' is needed to accelerate ' + thing + ' B.' },
+          { text: N(m1 * a), v: m1 * a, why: 'This applies ' + h.v('F') + ' = ' + h.v('m') + aS + ' to ' + thing + ' A. The force between the ' + thing + 's is what accelerates ' + thing + ' B, so it is ' + kg(m2) + ' × ' + h.sig(a, 3) + ' ' + MS2 + '.' },
+          { text: N(F / 2), v: F / 2, why: 'This splits the push equally between the two ' + thing + 's, ignoring their masses. The contact force must give ' + thing + ' B (' + kg(m2) + ') the shared acceleration, m<sub>B</sub>' + aS + '.' },
+          { text: N(m2 * F / m1), v: m2 * F / m1, why: 'This finds the acceleration from ' + thing + ' A’s mass alone (' + Ft + ' ÷ ' + kg(m1) + ') and multiplies it by ' + thing + ' B’s mass. The push accelerates both ' + thing + 's, so ' + aS + ' = ' + h.v('F') + ' ÷ (m<sub>A</sub> + m<sub>B</sub>).' }
+        ]
+        if (bOnA) wrong.push({ text: '0 N', v: 0, why: 'This assumes ' + thing + ' B, which is being pushed, exerts no force back. By Newton’s third law B pushes on A exactly as hard as A pushes on B.' })
+        return {
+          stem: '<p>Two ' + thing + 's sit side by side, touching, on ' + surf + '. ' + cap(thing) + ' A has mass ' + kg(m1) + ' and ' + thing + ' B has mass ' + kg(m2) + '. A horizontal force of ' + h.fix(F, 0) + ' N pushes on ' + thing + ' A toward ' + thing + ' B, and the two accelerate together.</p><p>What is the magnitude of the force that ' + ask + '?</p>',
+          correct: { text: N(C), v: C, why: 'Both share ' + aS + ' = ' + Ft + ' ÷ ' + kg(M) + ' = ' + h.sig(a, 3) + ' ' + MS2 + '. The only horizontal force on B is the push from A, so A pushes B with m<sub>B</sub>' + aS + ' = ' + N(C) + (bOnA ? ', and by Newton’s third law B pushes back on A with the same magnitude.' : '.') },
+          wrong: wrong,
+          solution: '<p>Whole system (both ' + thing + 's): ' + aS + ' = ' + h.v('F') + ' ÷ (m<sub>A</sub> + m<sub>B</sub>) = ' + Ft + ' ÷ ' + kg(M) + ' = ' + h.sig(a, 3) + ' ' + MS2 + '.</p><p>' + cap(thing) + ' B alone: the only horizontal force on it is the push from A, so that force is m<sub>B</sub>' + aS + ' = ' + kg(m2) + ' × ' + h.sig(a, 3) + ' ' + MS2 + ' = ' + N(C) + '.</p><p>' + (bOnA ? 'Newton’s third law: B pushes on A with the same ' + N(C) + ', backward. That is why A’s net force is ' + Ft + ' − ' + N(C) + ' = ' + N(F - C) + ' = m<sub>A</sub>' + aS + '.' : 'Check with A: ' + Ft + ' − ' + N(C) + ' = ' + N(F - C) + ' = m<sub>A</sub>' + aS + '.') + '</p>',
+          takeaway: 'Find the shared acceleration from the whole system, then the contact force is the mass behind the contact times a; the pair forces are equal.'
+        }
+      }
+
+      // Three blocks in a row.
+      var ms = [h.step(1.0, 8.0, 0.5), h.step(1.0, 8.0, 0.5), h.step(1.0, 8.0, 0.5)]
+      if (ms[0] === ms[1] && ms[1] === ms[2]) return null
+      var F3 = h.step(12, 90, 3), M3 = ms[0] + ms[1] + ms[2], a3 = F3 / M3, F3t = h.fix(F3, 0) + ' N'
+      var askAB = h.chance(0.5), rev = h.chance(0.5)
+      var mbS = 'm<sub>B</sub>', mcS = 'm<sub>C</sub>'
+      var st = '<p>Three ' + thing + 's, A, B and C, sit in a row, touching, on ' + surf + '. Their masses are ' + kg(ms[0]) + ', ' + kg(ms[1]) + ' and ' + kg(ms[2]) + ', respectively. A horizontal force of ' + h.fix(F3, 0) + ' N pushes on ' + thing + ' A, so that A pushes B and B pushes C, and all three accelerate together.</p>'
+      var aTxt = h.sig(a3, 3) + ' ' + MS2
+      if (askAB) {
+        var C12 = (ms[1] + ms[2]) * a3
+        var w12 = [
+          { text: N(ms[1] * a3), v: ms[1] * a3, why: 'This counts only ' + thing + ' B’s mass. The force from A must accelerate both B and C, because B in turn pushes C: (' + mbS + ' + ' + mcS + ')' + aS + '.' },
+          { text: N(F3), v: F3, why: 'This assumes the whole push is passed on to B. Part of the ' + h.fix(F3, 0) + ' N accelerates ' + thing + ' A itself.' },
+          { text: N(2 * F3 / 3), v: 2 * F3 / 3, why: 'This gives each ' + thing + ' an equal third of the push, ignoring the masses. The force on B and C together is their combined mass times the shared acceleration.' },
+          { text: N(ms[0] * a3), v: ms[0] * a3, why: 'This applies ' + h.v('m') + aS + ' to ' + thing + ' A. The contact force between A and B must accelerate everything ahead of the contact, B and C.' },
+          { text: N(ms[2] * a3), v: ms[2] * a3, why: 'This is the force between B and C, which accelerates only C. The force between A and B must accelerate both B and C.' }
+        ]
+        if (rev) w12.push({ text: '0 N', v: 0, why: 'This assumes B, which is being pushed, exerts no force back on A. By Newton’s third law B pushes on A exactly as hard as A pushes on B.' })
+        return {
+          difficulty: 3,
+          stem: st + '<p>What is the magnitude of the force that ' + (rev ? thing + ' B exerts on ' + thing + ' A' : thing + ' A exerts on ' + thing + ' B') + '?</p>',
+          correct: { text: N(C12), v: C12, why: aS + ' = ' + F3t + ' ÷ ' + kg(M3) + ' = ' + aTxt + '. The force from A pushes B and, through B, C: (' + kg(ms[1]) + ' + ' + kg(ms[2]) + ') × ' + aTxt + ' = ' + N(C12) + (rev ? '. By the third law, B pushes back on A with the same magnitude.' : '.') },
+          wrong: w12,
+          solution: '<p>All three together: ' + aS + ' = ' + F3t + ' ÷ ' + kg(M3) + ' = ' + aTxt + '.</p><p>Take B and C together as the system. The only external horizontal force on it is the push from A, so that force equals (' + mbS + ' + ' + mcS + ')' + aS + ' = ' + kg(ms[1] + ms[2]) + ' × ' + aTxt + ' = ' + N(C12) + '.</p><p>' + (rev ? 'By Newton’s third law, B pushes on A with the same magnitude, in the opposite direction.' : 'The force between B and C is internal to that system, so it drops out.') + '</p>',
+          takeaway: 'A contact force must accelerate everything beyond the contact; choose that group as the system, and remember the pair forces are equal in size.'
+        }
+      }
+      var C23 = ms[2] * a3
+      var w23 = [
+        { text: N((ms[1] + ms[2]) * a3), v: (ms[1] + ms[2]) * a3, why: 'This uses the mass of B and C together, which is the force between A and B. Only ' + thing + ' C lies beyond the B–C contact.' },
+        { text: N(F3), v: F3, why: 'This assumes the whole push is passed along to C. Part of it accelerates A and part accelerates B.' },
+        { text: N(F3 / 3), v: F3 / 3, why: 'This gives each ' + thing + ' an equal third of the push, ignoring the masses. The force on C is ' + mcS + ' times the shared acceleration.' },
+        { text: N((ms[0] + ms[1]) * a3), v: (ms[0] + ms[1]) * a3, why: 'This uses the masses of A and B, the ' + thing + 's that do the pushing. The force at the B–C contact accelerates the ' + thing + ' being pushed, C.' },
+        { text: N(ms[1] * a3), v: ms[1] * a3, why: 'This uses ' + thing + ' B’s mass. The force B exerts on C is what accelerates C, so it is ' + mcS + aS + '.' }
+      ]
+      if (rev) w23.push({ text: '0 N', v: 0, why: 'This assumes C, the ' + thing + ' at the front, exerts no force back on B. By Newton’s third law C pushes on B exactly as hard as B pushes on C.' })
+      return {
+        stem: st + '<p>What is the magnitude of the force that ' + (rev ? thing + ' C exerts on ' + thing + ' B' : thing + ' B exerts on ' + thing + ' C') + '?</p>',
+        correct: { text: N(C23), v: C23, why: aS + ' = ' + F3t + ' ÷ ' + kg(M3) + ' = ' + aTxt + '. The only horizontal force on C is the push from B: ' + kg(ms[2]) + ' × ' + aTxt + ' = ' + N(C23) + (rev ? ', and C pushes back on B with the same magnitude.' : '.') },
+        wrong: w23,
+        solution: '<p>All three together: ' + aS + ' = ' + F3t + ' ÷ ' + kg(M3) + ' = ' + aTxt + '.</p><p>' + cap(thing) + ' C alone: the only horizontal force on it is the push from B, so that force is ' + mcS + aS + ' = ' + kg(ms[2]) + ' × ' + aTxt + ' = ' + N(C23) + '.</p><p>' + (rev ? 'Newton’s third law: C pushes on B with the same magnitude, backward.' : 'The front ' + thing + ' needs the smallest push, because nothing beyond it has to be accelerated.') + '</p>',
+        takeaway: 'Each contact force accelerates only the objects beyond that contact, and the force each object exerts on the other is equal in size.'
+      }
+    }
+  })
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // 2.3  u2-a-n3-pushoff: two objects push apart; equal forces, accelerations inversely proportional to mass.
+  var PUSH = [
+    { A: 'skater A', B: 'skater B', mA: [35, 95, 1], mB: [35, 95, 1], mf: 0, a: [0.4, 3.0, 0.1],
+      text: 'Skater A (MA) and skater B (MB) stand at rest on frictionless ice, facing each other, and push off each other’s hands.' },
+    { A: 'the astronaut', B: 'the satellite', mA: [75, 110, 1], mB: [150, 450, 10], mf: 0, a: [0.2, 2.0, 0.1],
+      text: 'An astronaut of mass MA (with her suit) floats at rest beside ART MB satellite in deep space, and she pushes off the satellite.' },
+    { A: 'cart A', B: 'cart B', mA: [0.25, 2.00, 0.05], mB: [0.25, 2.00, 0.05], mf: 2, a: [0.5, 6.0, 0.5],
+      text: 'Cart A (MA) and cart B (MB) rest against each other on a level, frictionless track. A spring-loaded plunger on cart A is released and pushes the carts apart.' },
+    { A: 'the student', B: 'the cart', mA: [45, 80, 1], mB: [20, 150, 5], mf: 0, a: [0.3, 2.5, 0.1],
+      text: 'A student (MA, including her skateboard) stands at rest on a skateboard next to ART MB loaded cart. She pushes off the cart, and both roll apart on a level floor with negligible friction.' }
+  ]
+  Gen.define({
+    id: 'u2-a-n3-pushoff', topic: '2.3', also: ['2.5'], skill: 'scale', difficulty: 2,
+    title: 'Two objects push off each other: equal forces, unequal accelerations',
+    make: function (h) {
+      var S = h.pick(PUSH)
+      var mA = h.step(S.mA[0], S.mA[1], S.mA[2]), mB = h.step(S.mB[0], S.mB[1], S.mB[2])
+      var r = Math.max(mA, mB) / Math.min(mA, mB)
+      if (r < 1.25 || r > 6) return null
+      function kg(x) { return h.fix(x, S.mf) + ' kg' }
+      var giveA = h.chance(0.5)
+      var X = giveA ? S.A : S.B, Y = giveA ? S.B : S.A, mX = giveA ? mA : mB, mY = giveA ? mB : mA
+      var aX = h.step(S.a[0], S.a[1], S.a[2])
+      var aTxt = h.sig(aX, 2) + ' ' + MS2
+      var stem0 = '<p>' + S.text.replace('MA', kg(mA)).replace('ART MB', art(kg(mB)) + ' MB').replace('MB', kg(mB)) + ' At one instant during the push, ' + X + ' has an acceleration of magnitude ' + aTxt + '.</p>'
+      function A(x) { return h.sig(x, 3) + ' ' + MS2 }
+      function N(x) { return h.sig(x, 3) + ' N' }
+      var Fp = mX * aX
+
+      if (h.chance(0.6)) {
+        var aY = aX * mX / mY
+        var wrong = [
+          { text: A(aX), v: aX, why: 'This assumes the two accelerations are equal. The forces are equal in size (Newton’s third law), but the same force gives the smaller mass the larger acceleration.' },
+          { text: A(aX * mY / mX), v: aX * mY / mX, why: 'This inverts the mass ratio, giving the heavier object the larger acceleration. With equal forces, acceleration is inversely proportional to mass: ' + aTxt + ' × ' + kg(mX) + ' ÷ ' + kg(mY) + '.' },
+          { text: A(aX * mX / (mX + mY)), v: aX * mX / (mX + mY), why: 'This divides the force by the combined mass, as if one force accelerated both objects together. The force on ' + Y + ' acts on ' + Y + ' alone, so divide by ' + Y + '’s mass only.' },
+          { text: A(aX + aY), v: aX + aY, why: 'This adds the two accelerations, which describes how fast the objects speed apart relative to each other. The question asks for ' + Y + '’s own acceleration.' }
+        ]
+        if (mY > mX) wrong.push({ text: '0 ' + MS2, v: 0, why: 'This assumes the heavier object does not move. By the third law it is pushed exactly as hard as the lighter one, so it accelerates too, only less.' })
+        return {
+          stem: stem0 + '<p>What is the magnitude of the acceleration of ' + Y + ' at that instant?</p>',
+          correct: { text: A(aY), v: aY, why: 'The force on ' + X + ' is ' + kg(mX) + ' × ' + aTxt + ' = ' + N(Fp) + '. By Newton’s third law ' + Y + ' feels a force of the same size, so the acceleration of ' + Y + ' is ' + N(Fp) + ' ÷ ' + kg(mY) + ' = ' + A(aY) + '.' },
+          wrong: wrong,
+          solution: '<p>The push is an interaction: the force on ' + X + ' and the force on ' + Y + ' are a third-law pair, equal in magnitude and opposite in direction.</p><p>Force on ' + X + ': ' + h.v('F') + ' = ' + h.v('m') + h.v('a') + ' = ' + kg(mX) + ' × ' + aTxt + ' = ' + N(Fp) + '.</p><p>Acceleration of ' + Y + ': ' + h.v('a') + ' = ' + h.v('F') + '/' + h.v('m') + ' = ' + N(Fp) + ' ÷ ' + kg(mY) + ' = ' + A(aY) + '. Equivalently, the accelerations are in the inverse ratio of the masses: ' + aTxt + ' × ' + kg(mX) + ' ÷ ' + kg(mY) + '.</p>',
+          takeaway: 'Third-law forces are equal, but accelerations are not: each acceleration is inversely proportional to its mass, so the lighter object accelerates more.'
+        }
+      }
+      return {
+        stem: stem0 + '<p>What is the magnitude of the force that ' + X + ' exerts on ' + Y + ' at that instant?</p>',
+        correct: { text: N(Fp), v: Fp, why: 'The force ' + Y + ' exerts on ' + X + ' is ' + kg(mX) + ' × ' + aTxt + ' = ' + N(Fp) + ' (it is the only horizontal force on ' + X + '). By Newton’s third law, ' + X + ' pushes on ' + Y + ' with the same magnitude.' },
+        wrong: [
+          { text: N(mY * aX), v: mY * aX, why: 'This multiplies ' + Y + '’s mass by ' + X + '’s acceleration. Each mass goes with its own acceleration; the force on ' + X + ' is ' + kg(mX) + ' × ' + aTxt + ', and the force on ' + Y + ' has the same size.' },
+          { text: N((mX + mY) * aX), v: (mX + mY) * aX, why: 'This uses the combined mass, as if the push accelerated both objects together at ' + aTxt + '. Each object feels only the force from the other; the force on ' + X + ' is ' + h.v('m') + h.v('a') + ' for ' + X + ' alone.' },
+          { text: N(Fp / 2), v: Fp / 2, why: 'This splits the push between the two objects. A third-law pair is not shared out: each object receives a full-size force, equal in magnitude and opposite in direction.' },
+          { text: N(2 * Fp), v: 2 * Fp, why: 'This adds the two forces of the pair, as if both acted on ' + Y + '. Only the push from ' + X + ' acts on ' + Y + '; the other force of the pair acts on ' + X + '.' }
+        ],
+        solution: '<p>The only horizontal force on ' + X + ' is the push from ' + Y + ', so its size is ' + h.v('m') + h.v('a') + ' = ' + kg(mX) + ' × ' + aTxt + ' = ' + N(Fp) + '.</p><p>The force ' + X + ' exerts on ' + Y + ' is the third-law partner of that force: same type (contact), same magnitude, opposite direction, acting on the other object. So it is also ' + N(Fp) + ', whatever the masses.</p>',
+        takeaway: 'The two forces of an interaction pair are always equal in size, even when the masses differ; find one with F = ma on the object you know.'
+      }
+    }
+  })
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // 2.4  u2-a-n1-graph: net force at an instant from a v–t graph (flat section means zero net force).
+  var VT = [
+    { obj: 'cart', what: 'a cart on a straight, level track', m: [0.50, 2.00, 0.25], mf: 2, vs: 0.5, kmax: 6, tu: 1 },
+    { obj: 'skater', what: 'an ice skater moving along a straight line', m: [40, 80, 5], mf: 0, vs: 0.5, kmax: 8, tu: 1 },
+    { obj: 'cyclist', what: 'a cyclist (rider and bicycle together) on a straight, level road', m: [60, 95, 5], mf: 0, vs: 1, kmax: 9, tu: 2 },   // tu 2: at most 9 m/s in 4 s, a realistic 2.25 m/s²
+    { obj: 'car', what: 'a car on a straight, level road', m: [900, 1600, 50], mf: 0, vs: 2, kmax: 12, tu: 2 }
+  ]
+  Gen.define({
+    id: 'u2-a-n1-graph', topic: '2.4', also: ['2.5', '1.3'], skill: 'graph', difficulty: 2,
+    title: 'Net force at an instant from a velocity–time graph',
+    make: function (h) {
+      var S = h.pick(VT), m = h.step(S.m[0], S.m[1], S.m[2]), dir = h.chance(0.5) ? 1 : -1
+      var k0 = h.int(0, S.kmax - 2), k1 = h.int(k0 + 2, S.kmax), k3 = h.int(0, k1 - 2)
+      var n1 = h.int(2, 4), n2 = h.int(2, 4), n3 = h.int(2, 4), tu = S.tu
+      var t1 = n1 * tu, t2 = t1 + n2 * tu, t3 = t2 + n3 * tu
+      var V0 = h.clean(dir * k0 * S.vs), V1 = h.clean(dir * k1 * S.vs), V3 = h.clean(dir * k3 * S.vs)
+      var seg = h.pick([1, 1, 2, 2, 2, 3, 3])
+      var tq = seg === 1 ? tu * h.int(1, n1 - 1) : seg === 2 ? t1 + tu * h.int(1, n2 - 1) : t2 + tu * h.int(1, n3 - 1)
+      var s1 = (V1 - V0) / t1, s3 = (V3 - V1) / (t3 - t2)
+      function vel(t) { return t <= t1 ? V0 + s1 * t : t <= t2 ? V1 : V1 + s3 * (t - t2) }
+      var vq = vel(tq), sl = seg === 1 ? s1 : seg === 2 ? 0 : s3, F = m * sl
+      var dv = S.vs < 1 ? 1 : 0
+      function fv(x) { return h.fix(x, dv) }
+      function par(x) { return x < 0 ? '(' + fv(x) + ')' : fv(x) }
+      function fvq(x) { return Math.abs(parseFloat(fv(x).replace('−', '-')) - x) < 1e-9 ? fv(x) : h.sig(x, 3) }
+      function sp(x) { return x < 0 ? '(' + h.sig(x, 3) + ' ' + MS2 + ')' : h.sig(x, 3) + ' ' + MS2 }
+      function ts(t) { return h.fix(t, 0) + ' s' }
+      function N(x) { return x === 0 ? '0 N' : h.sig(x, 3) + ' N' }
+      var mTxt = h.fix(m, S.mf) + ' kg', obj = S.obj
+
+      // figure
+      var top = k1 + 1, step = top > 10 ? 2 : 1, yt = []
+      for (var k = 0; k <= top; k += step) yt.push(h.clean(dir * k * S.vs))
+      if (yt[yt.length - 1] !== h.clean(dir * top * S.vs)) yt.push(h.clean(dir * (yt.length * step) * S.vs))
+      yt.sort(function (p, q) { return p - q })
+      var xt = []
+      for (var t = 0; t <= t3 + tu + 1e-9; t += tu) xt.push(h.clean(t))
+      var fig = { type: 'xy', alt: 'Velocity–time graph. The velocity changes steadily from ' + fv(V0) + ' m/s at t = 0 to ' + fv(V1) + ' m/s at t = ' + ts(t1) + ', stays at ' + fv(V1) + ' m/s until t = ' + ts(t2) + ', then changes steadily to ' + fv(V3) + ' m/s at t = ' + ts(t3) + ', where the graph ends.',
+        xLabel: 'Time (s)', yLabel: 'Velocity (m/s)', x: { min: 0, max: xt[xt.length - 1], ticks: xt }, y: { min: yt[0], max: yt[yt.length - 1], ticks: yt },
+        series: [{ pts: [[0, V0], [t1, V1], [t2, V1], [t3, V3]], mode: 'line' }], grid: true }
+      var stem = '<p>The graph shows the velocity of ' + S.what + '. The ' + obj + ' has a mass of ' + mTxt + '. Positive is to the right' + (dir > 0 ? ', and the ' + obj + ' moves to the right the whole time.' : '; the ' + obj + ' moves to the left the whole time, so the velocity is negative.') + '</p>'
+      var ask = '<p>What is the net force on the ' + obj + ' at ' + h.v('t') + ' = ' + ts(tq) + '? A positive answer means the net force points to the right; a negative answer means it points to the left.</p>'
+
+      var wrong = []
+      function add(v, why) { wrong.push({ text: N(v), v: v, why: why }) }
+      var dirWord = dir > 0 ? 'positive' : 'negative', oppWord = dir > 0 ? 'negative' : 'positive'
+      if (seg === 1) add(-F, 'This has the right size but the wrong sign. While the ' + obj + ' speeds up, the acceleration (and so the net force) points the same way as the velocity, which is ' + dirWord + ' here.')
+      if (seg === 3) {
+        add(-F, 'This has the right size but the wrong sign. While the ' + obj + ' slows down, the acceleration (and so the net force) points opposite to the velocity, so it is ' + oppWord + ' here.')
+        add(0, 'This assumes no net force acts once nothing pushes the ' + obj + ' along. Its velocity is changing (it is slowing down), and any change in velocity needs a net force.')
+        add(m * (V3 - V1) / t3, 'This divides the change in velocity of the last section by the clock time at its end (' + ts(t3) + ') instead of by how long that section lasts (' + ts(t3 - t2) + ').')
+      }
+      add(m * vq / tq, 'This divides the velocity at that instant (' + fvq(vq) + ' m/s) by the clock reading (' + ts(tq) + '), as if the ' + obj + ' had sped up steadily from rest since t = 0. The acceleration at an instant is the slope of the graph there' + (seg === 2 ? ', which is zero.' : '.'))
+      add(m * vq, 'This multiplies the mass by the velocity (' + fvq(vq) + ' m/s). The net force sets the acceleration, the slope of the v–t graph, not the velocity itself.' + (seg === 2 ? ' Moving at constant velocity needs no net force.' : ''))
+      if (seg !== 1) add(m * s1, 'This uses the slope of the first section (0 to ' + ts(t1) + '), as if the force that changed the velocity then were still acting at t = ' + ts(tq) + '. The net force at that time depends on the slope at that time.')
+      if (seg !== 3) add(m * s3, 'This uses the slope of the last section (' + ts(t2) + ' to ' + ts(t3) + '), where the velocity changes toward ' + fv(V3) + ' m/s, instead of the slope at t = ' + ts(tq) + '.')
+      add(m * (V3 - V0) / t3, 'This uses the average acceleration over the whole graph, (' + fv(V3) + ' − ' + par(V0) + ') m/s ÷ ' + ts(t3) + '. The net force at one instant depends on the slope at that instant.')
+
+      var why, sol
+      if (seg === 2) {
+        why = 'From ' + ts(t1) + ' to ' + ts(t2) + ' the graph is flat: the velocity is constant at ' + fv(V1) + ' m/s, so the acceleration is zero. By Newton’s first law the net force is zero, even though the ' + obj + ' is moving.'
+        sol = '<p>At t = ' + ts(tq) + ' the graph is in its flat section (' + ts(t1) + ' to ' + ts(t2) + '), so the slope, which is the acceleration, is zero.</p><p>Newton’s first law: constant velocity (here ' + fv(V1) + ' m/s) means the forces on the ' + obj + ' are balanced, so the net force is 0 N. Forces still act on it, but they cancel. A net force would be needed only to change the velocity.</p>'
+      } else {
+        var ta = seg === 1 ? 0 : t2, tb = seg === 1 ? t1 : t3, va = seg === 1 ? V0 : V1, vb = seg === 1 ? V1 : V3
+        var slT = 'slope = (' + fv(vb) + ' − ' + par(va) + ') m/s ÷ ' + ts(tb - ta) + ' = ' + h.sig(sl, 3) + ' ' + MS2
+        why = 'The net force is mass times the slope of the v–t graph at that time: ' + slT + ', so ' + h.v('F', 'net') + ' = ' + mTxt + ' × ' + sp(sl) + ' = ' + N(F) + '.'
+        sol = '<p>At t = ' + ts(tq) + ' the ' + obj + ' is in the section from ' + ts(ta) + ' to ' + ts(tb) + ', where the ' + obj + ' is ' + (seg === 1 ? 'speeding up' : 'slowing down') + '. The acceleration is the slope of that straight section: ' + slT + '.</p><p>Newton’s second law: ' + h.v('F', 'net') + ' = ' + h.v('m') + h.v('a') + ' = ' + mTxt + ' × ' + sp(sl) + ' = ' + N(F) + '. The sign is ' + (F > 0 ? 'positive (to the right)' : 'negative (to the left)') + ' because the ' + obj + ' is ' + (seg === 1 ? 'speeding up, so the net force points along the velocity.' : 'slowing down, so the net force points opposite to the velocity.') + '</p>'
+      }
+      return {
+        stem: stem, figures: [fig], ask: ask,
+        correct: { text: N(F), v: F, why: why },
+        wrong: wrong,
+        solution: sol,
+        takeaway: 'Net force is mass times the slope of the v–t graph: a flat section means zero net force, however fast the object is moving.'
+      }
+    }
+  })
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // 2.4  u2-a-n1-coast: a force acts for a while and then stops; with no net force the velocity stays constant.
+  var COAST = [
+    { obj: 'probe', her: 'its', it: 'it', m: [400, 1200, 50], mf: 0, F: [100, 600, 25], Ff: 0, v0: [5, 40, 0.5], vf: 1, t1: [2, 10, 1], tf: 1,
+      text: function (m, v0, F, d, t1) { return Art(m) + ' ' + m + ' space probe drifts through deep space at a constant ' + v0 + '. Its thruster then pushes it with a constant force of ' + F + ' ' + d + ' for ' + t1 + ' and then shuts off.' } },
+    { obj: 'glider', her: 'its', it: 'it', m: [0.20, 0.60, 0.05], mf: 2, F: [0.05, 0.30, 0.01], Ff: 3, v0: [0.10, 0.60, 0.05], vf: 2, t1: [1, 4, 0.5], tf: 1,
+      text: function (m, v0, F, d, t1) { return Art(m) + ' ' + m + ' glider moves along a level air track (friction negligible) at ' + v0 + '. A small fan mounted on the glider then pushes it with a constant force of ' + F + ' ' + d + ' for ' + t1 + ' and is then switched off.' } },
+    { obj: 'skater', her: 'her', it: 'her', m: [40, 75, 1], mf: 0, F: [20, 60, 5], Ff: 0, v0: [1.0, 3.0, 0.1], vf: 1, t1: [1, 2.5, 0.5], tf: 1,
+      text: function (m, v0, F, d, t1) { return Art(m) + ' ' + m + ' skater glides in a straight line across smooth ice (friction negligible) at ' + v0 + '. A friend then pushes her with a steady horizontal force of ' + F + ' ' + d + ' for ' + t1 + ' and then lets go.' } }
+  ]
+  Gen.define({
+    id: 'u2-a-n1-coast', topic: '2.4', also: ['2.5', '1.2'], skill: 'concept', difficulty: 2,
+    title: 'Speed after a force stops acting (no net force, constant velocity)',
+    make: function (h) {
+      var S = h.pick(COAST), push = h.chance(0.6)
+      var m = h.step(S.m[0], S.m[1], S.m[2]), v0 = h.step(S.v0[0], S.v0[1], S.v0[2]), t1 = h.step(S.t1[0], S.t1[1], S.t1[2])
+      var F, Ftxt
+      if (push) { F = h.step(S.F[0], S.F[1], S.F[2]); Ftxt = h.fix(F, S.Ff) + ' N' } else {
+        F = h.roundSig(m * h.step(0.5, 0.8, 0.05) * v0 / t1, 2); Ftxt = h.sig(F, 2) + ' N'
+      }
+      var a = F / m, dv = a * t1, v1 = push ? v0 + dv : v0 - dv
+      if (!push && v1 < 0.15 * v0) return null
+      if (!push && F > 4 * S.F[1]) return null   // keep the braking force realistic for the object (thruster, fan, friend)
+      if (push && (dv < 0.2 * v0 || dv > 4 * v0)) return null
+      var t2 = h.clean(t1 * h.pick([0.5, 1.5, 2, 2, 3]))
+      if (Math.abs(Math.round(t2 * 10) - t2 * 10) > 1e-6) t2 = h.clean(2 * t1)
+      var tTxt = function (t) { return h.fix(t, S.tf) + ' s' }
+      var vT = function (v) { return h.fix(v, S.vf) + ' m/s' }
+      var d = push ? 'in ' + S.her + ' direction of motion' : 'opposite to ' + S.her + ' direction of motion'
+      var stem = '<p>' + S.text(h.fix(m, S.mf) + ' kg', vT(v0), Ftxt, d, tTxt(t1)) + '</p>'
+      var useClock = h.chance(0.5)
+      var ask = useClock ? '<p>Take ' + h.v('t') + ' = 0 at the moment the force begins. What is the ' + S.obj + '’s speed at ' + h.v('t') + ' = ' + tTxt(t1 + t2) + '?</p>'
+        : '<p>What is the ' + S.obj + '’s speed ' + tTxt(t2) + ' after the force stops?</p>'
+      function V(x) { return x === 0 ? '0 m/s' : h.sig(x, 3) + ' m/s' }
+      var aTxt = h.sig(a, 3) + ' ' + MS2, sg = push ? 1 : -1
+      var after = 'After the force stops, no net force acts, so by Newton’s first law the velocity stays at ' + V(v1) + '.'
+      var wrong = [
+        { v: v0 + sg * a * (t1 + t2), why: 'This keeps the acceleration going for the whole ' + tTxt(t1 + t2) + ', as if the ' + S.obj + ' kept ' + (push ? 'speeding up' : 'slowing down') + ' after the force stopped. With no net force the velocity no longer changes.' },
+        { v: v0, why: 'This ignores the push. While the ' + Ftxt + ' force acted for ' + tTxt(t1) + ', it changed the speed by ' + h.v('a') + h.v('t') + ' = ' + V(dv) + '; the ' + S.obj + ' keeps that new speed afterward.' },
+        { v: 0, why: 'This assumes the ' + S.obj + ' stops once the force stops, as if motion needed a force to keep going. With friction negligible, nothing slows ' + S.it + ', so the ' + S.obj + ' keeps moving at ' + V(v1) + '.' },
+        { v: dv, why: 'This gives only the change in speed, ' + h.v('a') + h.v('t', '1') + ' = ' + aTxt + ' × ' + tTxt(t1) + ', and forgets that the ' + S.obj + ' was already moving at ' + vT(v0) + '.' }
+      ]
+      if (t2 !== t1) wrong.push({ v: v0 + sg * a * t2, why: 'This uses the coasting time, ' + tTxt(t2) + ', in ' + h.v('v') + ' = ' + h.v('v', '0') + ' + ' + h.v('a') + h.v('t') + '. The speed changes only while the force acts, which is for ' + tTxt(t1) + '.' })
+      if (push) wrong.push({ v: v1 - a * t2, why: 'This assumes the ' + S.obj + ' slows down at the same rate once the force stops, as if it needed the force to keep its speed. With no net force its speed stays constant.' })
+      else wrong.push({ v: v0 + dv, why: 'This adds the change in speed. The force points opposite to the motion, so it reduces the speed: ' + vT(v0) + ' − ' + V(dv) + '.' })
+      return {
+        stem: stem + ask,
+        correct: { text: V(v1), v: v1, why: 'While the force acts, ' + h.v('a') + ' = ' + h.v('F') + '/' + h.v('m') + ' = ' + aTxt + ', so the speed changes by ' + aTxt + ' × ' + tTxt(t1) + ' = ' + V(dv) + ', to ' + V(v1) + '. ' + after },
+        wrong: apart(wrong.filter(function (w) { return w.v === 0 || w.v >= 0.05 * v0 }).map(function (w) { return { text: V(w.v), v: w.v, why: w.why } }), v1, 0.03 * v0),
+        solution: '<p>While the force acts: ' + h.v('a') + ' = ' + h.v('F') + '/' + h.v('m') + ' = ' + Ftxt + ' ÷ ' + h.fix(m, S.mf) + ' kg = ' + aTxt + ', ' + (push ? 'along' : 'opposite to') + ' the motion. After ' + tTxt(t1) + ' the speed is ' + vT(v0) + ' ' + (push ? '+' : '−') + ' ' + aTxt + ' × ' + tTxt(t1) + ' = ' + V(v1) + '.</p><p>Once the force stops, the net force is zero (friction is negligible). By Newton’s first law the ' + S.obj + ' keeps a constant velocity, so ' + S.her + ' speed is still ' + V(v1) + ' at the time asked.</p>',
+        takeaway: 'A force changes velocity only while it acts; once the net force is zero, the object keeps whatever velocity it has.'
+      }
+    }
+  })
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // 2.5  u2-a-n2-pulley: cart and hanging mass, Atwood machine, and how a changes when one mass is doubled.
+  Gen.define({
+    id: 'u2-a-n2-pulley', topic: '2.5', skill: 'setup', difficulty: 2,
+    title: 'Connected objects over a pulley: acceleration, tension and scaling',
+    make: function (h) {
+      var gv = gOf(h), G = useG(h, gv), mode = h.pick(['ta', 'tt', 'aa', 'at', 'sc'])
+      function A(x) { return x === 0 ? '0 ' + MS2 : h.sig(x, 3) + ' ' + MS2 }
+      function N(x) { return x === 0 ? '0 N' : h.sig(x, 3) + ' N' }
+      function kg(x) { return h.sig(x, 3) + ' kg' }
+      var gS = h.v('g'), aS = h.v('a'), TS = h.v('T')
+
+      if (mode === 'ta' || mode === 'tt' || mode === 'sc') {
+        var cart = h.chance(0.5), obj = cart ? 'cart' : 'block'
+        var mc = cart ? h.step(0.40, 2.00, 0.10) : h.step(1.0, 8.0, 0.5), mh = cart ? h.step(0.10, 1.00, 0.05) : h.step(0.5, 6.0, 0.5)
+        if (Math.abs(mc - mh) < 0.1) return null
+        var mcS = h.v('m', 'c'), mhS = h.v('m', 'h')
+        var stem = '<p>' + Art(kg(mc)) + ' ' + kg(mc) + ' ' + obj + ' (' + mcS + ') on a ' + (cart ? 'level, frictionless track' : 'level, frictionless table') + ' is tied to a light string that passes over a light, frictionless pulley at the edge and holds ' + art(kg(mh)) + ' ' + kg(mh) + ' hanging mass (' + mhS + '). The system is released from rest. ' + G + '</p>'
+        var Mt = mc + mh, a = mh * gv / Mt, T = mc * a
+        var aW = 'The hanging weight ' + mhS + gS + ' is the only force pulling the system along the string, and it must accelerate both masses: ' + aS + ' = ' + mhS + gS + ' ÷ (' + mcS + ' + ' + mhS + ')'
+        if (mode === 'ta') {
+          return {
+            stem: stem + '<p>What is the magnitude of the acceleration of the ' + obj + '?</p>',
+            correct: { text: A(a), v: a, why: aW + ' = ' + N(mh * gv) + ' ÷ ' + kg(Mt) + ' = ' + A(a) + '.' },
+            wrong: apart([
+              { text: A(gv), v: gv, why: 'This treats the hanging mass as falling freely. The string pulls up on it, because it has to drag the ' + obj + ' along, so its acceleration is less than ' + gS + '.' },
+              { text: A(mh * gv / mc), v: mh * gv / mc, why: 'This divides the hanging weight by the ' + obj + '’s mass alone. The same pull must accelerate both the ' + obj + ' and the hanging mass, so divide by the total mass.' },
+              { text: A((mh - mc) * gv / Mt), v: (mh - mc) * gv / Mt, why: 'This subtracts the ' + obj + '’s weight, as in an Atwood machine. The ' + obj + '’s weight is vertical and balanced by the normal force, so it does not oppose the motion.' },
+              { text: A(mc * gv / Mt), v: mc * gv / Mt, why: 'This uses the ' + obj + '’s weight as the driving force. Only the hanging mass’s weight acts along the string; the ' + obj + '’s weight is balanced by the normal force.' },
+              { text: A(0), v: 0, why: 'This assumes the string tension equals the hanging weight, which would make the net force zero. Tension equals the hanging weight only when nothing accelerates; here the system speeds up.' }
+            ].filter(function (w) { return w.v >= 0 }), a, 0.015 * a),
+            solution: '<p>Forces along the string: the hanging weight ' + mhS + gS + ' = ' + N(mh * gv) + ' pulls the system; the tension is internal to the system. The ' + obj + '’s weight is balanced by the normal force.</p><p>' + aS + ' = ' + mhS + gS + ' ÷ (' + mcS + ' + ' + mhS + ') = ' + N(mh * gv) + ' ÷ ' + kg(Mt) + ' = ' + A(a) + '. Both objects have this acceleration because the string does not stretch.</p>',
+            takeaway: 'For connected objects, divide the net force along the string by the total mass; weights balanced by normal forces do not count.'
+          }
+        }
+        if (mode === 'tt') {
+          return {
+            stem: stem + '<p>What is the tension in the string while the objects move?</p>',
+            correct: { text: N(T), v: T, why: 'First ' + aS + ' = ' + mhS + gS + ' ÷ (' + mcS + ' + ' + mhS + ') = ' + A(a) + '. The string is the only horizontal force on the ' + obj + ', so ' + TS + ' = ' + mcS + aS + ' = ' + kg(mc) + ' × ' + A(a) + ' = ' + N(T) + '.' },
+            wrong: apart([
+              { text: N(mh * gv), v: mh * gv, why: 'This takes the tension to be the hanging weight. The hanging mass accelerates downward, so the string must pull up on it with less than its weight.' },
+              { text: N(mc * gv), v: mc * gv, why: 'This uses the ' + obj + '’s weight. That weight is balanced by the normal force; the string only has to accelerate the ' + obj + ' horizontally, ' + TS + ' = ' + mcS + aS + '.' },
+              { text: N(mh * a), v: mh * a, why: 'This applies ' + TS + ' = ' + h.v('m') + aS + ' to the hanging mass but leaves out its weight. For the hanging mass, ' + mhS + gS + ' − ' + TS + ' = ' + mhS + aS + '.' },
+              { text: N(mh * (gv + a)), v: mh * (gv + a), why: 'This adds ' + mhS + aS + ' to the hanging weight. The hanging mass accelerates downward, so the tension is less than its weight: ' + TS + ' = ' + mhS + '(' + gS + ' − ' + aS + ').' },
+              { text: N(0), v: 0, why: 'This assumes the hanging mass falls freely, which would leave the string slack. The string has to drag the ' + obj + ' along, so it stays taut.' }
+            ], T, 0.015 * T),
+            solution: '<p>System (both objects): ' + aS + ' = ' + mhS + gS + ' ÷ (' + mcS + ' + ' + mhS + ') = ' + N(mh * gv) + ' ÷ ' + kg(Mt) + ' = ' + A(a) + '.</p><p>' + cap(obj) + ' alone: the tension is the only horizontal force, so ' + TS + ' = ' + mcS + aS + ' = ' + kg(mc) + ' × ' + A(a) + ' = ' + N(T) + '.</p><p>Check with the hanging mass: ' + mhS + '(' + gS + ' − ' + aS + ') = ' + N(mh * (gv - a)) + ', less than its weight, as it must be.</p>',
+            takeaway: 'String tension is less than the hanging weight whenever the hanging object accelerates downward; find a first, then use one object.'
+          }
+        }
+        // scaling: double one mass
+        var dblH = h.chance(0.5), f = dblH ? 2 * Mt / (mc + 2 * mh) : Mt / (2 * mc + mh)
+        var invWhy = 'This divides the old acceleration by the new one (' + A(a) + ' ÷ ' + A(a * f) + '), which turns the ratio upside down. The comparison asked for is new ÷ old: ' + A(a * f) + ' ÷ ' + A(a) + '.'
+        function fText(x) { return x === 1 ? 'It stays the same' : x === 2 ? 'It doubles' : x === 0.5 ? 'It is halved' : 'It becomes ' + h.sig(x, 3) + ' times as large' }
+        var wr = dblH ? [
+          { v: 2, why: 'This assumes the acceleration is proportional to the hanging mass. Doubling it doubles the pulling force, but it also increases the total mass to be accelerated, so the factor is less than 2.' },
+          { v: 1, why: 'This assumes mass cancels, as in free fall. Here the extra hanging mass adds pulling force but the ' + obj + '’s mass does not change, so the acceleration does change.' },
+          { v: 0.5, why: 'This treats more mass as meaning less acceleration. The added mass hangs, so it adds to the pulling force as well as to the mass being accelerated.' },
+          { v: Mt / (mc + 2 * mh), why: 'This accounts for the larger total mass but not for the larger pulling force. The hanging weight doubles too: ' + aS + '′ = 2' + mhS + gS + ' ÷ (' + mcS + ' + 2' + mhS + ').' },
+          { v: 1 / f, why: invWhy }
+        ] : [
+          { v: 0.5, why: 'This treats ' + aS + ' as inversely proportional to the ' + obj + '’s mass alone. The hanging mass is accelerated too, so the total mass grows by less than a factor of 2.' },
+          { v: 1, why: 'This assumes the acceleration stays the same because the hanging weight is unchanged. The same pulling force must now accelerate more mass, so the acceleration decreases.' },
+          { v: 2, why: 'This assumes a heavier ' + obj + ' means more driving force. The ' + obj + '’s weight is balanced by the normal force and does not pull along the string.' },
+          { v: 2 * Mt / (2 * mc + mh), why: 'This uses the ' + obj + '’s weight, ' + mcS + gS + ', as the force that drives the system, so a heavier ' + obj + ' seems to pull harder. That weight is balanced by the normal force; only the hanging weight ' + mhS + gS + ' pulls along the string.' },
+          { v: 1 / f, why: invWhy }
+        ]
+        return {
+          difficulty: 3, skill: 'scale', ordered: true,
+          stem: stem + '<p>The ' + (dblH ? 'hanging mass is replaced by one of ' + kg(2 * mh) : obj + ' is replaced by one of ' + kg(2 * mc)) + ', and everything else stays the same. How does the magnitude of the acceleration compare with its value before?</p>',
+          correct: { text: fText(f), v: f, why: 'Before: ' + aS + ' = ' + mhS + gS + ' ÷ (' + mcS + ' + ' + mhS + ') = ' + A(a) + '. After: ' + (dblH ? '2' + mhS + gS + ' ÷ (' + mcS + ' + 2' + mhS + ')' : mhS + gS + ' ÷ (2' + mcS + ' + ' + mhS + ')') + ' = ' + A(a * f) + '. Ratio: ' + h.sig(f, 3) + '.' },
+          wrong: apart(wr, f, 0.03).map(function (w) { return { text: fText(w.v), v: w.v, why: w.why } }),
+          solution: '<p>' + aS + ' = (net force along the string) ÷ (total mass) = ' + mhS + gS + ' ÷ (' + mcS + ' + ' + mhS + ').</p><p>Before: ' + N(mh * gv) + ' ÷ ' + kg(Mt) + ' = ' + A(a) + '. After: ' + (dblH ? N(2 * mh * gv) + ' ÷ ' + kg(mc + 2 * mh) : N(mh * gv) + ' ÷ ' + kg(2 * mc + mh)) + ' = ' + A(a * f) + '.</p><p>Ratio: ' + A(a * f) + ' ÷ ' + A(a) + ' = ' + h.sig(f, 3) + '. ' + (dblH ? 'The force doubles but the total mass grows too, so the factor is less than 2.' : 'The force is unchanged but the total mass grows by less than a factor of 2, so the factor is more than ½.') + '</p>',
+          takeaway: 'Before scaling, write a = (net force) ÷ (total mass) and ask what each change does to the top and the bottom.'
+        }
+      }
+
+      // Atwood machine
+      var m1 = h.step(0.5, 6.0, 0.5), m2 = h.clean(m1 + h.step(0.5, 3.0, 0.5))
+      var m1S = h.v('m', '1'), m2S = h.v('m', '2'), M2 = m1 + m2
+      var aa = (m2 - m1) * gv / M2, Ta = 2 * m1 * m2 * gv / M2
+      var st2 = '<p>Two blocks hang from the ends of a light string that passes over a light, frictionless pulley: ' + m1S + ' = ' + kg(m1) + ' on one side and ' + m2S + ' = ' + kg(m2) + ' on the other. The blocks are released from rest. ' + G + '</p>'
+      if (mode === 'aa') {
+        return {
+          stem: st2 + '<p>What is the magnitude of the acceleration of each block?</p>',
+          correct: { text: A(aa), v: aa, why: 'Along the string, the net force is ' + m2S + gS + ' − ' + m1S + gS + ' = ' + N((m2 - m1) * gv) + ', and it accelerates both blocks: ' + aS + ' = ' + N((m2 - m1) * gv) + ' ÷ ' + kg(M2) + ' = ' + A(aa) + '.' },
+          wrong: apart([
+            { text: A(gv), v: gv, why: 'This treats the heavier block as falling freely. The string pulls up on it, because the lighter block on the other side holds it back.' },
+            { text: A(m2 * gv / M2), v: m2 * gv / M2, why: 'This forgets to subtract the lighter block’s weight, which pulls the other way along the string. The net force is ' + m2S + gS + ' − ' + m1S + gS + '.' },
+            { text: A((m2 - m1) * gv / m2), v: (m2 - m1) * gv / m2, why: 'This divides the net force by the heavier block’s mass alone. The net force must accelerate both blocks, so divide by ' + m1S + ' + ' + m2S + '.' },
+            { text: A((m2 - m1) * gv / m1), v: (m2 - m1) * gv / m1, why: 'This divides the net force by the lighter block’s mass alone. Both blocks move together, so divide by ' + m1S + ' + ' + m2S + ' = ' + kg(M2) + '.' },
+            { text: A(0), v: 0, why: 'This assumes the equal tension on both sides balances the system. The tension is the same on both blocks, but their weights differ, so the system accelerates.' }
+          ], aa, 0.015 * aa),
+          solution: '<p>Treat both blocks as one system moving along the string. The heavier weight pulls one way and the lighter weight the other; the tension is internal.</p><p>Net force: (' + kg(m2) + ' − ' + kg(m1) + ') × ' + gStr(gv) + ' ' + MS2 + ' = ' + N((m2 - m1) * gv) + '. Total mass: ' + kg(M2) + '.</p><p>' + aS + ' = ' + N((m2 - m1) * gv) + ' ÷ ' + kg(M2) + ' = ' + A(aa) + '.</p>',
+          takeaway: 'In an Atwood machine the net force is the difference of the weights, and it accelerates the sum of the masses.'
+        }
+      }
+      return {
+        stem: st2 + '<p>What is the tension in the string while the blocks move?</p>',
+        correct: { text: N(Ta), v: Ta, why: 'First ' + aS + ' = (' + m2S + ' − ' + m1S + ')' + gS + ' ÷ (' + m1S + ' + ' + m2S + ') = ' + A(aa) + '. For the lighter block, ' + TS + ' − ' + m1S + gS + ' = ' + m1S + aS + ', so ' + TS + ' = ' + kg(m1) + ' × (' + gStr(gv) + ' + ' + h.sig(aa, 3) + ') ' + MS2 + ' = ' + N(Ta) + '.' },
+        wrong: apart([
+          { text: N(m2 * gv), v: m2 * gv, why: 'This sets the tension equal to the heavier block’s weight. That block accelerates downward, so the string must pull up on it with less than its weight.' },
+          { text: N(m1 * gv), v: m1 * gv, why: 'This sets the tension equal to the lighter block’s weight. That block accelerates upward, so the string must pull up on it with more than its weight.' },
+          { text: N(M2 * gv / 2), v: M2 * gv / 2, why: 'This averages the two weights. The tension does lie between them, but it is 2' + m1S + m2S + gS + ' ÷ (' + m1S + ' + ' + m2S + '), which is a little less than the average.' },
+          { text: N(M2 * gv), v: M2 * gv, why: 'This adds the two weights, as if the string held both blocks at once. Each block hangs from its own end, and the tension is less than the heavier block’s weight.' },
+          { text: N((m2 - m1) * gv), v: (m2 - m1) * gv, why: 'This uses the net force on the system as the tension. The tension is the pull of the string on each block, which must hold up most of each weight.' },
+          { text: N(m1 * aa), v: m1 * aa, why: 'This leaves out the lighter block’s weight. For that block, ' + TS + ' − ' + m1S + gS + ' = ' + m1S + aS + ', so ' + TS + ' = ' + m1S + '(' + gS + ' + ' + aS + ').' }
+        ], Ta, 0.015 * Ta),
+        solution: '<p>System: ' + aS + ' = (' + kg(m2) + ' − ' + kg(m1) + ') × ' + gStr(gv) + ' ' + MS2 + ' ÷ ' + kg(M2) + ' = ' + A(aa) + '.</p><p>Lighter block alone (accelerating upward): ' + TS + ' − ' + m1S + gS + ' = ' + m1S + aS + ', so ' + TS + ' = ' + m1S + '(' + gS + ' + ' + aS + ') = ' + N(Ta) + '.</p><p>Check with the heavier block: ' + m2S + '(' + gS + ' − ' + aS + ') = ' + N(m2 * (gv - aa)) + '. The tension lies between the two weights, ' + N(m1 * gv) + ' and ' + N(m2 * gv) + '.</p>',
+        takeaway: 'Atwood tension lies between the two weights: more than the lighter one (it speeds up upward), less than the heavier one.'
+      }
+    }
+  })
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // 2.5  u2-a-n2-elevator: apparent weight in an accelerating elevator (reading from motion, motion from reading).
+  Gen.define({
+    id: 'u2-a-n2-elevator', topic: '2.5', also: ['1.2'], skill: 'forces', difficulty: 2,
+    title: 'Apparent weight on a scale in an accelerating elevator',
+    make: function (h) {
+      var gv = gOf(h), G = useG(h, gv), m = h.int(45, 90), W = m * gv
+      function N(x) { return h.sig(x, 3) + ' N' }
+      function A(x) { return h.sig(x, 3) + ' ' + MS2 }
+      var FN = h.v('F', 'N'), mg = h.v('m') + h.v('g'), aS = h.v('a')
+      var person = h.pick(['student', 'passenger', 'technician'])
+      var base = Art(h.fix(m, 0)) + ' ' + h.fix(m, 0) + ' kg ' + person + ' stands on a bathroom scale (which reads in newtons) in an elevator. '
+
+      if (h.chance(0.55)) {
+        var upV = h.chance(0.5), speed = h.chance(0.5)
+        var vs = h.pick([0, 0, 0.5, 1.0]), Dv = h.step(1.0, 6.0, 0.5), Dt = h.pick([1.5, 2.0, 2.5, 3.0, 4.0])
+        var a = Dv / Dt
+        if (a < 0.4 || a > 3.0) return null
+        var vi = speed ? vs : vs + Dv, vf = speed ? vs + Dv : vs, vb = vs + Dv
+        var up = (upV && speed) || (!upV && !speed), sg = up ? 1 : -1, aUp = sg * a
+        var dw = upV ? 'upward' : 'downward'
+        function sp(v) { return h.fix(v, 1) + ' m/s' }
+        var mo
+        if (speed && vs === 0) mo = 'The elevator starts from rest and moves ' + dw + ', speeding up steadily to ' + sp(vf) + ' in ' + h.fix(Dt, 1) + ' s.'
+        else if (!speed && vs === 0) mo = 'The elevator is moving ' + dw + ' at ' + sp(vi) + ' and slows steadily to a stop in ' + h.fix(Dt, 1) + ' s.'
+        else mo = 'The elevator is moving ' + dw + ' and ' + (speed ? 'speeds up' : 'slows down') + ' steadily from ' + sp(vi) + ' to ' + sp(vf) + ' in ' + h.fix(Dt, 1) + ' s.'
+        var R = m * (gv + aUp)
+        var dirWhy = (speed ? 'Speeding up' : 'Slowing down') + ' while moving ' + dw + ' means the acceleration points ' + (up ? 'up' : 'down')
+        var cand = [
+          { v: W, why: 'This ignores the acceleration. The scale reads the weight, ' + mg + ' = ' + N(W) + ', only when the acceleration is zero; here it is ' + A(a) + ' ' + (up ? 'upward' : 'downward') + '.' },
+          { v: m * (gv - aUp), why: speed ? 'This reverses the direction of the acceleration. ' + dirWhy + ', so the scale must push ' + (up ? 'harder' : 'less hard') + ' than the weight: ' + FN + ' = ' + h.v('m') + '(' + h.v('g') + (up ? ' + ' : ' − ') + aS + ').'
+            : 'This takes the acceleration in the direction of the velocity. ' + dirWhy + ', so the reading is ' + (up ? 'more' : 'less') + ' than the weight: ' + FN + ' = ' + h.v('m') + '(' + h.v('g') + (up ? ' + ' : ' − ') + aS + ').' },
+          { v: m * (gv + sg * vb), why: 'This uses the speed, ' + sp(vb) + ', in place of the acceleration. The acceleration is the change in speed divided by the time: ' + sp(Dv) + ' ÷ ' + h.fix(Dt, 1) + ' s = ' + A(a) + '.' },
+          { v: m * (gv + sg * Dv * Dt), why: 'This multiplies the change in speed by the time (' + sp(Dv) + ' × ' + h.fix(Dt, 1) + ' s) instead of dividing. The acceleration is ' + sp(Dv) + ' ÷ ' + h.fix(Dt, 1) + ' s = ' + A(a) + '.' },
+          { v: m * a, why: 'This is only the net force, ' + h.v('m') + aS + '. The scale must also support the weight: ' + FN + ' − ' + mg + ' = ' + (up ? '' : '−') + h.v('m') + aS + ', so ' + FN + ' = ' + h.v('m') + '(' + h.v('g') + (up ? ' + ' : ' − ') + aS + ').' },
+        ]
+        // Elevators that do not start or end at rest: a common slip is dividing the larger speed (not the change) by the time.
+        if (vs > 0) cand.push({ v: m * (gv + sg * vb / Dt), why: (speed ? 'This divides the final speed, ' + sp(vb) + ', by the time, as if the elevator had started from rest.' : 'This divides the starting speed, ' + sp(vb) + ', by the time, as if the elevator had come to a stop.') + ' It ' + (speed ? 'started' : 'ends') + ' at ' + sp(vs) + ', so the acceleration is the change in speed over the time: ' + sp(Dv) + ' ÷ ' + h.fix(Dt, 1) + ' s = ' + A(a) + '.' })
+        return {
+          stem: '<p>' + base + mo + ' ' + G + '</p><p>What does the scale read during this time?</p>',
+          correct: { text: N(R), v: R, why: dirWhy + ', with ' + aS + ' = ' + sp(Dv) + ' ÷ ' + h.fix(Dt, 1) + ' s = ' + A(a) + '. Then ' + FN + ' − ' + mg + ' = ' + (up ? '' : '−') + h.v('m') + aS + ', so ' + FN + ' = ' + h.fix(m, 0) + ' kg × (' + gStr(gv) + (up ? ' + ' : ' − ') + h.sig(a, 3) + ') ' + MS2 + ' = ' + N(R) + '.' },
+          wrong: apart(cand.filter(function (w) { return w.v > 0 }), R, 0.015 * R).map(function (w) { return { text: N(w.v), v: w.v, why: w.why } }),
+          solution: '<p>Direction first: ' + dirWhy.charAt(0).toLowerCase() + dirWhy.slice(1) + '. Size: ' + aS + ' = Δ' + h.v('v') + '/Δ' + h.v('t') + ' = ' + sp(Dv) + ' ÷ ' + h.fix(Dt, 1) + ' s = ' + A(a) + '.</p><p>Forces on the ' + person + ': the scale’s normal force ' + FN + ' (up) and gravity ' + mg + ' = ' + N(W) + ' (down). Taking up as positive, ' + FN + ' − ' + mg + ' = ' + h.fix(m, 0) + ' kg × ' + (up ? '' : '(') + h.sig(aUp, 3) + ' ' + MS2 + (up ? '' : ')') + '.</p><p>' + FN + ' = ' + h.fix(m, 0) + ' kg × (' + gStr(gv) + (up ? ' + ' : ' − ') + h.sig(a, 3) + ') ' + MS2 + ' = ' + N(R) + '. The scale reads ' + FN + '.</p>',
+          takeaway: 'The scale reads the normal force: more than mg when the acceleration is upward, less when it is downward, whatever the direction of motion.'
+        }
+      }
+
+      // From a scale reading, decide which motions are possible.
+      var aMag = h.step(0.5, 3.0, 0.1), upA = h.chance(0.5)
+      var R2 = h.roundSig(m * (gv + (upA ? aMag : -aMag)), 3), a2 = (R2 - W) / m, am = Math.abs(a2)
+      if (am < 0.3) return null
+      var good = upA ? ['up-speed', 'down-slow'] : ['down-speed', 'up-slow'], bad = upA ? ['up-slow', 'down-speed'] : ['up-speed', 'down-slow']
+      var pick = h.shuffle(good), corr = pick[0], other = pick[1]
+      function mot(k, mag) {
+        var p = k.split('-'), dw2 = p[0] === 'up' ? 'upward' : 'downward'
+        if (p[1] === 'const') return 'Moving ' + dw2 + ' at a constant speed'
+        return 'Moving ' + dw2 + ' and ' + (p[1] === 'speed' ? 'speeding up' : 'slowing down') + ' at ' + A(mag)
+      }
+      function accDir(k) { return (k === 'up-speed' || k === 'down-slow') ? 'upward' : 'downward' }
+      var cmp = upA ? 'more' : 'less'
+      var wrong2 = bad.map(function (k) {
+        return { text: mot(k, am), why: mot(k, am).replace('Moving', 'Moving') + ' means an acceleration that points ' + accDir(k) + ', which would make the scale read ' + (upA ? 'less' : 'more') + ' than the weight (' + N(W) + '). A reading of ' + N(R2) + ' is ' + cmp + ' than the weight, so the acceleration must be ' + (upA ? 'upward' : 'downward') + '.' }
+      })
+      var cdir = h.pick(['up', 'down'])
+      wrong2.push({ text: mot(cdir + '-const'), why: 'At constant speed the acceleration is zero, so the scale would read the weight, ' + mg + ' = ' + N(W) + ', not ' + N(R2) + '. The reading depends on the acceleration, not on the direction of motion.' })
+      wrong2.push({ text: mot(other, R2 / m), why: 'This kind of motion is possible, but its acceleration was found as the reading divided by the mass, which ignores gravity. The net force is ' + N(R2) + ' − ' + N(W) + ', so ' + aS + ' = ' + A(am) + '.' })
+      return {
+        stem: '<p>' + base + 'For a few seconds the scale reads a steady ' + N(R2) + '. ' + G + '</p><p>Which of the following could describe the elevator’s motion during those seconds?</p>',
+        correct: { text: mot(corr, am), why: 'The weight is ' + N(W) + '. The reading is ' + cmp + ' than that, so the net force and the acceleration point ' + (upA ? 'up' : 'down') + ': ' + aS + ' = |' + N(R2) + ' − ' + N(W) + '| ÷ ' + h.fix(m, 0) + ' kg = ' + A(am) + '. ' + mot(corr, am) + ' has exactly that acceleration.' },
+        wrong: wrong2,
+        solution: '<p>Weight: ' + mg + ' = ' + h.fix(m, 0) + ' kg × ' + gStr(gv) + ' ' + MS2 + ' = ' + N(W) + '. The scale reads the normal force, ' + N(R2) + ', which is ' + cmp + ' than the weight.</p><p>Net force: ' + N(R2) + ' − ' + N(W) + ' = ' + N(R2 - W) + ', so the acceleration is ' + A(am) + ' ' + (upA ? 'upward' : 'downward') + '.</p><p>' + (upA ? 'An upward' : 'A downward') + ' acceleration fits two motions: moving ' + (upA ? 'up' : 'down') + ' and speeding up, or moving ' + (upA ? 'down' : 'up') + ' and slowing down. The direction of travel alone does not decide the reading.</p>',
+        takeaway: 'A scale reading tells you the direction of the acceleration, not the direction of motion: up-and-speeding-up and down-and-slowing-down feel the same.'
+      }
+    }
+  })
+})(typeof window !== 'undefined' ? window : globalThis)

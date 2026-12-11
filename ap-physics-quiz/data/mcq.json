@@ -1273,31 +1273,25 @@
   "unit": 2,
   "skill": "forces",
   "difficulty": 3,
-  "stem": "<p>A ball on a string moves in a vertical circle. At the instant shown, the string is horizontal and the ball is moving upward. Air resistance is negligible. What is the direction of the net force on the ball at this instant?</p>",
-  "figures": [
-   {
-    "type": "svg",
-    "svg": "<svg class=\"fig\" viewBox=\"0 0 240 190\" width=\"240\" height=\"190\" role=\"img\" aria-label=\"A ball on a string in a vertical circle. The string is horizontal with the ball at the right side of the circle, moving upward.\">\n<circle cx=\"105\" cy=\"100\" r=\"62\" class=\"fill-none s-mute\" stroke-dasharray=\"4 4\"/><circle cx=\"105\" cy=\"100\" r=\"2.5\" class=\"f-ink\"/><text x=\"84\" y=\"116\" class=\"t-mute\">center</text>\n<line x1=\"105\" y1=\"100\" x2=\"167\" y2=\"100\" class=\"s-ink\" stroke-width=\"1.5\"/><circle cx=\"167\" cy=\"100\" r=\"8\" class=\"f-ink\"/>\n<line x1=\"186.0\" y1=\"100.0\" x2=\"186.0\" y2=\"66.0\" class=\"s-acc\" stroke-width=\"2\"/><polygon points=\"186.0,58.0 182.0,66.0 190.0,66.0\" class=\"f-acc\"/><text x=\"192\" y=\"62\" font-style=\"italic\">v</text></svg>",
-    "alt": "A ball on a string in a vertical circle. The string is horizontal with the ball at the right side of the circle, moving upward."
-   }
-  ],
+  "stem": "<p>A small ball of mass <i>m</i> on a light string moves in a vertical circle of radius <i>r</i>. The ball is driven so that its speed has the same value <i>v</i> at every point on the circle, and <i>v</i> is large enough that the string stays taut at the top. Air resistance is negligible. How much greater is the tension in the string when the ball is at the bottom of the circle than when it is at the top?</p>",
   "choices": [
-   "Toward the center of the circle only",
-   "Partly toward the center and partly downward",
-   "Partly toward the center and partly upward",
-   "Upward, in the direction of motion"
+   "It is not greater. The tension is the same at both points, because the speed is the same.",
+   "<i>mg</i>",
+   "2<i>mg</i>",
+   "2<i>mv</i><sup>2</sup>/<i>r</i>"
   ],
-  "answer": 1,
+  "answer": 2,
   "rationales": [
-   "True only for uniform circular motion. Here the speed is changing, so the net force also has a component along the path.",
-   "Correct. Two forces act: tension, toward the center, and gravity, straight down. Their sum points inward and downward. The inward part turns the ball. The downward part is opposite to the velocity, so the ball is slowing down.",
-   "No force on the ball has an upward component.",
-   "No force acts in the direction of motion. Velocity is not a force."
+   "Assumes the same speed means the same tension. The net force toward the center is the same at both points, but gravity points toward the center at the top and away from it at the bottom, so the string must pull harder at the bottom.",
+   "Counts the weight at only one of the two points. Gravity helps the string at the top (it points toward the center) and works against it at the bottom, so the difference is the weight twice.",
+   "Correct. At the top, tension and gravity both point toward the center: <i>T</i><sub>top</sub> + <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>. At the bottom, tension points toward the center and gravity away from it: <i>T</i><sub>bottom</sub> − <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>. Subtracting gives <i>T</i><sub>bottom</sub> − <i>T</i><sub>top</sub> = 2<i>mg</i>.",
+   "Gives the centripetal term opposite signs at the top and bottom. The net force toward the center is <i>mv</i><sup>2</sup>/<i>r</i> at both points; only gravity changes direction relative to the center."
   ],
-  "why": "Two forces act: tension, toward the center, and gravity, straight down. Their sum points inward and downward. The inward part turns the ball. The downward part is opposite to the velocity, so the ball is slowing down.",
-  "solution": "<ol><li>List the forces: tension along the string toward the center, and gravity straight down.</li><li>Add them as vectors. One points inward and one points down, so the sum points inward and downward.</li><li>Check against the motion: the inward part turns the ball, and the downward part opposes the upward velocity, so the ball slows down.</li></ol>",
+  "why": "At both points the net force toward the center is <i>mv</i><sup>2</sup>/<i>r</i>. Gravity points toward the center at the top and away from it at the bottom, so the tension is <i>mv</i><sup>2</sup>/<i>r</i> − <i>mg</i> at the top and <i>mv</i><sup>2</sup>/<i>r</i> + <i>mg</i> at the bottom.",
+  "solution": "<ol><li>At the top, take toward the center (down) as positive: <i>T</i><sub>top</sub> + <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>, so <i>T</i><sub>top</sub> = <i>mv</i><sup>2</sup>/<i>r</i> − <i>mg</i>.</li><li>At the bottom, take toward the center (up) as positive: <i>T</i><sub>bottom</sub> − <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>, so <i>T</i><sub>bottom</sub> = <i>mv</i><sup>2</sup>/<i>r</i> + <i>mg</i>.</li><li>Subtract: <i>T</i><sub>bottom</sub> − <i>T</i><sub>top</sub> = 2<i>mg</i>, whatever the speed or radius.</li></ol>",
   "core": true,
-  "takeaway": "In non-uniform circular motion the net force is not purely centripetal: its inward component turns the object, while any component along the path changes its speed."
+  "trap": true,
+  "takeaway": "Gravity points toward the center at the top and away from it at the bottom, so at equal speeds tension is larger at the bottom by 2<i>mg</i>."
  },
  {
   "id": "x11a",
@@ -6010,5 +6004,1050 @@
   "trap": true,
   "style": "class",
   "takeaway": "Constant speed on a curve still means acceleration <i>v</i><sup>2</sup>/<i>r</i> toward the center: on a flat turn, static friction alone supplies <i>mv</i><sup>2</sup>/<i>r</i>, only as much as needed, pointing inward."
+ },
+ {
+  "id": "c11c",
+  "topic": "1.1",
+  "unit": 1,
+  "skill": "vector",
+  "difficulty": 2,
+  "stem": "<p>Three delivery robots leave the same charging dock in a warehouse whose aisles run north–south and east–west. Robot A drives 30 m north and then 40 m east. Robot B drives 90 m east and then 40 m west. Robot C drives 60 m north. Let <i>d</i><sub>A</sub>, <i>d</i><sub>B</sub> and <i>d</i><sub>C</sub> be the magnitudes of the robots’ displacements from the dock. Which ranking is correct?</p>",
+  "choices": [
+   "<i>d</i><sub>B</sub> &gt; <i>d</i><sub>A</sub> &gt; <i>d</i><sub>C</sub>",
+   "<i>d</i><sub>A</sub> &gt; <i>d</i><sub>C</sub> &gt; <i>d</i><sub>B</sub>",
+   "<i>d</i><sub>C</sub> &gt; <i>d</i><sub>A</sub> = <i>d</i><sub>B</sub>",
+   "<i>d</i><sub>B</sub> &gt; <i>d</i><sub>C</sub> &gt; <i>d</i><sub>A</sub>"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Ranks the distances driven, 130 m, 70 m and 60 m. Displacement depends only on the start and end points, so robot B’s driving back and forth adds distance but not displacement.",
+   "Adds robot A’s two legs as plain numbers to get 70 m. The legs are at right angles, so they combine with the Pythagorean theorem: √(30² + 40²) = 50 m.",
+   "Correct. Displacement is the straight line from start to end. Robot A’s perpendicular legs combine to √(30² + 40²) = 50 m, robot B’s opposite legs along one line partly cancel to 90 m − 40 m = 50 m, and robot C’s single leg is 60 m.",
+   "Uses the Pythagorean theorem on robot B’s legs and gets about 98.5 m. Those legs lie along the same east–west line in opposite directions, so they subtract: 90 m − 40 m = 50 m east."
+  ],
+  "why": "Displacement depends only on the start and end points. Legs along one line add or subtract, and legs at right angles combine with the Pythagorean theorem.",
+  "solution": "<ol><li>Robot A: the legs are perpendicular, so <i>d</i><sub>A</sub> = √((30 m)² + (40 m)²) = 50 m.</li><li>Robot B: the legs lie along one line in opposite directions, so <i>d</i><sub>B</sub> = 90 m − 40 m = 50 m (east).</li><li>Robot C: one straight leg, so <i>d</i><sub>C</sub> = 60 m. The ranking is <i>d</i><sub>C</sub> &gt; <i>d</i><sub>A</sub> = <i>d</i><sub>B</sub>.</li></ol>",
+  "trap": true,
+  "style": "class",
+  "takeaway": "Don’t rank displacements by distance traveled: legs along one line add or subtract, and legs at right angles combine by the Pythagorean theorem."
+ },
+ {
+  "id": "c11d",
+  "topic": "1.1",
+  "unit": 1,
+  "skill": "concept",
+  "difficulty": 1,
+  "stem": "<p>A jogger runs once around a rectangular city block at a constant speed. The south and north sides of the block are each 300 m long, and the east and west sides are each 100 m long. She starts at the southwest corner, runs east along the south side, north along the east side, west along the north side, and then south along the west side back to the start. Which statements are true? (Select all that apply.)</p>",
+  "choices": [
+   "Her velocity stays the same for the whole lap, because her speed stays the same.",
+   "Her velocity while she runs along the north side is opposite to her velocity while she runs along the south side.",
+   "Her velocity while she runs along the east side is perpendicular to her velocity while she runs along the south side.",
+   "When she reaches the northeast corner, the magnitude of her displacement from the start is less than 400 m."
+  ],
+  "multi": true,
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "rationales": [
+   "Velocity is a vector, so it changes whenever her direction changes, even though her speed is constant. Her velocity changes at every corner.",
+   "She runs east along the south side and west along the north side at the same speed, so the two velocities have equal magnitudes and opposite directions.",
+   "Along the south side she runs east and along the east side she runs north. East and north are at right angles, so the two velocities are perpendicular.",
+   "At the northeast corner she has run 300 m east and 100 m north. These legs are at right angles, so the magnitude of her displacement is √(300² + 100²) ≈ 316 m, less than the 400 m distance she has run."
+  ],
+  "why": "Speed is a scalar, but velocity is a vector that changes whenever the direction of motion changes. Displacement is the straight line from start to finish, so perpendicular legs give less than the distance run.",
+  "solution": "<ol><li>Her speed is constant, but her direction changes at each corner, so her velocity changes there.</li><li>Her directions are east (south side), north (east side), west (north side) and south (west side). East and west are opposite; east and north are perpendicular.</li><li>At the northeast corner her displacement has legs of 300 m east and 100 m north: √((300 m)² + (100 m)²) ≈ 316 m, which is less than the 400 m she has run.</li></ol>",
+  "trap": true,
+  "style": "class",
+  "takeaway": "Constant speed does not mean constant velocity: velocity changes whenever direction changes, and displacement across perpendicular legs is shorter than the distance traveled."
+ },
+ {
+  "id": "c12c",
+  "topic": "1.2",
+  "unit": 1,
+  "skill": "concept",
+  "difficulty": 3,
+  "stem": "<p>A radar unit beside a straight road tracks a car and records its velocity twice. Take east as positive. At <i>t</i> = 0 the car’s velocity is +24.0 m/s, and at <i>t</i> = 4.00 s it is +12.0 m/s. Nothing else is known about how the car moved between the two readings. Which of these can be determined from the two readings alone? (Select all that apply.)</p>",
+  "choices": [
+   "The car’s average acceleration from <i>t</i> = 0 to <i>t</i> = 4.00 s",
+   "The car’s displacement from <i>t</i> = 0 to <i>t</i> = 4.00 s",
+   "The direction in which the car is moving at <i>t</i> = 4.00 s",
+   "The car’s acceleration at the instant <i>t</i> = 2.00 s"
+  ],
+  "multi": true,
+  "answer": [
+   0,
+   2
+  ],
+  "rationales": [
+   "Can be determined. Average acceleration is the change in velocity divided by the time: (12.0 m/s − 24.0 m/s)/(4.00 s) = −3.00 m/s². It needs only the two readings, however the car moved in between.",
+   "Cannot be determined. Averaging the two velocities and multiplying by the time, ½(24.0 m/s + 12.0 m/s)(4.00 s) = 72.0 m, works only if the acceleration is constant, which is not given. A car that braked hard at once and then cruised would go less far than one that cruised and then braked late.",
+   "Can be determined. The velocity at <i>t</i> = 4.00 s is positive, so the car is moving east at that instant.",
+   "Cannot be determined. The readings give only the average acceleration over the whole interval. If the car did not slow at a steady rate, its acceleration at one instant could be larger, smaller or even zero."
+  ],
+  "why": "Average acceleration needs only the velocities at the start and end of an interval. Displacement and the acceleration at an instant depend on how the velocity changed in between, so the constant-acceleration equations apply only when the acceleration is known to be constant.",
+  "solution": "<ol><li>Average acceleration = Δ<i>v</i>/Δ<i>t</i> = (12.0 m/s − 24.0 m/s)/(4.00 s) = −3.00 m/s², found from the readings alone.</li><li>A positive velocity at <i>t</i> = 4.00 s means the car is moving east then.</li><li>The displacement (the area under the velocity–time graph) and the acceleration at <i>t</i> = 2.00 s (the slope there) depend on the shape of the graph between the readings, which is unknown. ½(<i>v</i><sub>0</sub> + <i>v</i>)<i>t</i> = 72.0 m holds only for constant acceleration.</li></ol>",
+  "trap": true,
+  "style": "class",
+  "takeaway": "Don’t assume constant acceleration unless told: velocities at the ends of an interval fix the average acceleration, but displacement and instantaneous acceleration depend on the motion between."
+ },
+ {
+  "id": "c12d",
+  "topic": "1.2",
+  "unit": 1,
+  "skill": "concept",
+  "difficulty": 2,
+  "stem": "<p>A train brakes with a constant acceleration and comes to a stop at a station. Compared with the time it takes to cover the first half of its braking distance, the time it takes to cover the second half is …</p>",
+  "choices": [
+   "less",
+   "greater",
+   "the same"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Mixes up halves of the distance with halves of the time. The train does cover less distance in the second half of the braking time, but here the two distances are equal, and the slower second half takes longer to cover.",
+   "Correct. With constant braking the train slows down steadily, so it moves more slowly during the second half of the distance than during the first. Covering the same distance at lower speeds takes more time.",
+   "Assumes that constant acceleration means equal distances take equal times. Constant acceleration means the velocity changes by equal amounts in equal times; the train is slower in the second half, so the same distance takes longer."
+  ],
+  "why": "Under constant braking the train is slower during the second half of the distance than during the first half. Equal distances at lower speeds take longer.",
+  "solution": "<ol><li>Run the motion backward: the train speeds up from rest with constant acceleration <i>a</i>, so Δ<i>x</i> = ½<i>a</i><i>t</i>² and <i>t</i> ∝ √Δ<i>x</i>.</li><li>Run backward, the second half of the braking distance is the first half of the distance from rest, so it takes <i>t</i><sub>2</sub> = <i>t</i><sub>total</sub>√½ = <i>t</i><sub>total</sub>/√2 ≈ 0.707 <i>t</i><sub>total</sub>.</li><li>The first half takes the rest, about 0.293 <i>t</i><sub>total</sub>, so the second half takes about 2.4 times as long: greater.</li></ol>",
+  "trap": true,
+  "style": "class",
+  "takeaway": "Under constant acceleration, equal distances do not take equal times: the slower part of a braking motion takes longer to cover the same distance."
+ },
+ {
+  "id": "c13c",
+  "topic": "1.3",
+  "unit": 1,
+  "skill": "graph",
+  "difficulty": 2,
+  "stem": "<p>A cart moves along a straight track that is marked as an <i>x</i> axis. The graph shows the cart’s velocity as a function of time. What is the cart’s position <i>x</i> at <i>t</i> = 4.00 s?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Velocity–time graph. The velocity rises in a straight line from 2 m/s at t = 0 to 6 m/s at t = 4 s.",
+    "xLabel": "Time (s)",
+    "yLabel": "Velocity (m/s)",
+    "x": {
+     "min": 0,
+     "max": 4,
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 8,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ]
+    },
+    "series": [
+     {
+      "pts": [
+       [
+        0,
+        2
+       ],
+       [
+        4,
+        6
+       ]
+      ],
+      "mode": "line"
+     }
+    ],
+    "grid": true
+   }
+  ],
+  "choices": [
+   "6.00 m",
+   "16.0 m",
+   "24.0 m",
+   "We cannot determine, the graph does not show where the cart was at <i>t</i> = 0"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Reads the value on the graph at 4.00 s as a position. The vertical axis shows velocity, so 6.00 is the cart’s velocity in m/s at that instant, not where it is.",
+   "Finds the area under the graph, ½(2.00 m/s + 6.00 m/s)(4.00 s) = 16.0 m. That area is the cart’s displacement from 0 to 4.00 s; it equals the position only if the cart started at <i>x</i> = 0, which is not given.",
+   "Multiplies the final velocity by the time, (6.00 m/s)(4.00 s). The cart was slower earlier, so this overstates even the displacement, and the starting position is still unknown.",
+   "Correct. The area under a velocity–time graph gives the change in position, not the position itself. To find where the cart is at 4.00 s, its position at <i>t</i> = 0 must also be known."
+  ],
+  "why": "The area under a velocity–time graph gives the displacement, the change in position. Finding a position also needs the starting position, which a velocity graph does not show.",
+  "solution": "<ol><li>The area under the graph from 0 to 4.00 s is a trapezoid: ½(2.00 m/s + 6.00 m/s)(4.00 s) = 16.0 m. This is the displacement Δ<i>x</i>.</li><li>The position at 4.00 s is <i>x</i><sub>0</sub> + Δ<i>x</i> = <i>x</i><sub>0</sub> + 16.0 m.</li><li>Neither the graph nor the question gives <i>x</i><sub>0</sub>, so the position cannot be determined. It would be 16.0 m only if the cart started at <i>x</i> = 0.</li></ol>",
+  "ordered": true,
+  "trap": true,
+  "style": "class",
+  "takeaway": "Area under a velocity–time graph is displacement, not position: without the starting position, a velocity graph cannot tell where an object is."
+ },
+ {
+  "id": "c13d",
+  "topic": "1.3",
+  "unit": 1,
+  "skill": "graph",
+  "difficulty": 1,
+  "stem": "<p>A robotic lawn mower moves back and forth along a straight row. Forward is the positive direction. The graph shows the mower’s velocity as a function of time. Which row correctly describes the mower’s motion during each interval?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Velocity–time graph. The velocity falls in a straight line from 4 m/s at t = 0, through 0 at t = 2 s, to −4 m/s at t = 4 s, then stays at −4 m/s until t = 6 s.",
+    "xLabel": "Time (s)",
+    "yLabel": "Velocity (m/s)",
+    "x": {
+     "min": 0,
+     "max": 6,
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "y": {
+     "min": -6,
+     "max": 6,
+     "ticks": [
+      -6,
+      -4,
+      -2,
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    "series": [
+     {
+      "pts": [
+       [
+        0,
+        4
+       ],
+       [
+        4,
+        -4
+       ],
+       [
+        6,
+        -4
+       ]
+      ],
+      "mode": "line"
+     }
+    ],
+    "grid": true
+   }
+  ],
+  "cols": [
+   "0 to 2 s",
+   "2 to 4 s",
+   "4 to 6 s"
+  ],
+  "cells": [
+   [
+    "Slowing down",
+    "Speeding up",
+    "Constant speed"
+   ],
+   [
+    "Slowing down",
+    "Slowing down",
+    "Constant speed"
+   ],
+   [
+    "Slowing down",
+    "Speeding up",
+    "At rest"
+   ],
+   [
+    "Constant speed",
+    "Constant speed",
+    "At rest"
+   ]
+  ],
+  "choices": [
+   "Slowing down | Speeding up | Constant speed",
+   "Slowing down | Slowing down | Constant speed",
+   "Slowing down | Speeding up | At rest",
+   "Constant speed | Constant speed | At rest"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. Whether the mower speeds up or slows down depends on whether the size of its velocity grows or shrinks, not on the sign of the slope. The velocity shrinks from 4 m/s to 0, then grows to 4 m/s in the negative direction, then stays at −4 m/s.",
+   "Treats a downward slope as slowing down in every interval. After 2 s the velocity is negative and growing in size, so the mower speeds up in the negative direction even though the slope is still negative.",
+   "Reads the level line from 4 s to 6 s as being at rest. On a velocity graph, a level line below the axis means a constant negative velocity, so the mower moves backward at a steady 4 m/s.",
+   "Reads the graph as a position–time graph, where a straight sloped line means constant speed and a level line means rest. On a velocity graph, a sloped line means the velocity is changing."
+  ],
+  "why": "On a velocity–time graph, an object speeds up when the graph moves away from the time axis and slows down when it moves toward the axis. A level line means constant velocity, which is rest only if the line lies on the axis.",
+  "solution": "<ol><li>0 to 2 s: the velocity goes from +4 m/s to 0, toward the axis, so the mower slows down.</li><li>2 to 4 s: the velocity goes from 0 to −4 m/s, away from the axis, so the mower speeds up in the negative direction, even though the slope has not changed.</li><li>4 to 6 s: the velocity stays at −4 m/s, so the mower moves backward at constant speed.</li></ol>",
+  "trap": true,
+  "style": "class",
+  "takeaway": "On a velocity graph, judge speeding up by distance from the time axis, not by slope sign: away from the axis is speeding up, toward it slowing down."
+ },
+ {
+  "id": "c14c",
+  "topic": "1.4",
+  "unit": 1,
+  "skill": "vector",
+  "difficulty": 1,
+  "stem": "<p>A student rides a skateboard along a straight, level path at a constant 3.00 m/s. Without changing her velocity, she tosses a ball straight up relative to herself at 4.00 m/s and later catches it. Air resistance is negligible. Express the ball’s speed at the highest point of its path as an ordered pair (speed relative to the student, speed relative to the ground).</p>",
+  "choices": [
+   "(0 m/s, 0 m/s)",
+   "(0 m/s, 3.00 m/s)",
+   "(0 m/s, 5.00 m/s)",
+   "(0 m/s, 7.00 m/s)"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Assumes the ball is at rest at the top in every frame. Only its vertical velocity is zero there; relative to the ground it still moves forward with the student at 3.00 m/s.",
+   "Correct. Relative to the student the ball moves only up and down, so at the top it is momentarily at rest. Relative to the ground the ball also keeps the student’s forward 3.00 m/s the whole time, and at the top that forward part is all that is left.",
+   "Combines 3.00 m/s and 4.00 m/s at right angles, √(3.00² + 4.00²) = 5.00 m/s. That is the ball’s speed relative to the ground just after the toss; at the top its vertical part has dropped to zero.",
+   "Adds the toss speed and the skateboard speed as plain numbers. The two are perpendicular, and at the top the vertical part is zero anyway, leaving only the forward 3.00 m/s."
+  ],
+  "why": "The ball’s velocity relative to the ground is its velocity relative to the student plus the student’s velocity relative to the ground. At the top the vertical part is zero in both frames, but the forward 3.00 m/s remains in the ground frame.",
+  "solution": "<ol><li>Relative to the student, the ball goes straight up and down, so at the top its velocity is zero.</li><li>Relative to the ground, add the student’s velocity: <i>v</i><sub>ball, ground</sub> = <i>v</i><sub>ball, student</sub> + <i>v</i><sub>student, ground</sub> = 0 + 3.00 m/s forward.</li><li>The ordered pair is (0 m/s, 3.00 m/s).</li></ol>",
+  "ordered": true,
+  "trap": true,
+  "style": "class",
+  "takeaway": "Velocity depends on frame: at the top of a toss an object rests only relative to the thrower; relative to the ground, add the thrower’s velocity."
+ },
+ {
+  "id": "c14d",
+  "topic": "1.4",
+  "unit": 1,
+  "skill": "vector",
+  "difficulty": 3,
+  "stem": "<p>At a crossroads, a car drives north at 20.0 m/s and a truck drives east at 15.0 m/s, both relative to the ground. Which row gives the magnitude and the direction of the truck’s velocity relative to the car?</p>",
+  "cols": [
+   "Magnitude",
+   "Direction"
+  ],
+  "cells": [
+   [
+    "25.0 m/s",
+    "Between east and north"
+   ],
+   [
+    "25.0 m/s",
+    "Between west and north"
+   ],
+   [
+    "5.00 m/s",
+    "Between east and south"
+   ],
+   [
+    "25.0 m/s",
+    "Between east and south"
+   ]
+  ],
+  "choices": [
+   "25.0 m/s | Between east and north",
+   "25.0 m/s | Between west and north",
+   "5.00 m/s | Between east and south",
+   "25.0 m/s | Between east and south"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Adds the two velocities instead of subtracting them. The truck’s velocity relative to the car is the truck’s velocity minus the car’s velocity, and subtracting a northward velocity gives a southward part.",
+   "Finds the car’s velocity relative to the truck, the car’s velocity minus the truck’s. That has the right magnitude but points the opposite way to the truck’s velocity relative to the car.",
+   "Subtracts the speeds, 20.0 m/s − 15.0 m/s, as if both vehicles moved along one line. The velocities are perpendicular, so the magnitude comes from the Pythagorean theorem.",
+   "Correct. The truck’s velocity relative to the car is the truck’s velocity minus the car’s velocity: 15.0 m/s east plus 20.0 m/s south. These parts are perpendicular, so the magnitude is √(15.0² + 20.0²) = 25.0 m/s, pointing between east and south."
+  ],
+  "why": "The velocity of one object relative to another is its velocity minus the other’s velocity. Subtracting the car’s northward velocity adds a southward part, and perpendicular parts combine with the Pythagorean theorem.",
+  "solution": "<ol><li><i>v</i><sub>truck, car</sub> = <i>v</i><sub>truck, ground</sub> − <i>v</i><sub>car, ground</sub> = (15.0 m/s east) − (20.0 m/s north).</li><li>Subtracting 20.0 m/s north is the same as adding 20.0 m/s south, so the relative velocity has parts of 15.0 m/s east and 20.0 m/s south.</li><li>Magnitude: √((15.0 m/s)² + (20.0 m/s)²) = 25.0 m/s, pointing between east and south. To the car’s driver, the truck moves to the east and backward.</li></ol>",
+  "trap": true,
+  "style": "class",
+  "takeaway": "Find one object’s velocity relative to another by subtracting the other’s velocity: reversing the order flips the direction, and perpendicular parts combine by the Pythagorean theorem."
+ },
+ {
+  "id": "c15c",
+  "topic": "1.5",
+  "unit": 1,
+  "skill": "scale",
+  "difficulty": 3,
+  "stem": "<p>A soccer ball is kicked from level ground and rises to a maximum height <i>H</i>. Air resistance is negligible. Let <i>T</i> be the time from the kick to the highest point. How high above the ground is the ball at a time ½<i>T</i> after the kick?</p>",
+  "choices": [
+   "¼<i>H</i>",
+   "½<i>H</i>",
+   "¾<i>H</i>",
+   "We cannot determine, the launch speed and launch angle are not given"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Finds ½<i>g</i>(½<i>T</i>)² = ¼<i>H</i> and stops there. By symmetry, that is how far the ball is below its highest point at ½<i>T</i>, so its height is <i>H</i> − ¼<i>H</i>.",
+   "Assumes the height grows in proportion to time, as it would at a constant vertical velocity. The ball rises fastest at first and slows near the top, so it covers more than half the height in the first half of the time.",
+   "Correct. Gravity slows the ball steadily on the way up, so it rises fastest at first. In the second half of the rise it is slow and gains only a quarter of <i>H</i>, so at ½<i>T</i> it is already at three quarters of <i>H</i>.",
+   "Assumes numbers for the launch are needed. Whatever the launch speed and angle, the vertical motion is a rise with constant downward acceleration, so the fraction of <i>H</i> reached at ½<i>T</i> is always the same."
+  ],
+  "why": "Running the rise backward from the top is a fall from rest, which covers distance in proportion to time squared. In the last half of the rise time the ball gains only ¼<i>H</i>, so at ½<i>T</i> it is at ¾<i>H</i>.",
+  "solution": "<ol><li>Run the rise backward from the top as a fall from rest: in time <i>T</i> the ball falls <i>H</i> = ½<i>g</i><i>T</i>².</li><li>In time ½<i>T</i> from the top it falls ½<i>g</i>(½<i>T</i>)² = ¼(½<i>g</i><i>T</i>²) = ¼<i>H</i>.</li><li>So at ½<i>T</i> after the kick, which is ½<i>T</i> before the top, the ball is ¼<i>H</i> below the top: its height is <i>H</i> − ¼<i>H</i> = ¾<i>H</i>.</li></ol>",
+  "ordered": true,
+  "trap": true,
+  "style": "class",
+  "takeaway": "Height is not proportional to time: a rise under gravity is a fall from rest run backward, so most of the height is gained early in the rise."
+ },
+ {
+  "id": "c15d",
+  "topic": "1.5",
+  "unit": 1,
+  "skill": "calc",
+  "difficulty": 2,
+  "stem": "<p>A player throws a dart horizontally at 15.0 m/s, aimed straight at the center of a dartboard. She releases it level with the center, 2.40 m from the board, measured horizontally. Air resistance is negligible. Use <i>g</i> = 10 m/s². How far below the center of the board does the dart hit?</p>",
+  "choices": [
+   "0.128 m",
+   "0.256 m",
+   "0.800 m",
+   "1.60 m"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The horizontal velocity stays 15.0 m/s, so the horizontal motion sets the time: <i>t</i> = 2.40 m ÷ 15.0 m/s = 0.160 s. In that time the dart falls from zero vertical velocity: ½<i>g</i><i>t</i>² = ½(10 m/s²)(0.160 s)² = 0.128 m.",
+   "Uses <i>g</i><i>t</i>² and leaves out the ½. Starting from zero vertical velocity, the distance fallen is ½<i>g</i><i>t</i>².",
+   "Uses ½<i>g</i><i>t</i> without squaring the time. The units show the problem: (m/s²)(s) is m/s, a velocity, not a distance.",
+   "Calculates <i>g</i><i>t</i> = 1.60 m/s, the dart’s downward velocity when it hits, and reports it as a distance."
+  ],
+  "why": "The horizontal and vertical motions are independent but share the same time. The constant horizontal velocity gives the flight time, and the vertical fall from rest during that time gives the drop.",
+  "solution": "<ol><li>Horizontal: constant velocity, so <i>t</i> = Δ<i>x</i>/<i>v</i><sub><i>x</i></sub> = 2.40 m ÷ 15.0 m/s = 0.160 s.</li><li>Vertical: starts at zero and accelerates at <i>g</i>, so Δ<i>y</i> = ½<i>g</i><i>t</i>² = ½(10 m/s²)(0.160 s)².</li><li>Δ<i>y</i> = 0.128 m, so the dart hits 0.128 m below the center.</li></ol>",
+  "ordered": true,
+  "style": "class",
+  "takeaway": "For a horizontal launch, get the time from the horizontal motion, then use that same time in the vertical fall from rest, ½<i>gt</i><sup>2</sup>."
+ },
+ {
+  "id": "c21c",
+  "topic": "2.1",
+  "unit": 2,
+  "skill": "calc",
+  "difficulty": 2,
+  "stem": "<p>Three small, heavy speakers sit on the level floor of a stage. Treat each speaker as a point. Take one corner of the stage as the origin, with the <i>x</i>-axis along the front edge and the <i>y</i>-axis along the side edge. A 10.0 kg speaker is at (0, 0), a second 10.0 kg speaker is at (6.00 m, 0), and a 30.0 kg speaker is at (6.00 m, 4.00 m). Express the location of the center of mass of the three speakers as an ordered pair (<i>x</i><sub>cm</sub>, <i>y</i><sub>cm</sub>).</p>",
+  "choices": [
+   "(4.80 m, 1.33 m)",
+   "(4.80 m, 2.40 m)",
+   "(4.80 m, 3.00 m)",
+   "(4.80 m, 4.00 m)"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Averages the three <i>y</i>-coordinates, (0 + 0 + 4.00 m) ÷ 3, as if the speakers had equal masses. The 30.0 kg speaker has three times the mass of each of the others, so it pulls the center of mass farther up toward itself.",
+   "Correct. Each coordinate of the center of mass is a mass-weighted average, <i>y</i><sub>cm</sub> = Σ<i>m</i><i>y</i>/Σ<i>m</i>. Only the 30.0 kg speaker adds to Σ<i>m</i><i>y</i>, but all three speakers, 50.0 kg in total, go in the denominator.",
+   "Leaves the speaker at the origin out of the total mass because both of its coordinates are zero: 120 kg·m ÷ 40.0 kg = 3.00 m. That speaker adds nothing to Σ<i>m</i><i>y</i>, but it is part of the system, so it still counts in Σ<i>m</i>.",
+   "Leaves both speakers on the <i>x</i>-axis out of the total mass, so the answer is just the 30.0 kg speaker’s own <i>y</i>-coordinate. Every speaker in the system counts in Σ<i>m</i>, even one whose <i>y</i>-coordinate is zero."
+  ],
+  "why": "Each coordinate of the center of mass is a mass-weighted average of the objects’ coordinates, found separately along <i>x</i> and along <i>y</i>. An object at a coordinate of zero adds nothing to the top sum but still counts in the total mass.",
+  "solution": "<ol><li>Total mass: 10.0 kg + 10.0 kg + 30.0 kg = 50.0 kg.</li><li><i>x</i><sub>cm</sub> = [(10.0 kg)(0) + (10.0 kg)(6.00 m) + (30.0 kg)(6.00 m)] ÷ 50.0 kg = 240 kg·m ÷ 50.0 kg = 4.80 m.</li><li><i>y</i><sub>cm</sub> = [(10.0 kg)(0) + (10.0 kg)(0) + (30.0 kg)(4.00 m)] ÷ 50.0 kg = 120 kg·m ÷ 50.0 kg = 2.40 m, so the center of mass is at (4.80 m, 2.40 m).</li></ol>",
+  "takeaway": "Find each center-of-mass coordinate as Σ<i>mx</i>/Σ<i>m</i> and Σ<i>my</i>/Σ<i>m</i>; an object at a zero coordinate adds nothing on top but still counts in the total mass.",
+  "trap": true,
+  "style": "class",
+  "ordered": true
+ },
+ {
+  "id": "c21d",
+  "topic": "2.1",
+  "unit": 2,
+  "skill": "concept",
+  "difficulty": 3,
+  "stem": "<p>A light rod of length <i>L</i> has a 1.0 kg ball fixed to its left end and a 3.0 kg ball fixed to its right end. A student then presses 1.0 kg of clay onto each ball, so the left ball now has a mass of 2.0 kg and the right ball 4.0 kg. Compared with where it was before the clay was added, the center of mass of the system …</p>",
+  "choices": [
+   "moves toward the left end, where the lighter ball is",
+   "moves toward the right end, where the heavier ball is",
+   "stays at the same point on the rod"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The center of mass depends on the ratio of the masses, not on their difference. Adding the same mass to both balls changes the ratio from 1 : 3 to 2 : 4, which is 1 : 2 and closer to equal, so the center of mass moves toward the middle of the rod, which is toward the lighter ball.",
+   "Assumes the right ball pulls the center of mass farther because it is still heavier by 2.0 kg. What matters is the ratio of the masses, and that ratio moves closer to 1 : 1, so the center of mass moves back toward the middle.",
+   "Assumes that adding equal masses keeps the balance because the difference between the masses is unchanged. For two objects, only multiplying both masses by the same factor keeps their ratio, and so the center of mass, in place; adding equal masses makes the two masses relatively more alike."
+  ],
+  "why": "The center of mass of two point masses divides the distance between them in the inverse ratio of the masses. Adding the same mass to each ball brings the ratio closer to 1 : 1, so the center of mass moves toward the middle, which is toward the lighter ball.",
+  "solution": "<ol><li>Measure from the left end. Before: <i>x</i><sub>cm</sub> = [(1.0 kg)(0) + (3.0 kg)<i>L</i>] ÷ 4.0 kg = 0.75<i>L</i>.</li><li>After: <i>x</i><sub>cm</sub> = [(2.0 kg)(0) + (4.0 kg)<i>L</i>] ÷ 6.0 kg ≈ 0.67<i>L</i>.</li><li>The center of mass moves from 0.75<i>L</i> to about 0.67<i>L</i>, toward the left end, where the lighter ball is.</li></ol>",
+  "takeaway": "A two-object center of mass follows the mass ratio: multiplying both masses by one factor leaves it fixed, but adding equal masses shifts it toward the middle.",
+  "trap": true,
+  "style": "class"
+ },
+ {
+  "id": "c22c",
+  "topic": "2.2",
+  "unit": 2,
+  "skill": "forces",
+  "difficulty": 1,
+  "stem": "<p>A student on a stepladder pushes a book straight up against a level ceiling and holds it there at rest. The book weighs 5.0 N, and the student’s hand pushes up on it with a force of 15.0 N. Which row gives the direction and the magnitude of the normal force that the ceiling exerts on the book?</p>",
+  "cols": [
+   "Direction of the normal force",
+   "Magnitude of the normal force"
+  ],
+  "cells": [
+   [
+    "Down",
+    "10.0 N"
+   ],
+   [
+    "Up",
+    "5.0 N"
+   ],
+   [
+    "Down",
+    "15.0 N"
+   ],
+   [
+    "Down",
+    "20.0 N"
+   ]
+  ],
+  "choices": [
+   "Down | 10.0 N",
+   "Up | 5.0 N",
+   "Down | 15.0 N",
+   "Down | 20.0 N"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. A normal force pushes away from the surface that exerts it, so the ceiling pushes down on the book. The book is at rest, so the hand’s upward push balances gravity plus the normal force: 15.0 N = 5.0 N + <i>F</i><sub>N</sub>, which gives <i>F</i><sub>N</sub> = 10.0 N.",
+   "Assumes the normal force always points up and equals the weight, as for a book lying on a table. The ceiling is above the book, so it can only push down on it, and its size depends on how hard the hand pushes.",
+   "Leaves out gravity and makes the ceiling’s push balance the hand’s push by itself. Gravity also pulls the book down with 5.0 N, so the ceiling only has to supply the remaining 10.0 N.",
+   "Treats gravity as if it pressed the book up into the ceiling, adding the weight to the hand’s push. Gravity pulls the book down, the same way the ceiling pushes, so gravity and the normal force together balance the 15.0 N push."
+  ],
+  "why": "A normal force is a push perpendicular to a surface, directed away from the surface, with whatever size keeps the object from moving into it. Here the ceiling pushes down, and together with gravity it balances the hand’s upward push.",
+  "solution": "<ol><li>Forces on the book: the hand’s push, 15.0 N up; gravity, 5.0 N down; and the ceiling’s normal force, which points down, away from the ceiling.</li><li>The book is at rest, so the upward and downward forces balance: 15.0 N = 5.0 N + <i>F</i><sub>N</sub>.</li><li><i>F</i><sub>N</sub> = 10.0 N, directed down.</li></ol>",
+  "takeaway": "The normal force is not always upward or equal to the weight: it pushes away from the touching surface with whatever size stops motion into it.",
+  "trap": true,
+  "style": "class"
+ },
+ {
+  "id": "c22d",
+  "topic": "2.2",
+  "unit": 2,
+  "skill": "calc",
+  "difficulty": 3,
+  "stem": "<p>A worker holds a 10.0 kg box at rest on a frictionless ramp that rises at 30.0° above the horizontal. She does this by pushing horizontally on the box, toward the slope, so that her push points partly up along the ramp and partly into its surface. Use <i>g</i> = 10 m/s<sup>2</sup>. What is the magnitude of the normal force that the ramp exerts on the box?</p>",
+  "choices": [
+   "86.6 N",
+   "100 N",
+   "115 N",
+   "We cannot determine, because the size of the worker’s push is not given"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Uses <i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos <i>θ</i>, which holds only when nothing else pushes into the ramp. The horizontal push has a component into the ramp, <i>F</i> sin 30.0°, so the normal force must balance that as well.",
+   "Sets the normal force equal to the weight. The normal force is perpendicular to the ramp, and it must balance the perpendicular part of gravity plus the part of the push that presses into the ramp, which here adds up to more than the weight.",
+   "Correct. Along the frictionless ramp, the push’s component up the slope must balance gravity’s component down it, which fixes the push at <i>m</i><i>g</i> tan 30.0° = 57.7 N. Perpendicular to the ramp, the normal force balances gravity’s component <i>m</i><i>g</i> cos 30.0° plus the push’s component <i>F</i> sin 30.0°.",
+   "The push is not a free choice. The box is at rest on a frictionless ramp, so along the ramp <i>F</i> cos 30.0° must equal <i>m</i><i>g</i> sin 30.0°, which gives <i>F</i> = 57.7 N. Once the push is known, the normal force follows."
+  ],
+  "why": "The normal force balances every force component perpendicular to the surface, not just gravity’s. A push that presses an object into a ramp makes the normal force larger than <i>m</i><i>g</i> cos <i>θ</i>, here even larger than the weight.",
+  "solution": "<ol><li>Along the ramp (no friction): <i>F</i> cos 30.0° = <i>m</i><i>g</i> sin 30.0°, so <i>F</i> = <i>m</i><i>g</i> tan 30.0° = (100 N)(0.5774) = 57.74 N.</li><li>Perpendicular to the ramp: <i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos 30.0° + <i>F</i> sin 30.0° = 86.60 N + 28.87 N = 115.47 N.</li><li>So <i>F</i><sub>N</sub> ≈ 115 N, which is more than the box’s 100 N weight.</li></ol>",
+  "takeaway": "On an incline the normal force is not always <i>mg</i> cos <i>θ</i>: it balances every component pressing into the surface, so a push can make it exceed <i>mg</i>.",
+  "trap": true,
+  "style": "class",
+  "ordered": true
+ },
+ {
+  "id": "c23c",
+  "topic": "2.3",
+  "unit": 2,
+  "skill": "forces",
+  "difficulty": 1,
+  "stem": "<p>A car speeds up along a straight, level road. Air resistance on the car is not negligible. Which of these pairs of forces are Newton’s third-law pairs? (Select all that apply.)</p>",
+  "choices": [
+   "The road’s forward friction force on the drive tires and the drive tires’ backward friction force on the road",
+   "Earth’s downward gravitational force on the car and the road’s upward normal force on the car",
+   "The air’s backward drag force on the car and the car’s forward push on the air",
+   "The road’s forward friction force on the drive tires and the air’s backward drag force on the car"
+  ],
+  "multi": true,
+  "answer": [
+   0,
+   2
+  ],
+  "rationales": [
+   "The tires push back on the road and the road pushes forward on the tires: the same two objects, the same type of force (friction), equal in size and opposite in direction. The road’s forward push is what speeds the car up.",
+   "Both forces act on the car, so they cannot be a pair. They balance only because the car does not accelerate vertically. The partner of Earth’s pull on the car is the car’s gravitational pull on Earth.",
+   "The air pushes back on the car, and the car pushes forward on the air with a force of the same size: these are the two sides of one interaction between the car and the air.",
+   "Both forces act on the car, and they are not even equal, since the car is speeding up. Third-law partners always act on two different objects, so they can never cancel each other."
+  ],
+  "why": "A third-law pair is one interaction between two objects: the two forces have the same type and size, point in opposite directions and act on different objects. Two forces on the same object are never a pair, whether or not they balance.",
+  "solution": "<ol><li>For each force, name the two interacting objects: road and tires (friction), Earth and car (gravity), road and car (normal force), air and car (drag).</li><li>A force’s partner is the same type of force exerted back by the second object on the first: the tires’ friction on the road, the car’s pull on Earth, the car’s push down on the road, the car’s push on the air.</li><li>So only the friction pair and the drag pair are third-law pairs; the other two choices pair two forces that both act on the car.</li></ol>",
+  "takeaway": "Equal and opposite is not enough for a third-law pair: the two forces must be the same type and act on different objects, each exerted by the other.",
+  "trap": true,
+  "style": "class"
+ },
+ {
+  "id": "c23d",
+  "topic": "2.3",
+  "unit": 2,
+  "skill": "forces",
+  "difficulty": 3,
+  "stem": "<p>A strong magnet rests on a digital scale, which reads 2.00 N. A student then holds a small iron block at rest a short distance above the magnet, without touching it, and the magnet and the block attract each other. Nothing else touches the magnet or the scale. With the block held in place, the scale reading is … 2.00 N.</p>",
+  "choices": [
+   "greater than",
+   "less than",
+   "equal to"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Assumes the attraction adds to the load on the scale, as if the magnet’s pull on the block pressed down on the scale. That pull acts on the block. Its partner, the block’s pull on the magnet, points up, so the scale has to push up less.",
+   "Correct. The magnet pulls the block down, so by Newton’s third law the block pulls the magnet up with a force of the same size. With that extra upward force on the magnet, the scale needs to push up with less than 2.00 N to keep the magnet at rest, and the scale reads that push.",
+   "Assumes nothing changes because the block does not touch the magnet. Magnetic forces act at a distance, and the block pulls up on the magnet as hard as the magnet pulls down on the block, so the scale’s push decreases."
+  ],
+  "why": "Every force has a partner: the magnet pulls the block down, so the block pulls the magnet up, even without contact. That upward force on the magnet means the scale, which reads the push it gives, pushes up less.",
+  "solution": "<ol><li>Before: the scale pushes up on the magnet with 2.00 N, balancing the magnet’s weight.</li><li>The magnet pulls the block down, so by the third law the block pulls the magnet up with a force <i>F</i> of the same size.</li><li>The magnet is still at rest, so the scale’s push is now 2.00 N − <i>F</i>, and the reading is less than 2.00 N.</li></ol>",
+  "takeaway": "Non-contact forces have partners too: when an object attracts something held above it, that thing pulls it upward, so its support pushes less.",
+  "trap": true,
+  "style": "class"
+ },
+ {
+  "id": "c24c",
+  "topic": "2.4",
+  "unit": 2,
+  "skill": "concept",
+  "difficulty": 1,
+  "stem": "<p>A small toy hangs from a string tied to the rear-view mirror of a car. For several seconds the string hangs straight down and the toy stays at rest relative to the car. Which of these could describe the car’s motion during those seconds? (Select all that apply.)</p>",
+  "choices": [
+   "The car moves around a flat curve at a steady speed of 15 m/s.",
+   "The car moves forward along a straight, level highway at a steady 30 m/s.",
+   "The car backs up in a straight line across a level parking lot at a steady 2 m/s.",
+   "The car slows down for a stop sign on a straight, level road."
+  ],
+  "multi": true,
+  "answer": [
+   1,
+   2
+  ],
+  "rationales": [
+   "On a curve the car’s direction keeps changing, so the car, and the toy with it, accelerates toward the center of the curve. The string would have to pull sideways to give the toy that acceleration, so it would tilt, with the toy swinging outward.",
+   "A steady speed in a straight line is a constant velocity, so the net force on the toy is zero. The string’s pull then balances gravity alone, so the string hangs straight down, just as in a parked car.",
+   "The direction of travel does not matter. A steady speed in a straight line, forward or backward, is a constant velocity, so the toy needs zero net force and the string hangs straight down.",
+   "Slowing down is an acceleration toward the back of the car. The toy needs a backward net force, so the string must tilt, with the toy swinging forward."
+  ],
+  "why": "A string hanging straight down pulls only upward, so the net force on the toy is zero and the toy, moving with the car, has a constant velocity. That fits a car at rest or moving at a steady speed in a straight line in either direction, but not one that is turning, speeding up or slowing down.",
+  "solution": "<ol><li>If the string hangs straight down, the only forces on the toy, gravity and the string’s pull, are both vertical and balance, so the net force on the toy is zero.</li><li>Zero net force means constant velocity: the toy, and the car it rides with, are at rest or move at a steady speed in a straight line, forward or backward.</li><li>Turning and slowing down are both accelerations, which need a horizontal net force, so in those cases the string would tilt.</li></ol>",
+  "takeaway": "Zero net force fits every constant velocity, forward, backward or at rest; turning at a steady speed, like speeding up or slowing down, needs a net force.",
+  "trap": true,
+  "style": "class"
+ },
+ {
+  "id": "c24d",
+  "topic": "2.4",
+  "unit": 2,
+  "skill": "concept",
+  "difficulty": 2,
+  "stem": "<p>A mover pushes the same sofa across the same level wooden floor in three trials, always with a horizontal push. In trial 1 the sofa slides at a constant 0.5 m/s. In trial 2 it slides at a constant 1.5 m/s. In trial 3 its speed increases steadily from 0.5 m/s to 1.5 m/s. The kinetic friction force on the sofa has the same magnitude at every speed, and air resistance is negligible. Let <i>P</i><sub>1</sub>, <i>P</i><sub>2</sub> and <i>P</i><sub>3</sub> be the magnitudes of the push in trials 1, 2 and 3. Which ranking is correct?</p>",
+  "choices": [
+   "<i>P</i><sub>1</sub> = <i>P</i><sub>2</sub> = <i>P</i><sub>3</sub>",
+   "<i>P</i><sub>2</sub> &gt; <i>P</i><sub>3</sub> &gt; <i>P</i><sub>1</sub>",
+   "<i>P</i><sub>3</sub> &gt; <i>P</i><sub>2</sub> &gt; <i>P</i><sub>1</sub>",
+   "<i>P</i><sub>3</sub> &gt; <i>P</i><sub>1</sub> = <i>P</i><sub>2</sub>"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Assumes the push always matches friction while the sofa slides. That is true only at constant velocity. In trial 3 the sofa speeds up, so the push must be larger than friction.",
+   "Assumes the push must grow with speed, so trial 3, whose speeds lie between those of trials 1 and 2, gets an in-between push. At constant velocity the push only cancels friction, which is the same at every speed, so <i>P</i><sub>1</sub> = <i>P</i><sub>2</sub>; speeding up in trial 3 needs the largest push.",
+   "Gets trial 3 right but assumes that a faster constant speed needs a larger push. Both constant speeds mean zero net force, so the pushes in trials 1 and 2 both equal the friction force.",
+   "Correct. At any constant velocity the net force is zero, so the push equals the friction force whatever the speed: <i>P</i><sub>1</sub> = <i>P</i><sub>2</sub>. Speeding up needs a forward net force, so the push in trial 3 must be larger than friction."
+  ],
+  "why": "Force goes with a change in velocity, not with velocity itself. At any constant velocity the push only cancels friction, so it is the same at every speed; only speeding up needs a push larger than friction.",
+  "solution": "<ol><li>Trials 1 and 2: the velocity is constant, so the net force is zero and the push equals the friction force <i>f</i>: <i>P</i><sub>1</sub> = <i>P</i><sub>2</sub> = <i>f</i>.</li><li>Trial 3: the sofa speeds up, so the net force points forward, and the push must be larger than <i>f</i>.</li><li>So <i>P</i><sub>3</sub> &gt; <i>P</i><sub>1</sub> = <i>P</i><sub>2</sub>.</li></ol>",
+  "takeaway": "Moving faster does not need more force: any constant velocity needs zero net force, and only a change in velocity needs an unbalanced push.",
+  "trap": true,
+  "style": "class"
+ },
+ {
+  "id": "c25c",
+  "topic": "2.5",
+  "unit": 2,
+  "skill": "setup",
+  "difficulty": 3,
+  "stem": "<p>A rope that is parallel to a rough ramp pulls a box of mass <i>m</i> up the ramp, and the box speeds up with an acceleration of magnitude <i>a</i>. The ramp makes an angle <i>θ</i> with the horizontal. The tension in the rope is <i>F</i><sub>T</sub>, the normal force is <i>F</i><sub>N</sub>, and the kinetic friction force has magnitude <i>f</i>. Take the positive <i>x</i>-direction up the ramp and the positive <i>y</i>-direction perpendicular to the ramp, away from its surface. Which row gives correct second-law equations for the box?</p>",
+  "cols": [
+   "Along the ramp (<i>x</i>)",
+   "Perpendicular to the ramp (<i>y</i>)"
+  ],
+  "cells": [
+   [
+    "<i>F</i><sub>T</sub> − <i>m</i><i>g</i> sin <i>θ</i> − <i>f</i> = <i>m</i><i>a</i>",
+    "<i>F</i><sub>N</sub> − <i>m</i><i>g</i> cos <i>θ</i> = 0"
+   ],
+   [
+    "<i>F</i><sub>T</sub> − <i>m</i><i>g</i> sin <i>θ</i> − <i>f</i> = 0",
+    "<i>F</i><sub>N</sub> − <i>m</i><i>g</i> cos <i>θ</i> = 0"
+   ],
+   [
+    "<i>F</i><sub>T</sub> − <i>m</i><i>g</i> cos <i>θ</i> − <i>f</i> = <i>m</i><i>a</i>",
+    "<i>F</i><sub>N</sub> − <i>m</i><i>g</i> sin <i>θ</i> = 0"
+   ],
+   [
+    "<i>F</i><sub>T</sub> − <i>m</i><i>g</i> sin <i>θ</i> − <i>f</i> = <i>m</i><i>a</i>",
+    "<i>F</i><sub>N</sub> − <i>m</i><i>g</i> = 0"
+   ]
+  ],
+  "choices": [
+   "<i>F</i><sub>T</sub> − <i>m</i><i>g</i> sin <i>θ</i> − <i>f</i> = <i>m</i><i>a</i> | <i>F</i><sub>N</sub> − <i>m</i><i>g</i> cos <i>θ</i> = 0",
+   "<i>F</i><sub>T</sub> − <i>m</i><i>g</i> sin <i>θ</i> − <i>f</i> = 0 | <i>F</i><sub>N</sub> − <i>m</i><i>g</i> cos <i>θ</i> = 0",
+   "<i>F</i><sub>T</sub> − <i>m</i><i>g</i> cos <i>θ</i> − <i>f</i> = <i>m</i><i>a</i> | <i>F</i><sub>N</sub> − <i>m</i><i>g</i> sin <i>θ</i> = 0",
+   "<i>F</i><sub>T</sub> − <i>m</i><i>g</i> sin <i>θ</i> − <i>f</i> = <i>m</i><i>a</i> | <i>F</i><sub>N</sub> − <i>m</i><i>g</i> = 0"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. Along the ramp, the tension points up the slope, while gravity’s component <i>m</i><i>g</i> sin <i>θ</i> and kinetic friction both point down it, and their sum equals <i>m</i><i>a</i>. Perpendicular to the ramp the box does not accelerate, so the normal force balances <i>m</i><i>g</i> cos <i>θ</i>.",
+   "Sets the net force along the ramp to zero, which would mean constant velocity. The box speeds up, so the sum of the forces along the ramp equals <i>m</i><i>a</i>, not zero.",
+   "Swaps sine and cosine. The component of gravity along a ramp is <i>m</i><i>g</i> sin <i>θ</i>: it is zero on a level surface (<i>θ</i> = 0) and grows as the ramp gets steeper. The component into the ramp is <i>m</i><i>g</i> cos <i>θ</i>.",
+   "Sets the normal force equal to the full weight. On a ramp only the perpendicular component of gravity, <i>m</i><i>g</i> cos <i>θ</i>, presses the box into the surface, so <i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos <i>θ</i>."
+  ],
+  "why": "Resolve gravity into <i>m</i><i>g</i> sin <i>θ</i> down the slope and <i>m</i><i>g</i> cos <i>θ</i> into the slope, then write one equation for each axis. The box accelerates only along the ramp, so Σ<i>F</i><sub><i>x</i></sub> = <i>m</i><i>a</i> and Σ<i>F</i><sub><i>y</i></sub> = 0.",
+  "solution": "<ol><li>Forces on the box: tension <i>F</i><sub>T</sub> up the ramp, kinetic friction <i>f</i> down the ramp (opposite the sliding), normal force <i>F</i><sub>N</sub> away from the surface, and gravity <i>m</i><i>g</i> straight down.</li><li>Resolve gravity: <i>m</i><i>g</i> sin <i>θ</i> down the ramp (−<i>x</i>) and <i>m</i><i>g</i> cos <i>θ</i> into the ramp (−<i>y</i>).</li><li><i>x</i>: <i>F</i><sub>T</sub> − <i>m</i><i>g</i> sin <i>θ</i> − <i>f</i> = <i>m</i><i>a</i>. <i>y</i>: <i>F</i><sub>N</sub> − <i>m</i><i>g</i> cos <i>θ</i> = 0, because the box stays on the surface.</li></ol>",
+  "takeaway": "On an incline, gravity splits into <i>mg</i> sin <i>θ</i> along the slope and <i>mg</i> cos <i>θ</i> perpendicular; Σ<i>F</i> equals <i>ma</i> along the acceleration and zero perpendicular to it.",
+  "style": "class"
+ },
+ {
+  "id": "c25d",
+  "topic": "2.5",
+  "unit": 2,
+  "skill": "vector",
+  "difficulty": 1,
+  "stem": "<p>A 40.0 kg sled sits on smooth, level ice, where friction is negligible. Two students pull on it with horizontal ropes: one pulls due east with a force of 120 N, and the other pulls due north with a force of 160 N. The vertical forces on the sled balance. What is the magnitude of the sled’s acceleration?</p>",
+  "choices": [
+   "1.00 m/s<sup>2</sup>",
+   "4.00 m/s<sup>2</sup>",
+   "5.00 m/s<sup>2</sup>",
+   "7.00 m/s<sup>2</sup>"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Subtracts the forces, 160 N − 120 N = 40 N, as if they pointed in opposite directions. The pulls are at right angles, so they combine by the Pythagorean theorem.",
+   "Uses only the larger pull, 160 N. Both pulls act on the sled, and the 120 N pull adds a perpendicular part to the net force, which makes the net force larger than either pull alone.",
+   "Correct. The net force is the vector sum of all the forces on the sled. Two perpendicular forces add like the legs of a right triangle, so the net force is √(120<sup>2</sup> + 160<sup>2</sup>) N = 200 N, and <i>a</i> = Σ<i>F</i>/<i>m</i>.",
+   "Adds the magnitudes, 120 N + 160 N = 280 N, as if both pulls pointed the same way. Forces at right angles do not reinforce each other fully, so the net force is only 200 N."
+  ],
+  "why": "Newton’s second law uses the net force, which is the vector sum of the forces. Perpendicular forces combine by the Pythagorean theorem, so the net force is smaller than the sum of their magnitudes.",
+  "solution": "<ol><li>The vertical forces balance, so the net force is the vector sum of the two horizontal pulls.</li><li>The pulls are perpendicular: Σ<i>F</i> = √[(120 N)<sup>2</sup> + (160 N)<sup>2</sup>] = 200 N, pointing between east and north.</li><li><i>a</i> = Σ<i>F</i>/<i>m</i> = 200 N ÷ 40.0 kg = 5.00 m/s<sup>2</sup>.</li></ol>",
+  "takeaway": "Newton’s second law needs the net force as a vector sum: perpendicular forces combine by the Pythagorean theorem, never by simply adding or subtracting their magnitudes.",
+  "style": "class",
+  "ordered": true
+ },
+ {
+  "id": "c26c",
+  "topic": "2.6",
+  "unit": 2,
+  "skill": "scale",
+  "difficulty": 3,
+  "stem": "<p>A space station orbits Earth at a height of <i>R</i>/16 above Earth’s surface, where <i>R</i> is Earth’s radius. The astronauts on board float freely inside the station. One astronaut has a mass of 70.0 kg. The gravitational field strength at Earth’s surface is 10 N/kg. What is the magnitude of the gravitational force that Earth exerts on this astronaut while she is on the station?</p>",
+  "choices": [
+   "0 N",
+   "620 N",
+   "659 N",
+   "700 N"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Assumes that floating means there is no gravity. The astronaut floats because she and the station fall around Earth together with the same acceleration, not because gravity has vanished. At this height Earth’s pull on her is still almost 90% of her weight at the surface.",
+   "Correct. The gravitational force weakens with the square of the distance from Earth’s center, not from the surface. The station is 17<i>R</i>/16 from the center, so the force is (16/17)<sup>2</sup> ≈ 0.886 times her surface weight of 700 N.",
+   "Divides by the distance ratio once instead of squaring it: 700 N × 16/17 = 659 N. Newton’s law of gravitation depends on 1/<i>r</i><sup>2</sup>, so the ratio 16/17 must be squared.",
+   "Uses her surface weight, <i>m</i><i>g</i> = 700 N, as if the field were the same at every height. The station is farther from Earth’s center than the surface is, so the field, and the force on her, are smaller by the factor (16/17)<sup>2</sup>."
+  ],
+  "why": "The gravitational force depends on the distance from the planet’s center, <i>F</i> ∝ 1/<i>r</i><sup>2</sup>. Astronauts in orbit float because they and their station are in free fall together, not because the gravitational force on them is zero.",
+  "solution": "<ol><li>At the surface (<i>r</i> = <i>R</i>): <i>F</i> = <i>m</i><i>g</i> = (70.0 kg)(10 N/kg) = 700 N.</li><li>The station is at <i>r</i> = <i>R</i> + <i>R</i>/16 = 17<i>R</i>/16 from Earth’s center, so the force is multiplied by (<i>R</i>/<i>r</i>)<sup>2</sup> = (16/17)<sup>2</sup> ≈ 0.886.</li><li><i>F</i> = (700 N)(0.886) ≈ 620 N.</li></ol>",
+  "takeaway": "Weightless is not gravity-free: orbiting objects float because they fall freely, while gravity, scaled by 1/<i>r</i><sup>2</sup> from the planet’s center, still pulls on them.",
+  "trap": true,
+  "style": "class",
+  "ordered": true
+ },
+ {
+  "id": "c26d",
+  "topic": "2.6",
+  "unit": 2,
+  "skill": "scale",
+  "difficulty": 2,
+  "stem": "<p>Astronomers measure the radius of a newly discovered planet and find that it is twice Earth’s radius. Compared with <i>g</i>, the gravitational field strength at Earth’s surface, the gravitational field strength at the surface of this planet is …</p>",
+  "choices": [
+   "<i>g</i>/4",
+   "<i>g</i>/2",
+   "2<i>g</i>",
+   "We cannot determine, because the planet’s mass is not known"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Assumes the planet has Earth’s mass, so that only the 1/<i>R</i><sup>2</sup> factor changes. Nothing says the masses are equal, and a planet twice as wide could have much more mass than Earth.",
+   "Divides by the radius instead of its square, and also assumes the planet has Earth’s mass. The field is <i>G</i><i>M</i>/<i>R</i><sup>2</sup>, and the planet’s mass is not given.",
+   "Assumes the planet has Earth’s density, so that its mass is 2<sup>3</sup> = 8 times Earth’s and its field is 8/4 = 2 times as strong. That is one possibility, but nothing in the question gives the planet’s density or mass.",
+   "Correct. The surface field is <i>g</i> = <i>G</i><i>M</i>/<i>R</i><sup>2</sup>, which depends on the planet’s mass as well as its radius. The doubled radius alone contributes a factor of 1/4, but without the mass the field could be weaker or stronger than <i>g</i>."
+  ],
+  "why": "Surface gravity, <i>g</i> = <i>G</i><i>M</i>/<i>R</i><sup>2</sup>, depends on both the planet’s mass and its radius. The radius alone fixes only one factor, so the comparison also needs the mass, or something such as the density that gives the mass.",
+  "solution": "<ol><li>The field at a planet’s surface is <i>g</i><sub>P</sub> = <i>G</i><i>M</i><sub>P</sub>/<i>R</i><sub>P</sub><sup>2</sup>.</li><li>With <i>R</i><sub>P</sub> = 2<i>R</i><sub>E</sub>, this gives <i>g</i><sub>P</sub> = (<i>M</i><sub>P</sub>/<i>M</i><sub>E</sub>) × <i>g</i>/4.</li><li>The mass ratio <i>M</i><sub>P</sub>/<i>M</i><sub>E</sub> is not given, so <i>g</i><sub>P</sub> could be smaller than, equal to or larger than <i>g</i>: it cannot be determined.</li></ol>",
+  "takeaway": "Surface gravity depends on mass and radius together, <i>g</i> = <i>GM</i>/<i>R</i><sup>2</sup>; never apply the 1/<i>R</i><sup>2</sup> factor alone by silently assuming the mass stays the same.",
+  "trap": true,
+  "style": "class",
+  "ordered": true
+ },
+ {
+  "id": "c27c",
+  "topic": "2.7",
+  "unit": 2,
+  "skill": "forces",
+  "difficulty": 3,
+  "stem": "<p>A student puts a wooden block on a board and slowly raises one end of the board, so the angle between the board and the horizontal increases from 10° to 20°. The block stays at rest on the board the whole time. As the angle increases, how does each of these quantities change?</p>",
+  "cols": [
+   "Normal force on the block",
+   "Static friction force on the block",
+   "Maximum possible static friction force, <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>"
+  ],
+  "cells": [
+   [
+    "Stays the same",
+    "Increases",
+    "Stays the same"
+   ],
+   [
+    "Decreases",
+    "Increases",
+    "Decreases"
+   ],
+   [
+    "Decreases",
+    "Decreases",
+    "Decreases"
+   ],
+   [
+    "Stays the same",
+    "Stays the same",
+    "Stays the same"
+   ]
+  ],
+  "choices": [
+   "Stays the same | Increases | Stays the same",
+   "Decreases | Increases | Decreases",
+   "Decreases | Decreases | Decreases",
+   "Stays the same | Stays the same | Stays the same"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Treats the normal force as equal to the weight at every angle. On a tilted board the normal force balances only <i>m</i><i>g</i> cos <i>θ</i>, which shrinks as the angle grows, and <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> shrinks with it.",
+   "Correct. Perpendicular to the board, <i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos <i>θ</i>, which decreases as <i>θ</i> grows, so the maximum <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> decreases too. Along the board, static friction must balance <i>m</i><i>g</i> sin <i>θ</i>, which increases. The block slips once the friction it needs is more than this shrinking maximum.",
+   "Uses <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> for the actual static friction force. That expression is only the largest friction possible; the actual static friction is whatever balances the slope component of gravity, <i>m</i><i>g</i> sin <i>θ</i>, which grows.",
+   "Assumes nothing changes because the block stays at rest. Staying at rest only means the forces still balance; as the board tilts, the components of gravity change, so the normal force and the friction that balance them change too."
+  ],
+  "why": "Static friction is only as large as needed: on an incline at rest it equals <i>m</i><i>g</i> sin <i>θ</i>. The maximum <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> is a separate limit set by the normal force, <i>m</i><i>g</i> cos <i>θ</i>, so the two change in opposite directions as the incline steepens.",
+  "solution": "<ol><li>Perpendicular to the board: <i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos <i>θ</i>. As <i>θ</i> goes from 10° to 20°, cos <i>θ</i> decreases, so <i>F</i><sub>N</sub> decreases.</li><li>Along the board: static friction balances the slope component of gravity, <i>f</i><sub>s</sub> = <i>m</i><i>g</i> sin <i>θ</i>, which increases as <i>θ</i> grows.</li><li>The maximum, <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> = <i>μ</i><sub>s</sub><i>m</i><i>g</i> cos <i>θ</i>, decreases along with <i>F</i><sub>N</sub>: Decreases, Increases, Decreases.</li></ol>",
+  "takeaway": "Actual static friction and its maximum are different: friction matches whatever is needed, while the limit <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> follows the normal force, which falls on steeper inclines.",
+  "trap": true,
+  "style": "class"
+ },
+ {
+  "id": "c27d",
+  "topic": "2.7",
+  "unit": 2,
+  "skill": "graph",
+  "difficulty": 2,
+  "stem": "<p>Students measure kinetic friction. They pull a wooden block at a constant speed across a level table with a horizontal spring scale, and they repeat the trial with extra masses stacked on the block. The graph shows the spring scale reading against the total mass of the block and the masses on it, with a line of best fit through the origin. Use <i>g</i> = 10 m/s<sup>2</sup>. What is the coefficient of kinetic friction between the block and the table?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Spring scale reading in newtons against total mass in kilograms. Four measured points: 1.6 N at 0.50 kg, 2.9 N at 1.00 kg, 4.6 N at 1.50 kg and 5.9 N at 2.00 kg. A straight line of best fit starts at the origin and passes through 3.0 N at 1.00 kg and 6.0 N at 2.00 kg.",
+    "xLabel": "Total mass (kg)",
+    "yLabel": "Spring scale reading (N)",
+    "x": {
+     "min": 0,
+     "max": 2.5,
+     "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 8,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ]
+    },
+    "series": [
+     {
+      "name": "Measurements",
+      "pts": [
+       [
+        0.5,
+        1.6
+       ],
+       [
+        1,
+        2.9
+       ],
+       [
+        1.5,
+        4.6
+       ],
+       [
+        2,
+        5.9
+       ]
+      ],
+      "mode": "points"
+     },
+     {
+      "name": "Line of best fit",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        2.5,
+        7.5
+       ]
+      ],
+      "mode": "line"
+     }
+    ],
+    "grid": true
+   }
+  ],
+  "choices": [
+   "0.300",
+   "0.333",
+   "3.00",
+   "30.0"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. At constant speed the scale’s pull equals the kinetic friction force, and on a level table the normal force is the weight <i>M</i><i>g</i>. So the reading is <i>μ</i><sub>k</sub><i>g</i><i>M</i>, and the slope of the line, 3.0 N/kg, equals <i>μ</i><sub>k</sub><i>g</i>.",
+   "Inverts the slope, dividing mass by force: 2.00 kg ÷ 6.0 N ≈ 0.333 kg/N. The slope is force per mass, 3.0 N/kg, and it is this slope divided by <i>g</i> that gives the coefficient.",
+   "Takes the slope, 3.0 N/kg, as the coefficient itself. The horizontal axis shows mass, not normal force, so the slope is <i>μ</i><sub>k</sub><i>g</i> and must be divided by <i>g</i>.",
+   "Multiplies the slope by <i>g</i> instead of dividing by it. Friction is <i>μ</i><sub>k</sub><i>M</i><i>g</i>, so the slope <i>μ</i><sub>k</sub><i>g</i> must be divided by <i>g</i>; a coefficient of 30 would also be far too large for wood on a table."
+  ],
+  "why": "At constant velocity the pull equals kinetic friction, <i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>F</i><sub>N</sub>, and on a level table <i>F</i><sub>N</sub> = <i>M</i><i>g</i>. A graph of the pull against the mass therefore has a slope of <i>μ</i><sub>k</sub><i>g</i>.",
+  "solution": "<ol><li>Constant speed means zero net force, so the scale reading equals the kinetic friction force: <i>F</i> = <i>μ</i><sub>k</sub><i>F</i><sub>N</sub> = <i>μ</i><sub>k</sub><i>g</i><i>M</i>.</li><li>The line passes through (0, 0) and (2.00 kg, 6.0 N), so its slope is 6.0 N ÷ 2.00 kg = 3.0 N/kg, and this slope equals <i>μ</i><sub>k</sub><i>g</i>.</li><li><i>μ</i><sub>k</sub> = (3.0 N/kg) ÷ (10 N/kg) = 0.300.</li></ol>",
+  "takeaway": "Match a graph’s slope to the equation before reading it off: when friction is plotted against mass, the slope is <i>μg</i>, not <i>μ</i>.",
+  "trap": true,
+  "style": "class",
+  "ordered": true
+ },
+ {
+  "id": "c28c",
+  "topic": "2.8",
+  "unit": 2,
+  "skill": "scale",
+  "difficulty": 2,
+  "stem": "<p>A block sits at rest on a frictionless ramp that makes an angle of 30° with the horizontal. A light spring, parallel to the ramp, connects the block to a post at the top of the ramp, and the spring is stretched by a distance <i>d</i>. The same block is then hung at rest from the same spring, straight down from a hook. How far is the spring stretched now?</p>",
+  "choices": [
+   "½<i>d</i>",
+   "<i>d</i>",
+   "1.15<i>d</i>",
+   "2<i>d</i>"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Inverts the ratio, as if the spring held more of the weight on the ramp than when the block hangs. On the ramp the spring balances only <i>m</i><i>g</i> sin 30° = ½<i>m</i><i>g</i>, so hanging, where it holds the full weight, stretches it more.",
+   "Assumes the spring holds the block’s whole weight in both cases. On the frictionless ramp the normal force carries the part of gravity perpendicular to the ramp, and the spring balances only the part along the ramp, <i>m</i><i>g</i> sin 30°.",
+   "Uses <i>m</i><i>g</i> cos 30° for the part of gravity along the ramp, so the ratio comes out as 1/cos 30° ≈ 1.15. The component along the ramp is <i>m</i><i>g</i> sin 30°; <i>m</i><i>g</i> cos 30° is the part that presses into the ramp.",
+   "Correct. On the ramp the spring balances only the component of gravity along the slope, <i>k</i><i>d</i> = <i>m</i><i>g</i> sin 30° = ½<i>m</i><i>g</i>. Hanging straight down, it must balance the whole weight <i>m</i><i>g</i>, twice as much force, so by Hooke’s law the stretch is 2<i>d</i>."
+  ],
+  "why": "A spring’s stretch is proportional to the force it supplies, <i>F</i> = <i>k</i><i>x</i>. On a frictionless ramp the spring supplies only <i>m</i><i>g</i> sin <i>θ</i>; hanging vertically it supplies the whole weight <i>m</i><i>g</i>.",
+  "solution": "<ol><li>On the ramp, along the slope: <i>k</i><i>d</i> = <i>m</i><i>g</i> sin 30° = ½<i>m</i><i>g</i>, so <i>m</i><i>g</i> = 2<i>k</i><i>d</i>.</li><li>Hanging: <i>k</i><i>x</i> = <i>m</i><i>g</i> = 2<i>k</i><i>d</i>.</li><li>So <i>x</i> = 2<i>d</i>.</li></ol>",
+  "takeaway": "A spring stretches in proportion to the force it supplies: on a frictionless incline it holds only <i>mg</i> sin <i>θ</i>, while hanging vertically it holds the full weight.",
+  "trap": true,
+  "style": "class",
+  "ordered": true
+ },
+ {
+  "id": "c28d",
+  "topic": "2.8",
+  "unit": 2,
+  "skill": "forces",
+  "difficulty": 1,
+  "stem": "<p>A bird feeder hangs at rest from the bottom end of a light spring. The top end of the spring is tied to a tree branch, and the spring obeys Hooke’s law. Which statements are true? (Select all that apply.)</p>",
+  "choices": [
+   "The force that the spring exerts is proportional to the spring’s total length.",
+   "The spring pulls up on the feeder with a force equal in magnitude to the feeder’s weight.",
+   "The spring pulls down on the branch with a force equal in magnitude to the feeder’s weight.",
+   "If a bird lands on the feeder so that the total weight hanging from the spring doubles, the spring’s stretch doubles once everything is at rest again."
+  ],
+  "multi": true,
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "rationales": [
+   "Hooke’s law uses the change in length from the spring’s natural length, <i>F</i> = <i>k</i><i>x</i>. A spring at its natural length has a length but exerts no force, so the force is proportional to the stretch, not to the total length.",
+   "The feeder is at rest, and only the spring and gravity act on it, so the spring’s upward pull must be equal in size to the feeder’s weight.",
+   "A light spring has negligible weight, so the pulls on its two ends must balance. The feeder pulls the bottom end down with a force equal to its weight, so the branch pulls the top end up with that force, and the spring pulls back down on the branch just as hard.",
+   "By Hooke’s law the stretch is proportional to the spring force. At rest, the spring force equals the total weight hanging from it, so doubling that weight doubles the stretch (the stretch, not the spring’s total length)."
+  ],
+  "why": "At rest, the spring’s pull on the feeder balances the feeder’s weight, and a light spring pulls equally on whatever holds its two ends. By Hooke’s law that force is proportional to the stretch from the natural length, not to the total length.",
+  "solution": "<ol><li>Forces on the feeder: the spring pulls up and Earth pulls down. At rest they are equal, so the spring force equals the feeder’s weight <i>W</i>.</li><li>A light spring pulls equally at both ends, so it pulls the branch down with <i>W</i> as well.</li><li>Hooke’s law, <i>F</i> = <i>k</i><i>x</i>, uses the stretch <i>x</i> from the natural length, so doubling the hanging weight doubles <i>x</i>, while the total length grows by less than double.</li></ol>",
+  "takeaway": "Hooke’s law uses the stretch from the natural length, not the total length; a light spring pulls equally at both ends, with a force proportional to that stretch.",
+  "trap": true,
+  "style": "class"
+ },
+ {
+  "id": "c29c",
+  "topic": "2.9",
+  "unit": 2,
+  "skill": "concept",
+  "difficulty": 1,
+  "stem": "<p>A car turns left around a flat, circular curve at a constant speed. A passenger sits in the front right-hand seat without a seat belt, and the seat is so slippery that friction from it is negligible. She slides to the right across the seat until she is pressed against the right-hand door, and then she goes around the curve with the car. Which statements are true? (Select all that apply.)</p>",
+  "choices": [
+   "Before she touches the door, she tends to keep moving in a straight line while the car turns left beneath her.",
+   "While she is pressed against the door, the door pushes her toward the center of the curve.",
+   "While she is pressed against the door, an outward centrifugal force on her is balanced by the door’s push.",
+   "If the car went around the same curve at twice the speed, the door would have to push on her with four times the force."
+  ],
+  "multi": true,
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "rationales": [
+   "By Newton’s first law she keeps moving in a straight line unless a force acts on her. The slippery seat cannot push her sideways, so the car turns left under her and the right-hand door comes to meet her.",
+   "The door is the only object pushing her sideways. Its normal force points away from the door, which is to the left, toward the center of the curve, and it supplies the net force that keeps her moving in a circle.",
+   "No object exerts an outward force on her. Seen from the ground she is accelerating toward the center, so the forces on her cannot balance: the door’s inward push is unbalanced, and it is the net force.",
+   "The net force needed is <i>m</i><i>v</i><sup>2</sup>/<i>r</i>, and the door’s push supplies all of it. Doubling <i>v</i> on the same curve makes <i>m</i><i>v</i><sup>2</sup>/<i>r</i> four times as large."
+  ],
+  "why": "In a turning car, the feeling of being thrown outward is the body’s tendency to keep going straight. The real force on the passenger points inward, from the door, and it supplies the whole net force <i>m</i><i>v</i><sup>2</sup>/<i>r</i> toward the center.",
+  "solution": "<ol><li>With a slippery seat, no sideways force acts on her at first, so she keeps going straight while the car turns left; relative to the car she slides to the right.</li><li>Once she touches the right-hand door, the door pushes her to the left, toward the center of the curve.</li><li>Moving in a circle at constant speed needs a net force <i>m</i><i>v</i><sup>2</sup>/<i>r</i> toward the center. Here the door supplies it, so doubling <i>v</i> needs four times the push.</li></ol>",
+  "takeaway": "There is no outward centrifugal force: the outward feeling is inertia, and a real inward force of size <i>mv</i><sup>2</sup>/<i>r</i> is what keeps an object on the circle.",
+  "trap": true,
+  "style": "class"
+ },
+ {
+  "id": "c29d",
+  "topic": "2.9",
+  "unit": 2,
+  "skill": "scale",
+  "difficulty": 2,
+  "stem": "<p>A delivery van rounds the same flat, circular curve on two trips. On the first trip it is empty. On the second trip it is fully loaded, which doubles its total mass. The tires, the road and the weather are the same on both trips, so the coefficient of static friction is the same, and air resistance is negligible. Compared with the empty van’s maximum speed on the curve without skidding, the loaded van’s maximum speed is …</p>",
+  "choices": [
+   "greater",
+   "less",
+   "the same"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Assumes the heavier van presses harder on the road and so grips better. Doubling the mass does double the maximum friction, but it also doubles the friction needed to turn at any given speed, so the two effects cancel.",
+   "Assumes the heavier van needs more friction to turn and so must go slower. It does need twice the friction, but its doubled weight also doubles the normal force and the maximum friction, so the two effects cancel.",
+   "Correct. On a flat curve, static friction supplies the net force toward the center: <i>m</i><i>v</i><sup>2</sup>/<i>r</i> ≤ <i>μ</i><sub>s</sub><i>m</i><i>g</i>. The mass cancels, so the maximum speed, √(<i>μ</i><sub>s</sub><i>g</i><i>r</i>), is the same for the empty and the loaded van."
+  ],
+  "why": "On a flat curve, the friction available, <i>μ</i><sub>s</sub><i>m</i><i>g</i>, and the friction needed, <i>m</i><i>v</i><sup>2</sup>/<i>r</i>, are both proportional to the mass, so the mass cancels: <i>v</i><sub>max</sub> = √(<i>μ</i><sub>s</sub><i>g</i><i>r</i>).",
+  "solution": "<ol><li>On a flat curve the normal force equals <i>m</i><i>g</i>, so the maximum static friction is <i>μ</i><sub>s</sub><i>m</i><i>g</i>.</li><li>At the maximum speed, friction supplies the whole net force toward the center: <i>m</i><i>v</i><sup>2</sup>/<i>r</i> = <i>μ</i><sub>s</sub><i>m</i><i>g</i>.</li><li>The mass cancels: <i>v</i><sub>max</sub> = √(<i>μ</i><sub>s</sub><i>g</i><i>r</i>), which is the same for the empty and the loaded van.</li></ol>",
+  "takeaway": "On a flat curve the friction available and the friction needed both grow with mass, so the maximum speed √(<i>μ</i><sub>s</sub><i>gr</i>) does not depend on mass.",
+  "trap": true,
+  "style": "class"
  }
 ]

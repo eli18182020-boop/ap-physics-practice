@@ -32,7 +32,7 @@
       ['<i>T</i> = 1 ÷ <i>f</i>', '<i>f</i> = frequency (revolutions per second)']
     ] },
     { title: 'Geometry and trigonometry', rows: [
-      ['Right triangle', '<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>, sin <i>θ</i> = <i>a</i>/<i>c</i>, cos <i>θ</i> = <i>b</i>/<i>c</i>, tan <i>θ</i> = <i>a</i>/<i>b</i>'],
+      ['Right triangle', '<i>c</i> = hypotenuse, <i>a</i> = side opposite <i>θ</i>, <i>b</i> = side adjacent to <i>θ</i>: <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>, sin <i>θ</i> = <i>a</i>/<i>c</i>, cos <i>θ</i> = <i>b</i>/<i>c</i>, tan <i>θ</i> = <i>a</i>/<i>b</i>'],
       ['Circle', 'circumference = 2π<i>r</i>, area = π<i>r</i><sup>2</sup>'],
       ['Vector components', '<i>A</i><sub>x</sub> = <i>A</i> cos <i>θ</i>, <i>A</i><sub>y</sub> = <i>A</i> sin <i>θ</i> (with <i>θ</i> measured from the +<i>x</i> axis)']
     ] },

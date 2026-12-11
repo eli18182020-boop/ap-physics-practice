@@ -21,7 +21,8 @@
     return 'That did not work. Try again in a moment.'
   }
   var STYLE = 'Write plain text only: no Markdown, no asterisks, no LaTeX. Write formulas like v = v0 + at, a = F_net/m and 6.67 × 10^-11. Speak to the student as "you".'
-  var SCOPE = 'Stay inside AP Physics 1 Unit 1 (kinematics) and Unit 2 (force and translational dynamics): do not use energy, work, power, momentum, impulse, torque or rotation, which the student has not learned yet.'
+  // the class's scope, shared by every prompt (the tutor, the free-response grader and the study plan)
+  var SCOPE = 'Stay inside AP Physics 1 Unit 1 (kinematics) and Unit 2 (force and translational dynamics) as the student\'s class has taught them. Never use or suggest banked curves or banked surfaces; work, energy, power or potential energy; torque, rotation, rolling or angular momentum; impulse, momentum or collisions. Springs are Hooke\'s law (F = kx) only, with no oscillations or periods. Center of mass is position only. Circular motion is uniform circular motion, plus the top and bottom of a vertical circle.'
 
   function questionBlock(it, a) {
     var q = Engine.question(it), B = App.S.B, key = Engine.keyPos(it), t = B.topic[it.topic], out = []
@@ -75,7 +76,7 @@
 
   function gradePrompt(f, text, num) {
     var out = ['You are an AP Physics 1 exam reader scoring one free-response question with its scoring guide. Score strictly, as on the real exam: award a rubric line only when the response clearly shows what that line requires. ' +
-      'The student may have drawn on a pad or worked on paper. You cannot see drawings: when a rubric line needs a drawing (a free-body diagram or a sketched graph), or the response says the work is on paper, use null for those lines.', '',
+      'The student may have drawn on a pad or worked on paper. You cannot see drawings: when a rubric line needs a drawing (a free-body diagram or a sketched graph), or the response says the work is on paper, use null for those lines. ' + SCOPE + ' Do not take points away for leaving out ideas outside that scope.', '',
       'QUESTION: ' + plain(f.intro) + figs(f.figures), '']
     f.parts.forEach(function (p) {
       out.push('PART ' + p.label + ' (' + p.points + ' point' + (p.points === 1 ? '' : 's') + '): ' + plain(p.prompt) + figs(p.figures))
@@ -159,5 +160,5 @@
       .then(function () { button.disabled = false })
   }
 
-  App.AI = { openAsk: openAsk, grade: grade, showGrade: showGrade, coach: coach, plain: plain }
+  App.AI = { openAsk: openAsk, grade: grade, showGrade: showGrade, coach: coach, plain: plain, SCOPE: SCOPE }
 })(window)

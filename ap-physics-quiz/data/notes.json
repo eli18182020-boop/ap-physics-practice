@@ -1,1 +1,436 @@
-[]
+[
+ {
+  "topic": "1.1",
+  "unit": 1,
+  "summary": "Scalars have only a size (distance, speed, time, mass); vectors have a size and a direction (displacement, velocity, acceleration, force). Exam questions compare distance with displacement and speed with velocity for a trip, and ask you to add or subtract vectors along one line or at right angles to find a resultant.",
+  "mustKnow": [
+   "Distance and speed are scalars; displacement, velocity, acceleration and force are vectors. In one dimension the sign (+ or −) gives the direction, so a velocity of −5 m/s is faster than one of +3 m/s.",
+   "Displacement is the change in position, Δ<i>x</i> = <i>x</i> − <i>x</i><sub>0</sub>, and depends only on the start and end points. Distance is the total path length, so distance ≥ |displacement|, with equality only for straight-line motion that never reverses.",
+   "Average speed = distance/Δ<i>t</i> and average velocity = displacement/Δ<i>t</i>. A trip that ends where it began has zero average velocity but a nonzero average speed.",
+   "Add vectors tip to tail: the resultant runs from the tail of the first to the tip of the last. Along one line, add with signs; at right angles, find the magnitude with the Pythagorean theorem and the direction with tan <i>θ</i> = opposite/adjacent.",
+   "To subtract a vector, add its opposite. A ball that hits a wall at 4.00 m/s and bounces straight back at 4.00 m/s has Δ<i>v</i> = (−4.00) − (+4.00) = −8.00 m/s (away from the wall is negative here), not zero.",
+   "A vector of magnitude <i>A</i> at angle <i>θ</i> above the +<i>x</i> axis has components <i>A</i><sub>x</sub> = <i>A</i> cos <i>θ</i> and <i>A</i><sub>y</sub> = <i>A</i> sin <i>θ</i>. A component is never larger than the vector itself.",
+   "Two vectors of magnitudes <i>A</i> and <i>B</i> give a resultant between |<i>A</i> − <i>B</i>| and <i>A</i> + <i>B</i>: vectors of 3 and 4 units can give anything from 1 to 7 units, and exactly 5 units when they are at right angles.",
+   "Example: a student walks 30.0 m east, then 40.0 m north, in 50.0 s. Distance = 70.0 m; displacement = √(30.0<sup>2</sup> + 40.0<sup>2</sup>) = 50.0 m at tan<sup>−1</sup>(40.0/30.0) = 53.1° north of east; average speed = 70.0/50.0 = 1.40 m/s; average velocity = 50.0/50.0 = 1.00 m/s at 53.1° north of east."
+  ],
+  "formulas": [
+   "Δ<i>x</i> = <i>x</i> − <i>x</i><sub>0</sub> (displacement: final minus initial position; the sign gives the direction)",
+   "average speed = distance/Δ<i>t</i>; average velocity = Δ<i>x</i>/Δ<i>t</i> (speed uses the whole path, velocity only the start and end)",
+   "<i>A</i><sub>x</sub> = <i>A</i> cos <i>θ</i>, <i>A</i><sub>y</sub> = <i>A</i> sin <i>θ</i> (<i>θ</i> measured from the +<i>x</i> axis; the side next to the angle uses cos)",
+   "<i>R</i> = √(<i>R</i><sub>x</sub><sup>2</sup> + <i>R</i><sub>y</sub><sup>2</sup>), tan <i>θ</i> = <i>R</i><sub>y</sub>/<i>R</i><sub>x</sub> (resultant from perpendicular components)",
+   "|<i>A</i> − <i>B</i>| ≤ <i>R</i> ≤ <i>A</i> + <i>B</i> (possible sizes of the resultant of two vectors)"
+  ],
+  "traps": [
+   "Adding the magnitudes of perpendicular vectors (30.0 m + 40.0 m = 70.0 m of displacement). Fix: perpendicular vectors combine with the Pythagorean theorem; only vectors along one line add as plain numbers, with signs.",
+   "Treating a negative velocity or displacement as \"less\" motion. Fix: the sign is a direction; the magnitude tells how much.",
+   "Saying average speed always equals the magnitude of the average velocity. Fix: they are equal only for straight-line motion with no reversal; otherwise the average speed is larger.",
+   "Finding a change in velocity as final speed minus initial speed. Fix: subtract with signs; reversing direction at the same speed gives a change of twice the speed.",
+   "Swapping sin and cos when finding components. Fix: the component next to the stated angle uses cos <i>θ</i>; check that a small angle gives a small opposite component.",
+   "Giving a vector answer with no direction. Fix: state the magnitude and the direction (e.g. 50.0 m at 53.1° north of east), or a sign with the positive direction stated."
+  ],
+  "tip": "When a question asks for a vector, give both a magnitude and a direction and say which way you chose as positive. To justify a distance-versus-displacement claim, quote the definitions: displacement depends only on the start and end positions, distance on the whole path, so the two differ whenever the path curves or reverses."
+ },
+ {
+  "topic": "1.2",
+  "unit": 1,
+  "summary": "Velocity is the rate of change of position and acceleration is the rate of change of velocity. Exam questions ask whether an object is speeding up or slowing down from the directions of <i>v</i> and <i>a</i>, use the three constant-acceleration equations, and treat free fall as constant acceleration <i>g</i> downward, including at the top of the path.",
+  "mustKnow": [
+   "Average velocity = Δ<i>x</i>/Δ<i>t</i> and average acceleration = Δ<i>v</i>/Δ<i>t</i>; instantaneous values are the values at one moment (the slope of the tangent line on a graph). Acceleration measures how fast the velocity changes, not how large the velocity is.",
+   "An object speeds up when <i>v</i> and <i>a</i> point the same way (same sign) and slows down when they point opposite ways. Negative acceleration alone does not mean slowing down: an object moving in the −<i>x</i> direction with negative acceleration speeds up.",
+   "The three kinematic equations hold only while the acceleration is constant. Pick the one that leaves out the quantity you neither know nor need: no displacement → <i>v</i> = <i>v</i><sub>0</sub> + <i>a</i><i>t</i>; no final velocity → <i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>0</sub><i>t</i> + ½<i>a</i><i>t</i><sup>2</sup>; no time → <i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>a</i>(<i>x</i> − <i>x</i><sub>0</sub>).",
+   "In free fall (air resistance negligible) every object has the same acceleration, <i>g</i> downward, whatever its mass, for the whole flight: on the way up, at the top and on the way down. At the top <i>v</i> = 0 but <i>a</i> = <i>g</i> downward.",
+   "For a vertical throw that lands at the launch height, the time up equals the time down, and the object returns at the speed it was thrown with, now moving downward.",
+   "From rest with constant acceleration, distance ∝ <i>t</i><sup>2</sup> and distance ∝ <i>v</i><sup>2</sup>: doubling the time quadruples the distance, and reaching twice the speed takes four times the distance. Distances in successive equal time intervals go 1 : 3 : 5 : 7, so a dropped stone falls 3 times as far in the second second as in the first.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a ball thrown straight up at 14.7 m/s rises for 14.7/9.8 = 1.50 s to a maximum height of 14.7<sup>2</sup>/(2 × 9.8) = 11.0 m, and is back at the hand 3.00 s after the throw, moving at 14.7 m/s downward.",
+   "Example: a car moving at +24.0 m/s brakes with <i>a</i> = −6.00 m/s<sup>2</sup>. It stops after 24.0/6.00 = 4.00 s and travels 24.0<sup>2</sup>/(2 × 6.00) = 48.0 m; from twice the speed it would need 4 × 48.0 = 192 m."
+  ],
+  "formulas": [
+   "<i>v</i> = <i>v</i><sub>0</sub> + <i>a</i><i>t</i> (constant <i>a</i>; displacement not needed)",
+   "<i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>0</sub><i>t</i> + ½<i>a</i><i>t</i><sup>2</sup> (constant <i>a</i>; final velocity not needed)",
+   "<i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>a</i>(<i>x</i> − <i>x</i><sub>0</sub>) (constant <i>a</i>; time not needed)",
+   "Δ<i>x</i> = ½(<i>v</i><sub>0</sub> + <i>v</i>)<i>t</i> (constant <i>a</i> only: the average velocity is the mean of the start and end velocities)",
+   "<i>v</i><sub>avg</sub> = Δ<i>x</i>/Δ<i>t</i>, <i>a</i><sub>avg</sub> = Δ<i>v</i>/Δ<i>t</i> (any motion, constant acceleration or not)",
+   "<i>a</i> = −<i>g</i> = −9.8 m/s<sup>2</sup> with up positive (free fall; use 10 m/s<sup>2</sup> only when the question says so)"
+  ],
+  "traps": [
+   "Saying the acceleration is zero at the top of a throw. Fix: only the velocity is zero there; gravity still acts, so <i>a</i> = <i>g</i> downward. If <i>a</i> were zero, the ball would hover at the top.",
+   "Reading negative acceleration as slowing down. Fix: compare the signs of <i>v</i> and <i>a</i>; the same sign means speeding up, opposite signs mean slowing down.",
+   "Mixing signs in free fall, e.g. using <i>a</i> = +9.8 m/s<sup>2</sup> with up positive. Fix: write your positive direction first, then give <i>v</i><sub>0</sub>, <i>a</i> and Δ<i>y</i> signs that match it.",
+   "Using one kinematic equation across a change in acceleration (e.g. speeding up, then braking). Fix: split the motion into constant-acceleration stages; the final velocity of one stage is the initial velocity of the next.",
+   "Averaging two speeds to get an average speed. Fix: average speed = total distance/total time; equal distances at 30.0 km/h and 60.0 km/h give 40.0 km/h, not 45.0 km/h.",
+   "Thinking heavier objects fall faster. Fix: with air resistance negligible, every object in free fall has acceleration <i>g</i>, so a heavy and a light ball dropped together land together."
+  ],
+  "tip": "For \"speeding up or slowing down?\" questions, state the direction of the velocity and of the acceleration and compare them, e.g. \"the velocity is upward and the acceleration is downward, so the ball slows down.\" In calculations, write your sign convention and the value of <i>g</i> before substituting numbers."
+ },
+ {
+  "topic": "1.3",
+  "unit": 1,
+  "summary": "The same motion can be shown as a position–time, velocity–time or acceleration–time graph, a motion diagram, or a description, and the exam asks you to translate between them. Slopes and areas carry the physics: the slope of <i>x</i>–<i>t</i> is velocity, the slope of <i>v</i>–<i>t</i> is acceleration, the area under <i>v</i>–<i>t</i> is displacement, and the area under <i>a</i>–<i>t</i> is change in velocity.",
+  "mustKnow": [
+   "On an <i>x</i>–<i>t</i> graph the slope is the velocity: a straight line means constant velocity, a horizontal line means at rest, and a curve means the velocity is changing. A curve getting steeper means speeding up; one flattening out means slowing down.",
+   "On a <i>v</i>–<i>t</i> graph the slope is the acceleration and the signed area between the line and the time axis is the displacement. Area below the axis is negative displacement; for total distance, add all the areas as positive.",
+   "On an <i>a</i>–<i>t</i> graph the area is the change in velocity, not the velocity itself; add the initial velocity to find <i>v</i>.",
+   "Where the <i>v</i>–<i>t</i> line crosses the time axis the object turns around; that instant is a peak or valley of the <i>x</i>–<i>t</i> graph (slope zero), not a moment when <i>x</i> = 0.",
+   "Constant acceleration gives a straight sloped <i>v</i>–<i>t</i> line, a parabola on the <i>x</i>–<i>t</i> graph and a horizontal line on the <i>a</i>–<i>t</i> graph. For a ball thrown up (up positive), <i>v</i>–<i>t</i> is one straight line of slope −<i>g</i> that crosses zero at the top, and <i>a</i>–<i>t</i> stays flat at −<i>g</i>.",
+   "In a motion diagram (dots at equal time intervals), even spacing means constant velocity, growing spacing means speeding up, and shrinking spacing means slowing down. The acceleration arrow points the way the velocity is changing.",
+   "Linearize constant-acceleration data from rest: <i>x</i> = ½<i>a</i><i>t</i><sup>2</sup>, so <i>x</i> against <i>t</i><sup>2</sup> is a straight line through the origin with slope ½<i>a</i>. A slope of 0.400 m/s<sup>2</sup> means <i>a</i> = 2 × 0.400 = 0.800 m/s<sup>2</sup>.",
+   "Example: a cart's velocity rises steadily from 0 to 6.00 m/s in 3.00 s, then stays at 6.00 m/s for 2.00 s. Acceleration in the first part = 6.00/3.00 = 2.00 m/s<sup>2</sup>; displacement = triangle + rectangle = ½(3.00)(6.00) + (2.00)(6.00) = 9.00 + 12.0 = 21.0 m."
+  ],
+  "formulas": [
+   "slope of <i>x</i>–<i>t</i> = <i>v</i> (instantaneous velocity is the slope of the tangent line)",
+   "slope of <i>v</i>–<i>t</i> = <i>a</i>; area under <i>v</i>–<i>t</i> = Δ<i>x</i> (area below the axis counts as negative)",
+   "area under <i>a</i>–<i>t</i> = Δ<i>v</i> (add <i>v</i><sub>0</sub> to get the velocity)",
+   "<i>x</i> = ½<i>a</i><i>t</i><sup>2</sup> from rest → plot <i>x</i> against <i>t</i><sup>2</sup>, slope = ½<i>a</i> (linearizing constant-acceleration data)",
+   "<i>v</i><sup>2</sup> = 2<i>a</i>Δ<i>x</i> from rest → plot <i>v</i><sup>2</sup> against Δ<i>x</i>, slope = 2<i>a</i> (another straight-line graph)"
+  ],
+  "traps": [
+   "Reading the height of a graph instead of its slope, e.g. saying an object high on an <i>x</i>–<i>t</i> graph is moving fast. Fix: height on an <i>x</i>–<i>t</i> graph is position; steepness is velocity.",
+   "Treating a <i>v</i>–<i>t</i> graph as a picture of the path (a line sloping down means rolling downhill). Fix: a downward-sloping <i>v</i>–<i>t</i> line means the velocity is decreasing; the object may still be moving forward.",
+   "Thinking the object is back at the start when the <i>v</i>–<i>t</i> line crosses zero. Fix: crossing zero velocity means turning around; it is back at the start only when the total signed area is zero.",
+   "Counting area below the axis as positive when asked for displacement. Fix: below-axis area is negative for displacement and positive only for total distance.",
+   "Drawing the <i>a</i>–<i>t</i> graph of a thrown ball dropping to zero at the top. Fix: the acceleration is −<i>g</i> the whole time, so its <i>a</i>–<i>t</i> graph is one flat line.",
+   "Drawing a straight line through curved <i>x</i>–<i>t</i> data, or finding <i>a</i> from a single data point. Fix: linearize (<i>x</i> against <i>t</i><sup>2</sup>), draw a best-fit line and get <i>a</i> from its slope."
+  ],
+  "tip": "When sketching or converting graphs, work interval by interval and say what the slope or area shows, e.g. \"from 0 to 2 s the <i>x</i>–<i>t</i> graph is a straight line with positive slope, so <i>v</i> is a positive constant.\" Match the key features: where <i>v</i> = 0, where the slope changes, and which pieces are straight or curved. In lab questions, name what goes on each axis and what the slope means."
+ },
+ {
+  "topic": "1.4",
+  "unit": 1,
+  "summary": "An object's velocity depends on the frame of reference it is measured in, and velocities measured in two frames differ by the velocity of one frame relative to the other. Exam questions use boats crossing rivers, planes in wind, people walking on trains, and rain seen from a moving car, along one line or at right angles.",
+  "mustKnow": [
+   "Every velocity is measured relative to something. Write it with two labels: <i>v</i><sub>BW</sub> is the velocity of the boat relative to the water.",
+   "Galilean addition: <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub> (the inner labels match). Along one line, add with signs; at right angles, use the Pythagorean theorem for the magnitude and tan <i>θ</i> for the direction.",
+   "Swapping the labels reverses the vector: <i>v</i><sub>AB</sub> = −<i>v</i><sub>BA</sub>. If a car passes you at +5 m/s, you move at −5 m/s relative to the car.",
+   "River crossing: the time to cross depends only on the velocity component straight across the river. A current along the river does not change the crossing time; it only carries the boat downstream. Aiming straight across gives the shortest crossing time.",
+   "To land directly opposite the start, the boat must aim partly upstream so the upstream part of its velocity cancels the current. This works only if the boat's speed relative to the water is greater than the current's speed, and it takes longer than aiming straight across.",
+   "Observers moving at constant velocity relative to each other measure different velocities but the same acceleration. A ball dropped on a smoothly moving train falls straight down for a passenger and follows a parabola for someone on the ground.",
+   "Example: a boat moves at 4.00 m/s relative to the water, aimed straight across a 60.0 m wide river flowing at 3.00 m/s. Its speed relative to the ground is √(4.00<sup>2</sup> + 3.00<sup>2</sup>) = 5.00 m/s; it crosses in 60.0/4.00 = 15.0 s and lands 3.00 × 15.0 = 45.0 m downstream. To land directly opposite instead, its across component is √(4.00<sup>2</sup> − 3.00<sup>2</sup>) = 2.65 m/s (2.646 before rounding), so the crossing takes 60.0/2.646 = 22.7 s.",
+   "Example: rain falls straight down at 8.00 m/s and a car drives at 6.00 m/s. Relative to the driver the rain moves at √(8.00<sup>2</sup> + 6.00<sup>2</sup>) = 10.0 m/s, appearing to come from in front of the car at tan<sup>−1</sup>(6.00/8.00) = 36.9° from the vertical."
+  ],
+  "formulas": [
+   "<i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub> (Galilean velocity addition, as vectors)",
+   "<i>v</i><sub>AB</sub> = −<i>v</i><sub>BA</sub> (swapping object and observer reverses the direction)",
+   "<i>v</i> = √(<i>v</i><sub>1</sub><sup>2</sup> + <i>v</i><sub>2</sub><sup>2</sup>) (magnitude of the sum when the two velocities are perpendicular)",
+   "<i>t</i><sub>cross</sub> = <i>w</i>/<i>v</i><sub>across</sub> (river of width <i>w</i>: only the component across the river matters)",
+   "drift downstream = <i>v</i><sub>current</sub> × <i>t</i><sub>cross</sub> (when the boat aims straight across)"
+  ],
+  "traps": [
+   "Adding a perpendicular current to the boat's speed as plain numbers (4.00 + 3.00 = 7.00 m/s). Fix: perpendicular velocities combine with the Pythagorean theorem; plain addition and subtraction work only along one line.",
+   "Thinking a faster current makes the crossing take longer when the boat aims straight across. Fix: the crossing time is the width divided by the across component, which the current does not change; a faster current only increases the drift.",
+   "Mixing up the labels, e.g. using the velocity of the water relative to the boat as the boat relative to the water. Fix: write two-letter subscripts and check that the inner letters match in <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub>.",
+   "Giving \"the\" velocity of an object without a frame. Fix: name the frame; a passenger sitting on a train has zero velocity relative to the train and the train's velocity relative to the ground.",
+   "Thinking that observers in different frames measure different accelerations. Fix: frames moving at constant velocity relative to each other agree on accelerations; only the velocities differ."
+  ],
+  "tip": "In justifications, name the frame for every velocity (\"relative to the water\", \"relative to the ground\") and sketch a vector triangle labelled with two-letter subscripts. For crossing-time questions, argue that the motions across and along the river are independent, so only the across component sets the time."
+ },
+ {
+  "topic": "1.5",
+  "unit": 1,
+  "summary": "A projectile's horizontal and vertical motions are independent and share only the time: horizontally the velocity is constant, vertically the motion is free fall with acceleration <i>g</i> downward. Exam questions compare times of flight, ranges, maximum heights and velocity components for different launches, and ask for graphs of each component.",
+  "mustKnow": [
+   "Split the launch velocity into components, <i>v</i><sub>0x</sub> = <i>v</i><sub>0</sub> cos <i>θ</i> and <i>v</i><sub>0y</sub> = <i>v</i><sub>0</sub> sin <i>θ</i>, then solve the horizontal and vertical motions separately. The time is the link between them.",
+   "Horizontally <i>a</i><sub>x</sub> = 0, so <i>v</i><sub>x</sub> is constant and <i>x</i> = <i>v</i><sub>0x</sub><i>t</i>. Vertically <i>a</i><sub>y</sub> = −<i>g</i> (up positive), so <i>v</i><sub>y</sub> changes by 9.8 m/s every second.",
+   "The time in the air is set only by the vertical motion. A ball dropped and a ball launched horizontally from the same height at the same moment land together, whatever the horizontal speed.",
+   "At the top of the path <i>v</i><sub>y</sub> = 0 but <i>v</i><sub>x</sub> is unchanged, so the speed is at its minimum, not zero (unless the launch is straight up). The acceleration is <i>g</i> downward at every point, including the top.",
+   "On level ground the time up equals the time down, and the projectile lands at its launch speed. The range is greatest at 45°, and complementary angles (such as 30° and 60°) give the same range; the steeper launch goes higher and stays up longer.",
+   "Maximum height and time of flight depend only on <i>v</i><sub>0y</sub>; the range depends on <i>v</i><sub>0x</sub> and the time of flight. On level ground, doubling the launch speed at the same angle doubles the time of flight and quadruples both the range and the maximum height.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a ball rolls off a 1.25 m high table at 3.00 m/s. It falls for √(2 × 1.25/9.8) = 0.505 s, lands 3.00 × 0.505 = 1.52 m from the table, and hits the floor with <i>v</i><sub>y</sub> = 9.8 × 0.505 = 4.95 m/s downward and <i>v</i><sub>x</sub> still 3.00 m/s.",
+   "Example: using <i>g</i> = 10 m/s<sup>2</sup>, a ball launched at 20.0 m/s at 30.0° above level ground has <i>v</i><sub>0x</sub> = 17.3 m/s and <i>v</i><sub>0y</sub> = 10.0 m/s. It rises for 1.00 s to 10.0<sup>2</sup>/(2 × 10) = 5.00 m, lands after 2.00 s, and travels 17.3 × 2.00 = 34.6 m; at 60.0° it would also land 34.6 m away but rise to 15.0 m."
+  ],
+  "formulas": [
+   "<i>v</i><sub>0x</sub> = <i>v</i><sub>0</sub> cos <i>θ</i>, <i>v</i><sub>0y</sub> = <i>v</i><sub>0</sub> sin <i>θ</i> (<i>θ</i> measured above the horizontal)",
+   "<i>x</i> = <i>v</i><sub>0x</sub><i>t</i> (horizontal motion at constant velocity; the range is <i>v</i><sub>0x</sub> times the time of flight)",
+   "<i>v</i><sub>y</sub> = <i>v</i><sub>0y</sub> − <i>g</i><i>t</i>, <i>y</i> = <i>y</i><sub>0</sub> + <i>v</i><sub>0y</sub><i>t</i> − ½<i>g</i><i>t</i><sup>2</sup> (vertical free fall, up positive)",
+   "<i>t</i><sub>top</sub> = <i>v</i><sub>0y</sub>/<i>g</i>, <i>H</i> = <i>v</i><sub>0y</sub><sup>2</sup>/(2<i>g</i>), <i>t</i><sub>flight</sub> = 2<i>v</i><sub>0y</sub>/<i>g</i> (<i>v</i><sub>y</sub> = 0 at the top; flight time for level ground only)",
+   "<i>t</i> = √(2<i>h</i>/<i>g</i>) (fall time for a horizontal launch, or a drop from rest, from height <i>h</i>)",
+   "<i>v</i> = √(<i>v</i><sub>x</sub><sup>2</sup> + <i>v</i><sub>y</sub><sup>2</sup>) (speed at any instant from the components)"
+  ],
+  "traps": [
+   "Saying the velocity is zero at the top of an angled launch. Fix: only <i>v</i><sub>y</sub> is zero; <i>v</i><sub>x</sub> keeps its launch value, so the speed at the top is <i>v</i><sub>0</sub> cos <i>θ</i>.",
+   "Thinking a faster horizontal launch stays in the air longer. Fix: the fall time depends only on the height and <i>g</i>; a faster ball lands farther away at the same time.",
+   "Using the full launch speed in the vertical equations. Fix: use <i>v</i><sub>0y</sub> = <i>v</i><sub>0</sub> sin <i>θ</i> vertically and <i>v</i><sub>0x</sub> = <i>v</i><sub>0</sub> cos <i>θ</i> horizontally.",
+   "Giving the projectile a horizontal force or acceleration \"in the direction of motion\". Fix: with air resistance negligible, gravity is the only force, so <i>a</i><sub>x</sub> = 0 and <i>a</i> = <i>g</i> downward throughout.",
+   "Assuming complementary angles give the same time of flight. Fix: they give the same range on level ground, but the steeper launch has the larger <i>v</i><sub>0y</sub>, so it goes higher and stays up longer.",
+   "Sketching <i>v</i><sub>x</sub>–<i>t</i> as sloping or <i>v</i><sub>y</sub>–<i>t</i> as a V shape. Fix: <i>v</i><sub>x</sub>–<i>t</i> is a horizontal line; <i>v</i><sub>y</sub>–<i>t</i> is one straight line of slope −<i>g</i> that crosses zero at the top."
+  ],
+  "tip": "For \"which lands first?\" or \"which goes farther?\" questions, argue component by component: \"Both start with the same vertical velocity and fall the same height with the same acceleration <i>g</i>, so they land at the same time; the one with the larger horizontal velocity covers more distance in that time.\" When asked for (<i>v</i><sub>x</sub>, <i>v</i><sub>y</sub>) at an instant, <i>v</i><sub>x</sub> is the launch value and only <i>v</i><sub>y</sub> needs working out."
+ },
+ {
+  "topic": "2.1",
+  "unit": 2,
+  "summary": "A system is whatever set of objects you choose to analyze together: forces between objects inside it are internal, and forces from objects outside it are external. Exam questions ask you to locate the center of mass of point masses or symmetric objects, and to explain that only external forces can change how a system's center of mass moves.",
+  "mustKnow": [
+   "Choosing the system decides which forces count. Forces between objects inside the system are internal and cancel in third-law pairs; forces from outside are external. The same force can be internal for one choice and external for another, like the string tension between two connected blocks.",
+   "The center of mass is the mass-weighted average position, <i>x</i><sub>cm</sub> = Σ<i>m</i><i>x</i>/Σ<i>m</i>. It lies between the outermost masses and closer to the larger mass; in a plane, find <i>x</i><sub>cm</sub> and <i>y</i><sub>cm</sub> separately.",
+   "A uniform, symmetric object (rod, sphere, ring, rectangular block) has its center of mass at its geometric center. The center of mass need not be inside the material: a ring's is at its empty middle.",
+   "Only external forces change the motion of the center of mass: <i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>m</i><sub>total</sub>. With zero net external force, a center of mass at rest stays at rest even while the parts move.",
+   "Two skaters at rest on frictionless ice who pull on a rope between them both move, but their center of mass stays put: the lighter skater moves farther, and they meet at the original center of mass.",
+   "To find the acceleration of connected objects, treat them as one system so internal forces drop out; then isolate one object to find an internal force such as a tension or contact force.",
+   "Example: 2.00 kg at <i>x</i> = 0 and 6.00 kg at <i>x</i> = 4.00 m give <i>x</i><sub>cm</sub> = (2.00 × 0 + 6.00 × 4.00)/(2.00 + 6.00) = 3.00 m: 3.00 m from the light mass and 1.00 m from the heavy one, the inverse of the 1 : 3 mass ratio.",
+   "Example: 1.00 kg at (0, 0), 1.00 kg at (2.00 m, 0) and 2.00 kg at (0, 2.00 m) give <i>x</i><sub>cm</sub> = (1.00 × 2.00)/4.00 = 0.500 m and <i>y</i><sub>cm</sub> = (2.00 × 2.00)/4.00 = 1.00 m."
+  ],
+  "formulas": [
+   "<i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub><i>x</i><sub>1</sub> + <i>m</i><sub>2</sub><i>x</i><sub>2</sub> + …)/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub> + …) (point masses; the same form gives <i>y</i><sub>cm</sub>)",
+   "<i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub> (two masses: their distances <i>d</i> from the center of mass are inversely proportional to the masses)",
+   "<i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>m</i><sub>total</sub> (Newton's second law for a system; internal forces cancel)",
+   "Σ<i>F</i><sub>ext</sub> = 0 → the center of mass keeps a constant velocity, so one at rest stays at rest"
+  ],
+  "traps": [
+   "Putting the center of mass at the midpoint, or right at the heavier mass. Fix: compute Σ<i>m</i><i>x</i>/Σ<i>m</i>; it is at the midpoint only for equal masses and otherwise between the masses, closer to the heavier one.",
+   "Dividing by the number of objects instead of the total mass. Fix: the denominator is Σ<i>m</i>.",
+   "Measuring positions from different origins, or dropping signs for positions left of the origin. Fix: choose one origin, give every position its sign relative to it, and state the answer relative to that origin.",
+   "Including internal forces in the net force on a system, such as the tension between two connected blocks. Fix: internal forces come in third-law pairs inside the system and cancel; only external forces go into Σ<i>F</i><sub>ext</sub>.",
+   "Thinking motion inside a system moves its center of mass. Fix: with no net external force the center of mass stays put; when a person walks forward on a boat on still water (water drag negligible), the boat slides back so the center of mass does not move."
+  ],
+  "tip": "To explain how a center of mass moves, name the system, list the external forces and say whether they add to zero: \"The skaters pull on each other only through the rope, which is inside the system, and the ice is frictionless, so the net external horizontal force is zero and the center of mass stays at rest.\" In calculations, sketch an axis, mark the origin, and write each <i>m</i> and <i>x</i> before substituting."
+ },
+ {
+  "topic": "2.2",
+  "unit": 2,
+  "summary": "A force is a push or pull that one object exerts on another, and a free-body diagram shows every force on one chosen object as an arrow from a dot. Exam questions ask you to draw and label free-body diagrams with sensible relative arrow lengths, resolve forces on inclines and for ropes at an angle, and recognize that the normal force is not always equal to the weight.",
+  "mustKnow": [
+   "Every force is an interaction with a named object: gravity (Earth), normal force (a surface), tension (a rope or string), friction (a surface), spring force (a spring), or an applied push or pull. If you cannot name the object exerting it, it is not a force; and apart from gravity, every force here needs contact, so a ball in flight feels no force from the hand that threw it.",
+   "Draw the object as a dot, draw each force as an arrow starting on the dot and pointing the way the force acts, and label each with its type and source, e.g. <i>F</i><sub>g</sub> (Earth on box) and <i>F</i><sub>N</sub> (floor on box).",
+   "Arrow lengths must match the motion: at rest or at constant velocity, opposite forces have equal lengths; when the object accelerates, the forces in the direction of the acceleration are longer.",
+   "The normal force is perpendicular to the surface and is only as large as needed to stop the object pushing into it. It is not always <i>m</i><i>g</i>: on an incline <i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos <i>θ</i>, a pull angled upward reduces it, a push angled downward increases it, and it changes in an accelerating elevator.",
+   "On an incline at angle <i>θ</i>, tilt the axes along and perpendicular to the slope: gravity has <i>m</i><i>g</i> sin <i>θ</i> down the slope and <i>m</i><i>g</i> cos <i>θ</i> into the surface. For a rope at <i>θ</i> above the horizontal, <i>T</i> cos <i>θ</i> is horizontal and <i>T</i> sin <i>θ</i> is vertical.",
+   "Never draw \"centripetal force\", \"net force\", \"<i>m</i><i>a</i>\", \"force of motion\" or the velocity as a force. They are results of the real forces or decoys, not interactions.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a 10.0 kg sled is pulled across level snow by a rope with 50.0 N of tension at 30.0° above the horizontal. Vertically <i>F</i><sub>N</sub> + 50.0 sin 30.0° = 98.0 N, so <i>F</i><sub>N</sub> = 98.0 − 25.0 = 73.0 N, less than <i>m</i><i>g</i>; the horizontal part of the pull is 50.0 cos 30.0° = 43.3 N.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a 5.00 kg block on a 30.0° incline has a gravity component of <i>m</i><i>g</i> sin 30.0° = 24.5 N down the slope and, with nothing else pushing perpendicular to the surface, <i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos 30.0° = 42.4 N."
+  ],
+  "formulas": [
+   "<i>F</i><sub>g</sub> = <i>m</i><i>g</i> (weight, always straight down)",
+   "<i>m</i><i>g</i> sin <i>θ</i> down the slope, <i>m</i><i>g</i> cos <i>θ</i> into the slope (components of gravity on an incline at <i>θ</i> to the horizontal)",
+   "<i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos <i>θ</i> (incline, only when no other force has a component perpendicular to the surface)",
+   "<i>T</i><sub>x</sub> = <i>T</i> cos <i>θ</i>, <i>T</i><sub>y</sub> = <i>T</i> sin <i>θ</i> (rope at <i>θ</i> above the horizontal)",
+   "<i>F</i><sub>N</sub> = <i>m</i><i>g</i> − <i>F</i> sin <i>θ</i> (level surface, pull <i>F</i> at <i>θ</i> above the horizontal, no vertical acceleration; + instead of − for a push angled downward)",
+   "Σ<i>F</i><sub>x</sub> = <i>m</i><i>a</i><sub>x</sub>, Σ<i>F</i><sub>y</sub> = <i>m</i><i>a</i><sub>y</sub> (one equation per axis, read straight from the diagram)"
+  ],
+  "traps": [
+   "Drawing a \"centripetal force\", \"net force\" or \"force of motion\" arrow. Fix: draw only real interactions; the net force is the sum of the arrows, not another arrow.",
+   "Writing <i>F</i><sub>N</sub> = <i>m</i><i>g</i> in every problem. Fix: find the normal force from the perpendicular equation; it differs from <i>m</i><i>g</i> on inclines, with angled pulls or pushes, and in accelerating elevators.",
+   "Drawing gravity perpendicular to an incline, or the normal force straight up on a slope. Fix: gravity always points straight down; the normal force always points perpendicular to the contact surface, away from it.",
+   "Drawing a force and its components as separate arrows on the same diagram, which counts the force twice. Fix: draw the whole force on the diagram and use components only in your equations (or dashed, clearly marked).",
+   "Keeping a force on an object from something no longer touching it, like the throw on a ball in flight. Fix: after release only gravity and any touching surfaces act; the object keeps moving because of inertia, not a force.",
+   "Arrows of equal length when the object accelerates, or unequal lengths when it moves at constant velocity. Fix: check the lengths against the acceleration; the forces must add to <i>m</i><i>a</i> in its direction and to zero perpendicular to it."
+  ],
+  "tip": "On a free-body question, draw only forces, each starting at the dot and labelled with a standard symbol (<i>F</i><sub>g</sub>, <i>F</i><sub>N</sub>, <i>F</i><sub>T</sub>, <i>f</i><sub>k</sub>) and its source, and make the lengths fit the stated motion. Then write Σ<i>F</i> = <i>m</i><i>a</i> for each axis directly from the diagram, so every term matches an arrow."
+ },
+ {
+  "topic": "2.3",
+  "unit": 2,
+  "summary": "Newton's third law says that when object A exerts a force on object B, B exerts a force on A that is equal in magnitude, opposite in direction and of the same type. Exam questions ask you to identify interaction pairs, tell them apart from balanced forces on one object, and compare the forces and accelerations of objects that push or pull on each other, including stacked or touching blocks.",
+  "mustKnow": [
+   "Forces come in pairs: if A pushes or pulls on B, then B pushes or pulls on A. The two forces are equal in magnitude, opposite in direction, the same type (both gravitational, both normal, both friction, both tension) and act on different objects.",
+   "The two forces of a pair are equal whatever the masses, speeds or accelerations, and whether the objects are at rest, speeding up or slowing down. A heavy truck pushing a small stalled car exerts exactly as much force on the car as the car exerts on the truck.",
+   "Third-law pair forces never cancel, because they act on different objects; only forces on the same object add up to its net force. A horse can pull a cart forward because the cart's motion depends only on the forces on the cart: the horse's forward pull and the friction on the cart.",
+   "Equal forces do not mean equal accelerations: each object's acceleration is <i>a</i> = Σ<i>F</i>/<i>m</i> with its own mass and the net force on it. A falling apple pulls up on Earth as hard as Earth pulls down on it, but Earth's huge mass gives it an unmeasurably small acceleration.",
+   "Balanced forces are not a third-law pair. A book resting on a table feels Earth's gravity (down) and the table's normal force (up): different types, on the same object, equal only because the book is not accelerating. The partner of Earth's pull on the book is the book's pull on Earth; the partner of the table's push on the book is the book's push on the table.",
+   "Touching or stacked objects push on each other with a third-law pair of contact (normal) forces: the front block pushes back on the rear block exactly as hard as the rear block pushes it forward. Find its size by applying the second law to one object alone: for blocks in a row pushed across a frictionless floor, use the front block, where the contact force is the only horizontal force.",
+   "Example: on a frictionless floor, a 10.0 N push on a 2.00 kg block shoves a 3.00 kg block in front of it. Both accelerate at <i>a</i> = 10.0/(2.00 + 3.00) = 2.00 m/s<sup>2</sup>. The 2.00 kg block pushes the 3.00 kg block with (3.00)(2.00) = 6.00 N, and the 3.00 kg block pushes back with 6.00 N, so the net force on the 2.00 kg block is 10.0 − 6.00 = 4.00 N = (2.00)(2.00).",
+   "Example: two skaters at rest on frictionless ice, of 60.0 kg and 90.0 kg, push apart with 120 N on each. The 60.0 kg skater accelerates at 120/60.0 = 2.00 m/s<sup>2</sup> and the 90.0 kg skater at 120/90.0 = 1.33 m/s<sup>2</sup>, in opposite directions: equal forces, unequal accelerations."
+  ],
+  "formulas": [
+   "<i>F</i><sub>A on B</sub> = −<i>F</i><sub>B on A</sub> (always: same magnitude, opposite direction, same type, on different objects)",
+   "<i>a</i><sub>A</sub>/<i>a</i><sub>B</sub> = <i>m</i><sub>B</sub>/<i>m</i><sub>A</sub> (two objects acted on only by their pair forces: the lighter one has the larger acceleration)",
+   "<i>F</i><sub>contact</sub> = <i>m</i><sub>front</sub><i>a</i> = <i>m</i><sub>front</sub><i>F</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>) (push <i>F</i> on the rear block of two touching blocks on a frictionless surface)"
+  ],
+  "traps": [
+   "Calling the weight and the normal force on a resting object a third-law pair. Fix: they act on the same object and are different types; to find a force's partner, write it as \"type, A on B\" and swap A and B.",
+   "Saying the heavier, faster or stronger object exerts the larger force (the truck on the car, the adult on the child). Fix: the two forces of an interaction are always equal in magnitude; the difference shows up only in the accelerations.",
+   "Arguing that pair forces cancel, so nothing can start moving (the horse-and-cart puzzle). Fix: forces cancel only when they act on the same object; decide whether the cart accelerates from the forces on the cart alone.",
+   "Concluding that equal forces give equal accelerations. Fix: divide each object's net force by its own mass; when the pair forces are the only forces along the motion (skaters pushing apart), the lighter object has the larger acceleration, but touching blocks pushed together share one acceleration.",
+   "Setting the contact force between touching blocks equal to the applied push. Fix: the contact force accelerates only the block in front, so it equals <i>m</i><sub>front</sub><i>a</i>, which is less than the push.",
+   "Saying the winning team in a tug-of-war pulls harder on the rope. Fix: a light rope pulls equally hard on both teams; the winners get a larger friction force from the ground on their feet."
+  ],
+  "tip": "To identify a third-law pair, write each force as \"type, A on B\" (for example \"gravitational, Earth on ball\") and swap A and B to name its partner. In a justification, state the claim (the forces are equal), cite Newton's third law (they are the two forces of one interaction), then use the second law with each object's own mass to compare the accelerations."
+ },
+ {
+  "topic": "2.4",
+  "unit": 2,
+  "summary": "Newton's first law says an object keeps a constant velocity (staying at rest, or moving in a straight line at a steady speed) unless a nonzero net force acts on it; this resistance to changes in velocity is inertia. Exam questions ask you to infer the forces from the motion (constant velocity means balanced forces), to explain everyday situations without a \"force of motion\", and to recognize the reference frames in which the law holds.",
+  "mustKnow": [
+   "Inertia is an object's resistance to changes in its velocity, and mass measures it. Inertia is a property, not a force: it does not depend on speed, and it never appears on a free-body diagram.",
+   "Σ<i>F</i> = 0 exactly when the velocity is constant. That includes being at rest and moving in a straight line at a steady speed: a crate pushed across a floor at constant velocity is in equilibrium just as much as one sitting still.",
+   "An object in motion does not need a force to keep moving; a force is needed to change its motion. A puck on frictionless ice slides at constant velocity forever. Real objects slow down because friction or drag acts on them, not because a force \"runs out\".",
+   "Constant velocity means constant speed and constant direction. An object moving at constant speed around a curve is accelerating, so the net force on it is not zero. An object momentarily at rest, like a ball at the top of its flight, is not in equilibrium either: the net force on it is still <i>m</i><i>g</i> downward.",
+   "Passengers lurch forward when a bus brakes because their bodies keep moving while the bus slows; no forward force pushes them. On a sharp turn, a drink slides toward the outside of the turn because it keeps going straight while the car turns under it.",
+   "The first law holds in inertial reference frames: frames at rest or moving at constant velocity (the ground is close enough). In an accelerating car or elevator, objects seem to speed up with no force on them, so the law fails in that frame. In a train moving at constant velocity, a dropped ball lands directly below the point of release, exactly as it would in a train at rest.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a worker pushes a 50.0 kg crate across a level floor at constant velocity with a 150 N horizontal push. The velocity is constant, so the net force is zero: kinetic friction is 150 N backward, and the normal force equals the weight, (50.0)(9.8) = 490 N.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a 70.0 kg person stands on a scale in an elevator moving up at a constant 3.00 m/s. The acceleration is zero, so the scale reads <i>m</i><i>g</i> = (70.0)(9.8) = 686 N, the same as when the elevator is at rest; the elevator's speed does not matter."
+  ],
+  "formulas": [
+   "Σ<i>F</i> = 0 ⇔ <i>a</i> = 0 ⇔ constant velocity (first law; constant velocity includes being at rest)",
+   "Σ<i>F</i><sub>x</sub> = 0 and Σ<i>F</i><sub>y</sub> = 0 (equilibrium: balance each axis separately)",
+   "<i>F</i><sub>push</sub> = <i>f</i><sub>k</sub> (horizontal push on a level surface at constant velocity)",
+   "<i>T</i> = <i>m</i><i>g</i> or <i>F</i><sub>N</sub> = <i>m</i><i>g</i> (an object hanging or resting with no other vertical forces and no vertical acceleration, whether still or moving at constant velocity)",
+   "2<i>T</i> sin <i>θ</i> = <i>m</i><i>g</i> (object hanging at rest from two symmetric ropes at <i>θ</i> above the horizontal; nearly horizontal ropes need a tension much larger than <i>m</i><i>g</i>)"
+  ],
+  "traps": [
+   "Drawing a forward \"force of motion\" because the object is moving. Fix: motion does not need a force; once a push ends, nothing pushes the object forward, and at constant velocity the forward and backward forces are equal.",
+   "Saying \"constant velocity, so there are no forces\". Fix: the net force is zero, but there can be large forces that balance, such as a 150 N push and 150 N of friction.",
+   "Calling inertia a force (\"the force of inertia threw the passenger forward\"), or saying it grows with speed. Fix: inertia is a property that depends only on mass; describe what the object keeps doing and which real forces act or stop acting.",
+   "Treating constant speed on a curved path as equilibrium. Fix: velocity includes direction, so turning at constant speed needs a net force.",
+   "Treating a moment of zero velocity as equilibrium, such as a ball at the top of its path. Fix: equilibrium means zero acceleration, not zero velocity; at the top the net force is still <i>m</i><i>g</i> downward.",
+   "Saying a ball dropped inside a train moving at constant velocity lands behind the point of release. Fix: the ball keeps the train's horizontal velocity, so it lands directly below that point as seen in the train; it would land behind only if the train were speeding up."
+  ],
+  "tip": "For constant-velocity situations, write the chain of reasoning in full: \"The velocity is constant, so the acceleration is zero; by Newton's first law the net force is zero, so the forward forces equal the backward forces (and the upward forces equal the downward forces).\" On the free-body diagram, draw balanced forces with equal lengths."
+ },
+ {
+  "topic": "2.5",
+  "unit": 2,
+  "summary": "Newton's second law says an object's acceleration equals the net force on it divided by its mass, and points in the direction of the net force. Exam questions apply it to single objects, connected blocks, Atwood machines, inclines and elevators (apparent weight), ask for tensions in light strings, and test proportional reasoning with <i>a</i>, <i>F</i> and <i>m</i>.",
+  "mustKnow": [
+   "<i>a</i> = Σ<i>F</i>/<i>m</i>: the acceleration points along the net force, which need not be the direction of the velocity (a braking car moves forward but accelerates backward). Write Σ<i>F</i> = <i>m</i><i>a</i> separately for each axis, with the positive direction along the acceleration.",
+   "Proportional reasoning: the acceleration is proportional to the net force and inversely proportional to the mass. Doubling the net force doubles <i>a</i>; the same net force on three times the mass gives one third of the acceleration.",
+   "For objects that move together (blocks pushed together, blocks joined by taut strings), treat them as one system: <i>a</i> = (net external force)/(total mass), because internal tensions and contact forces cancel. Then isolate one object to find a tension or contact force.",
+   "A light string has the same tension all along it, and a light frictionless pulley only changes the tension's direction. Each object's equation uses only the forces on it: for a hanging block accelerating downward, <i>m</i><i>g</i> − <i>T</i> = <i>m</i><i>a</i>, so the tension is less than its weight.",
+   "Atwood machine (two hanging masses over a pulley): the heavier mass accelerates down and the lighter one up with the same magnitude, <i>a</i> = (<i>m</i><sub>2</sub> − <i>m</i><sub>1</sub>)<i>g</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>), and the tension lies between the two weights. Check the limits: equal masses give <i>a</i> = 0, and a very light <i>m</i><sub>1</sub> gives <i>a</i> close to <i>g</i>.",
+   "Apparent weight is the normal force, the reading of a scale. In an elevator <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>) with up positive: the scale reads more than <i>m</i><i>g</i> when the acceleration is upward (speeding up going up, or slowing down going down), less when it is downward, exactly <i>m</i><i>g</i> at constant velocity, and zero in free fall.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a 3.00 kg cart on a frictionless table is tied by a light string over a pulley to a 1.00 kg hanging block. For the whole system, <i>a</i> = (1.00)(9.8)/(3.00 + 1.00) = 2.45 m/s<sup>2</sup>. For the cart alone, <i>T</i> = (3.00)(2.45) = 7.35 N, less than the 9.80 N weight of the hanging block.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a 60.0 kg student stands on a scale in an elevator. Accelerating upward at 2.00 m/s<sup>2</sup>: <i>F</i><sub>N</sub> = 60.0(9.8 + 2.00) = 708 N. Accelerating downward at 2.00 m/s<sup>2</sup>: <i>F</i><sub>N</sub> = 60.0(9.8 − 2.00) = 468 N. At constant velocity, moving or not: 588 N."
+  ],
+  "formulas": [
+   "Σ<i>F</i><sub>x</sub> = <i>m</i><i>a</i><sub>x</sub>, Σ<i>F</i><sub>y</sub> = <i>m</i><i>a</i><sub>y</sub> (one equation per axis, for one object or a whole system; include only forces on that object, or external forces on that system)",
+   "<i>a</i> = (net external force)/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub> + …) (objects moving together with the same magnitude of acceleration; for strings over pulleys, add the external forces along the direction of motion)",
+   "<i>a</i> = (<i>m</i><sub>2</sub> − <i>m</i><sub>1</sub>)<i>g</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>) and <i>T</i> = 2<i>m</i><sub>1</sub><i>m</i><sub>2</sub><i>g</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>) (Atwood machine with a light string and a light frictionless pulley; <i>m</i><sub>2</sub> is the heavier mass)",
+   "<i>a</i> = <i>m</i><sub>h</sub><i>g</i>/(<i>m</i><sub>c</sub> + <i>m</i><sub>h</sub>) (cart <i>m</i><sub>c</sub> on a frictionless table pulled by a hanging mass <i>m</i><sub>h</sub>)",
+   "<i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>) (scale reading in an elevator; <i>a</i> positive for upward acceleration, negative for downward)",
+   "<i>a</i> = <i>g</i> sin <i>θ</i> (frictionless incline, directed down the slope whether the object moves up or down, independent of mass)"
+  ],
+  "traps": [
+   "Setting the tension equal to the hanging weight while the system accelerates. Fix: write the hanging block's own equation; <i>T</i> = <i>m</i><i>g</i> only if its acceleration is zero, and <i>T</i> is less than <i>m</i><i>g</i> when it accelerates downward.",
+   "Assuming the net force points the way the object moves. Fix: the net force points along the acceleration; a ball thrown upward has a downward net force the whole time it is in the air.",
+   "Using one object's mass with the whole system's force, or putting internal forces such as the tension between two blocks into the system equation. Fix: match mass and forces: total mass with external forces only, or one object's mass with every force on that object.",
+   "Deciding the scale reading from the direction of motion. Fix: only the acceleration matters; an elevator moving down and slowing down accelerates upward, so the scale reads more than <i>m</i><i>g</i>.",
+   "Inconsistent signs around a pulley, giving one block's acceleration the wrong sign. Fix: choose each object's positive direction to follow the motion (down for the heavier hanging mass, up for the lighter one, toward the pulley for a cart), so all share the same <i>a</i>.",
+   "Drawing <i>m</i><i>a</i> as a force on the free-body diagram or adding it to the forces. Fix: <i>m</i><i>a</i> is the result of the forces and belongs only on the right side of Σ<i>F</i> = <i>m</i><i>a</i>."
+  ],
+  "tip": "Start every derivation from Σ<i>F</i> = <i>m</i><i>a</i> for a named object or system along a stated positive direction, substitute the forces from your free-body diagram, solve in symbols, and only then put in numbers. Check the answer with a limiting case (equal Atwood masses give <i>a</i> = 0; <i>θ</i> = 90° gives <i>a</i> = <i>g</i>) and say so: a reasoned check earns credit in \"justify\" parts."
+ },
+ {
+  "topic": "2.6",
+  "unit": 2,
+  "summary": "Every two objects with mass attract each other with a gravitational force proportional to the product of their masses and inversely proportional to the square of the distance between their centers. Exam questions use proportional reasoning (what happens to the force or to <i>g</i> when a mass or a distance changes), contrast weight with mass, and ask why astronauts in orbit seem weightless.",
+  "mustKnow": [
+   "<i>F</i><sub>g</sub> = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup>, with <i>r</i> measured from center to center. The forces on the two objects are a third-law pair: Earth pulls on you exactly as hard as you pull on Earth.",
+   "Inverse-square scaling: doubling the distance between centers makes the force 1/4 as large; tripling it makes it 1/9. An object at height <i>h</i> above a planet of radius <i>R</i> is at <i>r</i> = <i>R</i> + <i>h</i>, so at a height of one radius (<i>r</i> = 2<i>R</i>) the force and <i>g</i> are 1/4 of their surface values.",
+   "The gravitational field <i>g</i> = <i>G</i><i>M</i>/<i>r</i><sup>2</sup> depends only on the planet's mass and the distance from its center, not on the object's mass; its unit N/kg is the same as m/s<sup>2</sup>. On another planet <i>g</i> ∝ <i>M</i>/<i>R</i><sup>2</sup>: twice Earth's mass and twice its radius give <i>g</i> = (2/4)(9.8) = 4.90 m/s<sup>2</sup>.",
+   "Mass (kg) is the amount of matter and the measure of inertia; it is the same everywhere. Weight <i>F</i><sub>g</sub> = <i>m</i><i>g</i> (N) is the gravitational force and depends on where you are: a 60.0 kg astronaut weighs (60.0)(9.8) = 588 N on Earth and (60.0)(1.62) = 97.2 N on the Moon.",
+   "Gravitational mass and inertial mass are equal, so in the same field every object falls with the same acceleration <i>g</i> when air resistance is negligible: twice the mass means twice the force but also twice the inertia.",
+   "Astronauts in orbit are not beyond gravity. At the space station's height of about 400 km, <i>g</i> is about 8.7 m/s<sup>2</sup>, nearly 90% of its surface value. They seem weightless because they and the station are in free fall together, so the floor exerts no normal force and a scale reads zero.",
+   "Example: two 50.0 kg students 1.00 m apart attract each other with <i>F</i> = (6.67 × 10<sup>−11</sup>)(50.0)(50.0)/(1.00)<sup>2</sup> = 1.67 × 10<sup>−7</sup> N, far too small to notice. Gravity is noticeable only when at least one of the masses is as large as a moon or planet.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup> at Earth's surface, a 400 kg satellite at a height equal to Earth's radius is at <i>r</i> = 2<i>R</i>, so <i>g</i> there is 9.8/4 = 2.45 m/s<sup>2</sup> and its weight is (400)(2.45) = 980 N, one quarter of its (400)(9.8) = 3920 N weight on the ground."
+  ],
+  "formulas": [
+   "<i>F</i><sub>g</sub> = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup> (any two masses; <i>r</i> from center to center; <i>G</i> = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>)",
+   "<i>g</i> = <i>G</i><i>M</i>/<i>r</i><sup>2</sup> (field of a planet of mass <i>M</i> at distance <i>r</i> from its center; at height <i>h</i> above the surface, <i>r</i> = <i>R</i> + <i>h</i>)",
+   "<i>F</i><sub>g</sub> = <i>m</i><i>g</i> (weight, using the local value of <i>g</i>)",
+   "<i>F</i><sub>2</sub>/<i>F</i><sub>1</sub> = (<i>r</i><sub>1</sub>/<i>r</i><sub>2</sub>)<sup>2</sup> (same two masses at a new distance between centers)",
+   "<i>g</i><sub>planet</sub>/<i>g</i><sub>Earth</sub> = (<i>M</i><sub>planet</sub>/<i>M</i><sub>Earth</sub>)(<i>R</i><sub>Earth</sub>/<i>R</i><sub>planet</sub>)<sup>2</sup> (surface field of another planet)"
+  ],
+  "traps": [
+   "Measuring <i>r</i> from the surface. Fix: <i>r</i> runs from center to center; a height <i>R</i> above the surface is <i>r</i> = 2<i>R</i>, which gives 1/4 of the surface force, not 1/2 and not zero.",
+   "Using inverse instead of inverse-square scaling (twice as far, half the force). Fix: square the distance ratio: twice as far gives 1/4, three times as far gives 1/9.",
+   "Saying there is no gravity in orbit, or that astronauts float because they are far from Earth. Fix: gravity at the station's height is nearly as strong as at the surface; astronauts are in free fall, so nothing pushes on them.",
+   "Saying an object's mass changes on another planet. Fix: the mass stays the same; the weight <i>m</i><i>g</i> changes because <i>g</i> changes.",
+   "Saying the more massive object pulls harder (Earth pulls the Moon harder than the Moon pulls Earth). Fix: the two gravitational forces are a third-law pair and are equal; the less massive object has the larger acceleration.",
+   "Thinking heavier objects fall faster because their weight is larger. Fix: the larger force acts on a proportionally larger mass, so <i>a</i> = <i>F</i><sub>g</sub>/<i>m</i> = <i>g</i> for every object."
+  ],
+  "tip": "For proportional-reasoning questions, write the ratio before any numbers so the constants cancel, for example <i>F</i><sub>new</sub>/<i>F</i><sub>old</sub> = (2<i>m</i><sub>1</sub>/<i>m</i><sub>1</sub>)(<i>r</i>/3<i>r</i>)<sup>2</sup> = 2/9 when one mass doubles and the distance triples. To justify a \"weightless\" claim, say that gravity is the only force, so the astronaut and the station fall with the same acceleration and the floor exerts no normal force."
+ },
+ {
+  "topic": "2.7",
+  "unit": 2,
+  "summary": "Friction is the force a surface exerts along the contact, opposing sliding (kinetic friction) or the tendency to slide (static friction). Exam questions ask whether an object slides, which way friction points, how the normal force changes on inclines and with angled pulls, and how to find <i>μ</i> from data or from the motion.",
+  "mustKnow": [
+   "Kinetic friction acts while surfaces slide: <i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>F</i><sub>N</sub>, opposite to the direction of sliding relative to the surface. In this course it does not depend on the sliding speed or on the area of contact.",
+   "Static friction acts when surfaces do not slide. It takes whatever value keeps them from sliding, up to a maximum: <i>f</i><sub>s</sub> ≤ <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>. It equals <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> only at the point of slipping; a box pushed lightly gets only as much static friction as the push.",
+   "<i>μ</i><sub>s</sub> ≥ <i>μ</i><sub>k</sub>: it takes more force to start an object sliding than to keep it sliding. A graph of friction against a growing horizontal push rises in a straight line through the origin (friction equals the push) up to <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>, then drops to the constant value <i>μ</i><sub>k</sub><i>F</i><sub>N</sub> once sliding starts.",
+   "Static friction can point in the direction of motion. When you walk, your shoe pushes back on the ground and the ground's friction pushes you forward. A crate riding on an accelerating truck bed is pushed forward by static friction, which supplies its whole acceleration, so the crate slides if the truck's acceleration exceeds <i>μ</i><sub>s</sub><i>g</i>.",
+   "Find <i>F</i><sub>N</sub> from the perpendicular equation before using <i>μ</i>. A pull at <i>θ</i> above the horizontal lifts part of the weight, so <i>F</i><sub>N</sub> = <i>m</i><i>g</i> − <i>F</i> sin <i>θ</i> and the friction is smaller; a push angled downward increases <i>F</i><sub>N</sub> and the friction.",
+   "On an incline, <i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos <i>θ</i> when nothing else pushes perpendicular to the surface. A block at rest has <i>f</i><sub>s</sub> = <i>m</i><i>g</i> sin <i>θ</i> up the slope; it starts to slide once tan <i>θ</i> exceeds <i>μ</i><sub>s</sub>, and it slides down at constant velocity when tan <i>θ</i> = <i>μ</i><sub>k</sub>.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a 10.0 kg box on a level floor has <i>μ</i><sub>s</sub> = 0.500 and <i>μ</i><sub>k</sub> = 0.300, so <i>F</i><sub>N</sub> = 98.0 N and the maximum static friction is 49.0 N. A 30.0 N push leaves it at rest with 30.0 N of static friction. A 60.0 N push makes it slide: <i>f</i><sub>k</sub> = (0.300)(98.0) = 29.4 N and <i>a</i> = (60.0 − 29.4)/10.0 = 3.06 m/s<sup>2</sup>.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a block slides down a 30.0° incline with <i>μ</i><sub>k</sub> = 0.200. Along the slope, <i>m</i><i>g</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>m</i><i>g</i> cos <i>θ</i> = <i>m</i><i>a</i>, so <i>a</i> = 9.8(sin 30.0° − 0.200 cos 30.0°) = 3.20 m/s<sup>2</sup>, the same for any mass."
+  ],
+  "formulas": [
+   "<i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>F</i><sub>N</sub> (surfaces sliding; points opposite to the sliding)",
+   "<i>f</i><sub>s</sub> ≤ <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> (no sliding; the equal sign holds only on the verge of slipping)",
+   "<i>F</i><sub>N</sub> = <i>m</i><i>g</i> − <i>F</i> sin <i>θ</i> (level surface, pull <i>F</i> at <i>θ</i> above the horizontal, no vertical acceleration; + instead of − for a push angled downward)",
+   "<i>a</i> = <i>g</i>(sin <i>θ</i> − <i>μ</i><sub>k</sub> cos <i>θ</i>) (sliding down an incline; for a block sliding up, <i>a</i> = <i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>) directed down the slope)",
+   "tan <i>θ</i><sub>max</sub> = <i>μ</i><sub>s</sub> (steepest incline on which a block can stay at rest)",
+   "<i>a</i><sub>max</sub> = <i>μ</i><sub>s</sub><i>g</i> (largest acceleration of a level surface, such as a truck bed, that a crate can share without sliding)"
+  ],
+  "traps": [
+   "Writing <i>f</i><sub>s</sub> = <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> whenever an object is at rest. Fix: static friction is whatever is needed for no sliding (find it from Σ<i>F</i> = <i>m</i><i>a</i>); <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> is only its maximum.",
+   "Saying friction always opposes motion. Fix: friction opposes sliding between the two surfaces; on a walking foot, the tires of a car speeding up, or a crate on an accelerating truck, static friction points forward.",
+   "Using <i>F</i><sub>N</sub> = <i>m</i><i>g</i> on an incline or with an angled pull or push. Fix: always find the normal force from the perpendicular equation first.",
+   "Using <i>μ</i><sub>k</sub> before the object slides, or <i>μ</i><sub>s</sub> once it is sliding. Fix: decide first whether the surfaces slide by comparing the friction needed for no sliding with <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>.",
+   "Keeping friction up the slope for a block that slides up an incline. Fix: kinetic friction opposes the sliding, so for a block moving up the slope it points down the slope, along with <i>m</i><i>g</i> sin <i>θ</i>.",
+   "Thinking friction grows with contact area or with speed. Fix: in this course friction depends only on <i>μ</i> and <i>F</i><sub>N</sub>; a brick lying on its side or standing on its end gets the same friction."
+  ],
+  "tip": "For \"does it slide?\" questions, find the static friction needed to keep the object at rest, compare it with the maximum <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>, and state both numbers in your answer. When you explain the direction of friction, say which way the surfaces would slide without friction and that friction points the opposite way."
+ },
+ {
+  "topic": "2.8",
+  "unit": 2,
+  "summary": "An ideal spring exerts a force proportional to how far it is stretched or compressed from its natural length, directed back toward that length (Hooke's law). Exam questions ask you to find <i>k</i> from data or from the slope of a force–extension graph, include spring forces in free-body diagrams and second-law equations, and reason with ratios for different springs and arrangements.",
+  "mustKnow": [
+   "Hooke's law: the spring force has magnitude <i>F</i><sub>sp</sub> = <i>k</i><i>x</i>, where <i>x</i> is the stretch or compression measured from the natural (relaxed) length, not the spring's total length. The spring constant <i>k</i> (N/m) measures stiffness: a larger <i>k</i> means more force for each meter of stretch.",
+   "The force points back toward the natural length: a stretched spring pulls on whatever is attached to it, and a compressed spring pushes. On a free-body diagram, label it <i>F</i><sub>sp</sub> (spring on block).",
+   "An ideal spring is massless, so it pulls equally hard on the objects at its two ends, and a spring scale reads that one force. A spring scale hung between two 1.00 kg masses over two pulleys reads 9.80 N (<i>g</i> = 9.8 m/s<sup>2</sup>), not 19.6 N, just as if one end were tied to a wall.",
+   "Force is proportional to stretch: doubling the hanging weight doubles the stretch, and a graph of <i>F</i> against <i>x</i> is a straight line through the origin whose slope is <i>k</i>. If the graph has <i>x</i> on the vertical axis instead, its slope is 1/<i>k</i>.",
+   "A mass hanging at rest, or moving at constant velocity, stretches a spring until <i>k</i><i>x</i> = <i>m</i><i>g</i>. If the support accelerates, use the second law instead: in an elevator accelerating upward at <i>a</i>, <i>k</i><i>x</i> − <i>m</i><i>g</i> = <i>m</i><i>a</i>, so the spring stretches more than at rest.",
+   "Combining springs (simple ratios): two identical springs side by side (parallel) share the load, so each stretches half as much and the pair acts like one spring of constant 2<i>k</i>. Two end to end (series) each carry the full load, so the total stretch doubles and the pair acts like <i>k</i>/2. Half of a spring has twice the spring constant.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a spring with a natural length of 20.0 cm is 26.0 cm long with a 0.300 kg mass hanging at rest from it. The stretch is 6.00 cm = 0.0600 m, so <i>k</i> = <i>m</i><i>g</i>/<i>x</i> = (0.300)(9.8)/0.0600 = 49.0 N/m. A 0.450 kg mass would stretch it (0.450)(9.8)/49.0 = 0.0900 m = 9.00 cm.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a 2.00 kg mass hangs from a spring with <i>k</i> = 200 N/m in an elevator accelerating upward at 1.20 m/s<sup>2</sup>. Then <i>k</i><i>x</i> = <i>m</i>(<i>g</i> + <i>a</i>) = (2.00)(11.0) = 22.0 N, so <i>x</i> = 22.0/200 = 0.110 m, compared with 19.6/200 = 0.0980 m at rest."
+  ],
+  "formulas": [
+   "<i>F</i><sub>sp</sub> = <i>k</i><i>x</i> (magnitude; <i>x</i> = |<i>L</i> − <i>L</i><sub>0</sub>|, the change from the natural length <i>L</i><sub>0</sub>, in meters)",
+   "<i>k</i> = Δ<i>F</i>/Δ<i>x</i> (slope of a graph of force against extension; the slope is 1/<i>k</i> if extension is on the vertical axis)",
+   "<i>k</i><i>x</i> = <i>m</i><i>g</i> (mass hanging at rest or at constant velocity); <i>k</i><i>x</i> − <i>m</i><i>g</i> = <i>m</i><i>a</i> (support accelerating upward at <i>a</i>)",
+   "<i>k</i><sub>parallel</sub> = <i>k</i><sub>1</sub> + <i>k</i><sub>2</sub> (side by side, same stretch); 1/<i>k</i><sub>series</sub> = 1/<i>k</i><sub>1</sub> + 1/<i>k</i><sub>2</sub> (end to end, same force); for two identical springs, 2<i>k</i> and <i>k</i>/2"
+  ],
+  "traps": [
+   "Using the spring's total length as <i>x</i>. Fix: subtract the natural length; <i>x</i> is how much the length changed.",
+   "Leaving the stretch in centimeters. Fix: convert to meters before using <i>k</i> in N/m (6.00 cm = 0.0600 m); a <i>k</i> that comes out 100 times too small is the usual sign of this slip.",
+   "Saying a spring scale between two equal weights reads the sum of the weights. Fix: a light spring has the same tension at both ends, so the scale reads one weight, as it does when one end is tied to a wall.",
+   "Taking the slope as <i>k</i> when extension is on the vertical axis. Fix: check the axes; with <i>x</i> vertical and <i>F</i> horizontal, the slope is 1/<i>k</i>.",
+   "Drawing a compressed spring's force as a pull. Fix: the spring force always points toward the natural length, so a compressed spring pushes outward on the objects at its ends.",
+   "Swapping series and parallel. Fix: side by side, the springs share the force, so the pair is stiffer; end to end, each spring feels the whole force and stretches by the full amount, so the pair is softer."
+  ],
+  "tip": "For an experiment to find <i>k</i>: hang known masses, measure each extension from the natural length with a meter stick, plot <i>F</i> = <i>m</i><i>g</i> on the vertical axis against <i>x</i>, and draw the best-fit straight line; its slope is <i>k</i>. Say why you use the slope (it averages all the trials and is not affected by a constant offset in where the length was measured from) and repeat trials to reduce random error."
+ },
+ {
+  "topic": "2.9",
+  "unit": 2,
+  "summary": "An object moving in a circle at constant speed is accelerating toward the center, so a net force toward the center must act on it, supplied by real forces such as tension, friction, the normal force or gravity. Exam questions cover horizontal circles (flat curves, turntables, conical pendulums), the top and bottom of vertical circles, hills and dips, and circular orbits.",
+  "mustKnow": [
+   "In uniform circular motion the speed is constant but the direction of the velocity keeps changing, so there is an acceleration <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> toward the center. The velocity is tangent to the circle: if the string breaks, the object moves off along the tangent in a straight line (first law), not outward along the radius. For one trip around in a period <i>T</i>, <i>v</i> = 2<i>π</i><i>r</i>/<i>T</i>.",
+   "The net force toward the center is <i>m</i><i>v</i><sup>2</sup>/<i>r</i>. \"Centripetal force\" is the name of that net inward force, not a separate force: on a free-body diagram draw only real forces and ask which of them point toward the center (tension for a ball on a string, static friction for a car on a flat curve or a coin on a turntable, gravity for an orbit).",
+   "Vertical circles, with toward the center positive: at the bottom of a loop or a dip, <i>F</i><sub>N</sub> − <i>m</i><i>g</i> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i> (riders feel heavier); at the top inside a loop, <i>F</i><sub>N</sub> + <i>m</i><i>g</i> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i>, with a minimum speed of √(<i>g</i><i>r</i>) when <i>F</i><sub>N</sub> = 0 and gravity alone supplies the inward force; on top of a hill, <i>m</i><i>g</i> − <i>F</i><sub>N</sub> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i> (riders feel lighter, and a car leaves the road above √(<i>g</i><i>r</i>)). For a ball on a string, the tension <i>F</i><sub>T</sub> takes the place of <i>F</i><sub>N</sub>.",
+   "Flat curves and turntables: static friction points toward the center and must supply <i>m</i><i>v</i><sup>2</sup>/<i>r</i>. Since <i>f</i><sub>s</sub> ≤ <i>μ</i><sub>s</sub><i>m</i><i>g</i>, the top speed is <i>v</i><sub>max</sub> = √(<i>μ</i><sub>s</sub><i>g</i><i>r</i>), the same for any mass.",
+   "Conical pendulum (a mass on a string moving in a horizontal circle, with the string at <i>θ</i> from the vertical): the vertical part of the tension balances gravity, <i>F</i><sub>T</sub> cos <i>θ</i> = <i>m</i><i>g</i>, and the horizontal part supplies the inward force, <i>F</i><sub>T</sub> sin <i>θ</i> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i>. The tension is always larger than <i>m</i><i>g</i>.",
+   "Circular orbits: gravity is the only force, so <i>G</i><i>M</i><i>m</i>/<i>r</i><sup>2</sup> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i> and <i>v</i> = √(<i>G</i><i>M</i>/<i>r</i>), with <i>r</i> measured from the planet's center. The speed does not depend on the satellite's mass, and a larger orbit is slower and has a longer period.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, on a flat curve of radius 50.0 m with <i>μ</i><sub>s</sub> = 0.800, the top speed is √((0.800)(9.8)(50.0)) = 19.8 m/s for any car, whatever its mass.",
+   "Example: using <i>g</i> = 9.8 m/s<sup>2</sup>, a 0.500 kg ball whirls in a vertical circle on a 0.800 m string. Moving at 4.00 m/s at the bottom, <i>F</i><sub>T</sub> = <i>m</i><i>g</i> + <i>m</i><i>v</i><sup>2</sup>/<i>r</i> = 4.90 + (0.500)(4.00)<sup>2</sup>/0.800 = 4.90 + 10.0 = 14.9 N. At the top, the string stays taut only if <i>v</i> ≥ √(<i>g</i><i>r</i>) = √((9.8)(0.800)) = 2.80 m/s."
+  ],
+  "formulas": [
+   "<i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> (uniform circular motion; directed toward the center)",
+   "Σ<i>F</i><sub>toward center</sub> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i> (add the real forces' components along the radius, inward positive)",
+   "<i>v</i> = 2<i>π</i><i>r</i>/<i>T</i> (constant speed; <i>T</i> is the time for one revolution)",
+   "<i>v</i><sub>max</sub> = √(<i>μ</i><sub>s</sub><i>g</i><i>r</i>) (flat curve or turntable, with friction alone supplying the inward force)",
+   "<i>v</i> = √(<i>g</i><i>r</i>) (minimum speed at the top of a vertical loop or string circle; maximum speed over the top of a hill without leaving the road)",
+   "<i>v</i> = √(<i>G</i><i>M</i>/<i>r</i>) (circular orbit; <i>r</i> from the planet's center; independent of the satellite's mass)"
+  ],
+  "traps": [
+   "Drawing a \"centripetal force\" arrow, or an outward \"centrifugal force\", on the free-body diagram. Fix: draw only real forces (tension, normal, friction, gravity); the centripetal force is their sum toward the center, and nothing pulls outward.",
+   "Saying an object flies outward when the string breaks or the car turns. Fix: with no inward force it moves in a straight line along the tangent; passengers feel thrown outward only because they keep going straight while the car turns.",
+   "Saying the net force at the top of a loop is zero, or that <i>F</i><sub>N</sub> = <i>m</i><i>g</i> there. Fix: the net force points down, toward the center, and equals <i>m</i><i>v</i><sup>2</sup>/<i>r</i>; at the minimum speed it is just <i>m</i><i>g</i>, with a normal force of zero.",
+   "Thinking constant speed means zero acceleration. Fix: the direction of the velocity changes, so <i>a</i> = <i>v</i><sup>2</sup>/<i>r</i> toward the center even at constant speed.",
+   "Using <i>F</i><sub>N</sub> = <i>m</i><i>g</i> at the bottom of a dip or the top of a hill. Fix: write Σ<i>F</i> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i> toward the center; the normal force is larger than <i>m</i><i>g</i> at the bottom and smaller at the top.",
+   "Using the diameter instead of the radius, or the height above the surface as the orbital radius. Fix: <i>r</i> is the radius of the circle, measured from its center; for an orbit, <i>r</i> = <i>R</i> + <i>h</i> (planet's radius plus height above the surface)."
+  ],
+  "tip": "On circular-motion questions, draw the free-body diagram with real forces only, take toward the center as positive, and write Σ<i>F</i> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i>. In a justification, name the force that supplies the inward net force: \"At the top of the hill, gravity minus the normal force provides the net force toward the center, so <i>F</i><sub>N</sub> is less than <i>m</i><i>g</i> and the rider feels lighter.\""
+ }
+]

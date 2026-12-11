@@ -16,6 +16,27 @@
   /** An AP estimate only means something for a test that is long enough and spans most of the course. */
   function apEligible(res) { return Object.keys(res.byUnit).length >= 2 && (res.mcq.n >= 30 || (res.mcq.n >= 15 && res.frq.scored > 0)) }
   function unitName(u) { var x = App.S.B.units.filter(function (y) { return y.unit === +u })[0]; return x ? x.name : '' }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many) }
+  /** Every topic in this test, in course order: multiple choice right out of asked (c, n), free-response points earned
+      out of possible on the parts scored (fp, fm), and whether it has free-response parts not scored yet (fu). */
+  function topicResults(res) {
+    var map = {}
+    function row(id) { return map[id] || (map[id] = { id: id, c: 0, n: 0, fp: 0, fm: 0, fu: false }) }
+    Object.keys(res.byTopic).forEach(function (t) { var r = row(t); r.c = res.byTopic[t].c; r.n = res.byTopic[t].n })
+    Object.keys(res.frq.per).forEach(function (id) {
+      var fr = res.frq.per[id]
+      Object.keys(fr.parts).forEach(function (l) { var p = fr.parts[l], r = row(p.topic); if (fr.scored) { r.fp += p.pts; r.fm += p.max } else r.fu = true })
+    })
+    var order = App.S.B.topics.map(function (t) { return t.id })
+    return Object.keys(map).sort(function (a, b) { return order.indexOf(a) - order.indexOf(b) }).map(function (k) { return map[k] })
+  }
+  function topicBar(r) {
+    var B = App.S.B, t = B.topic[r.id], mc = r.n ? r.c / r.n : null, fr = r.fm ? r.fp / r.fm : null
+    var frac = mc !== null && fr !== null ? (mc + fr) / 2 : mc !== null ? mc : fr
+    var frText = r.fm ? (r.n ? 'free response ' + r.fp + ' of ' + r.fm + ' points' : 'free response') : r.fu ? 'free response not scored' : ''
+    return { label: r.id, sub: (t ? t.name : '') + (frText ? ' · ' + frText : ''), frac: frac, text: r.n ? r.c + ' / ' + r.n : r.fm ? r.fp + ' / ' + r.fm + ' pts' : '—',
+      note: r.n && !r.fm ? UI.pct(mc) : '' } // with free response the bar blends both sections, so no single percentage
+  }
 
   /** Plain sentences about what the numbers show. */
   function insights(s, res) {
@@ -48,7 +69,7 @@
     L.push('AP Physics 1 final practice (Units 1 and 2): ' + s.title + ' (' + (s.mode === 'study' ? 'study mode' : 'exam mode') + ', ' + UI.fmtDate(s.finished || s.updated || Date.now()) + ')')
     if (res.mcq.n) L.push('Multiple choice: ' + res.mcq.correct + '/' + res.mcq.n + ' (' + UI.pct(res.mcq.pct) + ')')
     if (res.frq.scored) L.push('Free response: ' + res.frq.pts + '/' + res.frq.scoredMax + ' (' + UI.pct(res.frq.pct) + ')')
-    if (apEligible(res) && res.ap) L.push('Rough AP estimate: ' + res.ap)
+    if (apEligible(res) && res.ap) L.push('Rough AP estimate: ' + res.ap + (res.frq.scored ? '' : ' (from multiple choice only)'))
     L.push('By unit: ' + Object.keys(res.byUnit).map(function (u) { return 'U' + u + ' ' + res.byUnit[u].c + '/' + res.byUnit[u].n }).join(', '))
     var weak = an.weak.filter(function (t) { return t.missedNow > 0 }).slice(0, 10)
     if (weak.length) L.push('Topics to work on: ' + weak.map(function (t) { var e = res.byTopic[t.id]; return t.id + ' ' + t.name + (e ? ' (' + e.c + '/' + e.n + ')' : '') }).join('; '))
@@ -58,7 +79,7 @@
     return L.join('\n')
   }
   function coachPrompt(s, res, an) {
-    var B = App.S.B, L = ['You are an AP Physics 1 teacher. A student preparing for a final exam on Unit 1 (kinematics) and Unit 2 (force and translational dynamics) just finished a practice test. From the data below, write a short study plan. Stay within Units 1 and 2: do not bring in energy, momentum, torque or rotation.',
+    var B = App.S.B, L = ['You are an AP Physics 1 teacher. A student preparing for a final exam on Unit 1 (kinematics) and Unit 2 (force and translational dynamics) just finished a practice test. From the data below, write a short study plan. ' + App.AI.SCOPE,
       'Do three things: (1) name the two or three patterns behind the mistakes (for example sign conventions, reading graphs, missing or extra forces on a free-body diagram, confusing velocity with acceleration), citing the topics; (2) list what to study next, in priority order, with one concrete action each; (3) end with one sentence of honest encouragement. Keep it under 230 words.', '', summaryText(s, res, an), '', 'Details of each missed multiple-choice question:']
     var count = 0
     s.items.forEach(function (it, i) {
@@ -77,19 +98,20 @@
     return L.join('\n')
   }
 
+  /** Scoring free response after the test. Every change is applied to the results and the long-term record at once
+      (App.rescoreAttempt) and saved shortly after. */
   function scoring(el, s) {
     var h1 = h('h1', { text: 'Free-response scoring' })
     var page = h('div', { class: 'page page-narrow fade-in' })
     page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: s.title }), h1,
-      h('p', { class: 'lede', text: 'Tick each point you earned against the scoring guideline. Your results update when you save.' })))
+      h('p', { class: 'lede', text: 'Tick each point you earned against the scoring guideline. Each change is saved as you go, and your results update with it.' })))
     var list = h('div', { class: 'stack', style: { 'margin-top': '22px' } })
-    s.frqs.forEach(function (id, i) { list.appendChild(App.renderFrqScore({ session: s, id: id, n: i + 1 })) })
+    function changed() { App.rescoreAttempt(s) }
+    s.frqs.forEach(function (id, i) { list.appendChild(App.renderFrqScore({ session: s, id: id, n: i + 1, onChange: changed })) })
     page.appendChild(list)
     page.appendChild(h('div', { class: 'card row', style: { 'margin-top': '18px', position: 'sticky', bottom: '10px' } }, h('span', { class: 'spacer' }),
-      UI.btn('Save and return to results', { kind: 'primary', cls: 'btn-lg', onclick: function () {
-        var res = Engine.score(s)
-        Engine.foldFrq(App.S.state, s, res)
-        App.saveAttempt(s)
+      UI.btn('Back to the results', { kind: 'primary', cls: 'btn-lg', icon: 'left', onclick: function () {
+        App.rescoreAttempt(s)
         App.S.arg = {}
         App.rerender()
       } })))
@@ -122,10 +144,15 @@
         : stat('Free response', '—', '', 'Not scored yet'))
     }
     if (res.mcq.n && s.el && s.el.mcq > 5) tiles.appendChild(stat('Time on multiple choice', UI.fmtTime(s.el.mcq), '', Math.round(s.el.mcq / res.mcq.n) + ' s per question · the exam allows 120 s'))
-    if (apEligible(res) && res.ap) tiles.appendChild(stat('Rough AP estimate', String(res.ap), ' of 5', UI.pct(res.pct) + ' of the points', 'stat-ap'))
-    else if (res.pct !== null) tiles.appendChild(stat('Overall', UI.pct(res.pct), '', Object.keys(res.byUnit).length >= 2 ? 'Too short for an AP estimate' : 'Take a test on both units for an AP estimate', 'stat-ap'))
+    // The AP estimate blends both sections only when free response was scored; otherwise it says it is multiple choice alone.
+    var showAp = apEligible(res) && !!res.ap, frqIn = res.frq.scored > 0
+    if (showAp) tiles.appendChild(stat('Rough AP estimate', String(res.ap), ' of 5', frqIn ? UI.pct(res.pct) + ' of the points' : 'From multiple choice only', 'stat-ap'))
+    else if (res.pct !== null) tiles.appendChild(stat('Overall', UI.pct(res.pct), '', !res.mcq.n ? 'Free response only, so no AP estimate' : Object.keys(res.byUnit).length >= 2 ? 'Too short for an AP estimate' : 'Take a test on both units for an AP estimate', 'stat-ap'))
     page.appendChild(tiles)
-    if (apEligible(res) && res.ap) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'The estimate weights the two sections equally and uses cut-offs typical of released exams (about 70% for a 5, 55% for a 4, 40% for a 3). Real cut-offs change every year, and self-scored free response is only as strict as you were.' }))
+    var CUTS = 'cut-offs typical of released exams (about 70% for a 5, 55% for a 4, 40% for a 3). Real cut-offs change every year'
+    if (showAp) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: frqIn
+      ? 'The estimate weights the two sections equally' + (res.frq.scored < res.frq.n ? ', counting only the free-response questions you scored,' : '') + ' and uses ' + CUTS + ', and self-scored free response is only as strict as you were.'
+      : 'Free response was not scored, so this estimate uses multiple choice alone' + (s.frqs.length ? ' (score the free response below to include it)' : '') + '. On the real exam free response is half the score. It uses ' + CUTS + '.' }))
 
     // actions
     var missedIds = []
@@ -143,32 +170,53 @@
     if (notes.length) page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-says' }, h('div', { class: 'section-head' }, h('h2', { id: 'h-says', text: 'What this says' })),
       h('ul', { class: 'list' }, notes.map(function (t) { return h('li', null, h('span', { text: t })) }))))
 
-    // breakdowns
-    if (res.mcq.n) {
-      var unitRows = Object.keys(res.byUnit).sort().map(function (u) { var e = res.byUnit[u]; return { label: 'Unit ' + u, sub: unitName(u), frac: e.c / e.n, text: e.c + ' / ' + e.n, note: UI.pct(e.c / e.n) } })
-      var skillRows = Object.keys(res.bySkill).map(function (k) { var e = res.bySkill[k]; return { label: Engine.SKILLS[k] || k, frac: e.c / e.n, text: e.c + ' / ' + e.n, note: UI.pct(e.c / e.n) } })
-      var diffRows = Object.keys(res.byDiff).sort().map(function (k) { var e = res.byDiff[k]; return { label: DIFF[k] || k, frac: e.c / e.n, text: e.c + ' / ' + e.n, note: UI.pct(e.c / e.n) } })
-      page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-break' }, h('div', { class: 'section-head' }, h('h2', { id: 'h-break', text: 'Multiple choice by unit and question type' }), h('p', { text: 'Questions right out of questions asked.' })),
-        h('div', { class: 'grid grid-2' },
-          h('div', { class: 'card' }, h('h3', { style: { 'margin-bottom': '8px' }, text: 'By unit' }), App.unitBars(unitRows)),
-          h('div', { class: 'card' }, h('h3', { style: { 'margin-bottom': '8px' }, text: 'By question type' }), App.unitBars(skillRows), h('h3', { style: { margin: '16px 0 8px' }, text: 'By difficulty' }), App.unitBars(diffRows)))))
+    // breakdowns: by unit, question type and difficulty (multiple choice), and every topic in the test (both sections)
+    var topicRows = topicResults(res)
+    if (res.mcq.n || topicRows.length) {
+      var brk = h('section', { class: 'section', 'aria-labelledby': 'h-break' }, h('div', { class: 'section-head' }, h('h2', { id: 'h-break', text: 'Results by topic and question type' }),
+        h('p', { text: 'Multiple choice: questions right out of questions asked. Free response: points earned out of points possible, on the questions you scored.' })))
+      if (res.mcq.n) {
+        var unitRows = Object.keys(res.byUnit).sort().map(function (u) { var e = res.byUnit[u]; return { label: 'Unit ' + u, sub: unitName(u), frac: e.c / e.n, text: e.c + ' / ' + e.n, note: UI.pct(e.c / e.n) } })
+        var skillRows = Object.keys(res.bySkill).map(function (k) { var e = res.bySkill[k]; return { label: Engine.SKILLS[k] || k, frac: e.c / e.n, text: e.c + ' / ' + e.n, note: UI.pct(e.c / e.n) } })
+        var diffRows = Object.keys(res.byDiff).sort().map(function (k) { var e = res.byDiff[k]; return { label: DIFF[k] || k, frac: e.c / e.n, text: e.c + ' / ' + e.n, note: UI.pct(e.c / e.n) } })
+        brk.appendChild(h('div', { class: 'grid grid-2' },
+          h('div', { class: 'card' }, h('h3', { style: { 'margin-bottom': '8px' }, text: 'Multiple choice by unit' }), App.unitBars(unitRows)),
+          h('div', { class: 'card' }, h('h3', { style: { 'margin-bottom': '8px' }, text: 'By question type' }), App.unitBars(skillRows), h('h3', { style: { margin: '16px 0 8px' }, text: 'By difficulty' }), App.unitBars(diffRows))))
+      }
+      if (topicRows.length) {
+        var topicUnits = B.units.map(function (u) { return { u: u, rows: topicRows.filter(function (r) { return B.topic[r.id] && B.topic[r.id].unit === u.unit }) } }).filter(function (x) { return x.rows.length })
+        brk.appendChild(h('div', { class: 'grid grid-2', style: { 'margin-top': '14px' } }, topicUnits.map(function (x) {
+          return h('div', { class: 'card' }, h('h3', { style: { 'margin-bottom': '8px' }, text: 'By topic · Unit ' + x.u.unit }), App.unitBars(x.rows.map(topicBar)))
+        })))
+      }
+      page.appendChild(brk)
     }
 
-    // what to work on
-    var weak = an.weak.filter(function (t) { return t.missedNow > 0 }).concat(an.weak.filter(function (t) { return !(t.missedNow > 0) })).slice(0, 8)
+    // what to work on: the topics that cost points in this test, most points lost first, then weak topics from earlier tests
+    var lostBy = {}
+    topicRows.forEach(function (r) { var mc = r.n - r.c, fr = r.fm - r.fp; if (mc > 0 || fr > 0) lostBy[r.id] = { mc: mc, fr: fr, row: r } })
+    var nowWeak = an.topics.filter(function (t) { return lostBy[t.id] }).sort(function (a, b) { var x = lostBy[a.id], y = lostBy[b.id]; return (y.mc + y.fr) - (x.mc + x.fr) || b.priority - a.priority })
+    var oldWeak = an.weak.filter(function (t) { return !lostBy[t.id] })
+    var weak = nowWeak.concat(oldWeak)
     if (weak.length) {
-      page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-weak' }, h('div', { class: 'section-head' }, h('h2', { id: 'h-weak', text: 'What to work on' }), h('p', { text: 'Ordered by how many points each topic is costing you.' })),
-        h('ul', { class: 'weak-list' }, weak.map(function (t) {
-          var e = res.byTopic[t.id], why = []
-          if (e && e.c < e.n) why.push('Missed ' + (e.n - e.c) + ' of ' + e.n + ' multiple-choice question' + (e.n === 1 ? '' : 's') + ' here')
-          if (t.missedNow > 0 && (!e || e.c === e.n || t.missedNow % 1)) why.push('lost points on a free-response part')
-          if (!why.length) why.push('Still shaky from earlier tests (' + t.c + ' of ' + t.a + ' right overall)')
-          return h('li', { class: 'weak' },
-            h('div', null, h('span', { class: 'tid', text: t.id }), h('b', { text: t.name }), ' ', App.levelChip(t.level)),
-            h('div', { class: 'why', text: why.join('; ') + '.' }),
-            h('div', { class: 'acts' }, B.notes[t.id] ? UI.btn('Review card', { cls: 'btn-sm', icon: 'book', onclick: function () { App.openNote(t.id) } }) : null,
-              UI.btn('Practice', { cls: 'btn-sm', icon: 'target', onclick: function () { App.start(App.topicConfig(t.id)) } })))
-        }))))
+      var weakShown = 8, weakUl = h('ul', { class: 'weak-list' })
+      var weakMore = weak.length > weakShown ? UI.btn('Show all ' + weak.length, { cls: 'btn-sm', onclick: function () { weakShown = weak.length; drawWeak(); weakMore.hidden = true } }) : null
+      var weakItem = function (t) {
+        var lost = lostBy[t.id], why = []
+        if (lost && lost.mc > 0) why.push('Missed ' + lost.mc + ' of ' + plural(lost.row.n, 'multiple-choice question', 'multiple-choice questions') + ' here')
+        if (lost && lost.fr > 0) why.push((why.length ? 'lost ' : 'Lost ') + lost.fr + ' of ' + plural(lost.row.fm, 'free-response point', 'free-response points'))
+        if (!why.length) why.push(t.a ? 'Still shaky from earlier tests (' + t.c + ' of ' + t.a + ' right overall)' : 'Still shaky from earlier free response (' + t.fc + ' of ' + t.fa + ' points)')
+        return h('li', { class: 'weak' },
+          h('div', null, h('span', { class: 'tid', text: t.id }), h('b', { text: t.name }), ' ', App.levelChip(t.level)),
+          h('div', { class: 'why', text: why.join('; ') + '.' }),
+          h('div', { class: 'acts' }, B.notes[t.id] ? UI.btn('Review card', { cls: 'btn-sm', icon: 'book', onclick: function () { App.openNote(t.id) } }) : null,
+            UI.btn('Practice', { cls: 'btn-sm', icon: 'target', onclick: function () { App.start(App.topicConfig(t.id)) } })))
+      }
+      var drawWeak = function () { UI.clear(weakUl); weak.slice(0, weakShown).forEach(function (t) { weakUl.appendChild(weakItem(t)) }) }
+      drawWeak()
+      var weakHint = nowWeak.length ? 'Topics that cost you points in this test come first, the most points lost first' + (oldWeak.length ? ', then weak topics from earlier tests.' : '.') : 'These topics are still weak from earlier tests, the weakest first.'
+      page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-weak' }, h('div', { class: 'section-head' }, h('h2', { id: 'h-weak', text: 'What to work on' }), h('p', { text: weakHint })),
+        weakUl, weakMore ? h('div', { style: { 'margin-top': '10px' } }, weakMore) : null))
     }
 
     // follow-up quizzes
@@ -192,9 +240,10 @@
         UI.btn(res.frq.scored < res.frq.n ? 'Score free response' : 'Open scoring and model answers', { kind: res.frq.scored < res.frq.n ? 'primary' : '', icon: 'edit', onclick: function () { App.S.arg = { scoring: true }; App.rerender() } })),
         h('ul', { class: 'list' }, s.frqs.map(function (id, i) {
           var f = B.frq[id], fr = res.frq.per[id]
-          var lost = fr.scored ? Object.keys(fr.parts).filter(function (l) { return fr.parts[l].pts < fr.parts[l].max }) : []
+          var byPart = Object.keys(fr.parts).map(function (l) { return l + ' ' + fr.parts[l].pts + '/' + fr.parts[l].max }).join(' · ')
           return h('li', null, h('div', { class: 'grow' }, h('div', { class: 'title', text: 'Free response ' + (i + 1) + ' · ' + f.title }),
-            h('div', { class: 'fine', text: App.frqUnitLabel(f) + ' · ' + f.type + (fr.scored ? (lost.length ? ' · points lost on ' + lost.join(', ') : ' · full marks') : '') })),
+            h('div', { class: 'fine', text: App.frqUnitLabel(f) + ' · ' + f.type + (fr.scored && fr.pts === fr.max ? ' · full marks' : '') }),
+            fr.scored ? h('div', { class: 'fine', text: 'Points by part: ' + byPart }) : null),
             fr.scored ? h('span', { class: 'chip ' + (fr.pts / fr.max >= 0.7 ? 'chip-good' : fr.pts / fr.max >= 0.4 ? 'chip-warn' : 'chip-bad'), text: fr.pts + ' / ' + fr.max }) : h('span', { class: 'chip', text: 'Not scored' }))
         }))))
     }

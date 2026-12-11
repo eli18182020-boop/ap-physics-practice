@@ -232,18 +232,23 @@
   /** A scoring card for one free-response question. o: { session, id, n, onChange() } */
   App.renderFrqScore = function (o) {
     var s = o.session, f = S().B.frq[o.id], text = s.frqText[o.id] || {}, num = s.frqNum[o.id] || {}
-    var chip = h('span', { class: 'chip' }), card = h('section', { class: 'card frq-score', 'aria-label': 'Scoring for free response ' + o.n }), boxes = []
+    var chip = h('span', { class: 'chip' }), card = h('section', { class: 'card frq-score', 'aria-label': 'Scoring for free response ' + o.n }), boxes = [], partChips = []
     function included() { return !!s.frqScore[o.id] }
     function include(on) {
       if (on) { var sc = s.frqScore[o.id] = s.frqScore[o.id] || {}; f.parts.forEach(function (p) { if (!Array.isArray(sc[p.label])) sc[p.label] = p.rubric.map(function () { return false }) }) }
       else delete s.frqScore[o.id]
     }
-    function total() { var sc = s.frqScore[o.id], t = 0; if (sc) f.parts.forEach(function (p) { p.rubric.forEach(function (r, k) { if (sc[p.label] && sc[p.label][k]) t += r.pts }) }); return t }
+    function partPts(p) { var sc = s.frqScore[o.id], t = 0; if (sc) p.rubric.forEach(function (r, k) { if (sc[p.label] && sc[p.label][k]) t += r.pts }); return t }
+    function total() { var t = 0; f.parts.forEach(function (p) { t += partPts(p) }); return t }
     function sync() {
       var on = included()
       chip.className = 'chip ' + (on ? 'chip-accent' : '')
       chip.textContent = on ? total() + ' / ' + f.points + ' points' : 'Left out of your score'
       boxes.forEach(function (b) { b.cb.disabled = !on; b.cb.checked = on && !!(s.frqScore[o.id][b.label] || [])[b.k] })
+      partChips.forEach(function (c) {
+        c.el.className = 'chip' + (on ? ' chip-accent' : '')
+        c.el.textContent = on ? partPts(c.p) + ' / ' + c.p.points + (c.p.points === 1 ? ' point' : ' points') : c.p.points + (c.p.points === 1 ? ' point' : ' points')
+      })
       segOn.setAttribute('aria-checked', on ? 'true' : 'false'); segOff.setAttribute('aria-checked', on ? 'false' : 'true')
     }
     function changed() { sync(); if (o.onChange) o.onChange() }
@@ -269,8 +274,10 @@
         return h('li', null, h('label', { class: 'check' }, cb, h('span', null, h('span', { class: 'pts', text: r.pts + (r.pts === 1 ? ' point  ' : ' points  ') }), h('span', { class: 'ex-text', rich: r.criterion }))))
       }))
       var ai = aiBoxes[p.label] = h('div', { hidden: true })
+      var partChip = h('span', { class: 'chip' })
+      partChips.push({ el: partChip, p: p })
       card.appendChild(h('section', { class: 'frq-part' },
-        h('div', { class: 'frq-part-head' }, h('span', { class: 'frq-label', text: p.label }), h('span', { class: 'chip', text: p.points + (p.points === 1 ? ' point' : ' points') })),
+        h('div', { class: 'frq-part-head' }, h('span', { class: 'frq-label', text: p.label }), partChip),
         h('div', { class: 'read', rich: p.prompt }),
         p.figures && p.figures.length ? Fig.renderAll(p.figures) : null,
         h('div', { class: 'stack', style: { 'margin-top': '12px' } },
@@ -292,13 +299,24 @@
     var label = h('span', { class: 'num' })
     var timer = h('button', { type: 'button', class: 'btn btn-ghost timer', title: 'Show or hide the clock', onclick: function () { hide = !hide; App.pref('hideTimer', hide); tick() } }, UI.icon('clock'), label)
     var sect = h('span'), prog = h('i')
+    var pauseBtn = o.onPause ? h('button', { type: 'button', class: 'btn btn-ghost', 'aria-pressed': 'false', onclick: o.onPause }) : null
+    /** Shows whether the clock is paused: the button reads Resume and is pressed while paused. */
+    function setPaused(on) {
+      if (!pauseBtn) return
+      UI.clear(pauseBtn)
+      pauseBtn.appendChild(UI.icon(on ? 'play' : 'pause'))
+      pauseBtn.appendChild(h('span', { text: on ? 'Resume' : 'Pause' }))
+      pauseBtn.title = on ? 'Start the clock again' : 'Pause the clock'
+      pauseBtn.setAttribute('aria-pressed', on ? 'true' : 'false')
+    }
+    setPaused(false)
     var el = h('div', { class: 'exam-bar' },
       h('div', { class: 'exam-bar-in' },
         h('div', { class: 'exam-id' }, h('b', { text: s.title }), sect),
         h('div', { class: 'exam-tools' }, timer,
           UI.btn('Equations', { kind: 'ghost', icon: 'book', title: 'AP Physics 1 equation sheet', onclick: UI.openReference }),
           UI.btn('Calculator', { kind: 'ghost', icon: 'calc', title: 'Calculator', onclick: UI.openCalculator }),
-          o.onPause ? UI.btn('Pause', { kind: 'ghost', icon: 'pause', title: 'Pause the clock', onclick: o.onPause }) : null,
+          pauseBtn,
           UI.btn('', { kind: 'ghost', icon: 'more', aria: 'More options', title: 'Save and exit, or end the test', onclick: o.onMore }))),
       h('div', { class: 'prog', role: 'progressbar', 'aria-label': 'Progress through this section', 'aria-valuemin': '0', 'aria-valuemax': '100' }, prog))
     function tick() {
@@ -308,7 +326,7 @@
       label.textContent = hide ? 'Clock hidden' : limit ? (left >= 0 ? UI.fmtTime(left) + ' left' : UI.fmtTime(-left) + ' over') : UI.fmtTime(used)
     }
     tick()
-    return { el: el, tick: tick, section: function (t) { sect.textContent = t }, progress: function (frac) { var p = Math.round(frac * 100); prog.style.width = p + '%'; prog.parentNode.setAttribute('aria-valuenow', String(p)) } }
+    return { el: el, tick: tick, setPaused: setPaused, section: function (t) { sect.textContent = t }, progress: function (frac) { var p = Math.round(frac * 100); prog.style.width = p + '%'; prog.parentNode.setAttribute('aria-valuenow', String(p)) } }
   }
   /** Runs the section clock. Returns a stop function. */
   function runClock(s, sec, o) {
@@ -342,26 +360,60 @@
     s.items = items; s.answers = ans; s.times = times; s.flags = flags; s.elim = elim; s.checked = checked; s.pos = 0
   }
   function discard() { S().session = null; Store.save('session', null); App.go('home') }
-  /** Ends the test now, scoring only what was answered. */
+  /** Ends the test now. Before multiple choice is submitted, only the answered questions are scored. Once exam-mode
+      multiple choice has been submitted, its blanks stay in and count as wrong, as the submit dialog said. */
   function endNow(s) {
-    var keep = []
-    s.items.forEach(function (it, i) { if (given(s.answers[i])) keep.push(i) })
-    remap(s, keep)
+    if (s.stage === 'mcq' || s.stage === 'check') {
+      var keep = []
+      s.items.forEach(function (it, i) { if (given(s.answers[i])) keep.push(i) })
+      remap(s, keep)
+    }
     s.frqs = s.frqs.filter(function (id) { return frqHasText(s, id) })
     s.endedEarly = true
     if (!s.items.length && !s.frqs.length) { UI.toast('Nothing was answered, so there is nothing to score.'); discard(); return }
     if (s.frqs.length) { s.stage = 'score'; App.saveSession(0); App.rerender() } else App.finish()
   }
-  function moreMenu(s) {
-    var handle = {}
+  /** Sets the clock of one section back to the start. Answers stay. */
+  function restartClock(s, sec) {
+    s.el[sec] = 0
+    delete s['over_' + sec]
+    App.saveSession(0)
+    App.rerender()
+    UI.toast('The clock is back at the start of this section.')
+  }
+  /** Clears every answer, flag, cross-out, check, time and free-response answer and score, and goes back to the
+      instructions with the same questions. What the student wrote in this test is deleted with its drafts; saved drafts
+      of questions not touched here come back, as they would in a new test. */
+  function startOver(s) {
+    App.clearDrafts(Object.keys(s.frqEdited || {}))
+    if (s.items0) { s.items = s.items0; delete s.items0 }
+    s.answers = {}; s.times = {}; s.flags = {}; s.elim = {}; s.checked = {}
+    s.frqText = {}; s.frqNum = {}; s.frqPads = {}; s.frqScore = {}
+    ;['frqAi', 'scoreInit', 'over_mcq', 'over_frq', 'endedEarly', 'frqEdited', 'carried'].forEach(function (k) { delete s[k] })
+    s.el = { mcq: 0, frq: 0 }
+    s.pos = 0; s.fpos = 0; s.stage = 'intro'
+    App.applyDrafts(s)
+    App.saveSession(0)
+    App.rerender()
+    UI.toast('The test is back at the start.')
+  }
+  function moreMenu(s, sec) {
+    var handle = {}, mcqIn = s.stage === 'frq' && s.items.length > 0
     function item(icon, title, text, fn) {
       return h('button', { type: 'button', class: 'btn', style: { 'justify-content': 'flex-start', 'text-align': 'left', width: '100%', padding: '12px 14px' }, onclick: function () { handle.close(); fn() } },
         UI.icon(icon), h('span', null, h('b', { text: title }), h('br'), h('span', { class: 'fine', text: text })))
     }
+    var clockText = s.timed ? 'Set the clock for this section back to ' + UI.fmtMins(s.minutes[sec]) + '. Your answers stay.' : 'Set the time for this section back to zero. Your answers stay.'
     UI.dialog({ title: s.title, handle: handle, body: h('div', { class: 'stack' },
       item('home', 'Save and exit', 'Your answers and the clock are kept. Resume from the home screen.', function () { App.saveSession(0); App.go('home') }),
-      item('chart', 'End the test and score it', 'Only the questions you answered are scored.', function () { endNow(s) }),
-      item('trash', 'Discard this test', 'Delete the answers and start something else.', function () { UI.confirm('Discard this test?', 'Your answers will be deleted.', 'Discard', true).then(function (yes) { if (yes) discard() }) })) })
+      item('chart', 'End the test and score it', mcqIn ? 'Your multiple-choice answers are scored as submitted. Only the free-response questions you wrote on are scored.' : 'Only the questions you answered are scored.', function () { endNow(s) }),
+      item('clock', 'Restart the clock', clockText, function () {
+        UI.confirm('Restart the clock?', clockText, 'Restart the clock', false).then(function (yes) { if (yes) restartClock(s, sec) })
+      }),
+      item('refresh', 'Start this test over', 'Clear every answer and the clock, and go back to the instructions with the same questions.', function () {
+        UI.confirm('Start this test over?', 'Your answers, flags and times' + (s.frqs.length ? ', and everything you wrote in the free response,' : '') + ' will be deleted. The questions stay the same.', 'Start over', true).then(function (yes) { if (yes) startOver(s) })
+      }),
+      item('trash', 'Discard this test', 'Delete the answers and start something else.', function () { UI.confirm('Discard this test?', App.discardText(s), 'Discard', true).then(function (yes) { if (yes) discard() }) })) })
   }
 
   // ---------- stages ----------
@@ -385,7 +437,10 @@
         s.config && !s.config.ids ? UI.btn('Different questions', { icon: 'refresh', title: 'Build this test again with other questions', onclick: function () {
           var exam = App.build(s.config)
           if (!exam.items.length && !exam.frqs.length) return
-          S().session = App.newSession(exam, s.config); App.saveSession(0); App.rerender(); UI.toast('New questions drawn.')
+          var ns = S().session = App.newSession(exam, s.config)
+          if (s.tab) ns.tab = s.tab
+          App.applyDrafts(ns)
+          App.saveSession(0); App.rerender(); UI.toast('New questions drawn.')
         } }) : null,
         h('span', { class: 'spacer' }),
         UI.btn('Not now', { kind: 'ghost', onclick: discard }))))
@@ -397,7 +452,7 @@
     var n = s.items.length, study = s.mode === 'study', paused = false, navOpen = false
     if (!n) { afterMcq(s); return }
     if (!(s.pos >= 0 && s.pos < n)) s.pos = 0
-    var bar = makeBar(s, 'mcq', { onPause: function () { paused = !paused; draw(); }, onMore: function () { moreMenu(s) } })
+    var bar = makeBar(s, 'mcq', { onPause: function () { paused = !paused; draw(); }, onMore: function () { moreMenu(s, 'mcq') } })
     var body = h('div', { class: 'exam-body' }), foot = h('div', { class: 'exam-foot' })
     el.appendChild(bar.el); el.appendChild(body); el.appendChild(foot)
 
@@ -407,6 +462,7 @@
       UI.clear(body)
       bar.section('Multiple choice · ' + answered() + ' of ' + n + ' answered')
       bar.progress(answered() / n)
+      bar.setPaused(paused)
       if (paused) {
         body.appendChild(h('div', { class: 'sheet paused' }, h('h2', { text: 'Paused' }), h('p', { class: 'muted', style: { margin: '8px 0 18px' }, text: 'The clock is stopped and the question is hidden.' }),
           UI.btn('Resume', { kind: 'primary', icon: 'play', onclick: function () { paused = false; draw() } })))
@@ -514,7 +570,12 @@
     function back(k) { s.pos = k; s.stage = 'mcq'; App.saveSession(0); App.rerender() }
     function submit() {
       function doIt() {
-        if (s.mode === 'study' && blank) { var keep = []; s.items.forEach(function (it, k) { if (given(s.answers[k])) keep.push(k) }); remap(s, keep) }
+        if (s.mode === 'study' && blank) {
+          var keep = []
+          s.items.forEach(function (it, k) { if (given(s.answers[k])) keep.push(k) })
+          if (s.frqs.length) s.items0 = s.items // "Start this test over" in the free-response section brings these back
+          remap(s, keep)
+        }
         afterMcq(s)
       }
       if (blank === n) { UI.toast('Answer at least one question first.'); return }
@@ -553,7 +614,7 @@
     var B = S().B, k = s.frqs.length, paused = false
     if (!k) { App.finish(); return }
     if (!(s.fpos >= 0 && s.fpos < k)) s.fpos = 0
-    var bar = makeBar(s, 'frq', { onPause: function () { paused = !paused; draw() }, onMore: function () { moreMenu(s) } })
+    var bar = makeBar(s, 'frq', { onPause: function () { paused = !paused; draw() }, onMore: function () { moreMenu(s, 'frq') } })
     var body = h('div', { class: 'exam-body' }), foot = h('div', { class: 'exam-foot' })
     el.appendChild(bar.el); el.appendChild(body); el.appendChild(foot)
     function draw() {
@@ -561,14 +622,15 @@
       UI.clear(body); UI.clear(foot)
       bar.section('Free response · question ' + (i + 1) + ' of ' + k)
       bar.progress((i + 1) / k)
+      bar.setPaused(paused)
       if (paused) {
         body.appendChild(h('div', { class: 'sheet paused' }, h('h2', { text: 'Paused' }), h('p', { class: 'muted', style: { margin: '8px 0 18px' }, text: 'The clock is stopped and the question is hidden.' }),
           UI.btn('Resume', { kind: 'primary', icon: 'play', onclick: function () { paused = false; draw() } })))
       } else {
         body.appendChild(h('article', { class: 'sheet' }, App.renderFrq({ frq: f, n: i + 1, total: k, text: s.frqText[id], num: s.frqNum[id],
-          onText: function (label, v) { (s.frqText[id] = s.frqText[id] || {})[label] = v; App.saveSession(1500) },
-          onNum: function (label, v) { (s.frqNum[id] = s.frqNum[id] || {})[label] = v; App.saveSession(1500) },
-          pads: s.frqPads || {}, onPad: function (pid, st) { (s.frqPads = s.frqPads || {})[pid] = st.map(function (x) { return x.slice() }); App.saveSession(800) } })))
+          onText: function (label, v) { (s.frqText[id] = s.frqText[id] || {})[label] = v; App.saveDraft(s, id); App.saveSession(1500) },
+          onNum: function (label, v) { (s.frqNum[id] = s.frqNum[id] || {})[label] = v; App.saveDraft(s, id); App.saveSession(1500) },
+          pads: s.frqPads || {}, onPad: function (pid, st) { (s.frqPads = s.frqPads || {})[pid] = st.map(function (x) { return x.slice() }); App.saveDraft(s, id); App.saveSession(800) } })))
       }
       foot.appendChild(h('div', { class: 'exam-foot-in' },
         UI.btn('Previous question', { icon: 'left', disabled: i === 0 || paused, onclick: function () { move(-1) } }),

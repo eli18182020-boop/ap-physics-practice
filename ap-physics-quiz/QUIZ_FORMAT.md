@@ -80,7 +80,7 @@ Class-style questions carry `style: "class"` (multiple choice in `data/mcq.json`
 - Conceptual first: proportional reasoning, symbolic answers, graph reading and sketching, free-body diagrams, experimental design, and explaining why.
 - Keep at least ten questions per topic, spread over the three difficulty levels, so adaptive practice and the follow-up quizzes do not run dry. Spread correct answers evenly over the choice positions (the app also shuffles choices that are not `ordered`).
 - Answers, explanations and scoring guides stay hidden until the student has answered.
-- Verify the physics or maths of every question before publishing: have every question solved independently by a checker that does not see the answer key, and resolve every disagreement before the question goes in. Before publishing, run `node tools/test-gen.js` for generators, `node tools/test-engine.js`, and the browser checks in `tools/`.
+- Verify the physics or maths of every question before publishing: have every question solved independently by a checker that does not see the answer key, and resolve every disagreement before the question goes in. Before publishing, run `node tools/test-gen.js` for generators, `node tools/test-engine.js`, `node tools/test-store.js`, and the browser checks in `tools/`.
 
 ## Delivery
 

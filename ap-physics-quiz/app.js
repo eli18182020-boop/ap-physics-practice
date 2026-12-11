@@ -30,11 +30,18 @@
     st.v = 1
     return st
   }
-  /** Combines the stored record with one from a visit that could not reach the database. */
-  function mergeDoc(name, stored, local) {
-    if (!stored) return local
+  /** Combines the stored record with one this device saved but never got confirmed. info.stale: false when the local
+      copy was made from the stored version (so it is simply newer), true when another device saved since, null when
+      unknown (a visit that could not reach the database). */
+  function mergeDoc(name, stored, local, info) {
+    var stale = info ? info.stale : null
+    if (stale === false) return local
     if (!local) return stored
-    if (name === 'session') return (local.updated || 0) > (stored.updated || 0) ? local : stored
+    if (!stored) return stale && name === 'session' ? null : local // a test finished or discarded on another device stays gone
+    if (name === 'session') {
+      if (stale && local.id !== stored.id) return stored // another device moved on to a different test
+      return (local.updated || 0) > (stored.updated || 0) ? local : stored
+    }
     if (name !== 'state') return stored
     var a = normalizeState(stored), b = normalizeState(local), ids = {}
     a.history.forEach(function (e) { ids[e.id] = 1 })
@@ -48,7 +55,7 @@
     Object.keys(b.fbd).forEach(function (k) { if (!a.fbd[k]) a.fbd[k] = b.fbd[k] })
     if (!a.ad && b.ad) a.ad = b.ad
     a.seq = Math.max(a.seq, b.seq)
-    Object.keys(b.prefs).forEach(function (k) { a.prefs[k] = b.prefs[k] })
+    if (!stale) Object.keys(b.prefs).forEach(function (k) { a.prefs[k] = b.prefs[k] }) // settings changed elsewhere since win
     return a
   }
   /** A saved test or attempt is usable only if every question in it still exists in the bank. */
@@ -102,7 +109,13 @@
   App.focusHead = function (el) { if (el) { el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }) } catch (e) {} } }
 
   // ---------- starting a test ----------
-  function sessionProgress(s) { return !!s && (Object.keys(s.answers || {}).length > 0 || Object.keys(s.frqText || {}).length > 0) }
+  /** Whether discarding this test would lose work. Free-response text copied in from saved drafts does not count until
+      the student edits it (the drafts are kept separately anyway). */
+  function sessionProgress(s) {
+    if (!s) return false
+    if (Object.keys(s.answers || {}).length > 0 || Object.keys(s.frqEdited || {}).length > 0) return true
+    return !s.carried && Object.keys(s.frqText || {}).length > 0 // a test saved before edits were tracked
+  }
   App.newSession = function (exam, config) {
     return { v: 1, id: 'a' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36), kind: exam.kind, title: exam.title, mode: exam.mode, timed: exam.timed, order: exam.order, config: config,
       items: exam.items, frqs: exam.frqs, seq: exam.seq, minutes: exam.minutes, branch: exam.branch,
@@ -111,9 +124,21 @@
   }
   App.build = function (config) {
     var seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0
-    return Engine.buildExam(config, S.state, seed)
+    var exam = Engine.buildExam(config, S.state, seed)
+    // A custom test can ask for more than its choices allow: say so rather than quietly starting a shorter test.
+    if (config.kind === 'custom' && (exam.items.length || exam.frqs.length)) {
+      var miss = [], nF = (config.long || 0) + (config.short || 0)
+      if (exam.items.length < (config.nMcq || 0)) miss.push(exam.items.length + ' of ' + config.nMcq + ' multiple-choice')
+      if (exam.frqs.length < nF) miss.push(exam.frqs.length + ' of ' + nF + ' free-response')
+      if (miss.length) UI.toast('Only ' + miss.join(' and ') + ' questions match your choices.')
+    }
+    return exam
   }
   /** Builds a test from a configuration and opens it. Asks first when another test is in progress. */
+  /** What discarding a test deletes: its answers. Free-response writing is kept as drafts. */
+  App.discardText = function (s) {
+    return 'Your answers' + (s.title ? ' in “' + s.title + '”' : '') + ' will be deleted.' + (s.frqs && s.frqs.length ? ' What you wrote in the free response stays saved as a draft for next time.' : '')
+  }
   App.start = function (config) {
     function begin() {
       var exam
@@ -128,7 +153,7 @@
       App.go('exam')
     }
     if (S.session && sessionProgress(S.session)) {
-      UI.confirm('Replace the test in progress?', 'You have answers in “' + S.session.title + '”. Starting a new test discards that work.', 'Discard and start', true).then(function (yes) { if (yes) begin() })
+      UI.confirm('Replace the test in progress?', 'Starting a new test discards the one in progress. ' + App.discardText(S.session), 'Discard and start', true).then(function (yes) { if (yes) begin() })
     } else begin()
   }
   App.presetConfig = function (key, mode) {
@@ -160,15 +185,50 @@
     return parts.join(' + ')
   }
   App.minutes = function (nMcq, nLong, nShort) { return Math.ceil(nMcq * Engine.MIN_PER_MCQ) + ((nLong || 0) + (nShort || 0)) * Engine.MIN_PER_FRQ }
-  /** Free-response answers typed in the earlier version of this site go into the first test that uses the question. */
+  // ---------- free-response drafts ----------
+  // What the student writes on a free-response question (text, final answers, drawings) is also kept in the saved
+  // progress, per question: state.frqDrafts[frqId] = {label: text}, state.numDrafts[frqId] = {label: typed number},
+  // state.padDrafts[padId] = strokes. Answers carried over from the earlier version of this site start out there too.
+  // A new test copies the drafts of its questions; a draft is deleted only when its question is finished in a test.
+  function frqPadIds(f) { var out = []; f.parts.forEach(function (p) { (p.pads || []).forEach(function (pd) { out.push(pd.id) }) }); return out }
+  function copyStrokes(st) { return st.map(function (x) { return x.slice() }) }
+  /** Copies the saved drafts of the test's free-response questions into it. The drafts stay where they are. */
   App.applyDrafts = function (ses) {
-    var st = S.state, used = false
+    var st = S.state, nd = st.numDrafts || {}, used = false
     ;(ses.frqs || []).forEach(function (id) {
-      var d = st.frqDrafts[id], f = S.B.frq[id]
-      if (d && f) { ses.frqText[id] = Object.assign({}, d); delete st.frqDrafts[id]; used = true }
-      if (f) f.parts.forEach(function (p) { (p.pads || []).forEach(function (pd) { var k = st.padDrafts[pd.id]; if (k && k.length) { (ses.frqPads = ses.frqPads || {})[pd.id] = k; delete st.padDrafts[pd.id]; used = true } }) })
+      var f = S.B.frq[id]
+      if (!f) return
+      if (st.frqDrafts[id]) { ses.frqText[id] = Object.assign({}, st.frqDrafts[id]); used = true }
+      if (nd[id]) { ses.frqNum[id] = Object.assign({}, nd[id]); used = true }
+      frqPadIds(f).forEach(function (pid) { var k = st.padDrafts[pid]; if (k && k.length) { (ses.frqPads = ses.frqPads || {})[pid] = copyStrokes(k); used = true } })
     })
-    if (used) App.saveState()
+    if (used) ses.carried = true
+  }
+  /** Saves what is written on one free-response question of the test in progress as its draft. */
+  App.saveDraft = function (ses, id) {
+    var st = S.state, f = S.B.frq[id]
+    if (!f) return
+    ;(ses.frqEdited = ses.frqEdited || {})[id] = 1 // the questions written on in this test
+    function keep(map, src) {
+      var out = {}, any = false
+      Object.keys(src || {}).forEach(function (k) { if (String(src[k]).trim()) { out[k] = src[k]; any = true } })
+      if (any) map[id] = out; else delete map[id]
+    }
+    keep(st.frqDrafts, ses.frqText[id])
+    keep(st.numDrafts = st.numDrafts || {}, ses.frqNum[id])
+    frqPadIds(f).forEach(function (pid) { var k = ses.frqPads && ses.frqPads[pid]; if (k && k.length) st.padDrafts[pid] = copyStrokes(k); else delete st.padDrafts[pid] })
+    Store.save('state', st, 1500)
+  }
+  /** Deletes the drafts of these free-response questions (they were finished in a test, or the test was started over). */
+  App.clearDrafts = function (ids) {
+    var st = S.state, changed = false
+    ;(ids || []).forEach(function (id) {
+      var f = S.B.frq[id]
+      if (st.frqDrafts[id]) { delete st.frqDrafts[id]; changed = true }
+      if (st.numDrafts && st.numDrafts[id]) { delete st.numDrafts[id]; changed = true }
+      if (f) frqPadIds(f).forEach(function (pid) { if (st.padDrafts[pid]) { delete st.padDrafts[pid]; changed = true } })
+    })
+    if (changed) App.saveState()
   }
 
   // ---------- shared pieces ----------
@@ -227,7 +287,7 @@
       page.appendChild(h('section', { class: 'card resume', 'aria-label': 'Test in progress' },
         h('div', { class: 'grow' }, h('h3', { text: 'Pick up where you left off' }),
           h('p', { class: 'muted', text: s.title + ' · ' + (s.stage === 'frq' || s.stage === 'score' || s.stage === 'frqintro' ? 'free-response section' : done + ' of ' + s.items.length + ' answered') + ' · ' + MODES[s.mode].label.toLowerCase() })),
-        UI.btn('Discard', { kind: 'ghost', onclick: function () { UI.confirm('Discard this test?', 'Your answers in “' + s.title + '” will be deleted.', 'Discard', true).then(function (yes) { if (yes) { S.session = null; Store.save('session', null); App.rerender() } }) } }),
+        UI.btn('Discard', { kind: 'ghost', onclick: function () { UI.confirm('Discard this test?', App.discardText(s), 'Discard', true).then(function (yes) { if (yes) { S.session = null; Store.save('session', null); App.rerender() } }) } }),
         UI.btn('Resume', { kind: 'primary', iconEnd: 'right', onclick: function () { App.go('exam') } })))
     }
 
@@ -354,9 +414,12 @@
       function set(v) { cfg[key] = Math.max(0, Math.min(max(), v)); sync(); refresh() }
       function sync() { if (cfg[key] > max()) cfg[key] = max(); out.textContent = String(cfg[key]); minus.disabled = cfg[key] <= 0; plus.disabled = cfg[key] >= max() }
       sync()
-      return { el: h('div', { class: 'field' }, h('span', { class: 'label', text: label }), h('div', { class: 'stepper' }, minus, out, plus), hint ? h('p', { class: 'hint', text: hint }) : null), sync: sync }
+      var hintEl = hint ? h('p', { class: 'hint', text: hint }) : null
+      return { el: h('div', { class: 'field' }, h('span', { class: 'label', text: label }), h('div', { class: 'stepper' }, minus, out, plus), hintEl), sync: sync, hint: hintEl }
     }
-    function frqCount() { return B.frqList.filter(function (f) { return f.topics.some(function (t) { return cfg.units.indexOf(+t.split('.')[0]) >= 0 }) }).length }
+    // The same pool the engine draws from (units and style), so the stepper never offers more than a test can hold.
+    function frqPool() { return Engine.frqPool({ units: cfg.units, style: cfg.style }) }
+    function frqCount() { return frqPool().length }
 
     form.appendChild(radio('Multiple-choice questions', 'nMcq', [[0, 'None'], [5, '5'], [10, '10'], [15, '15'], [20, '20'], [30, '30'], [40, '40']], 'The real exam allows 2 minutes per question.'))
 
@@ -409,10 +472,15 @@
     function refresh() {
       stLong.sync(); stShort.sync()
       timedRow.hidden = cfg.mode !== 'exam'
-      var tp = topicsOn(), mins = App.minutes(cfg.nMcq, cfg.long, cfg.short), ok = cfg.units.length > 0 && tp.length > 0 && (cfg.nMcq > 0 || cfg.long + cfg.short > 0)
+      // Count only what the engine can build from these choices (a trick-questions-only test on one topic runs out).
+      var tp = topicsOn(), nMc = tp.length ? Math.min(cfg.nMcq, Engine.mcqPool({ units: cfg.units, topics: tp, style: cfg.style })) : 0
+      var mins = App.minutes(nMc, cfg.long, cfg.short), ok = cfg.units.length > 0 && tp.length > 0 && (nMc > 0 || cfg.long + cfg.short > 0)
       go.disabled = !ok
+      if (stLong.hint) stLong.hint.textContent = 'About 25 minutes each.' + (cfg.style !== 'class' && Engine.apTypes(frqPool()).length === Engine.apTypes().length ? ' With four, you get one of each AP question type.' : '')
       summary.textContent = !cfg.units.length ? 'Choose at least one unit.' : !tp.length ? 'Choose at least one topic.' : !(cfg.nMcq || cfg.long + cfg.short) ? 'Add some questions.'
-        : App.describe(cfg.nMcq, cfg.long, cfg.short) + ' questions on ' + tp.length + ' topic' + (tp.length === 1 ? '' : 's') + ' · about ' + UI.fmtMins(mins) + (cfg.mode === 'exam' && cfg.timed ? ' on the clock' : ' at exam pace')
+        : !(nMc || cfg.long + cfg.short) ? 'No multiple-choice questions match these choices. Try more topics or another question style.'
+        : App.describe(nMc, cfg.long, cfg.short) + (nMc + cfg.long + cfg.short === 1 ? ' question on ' : ' questions on ') + tp.length + ' topic' + (tp.length === 1 ? '' : 's') + ' · about ' + UI.fmtMins(mins) + (cfg.mode === 'exam' && cfg.timed ? ' on the clock' : ' at exam pace')
+          + (nMc < cfg.nMcq ? (nMc ? '. Only ' + nMc + ' multiple-choice questions match these choices.' : '. No multiple-choice questions match these choices.') : '')
     }
     function start() {
       var tp = topicsOn()
@@ -455,7 +523,7 @@
     var st = S.state, B = S.B, page = h('div', { class: 'page fade-in' }), h1 = h('h1', { text: 'Results' })
     var any = st.history.length || Object.keys(st.seen).length
     page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Progress' }), h1,
-      h('p', { class: 'lede', text: st.history.length ? 'Every test and quiz you have finished, with a full review of each recent one, plus your weak areas across everything you have answered (adaptive practice included).'
+      h('p', { class: 'lede', text: st.history.length ? 'Every test and quiz you have finished, each with a full review, plus your weak areas across everything you have answered (adaptive practice included).'
         : any ? 'Your answers so far are counted below. Finish a test in the Multiple choice tab and it will show up here with a full review.' : 'Nothing here yet. Finish a test and it will show up with a full review.' })))
     if (any) {
       var an = Engine.analyze(st, null), rec = Engine.recommend(st, null)
@@ -476,7 +544,7 @@
         h('div', { class: 'grid grid-cards' }, rec.quizzes.map(function (q, i) { return App.quizCard(q, i === 0 && q.key === 'fix') }))))
     }
     if (st.history.length) {
-      page.appendChild(h('section', { class: 'section' }, h('div', { class: 'section-head' }, h('h2', { text: 'Finished tests' }), h('p', { text: 'Open Review for every question with its explanation. The 12 most recent tests keep their full review.' })), App.historyList(st.history.slice().reverse())))
+      page.appendChild(h('section', { class: 'section' }, h('div', { class: 'section-head' }, h('h2', { text: 'Finished tests' }), h('p', { text: 'Open Review on any test to see every question with its explanation.' })), App.historyList(st.history.slice().reverse())))
     }
     if (any) {
       page.appendChild(h('section', { class: 'section' }, h('div', { class: 'section-head' }, h('h2', { text: 'Start over' })),
@@ -515,6 +583,31 @@
   }
 
   // ---------- finishing ----------
+  // Every finished test keeps its full review in its own document, att-<id>. KEEP_MAX matches the 150 entries that
+  // Engine.record keeps in the history list. KEEP_CHARS keeps the attempts well inside the browser's storage when the
+  // database is not available: a stored 40-question final with free response is about 30 KB, a quick check about 7 KB.
+  var KEEP_MAX = 150, KEEP_CHARS = 3000000, SIZE_GUESS = 12000
+  /** Drops what only the test runner needs, so a stored attempt holds just what its review uses. */
+  function compactAttempt(s) {
+    ;['pos', 'fpos', 'elim', 'checked', 'scoreInit', 'items0', 'carried', 'frqEdited', 'over_mcq', 'over_frq'].forEach(function (k) { delete s[k] })
+    function round(map) { Object.keys(map || {}).forEach(function (k) { if (typeof map[k] === 'number') map[k] = Math.round(map[k] * 10) / 10 }) }
+    round(s.times); round(s.el)
+    return s
+  }
+  /** Stores a finished attempt. Older attempts are deleted only past the limits above, or once their history entry is gone. */
+  function keepAttempt(att) {
+    var st = S.state, size = st.attSize = (st.attSize && typeof st.attSize === 'object') ? st.attSize : {}, inHistory = {}, total = 0
+    size[att.id] = JSON.stringify(att).length
+    st.kept = st.kept.filter(function (id) { return id !== att.id })
+    st.kept.push(att.id)
+    st.history.forEach(function (e) { inHistory[e.id] = 1 })
+    function drop(id) { Store.save('att-' + id, null); delete size[id] }
+    st.kept = st.kept.filter(function (id) { if (inHistory[id]) return true; drop(id); return false })
+    st.kept.forEach(function (id) { total += size[id] || SIZE_GUESS })
+    while (st.kept.length > 1 && (st.kept.length > KEEP_MAX || total > KEEP_CHARS)) { var old = st.kept.shift(); total -= size[old] || SIZE_GUESS; drop(old) }
+    Object.keys(size).forEach(function (id) { if (st.kept.indexOf(id) < 0) delete size[id] })
+    Store.save('att-' + att.id, att)
+  }
   /** Scores the test in progress, folds it into the long-term record and opens the results. */
   App.finish = function () {
     var s = S.session
@@ -523,9 +616,9 @@
     s.finished = Date.now()
     var res = Engine.score(s)
     Engine.record(S.state, s, res, s.finished)
-    S.state.kept.push(s.id)
-    while (S.state.kept.length > 12) Store.save('att-' + S.state.kept.shift(), null)
-    Store.save('att-' + s.id, s)
+    noteFolded(s, res, {})
+    App.clearDrafts(s.frqs)
+    keepAttempt(compactAttempt(s))
     Store.save('session', null)
     Store.save('state', S.state)
     S.last = s
@@ -534,6 +627,57 @@
   }
   /** Saves a finished attempt again (free-response scores can be entered later from the results). */
   App.saveAttempt = function (s) { Store.save('att-' + s.id, s, 500); Store.save('state', S.state, 500) }
+
+  // Free-response points scored after the test replace what the same question added before. Engine.foldFrq adds each
+  // question once (session.frqFolded); session.frqFoldedPts remembers the points it added, so they can be taken out again.
+  function noteFolded(s, res, before) {
+    var kept = s.frqFoldedPts = s.frqFoldedPts || {}
+    s.frqs.forEach(function (id) {
+      if (!(s.frqFolded && s.frqFolded[id]) || before[id]) return
+      var parts = res.frq.per[id].parts, out = {}
+      Object.keys(parts).forEach(function (l) { out[l] = [parts[l].pts, parts[l].max, parts[l].topic] })
+      kept[id] = out
+    })
+  }
+  /** Takes one question's earlier free-response points back out of the topic record: the reverse of Engine.foldFrq. */
+  function unfold(st, parts) {
+    Object.keys(parts).forEach(function (l) {
+      var p = parts[l], ts = st.topics[p[2]]
+      if (!ts) return
+      ts.fa = Math.max(0, (ts.fa || 0) - p[1]); ts.fc = Math.max(0, (ts.fc || 0) - p[0])
+      var v = p[0] === p[1] ? 1 : p[0] > 0 ? 0.5 : 0, k = (ts.recent || []).lastIndexOf(v)
+      if (k >= 0) ts.recent.splice(k, 1)
+    })
+  }
+  function samePts(old, parts) {
+    var labels = Object.keys(parts)
+    return labels.length === Object.keys(old).length && labels.every(function (l) { return old[l] && old[l][0] === parts[l].pts && old[l][1] === parts[l].max })
+  }
+  /** Applies free-response scores entered or changed after the test: the long-term record and the history entry are
+      updated (a re-scored question replaces its earlier points, a question left out loses them) and the attempt is
+      saved. Returns the new score. */
+  App.rescoreAttempt = function (s) {
+    var st = S.state, res = Engine.score(s), old = s.frqFoldedPts || {}, before = {}
+    s.frqFolded = s.frqFolded || {}
+    s.frqs.forEach(function (id) {
+      var fr = res.frq.per[id]
+      if (s.frqFolded[id] && old[id] && !(fr.scored && samePts(old[id], fr.parts))) {
+        unfold(st, old[id]); delete s.frqFolded[id]; delete old[id]
+        var seen = st.frqSeen[id] // its "last score": cleared when it came from this attempt and the question is now left out
+        if (seen && !fr.scored && (seen.att === s.id || seen.att === undefined)) { delete seen.pts; delete seen.max; delete seen.att }
+      }
+      if (s.frqFolded[id]) before[id] = true
+    })
+    // Re-scoring an older attempt must not replace a "last score" that a later attempt set.
+    var order = {}, prior = {}
+    st.history.forEach(function (e, i) { order[e.id] = i })
+    s.frqs.forEach(function (id) { var x = st.frqSeen[id]; if (x && x.att && x.att !== s.id && x.max) prior[id] = { pts: x.pts, max: x.max, att: x.att } })
+    Engine.foldFrq(st, s, res)
+    Object.keys(prior).forEach(function (id) { var p = prior[id], x = st.frqSeen[id]; if (x && order[p.att] > order[s.id]) { x.pts = p.pts; x.max = p.max; x.att = p.att } })
+    noteFolded(s, res, before)
+    App.saveAttempt(s)
+    return res
+  }
 
   // ---------- theme ----------
   function initTheme() {
