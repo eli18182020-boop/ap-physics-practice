@@ -4,6 +4,7 @@
   'use strict'
   var B = null
   var DAY = 86400000
+  var ASK_DAYS = 21 // a topic someone asked about on the Ask tab counts as a focus for this many days
   var UNITS = [1, 2]
   var HIGH_YIELD = ['1.2', '1.3', '1.5', '2.2', '2.5', '2.7', '2.9']
   var SKILLS = { concept: 'Core ideas and definitions', graph: 'Reading and matching graphs', vector: 'Components and two-dimensional reasoning', forces: 'Identifying forces and their directions',
@@ -443,7 +444,9 @@
     var stats = topicStats(state), missedNow = {}
     if (res) Object.keys(res.byTopic).forEach(function (t) { var e = res.byTopic[t]; if (e.c < e.n) missedNow[t] = e.n - e.c })
     if (res) Object.keys(res.frq.per).forEach(function (id) { var fr = res.frq.per[id]; if (fr.scored) Object.keys(fr.parts).forEach(function (l) { var p = fr.parts[l]; if (p.pts < p.max) missedNow[p.topic] = (missedNow[p.topic] || 0) + 0.5 }) })
-    stats.forEach(function (s) { s.missedNow = missedNow[s.id] || 0; s.priority = need(s) + (s.missedNow ? 0.35 + 0.1 * Math.min(2, s.missedNow) : 0) + (HIGH_YIELD.indexOf(s.id) >= 0 ? 0.05 : 0) })
+    var today = Math.floor(Date.now() / DAY), asked = state.asked || {}
+    stats.forEach(function (s) { var q = asked[s.id]; s.asked = q && today - (q.last || 0) <= ASK_DAYS ? q.n || 1 : 0 })
+    stats.forEach(function (s) { s.missedNow = missedNow[s.id] || 0; s.priority = need(s) + (s.missedNow ? 0.35 + 0.1 * Math.min(2, s.missedNow) : 0) + (s.asked ? 0.15 : 0) + (HIGH_YIELD.indexOf(s.id) >= 0 ? 0.05 : 0) })
     var weak = stats.filter(function (s) { return s.missedNow > 0 || s.level === 'weak' || (s.level === 'shaky' && s.a > 0) }).sort(function (a, b) { return b.priority - a.priority })
     var units = B.units.map(function (u) {
       var list = stats.filter(function (s) { return s.unit === u.unit }), tried = list.filter(function (s) { return s.m !== null }), a = 0, c = 0
@@ -467,6 +470,13 @@
       return { focus: focus, branch: branch }
     }
     function frqTopicsOf(list) { return list.map(function (s) { return s.id }) }
+    // the topics of questions asked on the Ask tab in the last ASK_DAYS days
+    var askedTop = an.topics.filter(function (s) { return s.asked }).sort(function (a, b) { return b.asked - a.asked || need(b) - need(a) }).slice(0, 4)
+    if (askedTop.length) {
+      var fa = focusFor(askedTop, 3, 2)
+      out.push({ key: 'asked', title: 'Your questions quiz', detail: names(askedTop, 3), why: 'Checked questions on the topics you asked Claude about on the Ask a question tab, plus the topics they connect to.',
+        config: { kind: 'followup', title: 'Your questions quiz', focus: fa.focus, branch: fa.branch, long: 0, short: 0, mode: 'study', timed: false } })
+    }
     if (an.weak.length) {
       var top = an.weak.slice(0, 4), f = focusFor(top, 2, 3)
       out.push({ key: 'fix', title: 'Fix-it quiz', detail: names(top, 3), why: 'New questions on the ' + (top.length === 1 ? 'topic' : top.length + ' topics') + ' that cost you the most points, plus the topics they connect to.',

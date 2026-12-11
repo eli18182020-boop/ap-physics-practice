@@ -467,7 +467,11 @@ const STUDY=`
   }
 
   App.views.adaptive = function (el) {
-    var A = ad()
+    var A = ad(), pend = S().state.adScope
+    if (pend) { // asked for from another tab (practice on the topic of a question someone asked)
+      delete S().state.adScope
+      if (B().topic[pend] && !A.checked) { A.scope = pend; A.cur = null; A.end = false; A.free = false; A.wk = null }
+    }
     adSync(A); adSetList(A)
     if (!A.checked && !A.end && (!A.cur || !qOf(A.cur) || A.list.indexOf(qOf(A.cur).topic) < 0)) adAdvance()
     if (A.cur && (!A.perm || A.perm.length !== qOf(A.cur).choices.length)) A.perm = permFor(qOf(A.cur))

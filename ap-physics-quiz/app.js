@@ -22,7 +22,8 @@
   // ---------- saved progress ----------
   function normalizeState(st) {
     if (!st || typeof st !== 'object') st = Engine.emptyState()
-    ;['seen', 'frqSeen', 'topics', 'prefs', 'fbd', 'frqDrafts', 'padDrafts'].forEach(function (k) { if (!st[k] || typeof st[k] !== 'object') st[k] = {} })
+    ;['seen', 'frqSeen', 'topics', 'prefs', 'fbd', 'frqDrafts', 'padDrafts', 'asked'].forEach(function (k) { if (!st[k] || typeof st[k] !== 'object') st[k] = {} })
+    if (!Array.isArray(st.asks)) st.asks = []
     if (st.ad && typeof st.ad !== 'object') st.ad = null
     if (!Array.isArray(st.history)) st.history = []
     if (!Array.isArray(st.kept)) st.kept = []
@@ -52,6 +53,8 @@
     fold('seen', function (x) { return x.n || 0 })
     fold('frqSeen', function (x) { return x.n || 0 })
     fold('topics', function (x) { return (x.a || 0) + (x.fa || 0) })
+    fold('asked', function (x) { return x.n || 0 })
+    a.asks = byNewest(a.asks.concat(b.asks.filter(function (q) { return !a.asks.some(function (p) { return p.id === q.id }) })))
     b.kept.forEach(function (id) { if (a.kept.indexOf(id) < 0) a.kept.push(id) })
     Object.keys(b.fbd).forEach(function (k) { if (!a.fbd[k]) a.fbd[k] = b.fbd[k] })
     if (!a.ad && b.ad) a.ad = b.ad
@@ -62,6 +65,8 @@
   // Two devices open at once: a three-way merge against base, the version both last agreed on, keeps each change
   // made on either device since. Where both changed the same thing, this device's change wins.
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b) }
+  /** Questions asked on the Ask tab, newest first, the last 25. */
+  function byNewest(list) { return list.slice().sort(function (x, y) { return (y.at || 0) - (x.at || 0) }).slice(0, 25) }
   function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x) }
   function merge3(stored, local, base, depth) {
     if (same(local, base)) return stored
@@ -98,6 +103,7 @@
     if (out === s || out === l) out = Object.assign({}, out)
     out.history = mergeList(s.history, l.history, b.history, 'id').sort(function (x, y) { return x.at - y.at })
     out.kept = mergeList(s.kept, l.kept, b.kept)
+    out.asks = byNewest(mergeList(s.asks, l.asks, b.asks, 'id'))
     out.ad = merge3(s.ad, l.ad, b.ad, 0) // adaptive practice moves as a whole
     out.seq = Math.max(s.seq || 1, l.seq || 1)
     return normalizeState(out)

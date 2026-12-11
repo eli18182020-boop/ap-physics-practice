@@ -2,7 +2,7 @@
 
 A study site for an AP Physics 1 final on Units 1 (kinematics) and 2 (forces and translational dynamics). It is published as a private Claude artifact and kept here as source. `QUIZ_FORMAT.md` describes what the site must include; `examples/` holds the class quiz formats it copies.
 
-Tabs: Multiple choice (exam or study mode; full practice final, half-length exam, quick check, class-style test, build your own, follow-up quizzes), Adaptive practice, Free-body diagrams, Free response, Study guide, Results (past tests with full reviews).
+Tabs: Multiple choice (exam or study mode; full practice final, half-length exam, quick check, class-style test, build your own, follow-up quizzes), Adaptive practice, Free-body diagrams, Free response, Study guide, Ask a question (Claude explains a typed or photographed question step by step, then practice on its topic), Teacher format (photos of how a teacher writes questions, for the owner to approve), Results (past tests with full reviews).
 
 ## Files
 
@@ -22,6 +22,7 @@ Tabs: Multiple choice (exam or study mode; full practice final, half-length exam
 | `results.js` | the full review of one finished test |
 | `tabs.js` | Adaptive practice, Free-body diagrams, Free response gallery, Study guide |
 | `ai.js` | optional Claude help (needs the artifact's `sample` capability) |
+| `community.js` | the Ask a question and Teacher format tabs: questions and photos friends send to the owner (database paths `asks/`, `formats/`, `reviews/`; photos as artifact assets) |
 | `data/` | `topics.json`, `mcq.json`, `frq.json`, `sets.json`, `notes.json` |
 | `docs/` | scope (`TOPICS.md`) and writing guides for generators and review cards |
 | `tools/` | tests (below); `tools/legacy/` converted the earlier single-file page into `data/` once |
@@ -50,10 +51,20 @@ node tools/browser-test-flow.js      # a full class-style test in study mode, th
 node tools/browser-test-tabs.js      # adaptive practice, free-body checking, free response gallery, builder, results, phone width
 node tools/browser-test-no-write.js  # a visitor who may not save to the database: no warning, saved in their browser
 node tools/browser-test-two-devices.js # two devices open at once: neither overwrites the other, a test finished on one closes on the other
+node tools/browser-test-community.js # Ask a question and Teacher format as the owner, a friend who may save and a friend who may not
 ```
 
 Set `BASE` to test another address and `SHOTS` for the screenshot folder.
 
 ## Publish
 
-The site is the artifact "AP Physics 1 Units 1 and 2 exam prep". It needs these capabilities: `db` and `user` (saving progress per student), `sample` (Claude help) and `ui` with `claims: "all"`. Only the owner, Editors and Contributors inside the organization can save to the database; Viewers, Commenters and everyone from outside the organization save in their own browser (the page switches by itself, with no warning). Declare capabilities before publishing code that uses them, then publish every file above except `tools/`, `docs/`, the Markdown files and `examples/`, keeping their paths (`data/mcq.json` and so on).
+The site is the artifact "AP Physics 1 Units 1 and 2 exam prep". It needs these capabilities:
+
+- `db` (saving progress per student, and what friends send), with these rules so only the owner reads what friends send and each friend writes only their own:
+  `{"path":"asks","read":"owner","write":"owner"}`, `{"path":"asks/{self}","read":"interact","write":"interact"}`, the same two for `formats`, and `{"path":"reviews","read":"interact","write":"owner"}`
+- `user` with `scopes: ["profile"]` (names in the owner's lists; only ids are stored)
+- `sample` with `images: true` (Claude help, and reading photos on the Ask tab)
+- `assets` with `upload: "interact"` (photos from Contributors)
+- `ui` with `claims: "all"`
+
+Only the owner, Editors and Contributors inside the organization can save to the database; Viewers, Commenters and everyone from outside the organization save in their own browser (the page switches by itself, with no warning). The same limit applies to sending questions and photos to the owner: the page tells other visitors their questions stay private and that photos go to the owner directly. Declare capabilities before publishing code that uses them, then publish every file above except `tools/`, `docs/`, the Markdown files and `examples/`, keeping their paths (`data/mcq.json` and so on).

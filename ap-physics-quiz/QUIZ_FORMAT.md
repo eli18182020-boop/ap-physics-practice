@@ -15,7 +15,7 @@ The quizzes are for mastering course units ahead of a final exam. Every feature 
 
 ## Layout: one tab bar, test options inside the Multiple choice tab
 
-The tab bar is fixed: **Multiple choice, Adaptive practice, Free-body diagrams (or the subject's diagram tasks), Free response, Study guide, Results.** The user asked to keep this tab system and to choose from the full set of test options.
+The tab bar is fixed: **Multiple choice, Adaptive practice, Free-body diagrams (or the subject's diagram tasks), Free response, Study guide, Ask a question, Teacher format, Results.** The user asked to keep this tab system and to choose from the full set of test options, and added the two tabs for friends (items 10 and 11) as two separate tabs.
 
 1. **Multiple choice tab** (the home page):
    - a "Pick up where you left off" card for an unfinished test
@@ -52,6 +52,8 @@ The tab bar is fixed: **Multiple choice, Adaptive practice, Free-body diagrams (
    - every finished test, each with a **full review**: score and a rough AP score estimate, results by topic and skill, timing, every question with the student's answer and its explanation, free-response points by part, and the Remember lines from missed questions
    - the analysis updates after each test so the next quiz branches again
 9. **Claude help, when the page has it**: "Ask Claude" about a question, "Check my answers with Claude" for free response, and "Study plan from Claude" on a test review. These need the artifact's `sample` capability and stay hidden without it.
+10. **Ask a question** (for the owner and friends): type a question or add photos of it. Claude explains it step by step right away, labelled as not checked. Then a practice card offers checked questions on that topic: a short practice quiz, adaptive practice on the topic, and its review card. The topic also leads the student's next follow-up quizzes for three weeks. Each person's questions are kept in their own progress. The owner sees friends' questions, photos and Claude's answers in a list only they can see, when the platform lets that friend save (Contributors inside the owner's organization, or Editors). Other friends are told their questions stay private.
+11. **Teacher format** (photos for the owner to approve): friends who may save send photos of how their teacher writes questions, with the unit, the kind of paper, an optional topic and a note. The owner approves, rejects or deletes each one in a review queue only they see, and can add their own photos, which are approved straight away. Approving changes nothing by itself. Friends who cannot send are told to give the photos to the owner directly. Photos teach format only; their questions are never copied.
 
 ## Class quiz formats
 
@@ -65,6 +67,16 @@ Questions should also look like the student's class quizzes, because the class's
 - written questions with command words in bold (identify, solve, list assumptions, plot, sketch, draw and label, compose second-law equations for each dimension), a stated sign convention (sometimes down or left positive), and a last part asking how a change affects earlier answers
 
 Class-style questions carry `style: "class"` (multiple choice in `data/mcq.json`, written questions in `data/frq.json`). Keep adding to both when writing new material.
+
+### Teacher-format photos
+
+When the owner asks to "use the approved teacher-format photos" (or approves some by name):
+
+1. List them with the artifact's database tools: the index documents in `formats`, then `formats/<person>/items` (fields `at`, `unit`, `topic`, `kind`, `note`, `photos`). The owner's decision for an item is `reviews/<person>~<itemId>` with `status` `approved`, `rejected` or `used`. Use only `approved` items, unless the owner names others.
+2. Read each photo with the artifact asset tools (`photos` holds asset ids).
+3. Write down only the format: wording, number and kind of choices, the diagrams or graphs that come with questions, how written questions are laid out, the command words, units and significant figures, and how points are given. Add new formats to `examples/` and to "Class quiz formats" above.
+4. Write new class-style questions in that format, within the scope rules, never copying a question from the photos. Check them the same way as every other question (Content rules).
+5. Ask the owner before marking items `used`, and before deleting anything. On a public page the database tools cannot delete; the owner deletes on the page.
 
 ## Question data (`data/`)
 

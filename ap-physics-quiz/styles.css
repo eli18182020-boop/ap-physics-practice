@@ -586,7 +586,7 @@ svg.canvas { width: 100%; max-width: 300px; aspect-ratio: 1; border: 1px solid v
 .guide .trapbox b { color: var(--warn); }
 .eq { font-family: var(--font-read); font-style: italic; white-space: nowrap; }
 
-/* six tabs in the header */
+/* the tabs in the header */
 .top-nav { overflow-x: auto; scrollbar-width: none; }
 .top-nav::-webkit-scrollbar { display: none; }
 .top-nav a { white-space: nowrap; }
@@ -598,7 +598,7 @@ svg.canvas { width: 100%; max-width: 300px; aspect-ratio: 1; border: 1px solid v
   .cells-head { display: none; }
 }
 @media (max-width: 1040px) { .top-nav { order: 3; flex: 1 1 100%; } }
-/* phones: show all six tabs as a 3 x 2 grid instead of a row that hides half of them */
+/* phones: show every tab in a grid instead of a row that hides half of them */
 @media (max-width: 560px) {
   .top-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; overflow: visible; }
   .top-nav a { white-space: normal; text-align: center; padding: 6px 4px; font-size: .84rem; line-height: 1.2; display: flex; align-items: center; justify-content: center; min-height: 40px; }
@@ -606,3 +606,33 @@ svg.canvas { width: 100%; max-width: 300px; aspect-ratio: 1; border: 1px solid v
 h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 .frq-card .row { margin-top: auto; }
 .frq-card { display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- Ask a question and Teacher format ---------- */
+.stack-sm > * + * { margin-top: 8px; }
+.note-info { border-color: var(--accent); background: var(--accent-soft); }
+.note-good { border-color: var(--good); background: var(--good-soft); }
+.ph-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ph-row:empty { display: none; }
+.ph { position: relative; margin: 0; width: 92px; height: 92px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); padding: 0; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph-btn { cursor: zoom-in; }
+.ph-x { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .62); color: #fff; font-size: 1rem; line-height: 26px; padding: 0; }
+.ph-full { display: block; max-width: 100%; max-height: 75vh; margin: 0 auto; border-radius: 6px; }
+label.btn { cursor: pointer; }
+.ask-answer { white-space: pre-wrap; line-height: 1.6; overflow-wrap: anywhere; }
+.ask-item > summary { cursor: pointer; list-style-position: inside; }
+.ask-item[open] > summary { margin-bottom: 10px; }
+.ask-item > * + * { margin-top: 10px; }
+.ask-q { font-weight: 600; overflow-wrap: anywhere; }
+.ask-practice { border-color: var(--accent); }
+.fmt-card .row { flex-wrap: wrap; }
+.fmt-note { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface-2); border-radius: 8px; padding: 8px 12px; font-size: .93rem; }
+/* phones: eight tabs as a 4 x 2 grid */
+@media (max-width: 560px) {
+  .top-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .top-nav a { font-size: .78rem; padding: 6px 2px; }
+}
+.field { min-width: 0; }
+.field select { width: 100%; max-width: 100%; text-overflow: ellipsis; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+body[data-view="ask"] .page > * + *, body[data-view="format"] .page > * + * { margin-top: 16px; }
+body[data-view="ask"] .page > .section, body[data-view="format"] .page > .section { margin-top: 28px; }
