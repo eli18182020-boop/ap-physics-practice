@@ -837,5 +837,495 @@
    }
   ],
   "style": "class"
+ },
+ {
+  "id": "K3",
+  "kind": "long",
+  "type": "Class quiz style",
+  "points": 11,
+  "title": "A stagehand drags two crates",
+  "topics": [
+   "2.1",
+   "2.2",
+   "2.5",
+   "2.7"
+  ],
+  "unit": 2,
+  "intro": "<p>A stagehand drags two wooden crates in a line across a level stage floor, as shown below. Crate 1, at the back, has mass 2<i>m</i>, and crate 2, in front, has mass <i>m</i>. A light rope joins crate 1 to crate 2, and a second light rope joins crate 2 to a harness worn by the stagehand. Both ropes are horizontal, and the mass of the ropes is negligible compared with the mass of the crates. The tension in the rope between the crates is <i>T</i><sub>1</sub>, and the tension in the rope between crate 2 and the stagehand is <i>T</i><sub>2</sub>. The coefficient of kinetic friction between each crate and the floor is <i>μ</i><sub>k</sub>. The stagehand walks to the right, and the crates slide to the right and speed up together, with both ropes taut. Air resistance is negligible.</p>",
+  "figures": [
+   {
+    "type": "svg",
+    "svg": "<svg class=\"fig\" viewBox=\"0 0 340 140\" width=\"340\" height=\"140\" role=\"img\" aria-label=\"Side view of a level stage floor. From left to right: crate 1, the larger box, labelled 2m; a horizontal rope labelled T1; crate 2, the smaller box, labelled m; a second horizontal rope labelled T2; and the stagehand, who leans forward and walks to the right with the rope tied to a harness at the waist. An arrow above the crates points to the right and is labelled motion (speeding up).\"><line x1=\"10\" y1=\"118\" x2=\"330\" y2=\"118\" class=\"s-ink\" stroke-width=\"2\"/><line x1=\"22\" y1=\"118\" x2=\"14\" y2=\"127\" class=\"s-mute\"/><line x1=\"42\" y1=\"118\" x2=\"34\" y2=\"127\" class=\"s-mute\"/><line x1=\"62\" y1=\"118\" x2=\"54\" y2=\"127\" class=\"s-mute\"/><line x1=\"82\" y1=\"118\" x2=\"74\" y2=\"127\" class=\"s-mute\"/><line x1=\"102\" y1=\"118\" x2=\"94\" y2=\"127\" class=\"s-mute\"/><line x1=\"122\" y1=\"118\" x2=\"114\" y2=\"127\" class=\"s-mute\"/><line x1=\"142\" y1=\"118\" x2=\"134\" y2=\"127\" class=\"s-mute\"/><line x1=\"162\" y1=\"118\" x2=\"154\" y2=\"127\" class=\"s-mute\"/><line x1=\"182\" y1=\"118\" x2=\"174\" y2=\"127\" class=\"s-mute\"/><line x1=\"202\" y1=\"118\" x2=\"194\" y2=\"127\" class=\"s-mute\"/><line x1=\"222\" y1=\"118\" x2=\"214\" y2=\"127\" class=\"s-mute\"/><line x1=\"242\" y1=\"118\" x2=\"234\" y2=\"127\" class=\"s-mute\"/><line x1=\"262\" y1=\"118\" x2=\"254\" y2=\"127\" class=\"s-mute\"/><line x1=\"282\" y1=\"118\" x2=\"274\" y2=\"127\" class=\"s-mute\"/><line x1=\"302\" y1=\"118\" x2=\"294\" y2=\"127\" class=\"s-mute\"/><line x1=\"322\" y1=\"118\" x2=\"314\" y2=\"127\" class=\"s-mute\"/><rect x=\"28\" y=\"66\" width=\"76\" height=\"52\" class=\"fill-surf s-ink\" stroke-width=\"1.5\"/><text x=\"66\" y=\"88\" text-anchor=\"middle\">crate 1</text><text x=\"66\" y=\"106\" text-anchor=\"middle\">2<tspan font-style=\"italic\">m</tspan></text><line x1=\"104\" y1=\"100\" x2=\"156\" y2=\"100\" class=\"s-ink\" stroke-width=\"1.5\"/><text x=\"130\" y=\"94\" text-anchor=\"middle\" font-style=\"italic\">T<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">1</tspan></text><rect x=\"156\" y=\"82\" width=\"52\" height=\"36\" class=\"fill-surf s-ink\" stroke-width=\"1.5\"/><text x=\"182\" y=\"97\" text-anchor=\"middle\">crate 2</text><text x=\"182\" y=\"112\" text-anchor=\"middle\" font-style=\"italic\">m</text><line x1=\"208\" y1=\"92\" x2=\"263\" y2=\"92\" class=\"s-ink\" stroke-width=\"1.5\"/><text x=\"235\" y=\"86\" text-anchor=\"middle\" font-style=\"italic\">T<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">2</tspan></text><rect x=\"259\" y=\"88\" width=\"10\" height=\"8\" class=\"fill-soft s-ink\"/><line x1=\"264\" y1=\"94\" x2=\"249\" y2=\"118\" class=\"s-ink\" stroke-width=\"2\"/><line x1=\"264\" y1=\"94\" x2=\"283\" y2=\"118\" class=\"s-ink\" stroke-width=\"2\"/><line x1=\"264\" y1=\"92\" x2=\"281\" y2=\"63\" class=\"s-ink\" stroke-width=\"2\"/><circle cx=\"288\" cy=\"52\" r=\"8\" class=\"fill-surf s-ink\" stroke-width=\"2\"/><line x1=\"280\" y1=\"66\" x2=\"298\" y2=\"80\" class=\"s-ink\" stroke-width=\"2\"/><line x1=\"280\" y1=\"66\" x2=\"268\" y2=\"84\" class=\"s-ink\" stroke-width=\"2\"/><text x=\"300\" y=\"40\" text-anchor=\"middle\" class=\"t-sm\">stagehand</text><line x1=\"34\" y1=\"30\" x2=\"110\" y2=\"30\" class=\"s-mute\" stroke-width=\"2\"/><polygon points=\"118,30 110,26 110,34\" class=\"f-mute\"/><text x=\"124\" y=\"34\" class=\"t-sm\">motion (speeding up)</text></svg>",
+    "alt": "Side view of a level stage floor. From left to right: crate 1, the larger box, labelled 2m; a horizontal rope labelled T1; crate 2, the smaller box, labelled m; a second horizontal rope labelled T2; and the stagehand, who leans forward and walks to the right with the rope tied to a harness at the waist. An arrow above the crates points to the right and is labelled motion (speeding up)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 3,
+    "topic": "2.2",
+    "prompt": "<p><b>Draw</b> a free-body diagram for each crate on its square grid below. Start every force arrow at the dot where the heavier center lines cross, and label each force. Use the grid squares to make the relative lengths reasonable: larger forces get longer arrows, forces of equal size get equal lengths, and both grids use the same scale, so equal forces on different crates are drawn the same length. Draw forces, not components.</p>",
+    "pads": [
+     {
+      "id": "K3-a1",
+      "kind": "grid",
+      "cap": "Crate 1"
+     },
+     {
+      "id": "K3-a2",
+      "kind": "grid",
+      "cap": "Crate 2"
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Crate 1 shows exactly four forces: <i>F</i><sub>g</sub> (Earth) straight down, <i>F</i><sub>N</sub> (floor) straight up with the same length, the tension <i>T</i><sub>1</sub> to the right, and kinetic friction <i>f</i><sub>k</sub> (floor) to the left, with <i>T</i><sub>1</sub> longer than <i>f</i><sub>k</sub> because crate 1 speeds up."
+     },
+     {
+      "pts": 1,
+      "criterion": "Crate 2 shows exactly five forces: <i>F</i><sub>g</sub> down and <i>F</i><sub>N</sub> up with equal lengths, <i>T</i><sub>2</sub> to the right, and both <i>T</i><sub>1</sub> (from the rope between the crates) and <i>f</i><sub>k</sub> to the left, with <i>T</i><sub>2</sub> longer than <i>T</i><sub>1</sub> and <i>f</i><sub>k</sub> added together, because crate 2 also speeds up to the right."
+     },
+     {
+      "pts": 1,
+      "criterion": "The two diagrams agree: <i>T</i><sub>1</sub> has the same length on both crates, and crate 1’s <i>F</i><sub>g</sub>, <i>F</i><sub>N</sub> and <i>f</i><sub>k</sub> are each about twice as long as crate 2’s. There are no extra forces such as a “force of motion”, a net force, or a pull from the stagehand acting directly on crate 1. Any lengths that show the relations in these three points earn credit; how the tensions and friction compare with the weights is not graded, because <i>μ</i><sub>k</sub> and <i>a</i> are not given."
+     }
+    ],
+    "model": "<p>Crate 1 (mass 2<i>m</i>): the gravitational force <i>F</i><sub>g</sub> = 2<i>m</i><i>g</i> from Earth, straight down; the normal force <i>F</i><sub>N</sub> = 2<i>m</i><i>g</i> from the floor, straight up and equal in length; the tension <i>T</i><sub>1</sub> from the rope between the crates, to the right; and kinetic friction <i>f</i><sub>k</sub> = 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> from the floor, to the left. <i>T</i><sub>1</sub> is longer than <i>f</i><sub>k</sub>, because the net force on crate 1 must point right for it to speed up to the right.</p><p>Crate 2 (mass <i>m</i>): <i>F</i><sub>g</sub> = <i>m</i><i>g</i> down and <i>F</i><sub>N</sub> = <i>m</i><i>g</i> up, equal, each half as long as on crate 1; the tension <i>T</i><sub>2</sub> from the stagehand’s rope, to the right; the tension <i>T</i><sub>1</sub> from the rope between the crates, to the left (the same length as on crate 1, since a light rope pulls with the same tension at both ends); and kinetic friction <i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>m</i><i>g</i>, to the left, half of crate 1’s friction. <i>T</i><sub>2</sub> is longer than <i>T</i><sub>1</sub> and <i>f</i><sub>k</sub> together, because crate 2 also speeds up to the right. The diagrams shown are drawn for <i>μ</i><sub>k</sub> = 0.5 and <i>a</i> = 0.1<i>g</i>; only the relationships described here are required.</p>",
+    "modelFigures": [
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 210 210\" width=\"210\" height=\"210\" role=\"img\" aria-label=\"Model free-body diagram for crate 1 (mass 2m): four arrows from a dot. Fg (gravitational force from Earth) points straight down and FN (normal force from the floor) points straight up; they are equal and are the longest arrows, 2 units each. T1 (tension from the rope between the crates) points right, 1.2 units long. fk (kinetic friction from the floor) points left, 1.0 unit long, a little shorter than T1.\"><line x1=\"105.0\" y1=\"105.0\" x2=\"105.0\" y2=\"177.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"105.0,185.0 101.0,177.0 109.0,177.0\" class=\"f-acc\"/><text x=\"105.0\" y=\"202.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><line x1=\"105.0\" y1=\"105.0\" x2=\"105.0\" y2=\"33.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"105.0,25.0 109.0,33.0 101.0,33.0\" class=\"f-acc\"/><text x=\"105.0\" y=\"16.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N</tspan></text><line x1=\"105.0\" y1=\"105.0\" x2=\"145.0\" y2=\"105.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"153.0,105.0 145.0,109.0 145.0,101.0\" class=\"f-acc\"/><text x=\"164.0\" y=\"109.0\" text-anchor=\"start\" font-style=\"italic\" font-size=\"13\">T<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">1</tspan></text><line x1=\"105.0\" y1=\"105.0\" x2=\"73.0\" y2=\"105.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"65.0,105.0 73.0,101.0 73.0,109.0\" class=\"f-acc\"/><text x=\"54.0\" y=\"109.0\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">f<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">k</tspan></text><circle cx=\"105\" cy=\"105\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Model free-body diagram for crate 1 (mass 2m): four arrows from a dot. Fg (gravitational force from Earth) points straight down and FN (normal force from the floor) points straight up; they are equal and are the longest arrows, 2 units each. T1 (tension from the rope between the crates) points right, 1.2 units long. fk (kinetic friction from the floor) points left, 1.0 unit long, a little shorter than T1.",
+      "caption": "Crate 1"
+     },
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 210 210\" width=\"210\" height=\"210\" role=\"img\" aria-label=\"Model free-body diagram for crate 2 (mass m), drawn to the same scale as crate 1: Fg points straight down and FN points straight up, equal, 1 unit each (half as long as on crate 1). T2 (tension from the stagehand’s rope) points right, 1.8 units long, the longest arrow. Two arrows point left: T1 (tension from the rope between the crates), 1.2 units long, the same length as T1 on crate 1, and fk (kinetic friction from the floor), 0.5 unit long, half of crate 1’s friction; fk is drawn just below T1 so both can be seen.\"><line x1=\"105.0\" y1=\"105.0\" x2=\"105.0\" y2=\"137.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"105.0,145.0 101.0,137.0 109.0,137.0\" class=\"f-acc\"/><text x=\"105.0\" y=\"162.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><line x1=\"105.0\" y1=\"105.0\" x2=\"105.0\" y2=\"73.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"105.0,65.0 109.0,73.0 101.0,73.0\" class=\"f-acc\"/><text x=\"105.0\" y=\"56.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N</tspan></text><line x1=\"105.0\" y1=\"105.0\" x2=\"169.0\" y2=\"105.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"177.0,105.0 169.0,109.0 169.0,101.0\" class=\"f-acc\"/><text x=\"188.0\" y=\"109.0\" text-anchor=\"start\" font-style=\"italic\" font-size=\"13\">T<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">2</tspan></text><line x1=\"105.0\" y1=\"105.0\" x2=\"65.0\" y2=\"105.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"57.0,105.0 65.0,101.0 65.0,109.0\" class=\"f-acc\"/><text x=\"46.0\" y=\"109.0\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">T<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">1</tspan></text><g transform=\"translate(0,14)\"><line x1=\"105.0\" y1=\"105.0\" x2=\"89.0\" y2=\"105.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"81.0,105.0 89.0,101.0 89.0,109.0\" class=\"f-acc\"/><text x=\"70.0\" y=\"109.0\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">f<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">k</tspan></text></g><circle cx=\"105\" cy=\"105\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Model free-body diagram for crate 2 (mass m), drawn to the same scale as crate 1: Fg points straight down and FN points straight up, equal, 1 unit each (half as long as on crate 1). T2 (tension from the stagehand’s rope) points right, 1.8 units long, the longest arrow. Two arrows point left: T1 (tension from the rope between the crates), 1.2 units long, the same length as T1 on crate 1, and fk (kinetic friction from the floor), 0.5 unit long, half of crate 1’s friction; fk is drawn just below T1 so both can be seen.",
+      "caption": "Crate 2"
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "points": 2,
+    "topic": "2.5",
+    "prompt": "<p>The tension <i>T</i><sub>2</sub> is known. <b>Derive</b> an expression for the magnitude of the acceleration of the crates in terms of <i>T</i><sub>2</sub>, <i>m</i>, <i>μ</i><sub>k</sub> and physical constants. Begin by stating the system you choose and writing Newton’s second law for it.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States a system and writes Newton’s second law with only the external forces on it, using <i>F</i><sub>N</sub> = <i>F</i><sub>g</sub> for each crate on the level floor; for both crates together: <i>T</i><sub>2</sub> − <i>μ</i><sub>k</sub>(2<i>m</i>)<i>g</i> − <i>μ</i><sub>k</sub><i>m</i><i>g</i> = (3<i>m</i>)<i>a</i>. Separate equations for each crate that are then added also earn this point."
+     },
+     {
+      "pts": 1,
+      "criterion": "Solves correctly: <i>a</i> = (<i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i>)/(3<i>m</i>), which is the same as <i>a</i> = <i>T</i><sub>2</sub>/(3<i>m</i>) − <i>μ</i><sub>k</sub><i>g</i>."
+     }
+    ],
+    "model": "<p>System: crate 1, crate 2 and the rope between them. Vertically, neither crate accelerates, so the normal forces equal the weights: <i>F</i><sub>N</sub> = 2<i>m</i><i>g</i> on crate 1 and <i>m</i><i>g</i> on crate 2. The friction forces are therefore 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> and <i>μ</i><sub>k</sub><i>m</i><i>g</i>, both to the left. Taking right as positive, the external horizontal forces on the system are <i>T</i><sub>2</sub> and the two friction forces:</p><p>Σ<i>F</i><sub>x</sub> = <i>T</i><sub>2</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> − <i>μ</i><sub>k</sub><i>m</i><i>g</i> = (3<i>m</i>)<i>a</i></p><p><i>a</i> = (<i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i>)/(3<i>m</i>) = <i>T</i><sub>2</sub>/(3<i>m</i>) − <i>μ</i><sub>k</sub><i>g</i>.</p><p>Check with single crates: crate 1 gives <i>T</i><sub>1</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> = 2<i>m</i><i>a</i> and crate 2 gives <i>T</i><sub>2</sub> − <i>T</i><sub>1</sub> − <i>μ</i><sub>k</sub><i>m</i><i>g</i> = <i>m</i><i>a</i>. Adding them cancels <i>T</i><sub>1</sub> and gives the same result.</p>"
+   },
+   {
+    "label": "(c)",
+    "points": 1,
+    "topic": "2.1",
+    "prompt": "<p>A student claims: “If I choose crate 1 and crate 2 together as my system, the net force on the system is <i>T</i><sub>1</sub> + <i>T</i><sub>2</sub> minus the two friction forces, because the rope between the crates really does pull crate 1 forward.” <b>Indicate</b> whether you agree or disagree with the student’s claim by choosing Agree or Disagree below.</p>",
+    "form": {
+     "kind": "pick",
+     "options": [
+      "Agree",
+      "Disagree"
+     ]
+    },
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Selects Disagree."
+     }
+    ],
+    "model": "<p>Disagree. <i>T</i><sub>1</sub> is an internal force for the two-crate system, so it does not belong in that system’s net force (see part (d)).</p>"
+   },
+   {
+    "label": "(d)",
+    "points": 2,
+    "topic": "2.1",
+    "prompt": "<p><b>Justify</b> your selection in item (c).</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States that the rope between the crates pulls crate 1 forward with <i>T</i><sub>1</sub> and also pulls crate 2 backward with the same magnitude <i>T</i><sub>1</sub> (a light rope pulls with the same tension at both ends), so when both crates are in the system these two pulls are internal and add to zero."
+     },
+     {
+      "pts": 1,
+      "criterion": "States that only external forces appear in Newton’s second law for the system, so the net force is <i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i> (<i>T</i><sub>2</sub> minus the two friction forces), not <i>T</i><sub>1</sub> + <i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i>. Showing that adding the two single-crate equations cancels <i>T</i><sub>1</sub> also earns this point."
+     }
+    ],
+    "model": "<p>The rope between the crates does pull crate 1 forward with a force <i>T</i><sub>1</sub>, but it also pulls crate 2 backward with a force of the same size, because a light rope has the same tension at both ends. When both crates are in the system, both of these pulls act inside the system: they are internal forces and add to zero. Only external forces change the motion of a system, so Σ<i>F</i><sub>x</sub> = <i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i> = (3<i>m</i>)<i>a</i>. Adding the separate equations for the two crates shows the same thing: +<i>T</i><sub>1</sub> on crate 1 and −<i>T</i><sub>1</sub> on crate 2 cancel. Counting <i>T</i><sub>1</sub> once, as the student does, would give <i>a</i> = (<i>T</i><sub>1</sub> + <i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i>)/(3<i>m</i>), which is too large.</p>"
+   },
+   {
+    "label": "(e)",
+    "points": 1,
+    "topic": "2.5",
+    "prompt": "<p><b>Rank</b> the following magnitudes while the crates speed up:</p><p>A. The tension <i>T</i><sub>2</sub> in the rope between crate 2 and the stagehand<br>B. The tension <i>T</i><sub>1</sub> in the rope between the crates<br>C. The kinetic friction force exerted by the floor on crate 1</p><p>Write the letters in the ranking table from greatest to least, putting equal quantities in the same box (for example A = C), <b>or</b> choose one of the three boxes after “Or”.</p>",
+    "form": {
+     "kind": "rank",
+     "items": [
+      "A",
+      "B",
+      "C"
+     ],
+     "alts": [
+      "All equal",
+      "All zero",
+      "Cannot be determined"
+     ]
+    },
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Ranks A &gt; B &gt; C: <i>T</i><sub>2</sub> &gt; <i>T</i><sub>1</sub> &gt; the friction force on crate 1."
+     }
+    ],
+    "model": "<p>A &gt; B &gt; C, that is, <i>T</i><sub>2</sub> &gt; <i>T</i><sub>1</sub> &gt; 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> (see part (f)).</p>"
+   },
+   {
+    "label": "(f)",
+    "points": 2,
+    "topic": "2.5",
+    "prompt": "<p><b>Justify</b> your ranking in item (e).</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "<i>T</i><sub>2</sub> &gt; <i>T</i><sub>1</sub>: <i>T</i><sub>2</sub> accelerates both crates (3<i>m</i>) while <i>T</i><sub>1</sub> accelerates only crate 1 (2<i>m</i>), so <i>T</i><sub>1</sub> = 2<i>T</i><sub>2</sub>/3 (equivalently <i>T</i><sub>2</sub> = 1.5<i>T</i><sub>1</sub>); or, crate 2 speeds up to the right, so <i>T</i><sub>2</sub> − <i>T</i><sub>1</sub> − <i>μ</i><sub>k</sub><i>m</i><i>g</i> = <i>m</i><i>a</i> &gt; 0 and <i>T</i><sub>2</sub> is larger than <i>T</i><sub>1</sub> + <i>μ</i><sub>k</sub><i>m</i><i>g</i>. Either route earns this point."
+     },
+     {
+      "pts": 1,
+      "criterion": "<i>T</i><sub>1</sub> &gt; friction on crate 1: crate 1 speeds up, so the net force on it, <i>T</i><sub>1</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> = 2<i>m</i><i>a</i>, is positive."
+     }
+    ],
+    "model": "<p>Crate 1 alone: <i>T</i><sub>1</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> = 2<i>m</i><i>a</i>. Because crate 1 speeds up, <i>a</i> &gt; 0, so <i>T</i><sub>1</sub> is larger than the friction force 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> on crate 1. Substituting <i>a</i> from part (b): <i>T</i><sub>1</sub> = 2<i>m</i>(<i>a</i> + <i>μ</i><sub>k</sub><i>g</i>) = 2<i>m</i> × <i>T</i><sub>2</sub>/(3<i>m</i>) = 2<i>T</i><sub>2</sub>/3, so <i>T</i><sub>1</sub> is smaller than <i>T</i><sub>2</sub>. This makes sense: <i>T</i><sub>2</sub> must accelerate both crates and overcome friction on both, while <i>T</i><sub>1</sub> only has to do this for crate 1. So <i>T</i><sub>2</sub> &gt; <i>T</i><sub>1</sub> &gt; 2<i>μ</i><sub>k</sub><i>m</i><i>g</i>. None of the three is zero, and the ranking does not depend on the values of <i>T</i><sub>2</sub>, <i>m</i> or <i>μ</i><sub>k</sub>, as long as the crates speed up.</p>"
+   }
+  ],
+  "style": "class"
+ },
+ {
+  "id": "K4",
+  "kind": "long",
+  "type": "Class quiz style",
+  "points": 8,
+  "title": "Three satellites around Earth",
+  "topics": [
+   "2.6",
+   "2.9"
+  ],
+  "unit": 2,
+  "intro": "<p>Satellite A, an Earth-imaging satellite of mass 1500 kg, moves in a circular orbit around Earth at a constant speed of 7.44 km/s. The radius of its orbit, measured from Earth’s center, is <i>r</i> = 7.20 × 10<sup>6</sup> m, about 830 km above Earth’s surface. Earth’s mass is <i>M</i><sub>E</sub> = 5.97 × 10<sup>24</sup> kg, and the universal gravitational constant is <i>G</i> = 6.67 × 10<sup>−11</sup> N·m²/kg². Ignore air resistance and the pull of the Moon and the Sun. The figure, which is not to scale, also shows satellites B and C, which are described in part (b).</p>",
+  "figures": [
+   {
+    "type": "svg",
+    "svg": "<svg class=\"fig\" viewBox=\"0 0 330 240\" width=\"330\" height=\"240\" role=\"img\" aria-label=\"Not to scale. Earth is a circle at the center. A smaller dashed circle of radius r around Earth’s center is the orbit of satellites A and B: A is on the right side of it and B on the left side. A larger dashed circle of radius 2r is the orbit of satellite C, which is shown at the upper right. A line from Earth’s center to A is labelled r, and a line from Earth’s center to C is labelled 2r. An arrow at A points up, along the orbit, and is labelled v. A key lists the masses: A 1500 kg, B 6.0 kg, C 6000 kg.\"><circle cx=\"130\" cy=\"120\" r=\"110\" class=\"fill-none s-mute\" stroke-dasharray=\"4 4\"/><circle cx=\"130\" cy=\"120\" r=\"55\" class=\"fill-none s-mute\" stroke-dasharray=\"4 4\"/><circle cx=\"130\" cy=\"120\" r=\"27\" class=\"fill-soft s-ink\" stroke-width=\"1.5\"/><text x=\"130\" y=\"124\" text-anchor=\"middle\" class=\"t-sm\">Earth</text><line x1=\"157\" y1=\"120\" x2=\"181\" y2=\"120\" class=\"s-mute\"/><text x=\"169\" y=\"115\" text-anchor=\"middle\" font-style=\"italic\">r</text><line x1=\"147.4\" y1=\"99.3\" x2=\"196.8\" y2=\"40.3\" class=\"s-mute\"/><text x=\"168.1\" y=\"56.2\" text-anchor=\"middle\">2<tspan font-style=\"italic\">r</tspan></text><circle cx=\"185\" cy=\"120\" r=\"4.5\" class=\"f-ink\"/><text x=\"192\" y=\"136\" font-weight=\"bold\">A</text><line x1=\"185\" y1=\"113\" x2=\"185\" y2=\"86\" class=\"s-acc\" stroke-width=\"2\"/><polygon points=\"185,78 181,86 189,86\" class=\"f-acc\"/><text x=\"192\" y=\"90\" font-style=\"italic\">v</text><circle cx=\"75\" cy=\"120\" r=\"3\" class=\"f-ink\"/><text x=\"68\" y=\"124\" text-anchor=\"end\" font-weight=\"bold\">B</text><circle cx=\"200.7\" cy=\"35.7\" r=\"6\" class=\"f-ink\"/><text x=\"210.7\" y=\"31.700000000000003\" font-weight=\"bold\">C</text><text x=\"252\" y=\"172\" class=\"t-sm\">A: 1500 kg</text><text x=\"252\" y=\"187\" class=\"t-sm\">B: 6.0 kg</text><text x=\"252\" y=\"202\" class=\"t-sm\">C: 6000 kg</text><text x=\"252\" y=\"222\" class=\"t-sm\">not to scale</text></svg>",
+    "alt": "Not to scale. Earth is a circle at the center. A smaller dashed circle of radius r around Earth’s center is the orbit of satellites A and B: A is on the right side of it and B on the left side. A larger dashed circle of radius 2r is the orbit of satellite C, which is shown at the upper right. A line from Earth’s center to A is labelled r, and a line from Earth’s center to C is labelled 2r. An arrow at A points up, along the orbit, and is labelled v. A key lists the masses: A 1500 kg, B 6.0 kg, C 6000 kg."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 1,
+    "topic": "2.9",
+    "prompt": "<p>Assume satellite A moves at constant speed on a circular path of radius <i>r</i>. <b>Indicate</b> the force(s) necessary for satellite A to maintain its circular orbital path. Tick every force that is needed, and only those.</p>",
+    "form": {
+     "kind": "check",
+     "options": [
+      "Friction",
+      "Normal",
+      "Tension",
+      "Gravity",
+      "Centripetal force"
+     ]
+    },
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Ticks Gravity only. No point if Centripetal force or any contact force (friction, normal, tension) is also ticked: “centripetal force” is not a separate force but the name for the net inward force, which here is gravity."
+     }
+    ],
+    "model": "<p>Gravity only. Earth’s gravitational pull is the only force on the satellite, and it always points toward Earth’s center, so it alone supplies the center-directed net force that keeps the satellite on its circle. Nothing touches the satellite, so there is no friction, normal force or tension, and “centripetal force” is not an extra force: it is the role that gravity plays here.</p>"
+   },
+   {
+    "label": "(b)",
+    "points": 1,
+    "topic": "2.6",
+    "prompt": "<p>Two more satellites are later placed in circular orbits around Earth. Satellite B is a 6.0 kg cubesat in an orbit of the same radius <i>r</i> as satellite A. Satellite C is a 6000 kg communications satellite in an orbit of radius 2<i>r</i>. <b>Rank</b> the magnitude of the gravitational force exerted by Earth on each of the following:</p><p>A. Satellite A (1500 kg, orbit radius <i>r</i>)<br>B. Satellite B (6.0 kg, orbit radius <i>r</i>)<br>C. Satellite C (6000 kg, orbit radius 2<i>r</i>)</p><p>Write the letters in the ranking table from greatest to least, putting equal quantities in the same box (for example A = C), <b>or</b> choose one of the three boxes after “Or”.</p>",
+    "form": {
+     "kind": "rank",
+     "items": [
+      "A",
+      "B",
+      "C"
+     ],
+     "alts": [
+      "All equal",
+      "All zero",
+      "Cannot be determined"
+     ]
+    },
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Ranks A = C &gt; B."
+     }
+    ],
+    "model": "<p>A = C &gt; B (see part (c)).</p>"
+   },
+   {
+    "label": "(c)",
+    "points": 2,
+    "topic": "2.6",
+    "prompt": "<p><b>Justify</b> your ranking in item (b).</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Uses <i>F</i><sub>g</sub> = <i>G</i><i>M</i><sub>E</sub><i>m</i>/<i>r</i><sup>2</sup>, so the force is proportional to the satellite’s mass and inversely proportional to the square of its distance from Earth’s center."
+     },
+     {
+      "pts": 1,
+      "criterion": "Applies it to the satellites: C has 4 times A’s mass at 2 times A’s radius, so its force is 4/2<sup>2</sup> = 1 times A’s (equal, about 1.15 × 10<sup>4</sup> N); B is at the same radius as A with a mass 250 times smaller, so its force is 250 times smaller (about 46 N). Numerical values are not required if the ratios are shown."
+     }
+    ],
+    "model": "<p>Newton’s law of gravitation gives <i>F</i><sub>g</sub> = <i>G</i><i>M</i><sub>E</sub><i>m</i>/<i>r</i><sup>2</sup>, so the force grows in proportion to the satellite’s mass and falls with the square of its distance from Earth’s center. A and B are at the same radius, so their forces are in the ratio of their masses: 1500 kg to 6.0 kg, so the force on B is 250 times smaller than on A. C has 6000/1500 = 4 times A’s mass, but it is 2 times as far from Earth’s center, which divides the force by 2<sup>2</sup> = 4. The two effects cancel, so the force on C equals the force on A. Numerically, <i>F</i><sub>A</sub> = (6.67 × 10<sup>−11</sup>)(5.97 × 10<sup>24</sup>)(1500)/(7.20 × 10<sup>6</sup>)<sup>2</sup> ≈ 1.15 × 10<sup>4</sup> N = <i>F</i><sub>C</sub>, and <i>F</i><sub>B</sub> ≈ 46.1 N.</p>"
+   },
+   {
+    "label": "(d)",
+    "points": 2,
+    "topic": "2.9",
+    "prompt": "<p><b>Derive</b> an expression for the orbital speed <i>v</i> of a satellite of mass <i>m</i> in a circular orbit of radius <i>R</i> around Earth, in terms of <i>M</i><sub>E</sub>, <i>R</i> and physical constants. Begin with Newton’s second law.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Writes Newton’s second law with gravity as the net force and the centripetal acceleration <i>v</i><sup>2</sup>/<i>R</i>: <i>G</i><i>M</i><sub>E</sub><i>m</i>/<i>R</i><sup>2</sup> = <i>m</i><i>v</i><sup>2</sup>/<i>R</i>."
+     },
+     {
+      "pts": 1,
+      "criterion": "Cancels <i>m</i> and solves: <i>v</i> = √(<i>G</i><i>M</i><sub>E</sub>/<i>R</i>), with no satellite mass in the result."
+     }
+    ],
+    "model": "<p>Gravity is the only force on the satellite and points toward Earth’s center, so it is the net force, and the acceleration is the centripetal acceleration <i>v</i><sup>2</sup>/<i>R</i>:</p><p>Σ<i>F</i> = <i>m</i><i>a</i> → <i>G</i><i>M</i><sub>E</sub><i>m</i>/<i>R</i><sup>2</sup> = <i>m</i><i>v</i><sup>2</sup>/<i>R</i></p><p>The satellite’s mass <i>m</i> cancels, leaving <i>v</i><sup>2</sup> = <i>G</i><i>M</i><sub>E</sub>/<i>R</i>, so <i>v</i> = √(<i>G</i><i>M</i><sub>E</sub>/<i>R</i>). The speed depends only on Earth’s mass and the orbit radius. Check with satellite A: √((6.67 × 10<sup>−11</sup>)(5.97 × 10<sup>24</sup>)/(7.20 × 10<sup>6</sup>)) ≈ 7.44 × 10<sup>3</sup> m/s, the stated speed.</p>"
+   },
+   {
+    "label": "(e)",
+    "points": 2,
+    "topic": "2.9",
+    "prompt": "<p><b>Calculate</b> the orbital speeds of satellite B and satellite C.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "<i>v</i><sub>B</sub> = 7.44 km/s, the same as A. Either calculated with <i>v</i> = √(<i>G</i><i>M</i><sub>E</sub>/<i>r</i>) or reasoned from part (d): B is at the same radius as A, and the orbital speed does not depend on the satellite’s mass."
+     },
+     {
+      "pts": 1,
+      "criterion": "<i>v</i><sub>C</sub> = √(<i>G</i><i>M</i><sub>E</sub>/(2<i>r</i>)) = (7.44 km/s)/√2 ≈ 5.26 km/s (5.26 × 10<sup>3</sup> m/s), by direct calculation or by dividing A’s speed by √2; answers from 5.2 to 5.3 km/s earn the point."
+     }
+    ],
+    "model": "<p>Satellite B: <i>v</i> = √(<i>G</i><i>M</i><sub>E</sub>/<i>r</i>) has no satellite mass in it, and B’s radius is <i>r</i>, so <i>v</i><sub>B</sub> = 7.44 km/s, the same as A. Satellite C: <i>v</i><sub>C</sub> = √(<i>G</i><i>M</i><sub>E</sub>/(2<i>r</i>)) = √((6.67 × 10<sup>−11</sup>)(5.97 × 10<sup>24</sup>)/(1.44 × 10<sup>7</sup>)) ≈ 5.26 × 10<sup>3</sup> m/s = 5.26 km/s. This is (7.44 km/s)/√2, since doubling the radius divides the speed by √2. A and C feel the same gravitational force, but C’s mass is 4 times as large, so its centripetal acceleration <i>G</i><i>M</i><sub>E</sub>/(2<i>r</i>)<sup>2</sup> is 4 times smaller, and on a circle twice as large that requires a smaller speed.</p>"
+   }
+  ],
+  "style": "class"
+ },
+ {
+  "id": "K5",
+  "kind": "long",
+  "type": "Class quiz style",
+  "points": 10,
+  "title": "A bag of flour on a spring in an elevator",
+  "topics": [
+   "2.2",
+   "2.4",
+   "2.5",
+   "2.8"
+  ],
+  "unit": 2,
+  "intro": "<p>A student hangs a 1.50 kg bag of flour from a light spring with spring constant 300 N/m, and hooks the top of the spring to the ceiling of an elevator. The elevator then carries the student from the top floor down to the lobby in the three phases listed in the table below. During each phase the bag hangs at rest relative to the elevator, so the stretch of the spring stays constant during that phase. Use <i>g</i> = 9.8 m/s².</p>",
+  "figures": [
+   {
+    "type": "svg",
+    "svg": "<svg class=\"fig\" viewBox=\"0 0 260 220\" width=\"260\" height=\"220\" role=\"img\" aria-label=\"An elevator car hangs from its cable. Inside, a light spring hangs from a hook in the middle of the ceiling, labelled k = 300 N/m, and a 1.50 kg bag of flour hangs at rest from the bottom of the spring, well above the floor. Outside the car, an arrow labelled v points straight down: the elevator moves downward during all three phases.\"><line x1=\"110\" y1=\"0\" x2=\"110\" y2=\"18\" class=\"s-ink\" stroke-width=\"2\"/><rect x=\"30\" y=\"18\" width=\"160\" height=\"190\" class=\"fill-none s-ink\" stroke-width=\"2\"/><line x1=\"30\" y1=\"200\" x2=\"190\" y2=\"200\" class=\"s-mute\"/><path d=\"M110,18 L110,28 L119,33 L101,43 L119,53 L101,63 L119,73 L101,83 L119,93 L110,98 L110,104\" class=\"fill-none s-ink\" stroke-width=\"1.5\"/><text x=\"126\" y=\"58\" class=\"t-sm\"><tspan font-style=\"italic\">k</tspan> = 300 N/m</text><path d=\"M104,104 L116,104 L130,116 L130,146 Q130,150 126,150 L94,150 Q90,150 90,146 L90,116 Z\" class=\"fill-surf s-ink\" stroke-width=\"1.5\"/><text x=\"110\" y=\"132\" text-anchor=\"middle\" class=\"t-sm\">flour</text><text x=\"136\" y=\"140\" class=\"t-sm\">1.50 kg</text><line x1=\"225\" y1=\"70\" x2=\"225\" y2=\"142\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"225,150 221,142 229,142\" class=\"f-acc\"/><text x=\"233\" y=\"110\" font-style=\"italic\">v</text><text x=\"225\" y=\"168\" text-anchor=\"middle\" class=\"t-sm\">moving</text><text x=\"225\" y=\"181\" text-anchor=\"middle\" class=\"t-sm\">down</text></svg>",
+    "alt": "An elevator car hangs from its cable. Inside, a light spring hangs from a hook in the middle of the ceiling, labelled k = 300 N/m, and a 1.50 kg bag of flour hangs at rest from the bottom of the spring, well above the floor. Outside the car, an arrow labelled v points straight down: the elevator moves downward during all three phases."
+   },
+   {
+    "type": "table",
+    "alt": "Table of the three phases of the trip. Phase A: the elevator leaves the top floor, moving down and speeding up, with an acceleration of magnitude 1.20 m/s². Phase B: it moves down at a constant speed of 3.00 m/s. Phase C: it approaches the lobby, moving down and slowing down, with an acceleration of magnitude 1.20 m/s², until it stops.",
+    "headers": [
+     "Phase",
+     "What the elevator is doing"
+    ],
+    "rows": [
+     [
+      "A",
+      "Leaves the top floor: moving down and speeding up, with an acceleration of magnitude 1.20 m/s²"
+     ],
+     [
+      "B",
+      "Moving down at a constant speed of 3.00 m/s"
+     ],
+     [
+      "C",
+      "Approaching the lobby: moving down and slowing down, with an acceleration of magnitude 1.20 m/s², until it stops"
+     ]
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 3,
+    "topic": "2.2",
+    "prompt": "<p><b>Draw</b> a free-body diagram for the bag of flour during each phase, on the square grids below. Start every force arrow at the dot where the heavier center lines cross, and label each force. Use the grid squares to make the relative lengths reasonable, and use the same scale on all three grids, so a force that has the same size in different phases is drawn with the same length.</p>",
+    "pads": [
+     {
+      "id": "K5-a1",
+      "kind": "grid",
+      "cap": "Phase A"
+     },
+     {
+      "id": "K5-a2",
+      "kind": "grid",
+      "cap": "Phase B"
+     },
+     {
+      "id": "K5-a3",
+      "kind": "grid",
+      "cap": "Phase C"
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Each diagram shows exactly two forces, labelled: the spring force <i>F</i><sub>sp</sub> straight up and the gravitational force <i>F</i><sub>g</sub> straight down. No normal force, “force of motion” or net force is drawn."
+     },
+     {
+      "pts": 1,
+      "criterion": "<i>F</i><sub>g</sub> has the same length in all three diagrams, and in phase B <i>F</i><sub>sp</sub> and <i>F</i><sub>g</sub> are equal in length."
+     },
+     {
+      "pts": 1,
+      "criterion": "<i>F</i><sub>sp</sub> is shorter than <i>F</i><sub>g</sub> in phase A and longer than <i>F</i><sub>g</sub> in phase C. The differences are small (12.9 N, 14.7 N and 16.5 N), so any arrows that are clearly shorter, equal and longer earn the points."
+     }
+    ],
+    "model": "<p>Every diagram has the same two forces: the spring force <i>F</i><sub>sp</sub> from the spring, straight up, and the gravitational force <i>F</i><sub>g</sub> = <i>m</i><i>g</i> = 14.7 N from Earth, straight down, the same length in every phase. Phase A: the elevator moves down and speeds up, so the acceleration points down and the net force must point down: <i>F</i><sub>sp</sub> (12.9 N) is shorter than <i>F</i><sub>g</sub>. Phase B: constant velocity, so the net force is zero: <i>F</i><sub>sp</sub> = <i>F</i><sub>g</sub> = 14.7 N. Phase C: the elevator moves down and slows down, so the acceleration points up and the net force must point up: <i>F</i><sub>sp</sub> (16.5 N) is longer than <i>F</i><sub>g</sub>.</p>",
+    "modelFigures": [
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 180 180\" width=\"180\" height=\"180\" role=\"img\" aria-label=\"Model free-body diagram for the bag in phase A: two arrows from a dot. Fsp (spring force) points straight up and Fg (gravitational force from Earth) points straight down; Fsp is shorter than Fg (12.9 N against 14.7 N).\"><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"46.4\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,38.4 94.0,46.4 86.0,46.4\" class=\"f-acc\"/><text x=\"90.0\" y=\"29.4\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">sp</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"140.8\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,148.8 86.0,140.8 94.0,140.8\" class=\"f-acc\"/><text x=\"90.0\" y=\"165.8\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><circle cx=\"90\" cy=\"90\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Model free-body diagram for the bag in phase A: two arrows from a dot. Fsp (spring force) points straight up and Fg (gravitational force from Earth) points straight down; Fsp is shorter than Fg (12.9 N against 14.7 N).",
+      "caption": "Phase A"
+     },
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 180 180\" width=\"180\" height=\"180\" role=\"img\" aria-label=\"Model free-body diagram for the bag in phase B: Fsp points straight up and Fg points straight down, equal in length (14.7 N each), with Fg the same length as in phases A and C.\"><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"39.2\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,31.2 94.0,39.2 86.0,39.2\" class=\"f-acc\"/><text x=\"90.0\" y=\"22.2\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">sp</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"140.8\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,148.8 86.0,140.8 94.0,140.8\" class=\"f-acc\"/><text x=\"90.0\" y=\"165.8\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><circle cx=\"90\" cy=\"90\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Model free-body diagram for the bag in phase B: Fsp points straight up and Fg points straight down, equal in length (14.7 N each), with Fg the same length as in phases A and C.",
+      "caption": "Phase B"
+     },
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 180 180\" width=\"180\" height=\"180\" role=\"img\" aria-label=\"Model free-body diagram for the bag in phase C: Fsp points straight up and Fg points straight down; Fsp is longer than Fg (16.5 N against 14.7 N), and Fg is the same length as in phases A and B.\"><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"32.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,24.0 94.0,32.0 86.0,32.0\" class=\"f-acc\"/><text x=\"90.0\" y=\"15.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">sp</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"140.8\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,148.8 86.0,140.8 94.0,140.8\" class=\"f-acc\"/><text x=\"90.0\" y=\"165.8\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><circle cx=\"90\" cy=\"90\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Model free-body diagram for the bag in phase C: Fsp points straight up and Fg points straight down; Fsp is longer than Fg (16.5 N against 14.7 N), and Fg is the same length as in phases A and B.",
+      "caption": "Phase C"
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "points": 1,
+    "topic": "2.8",
+    "prompt": "<p><b>Rank</b> the stretch of the spring during each of the following:</p><p>A. Phase A<br>B. Phase B<br>C. Phase C</p><p>Write the letters in the ranking table from greatest to least, putting equal quantities in the same box (for example A = C), <b>or</b> choose one of the three boxes after “Or”.</p>",
+    "form": {
+     "kind": "rank",
+     "items": [
+      "A",
+      "B",
+      "C"
+     ],
+     "alts": [
+      "All equal to 4.90 cm",
+      "All zero",
+      "Cannot be determined"
+     ]
+    },
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Ranks C &gt; B &gt; A."
+     }
+    ],
+    "model": "<p>C &gt; B &gt; A (see part (c)).</p>"
+   },
+   {
+    "label": "(c)",
+    "points": 2,
+    "topic": "2.5",
+    "prompt": "<p><b>Justify</b> your ranking in item (b).</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Connects the stretch to the acceleration: by Hooke’s law the stretch is proportional to the spring force, and by Newton’s second law the net force points along the acceleration, so the spring force is less than <i>m</i><i>g</i> when the acceleration is downward, equal to <i>m</i><i>g</i> when it is zero, and greater than <i>m</i><i>g</i> when it is upward. The equation <i>k</i><i>x</i> − <i>m</i><i>g</i> = <i>m</i><i>a</i><sub>y</sub> (up positive), giving <i>x</i> = <i>m</i>(<i>g</i> + <i>a</i><sub>y</sub>)/<i>k</i>, also earns this point."
+     },
+     {
+      "pts": 1,
+      "criterion": "Gives the direction of the acceleration in each phase: downward in A (moving down and speeding up), zero in B (constant velocity), upward in C (moving down and slowing down), so the stretch is greatest in C and least in A."
+     }
+    ],
+    "model": "<p>The spring force is <i>k</i><i>x</i>, so the stretch is proportional to the spring force. Newton’s second law for the bag, up positive: <i>k</i><i>x</i> − <i>m</i><i>g</i> = <i>m</i><i>a</i><sub>y</sub>, so <i>x</i> = <i>m</i>(<i>g</i> + <i>a</i><sub>y</sub>)/<i>k</i>. In phase A the elevator moves down and speeds up, so its acceleration points down (<i>a</i><sub>y</sub> = −1.20 m/s²) and <i>x</i> = (1.50)(8.6)/300 = 0.0430 m. In phase B the velocity is constant, so <i>a</i><sub>y</sub> = 0 and <i>x</i> = (1.50)(9.8)/300 = 0.0490 m. In phase C the elevator moves down and slows down, so its acceleration points up (<i>a</i><sub>y</sub> = +1.20 m/s²) and <i>x</i> = (1.50)(11.0)/300 = 0.0550 m. So the stretch is greatest in C, then B, then A.</p>"
+   },
+   {
+    "label": "(d)",
+    "points": 2,
+    "topic": "2.5",
+    "prompt": "<p><b>Derive</b> an expression for the stretch <i>x</i><sub>C</sub> of the spring during phase C in terms of the bag’s mass <i>m</i>, the spring constant <i>k</i>, the magnitude <i>a</i> of the elevator’s acceleration and physical constants. Then <b>calculate</b> <i>x</i><sub>C</sub> in centimetres.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Writes Newton’s second law with the acceleration upward in phase C: <i>k</i><i>x</i><sub>C</sub> − <i>m</i><i>g</i> = <i>m</i><i>a</i>, so <i>x</i><sub>C</sub> = <i>m</i>(<i>g</i> + <i>a</i>)/<i>k</i>."
+     },
+     {
+      "pts": 1,
+      "criterion": "<i>x</i><sub>C</sub> = (1.50 kg)(9.8 m/s² + 1.20 m/s²)/(300 N/m) = 0.0550 m = 5.50 cm."
+     }
+    ],
+    "model": "<p>In phase C the elevator moves down and slows down, so the acceleration of the bag points up, with magnitude <i>a</i>. Up positive: Σ<i>F</i><sub>y</sub> = <i>k</i><i>x</i><sub>C</sub> − <i>m</i><i>g</i> = <i>m</i><i>a</i>, so <i>x</i><sub>C</sub> = <i>m</i>(<i>g</i> + <i>a</i>)/<i>k</i>. With the given values: <i>x</i><sub>C</sub> = (1.50 kg)(9.8 m/s² + 1.20 m/s²)/(300 N/m) = (16.5 N)/(300 N/m) = 0.0550 m = 5.50 cm.</p>"
+   },
+   {
+    "label": "(e)",
+    "points": 1,
+    "topic": "2.4",
+    "prompt": "<p>A student claims: “During phase B, the spring is stretched exactly as much as it was while the elevator was parked at the top floor, even though the bag is now moving downward at 3.00 m/s.” <b>Indicate</b> whether you agree or disagree with the student’s claim by choosing Agree or Disagree below.</p>",
+    "form": {
+     "kind": "pick",
+     "options": [
+      "Agree",
+      "Disagree"
+     ]
+    },
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Selects Agree."
+     }
+    ],
+    "model": "<p>Agree. At constant velocity the bag needs the same forces as at rest (see part (f)).</p>"
+   },
+   {
+    "label": "(f)",
+    "points": 1,
+    "topic": "2.4",
+    "prompt": "<p><b>Justify</b> your selection in item (e).</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Explains that at constant velocity the acceleration is zero, so the net force on the bag is zero and <i>k</i><i>x</i> = <i>m</i><i>g</i>, exactly as when the elevator is at rest (<i>x</i> = 4.90 cm both times); the speed of a constant velocity does not change the forces needed (Newton’s first law)."
+     }
+    ],
+    "model": "<p>In phase B the bag moves in a straight line at a constant 3.00 m/s, so its acceleration is zero, just as it is when the elevator is parked. By Newton’s first law, zero acceleration means zero net force, so in both cases <i>k</i><i>x</i> = <i>m</i><i>g</i> and <i>x</i> = (1.50 kg)(9.8 m/s²)/(300 N/m) = 0.0490 m = 4.90 cm. A moving object does not need an extra force to keep moving; only a change in velocity (phases A and C) changes the stretch.</p>"
+   }
+  ],
+  "style": "class"
  }
 ]

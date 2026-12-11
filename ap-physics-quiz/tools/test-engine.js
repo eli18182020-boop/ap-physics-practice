@@ -48,7 +48,12 @@ for (const u of [[1], [2], [1, 2]]) {
 }
 // Build your own: class style keeps the chosen topics; topics steer the FRQ; style filters hold for set members and the 'also' fallback.
 for (let sd = 1; sd < 4; sd++) { const e = E.buildExam({ kind: 'custom', nMcq: 10, units: [1, 2], topics: ['2.7'], style: 'class' }, fresh(), sd); check(e.items.every(i => i.topic === '2.7'), 'class custom keeps topic 2.7') }
-for (const [tp, f] of [['2.6', 'D'], ['1.2', 'K1'], ['2.1', 'K2']]) for (let sd = 1; sd < 5; sd++) check(E.buildExam({ kind: 'custom', nMcq: 5, long: 1, units: [1, 2], topics: [tp] }, fresh(), sd).frqs.join() === f, 'topic ' + tp + ' steers the FRQ to ' + f)
+// A topic steers the written question to one that assesses it (any of them, across seeds); 2.4 is assessed only by K5.
+for (const [tp, fs] of [['2.6', ['D', 'K4']], ['1.2', ['K1']], ['2.1', ['K2', 'K3']], ['2.8', ['K5']]]) {
+  const got = new Set()
+  for (let sd = 1; sd < 13; sd++) { const f = E.buildExam({ kind: 'custom', nMcq: 5, long: 1, units: [1, 2], topics: [tp] }, fresh(), sd).frqs.join(); got.add(f); check(fs.includes(f), 'topic ' + tp + ' steers the FRQ to one of ' + fs + ' (got ' + f + ')') }
+  check(got.size === fs.length, 'topic ' + tp + ' reaches every matching FRQ: ' + [...got])
+}
 { let bad = 0; for (let sd = 1; sd <= 60; sd++) { const e = E.buildExam({ kind: 'custom', nMcq: 10, units: [1], topics: ['1.3'], style: 'trap' }, fresh(), sd); if (!e.items.every(i => E.question(i).trap) || e.items.some(i => /^k[456]$/.test(i.id) && i.set !== 'vt')) bad++ }
   check(!bad, 'trap style: only trick questions, set members keep the stimulus (' + bad + ' bad)')
   bad = 0; for (let sd = 1; sd <= 30; sd++) if (E.buildExam({ kind: 'custom', nMcq: 40, units: [1, 2], style: 'ap' }, fresh(), sd).items.some(cls)) bad++

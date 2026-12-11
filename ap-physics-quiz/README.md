@@ -1,8 +1,8 @@
 # AP Physics 1 final review: Units 1 and 2
 
-A study site for an AP Physics 1 final on Units 1 (kinematics) and 2 (forces and translational dynamics). It is published as a private Claude artifact and kept here as source. `QUIZ_FORMAT.md` describes what the site must include; `examples/` holds the class quiz formats it copies.
+A study site for an AP Physics 1 final on Units 1 (kinematics) and 2 (forces and translational dynamics). It is published as a private Claude artifact and kept here as source. `QUIZ_FORMAT.md` describes what the site must include; `examples/` holds the class quiz and Unit 2 test formats it copies.
 
-Tabs: Multiple choice (exam or study mode; full practice final, half-length exam, quick check, class-style test, build your own, follow-up quizzes), Adaptive practice, Free-body diagrams, Free response, Study guide, Formula sheet (every Unit 1 and 2 formula by topic, marked as on or off the exam's equation sheet, with a quiz-yourself mode; the equation-sheet pop-up in tests stays as it is), Ask a question (Claude explains a typed or photographed question step by step, then practice on its topic), Teacher format (photos of how a teacher writes questions, for the owner to approve), Results (past tests with full reviews).
+Tabs: Multiple choice (exam or study mode; full practice final, half-length exam, quick check, class-style test, build your own, follow-up quizzes), Adaptive practice, Free-body diagrams, Free response (AP-style and class-style written questions; the class ones follow the teacher's Unit 2 test, with graph paper for free-body diagrams and tick-box, agree-or-disagree and Greatest-to-Least ranking answers), Study guide, Formula sheet (every Unit 1 and 2 formula by topic, marked as on or off the exam's equation sheet, with a quiz-yourself mode; the equation-sheet pop-up in tests stays as it is), Ask a question (Claude explains a typed or photographed question step by step, then practice on its topic), Teacher format (photos of how a teacher writes questions, for the owner to approve), Results (past tests with full reviews).
 
 ## Files
 
@@ -54,6 +54,7 @@ node tools/browser-test-no-write.js  # a visitor who may not save to the databas
 node tools/browser-test-two-devices.js # two devices open at once: neither overwrites the other, a test finished on one closes on the other
 node tools/browser-test-community.js # Ask a question and Teacher format as the owner, a friend who may save and a friend who may not
 node tools/browser-test-formulas.js  # Formula sheet: filters, search, quiz yourself, practice links, tab bar at every width; side panels (equation sheet, review cards) fit the screen and scroll
+node tools/browser-test-forms.js     # written answers on forms (tick boxes, agree or disagree, ranking table or one of the Or boxes) and graph paper: saved as text, back after a reload, fit a phone
 ```
 
 Set `BASE` to test another address and `SHOTS` for the screenshot folder.
