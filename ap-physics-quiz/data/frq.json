@@ -1,0 +1,841 @@
+[
+ {
+  "id": "A",
+  "kind": "long",
+  "type": "Mathematical Routines",
+  "points": 10,
+  "title": "Block on an incline with a hanging block",
+  "topics": [
+   "2.2",
+   "2.5",
+   "2.7"
+  ],
+  "unit": 2,
+  "intro": "<p>A block of mass <i>m</i> sits on a rough incline that makes an angle <i>θ</i> with the horizontal. A light string runs from the block, parallel to the incline, over a light frictionless pulley to a hanging block of mass <i>M</i>. The coefficient of kinetic friction between the block and the incline is <i>μ</i><sub>k</sub>. The blocks are released, and the hanging block moves downward while the other block slides up the incline.</p>",
+  "figures": [
+   {
+    "type": "svg",
+    "svg": "<svg class=\"fig\" viewBox=\"0 0 250 150\" width=\"250\" height=\"150\" role=\"img\" aria-label=\"A block of mass m on an incline is connected by a string over a pulley at the top to a hanging block of mass M.\"><polygon points=\"20,125 190,125 190,27\" class=\"fill-soft s-ink\" stroke-width=\"1.5\"/><path d=\"M50,125 A30,30 0 0 0 46,110\" class=\"fill-none s-ink\"/><text x=\"56\" y=\"120\" font-style=\"italic\">θ</text><g transform=\"translate(105,76) rotate(-29.96)\"><rect x=\"-20\" y=\"-24\" width=\"40\" height=\"24\" class=\"fill-surf s-ink\" stroke-width=\"1.5\"/><text x=\"0\" y=\"-8\" text-anchor=\"middle\" font-style=\"italic\">m</text></g><line x1=\"116.3\" y1=\"55.6\" x2=\"190\" y2=\"13\" class=\"s-ink\" stroke-width=\"1.2\"/><circle cx=\"194.5\" cy=\"20.8\" r=\"9\" class=\"fill-surf s-ink\" stroke-width=\"1.5\"/><line x1=\"190\" y1=\"27\" x2=\"194.5\" y2=\"20.8\" class=\"s-ink\"/><line x1=\"203.5\" y1=\"20.8\" x2=\"203.5\" y2=\"72\" class=\"s-ink\" stroke-width=\"1.2\"/><rect x=\"191\" y=\"72\" width=\"25\" height=\"26\" class=\"fill-surf s-ink\" stroke-width=\"1.5\"/><text x=\"203.5\" y=\"90\" text-anchor=\"middle\" font-style=\"italic\">M</text></svg>",
+    "alt": "A block of mass m on an incline is connected by a string over a pulley at the top to a hanging block of mass M."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "prompt": "<p>On the dots below, draw and label the forces (not components) exerted on each block while they are moving. Each force is a distinct arrow that starts on the dot and points away from it. Make the relative lengths reasonable.</p>",
+    "points": 3,
+    "topic": "2.2",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Block on the incline: gravitational force straight down and normal force perpendicular to the incline"
+     },
+     {
+      "pts": 1,
+      "criterion": "Block on the incline: tension directed up the incline and kinetic friction directed down the incline, with no extra forces"
+     },
+     {
+      "pts": 1,
+      "criterion": "Hanging block: tension up and gravitational force down, with gravity drawn longer than tension"
+     }
+    ],
+    "model": "<p>The hanging block accelerates downward, so gravity on it must be larger than the tension.</p>",
+    "pads": [
+     {
+      "id": "A-a1",
+      "kind": "dot",
+      "cap": "Block on the incline"
+     },
+     {
+      "id": "A-a2",
+      "kind": "dot",
+      "cap": "Hanging block"
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 170 170\" width=\"170\" height=\"170\" role=\"img\" aria-label=\"Free-body diagram\"><line x1=\"85.0\" y1=\"85.0\" x2=\"85.0\" y2=\"137.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"85.0,145.0 89.0,137.0 81.0,137.0\" class=\"f-acc\"/><text x=\"85.0\" y=\"162.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><line x1=\"85.0\" y1=\"85.0\" x2=\"63.0\" y2=\"46.9\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"59.0,40.0 59.5,48.9 66.5,44.9\" class=\"f-acc\"/><text x=\"52.5\" y=\"32.7\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N</tspan></text><line x1=\"85.0\" y1=\"85.0\" x2=\"124.8\" y2=\"62.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"131.8,58.0 122.8,58.5 126.8,65.5\" class=\"f-acc\"/><text x=\"143.0\" y=\"55.5\" text-anchor=\"start\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">T</tspan></text><line x1=\"85.0\" y1=\"85.0\" x2=\"72.9\" y2=\"92.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"65.9,96.0 74.9,95.5 70.9,88.5\" class=\"f-acc\"/><text x=\"54.7\" y=\"106.5\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">f<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">k</tspan></text><circle cx=\"85\" cy=\"85\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Free-body diagram",
+      "caption": "Block on the incline"
+     },
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 170 170\" width=\"170\" height=\"170\" role=\"img\" aria-label=\"Free-body diagram\"><line x1=\"85.0\" y1=\"85.0\" x2=\"85.0\" y2=\"49.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"85.0,41.0 81.0,49.0 89.0,49.0\" class=\"f-acc\"/><text x=\"85.0\" y=\"32.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">T</tspan></text><line x1=\"85.0\" y1=\"85.0\" x2=\"85.0\" y2=\"139.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"85.0,147.0 89.0,139.0 81.0,139.0\" class=\"f-acc\"/><text x=\"85.0\" y=\"164.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><circle cx=\"85\" cy=\"85\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Free-body diagram",
+      "caption": "Hanging block"
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "prompt": "<p>Derive an expression for the magnitude of the blocks’ acceleration in terms of <i>m</i>, <i>M</i>, <i>θ</i>, <i>μ</i><sub>k</sub> and physical constants. Start from Newton’s second law.</p>",
+    "points": 3,
+    "topic": "2.5",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Writes Newton’s second law for each block, or for the two-block system, along the direction of motion"
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses <i>F</i><sub>N</sub> = <i>mg</i> cos <i>θ</i> to write the friction force as <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Correct result: <i>a</i> = <i>g</i>(<i>M</i> − <i>m</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>m</i> cos <i>θ</i>) / (<i>M</i> + <i>m</i>)"
+     }
+    ],
+    "model": "<p>Hanging block: <i>Mg</i> − <i>F</i><sub>T</sub> = <i>Ma</i>.</p><p>Block on the incline, along the incline: <i>F</i><sub>T</sub> − <i>mg</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i> = <i>ma</i>.</p><p>Adding the two equations removes the tension: <i>a</i> = <i>g</i>(<i>M</i> − <i>m</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>m</i> cos <i>θ</i>) / (<i>M</i> + <i>m</i>).</p>"
+   },
+   {
+    "label": "(c)",
+    "prompt": "<p>Derive an expression for the tension in the string while the blocks are moving.</p>",
+    "points": 1,
+    "topic": "2.5",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Uses <i>F</i><sub>T</sub> = <i>M</i>(<i>g</i> − <i>a</i>) with the acceleration from part (b), or the equivalent <i>F</i><sub>T</sub> = <i>Mmg</i>(1 + sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>) / (<i>M</i> + <i>m</i>)"
+     }
+    ],
+    "model": "<p>From the hanging block, <i>F</i><sub>T</sub> = <i>M</i>(<i>g</i> − <i>a</i>). Substituting gives <i>F</i><sub>T</sub> = <i>Mmg</i>(1 + sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>) / (<i>M</i> + <i>m</i>). The tension is less than <i>Mg</i>, as it must be for the hanging block to accelerate downward.</p>"
+   },
+   {
+    "label": "(d)",
+    "prompt": "<p>The string is cut at an instant when the block on the incline is moving up the incline with speed <i>v</i><sub>0</sub>. Derive an expression for the distance the block travels up the incline after the string is cut, before it comes to rest for an instant.</p>",
+    "points": 2,
+    "topic": "2.7",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Finds the new acceleration: magnitude <i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>), directed down the incline, because gravity’s component and friction both oppose the motion"
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses <i>v</i>² = <i>v</i><sub>0</sub>² + 2<i>a</i>Δ<i>x</i> with a final speed of zero to get <i>d</i> = <i>v</i><sub>0</sub>² / [2<i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>)]"
+     }
+    ],
+    "model": "<p>With no tension, the forces along the incline are <i>mg</i> sin <i>θ</i> and <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i>, both down the incline. So the block slows at <i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>).</p><p>0 = <i>v</i><sub>0</sub>² − 2<i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>)<i>d</i>, so <i>d</i> = <i>v</i><sub>0</sub>² / [2<i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>)].</p>"
+   },
+   {
+    "label": "(e)",
+    "prompt": "<p>The coefficient of static friction between the block and the incline is <i>μ</i><sub>s</sub>. State the condition under which the block stays at rest after it stops, and briefly justify it.</p>",
+    "points": 1,
+    "topic": "2.7",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States that the block stays at rest if <i>μ</i><sub>s</sub> ≥ tan <i>θ</i>, justified by comparing <i>mg</i> sin <i>θ</i> with the maximum static friction <i>μ</i><sub>s</sub><i>mg</i> cos <i>θ</i>"
+     }
+    ],
+    "model": "<p>At rest, static friction must balance <i>mg</i> sin <i>θ</i>. The most it can supply is <i>μ</i><sub>s</sub><i>mg</i> cos <i>θ</i>. The block stays put if <i>mg</i> sin <i>θ</i> ≤ <i>μ</i><sub>s</sub><i>mg</i> cos <i>θ</i>, which is <i>μ</i><sub>s</sub> ≥ tan <i>θ</i>. Otherwise it slides back down.</p>"
+   }
+  ]
+ },
+ {
+  "id": "B",
+  "kind": "long",
+  "type": "Translation Between Representations",
+  "points": 12,
+  "title": "Stacked blocks and friction",
+  "topics": [
+   "2.2",
+   "2.5",
+   "2.7"
+  ],
+  "unit": 2,
+  "intro": "<p>Block A of mass <i>m</i> rests on top of block B of mass 2<i>m</i>, which sits on a frictionless horizontal table. The coefficients of static and kinetic friction between the two blocks are <i>μ</i><sub>s</sub> and <i>μ</i><sub>k</sub>, with <i>μ</i><sub>k</sub> &lt; <i>μ</i><sub>s</sub>. A horizontal force of magnitude <i>F</i> is exerted on block B, directed to the right.</p>",
+  "figures": [
+   {
+    "type": "svg",
+    "svg": "<svg class=\"fig\" viewBox=\"0 0 260 130\" width=\"260\" height=\"130\" role=\"img\" aria-label=\"Block A of mass m rests on block B of mass 2m, which sits on a frictionless table. A horizontal force F pulls block B to the right.\">\n<line x1=\"10\" y1=\"110\" x2=\"250\" y2=\"110\" class=\"s-ink\" stroke-width=\"2\"/>\n<rect x=\"60\" y=\"70\" width=\"110\" height=\"40\" class=\"fill-soft s-ink\" stroke-width=\"1.5\"/><text x=\"115\" y=\"95\" text-anchor=\"middle\">B (2m)</text>\n<rect x=\"88\" y=\"40\" width=\"54\" height=\"30\" class=\"fill-surf s-ink\" stroke-width=\"1.5\"/><text x=\"115\" y=\"60\" text-anchor=\"middle\">A (m)</text>\n<line x1=\"170.0\" y1=\"90.0\" x2=\"214.0\" y2=\"90.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"222.0,90.0 214.0,86.0 214.0,94.0\" class=\"f-acc\"/><text x=\"228\" y=\"94\" font-style=\"italic\">F</text></svg>",
+    "alt": "Block A of mass m rests on block B of mass 2m, which sits on a frictionless table. A horizontal force F pulls block B to the right."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "prompt": "<p>The force <i>F</i> is small enough that the blocks move together without slipping. On the dots below, draw and label the forces exerted on each block.</p>",
+    "points": 4,
+    "topic": "2.2",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Block A: gravitational force down and normal force from block B up, equal in length"
+     },
+     {
+      "pts": 1,
+      "criterion": "Block A: static friction directed to the right, with no other horizontal force"
+     },
+     {
+      "pts": 1,
+      "criterion": "Block B: the applied force to the right and friction from block A to the left, with the applied force longer"
+     },
+     {
+      "pts": 1,
+      "criterion": "Block B: gravitational force down, normal force from block A down, and normal force from the table up"
+     }
+    ],
+    "model": "<p>Friction is the only horizontal force on block A, and block A accelerates to the right, so the friction on it points right. By Newton’s third law the friction on block B points left. Block A never feels <i>F</i> directly.</p>",
+    "pads": [
+     {
+      "id": "B-a1",
+      "kind": "dot",
+      "cap": "Block A (top)"
+     },
+     {
+      "id": "B-a2",
+      "kind": "dot",
+      "cap": "Block B (bottom)"
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 170 170\" width=\"170\" height=\"170\" role=\"img\" aria-label=\"Free-body diagram\"><line x1=\"85.0\" y1=\"85.0\" x2=\"85.0\" y2=\"117.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"85.0,125.0 89.0,117.0 81.0,117.0\" class=\"f-acc\"/><text x=\"85.0\" y=\"142.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><line x1=\"85.0\" y1=\"85.0\" x2=\"85.0\" y2=\"53.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"85.0,45.0 81.0,53.0 89.0,53.0\" class=\"f-acc\"/><text x=\"85.0\" y=\"36.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N</tspan></text><line x1=\"85.0\" y1=\"85.0\" x2=\"107.0\" y2=\"85.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"115.0,85.0 107.0,81.0 107.0,89.0\" class=\"f-acc\"/><text x=\"128.0\" y=\"89.0\" text-anchor=\"start\" font-style=\"italic\" font-size=\"13\">f<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">s</tspan></text><circle cx=\"85\" cy=\"85\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Free-body diagram",
+      "caption": "Block A"
+     },
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 190 190\" width=\"190\" height=\"190\" role=\"img\" aria-label=\"Free-body diagram\"><line x1=\"95.0\" y1=\"95.0\" x2=\"151.0\" y2=\"95.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"159.0,95.0 151.0,91.0 151.0,99.0\" class=\"f-acc\"/><text x=\"172.0\" y=\"99.0\" text-anchor=\"start\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\"></tspan></text><line x1=\"95.0\" y1=\"95.0\" x2=\"73.0\" y2=\"95.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"65.0,95.0 73.0,99.0 73.0,91.0\" class=\"f-acc\"/><text x=\"52.0\" y=\"99.0\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">f<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">s</tspan></text><line x1=\"86.0\" y1=\"95.0\" x2=\"86.0\" y2=\"135.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"86.0,143.0 90.0,135.0 82.0,135.0\" class=\"f-acc\"/><text x=\"86.0\" y=\"160.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><line x1=\"104.0\" y1=\"95.0\" x2=\"104.0\" y2=\"113.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"104.0,121.0 108.0,113.0 100.0,113.0\" class=\"f-acc\"/><text x=\"104.0\" y=\"138.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N,A</tspan></text><line x1=\"95.0\" y1=\"95.0\" x2=\"95.0\" y2=\"31.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"95.0,23.0 91.0,31.0 99.0,31.0\" class=\"f-acc\"/><text x=\"95.0\" y=\"14.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N,table</tspan></text><circle cx=\"95\" cy=\"95\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Free-body diagram",
+      "caption": "Block B"
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "prompt": "<p>Derive an expression for <i>F</i><sub>max</sub>, the largest value of <i>F</i> for which block A does not slip on block B. Express your answer in terms of <i>m</i>, <i>μ</i><sub>s</sub> and physical constants.</p>",
+    "points": 3,
+    "topic": "2.7",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Writes Newton’s second law for block A: <i>f</i><sub>s</sub> = <i>ma</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses the maximum static friction <i>μ</i><sub>s</sub><i>mg</i> to find the largest shared acceleration, <i>μ</i><sub>s</sub><i>g</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Applies Newton’s second law to the two-block system to get <i>F</i><sub>max</sub> = 3<i>μ</i><sub>s</sub><i>mg</i>"
+     }
+    ],
+    "model": "<p>Block A: <i>f</i><sub>s</sub> = <i>ma</i>, and <i>f</i><sub>s</sub> ≤ <i>μ</i><sub>s</sub><i>mg</i>, so the largest acceleration the blocks can share is <i>μ</i><sub>s</sub><i>g</i>.</p><p>System: <i>F</i><sub>max</sub> = (<i>m</i> + 2<i>m</i>)(<i>μ</i><sub>s</sub><i>g</i>) = 3<i>μ</i><sub>s</sub><i>mg</i>.</p>"
+   },
+   {
+    "label": "(c)",
+    "prompt": "<p>On the axes below, sketch (i) the friction force on block A and (ii) the acceleration of block A, each as a function of <i>F</i> from 0 to 2<i>F</i><sub>max</sub>. Mark any important values.</p>",
+    "points": 3,
+    "topic": "2.7",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Friction graph: a straight line from the origin that reaches <i>μ</i><sub>s</sub><i>mg</i> at <i>F</i><sub>max</sub>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Friction graph: for larger <i>F</i>, a drop to a lower constant value, <i>μ</i><sub>k</sub><i>mg</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Acceleration graph: a straight line from the origin up to <i>μ</i><sub>s</sub><i>g</i> at <i>F</i><sub>max</sub>, then a lower constant value, <i>μ</i><sub>k</sub><i>g</i>"
+     }
+    ],
+    "model": "<p>While the blocks move together, <i>a</i> = <i>F</i>/(3<i>m</i>) and the friction on A is <i>ma</i> = <i>F</i>/3. Once A slips, the friction is kinetic and no longer depends on <i>F</i>.</p>",
+    "pads": [
+     {
+      "id": "B-c1",
+      "kind": "axes",
+      "xl": "F",
+      "yl": "friction on A",
+      "cap": "(i) Friction force on block A"
+     },
+     {
+      "id": "B-c2",
+      "kind": "axes",
+      "xl": "F",
+      "yl": "acceleration of A",
+      "cap": "(ii) Acceleration of block A"
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 250 160\" width=\"250\" height=\"160\" role=\"img\" aria-label=\"Graph\"><line x1=\"20\" x2=\"198\" y1=\"48.30769230769232\" y2=\"48.30769230769232\" class=\"s-mute\" stroke-dasharray=\"4 3\"/><text x=\"202\" y=\"52.30769230769232\" class=\"t-mute\">μs mg</text><line x1=\"20\" x2=\"198\" y1=\"74.61538461538461\" y2=\"74.61538461538461\" class=\"s-mute\" stroke-dasharray=\"4 3\"/><text x=\"202\" y=\"78.61538461538461\" class=\"t-mute\">μk mg</text><line x1=\"20.0\" y1=\"136.0\" x2=\"20.0\" y2=\"20.0\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"20.0,12.0 16.0,20.0 24.0,20.0\" class=\"f-ink\"/><line x1=\"20.0\" y1=\"136.0\" x2=\"198.0\" y2=\"136.0\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"206.0,136.0 198.0,132.0 198.0,140.0\" class=\"f-ink\"/><text x=\"27\" y=\"13\">friction on A</text><text x=\"210\" y=\"140\">F</text><line x1=\"102.79069767441861\" x2=\"102.79069767441861\" y1=\"133\" y2=\"139\" class=\"s-ink\"/><text x=\"102.79069767441861\" y=\"151\" text-anchor=\"middle\" class=\"t-sm\">Fmax</text><line x1=\"185.58139534883722\" x2=\"185.58139534883722\" y1=\"133\" y2=\"139\" class=\"s-ink\"/><text x=\"185.58139534883722\" y=\"151\" text-anchor=\"middle\" class=\"t-sm\">2Fmax</text><polyline fill=\"none\" class=\"s-acc\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" points=\"20.0,136.0 102.8,48.3 102.8,74.6 185.6,74.6\"/></svg>",
+      "alt": "Graph"
+     },
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 250 160\" width=\"250\" height=\"160\" role=\"img\" aria-label=\"Graph\"><line x1=\"20\" x2=\"198\" y1=\"48.30769230769232\" y2=\"48.30769230769232\" class=\"s-mute\" stroke-dasharray=\"4 3\"/><text x=\"202\" y=\"52.30769230769232\" class=\"t-mute\">μs g</text><line x1=\"20\" x2=\"198\" y1=\"74.61538461538461\" y2=\"74.61538461538461\" class=\"s-mute\" stroke-dasharray=\"4 3\"/><text x=\"202\" y=\"78.61538461538461\" class=\"t-mute\">μk g</text><line x1=\"20.0\" y1=\"136.0\" x2=\"20.0\" y2=\"20.0\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"20.0,12.0 16.0,20.0 24.0,20.0\" class=\"f-ink\"/><line x1=\"20.0\" y1=\"136.0\" x2=\"198.0\" y2=\"136.0\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"206.0,136.0 198.0,132.0 198.0,140.0\" class=\"f-ink\"/><text x=\"27\" y=\"13\">acceleration of A</text><text x=\"210\" y=\"140\">F</text><line x1=\"102.79069767441861\" x2=\"102.79069767441861\" y1=\"133\" y2=\"139\" class=\"s-ink\"/><text x=\"102.79069767441861\" y=\"151\" text-anchor=\"middle\" class=\"t-sm\">Fmax</text><line x1=\"185.58139534883722\" x2=\"185.58139534883722\" y1=\"133\" y2=\"139\" class=\"s-ink\"/><text x=\"185.58139534883722\" y=\"151\" text-anchor=\"middle\" class=\"t-sm\">2Fmax</text><polyline fill=\"none\" class=\"s-acc\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" points=\"20.0,136.0 102.8,48.3 102.8,74.6 185.6,74.6\"/></svg>",
+      "alt": "Graph"
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "prompt": "<p>For <i>F</i> greater than <i>F</i><sub>max</sub>, is the acceleration of block B greater than, less than, or equal to the acceleration of block A? Justify your answer using the forces on each block.</p>",
+    "points": 2,
+    "topic": "2.5",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States that block B’s acceleration is greater"
+     },
+     {
+      "pts": 1,
+      "criterion": "Justifies it: A’s acceleration is fixed at <i>μ</i><sub>k</sub><i>g</i>, while B’s is (<i>F</i> − <i>μ</i><sub>k</sub><i>mg</i>)/(2<i>m</i>), which is larger than <i>μ</i><sub>s</sub><i>g</i> when <i>F</i> &gt; 3<i>μ</i><sub>s</sub><i>mg</i>"
+     }
+    ],
+    "model": "<p>Block B’s acceleration is greater. The only horizontal force on A is kinetic friction, so <i>a</i><sub>A</sub> = <i>μ</i><sub>k</sub><i>g</i>. For B, <i>a</i><sub>B</sub> = (<i>F</i> − <i>μ</i><sub>k</sub><i>mg</i>)/(2<i>m</i>). With <i>F</i> &gt; 3<i>μ</i><sub>s</sub><i>mg</i>, this is more than (3<i>μ</i><sub>s</sub> − <i>μ</i><sub>k</sub>)<i>g</i>/2, which is more than <i>μ</i><sub>s</sub><i>g</i> and so more than <i>a</i><sub>A</sub>. Block B pulls ahead, and block A slides backward relative to it.</p>"
+   }
+  ]
+ },
+ {
+  "id": "C",
+  "kind": "long",
+  "type": "Experimental Design and Analysis",
+  "points": 10,
+  "title": "Measuring a coefficient of kinetic friction",
+  "topics": [
+   "1.3",
+   "2.7"
+  ],
+  "unit": 0,
+  "intro": "<p>Students want to find the coefficient of kinetic friction <i>μ</i><sub>k</sub> between a wooden block and a board. The board is fixed at an angle of 30° to the horizontal, steep enough that the block slides down when released. They have a meterstick, a stopwatch and tape.</p>",
+  "figures": [
+   {
+    "type": "svg",
+    "svg": "<svg class=\"fig\" viewBox=\"0 0 250 150\" width=\"250\" height=\"150\" role=\"img\" aria-label=\"A block on a board inclined at a fixed angle.\"><polygon points=\"20,125 190,125 190,27\" class=\"fill-soft s-ink\" stroke-width=\"1.5\"/><path d=\"M50,125 A30,30 0 0 0 46,110\" class=\"fill-none s-ink\"/><text x=\"56\" y=\"120\" font-style=\"italic\">θ</text><g transform=\"translate(105,76) rotate(-29.96)\"><rect x=\"-20\" y=\"-24\" width=\"40\" height=\"24\" class=\"fill-surf s-ink\" stroke-width=\"1.5\"/><text x=\"0\" y=\"-8\" text-anchor=\"middle\" font-style=\"italic\"></text></g></svg>",
+    "alt": "A block on a board inclined at a fixed angle."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "prompt": "<p>Describe a procedure the students could use to collect data that will let them find the block’s acceleration from a graph. Say what is measured and with which tool, and how they reduce uncertainty.</p>",
+    "points": 3,
+    "topic": "1.3",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Releases the block from rest and uses the meterstick to measure the distance it slides to a marked finish line"
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses the stopwatch to measure the time to slide that distance, for at least four or five different distances"
+     },
+     {
+      "pts": 1,
+      "criterion": "Repeats trials at each distance and averages the times"
+     }
+    ],
+    "model": "<p>Mark a finish line near the bottom of the board with tape. Measure a distance <i>d</i> up the board from the line with the meterstick. Release the block from rest at that point, without pushing it, and time its slide to the line. Repeat three times and average. Do the same for five different distances.</p>"
+   },
+   {
+    "label": "(b)",
+    "prompt": "<p>The students record the data below. Which quantities should they graph to get a straight line whose slope gives the acceleration? Calculate the values they need to plot.</p>",
+    "points": 2,
+    "topic": "1.3",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Chooses <i>d</i> against <i>t</i>² (or an equivalent pair), because <i>d</i> = ½<i>at</i>² from rest"
+     },
+     {
+      "pts": 1,
+      "criterion": "Calculates <i>t</i>² correctly: 0.144, 0.292, 0.423, 0.578, 0.723 s²"
+     }
+    ],
+    "model": "<p>From rest, <i>d</i> = ½<i>at</i>². A graph of <i>d</i> against <i>t</i>² is a straight line with slope <i>a</i>/2.</p>",
+    "figures": [
+     {
+      "type": "table",
+      "alt": "Data table. Distance d (m), 0.20, 0.40, 0.60, 0.80, 1.00. Average time t (s), 0.38, 0.54, 0.65, 0.76, 0.85",
+      "headers": [
+       "Distance <i>d</i> (m)",
+       "0.20",
+       "0.40",
+       "0.60",
+       "0.80",
+       "1.00"
+      ],
+      "rows": [
+       [
+        "Average time <i>t</i> (s)",
+        "0.38",
+        "0.54",
+        "0.65",
+        "0.76",
+        "0.85"
+       ]
+      ]
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "table",
+      "alt": "Data table. . t² (s²), 0.144, 0.292, 0.423, 0.578, 0.723",
+      "headers": [],
+      "rows": [
+       [
+        "<i>t</i>² (s²)",
+        "0.144",
+        "0.292",
+        "0.423",
+        "0.578",
+        "0.723"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "prompt": "<p>Sketch the graph on the axes below (or on paper), draw a best-fit line, and use it to find the block’s acceleration.</p>",
+    "points": 3,
+    "topic": "1.3",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Axes labelled with quantities and units, a sensible scale, and the points plotted correctly"
+     },
+     {
+      "pts": 1,
+      "criterion": "A single straight best-fit line through the trend of the points"
+     },
+     {
+      "pts": 1,
+      "criterion": "Slope close to 1.4 m/s², giving <i>a</i> = 2 × slope ≈ 2.8 m/s² (accept 2.6 to 2.9)"
+     }
+    ],
+    "model": "<p>The best-fit slope is about 1.39 m/s². The acceleration is twice the slope, about 2.8 m/s².</p>",
+    "pads": [
+     {
+      "id": "C-c1",
+      "kind": "axes",
+      "xl": "",
+      "yl": "",
+      "cap": "Label your own axes on paper if you prefer"
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 340 230\" width=\"340\" height=\"230\" role=\"img\" aria-label=\"Distance against time squared with five points on a straight line through the origin.\"><line x1=\"96.47058823529412\" x2=\"96.47058823529412\" y1=\"22\" y2=\"206\" class=\"s-line\"/><line x1=\"152.94117647058823\" x2=\"152.94117647058823\" y1=\"22\" y2=\"206\" class=\"s-line\"/><line x1=\"209.41176470588238\" x2=\"209.41176470588238\" y1=\"22\" y2=\"206\" class=\"s-line\"/><line x1=\"265.88235294117646\" x2=\"265.88235294117646\" y1=\"22\" y2=\"206\" class=\"s-line\"/><line x1=\"40\" x2=\"280\" y1=\"174\" y2=\"174\" class=\"s-line\"/><line x1=\"40\" x2=\"280\" y1=\"142\" y2=\"142\" class=\"s-line\"/><line x1=\"40\" x2=\"280\" y1=\"110\" y2=\"110\" class=\"s-line\"/><line x1=\"40\" x2=\"280\" y1=\"77.99999999999997\" y2=\"77.99999999999997\" class=\"s-line\"/><line x1=\"40\" x2=\"280\" y1=\"45.99999999999997\" y2=\"45.99999999999997\" class=\"s-line\"/><line x1=\"40.0\" y1=\"206.0\" x2=\"40.0\" y2=\"20.0\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"40.0,12.0 36.0,20.0 44.0,20.0\" class=\"f-ink\"/><line x1=\"40.0\" y1=\"206.0\" x2=\"280.0\" y2=\"206.0\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"288.0,206.0 280.0,202.0 280.0,210.0\" class=\"f-ink\"/><text x=\"47\" y=\"13\">d (m)</text><text x=\"292\" y=\"210\">t² (s²)</text><line x1=\"96.47058823529412\" x2=\"96.47058823529412\" y1=\"203\" y2=\"209\" class=\"s-ink\"/><text x=\"96.47058823529412\" y=\"221\" text-anchor=\"middle\" class=\"t-sm\">0.2</text><line x1=\"152.94117647058823\" x2=\"152.94117647058823\" y1=\"203\" y2=\"209\" class=\"s-ink\"/><text x=\"152.94117647058823\" y=\"221\" text-anchor=\"middle\" class=\"t-sm\">0.4</text><line x1=\"209.41176470588238\" x2=\"209.41176470588238\" y1=\"203\" y2=\"209\" class=\"s-ink\"/><text x=\"209.41176470588238\" y=\"221\" text-anchor=\"middle\" class=\"t-sm\">0.6</text><line x1=\"265.88235294117646\" x2=\"265.88235294117646\" y1=\"203\" y2=\"209\" class=\"s-ink\"/><text x=\"265.88235294117646\" y=\"221\" text-anchor=\"middle\" class=\"t-sm\">0.8</text><line x1=\"37\" x2=\"43\" y1=\"174\" y2=\"174\" class=\"s-ink\"/><text x=\"34\" y=\"178\" text-anchor=\"end\" class=\"t-sm\">0.20</text><line x1=\"37\" x2=\"43\" y1=\"142\" y2=\"142\" class=\"s-ink\"/><text x=\"34\" y=\"146\" text-anchor=\"end\" class=\"t-sm\">0.40</text><line x1=\"37\" x2=\"43\" y1=\"110\" y2=\"110\" class=\"s-ink\"/><text x=\"34\" y=\"114\" text-anchor=\"end\" class=\"t-sm\">0.60</text><line x1=\"37\" x2=\"43\" y1=\"77.99999999999997\" y2=\"77.99999999999997\" class=\"s-ink\"/><text x=\"34\" y=\"81.99999999999997\" text-anchor=\"end\" class=\"t-sm\">0.80</text><line x1=\"37\" x2=\"43\" y1=\"45.99999999999997\" y2=\"45.99999999999997\" class=\"s-ink\"/><text x=\"34\" y=\"49.99999999999997\" text-anchor=\"end\" class=\"t-sm\">1.00</text><polyline fill=\"none\" class=\"s-acc\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" points=\"40.0,205.7 265.9,28.4\"/><circle cx=\"80.7\" cy=\"174.0\" r=\"3.5\" class=\"f-ink\"/><circle cx=\"122.4\" cy=\"142.0\" r=\"3.5\" class=\"f-ink\"/><circle cx=\"159.4\" cy=\"110.0\" r=\"3.5\" class=\"f-ink\"/><circle cx=\"203.2\" cy=\"78.0\" r=\"3.5\" class=\"f-ink\"/><circle cx=\"244.1\" cy=\"46.0\" r=\"3.5\" class=\"f-ink\"/></svg>",
+      "alt": "Distance against time squared with five points on a straight line through the origin."
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "prompt": "<p>Use the acceleration to calculate <i>μ</i><sub>k</sub>.</p>",
+    "points": 1,
+    "topic": "2.7",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Uses <i>a</i> = <i>g</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>g</i> cos <i>θ</i> to get <i>μ</i><sub>k</sub> ≈ 0.25 (accept 0.23 to 0.27, consistent with the acceleration found)"
+     }
+    ],
+    "model": "<p>Along the incline, <i>mg</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i> = <i>ma</i>. So <i>μ</i><sub>k</sub> = (<i>g</i> sin <i>θ</i> − <i>a</i>) / (<i>g</i> cos <i>θ</i>) = (4.9 − 2.8) ÷ 8.5 ≈ 0.25.</p>"
+   },
+   {
+    "label": "(e)",
+    "prompt": "<p>In every trial, the student releasing the block gave it a small push down the board. Is the value of <i>μ</i><sub>k</sub> they calculate greater than, less than, or equal to the true value? Justify your answer.</p>",
+    "points": 1,
+    "topic": "2.7",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States that the calculated value is less than the true value, with reasoning that links shorter times to a steeper slope, a larger calculated acceleration and so a smaller coefficient"
+     }
+    ],
+    "model": "<p>Less than the true value. With a starting speed, the block covers each distance in less time. The values of <i>t</i>² are smaller, so the line is steeper and the calculated acceleration is too large. A larger <i>a</i> in <i>μ</i><sub>k</sub> = (<i>g</i> sin <i>θ</i> − <i>a</i>) / (<i>g</i> cos <i>θ</i>) gives a smaller <i>μ</i><sub>k</sub>.</p>"
+   }
+  ]
+ },
+ {
+  "id": "D",
+  "kind": "long",
+  "type": "Qualitative/Quantitative Translation",
+  "points": 8,
+  "title": "A satellite in circular orbit",
+  "topics": [
+   "2.6",
+   "2.9"
+  ],
+  "unit": 2,
+  "intro": "<p>A satellite of mass <i>m</i> moves at constant speed in a circular orbit of radius <i>r</i> around a planet of mass <i>M</i>. The radius is measured from the planet’s center.</p>",
+  "figures": [
+   {
+    "type": "svg",
+    "svg": "<svg class=\"fig\" viewBox=\"0 0 240 170\" width=\"240\" height=\"170\" role=\"img\" aria-label=\"A satellite of mass m in a circular orbit of radius r around a planet of mass M.\">\n<circle cx=\"110\" cy=\"85\" r=\"68\" class=\"fill-none s-mute\" stroke-dasharray=\"4 4\"/><circle cx=\"110\" cy=\"85\" r=\"22\" class=\"fill-soft s-ink\" stroke-width=\"1.5\"/><text x=\"110\" y=\"89\" text-anchor=\"middle\" font-style=\"italic\">M</text>\n<line x1=\"132\" y1=\"85\" x2=\"171\" y2=\"85\" class=\"s-mute\"/><text x=\"148\" y=\"80\" font-style=\"italic\">r</text><circle cx=\"178\" cy=\"85\" r=\"6\" class=\"f-ink\"/><text x=\"190\" y=\"89\" font-style=\"italic\">m</text>\n<line x1=\"178.0\" y1=\"74.0\" x2=\"178.0\" y2=\"48.0\" class=\"s-acc\" stroke-width=\"2\"/><polygon points=\"178.0,40.0 174.0,48.0 182.0,48.0\" class=\"f-acc\"/><text x=\"184\" y=\"46\" font-style=\"italic\">v</text></svg>",
+    "alt": "A satellite of mass m in a circular orbit of radius r around a planet of mass M."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "prompt": "<p>A student says: “A satellite with more mass has to move faster to stay in the same orbit, because gravity pulls on it harder.” Without writing any equations, explain whether the student is correct.</p>",
+    "points": 2,
+    "topic": "2.9",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States that the claim is incorrect: the speed needed for that orbit does not depend on the satellite’s mass"
+     },
+     {
+      "pts": 1,
+      "criterion": "Explains that gravity is the only force and provides the centripetal force. More mass means a stronger pull, but also proportionally more force needed to keep the satellite on the same circle at the same speed"
+     }
+    ],
+    "model": "<p>The student is not correct. Gravity is the only force on the satellite, and it is what bends the path into a circle. A satellite with twice the mass is pulled twice as hard, but it also needs twice the force to follow the same circle at the same speed. The two effects cancel, in the same way that all objects fall with the same acceleration.</p>"
+   },
+   {
+    "label": "(b)",
+    "prompt": "<p>Derive expressions for the satellite’s orbital speed <i>v</i> and its period <i>T</i> in terms of <i>M</i>, <i>r</i> and physical constants.</p>",
+    "points": 3,
+    "topic": "2.6",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Sets the gravitational force equal to mass times centripetal acceleration: <i>GMm</i>/<i>r</i>² = <i>mv</i>²/<i>r</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "<i>v</i> = √(<i>GM</i>/<i>r</i>)"
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses <i>v</i> = 2π<i>r</i>/<i>T</i> to get <i>T</i> = 2π√(<i>r</i>³/(<i>GM</i>))"
+     }
+    ],
+    "model": "<p><i>GMm</i>/<i>r</i>² = <i>mv</i>²/<i>r</i>, so <i>v</i> = √(<i>GM</i>/<i>r</i>).</p><p>The satellite travels one circumference each period, so <i>T</i> = 2π<i>r</i>/<i>v</i> = 2π√(<i>r</i>³/(<i>GM</i>)).</p>"
+   },
+   {
+    "label": "(c)",
+    "prompt": "<p>Is your expression for <i>v</i> consistent with your answer to part (a)? Explain briefly.</p>",
+    "points": 1,
+    "topic": "2.9",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Yes: <i>m</i> cancels, so the expression for <i>v</i> does not contain the satellite’s mass"
+     }
+    ],
+    "model": "<p>Yes. The satellite’s mass appears on both sides of the force equation and cancels, so <i>v</i> depends only on the planet’s mass and the orbit’s radius.</p>"
+   },
+   {
+    "label": "(d)",
+    "prompt": "<p>The satellite is moved to a circular orbit of radius 4<i>r</i>. By what factor does its speed change, and by what factor does its period change? Explain how the two results fit together.</p>",
+    "points": 2,
+    "topic": "2.9",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Speed is halved, because <i>v</i> ∝ 1/√<i>r</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Period is 8 times as long, because <i>T</i> ∝ <i>r</i><sup>3/2</sup>, or because the path is 4 times as long and the speed is half"
+     }
+    ],
+    "model": "<p><i>v</i> ∝ 1/√<i>r</i>, so the speed is half. <i>T</i> ∝ <i>r</i><sup>3/2</sup>, so the period is 4<sup>3/2</sup> = 8 times as long. These agree: the circumference is 4 times as long and the satellite covers it at half the speed, so one orbit takes 8 times as long.</p>"
+   }
+  ]
+ },
+ {
+  "id": "K1",
+  "kind": "long",
+  "type": "Class quiz style",
+  "points": 12,
+  "title": "Cyclist braking for a branch",
+  "topics": [
+   "1.2",
+   "1.3"
+  ],
+  "unit": 1,
+  "intro": "<p>A cyclist rides east along a straight, level bike path at a constant speed <i>v</i><sub>0</sub>. At time <i>t</i> = 0 she sees a fallen branch on the path ahead. During her reaction time <i>t</i><sub>r</sub> she keeps riding at the same speed. Then she brakes, and the bike slows with a constant acceleration of magnitude <i>a</i> until it stops. Treat the cyclist and bike as one object moving in a straight line.</p>",
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "prompt": "<p><b>Identify</b> an equation, or set of equations, that can be used to determine the total distance <i>D</i> the cyclist travels from <i>t</i> = 0 until she stops. Algebraically <b>solve</b> for <i>D</i> in terms of <i>v</i><sub>0</sub>, <i>t</i><sub>r</sub> and <i>a</i>. <b>List</b> any assumptions that are necessary to use the equation, or set of equations.</p>",
+    "points": 3,
+    "topic": "1.2",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Uses constant velocity for the reaction stage: <i>d</i><sub>1</sub> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub>."
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses a constant-acceleration equation for braking, for example <i>v</i>² = <i>v</i><sub>0</sub>² − 2<i>a</i><i>d</i><sub>2</sub> with final <i>v</i> = 0, and gets <i>D</i> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub> + <i>v</i><sub>0</sub>²/(2<i>a</i>)."
+     },
+     {
+      "pts": 1,
+      "criterion": "Lists at least one valid assumption, for example that braking starts at the instant the reaction time ends (the brakes do not take time to build up), or that the cyclist and bike move together as one object. Stating that the speed stays exactly <i>v</i><sub>0</sub> during the reaction time and that the braking acceleration stays constant also counts, because the equations need them."
+     }
+    ],
+    "model": "<p>Reaction stage, constant velocity: <i>d</i><sub>1</sub> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub>. Braking stage, constant acceleration: <i>v</i>² = <i>v</i><sub>0</sub>² − 2<i>a</i><i>d</i><sub>2</sub>. The bike stops, so <i>v</i> = 0 and <i>d</i><sub>2</sub> = <i>v</i><sub>0</sub>²/(2<i>a</i>). Total: <i>D</i> = <i>d</i><sub>1</sub> + <i>d</i><sub>2</sub> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub> + <i>v</i><sub>0</sub>²/(2<i>a</i>). Assumptions: the speed stays exactly <i>v</i><sub>0</sub> during the reaction time; braking starts at the instant the reaction time ends, and the braking acceleration is constant from that instant (it does not build up gradually); the path is straight; the cyclist and bike move together as one object.</p>"
+   },
+   {
+    "label": "(b)",
+    "prompt": "<p>The cyclist’s speed is 8.0 m/s, her reaction time is 0.50 s, and the brakes give the bike an acceleration of magnitude 4.0 m/s². How far does she travel from <i>t</i> = 0 until she stops?</p>",
+    "points": 2,
+    "topic": "1.2",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Reaction distance: (8.0 m/s)(0.50 s) = 4.0 m."
+     },
+     {
+      "pts": 1,
+      "criterion": "Braking distance: (8.0 m/s)²/(2 × 4.0 m/s²) = 8.0 m, so the total distance is 12 m."
+     }
+    ],
+    "model": "<p><i>d</i><sub>1</sub> = (8.0 m/s)(0.50 s) = 4.0 m. <i>d</i><sub>2</sub> = (8.0 m/s)²/(2 × 4.0 m/s²) = (64 m²/s²)/(8.0 m/s²) = 8.0 m. <i>D</i> = 4.0 m + 8.0 m = 12 m.</p>"
+   },
+   {
+    "label": "(c)",
+    "prompt": "<p>How long after she sees the branch does the bike come to a stop?</p>",
+    "points": 2,
+    "topic": "1.2",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Braking time from <i>v</i> = <i>v</i><sub>0</sub> − <i>a</i><i>t</i>: (8.0 m/s)/(4.0 m/s²) = 2.0 s."
+     },
+     {
+      "pts": 1,
+      "criterion": "Adds the reaction time: total time 0.50 s + 2.0 s = 2.5 s."
+     }
+    ],
+    "model": "<p>Braking: 0 = <i>v</i><sub>0</sub> − <i>a</i><i>t</i><sub>b</sub>, so <i>t</i><sub>b</sub> = <i>v</i><sub>0</sub>/<i>a</i> = (8.0 m/s)/(4.0 m/s²) = 2.0 s. Total time = <i>t</i><sub>r</sub> + <i>t</i><sub>b</sub> = 0.50 s + 2.0 s = 2.5 s.</p>"
+   },
+   {
+    "label": "(d)",
+    "prompt": "<p><b>Plot</b> the position, velocity and acceleration vs. time curves for the cyclist from <i>t</i> = 0 until she stops, using the values from parts (b) and (c). Regard her position at <i>t</i> = 0 as the origin, and take west, backward and opposite to her motion, as the positive direction.</p>",
+    "points": 3,
+    "topic": "1.3",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Position: starts at 0, falls in a straight line to −4.0 m at 0.50 s, then curves, getting flatter, to −12 m at 2.5 s, where the slope is zero. The curve joins the line smoothly at 0.50 s, with the same slope (−8.0 m/s) and no corner. All positions after <i>t</i> = 0 are negative."
+     },
+     {
+      "pts": 1,
+      "criterion": "Velocity: constant at −8.0 m/s from 0 to 0.50 s, then a straight line rising to 0 at 2.5 s."
+     },
+     {
+      "pts": 1,
+      "criterion": "Acceleration: zero from 0 to 0.50 s, then constant at +4.0 m/s² from 0.50 s to 2.5 s."
+     }
+    ],
+    "model": "<p>With west positive, her eastward velocity is −8.0 m/s. Position: a straight line from 0 to −4.0 m over the first 0.50 s, then a curve that joins the line smoothly at 0.50 s (same slope, no corner), flattens out and reaches −12 m with zero slope at 2.5 s. Velocity: −8.0 m/s until 0.50 s, then a straight line up to 0 at 2.5 s. Acceleration: 0 until 0.50 s, then +4.0 m/s² until 2.5 s. It is positive because the bike slows down while moving in the negative direction.</p>",
+    "pads": [
+     {
+      "id": "K1-d1",
+      "kind": "axes",
+      "xl": "t (s)",
+      "yl": "x (m)",
+      "cap": "Position"
+     },
+     {
+      "id": "K1-d2",
+      "kind": "axes",
+      "xl": "t (s)",
+      "yl": "v (m/s)",
+      "cap": "Velocity"
+     },
+     {
+      "id": "K1-d3",
+      "kind": "axes",
+      "xl": "t (s)",
+      "yl": "a (m/s/s)",
+      "cap": "Acceleration"
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 260 170\" width=\"260\" height=\"170\" role=\"img\" aria-label=\"Position against time: a straight line from 0 at 0 s down to −4.0 m at 0.50 s, then a curve that keeps falling but flattens out, reaching −12 m with zero slope at 2.5 s.\"><line x1=\"71.11111111111111\" x2=\"71.11111111111111\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"102.22222222222223\" x2=\"102.22222222222223\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"133.33333333333331\" x2=\"133.33333333333331\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"164.44444444444446\" x2=\"164.44444444444446\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"195.55555555555554\" x2=\"195.55555555555554\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"137.14285714285714\" y2=\"137.14285714285714\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"101.71428571428572\" y2=\"101.71428571428572\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"66.28571428571428\" y2=\"66.28571428571428\" class=\"s-line\"/><line x1=\"40.0\" y1=\"146.0\" x2=\"40.0\" y2=\"20.0\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"40.0,12.0 36.0,20.0 44.0,20.0\" class=\"f-ink\"/><line x1=\"40.0\" y1=\"30.9\" x2=\"208.0\" y2=\"30.9\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"216.0,30.9 208.0,26.9 208.0,34.9\" class=\"f-ink\"/><text x=\"47\" y=\"13\">x (m)</text><text x=\"220\" y=\"34.85714285714285\">t (s)</text><line x1=\"71.11111111111111\" x2=\"71.11111111111111\" y1=\"27.857142857142847\" y2=\"33.85714285714285\" class=\"s-ink\"/><text x=\"71.11111111111111\" y=\"45.85714285714285\" text-anchor=\"middle\" class=\"t-sm\">0.5</text><line x1=\"102.22222222222223\" x2=\"102.22222222222223\" y1=\"27.857142857142847\" y2=\"33.85714285714285\" class=\"s-ink\"/><text x=\"102.22222222222223\" y=\"45.85714285714285\" text-anchor=\"middle\" class=\"t-sm\">1</text><line x1=\"133.33333333333331\" x2=\"133.33333333333331\" y1=\"27.857142857142847\" y2=\"33.85714285714285\" class=\"s-ink\"/><text x=\"133.33333333333331\" y=\"45.85714285714285\" text-anchor=\"middle\" class=\"t-sm\">1.5</text><line x1=\"164.44444444444446\" x2=\"164.44444444444446\" y1=\"27.857142857142847\" y2=\"33.85714285714285\" class=\"s-ink\"/><text x=\"164.44444444444446\" y=\"45.85714285714285\" text-anchor=\"middle\" class=\"t-sm\">2</text><line x1=\"195.55555555555554\" x2=\"195.55555555555554\" y1=\"27.857142857142847\" y2=\"33.85714285714285\" class=\"s-ink\"/><text x=\"195.55555555555554\" y=\"45.85714285714285\" text-anchor=\"middle\" class=\"t-sm\">2.5</text><line x1=\"37\" x2=\"43\" y1=\"137.14285714285714\" y2=\"137.14285714285714\" class=\"s-ink\"/><text x=\"34\" y=\"141.14285714285714\" text-anchor=\"end\" class=\"t-sm\">-12</text><line x1=\"37\" x2=\"43\" y1=\"101.71428571428572\" y2=\"101.71428571428572\" class=\"s-ink\"/><text x=\"34\" y=\"105.71428571428572\" text-anchor=\"end\" class=\"t-sm\">-8</text><line x1=\"37\" x2=\"43\" y1=\"66.28571428571428\" y2=\"66.28571428571428\" class=\"s-ink\"/><text x=\"34\" y=\"70.28571428571428\" text-anchor=\"end\" class=\"t-sm\">-4</text><polyline fill=\"none\" class=\"s-acc\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" points=\"40.0,30.9 71.1,66.3 77.3,73.2 83.6,79.7 89.8,85.9 96.0,91.8 102.2,97.3 108.4,102.4 114.7,107.2 120.9,111.6 127.1,115.7 133.3,119.4 139.6,122.8 145.8,125.8 152.0,128.5 158.2,130.8 164.4,132.7 170.7,134.3 176.9,135.5 183.1,136.4 189.3,137.0 195.6,137.1\"/></svg>",
+      "alt": "Position against time: a straight line from 0 at 0 s down to −4.0 m at 0.50 s, then a curve that keeps falling but flattens out, reaching −12 m with zero slope at 2.5 s.",
+      "caption": "Position"
+     },
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 260 170\" width=\"260\" height=\"170\" role=\"img\" aria-label=\"Velocity against time: a horizontal line at −8.0 m/s from 0 to 0.50 s, then a straight line rising to 0 at 2.5 s.\"><line x1=\"71.11111111111111\" x2=\"71.11111111111111\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"102.22222222222223\" x2=\"102.22222222222223\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"133.33333333333331\" x2=\"133.33333333333331\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"164.44444444444446\" x2=\"164.44444444444446\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"195.55555555555554\" x2=\"195.55555555555554\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"133.6\" y2=\"133.6\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"108.80000000000001\" y2=\"108.80000000000001\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"84\" y2=\"84\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"59.2\" y2=\"59.2\" class=\"s-line\"/><line x1=\"40.0\" y1=\"146.0\" x2=\"40.0\" y2=\"20.0\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"40.0,12.0 36.0,20.0 44.0,20.0\" class=\"f-ink\"/><line x1=\"40.0\" y1=\"34.4\" x2=\"208.0\" y2=\"34.4\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"216.0,34.4 208.0,30.4 208.0,38.4\" class=\"f-ink\"/><text x=\"47\" y=\"13\">v (m/s)</text><text x=\"220\" y=\"38.39999999999999\">t (s)</text><line x1=\"71.11111111111111\" x2=\"71.11111111111111\" y1=\"31.39999999999999\" y2=\"37.39999999999999\" class=\"s-ink\"/><text x=\"71.11111111111111\" y=\"49.39999999999999\" text-anchor=\"middle\" class=\"t-sm\">0.5</text><line x1=\"102.22222222222223\" x2=\"102.22222222222223\" y1=\"31.39999999999999\" y2=\"37.39999999999999\" class=\"s-ink\"/><text x=\"102.22222222222223\" y=\"49.39999999999999\" text-anchor=\"middle\" class=\"t-sm\">1</text><line x1=\"133.33333333333331\" x2=\"133.33333333333331\" y1=\"31.39999999999999\" y2=\"37.39999999999999\" class=\"s-ink\"/><text x=\"133.33333333333331\" y=\"49.39999999999999\" text-anchor=\"middle\" class=\"t-sm\">1.5</text><line x1=\"164.44444444444446\" x2=\"164.44444444444446\" y1=\"31.39999999999999\" y2=\"37.39999999999999\" class=\"s-ink\"/><text x=\"164.44444444444446\" y=\"49.39999999999999\" text-anchor=\"middle\" class=\"t-sm\">2</text><line x1=\"195.55555555555554\" x2=\"195.55555555555554\" y1=\"31.39999999999999\" y2=\"37.39999999999999\" class=\"s-ink\"/><text x=\"195.55555555555554\" y=\"49.39999999999999\" text-anchor=\"middle\" class=\"t-sm\">2.5</text><line x1=\"37\" x2=\"43\" y1=\"133.6\" y2=\"133.6\" class=\"s-ink\"/><text x=\"34\" y=\"137.6\" text-anchor=\"end\" class=\"t-sm\">-8</text><line x1=\"37\" x2=\"43\" y1=\"108.80000000000001\" y2=\"108.80000000000001\" class=\"s-ink\"/><text x=\"34\" y=\"112.80000000000001\" text-anchor=\"end\" class=\"t-sm\">-6</text><line x1=\"37\" x2=\"43\" y1=\"84\" y2=\"84\" class=\"s-ink\"/><text x=\"34\" y=\"88\" text-anchor=\"end\" class=\"t-sm\">-4</text><line x1=\"37\" x2=\"43\" y1=\"59.2\" y2=\"59.2\" class=\"s-ink\"/><text x=\"34\" y=\"63.2\" text-anchor=\"end\" class=\"t-sm\">-2</text><polyline fill=\"none\" class=\"s-acc\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" points=\"40.0,133.6 71.1,133.6 195.6,34.4\"/></svg>",
+      "alt": "Velocity against time: a horizontal line at −8.0 m/s from 0 to 0.50 s, then a straight line rising to 0 at 2.5 s.",
+      "caption": "Velocity"
+     },
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 260 170\" width=\"260\" height=\"170\" role=\"img\" aria-label=\"Acceleration against time: zero from 0 to 0.50 s, then a horizontal line at +4.0 m/s² from 0.50 s to 2.5 s.\"><line x1=\"71.11111111111111\" x2=\"71.11111111111111\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"102.22222222222223\" x2=\"102.22222222222223\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"133.33333333333331\" x2=\"133.33333333333331\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"164.44444444444446\" x2=\"164.44444444444446\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"195.55555555555554\" x2=\"195.55555555555554\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"108.80000000000001\" y2=\"108.80000000000001\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"84\" y2=\"84\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"59.2\" y2=\"59.2\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"34.39999999999999\" y2=\"34.39999999999999\" class=\"s-line\"/><line x1=\"40.0\" y1=\"146.0\" x2=\"40.0\" y2=\"20.0\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"40.0,12.0 36.0,20.0 44.0,20.0\" class=\"f-ink\"/><line x1=\"40.0\" y1=\"133.6\" x2=\"208.0\" y2=\"133.6\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"216.0,133.6 208.0,129.6 208.0,137.6\" class=\"f-ink\"/><text x=\"47\" y=\"13\">a (m/s/s)</text><text x=\"220\" y=\"137.6\">t (s)</text><line x1=\"71.11111111111111\" x2=\"71.11111111111111\" y1=\"130.6\" y2=\"136.6\" class=\"s-ink\"/><text x=\"71.11111111111111\" y=\"148.6\" text-anchor=\"middle\" class=\"t-sm\">0.5</text><line x1=\"102.22222222222223\" x2=\"102.22222222222223\" y1=\"130.6\" y2=\"136.6\" class=\"s-ink\"/><text x=\"102.22222222222223\" y=\"148.6\" text-anchor=\"middle\" class=\"t-sm\">1</text><line x1=\"133.33333333333331\" x2=\"133.33333333333331\" y1=\"130.6\" y2=\"136.6\" class=\"s-ink\"/><text x=\"133.33333333333331\" y=\"148.6\" text-anchor=\"middle\" class=\"t-sm\">1.5</text><line x1=\"164.44444444444446\" x2=\"164.44444444444446\" y1=\"130.6\" y2=\"136.6\" class=\"s-ink\"/><text x=\"164.44444444444446\" y=\"148.6\" text-anchor=\"middle\" class=\"t-sm\">2</text><line x1=\"195.55555555555554\" x2=\"195.55555555555554\" y1=\"130.6\" y2=\"136.6\" class=\"s-ink\"/><text x=\"195.55555555555554\" y=\"148.6\" text-anchor=\"middle\" class=\"t-sm\">2.5</text><line x1=\"37\" x2=\"43\" y1=\"108.80000000000001\" y2=\"108.80000000000001\" class=\"s-ink\"/><text x=\"34\" y=\"112.80000000000001\" text-anchor=\"end\" class=\"t-sm\">1</text><line x1=\"37\" x2=\"43\" y1=\"84\" y2=\"84\" class=\"s-ink\"/><text x=\"34\" y=\"88\" text-anchor=\"end\" class=\"t-sm\">2</text><line x1=\"37\" x2=\"43\" y1=\"59.2\" y2=\"59.2\" class=\"s-ink\"/><text x=\"34\" y=\"63.2\" text-anchor=\"end\" class=\"t-sm\">3</text><line x1=\"37\" x2=\"43\" y1=\"34.39999999999999\" y2=\"34.39999999999999\" class=\"s-ink\"/><text x=\"34\" y=\"38.39999999999999\" text-anchor=\"end\" class=\"t-sm\">4</text><polyline fill=\"none\" class=\"s-acc\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" points=\"40.0,133.6 71.1,133.6\"/><polyline fill=\"none\" class=\"s-acc\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" points=\"71.1,34.4 195.6,34.4\"/></svg>",
+      "alt": "Acceleration against time: zero from 0 to 0.50 s, then a horizontal line at +4.0 m/s² from 0.50 s to 2.5 s.",
+      "caption": "Acceleration"
+     }
+    ]
+   },
+   {
+    "label": "(e)",
+    "prompt": "<p>If the cyclist had been riding at 16 m/s instead, with the same reaction time and the same braking acceleration, how would that affect the values found in parts (b) and (c)? Explain.</p>",
+    "points": 2,
+    "topic": "1.2",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "The distance increases to 40 m, more than double: the reaction distance doubles to 8.0 m and the braking distance, proportional to <i>v</i><sub>0</sub>², quadruples to 32 m."
+     },
+     {
+      "pts": 1,
+      "criterion": "The time increases to 4.5 s, less than double: the braking time, proportional to <i>v</i><sub>0</sub>, doubles to 4.0 s while the reaction time stays 0.50 s."
+     }
+    ],
+    "model": "<p>From part (a), <i>D</i> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub> + <i>v</i><sub>0</sub>²/(2<i>a</i>). Doubling <i>v</i><sub>0</sub> doubles the first term, from 4.0 m to 8.0 m, and quadruples the second, from 8.0 m to 32 m, so <i>D</i> = 40 m, more than twice 12 m. The braking time <i>v</i><sub>0</sub>/<i>a</i> doubles from 2.0 s to 4.0 s, but the reaction time does not change, so the total time is 0.50 s + 4.0 s = 4.5 s, less than twice 2.5 s.</p>"
+   }
+  ],
+  "style": "class"
+ },
+ {
+  "id": "K2",
+  "kind": "long",
+  "type": "Class quiz style",
+  "points": 12,
+  "title": "A child on a sled",
+  "topics": [
+   "2.1",
+   "2.5",
+   "2.7"
+  ],
+  "unit": 2,
+  "intro": "<p>A parent pulls a sled across level, snowy ground with a rope tied to the front of the sled. A child sits on the sled and does not slide on it. The rope makes an angle <i>θ</i> above the horizontal and pulls with a constant tension <i>F</i><sub>T</sub>. The child has mass <i>m</i><sub>c</sub>, the sled has mass <i>m</i><sub>s</sub>, and the coefficient of kinetic friction between the sled and the snow is <i>μ</i><sub>k</sub>. The sled moves to the left and speeds up. Air resistance is negligible.</p>",
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "prompt": "<p><b>Draw and label</b> a free-body diagram for each prompt below, on the dot under its box. Box 1: the child and sled together, treated as one object. Box 2: the child alone. Draw each force as an arrow starting at the dot. Make larger forces longer arrows, and draw forces of equal size with equal lengths. Take left, the direction of motion, as the positive x-direction and up as the positive y-direction.</p>",
+    "points": 3,
+    "topic": "2.1",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Box 1 shows exactly four forces: <i>F</i><sub>g</sub> straight down, the normal force <i>F</i><sub>N</sub> from the snow straight up, <i>F</i><sub>T</sub> up and to the left at angle <i>θ</i> above the horizontal, and kinetic friction <i>f</i><sub>k</sub> to the right. There is no extra forward force and no separate weight of the child."
+     },
+     {
+      "pts": 1,
+      "criterion": "Box 1 draws <i>F</i><sub>N</sub> shorter than <i>F</i><sub>g</sub>, because the rope’s upward pull supports part of the weight."
+     },
+     {
+      "pts": 1,
+      "criterion": "Box 2 shows <i>F</i><sub>g</sub> down and <i>F</i><sub>N</sub> up with equal lengths, and a static friction force <i>f</i><sub>s</sub> from the sled pointing to the left, the direction of the child’s acceleration."
+     }
+    ],
+    "model": "<p>Box 1 (child and sled together): the gravitational force <i>F</i><sub>g</sub> = (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> straight down; the normal force <i>F</i><sub>N1</sub> from the snow straight up, shorter than <i>F</i><sub>g</sub>; the rope’s tension <i>F</i><sub>T</sub> up and to the left at angle <i>θ</i>; kinetic friction <i>f</i><sub>k</sub> from the snow to the right, opposite the motion. <i>F</i><sub>T</sub> is longer than <i>f</i><sub>k</sub>, because the horizontal part of <i>F</i><sub>T</sub> must be larger than <i>f</i><sub>k</sub> for the sled to speed up. Box 2 (child alone): <i>F</i><sub>g</sub> = <i>m</i><sub>c</sub><i>g</i> down and the normal force <i>F</i><sub>N2</sub> from the sled up, equal in length; static friction <i>f</i><sub>s</sub> from the sled to the left. It points forward because it is the only horizontal force on the child, and the child speeds up to the left.</p>",
+    "pads": [
+     {
+      "id": "K2-a1",
+      "kind": "dot",
+      "cap": "Box 1: child and sled together"
+     },
+     {
+      "id": "K2-a2",
+      "kind": "dot",
+      "cap": "Box 2: child alone"
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 180 180\" width=\"180\" height=\"180\" role=\"img\" aria-label=\"Box 1: child and sled together\"><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"146.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,154.0 94.0,146.0 86.0,146.0\" class=\"f-acc\"/><text x=\"90.0\" y=\"171.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"55.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,47.0 86.0,55.0 94.0,55.0\" class=\"f-acc\"/><text x=\"90.0\" y=\"38.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"68.4\" y2=\"73.8\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"62.0,68.9 66.0,76.9 70.8,70.6\" class=\"f-acc\"/><text x=\"51.7\" y=\"65.1\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">T</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"106.0\" y2=\"90.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"114.0,90.0 106.0,86.0 106.0,94.0\" class=\"f-acc\"/><text x=\"127.0\" y=\"94.0\" text-anchor=\"start\" font-style=\"italic\" font-size=\"13\">f<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">k</tspan></text><circle cx=\"90\" cy=\"90\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Box 1: child and sled together",
+      "caption": "Box 1: child and sled together"
+     },
+     {
+      "type": "svg",
+      "svg": "<svg class=\"fig\" viewBox=\"0 0 180 180\" width=\"180\" height=\"180\" role=\"img\" aria-label=\"Box 2: child alone\"><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"138.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,146.0 94.0,138.0 86.0,138.0\" class=\"f-acc\"/><text x=\"90.0\" y=\"163.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"42.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,34.0 86.0,42.0 94.0,42.0\" class=\"f-acc\"/><text x=\"90.0\" y=\"25.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"72.0\" y2=\"90.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"64.0,90.0 72.0,94.0 72.0,86.0\" class=\"f-acc\"/><text x=\"51.0\" y=\"94.0\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">f<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">s</tspan></text><circle cx=\"90\" cy=\"90\" r=\"5\" class=\"f-ink\"/></svg>",
+      "alt": "Box 2: child alone",
+      "caption": "Box 2: child alone"
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "prompt": "<p>Then <b>compose</b> Newton’s second law equations for each box. Each box has both horizontal and vertical forces, so write one equation for each dimension, using the signs from part (a). Call the normal force from the snow on the sled <i>F</i><sub>N1</sub> and the normal force from the sled on the child <i>F</i><sub>N2</sub>, and let <i>a</i> be the magnitude of the acceleration.</p>",
+    "points": 2,
+    "topic": "2.5",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Box 1: Σ<i>F</i><sub>x</sub> = <i>F</i><sub>T</sub> cos <i>θ</i> − <i>f</i><sub>k</sub> = (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>a</i> and Σ<i>F</i><sub>y</sub> = <i>F</i><sub>N1</sub> + <i>F</i><sub>T</sub> sin <i>θ</i> − (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> = 0."
+     },
+     {
+      "pts": 1,
+      "criterion": "Box 2: Σ<i>F</i><sub>x</sub> = <i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i> and Σ<i>F</i><sub>y</sub> = <i>F</i><sub>N2</sub> − <i>m</i><sub>c</sub><i>g</i> = 0."
+     }
+    ],
+    "model": "<p>Box 1: Σ<i>F</i><sub>x</sub> = <i>F</i><sub>T</sub> cos <i>θ</i> − <i>f</i><sub>k</sub> = (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>a</i>. Σ<i>F</i><sub>y</sub> = <i>F</i><sub>N1</sub> + <i>F</i><sub>T</sub> sin <i>θ</i> − (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> = 0, since there is no vertical acceleration. Box 2: Σ<i>F</i><sub>x</sub> = <i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i>. Σ<i>F</i><sub>y</sub> = <i>F</i><sub>N2</sub> − <i>m</i><sub>c</sub><i>g</i> = 0. The horizontal part of the tension is positive because it pulls to the left, and the friction on the sled is negative because it points to the right.</p>"
+   },
+   {
+    "label": "(c)",
+    "prompt": "<p><b>Identify</b> the equation, or set of equations, that can be used to determine the acceleration of the sled. Algebraically <b>solve</b> for <i>a</i> in terms of <i>F</i><sub>T</sub>, <i>θ</i>, <i>μ</i><sub>k</sub>, <i>m</i><sub>c</sub>, <i>m</i><sub>s</sub> and <i>g</i>. <b>List</b> any assumptions that are necessary to use these equations.</p>",
+    "points": 3,
+    "topic": "2.7",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Identifies the two Box 1 equations from part (b) together with <i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>F</i><sub>N1</sub>."
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses <i>F</i><sub>N1</sub> = (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> − <i>F</i><sub>T</sub> sin <i>θ</i>, not (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i>, and reaches <i>a</i> = [<i>F</i><sub>T</sub> cos <i>θ</i> − <i>μ</i><sub>k</sub>((<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> − <i>F</i><sub>T</sub> sin <i>θ</i>)]/(<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)."
+     },
+     {
+      "pts": 1,
+      "criterion": "Lists at least two valid assumptions, for example: the child does not slide on the sled, so both have the same acceleration; the rope is light and its tension and angle stay constant; the ground is level; <i>μ</i><sub>k</sub> is constant; air resistance is negligible."
+     }
+    ],
+    "model": "<p>Use the Box 1 equations, Σ<i>F</i><sub>x</sub> = <i>F</i><sub>T</sub> cos <i>θ</i> − <i>f</i><sub>k</sub> = (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>a</i> and Σ<i>F</i><sub>y</sub> = <i>F</i><sub>N1</sub> + <i>F</i><sub>T</sub> sin <i>θ</i> − (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> = 0, together with <i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>F</i><sub>N1</sub>. The vertical equation gives <i>F</i><sub>N1</sub> = (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> − <i>F</i><sub>T</sub> sin <i>θ</i>, so <i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub>((<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> − <i>F</i><sub>T</sub> sin <i>θ</i>). Substituting into the horizontal equation: <i>a</i> = [<i>F</i><sub>T</sub> cos <i>θ</i> − <i>μ</i><sub>k</sub>((<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> − <i>F</i><sub>T</sub> sin <i>θ</i>)]/(<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>). Assumptions: the child does not slide on the sled, so the child and sled share one acceleration; the rope is light and pulls with constant tension at a constant angle; the ground is level; <i>μ</i><sub>k</sub> is constant; air resistance is negligible.</p>"
+   },
+   {
+    "label": "(d)",
+    "prompt": "<p>The child’s mass is 38 kg and the sled’s mass is 5.0 kg. The tension is 100 N, sin <i>θ</i> = 0.60, cos <i>θ</i> = 0.80 and <i>μ</i><sub>k</sub> = 0.10. Use <i>g</i> = 10 m/s². The sled starts from rest. How fast is the sled moving 4.0 s later? How large is the friction force that the sled exerts on the child?</p>",
+    "points": 2,
+    "topic": "2.5",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "<i>F</i><sub>N1</sub> = 430 N − 60 N = 370 N and <i>f</i><sub>k</sub> = 37 N, so <i>a</i> = (80 N − 37 N)/(43 kg) = 1.0 m/s², and <i>v</i> = <i>a</i><i>t</i> = (1.0 m/s²)(4.0 s) = 4.0 m/s."
+     },
+     {
+      "pts": 1,
+      "criterion": "<i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i> = (38 kg)(1.0 m/s²) = 38 N."
+     }
+    ],
+    "model": "<p>The total mass is 43 kg, so (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> = 430 N. <i>F</i><sub>T</sub> sin <i>θ</i> = 60 N, so <i>F</i><sub>N1</sub> = 370 N and <i>f</i><sub>k</sub> = (0.10)(370 N) = 37 N. <i>F</i><sub>T</sub> cos <i>θ</i> = 80 N, so the net force is 80 N − 37 N = 43 N and <i>a</i> = (43 N)/(43 kg) = 1.0 m/s². Starting from rest, <i>v</i> = <i>a</i><i>t</i> = (1.0 m/s²)(4.0 s) = 4.0 m/s. For the child alone, <i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i> = (38 kg)(1.0 m/s²) = 38 N, directed to the left.</p>"
+   },
+   {
+    "label": "(e)",
+    "prompt": "<p>If the snow were icier, so that <i>μ</i><sub>k</sub> were smaller, while the parent pulled with the same tension at the same angle, how would that affect the speed and the friction force found in part (d)? <b>Explain</b>.</p>",
+    "points": 2,
+    "topic": "2.7",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "The speed after 4.0 s increases: <i>F</i><sub>N1</sub> is unchanged, so a smaller <i>μ</i><sub>k</sub> gives a smaller <i>f</i><sub>k</sub>, a larger net force and a larger acceleration."
+     },
+     {
+      "pts": 1,
+      "criterion": "The friction force on the child increases: it is the only horizontal force on the child, <i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i>, and <i>a</i> is larger. This holds as long as the needed <i>f</i><sub>s</sub> stays within the maximum static friction the sled can exert on the child, so the child still does not slide."
+     }
+    ],
+    "model": "<p>Both values increase. With the same tension and angle, <i>F</i><sub>N1</sub> = (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> − <i>F</i><sub>T</sub> sin <i>θ</i> does not change, so a smaller <i>μ</i><sub>k</sub> makes <i>f</i><sub>k</sub> smaller. The net force <i>F</i><sub>T</sub> cos <i>θ</i> − <i>f</i><sub>k</sub> on the child and sled is larger, so <i>a</i> is larger and <i>v</i> = <i>a</i><i>t</i> after 4.0 s is larger. The sled’s static friction is the only horizontal force on the child, so <i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i>. A larger acceleration needs a larger friction force on the child, even though the snow under the sled is slicker. This holds only while the needed friction stays at or below the maximum static friction between the child and the sled; if the acceleration grew too large, the child would start to slide backward on the sled.</p>"
+   }
+  ],
+  "style": "class"
+ }
+]

@@ -1,0 +1,18 @@
+{"units":[
+ {"unit":1,"name":"Kinematics","weight":"10–15%"},
+ {"unit":2,"name":"Force and Translational Dynamics","weight":"18–23%"}],
+"topics":[
+ {"id":"1.1","unit":1,"name":"Scalars and Vectors","related":["1.2","1.5"]},
+ {"id":"1.2","unit":1,"name":"Displacement, Velocity, and Acceleration","related":["1.3","1.1","1.5"]},
+ {"id":"1.3","unit":1,"name":"Representing Motion","related":["1.2","1.5"]},
+ {"id":"1.4","unit":1,"name":"Reference Frames and Relative Motion","related":["1.1","1.5"]},
+ {"id":"1.5","unit":1,"name":"Vectors and Motion in Two Dimensions","related":["1.2","1.1","1.4"]},
+ {"id":"2.1","unit":2,"name":"Systems and Center of Mass","related":["2.5","2.2"]},
+ {"id":"2.2","unit":2,"name":"Forces and Free-Body Diagrams","related":["2.5","2.7","2.3"]},
+ {"id":"2.3","unit":2,"name":"Newton's Third Law","related":["2.2","2.5"]},
+ {"id":"2.4","unit":2,"name":"Newton's First Law","related":["2.5","2.2"]},
+ {"id":"2.5","unit":2,"name":"Newton's Second Law","related":["2.2","2.7","1.2"]},
+ {"id":"2.6","unit":2,"name":"Gravitational Force","related":["2.9","2.5"]},
+ {"id":"2.7","unit":2,"name":"Kinetic and Static Friction","related":["2.2","2.5"]},
+ {"id":"2.8","unit":2,"name":"Spring Forces","related":["2.5","2.2"]},
+ {"id":"2.9","unit":2,"name":"Circular Motion","related":["2.5","2.6","2.2"]}]}

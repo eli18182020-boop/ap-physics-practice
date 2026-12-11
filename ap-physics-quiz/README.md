@@ -1,0 +1,56 @@
+# AP Physics 1 final review: Units 1 and 2
+
+A study site for an AP Physics 1 final on Units 1 (kinematics) and 2 (forces and translational dynamics). It is published as a private Claude artifact and kept here as source. `QUIZ_FORMAT.md` describes what the site must include; `examples/` holds the class quiz formats it copies.
+
+Tabs: Multiple choice (exam or study mode; full practice final, half-length exam, quick check, class-style test, build your own, follow-up quizzes), Adaptive practice, Free-body diagrams, Free response, Study guide, Results (past tests with full reviews).
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | page shell, tab bar, script list (generator files go in the `<!--GEN-->` block) |
+| `styles.css` | all styles, light and dark |
+| `rich.js` | safe rendering of the small HTML subset used in the data |
+| `fig.js` | figures: inline SVG, tables, graphs |
+| `ref.js` | the equation sheet |
+| `gen.js`, `gen-u*.js` | framework and generators for fresh-number questions (`docs/GEN_GUIDE.md`) |
+| `engine.js` | test building, scoring, analysis and follow-up quizzes (no page code) |
+| `store.js` | saving progress: artifact storage, or `localStorage` as a fallback |
+| `ui.js` | buttons, dialogs, toasts, icons, calculator and equation sheet dialogs |
+| `app.js` | start-up, routing, the Multiple choice tab, test builder, Results tab, carry-over of old progress |
+| `exam.js` | the exam player (multiple choice and free response) |
+| `results.js` | the full review of one finished test |
+| `tabs.js` | Adaptive practice, Free-body diagrams, Free response gallery, Study guide |
+| `ai.js` | optional Claude help (needs the artifact's `sample` capability) |
+| `data/` | `topics.json`, `mcq.json`, `frq.json`, `sets.json`, `notes.json` |
+| `docs/` | scope (`TOPICS.md`) and writing guides for generators and review cards |
+| `tools/` | tests (below); `tools/legacy/` converted the earlier single-file page into `data/` once |
+
+`data/*.json` is the source of truth for the questions. Edit it directly. The legacy converter would overwrite it, so do not re-run it.
+
+## Run locally
+
+```sh
+cd ap-physics-quiz
+python3 -m http.server 8766 --bind 127.0.0.1
+# open http://127.0.0.1:8766/index.html
+```
+
+The data is loaded with `fetch`, so opening `index.html` as a file does not work.
+
+## Test
+
+```sh
+node tools/test-engine.js            # test building, unit filters, class tests, scoring, follow-ups
+node tools/test-gen.js               # every generator: structure, text, determinism, variety (add an id prefix to filter)
+# with the local server running (Playwright and Chromium installed):
+node tools/browser-smoke.js          # every tab loads with the right heading and no console errors
+node tools/browser-test-flow.js      # a full class-style test in study mode, through free response and the review
+node tools/browser-test-tabs.js      # adaptive practice, free-body checking, free response gallery, builder, results, phone width
+```
+
+Set `BASE` to test another address and `SHOTS` for the screenshot folder.
+
+## Publish
+
+The site is the artifact "AP Physics 1 Units 1 and 2 exam prep". It needs these capabilities: `db` and `user` (saving progress per student), `sample` (Claude help) and `ui` with `claims: "all"`. Declare capabilities before publishing code that uses them, then publish every file above except `tools/`, `docs/`, the Markdown files and `examples/`, keeping their paths (`data/mcq.json` and so on).
