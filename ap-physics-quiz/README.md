@@ -43,15 +43,16 @@ The data is loaded with `fetch`, so opening `index.html` as a file does not work
 ```sh
 node tools/test-engine.js            # test building, unit filters, class tests, scoring, follow-ups
 node tools/test-gen.js               # every generator: structure, text, determinism, variety (add an id prefix to filter)
-node tools/test-store.js             # saving: confirmed writes, tabs closed mid-save, two devices (about 15 s)
+node tools/test-store.js             # saving: tabs closed mid-save, two devices, visitors who may not save (about 30 s)
 # with the local server running (Playwright and Chromium installed):
 node tools/browser-smoke.js          # every tab loads with the right heading and no console errors
 node tools/browser-test-flow.js      # a full class-style test in study mode, through free response and the review
 node tools/browser-test-tabs.js      # adaptive practice, free-body checking, free response gallery, builder, results, phone width
+node tools/browser-test-no-write.js  # a visitor who may not save to the database: no warning, saved in their browser
 ```
 
 Set `BASE` to test another address and `SHOTS` for the screenshot folder.
 
 ## Publish
 
-The site is the artifact "AP Physics 1 Units 1 and 2 exam prep". It needs these capabilities: `db` and `user` (saving progress per student), `sample` (Claude help) and `ui` with `claims: "all"`. Declare capabilities before publishing code that uses them, then publish every file above except `tools/`, `docs/`, the Markdown files and `examples/`, keeping their paths (`data/mcq.json` and so on).
+The site is the artifact "AP Physics 1 Units 1 and 2 exam prep". It needs these capabilities: `db` and `user` (saving progress per student), `sample` (Claude help) and `ui` with `claims: "all"`. Only the owner, Editors and Contributors inside the organization can save to the database; Viewers, Commenters and everyone from outside the organization save in their own browser (the page switches by itself, with no warning). Declare capabilities before publishing code that uses them, then publish every file above except `tools/`, `docs/`, the Markdown files and `examples/`, keeping their paths (`data/mcq.json` and so on).

@@ -375,12 +375,14 @@
       App.go('review')
     })
   }
-  App.footer = function () {
+  function savedText() {
     var mode = Store.mode()
-    var saved = mode === 'db' ? 'Your progress is saved to your account for this page.' : mode === 'local' ? 'Your progress is saved in this browser only.' : 'Progress cannot be saved in this view, so it lasts until you close the page.'
+    return mode === 'db' ? 'Your progress is saved to your account for this page.' : mode === 'local' ? 'Your progress is saved in this browser only.' : 'Progress cannot be saved in this view, so it lasts until you close the page.'
+  }
+  App.footer = function () {
     return h('footer', { class: 'site-foot' },
       h('p', { class: 'fine', text: 'These are original practice questions written in the style of the AP Physics 1 exam, for a final on Units 1 and 2. This page is not affiliated with or endorsed by College Board, and AP score estimates are rough guides, not predictions.' }),
-      h('p', { class: 'fine', text: saved }))
+      h('p', { class: 'fine save-note', text: savedText() }))
   }
 
   // ---------- build your own ----------
@@ -755,7 +757,7 @@
     g.addEventListener('hashchange', route)
     g.addEventListener('pagehide', function () { if (S.session) App.saveSession(0); Store.flushAll() })
     document.addEventListener('visibilitychange', function () { if (document.hidden) { if (S.session) App.saveSession(0); Store.flushAll() } })
-    Store.onChange(function (mode, err) { if (err && mode !== 'loading' && S.ready && !S.warned) { S.warned = true; UI.toast('Saving ran into a problem. Your work is kept on this device for now.') } })
+    Store.onChange(function (mode, err) { var note = document.querySelector('.save-note'); if (note) note.textContent = savedText(); if (err && mode !== 'loading' && S.ready && !S.warned) { S.warned = true; UI.toast('Saving ran into a problem. Your work is kept on this device for now.') } })
     if (g.claude && typeof g.claude.use === 'function') {
       Promise.resolve(g.claude.use('sample')).then(function (fn) { if (fn) { S.sample = fn; document.documentElement.classList.add('has-ai') } }).catch(function () {})
     }

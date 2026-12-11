@@ -14,14 +14,16 @@ const tick = ms => new Promise(r => setTimeout(r, ms))
 
 // one shared database; each "device" has its own localStorage; set/delete can land, hang or fail
 const server = {}
-let netMode = 'ok' // ok | hang (never answers, not written) | land-hang (written, never answers) | fail
-let reachable = true
+let netMode = 'ok' // ok | hang (never answers, not written) | land-hang (written, never answers) | fail | refuse (not allowed)
+let reachable = true, canWrite = null, setCalls = 0
 function fakeLS() {
   const m = {}
   return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v) }, removeItem: k => { delete m[k] },
     key: i => Object.keys(m)[i] || null, get length() { return Object.keys(m).length }, _m: m }
 }
 function act(write) {
+  setCalls++
+  if (netMode === 'refuse') return Promise.reject({ code: 'invalid_argument', message: 'not allowed' })
   if (netMode === 'hang') return new Promise(() => {})
   if (netMode === 'fail') return Promise.reject(new Error('offline'))
   write()
@@ -31,14 +33,14 @@ const col = { doc: n => ({
   get: () => Promise.resolve({ exists: n in server, data: () => server[n], metadata: { fromCache: false } }),
   set: v => act(() => { server[n] = v }),
   delete: () => act(() => { delete server[n] }) }) }
-globalThis.claude = { use: k => (reachable ? Promise.resolve(k === 'db' ? { collection: () => col } : { id: () => 'u1' }) : new Promise(() => {})) }
+globalThis.claude = { use: k => (reachable ? Promise.resolve(k === 'db' ? { collection: () => col } : { id: () => 'u1', can: () => canWrite }) : new Promise(() => {})) }
 function load(ls) { globalThis.localStorage = ls; delete require.cache[require.resolve(file)]; delete globalThis.Store; require(file); return globalThis.Store }
 const srv = n => (server[n] ? JSON.parse(server[n].json) : null)
 const copy = (ls, n) => (ls._m['ap1-final.sync.' + n] ? JSON.parse(ls._m['ap1-final.sync.' + n]) : null)
 const open = (S, names) => S.open(names || ['state', 'session'], { merge: mergeDoc })
 const ses = (id, updated, answers) => ({ id, updated, stage: 'mcq', answers: answers || {} })
 const st = (hist, prefs) => ({ v: 1, seq: 1, history: hist.map(id => ({ id, at: 1 })), seen: {}, frqSeen: {}, topics: {}, prefs: prefs || {}, fbd: {}, frqDrafts: {}, padDrafts: {}, kept: [] })
-const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMode = 'ok'; reachable = true }
+const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMode = 'ok'; reachable = true; canWrite = null }
 
 ;(async () => {
   // 1. normal writes
@@ -145,6 +147,40 @@ const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMod
   netMode = 'hang'; S.save('att-r1', { id: 'r1', v: 2 }); await tick(5); netMode = 'ok'
   reachable = true; S = load(ls); await S.open(['state'], { merge: mergeDoc })
   r = await S.read('att-r1'); ok(r && r.v === 2, 'read returns the newer unsent value from this device')
+
+  // 13. a Viewer the platform says cannot write: local mode at once, no error, progress kept in this browser
+  reset(); canWrite = false; ls = fakeLS(); S = load(ls); setCalls = 0
+  r = await open(S)
+  ok(r.mode === 'local' && S.error() === null, 'a visitor who cannot write saves in this browser, with no error')
+  S.save('state', st(['v1'])); await tick(5)
+  ok(setCalls === 0 && JSON.parse(ls._m['ap1-final.state']).history.length === 1, 'their progress goes to this browser and nothing is sent')
+  S = load(ls); r = await open(S)
+  ok(r.docs.state && r.docs.state.history[0].id === 'v1', 'their progress is there on the next visit')
+
+  // 14. an outside visitor (the platform says nothing) whose writes are refused: switches once, quietly, and remembers
+  reset(); netMode = 'refuse'; ls = fakeLS(); S = load(ls)
+  const changes = []; S.onChange((m, e) => changes.push(e ? e.message : null))
+  r = await open(S); ok(r.mode === 'db', 'an outside visitor starts in database mode (reads work)')
+  S.save('state', st(['o1'])); S.save('session', ses('s1', 1), 700); await tick(5)
+  ok(S.mode() === 'local' && S.error() === null && changes.every(e => e === null), 'a refused write switches to this browser without an error')
+  await tick(5); S.flushAll(); await tick(5)
+  ok(JSON.parse(ls._m['ap1-final.state']).history[0].id === 'o1' && JSON.parse(ls._m['ap1-final.session']).id === 's1', 'the refused value and the waiting one are both saved in this browser')
+  ok(!Object.keys(ls._m).some(k => k.indexOf('ap1-final.sync.') === 0), 'no database copies are left behind')
+  await tick(10200)
+  ok(S.error() === null, 'no slow-save warning appears after the switch')
+  setCalls = 0; S = load(ls); r = await open(S); S.save('state', st(['o1', 'o2'])); await tick(5)
+  ok(r.mode === 'local' && setCalls === 0 && JSON.parse(ls._m['ap1-final.state']).history.length === 2, 'the next visit saves in this browser straight away')
+  const memo = JSON.parse(ls._m['ap1-final.readonly']); memo.at -= 4 * 86400000; ls._m['ap1-final.readonly'] = JSON.stringify(memo)
+  S = load(ls); r = await open(S); await tick(5)
+  ok(S.mode() === 'local' && r.docs.state.history.length === 2 && JSON.parse(ls._m['ap1-final.state']).history.length === 2, 'after a few days it tries the database again, and nothing is lost when it is still refused')
+  netMode = 'ok'; const m2 = JSON.parse(ls._m['ap1-final.readonly']); m2.at -= 4 * 86400000; ls._m['ap1-final.readonly'] = JSON.stringify(m2)
+  S = load(ls); r = await open(S); await tick(5)
+  ok(S.mode() === 'db' && srv('state') && srv('state').history.length === 2 && !ls._m['ap1-final.state'], 'once given access, their browser progress moves to the database')
+
+  // 15. a value too large for the database is reported, not treated as a refusal
+  reset(); netMode = 'refuse'; ls = fakeLS(); S = load(ls); await open(S)
+  S.save('state', Object.assign(st(['big']), { pad: 'x'.repeat(300000) })); await tick(5)
+  ok(S.mode() === 'db' && S.error() && S.error().code === 'invalid_argument', 'an over-large document is reported as a saving problem')
 
   console.log(pass + ' passed, ' + fails + ' failed')
   process.exit(fails ? 1 : 0)
