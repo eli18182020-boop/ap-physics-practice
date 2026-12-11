@@ -71,6 +71,8 @@ Questions should also look like the student's class quizzes and tests, because t
 
 Class-style questions carry `style: "class"` (multiple choice in `data/mcq.json`, written questions in `data/frq.json`). Keep adding to both when writing new material.
 
+An existing question can also be rewritten into a class format. Keep its `id`, `topic` and `unit`, so the student's progress on it still counts, and keep the physics idea it tests. Set `style: "class"` and leave each topic at least 10 questions without it, so tests that leave out class formats still have enough. Have a checker who has not seen the key solve each rewrite before it goes in, as for new questions.
+
 ### Teacher-format photos
 
 When the owner asks to "use the approved teacher-format photos" (or approves some by name):

@@ -195,7 +195,7 @@
     var obstacles = []
     s.series.forEach(function (q) {
       var P = q.pts.map(function (p) { return [X(p[0]), Y(p[1])] })
-      P.forEach(function (p, i) { obstacles.push(p); if (i && /line|curve/.test(q.mode)) for (var f = 1; f < 6; f++) obstacles.push([P[i - 1][0] + (p[0] - P[i - 1][0]) * f / 6, P[i - 1][1] + (p[1] - P[i - 1][1]) * f / 6]) })
+      P.forEach(function (p, i) { obstacles.push(p); if (i && /line|curve/.test(q.mode)) { var n = Math.max(6, Math.ceil(Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) / 6)); for (var f = 1; f < n; f++) obstacles.push([P[i - 1][0] + (p[0] - P[i - 1][0]) * f / n, P[i - 1][1] + (p[1] - P[i - 1][1]) * f / n]) } }) // a point every 6 px, so labels keep clear of long straight lines
     })
     ;(s.marks || []).forEach(function (m) {
       var mx = X(m.x), my = Y(m.y), lw = tw(m.text, 12), best = null
