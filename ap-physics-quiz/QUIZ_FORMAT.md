@@ -72,8 +72,8 @@ Class-style questions carry `style: "class"` (multiple choice in `data/mcq.json`
 
 When the owner asks to "use the approved teacher-format photos" (or approves some by name):
 
-1. List them with the artifact's database tools: the index documents in `formats`, then `formats/<person>/items` (fields `at`, `unit`, `topic`, `kind`, `note`, `photos`). The owner's decision for an item is `reviews/<person>~<itemId>` with `status` `approved`, `rejected` or `used`. Use only `approved` items, unless the owner names others.
-2. Read each photo with the artifact asset tools (`photos` holds asset ids).
+1. List them with the artifact's database tools: the index documents in `formats`, then `formats/<person>/items` (fields `at`, `unit`, `topic`, `kind`, `note`, `photos`). The owner's decision for an item is `reviews/<person>/items/<itemId>`, with `status` `approved`, `rejected` or `used` and the `photos` and `note` the owner approved. Use only `approved` items, unless the owner names others.
+2. Read only the photos listed in the review document (asset ids), with the artifact asset tools. If the item's photos have changed since, the page shows it as waiting again: use the approved ones or ask the owner.
 3. Write down only the format: wording, number and kind of choices, the diagrams or graphs that come with questions, how written questions are laid out, the command words, units and significant figures, and how points are given. Add new formats to `examples/` and to "Class quiz formats" above.
 4. Write new class-style questions in that format, within the scope rules, never copying a question from the photos. Check them the same way as every other question (Content rules).
 5. Ask the owner before marking items `used`, and before deleting anything. On a public page the database tools cannot delete; the owner deletes on the page.

@@ -135,5 +135,22 @@ for (const c of [{ units: [1], topics: ['1.4'], style: 'trap', nMcq: 20 }, { uni
   } catch (e) { check(false, 'app.js checks threw: ' + (e && e.stack || e)) }
   Object.keys(prev).forEach(k => { if (prev[k] === undefined) delete G[k]; else G[k] = prev[k] })
 }
+// The topics someone asked about on the Ask tab: a questions quiz after the fix-it quiz, and none when the fix-it quiz already covers them.
+{ const today = Math.floor(Date.now() / 86400000), s3 = fresh()
+  Object.values(Bk.q).filter(q => q.topic === '2.2').slice(0, 4).forEach(q => { s3.seen[q.id] = { n: 1, c: 0, lastOk: false, last: Date.now() } })
+  s3.topics['2.2'] = { a: 4, c: 0, recent: [0, 0, 0, 0], last: Date.now() } // a weak topic
+  s3.asked = { '1.3': { n: 1, last: today } }
+  let keys = E.recommend(s3, null).quizzes.map(q => q.key)
+  check(keys[0] === 'fix' && keys[1] === 'asked', 'questions quiz comes right after the fix-it quiz: ' + keys)
+  const aq = E.recommend(s3, null).quizzes[1], ex = E.buildExam(aq.config, s3, 7)
+  check(ex.items.filter(it => it.topic === '1.3').length >= 3, 'the questions quiz is mostly on the topic asked about')
+  s3.asked = { '2.2': { n: 2, last: today } }
+  keys = E.recommend(s3, null).quizzes.map(q => q.key)
+  check(keys.indexOf('asked') < 0, 'no separate questions quiz when the fix-it quiz already covers the topic: ' + keys)
+  s3.asked = { '1.3': { n: 1, last: today - 30 } }
+  keys = E.recommend(s3, null).quizzes.map(q => q.key)
+  check(keys.indexOf('asked') < 0, 'a question asked more than three weeks ago no longer counts')
+  const s4 = fresh(); s4.asked = { '1.3': { n: 1, last: today } }
+  check(E.recommend(s4, null).quizzes[0].key === 'asked', 'with no weak topics, the questions quiz comes first') }
 console.log(fails ? fails + ' check(s) failed' : 'all checks passed')
 if (fails) process.exitCode = 1

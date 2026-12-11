@@ -107,6 +107,30 @@ blobs.add('b_seed')
   await O.click('button:has-text("Adaptive practice")'); await O.waitForTimeout(1200)
   st = await state(O)
   ok(st.ad && st.ad.scope === '1.3' && !('adScope' in st), 'adaptive practice switches to the topic')
+  // with a question already checked in adaptive practice, the switch still happens and Next moves into the topic
+  await O.evaluate(() => { window.App.S.state.ad.scope = 'all'; window.App.saveState() }); await O.goto(base + '#quiz'); await O.goto(base + '#adaptive'); await O.waitForTimeout(800)
+  await O.locator('.choice').first().click(); await O.waitForTimeout(150)
+  const chk = O.locator('button', { hasText: /^Check/ }); if (await chk.count()) await chk.first().click()
+  await O.waitForTimeout(200)
+  await O.goto(base + '#ask'); await O.waitForTimeout(800)
+  await O.click('.ask-item summary >> nth=0'); await O.click('button:has-text("Practice this topic")'); await O.waitForTimeout(300)
+  await O.click('button:has-text("Adaptive practice")'); await O.waitForTimeout(800)
+  st = await state(O)
+  ok(st.ad.scope === '1.3' && st.ad.checked, 'switching topic keeps the checked question on screen')
+  await O.locator('button', { hasText: /^Next/ }).first().click(); await O.waitForTimeout(600)
+  st = await state(O)
+  const nextTopic = await O.evaluate(() => { const A = window.App.S.state.ad; return (window.App.S.B.q[A.cur] || {}).topic })
+  ok(nextTopic === '1.3', 'Next moves into the topic: ' + nextTopic)
+  // the answer's topic line: hidden, parsed, and never cuts the answer short
+  const parse = await O.evaluate(() => { const C = window.App.Community; return [
+    C.stripTopic('6. The most common mistake on this topic: forgetting the sign of g.\nTOPIC: 1.4'), C.topicOf('a\nTOPIC: 1.4'),
+    C.topicOf('Answer.\n**TOPIC:** 2.5'), C.stripTopic('Answer.\n**TOPIC:** 2.5'), C.topicOf('Answer.\nTOPIC: `2.5`'),
+    C.stripTopic('Answer.\nTOPIC: 2.5\n\nGood luck!'), C.topicOf('Answer.\nTOPIC: 2.5\n\nGood luck!'),
+    C.stripTopic('Step one.\nTOP', true), C.topicOf('x\nTOPIC: none'), C.stripTopic('Topic: kinematics is fun') ] })
+  ok(parse[0] === '6. The most common mistake on this topic: forgetting the sign of g.' && parse[1] === '1.4', 'a last line that mentions "topic:" is kept whole')
+  ok(parse[2] === '2.5' && parse[3] === 'Answer.' && parse[4] === '2.5', 'a topic line with stray formatting is still read and hidden')
+  ok(parse[5] === 'Answer.\n\nGood luck!' && parse[6] === '2.5', 'a topic line followed by more text is hidden and read')
+  ok(parse[7] === 'Step one.' && parse[8] === null && parse[9] === 'Topic: kinematics is fun', 'while streaming the start of the topic line is hidden; "none" and ordinary text are left alone: ' + JSON.stringify(parse.slice(7)))
   // teacher format, as the owner
   await O.goto(base + '#format'); await O.waitForTimeout(1500)
   ok(await O.locator('text=Review queue').count() === 1 && await O.locator('.seg-b', { hasText: 'Waiting (1)' }).count() === 1, 'the review queue shows one waiting')
@@ -114,12 +138,19 @@ blobs.add('b_seed')
   await O.click('.fmt-card .ph-btn'); await O.waitForTimeout(300)
   ok(await O.locator('.ph-full').count() === 1, 'a photo opens full size'); await O.keyboard.press('Escape'); await O.waitForTimeout(300)
   await O.click('.fmt-card button:has-text("Approve")'); await O.waitForTimeout(500)
-  ok((db.get('reviews/u_friend~f1') || {}).status === 'approved', 'approving saves the decision')
+  const rv = db.get('reviews/u_friend/items/f1') || {}
+  ok(rv.status === 'approved' && JSON.stringify(rv.photos) === '["b_seed"]', 'approving saves the decision, with exactly the photos approved')
   ok(await O.locator('.seg-b', { hasText: 'Approved (1)' }).count() === 1, 'the counts update')
+  // the sender swaps the photos after approval: it goes back to waiting
+  db.set('formats/u_friend/items/f1', Object.assign({}, db.get('formats/u_friend/items/f1'), { photos: ['b_swapped'] }))
+  await O.goto(base + '#quiz'); await O.goto(base + '#format'); await O.waitForTimeout(1500)
+  ok(await O.locator('.seg-b', { hasText: 'Waiting (1)' }).count() === 1 && await O.locator('.fmt-card', { hasText: 'Changed since it was approved' }).count() === 1, 'photos changed after approval need approving again')
+  await O.click('.fmt-card button:has-text("Approve")'); await O.waitForTimeout(500)
+  ok(JSON.stringify((db.get('reviews/u_friend/items/f1') || {}).photos) === '["b_swapped"]', 'approving again records the new photos')
   await O.setInputFiles('form input[type=file]', { name: 't.png', mimeType: 'image/png', buffer: PNG }); await O.waitForTimeout(400)
   await O.click('button:has-text("Add to the approved list")'); await O.waitForTimeout(1200)
   const ownFmt = [...db.keys()].filter(k => k.startsWith('formats/u_owner/items/'))
-  ok(ownFmt.length === 1 && (db.get('reviews/u_owner~' + ownFmt[0].split('/').pop()) || {}).status === 'approved', 'the owner\'s own photos go straight to approved')
+  ok(ownFmt.length === 1 && (db.get('reviews/u_owner/items/' + ownFmt[0].split('/').pop()) || {}).status === 'approved' && db.has('formats/u_owner'), 'the owner\'s own photos go straight to approved')
 
   // ---------- a friend who may save ----------
   const F = await person('friend', { uid: 'u_friend2', owner: false, level: 'interact' })
@@ -146,13 +177,26 @@ blobs.add('b_seed')
   await F.click('.fmt-card button:has-text("Delete")'); await F.waitForTimeout(300)
   await F.click('.dlg-foot button:has-text("Delete")'); await F.waitForTimeout(600)
   ok(![...db.keys()].some(k => k.startsWith('formats/u_friend2/items/')), 'the friend can delete it before review')
-  ok(!db.has('reviews/u_friend2~x'), 'and cannot write decisions')
+  ok(![...db.keys()].some(k => k.startsWith('reviews/u_friend2')), 'and cannot write decisions')
+  // deleting a question removes it from the owner's list, with its photos
+  await F.goto(base + '#ask'); await F.waitForTimeout(1500)
+  const fdoc = [...db.keys()].find(k => k.startsWith('asks/u_friend2/items/')), fpics = db.get(fdoc).photos
+  await F.click('.ask-item summary >> nth=0'); await F.waitForTimeout(200)
+  await F.click('.ask-item button:has-text("Delete") >> nth=0'); await F.waitForTimeout(800)
+  ok(!db.has(fdoc) && fpics.every(id => !blobs.has(id)), 'deleting a question removes the owner\'s copy and its photos')
+  ok((await state(F)).asksGone.length === 1, 'and it is remembered as deleted')
+  // a question sent long ago (no longer in the last 20) can still be deleted
+  db.set('asks/u_friend2/items/old1', { at: 1700000000000, q: 'An old question about friction', topic: '2.8', a: 'Old answer.', photos: [] })
+  await F.reload(); await F.waitForTimeout(1800)
+  ok(await F.locator('text=Sent earlier').count() === 1 && await F.locator('.ask-item', { hasText: 'An old question about friction' }).count() === 1, 'older questions sent to the owner are listed under Sent earlier')
+  await F.click('.ask-item:has-text("An old question") summary'); await F.click('.ask-item:has-text("An old question") button:has-text("Delete")'); await F.waitForTimeout(600)
+  ok(!db.has('asks/u_friend2/items/old1'), 'and can be deleted there')
 
   // ---------- a friend from outside the organization ----------
   const V = await person('outside', { uid: 'u_out', owner: false, level: 'view' })
   const before = db.size
   await V.goto(base + '#ask'); await V.waitForTimeout(1500)
-  ok(await V.locator('.note', { hasText: 'Your questions stay in your own progress' }).count() === 1, 'an outside friend is told their questions stay private')
+  ok(await V.locator('.note', { hasText: 'Your questions are kept in this browser only' }).count() === 1, 'an outside friend is told their questions stay private')
   await ask(V, 'What is the acceleration at the top of the throw?', false)
   ok(/free fall/.test(await V.locator('.ask-answer').first().textContent()), 'an outside friend still gets an answer')
   await V.waitForTimeout(2500)

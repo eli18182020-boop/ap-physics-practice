@@ -24,6 +24,7 @@
     if (!st || typeof st !== 'object') st = Engine.emptyState()
     ;['seen', 'frqSeen', 'topics', 'prefs', 'fbd', 'frqDrafts', 'padDrafts', 'asked'].forEach(function (k) { if (!st[k] || typeof st[k] !== 'object') st[k] = {} })
     if (!Array.isArray(st.asks)) st.asks = []
+    if (!Array.isArray(st.asksGone)) st.asksGone = []
     if (st.ad && typeof st.ad !== 'object') st.ad = null
     if (!Array.isArray(st.history)) st.history = []
     if (!Array.isArray(st.kept)) st.kept = []
@@ -54,7 +55,8 @@
     fold('frqSeen', function (x) { return x.n || 0 })
     fold('topics', function (x) { return (x.a || 0) + (x.fa || 0) })
     fold('asked', function (x) { return x.n || 0 })
-    a.asks = byNewest(a.asks.concat(b.asks.filter(function (q) { return !a.asks.some(function (p) { return p.id === q.id }) })))
+    a.asksGone = goneList(a.asksGone, b.asksGone)
+    a.asks = byNewest(a.asks.concat(b.asks.filter(function (q) { return !a.asks.some(function (p) { return p.id === q.id }) })), a.asksGone)
     b.kept.forEach(function (id) { if (a.kept.indexOf(id) < 0) a.kept.push(id) })
     Object.keys(b.fbd).forEach(function (k) { if (!a.fbd[k]) a.fbd[k] = b.fbd[k] })
     if (!a.ad && b.ad) a.ad = b.ad
@@ -65,8 +67,10 @@
   // Two devices open at once: a three-way merge against base, the version both last agreed on, keeps each change
   // made on either device since. Where both changed the same thing, this device's change wins.
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b) }
-  /** Questions asked on the Ask tab, newest first, the last 25. */
-  function byNewest(list) { return list.slice().sort(function (x, y) { return (y.at || 0) - (x.at || 0) }).slice(0, 25) }
+  /** Questions asked on the Ask tab, newest first, the last 20, leaving out ones deleted on any device. */
+  function byNewest(list, gone) { return list.filter(function (q) { return q && (!gone || gone.indexOf(q.id) < 0) }).sort(function (x, y) { return (y.at || 0) - (x.at || 0) }).slice(0, 20) }
+  /** Ids of questions deleted on either device (the newest 60). */
+  function goneList(a, b) { var out = (a || []).slice(); (b || []).forEach(function (id) { if (out.indexOf(id) < 0) out.push(id) }); return out.slice(-60) }
   function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x) }
   function merge3(stored, local, base, depth) {
     if (same(local, base)) return stored
@@ -103,7 +107,14 @@
     if (out === s || out === l) out = Object.assign({}, out)
     out.history = mergeList(s.history, l.history, b.history, 'id').sort(function (x, y) { return x.at - y.at })
     out.kept = mergeList(s.kept, l.kept, b.kept)
-    out.asks = byNewest(mergeList(s.asks, l.asks, b.asks, 'id'))
+    out.asksGone = goneList(s.asksGone, l.asksGone)
+    out.asks = byNewest(mergeList(s.asks, l.asks, b.asks, 'id'), out.asksGone)
+    // questions asked on both devices about the same topic all count
+    out.asked = Object.assign({}, out.asked)
+    Object.keys(s.asked).forEach(function (k) {
+      var x = s.asked[k], y = l.asked[k], z = b.asked[k] || { n: 0, last: 0 }
+      if (y && !same(x, z) && !same(y, z)) out.asked[k] = { n: (x.n || 0) + (y.n || 0) - (z.n || 0), last: Math.max(x.last || 0, y.last || 0) }
+    })
     out.ad = merge3(s.ad, l.ad, b.ad, 0) // adaptive practice moves as a whole
     out.seq = Math.max(s.seq || 1, l.seq || 1)
     return normalizeState(out)

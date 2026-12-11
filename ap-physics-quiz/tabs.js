@@ -351,7 +351,7 @@ const STUDY=`
   }
   function save() { App.saveState() }
   function adOwed(A, t) { return A.review.some(function (r) { var q = qOf(r.id), hh = hist(r.id); return q && q.topic === t && !(hh && hh.ok) }) }
-  function adT(t) { var A = ad(); return A.tp[t] || (A.tp[t] = { streak: 0, lvl: 0, n: 0, ok: 0, last: -1, done: false }) }
+  function adT(t) { var c = S().state.ad, A = c && typeof c === 'object' && c.tp ? c : ad(); return A.tp[t] || (A.tp[t] = { streak: 0, lvl: 0, n: 0, ok: 0, last: -1, done: false }) } // never resets a list that is being rebuilt
   function adList(sc) {
     var ks = topicIds()
     if (sc === 'u1') return ks.filter(function (k) { return k[0] === '1' })
@@ -470,7 +470,8 @@ const STUDY=`
     var A = ad(), pend = S().state.adScope
     if (pend) { // asked for from another tab (practice on the topic of a question someone asked)
       delete S().state.adScope
-      if (B().topic[pend] && !A.checked) { A.scope = pend; A.cur = null; A.end = false; A.free = false; A.wk = null }
+      // a checked question stays on screen; Next then moves into the topic. A topic mastered earlier opens for free practice.
+      if (B().topic[pend]) { A.free = !!adT(pend).done; A.scope = pend; A.wk = null; A.end = false; if (!A.checked) A.cur = null } // adSetList below rebuilds the topic list
     }
     adSync(A); adSetList(A)
     if (!A.checked && !A.end && (!A.cur || !qOf(A.cur) || A.list.indexOf(qOf(A.cur).topic) < 0)) adAdvance()

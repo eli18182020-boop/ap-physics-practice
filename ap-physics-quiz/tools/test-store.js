@@ -34,7 +34,15 @@ const col = { doc: n => ({
   get: () => { const v = { exists: n in server, data: (d => () => d)(server[n]), metadata: { fromCache: false } }; return getDelay ? new Promise(r => setTimeout(() => r(v), getDelay)) : Promise.resolve(v) },
   set: v => act(() => { server[n] = v }),
   delete: () => act(() => { delete server[n] }) }) }
-globalThis.claude = { use: k => (reachable ? Promise.resolve(k === 'db' ? { collection: () => col } : { id: () => 'u1', can: () => canWrite }) : new Promise(() => {})) }
+// other accounts (signed in on the same browser) get their own documents
+let uidV = 'u1'
+const others = {}
+function colOf(p) {
+  if (p === 'data/users/u1') return col
+  const m = others[p] || (others[p] = {})
+  return { doc: n => ({ get: () => Promise.resolve({ exists: n in m, data: () => m[n], metadata: { fromCache: false } }), set: v => act(() => { m[n] = v }), delete: () => act(() => { delete m[n] }) }) }
+}
+globalThis.claude = { use: k => (reachable ? Promise.resolve(k === 'db' ? { collection: colOf } : { id: () => uidV, can: () => canWrite }) : new Promise(() => {})) }
 // a separate page (its own window and localStorage), so two devices can be open at the same time
 function loadW(ls) { const w = { localStorage: ls, claude: globalThis.claude }; globalThis.window = w; delete require.cache[require.resolve(file)]; require(file); delete globalThis.window; return w.Store }
 function load(ls) { globalThis.localStorage = ls; delete require.cache[require.resolve(file)]; delete globalThis.Store; require(file); return globalThis.Store }
@@ -43,7 +51,7 @@ const copy = (ls, n) => (ls._m['ap1-final.sync.' + n] ? JSON.parse(ls._m['ap1-fi
 const open = (S, names) => S.open(names || ['state', 'session'], { merge: mergeDoc })
 const ses = (id, updated, answers) => ({ id, updated, stage: 'mcq', answers: answers || {} })
 const st = (hist, prefs) => ({ v: 1, seq: 1, history: hist.map(id => ({ id, at: 1 })), seen: {}, frqSeen: {}, topics: {}, prefs: prefs || {}, fbd: {}, frqDrafts: {}, padDrafts: {}, kept: [] })
-const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMode = 'ok'; reachable = true; canWrite = null }
+const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMode = 'ok'; reachable = true; canWrite = null; uidV = 'u1' }
 
 ;(async () => {
   // 1. normal writes
@@ -176,7 +184,7 @@ const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMod
   const memo = JSON.parse(ls._m['ap1-final.readonly']); memo.at -= 4 * 86400000; ls._m['ap1-final.readonly'] = JSON.stringify(memo)
   S = load(ls); r = await open(S); await tick(5)
   ok(S.mode() === 'local' && r.docs.state.history.length === 2 && JSON.parse(ls._m['ap1-final.state']).history.length === 2, 'after a few days it tries the database again, and nothing is lost when it is still refused')
-  netMode = 'ok'; const m2 = JSON.parse(ls._m['ap1-final.readonly']); m2.at -= 4 * 86400000; ls._m['ap1-final.readonly'] = JSON.stringify(m2)
+  netMode = 'ok'; const mq = JSON.parse(ls._m['ap1-final.readonly']); mq.at -= 4 * 86400000; ls._m['ap1-final.readonly'] = JSON.stringify(mq)
   S = load(ls); r = await open(S); await tick(5)
   ok(S.mode() === 'db' && srv('state') && srv('state').history.length === 2 && !ls._m['ap1-final.state'], 'once given access, their browser progress moves to the database')
 
@@ -229,6 +237,39 @@ const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMod
   // no merge when nothing was saved elsewhere
   gotA.length = 0; PA.save('state', st(['b2', 'fromA', 'fromB', 'b3', 'a4'], { theme: 'dark' })); await tick(5)
   ok(gotA.length === 0 && srv('state').history.length === 5, 'a normal save on one device does not trigger a merge')
+
+  // two accounts on one browser: one person's copies never reach the other's progress
+  reset(); ls = fakeLS(); S = load(ls); await open(S)
+  netMode = 'hang'; S.save('state', st(['secret1'])); await tick(5)
+  ok(copy(ls, 'state') && copy(ls, 'state').uid === 'u1', 'a copy kept on the device records whose it is')
+  netMode = 'ok'; uidV = 'u2'; S = load(ls); r = await open(S)
+  ok(r.mode === 'db' && !(r.docs.state && r.docs.state.history.some(e => e.id === 'secret1')), 'another account opening on the same browser does not get it')
+  ok(copy(ls, 'state') && copy(ls, 'state').uid === 'u1', 'and it stays for its owner')
+  uidV = 'u1'; S = load(ls); r = await open(S); await tick(5)
+  ok(r.docs.state && r.docs.state.history.some(e => e.id === 'secret1') && srv('state').history.some(e => e.id === 'secret1'), 'its owner gets it back next time, and it is sent')
+  // a visitor who may not save keeps local copies; another account does not merge them, and another such visitor starts fresh
+  uidV = 'u3'; canWrite = false; S = load(ls); r = await open(S)
+  ok(r.mode === 'local', 'a visitor who may not save opens in local mode')
+  S.save('state', st(['private3'])); await tick(5)
+  ok(JSON.parse(ls._m['ap1-final.local-who']) === 'u3', 'the browser notes whose local copies it holds')
+  uidV = 'u2'; canWrite = null; S = load(ls); r = await open(S); await tick(5)
+  const u2 = others['data/users/u2'] && others['data/users/u2'].state ? JSON.parse(others['data/users/u2'].state.json) : null
+  ok(r.mode === 'db' && !(r.docs.state && r.docs.state.history.some(e => e.id === 'private3')) && !(u2 && u2.history.some(e => e.id === 'private3')), 'an account that can save does not take in another person\'s local copies')
+  ok(!!ls._m['ap1-final.state'], 'and leaves them alone')
+  uidV = 'u4'; canWrite = false; S = load(ls); r = await open(S)
+  ok(r.mode === 'local' && r.docs.state === null && !ls._m['ap1-final.state'], 'another visitor who may not save starts fresh instead of seeing them')
+  S = load(ls); r = await open(S)
+  ok(r.mode === 'local' && JSON.parse(ls._m['ap1-final.local-who']) === 'u4', 'the browser then holds that visitor\'s copies')
+
+  // questions from the Ask tab: deleted ones stay deleted, and counts from both devices add up
+  const withAsks = (ids, gone, asked) => Object.assign(st([]), { asks: ids.map((id, i) => ({ id, at: 100 + i, q: id })), asksGone: gone || [], asked: asked || {} })
+  let mAsk = mergeDoc('state', withAsks(['q1', 'q2']), withAsks(['q1'], ['q2']), { stale: null })
+  ok(mAsk.asks.map(x => x.id).join() === 'q1' && mAsk.asksGone.indexOf('q2') >= 0, 'a question deleted on one device is not brought back by an older copy: ' + mAsk.asks.map(x => x.id))
+  mAsk = mergeDoc('state', withAsks(['q1', 'q2', 'q3'], [], { '1.3': { n: 2, last: 6 } }), withAsks(['q1'], ['q2'], { '1.3': { n: 2, last: 7 } }), { stale: true, base: withAsks(['q1', 'q2'], [], { '1.3': { n: 1, last: 5 } }) })
+  ok(mAsk.asks.map(x => x.id).sort().join() === 'q1,q3', 'three-way: a deletion and a new question both survive: ' + mAsk.asks.map(x => x.id))
+  ok(mAsk.asked['1.3'].n === 3 && mAsk.asked['1.3'].last === 7, 'questions on the same topic asked on both devices all count: ' + JSON.stringify(mAsk.asked['1.3']))
+  mAsk = mergeDoc('state', withAsks(Array.from({ length: 25 }, (_, i) => 'k' + i)), withAsks([]), { stale: null })
+  ok(mAsk.asks.length === 20 && mAsk.asks[0].id === 'k24', 'the newest 20 questions are kept')
 
   console.log(pass + ' passed, ' + fails + ' failed')
   process.exit(fails ? 1 : 0)

@@ -3,23 +3,29 @@
      on its topic for the person who asked. Their questions are kept in their own saved progress.
    - "Teacher format": photos of how a teacher writes questions, sent to the page owner, who approves or rejects each
      one. Approved photos are used, when the owner asks Claude, to write new class-style questions in that format.
-   What people send is also stored where only the page owner can read it (db paths asks/<id>/… and formats/<id>/…,
-   with the owner's decisions under reviews/, which only the owner can change). The platform lets only the owner,
-   Editors, and Contributors in the owner's organization write there. Everyone else can still ask questions; those
-   stay in their own progress, and the page says so. Text from Claude and from other people is shown as text only. */
+   What people send is also stored where only the page owner can read it:
+     asks/<id> and formats/<id>        an index entry per person, so the owner can find them (written first)
+     asks/<id>/items/<item>            a question: { at, q, topic, a, photos: [asset ids] }
+     formats/<id>/items/<item>         photos: { at, unit, topic, kind, note, photos: [asset ids] }
+     reviews/<id>/items/<item>         the owner's decision on a format item: { status, at, photos, note }; only the
+                                       owner writes it, and it records exactly which photos were approved
+   The platform lets only the owner, Editors, and Contributors in the owner's organization write there. Everyone else
+   can still ask questions; those are kept in their browser, and the page says so. Text from Claude and from other
+   people is shown as text only. */
 (function (g) {
   'use strict'
   var UI = g.UI, h = UI.h, Engine = g.Engine
   var App = g.App = g.App || {}
   function S() { return App.S }
   function B() { return App.S.B }
-  var MAX_PHOTOS = 6, MAX_SIDE = 1600, KEEP_ASKS = 25
+  var MAX_PHOTOS = 6, MAX_SIDE = 1600, KEEP_ASKS = 20, MAX_Q = 1000, MAX_A = 3000, KEEP_GONE = 60
   var KINDS = ['Multiple choice', 'Free response', 'Lab or experiment', 'Worksheet or homework', 'Quiz or test']
 
   // ---------- the shared store: what is sent to the page owner ----------
   var hub = null
   function settle(p, ms) { return new Promise(function (res) { var t = setTimeout(function () { res(null) }, ms); Promise.resolve(p).then(function (v) { clearTimeout(t); res(v) }, function () { clearTimeout(t); res(null) }) }) }
-  /** Resolves once per page load: { db, user, assets, uid, owner, readOnly } (db null when there is no shared store). */
+  /** Resolves once per page load: { db, user, assets, uid, owner, readOnly } (db null when there is no shared store;
+      offline when the page is not running as a published artifact at all). */
   function connect() {
     if (hub) return hub
     var c = g.claude
@@ -57,35 +63,45 @@
   function canSend(ctx) { return !!(ctx && ctx.db && !ctx.readOnly) }
   function newId() { return Date.now().toString(36) + Math.floor(Math.random() * 1679616).toString(36) }
   function blobUrl(id) { return '/_blob/' + encodeURIComponent(id) }
+  /** Photo ids from a document someone else wrote: only plain id strings. */
+  function cleanIds(list) {
+    return Array.isArray(list) ? list.filter(function (id) { return typeof id === 'string' && id.length > 0 && id.length < 200 && id !== '.' && id !== '..' && id.indexOf('/') < 0 }).slice(0, 12) : []
+  }
+  function str(v, max) { return typeof v === 'string' ? v.slice(0, max) : '' }
   function names(ctx, uids) {
     if (!ctx.user || typeof ctx.user.profiles !== 'function' || !uids.length) return Promise.resolve({})
     return settle(ctx.user.profiles(uids), 8000).then(function (m) { return m || {} })
   }
   function who(ctx, map, uid) { return uid === ctx.uid ? 'You' : (map[uid] && map[uid].name) || 'A friend' }
-  /** Every item under prefix/<person>/items, newest first, for the owner. */
-  function listAll(ctx, prefix) {
-    return ctx.db.collection(prefix).get().then(function (snap) {
-      return Promise.all(snap.docs.map(function (d) {
-        return ctx.db.collection(prefix + '/' + d.id + '/items').orderBy('at', 'desc').limit(100).get().then(function (s) {
-          return s.docs.map(function (x) { return { uid: d.id, id: x.id, path: prefix + '/' + d.id + '/items/' + x.id, data: x.data() || {} } }).filter(function (x) { return x.data.at > 0 })
-        }, function () { return [] })
-      }))
-    }).then(function (lists) { return [].concat.apply([], lists).sort(function (a, b) { return (b.data.at || 0) - (a.data.at || 0) }) })
-  }
-  function listMine(ctx, prefix) {
-    return ctx.db.collection(prefix + '/' + ctx.uid + '/items').orderBy('at', 'desc').limit(50).get().then(function (s) {
-      return s.docs.map(function (x) { return { uid: ctx.uid, id: x.id, path: prefix + '/' + ctx.uid + '/items/' + x.id, data: x.data() || {} } }).filter(function (x) { return x.data.at > 0 })
+  function uniq(list) { return list.filter(function (u, i, a) { return a.indexOf(u) === i }) }
+  function itemsOf(ctx, prefix, uid, n) {
+    return ctx.db.collection(prefix + '/' + uid + '/items').orderBy('at', 'desc').limit(n).get().then(function (s) {
+      return s.docs.map(function (x) { return { uid: uid, id: x.id, path: prefix + '/' + uid + '/items/' + x.id, data: x.data() || {} } }).filter(function (x) { return x.data.at > 0 })
     })
   }
-  function reviewsOf(ctx) {
-    return ctx.db.collection('reviews').get().then(function (s) { var m = {}; s.docs.forEach(function (d) { m[d.id] = d.data() || {} }); return m }, function () { return {} })
+  /** Every item under prefix/<person>/items, newest first, for the owner. One person's list failing hides only theirs. */
+  function listAll(ctx, prefix) {
+    return ctx.db.collection(prefix).get().then(function (snap) {
+      return Promise.all(snap.docs.map(function (d) { return itemsOf(ctx, prefix, d.id, 100).catch(function () { return [] }) }))
+    }).then(function (lists) { return [].concat.apply([], lists).sort(function (a, b) { return (b.data.at || 0) - (a.data.at || 0) }) })
   }
-  /** Uploads photos (when this visitor may) and resolves their ids; resolves [] when uploads are not available. */
+  function listMine(ctx, prefix) { return itemsOf(ctx, prefix, ctx.uid, 50) }
+  /** The owner's decisions for these people's format items: { '<uid>/<item>': review }. */
+  function reviewsOf(ctx, uids) {
+    return Promise.all(uids.map(function (u) {
+      return ctx.db.collection('reviews/' + u + '/items').get().then(function (s) { return s.docs.map(function (d) { return [u + '/' + d.id, d.data() || {}] }) }, function () { return [] })
+    })).then(function (lists) { var m = {}; lists.forEach(function (l) { l.forEach(function (p) { m[p[0]] = p[1] }) }); return m })
+  }
+  /** Uploads photos (when this visitor may). Resolves { ids, failed, error }: the ids of the photos that uploaded. */
   function upload(ctx, blobs) {
-    if (!ctx.assets || !blobs.length) return Promise.resolve([])
-    return Promise.all(blobs.map(function (b) { return ctx.assets.upload(b).then(function (r) { return r && r.id }) })).then(function (ids) { return ids.filter(Boolean) })
+    if (!ctx.assets || !blobs.length) return Promise.resolve({ ids: [], failed: blobs.length, error: null })
+    var error = null
+    return Promise.all(blobs.map(function (b) {
+      return Promise.resolve().then(function () { return ctx.assets.upload(b) }).then(function (r) { return r && r.id }, function (e) { error = error || e; return null })
+    })).then(function (ids) { var ok = ids.filter(Boolean); return { ids: ok, failed: blobs.length - ok.length, error: error } })
   }
   function dropAssets(ctx, ids) { if (ctx.assets && ids && ids.length) ids.forEach(function (id) { try { Promise.resolve(ctx.assets.delete(id)).catch(function () {}) } catch (e) {} }) }
+  function sameList(a, b) { return JSON.stringify(cleanIds(a).slice().sort()) === JSON.stringify(cleanIds(b).slice().sort()) }
 
   // ---------- photos ----------
   /** Reads an image file into a JPEG no larger than MAX_SIDE on a side. Resolves null for a file it cannot read. */
@@ -109,35 +125,40 @@
   }
   /** A photo picker: a button, previews with a remove button each, and the chosen photos as JPEG blobs. */
   function picker(label) {
-    var blobs = [], urls = []
-    var input = h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'sr-only', id: 'ph-' + newId() })
+    var blobs = [], urls = [], gone = false
+    var input = h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'sr-only', id: 'ph-' + newId(), tabindex: '-1', 'aria-hidden': 'true' })
     var row = h('div', { class: 'ph-row' }), note = h('p', { class: 'fine', 'aria-live': 'polite' })
     var lab = h('label', { class: 'btn btn-plain', for: input.id, tabindex: '0', role: 'button', onkeydown: function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); input.click() } } }, h('span', { text: label }))
     function draw() {
       UI.clear(row)
       blobs.forEach(function (b, i) {
         row.appendChild(h('figure', { class: 'ph' }, h('img', { src: urls[i], alt: 'Photo ' + (i + 1) }),
-          h('button', { type: 'button', class: 'ph-x', 'aria-label': 'Remove photo ' + (i + 1), onclick: function () { URL.revokeObjectURL(urls[i]); blobs.splice(i, 1); urls.splice(i, 1); draw(); note.textContent = '' } }, '×')))
+          h('button', { type: 'button', class: 'ph-x', 'aria-label': 'Remove photo ' + (i + 1), onclick: function () { URL.revokeObjectURL(urls[i]); blobs.splice(i, 1); urls.splice(i, 1); draw(); note.textContent = ''; lab.focus() } }, '×')))
       })
     }
     input.addEventListener('change', function () {
       var files = Array.prototype.slice.call(input.files || [])
       input.value = ''
-      var room = MAX_PHOTOS - blobs.length
-      if (files.length > room) note.textContent = 'Up to ' + MAX_PHOTOS + ' photos. The rest were left out.'
-      Promise.all(files.slice(0, Math.max(0, room)).map(shrink)).then(function (out) {
-        var bad = 0
-        out.forEach(function (b) { if (b) { blobs.push(b); urls.push(URL.createObjectURL(b)) } else bad++ })
-        if (bad) note.textContent = (bad === 1 ? 'One file' : bad + ' files') + ' could not be opened. Try a JPEG or PNG, or a screenshot of the photo.'
+      Promise.all(files.map(shrink)).then(function (out) {
+        if (gone) return
+        var bad = 0, over = 0
+        out.forEach(function (b) {
+          if (!b) { bad++; return }
+          if (blobs.length >= MAX_PHOTOS) { over++; return } // checked here, after reading, so two quick picks cannot pass the limit
+          blobs.push(b); urls.push(URL.createObjectURL(b))
+        })
+        note.textContent = [over ? 'Up to ' + MAX_PHOTOS + ' photos. The rest were left out.' : '', bad ? (bad === 1 ? 'One file' : bad + ' files') + ' could not be opened. Try a JPEG or PNG, or a screenshot of the photo.' : ''].join(' ').trim()
         draw()
       })
     })
     return { el: h('div', { class: 'stack-sm' }, h('div', { class: 'row' }, lab, input), row, note), blobs: function () { return blobs.slice() },
-      clear: function () { urls.forEach(function (u) { URL.revokeObjectURL(u) }); blobs = []; urls = []; draw(); note.textContent = '' } }
+      clear: function () { urls.forEach(function (u) { URL.revokeObjectURL(u) }); blobs = []; urls = []; draw(); note.textContent = '' },
+      dispose: function () { gone = true; urls.forEach(function (u) { URL.revokeObjectURL(u) }); blobs = []; urls = [] } }
   }
   /** Thumbnails of stored photos; each opens full size in a dialog. */
-  function thumbs(ids) {
-    if (!ids || !ids.length) return null
+  function thumbs(list) {
+    var ids = cleanIds(list)
+    if (!ids.length) return null
     return h('div', { class: 'ph-row' }, ids.map(function (id, i) {
       return h('button', { type: 'button', class: 'ph ph-btn', 'aria-label': 'Open photo ' + (i + 1), onclick: function () {
         UI.dialog({ title: 'Photo ' + (i + 1), wide: true, body: h('img', { src: blobUrl(id), alt: 'Photo ' + (i + 1), class: 'ph-full' }) })
@@ -161,10 +182,13 @@
     return sel
   }
   function topicLabel(t) { var x = B().topic[t]; return x ? t + ' ' + x.name : 'Outside Units 1 and 2' }
-  function when(at) { return at ? UI.fmtDate(at) : '' }
+  function when(at) { return typeof at === 'number' && at > 0 ? UI.fmtDate(at) : '' }
   function field(label, ctl, hint) { return h('label', { class: 'field' }, h('span', { class: 'label', text: label }), ctl, hint ? h('span', { class: 'fine', text: hint }) : null) }
   function banner(kind, text) { return h('p', { class: 'note note-' + kind, text: text }) }
   function loading(text) { return h('p', { class: 'fine', text: text || 'Loading…' }) }
+  /** Builds one card from someone else's document; a malformed one becomes a short note instead of hiding the list. */
+  function safely(build, x) { try { return build(x) } catch (e) { return h('p', { class: 'fine', text: 'One item could not be shown.' }) } }
+  function focusSoon(el) { if (el) setTimeout(function () { if (el.isConnected) { if (!el.hasAttribute('tabindex') && !/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute('tabindex', '-1'); try { el.focus() } catch (e) {} } }, 0) }
 
   // ---------- practice built on what someone asked ----------
   var DAY = 86400000
@@ -186,9 +210,9 @@
       lv ? h('div', { class: 'meta' }, h('span', { class: 'chip ' + lv.cls, text: lv.label })) : null,
       h('p', { class: 'fine', text: 'Checked questions from the question bank, with explanations. Your next follow-up quizzes on the Multiple choice and Results tabs also lean toward this topic.' }),
       h('div', { class: 'row' },
-        UI.btn('Practice 6 questions', { kind: 'primary', icon: 'play', onclick: function () { App.start({ kind: 'followup', title: 'Practice: ' + x.name, focus: (function () { var f = {}; f[t] = 6; return f })(), branch: [], long: 0, short: 0, mode: 'study', timed: false }) } }),
+        UI.btn('Practice 6 questions', { kind: 'primary', icon: 'play', onclick: function () { var f = {}; f[t] = 6; App.start({ kind: 'followup', title: 'Practice: ' + x.name, focus: f, branch: [], long: 0, short: 0, mode: 'study', timed: false }) } }),
         UI.btn('Adaptive practice', { kind: 'plain', onclick: function () { S().state.adScope = t; App.saveState(); App.go('adaptive') } }),
-        UI.btn('Review card', { kind: 'plain', onclick: function () { App.go('unit-' + x.unit) } })))
+        UI.btn('Review card', { kind: 'plain', icon: 'book', onclick: function () { if (B().notes && B().notes[t]) App.openNote(t); else App.go('unit-' + x.unit) } })))
   }
 
   // ======================================================================
@@ -207,27 +231,52 @@
       '',
       'The student\'s question: ' + (text || '(in the photos)') + (hint ? '\nThe student thinks it is about topic ' + topicLabel(hint) + '.' : '')].join('\n')
   }
-  function stripTopic(text) { return String(text || '').replace(/\n?[ \t]*TOPIC:[^\n]*\s*$/i, '').replace(/\n?[ \t]*TOPIC:[^\n]*$/i, '').trim() }
-  function topicOf(text) { var m = /TOPIC:\s*([0-9]+\.[0-9]+|none)/i.exec(String(text || '')); return m && B().topic[m[1]] ? m[1] : null }
+  // a line that holds only the topic marker, maybe with stray Markdown around it: "TOPIC: 2.5", "**TOPIC:** `2.5`"
+  var TOPIC_SRC = '^[ \\t>#*_`~-]*TOPIC[ \\t*_`]*:[ \\t*_`]*([0-9]+\\.[0-9]+|none)?[ \\t*_`.]*$'
+  /** The answer without its topic line(s). While streaming (partial), a last line that may be the start of one is hidden too. */
+  function stripTopic(text, partial) {
+    var s = String(text || '').replace(new RegExp(TOPIC_SRC, 'gim'), '')
+    if (partial) s = s.replace(/(^|\n)[ \t>#*_`~-]*T(O(P(I(C[^\n]*)?)?)?)?$/, '')
+    return s.replace(/\n{3,}/g, '\n\n').trim()
+  }
+  /** The topic id from the last topic line, when it names a topic of the course. */
+  function topicOf(text) {
+    var m, last = null, re = new RegExp(TOPIC_SRC, 'gim'), s = String(text || '')
+    while ((m = re.exec(s))) { last = m[1] || null; if (m.index === re.lastIndex) re.lastIndex++ }
+    return last && B().topic[last] ? last : null
+  }
   function answerBox(text) { return h('div', { class: 'ask-answer', text: text }) }
+  /** Forget a question: removed from progress by id, and remembered as deleted so another device's copy does not bring it back. */
+  function forgetAsk(id) {
+    var st = S().state, k = -1
+    st.asks = Array.isArray(st.asks) ? st.asks : []
+    st.asks.forEach(function (x, i) { if (x && x.id === id) k = i })
+    var rec = k >= 0 ? st.asks.splice(k, 1)[0] : null
+    st.asksGone = Array.isArray(st.asksGone) ? st.asksGone : []
+    if (st.asksGone.indexOf(id) < 0) st.asksGone.push(id)
+    if (st.asksGone.length > KEEP_GONE) st.asksGone.splice(0, st.asksGone.length - KEEP_GONE)
+    App.saveState()
+    return rec
+  }
+  function findAsk(id) { var list = S().state.asks || []; for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === id) return list[i]; return null }
 
   App.views.ask = function (el) {
     var st = S().state, sample = S().sample
-    st.asks = Array.isArray(st.asks) ? st.asks : []
+    if (!Array.isArray(st.asks)) st.asks = []
     var page = h('div', { class: 'page page-narrow fade-in' })
     var hd = hero('Help', 'Ask a question', 'Stuck on a homework or class question? Type it or add a photo. Claude explains it step by step, then you practice that topic with checked questions.')
     page.appendChild(hd.el)
     var status = h('div', { class: 'stack-sm' })
     page.appendChild(status)
 
-    var text = h('textarea', { id: 'ask-text', rows: 5, placeholder: 'For example: A ball is thrown straight up at 12 m/s. How long until it comes back down?' })
+    var text = h('textarea', { id: 'ask-text', rows: 5, maxlength: String(MAX_Q), placeholder: 'For example: A ball is thrown straight up at 12 m/s. How long until it comes back down?' })
     var hint = topicSelect('ask-topic', 'Let Claude work it out')
     var photos = picker('Add photos')
     var go = UI.btn('Explain step by step', { kind: 'primary' })
     go.type = 'submit'
     var stop = UI.btn('Stop', { kind: 'plain' })
     stop.type = 'button'; stop.hidden = true
-    var out = h('div', { class: 'stack', 'aria-live': 'polite' })
+    var out = h('div', { class: 'stack' }), live = h('p', { class: 'sr-only', 'aria-live': 'polite' })
     var form = h('form', { class: 'card stack' },
       field('Your question', text),
       photos.el,
@@ -235,27 +284,32 @@
       field('Topic (optional)', hint),
       h('div', { class: 'row' }, go, stop))
     page.appendChild(form)
+    page.appendChild(live)
     page.appendChild(out)
     var hist = h('section', { class: 'section' })
     page.appendChild(hist)
+    var earlier = h('section', { class: 'section' })
+    page.appendChild(earlier)
     var inbox = h('section', { class: 'section' })
     page.appendChild(inbox)
     page.appendChild(App.footer())
     el.appendChild(page)
     App.focusHead(hd.h1)
 
-    var ctx = { db: null }, busy = false, ctl = null, waiting = !sample
+    var ctx = { db: null }, ready = false, busy = false, ctl = null, waiting = !sample
+    S().cleanup = function () { photos.dispose(); if (ctl) ctl.abort() }
     function drawStatus() {
       UI.clear(status)
       go.disabled = !sample || busy
       if (!sample && waiting) { status.appendChild(loading('Connecting to Claude…')); return }
       if (!sample) { status.appendChild(banner('warn', 'Claude is not available on this page right now, so questions cannot be answered here. The practice questions in the other tabs still work.')); return }
-      if (ctx.owner) status.appendChild(banner('info', 'Questions you ask are kept in your progress. Your friends\' questions appear below for you to see.'))
-      else if (canSend(ctx)) status.appendChild(banner('info', 'The page owner can see the questions you ask here, with any photos and Claude\'s answers.'))
-      else status.appendChild(banner('info', 'Your questions stay in your own progress. The page owner cannot see them.'))
+      if (!ready) status.appendChild(loading('Checking who can see your questions…'))
+      else if (ctx.owner) status.appendChild(banner('info', 'Questions you ask are kept in your progress. Your friends\' questions appear below for you to see.'))
+      else if (canSend(ctx)) status.appendChild(banner('info', ctx.assets ? 'The page owner can see the questions you ask here, with any photos and Claude\'s answers.' : 'The page owner can see the questions you ask here and Claude\'s answers, but not your photos.'))
+      else status.appendChild(banner('info', 'Your questions are kept in this browser only. The page owner cannot see them.'))
     }
     drawStatus()
-    connect().then(function (c) { ctx = c; drawStatus(); drawInbox() })
+    connect().then(function (c) { ctx = c; ready = true; if (!page.isConnected) return; drawStatus(); drawEarlier(); drawInbox() })
     if (waiting) { // the page was opened on this tab, before Claude finished connecting
       var c0 = g.claude
       settle(c0 && typeof c0.use === 'function' ? c0.use('sample') : null, 20000).then(function (fn) {
@@ -266,71 +320,129 @@
       })
     }
 
+    /** Removes a question this person sent to the owner, with its photos. */
+    function unsend(id, photoIds) {
+      connect().then(function (c) {
+        if (!canSend(c) || c.owner) return
+        c.db.doc('asks/' + c.uid + '/items/' + id).delete().then(function () { dropAssets(c, photoIds) }, function () {})
+      })
+    }
     function drawHistory() {
       UI.clear(hist)
-      if (!st.asks.length) return
-      hist.appendChild(h('div', { class: 'section-head' }, h('h2', { text: 'Your questions' }), h('p', { text: 'The last ' + KEEP_ASKS + ' are kept, newest first.' })))
+      var list0 = S().state.asks || []
+      if (!list0.length) return
+      hist.appendChild(h('div', { class: 'section-head' }, h('h2', { text: 'Your questions' }), h('p', { text: 'The last ' + KEEP_ASKS + ' are kept here, newest first.' })))
       var list = h('div', { class: 'stack' })
-      st.asks.forEach(function (a, i) {
+      list0.forEach(function (a) {
+        if (!a || !a.id) return
         list.appendChild(h('details', { class: 'card ask-item' },
           h('summary', null, h('span', { class: 'ask-q', text: a.q || '(question in photos)' }), h('span', { class: 'fine', text: ' · ' + topicLabel(a.topic) + ' · ' + when(a.at) })),
           answerBox(a.a || ''),
           h('div', { class: 'row' },
-            a.topic && B().topic[a.topic] ? UI.btn('Practice this topic', { kind: 'plain', cls: 'btn-sm', onclick: function () { out.scrollIntoView && out.scrollIntoView({ block: 'start' }); UI.clear(out); out.appendChild(practiceCard(a.topic)) } }) : null,
+            a.topic && B().topic[a.topic] ? UI.btn('Practice this topic', { kind: 'plain', cls: 'btn-sm', onclick: function () {
+              if (busy) { UI.toast('Wait for Claude to finish this explanation first.'); return }
+              UI.clear(out); out.appendChild(practiceCard(a.topic)); if (out.scrollIntoView) out.scrollIntoView({ block: 'start' }); focusSoon(out.querySelector('h3'))
+            } }) : null,
             UI.btn('Delete', { kind: 'ghost', cls: 'btn-sm', onclick: function () {
-              st.asks.splice(i, 1); App.saveState(); drawHistory()
-              if (a.shared && canSend(ctx)) ctx.db.doc('asks/' + ctx.uid + '/items/' + a.id).delete().catch(function () {})
+              var rec = forgetAsk(a.id)
+              if (rec && rec.shared) unsend(rec.id, rec.photoIds) // a send still running is undone when it finishes
+              drawHistory(); focusSoon(hist.querySelector('h2') || hd.h1)
             } }))))
       })
       hist.appendChild(list)
     }
     drawHistory()
 
+    /** Questions this person sent that are no longer in their last KEEP_ASKS, so they can still delete them. */
+    function drawEarlier() {
+      UI.clear(earlier)
+      if (!canSend(ctx) || ctx.owner) return
+      listMine(ctx, 'asks').then(function (items) {
+        var mine = {}
+        ;(S().state.asks || []).forEach(function (a) { if (a) mine[a.id] = 1 })
+        items = items.filter(function (x) { return !mine[x.id] })
+        UI.clear(earlier)
+        if (!items.length || !page.isConnected) return
+        var head = h('h2', { text: 'Sent earlier' })
+        earlier.appendChild(h('div', { class: 'section-head' }, head, h('p', { text: 'Older questions the page owner can still see.' })))
+        var list = h('div', { class: 'stack' })
+        items.forEach(function (x) {
+          list.appendChild(safely(function (x) {
+            var d = x.data, item = h('details', { class: 'card ask-item' },
+              h('summary', null, h('span', { class: 'ask-q', text: str(d.q, MAX_Q) || '(question in photos)' }), h('span', { class: 'fine', text: ' · ' + topicLabel(d.topic) + ' · ' + when(d.at) })),
+              answerBox(str(d.a, MAX_A)))
+            item.appendChild(h('div', { class: 'row' }, UI.btn('Delete', { kind: 'ghost', cls: 'btn-sm', onclick: function () {
+              ctx.db.doc(x.path).delete().then(function () { dropAssets(ctx, cleanIds(d.photos)); item.remove(); focusSoon(head) }, function () { UI.toast('That could not be deleted. Try again.') })
+            } })))
+            return item
+          }, x))
+        })
+        earlier.appendChild(list)
+      }, function () {})
+    }
+
+    /** Sends a question to the page owner. The index entry goes first, so the owner always finds the question. */
     function share(rec, blobs) {
-      if (!canSend(ctx) || ctx.owner) return // the owner's own questions stay in their progress
-      upload(ctx, blobs).catch(function () { return [] }).then(function (ids) {
-        var doc = { at: rec.at, q: rec.q, topic: rec.topic || '', a: rec.a, photos: ids }
-        return ctx.db.doc('asks/' + ctx.uid + '/items/' + rec.id).set(doc).then(function () {
-          rec.shared = true; App.saveState()
-          return ctx.db.doc('asks/' + ctx.uid).set({ at: rec.at })
-        }, function (e) { dropAssets(ctx, ids); if (refusedBy(ctx, e)) drawStatus() })
-      }).catch(function () {})
+      var c = ctx, ids = []
+      rec.sharing = true
+      function done(sent) {
+        var cur = findAsk(rec.id)
+        if (!cur) { if (sent) unsend(rec.id, ids); else dropAssets(c, ids); return } // deleted while it was being sent
+        delete cur.sharing
+        if (sent) { cur.shared = true; cur.photoIds = ids }
+        App.saveState()
+      }
+      upload(c, c.assets ? blobs : []).then(function (r) {
+        ids = r.ids
+        return c.db.doc('asks/' + c.uid).set({ at: rec.at }).then(function () {
+          return c.db.doc('asks/' + c.uid + '/items/' + rec.id).set({ at: rec.at, q: rec.q, topic: rec.topic || '', a: rec.a, photos: ids })
+        })
+      }).then(function () { done(true) }, function (e) {
+        dropAssets(c, ids); ids = []
+        if (refusedBy(c, e) && page.isConnected) drawStatus()
+        done(false)
+      })
     }
 
     stop.addEventListener('click', function () { if (ctl) ctl.abort() })
     form.addEventListener('submit', function (ev) {
       ev.preventDefault()
       if (busy || !sample) return
-      var q = String(text.value || '').trim(), blobs = photos.blobs()
+      var q = String(text.value || '').trim().slice(0, MAX_Q), blobs = photos.blobs()
       if (!q && !blobs.length) { UI.toast('Type your question or add a photo first.'); text.focus(); return }
+      var willShare = ready && canSend(ctx) && !ctx.owner // decided now, matching what the banner said when they pressed the button
       busy = true; go.disabled = true; stop.hidden = false
       UI.clear(out)
-      var box = answerBox('Thinking…'), card = h('section', { class: 'card stack-sm' }, h('p', { class: 'eyebrow', text: 'Claude\'s explanation' }), box,
-        h('p', { class: 'fine', text: 'This answer is written by Claude and is not checked like the practice questions, so compare it with your notes.' }))
-      out.appendChild(card)
+      var box = answerBox('Thinking…')
+      box.setAttribute('aria-busy', 'true')
+      out.appendChild(h('section', { class: 'card stack-sm' }, h('p', { class: 'eyebrow', text: 'Claude\'s explanation' }), box,
+        h('p', { class: 'fine', text: 'This answer is written by Claude and is not checked like the practice questions, so compare it with your notes.' })))
+      live.textContent = 'Claude is writing an explanation.'
       ctl = typeof AbortController !== 'undefined' ? new AbortController() : null
-      var canImg = blobs.length && typeof sample.limits === 'function' ? Promise.resolve(sample.limits()).then(function (l) { return !!(l && l.images) }, function () { return false }) : Promise.resolve(false)
+      var canImg = blobs.length && typeof sample.limits === 'function' ? Promise.resolve().then(function () { return sample.limits() }).then(function (l) { return !!(l && l.images) }, function () { return false }) : Promise.resolve(false)
       canImg.then(function (imgOk) {
         if (blobs.length && !imgOk) {
           if (!q) throw { code: 'no_images' }
-          UI.toast('Claude cannot read photos on this page, so only your typed question was sent.')
+          UI.toast('Claude cannot read photos on this page, so it answered from your typed question.')
         }
         var useImgs = blobs.length && imgOk ? blobs : []
-        var opts = { cache: false, onText: function (p) { box.textContent = stripTopic(p.text) || 'Thinking…' } }
+        var opts = { cache: false, onText: function (p) { box.textContent = stripTopic(p && p.text, true) || 'Thinking…' } }
         if (ctl) opts.signal = ctl.signal
         if (useImgs.length) opts.images = useImgs
         return sample(askPrompt(q, hint.value, useImgs.length), opts)
       }).then(function (r) {
-        var full = (r && r.text) || '', ans = stripTopic(full), t = topicOf(full) || (hint.value && B().topic[hint.value] ? hint.value : null)
+        var full = (r && r.text) || '', ans = stripTopic(full).slice(0, MAX_A), t = topicOf(full) || (hint.value && B().topic[hint.value] ? hint.value : null)
         box.textContent = ans || 'Claude did not answer. Try again in a moment.'
+        live.textContent = ans ? 'Claude\'s explanation is ready.' : 'Claude did not answer.'
         if (!ans) return
-        var rec = { id: newId(), at: Date.now(), q: q.slice(0, 1500), topic: t || '', a: ans.slice(0, 6000), photos: blobs.length }
-        st.asks.unshift(rec)
-        if (st.asks.length > KEEP_ASKS) st.asks.length = KEEP_ASKS
+        var rec = { id: newId(), at: Date.now(), q: q, topic: t || '', a: ans, photos: blobs.length }
+        var list = S().state.asks = Array.isArray(S().state.asks) ? S().state.asks : []
+        list.unshift(rec)
+        if (list.length > KEEP_ASKS) list.length = KEEP_ASKS // ones sent to the owner stay listed under "Sent earlier"
         if (t) noteAsked(t)
         App.saveState()
         out.appendChild(practiceCard(t))
-        share(rec, blobs)
+        if (willShare && page.isConnected) share(rec, blobs)
         text.value = ''; photos.clear(); hint.value = ''
         drawHistory()
       }).catch(function (e) {
@@ -339,34 +451,41 @@
           : code === 'not_granted' ? 'Claude is not available on this page right now.'
           : code === 'rate_limited' ? 'Claude is busy right now. Wait a minute and try again.'
           : e && e.name === 'AbortError' ? 'Stopped.' : 'That did not work. Try again in a moment.'
-        if (code === 'not_granted') { S().sample = null; sample = null; document.documentElement.classList.remove('has-ai'); drawStatus() }
-      }).then(function () { busy = false; go.disabled = !sample; stop.hidden = true; ctl = null })
+        live.textContent = box.textContent
+        if (code === 'not_granted') { S().sample = null; sample = null; document.documentElement.classList.remove('has-ai') }
+      }).then(function () {
+        busy = false; stop.hidden = true; ctl = null; box.removeAttribute('aria-busy')
+        if (page.isConnected) drawStatus()
+      })
     })
 
     /** The owner's view: every question friends asked. */
     function drawInbox() {
       UI.clear(inbox)
       if (!ctx.owner || !ctx.db) return
-      inbox.appendChild(h('div', { class: 'section-head' }, h('h2', { text: 'Questions your friends asked' }), h('p', { text: 'Only you can see this list. Questions from people who cannot save to this page do not appear here.' })))
+      var head = h('h2', { text: 'Questions your friends asked' })
+      inbox.appendChild(h('div', { class: 'section-head' }, head, h('p', { text: 'Only you can see this list. Friends who cannot save to this page (Viewers, and anyone outside your Claude organization) keep their questions in their own browser, so theirs do not appear here.' })))
       var box = h('div', { class: 'stack' }, loading())
       inbox.appendChild(box)
       listAll(ctx, 'asks').then(function (items) {
         items = items.filter(function (x) { return x.uid !== ctx.uid })
-        return names(ctx, items.map(function (x) { return x.uid }).filter(function (u, i, a) { return a.indexOf(u) === i })).then(function (nm) {
+        return names(ctx, uniq(items.map(function (x) { return x.uid }))).then(function (nm) {
           UI.clear(box)
           if (!items.length) { box.appendChild(h('p', { class: 'fine', text: 'No questions from friends yet.' })); return }
           items.forEach(function (x) {
-            var d = x.data
-            var item = h('details', { class: 'card ask-item' },
-              h('summary', null, h('span', { class: 'ask-q', text: d.q || '(question in photos)' }), h('span', { class: 'fine', text: ' · ' + who(ctx, nm, x.uid) + ' · ' + topicLabel(d.topic) + ' · ' + when(d.at) })),
-              thumbs(d.photos), answerBox(d.a || ''),
-              h('div', { class: 'row' }, UI.btn('Delete', { kind: 'ghost', cls: 'btn-sm', onclick: function () {
+            box.appendChild(safely(function (x) {
+              var d = x.data, pics = cleanIds(d.photos)
+              var item = h('details', { class: 'card ask-item' },
+                h('summary', null, h('span', { class: 'ask-q', text: str(d.q, MAX_Q) || '(question in photos)' }), h('span', { class: 'fine', text: ' · ' + who(ctx, nm, x.uid) + ' · ' + topicLabel(d.topic) + ' · ' + when(d.at) })),
+                thumbs(pics), answerBox(str(d.a, MAX_A)))
+              item.appendChild(h('div', { class: 'row' }, UI.btn('Delete', { kind: 'ghost', cls: 'btn-sm', onclick: function () {
                 UI.confirm('Delete this question?', 'It is removed for good, with its photos.', 'Delete', true).then(function (yes) {
                   if (!yes) return
-                  ctx.db.doc(x.path).delete().then(function () { dropAssets(ctx, d.photos); item.remove() }, function () { UI.toast('That could not be deleted. Try again.') })
+                  ctx.db.doc(x.path).delete().then(function () { dropAssets(ctx, pics); item.remove(); focusSoon(head) }, function () { UI.toast('That could not be deleted. Try again.') })
                 })
               } })))
-            box.appendChild(item)
+              return item
+            }, x))
           })
         })
       }).catch(function () { UI.clear(box); box.appendChild(h('p', { class: 'fine', text: 'The questions could not be loaded. Try again later.' })) })
@@ -377,8 +496,15 @@
   // Teacher format
   // ======================================================================
   var STATUS = { approved: { label: 'Approved', cls: 'chip-good' }, rejected: { label: 'Not used', cls: 'chip-bad' }, used: { label: 'Used in new questions', cls: 'chip-good' } }
-  function statusOf(reviews, x) { var r = reviews[x.uid + '~' + x.id]; return (r && STATUS[r.status]) ? r.status : 'new' }
-  function statusChip(s) { var m = STATUS[s]; return h('span', { class: 'chip ' + (m ? m.cls : ''), text: m ? m.label : 'Waiting for review' }) }
+  /** The owner's decision on an item. An approval counts only while the item still has the photos and note that were approved. */
+  function statusOf(reviews, x) {
+    var r = reviews[x.uid + '/' + x.id]
+    if (!r || !STATUS[r.status]) return 'new'
+    if (r.status !== 'rejected' && (!sameList(r.photos, x.data.photos) || str(r.note, 2000) !== str(x.data.note, 2000))) return 'changed'
+    return r.status
+  }
+  function statusChip(s) { var m = STATUS[s]; return h('span', { class: 'chip ' + (m ? m.cls : s === 'changed' ? 'chip-warn' : ''), text: m ? m.label : s === 'changed' ? 'Changed since it was approved' : 'Waiting for review' }) }
+  function bucket(s) { return s === 'used' ? 'approved' : s === 'changed' ? 'new' : s }
 
   App.views.format = function (el) {
     var page = h('div', { class: 'page page-narrow fade-in' })
@@ -395,13 +521,16 @@
     page.appendChild(App.footer())
     el.appendChild(page)
     App.focusHead(hd.h1)
+    var pickers = []
+    S().cleanup = function () { pickers.forEach(function (p) { p.dispose() }) }
 
     connect().then(function (ctx) {
+      if (!page.isConnected) return
       UI.clear(body)
       if (!ctx.db) { body.appendChild(ctx.offline ? banner('warn', 'Sending photos works only on the published page.') : noAccess()); return }
-      if (ctx.owner) { body.appendChild(queue(ctx)); body.appendChild(form(ctx)); return }
-      if (!canSend(ctx) || !ctx.assets) { body.appendChild(noAccess()); return }
-      body.appendChild(form(ctx))
+      if (ctx.owner) { body.appendChild(queue(ctx)); body.appendChild(ctx.assets ? form(ctx) : banner('warn', 'Adding photos is not available on this page right now.')); return }
+      if (!canSend(ctx)) { body.appendChild(noAccess()); return }
+      body.appendChild(ctx.assets ? form(ctx) : banner('warn', 'Sending photos is not available on this page right now. Try again later, or send the photos to the page owner yourself.'))
       body.appendChild(mine(ctx))
     })
 
@@ -416,8 +545,9 @@
       var unit = h('select', { id: 'fmt-unit' }, h('option', { value: '1', text: 'Unit 1: Kinematics' }), h('option', { value: '2', text: 'Unit 2: Force and translational dynamics' }), h('option', { value: '', text: 'Both, or not sure' }))
       var topic = topicSelect('fmt-topic', 'Not sure, or several topics')
       var kind = h('select', { id: 'fmt-kind' }, KINDS.map(function (k) { return h('option', { value: k, text: k }) }))
-      var note = h('textarea', { id: 'fmt-note', rows: 4, placeholder: 'What stands out about the format? For example: every multiple-choice question has a graph, answers need units and 3 significant figures, free response asks you to justify with a free-body diagram.' })
+      var note = h('textarea', { id: 'fmt-note', rows: 4, maxlength: '2000', placeholder: 'What stands out about the format? For example: every multiple-choice question has a graph, answers need units and 3 significant figures, free response asks you to justify with a free-body diagram.' })
       var photos = picker('Add photos')
+      pickers.push(photos)
       var send = UI.btn(ctx.owner ? 'Add to the approved list' : 'Send for review', { kind: 'primary' })
       send.type = 'submit'
       var msg = h('p', { class: 'fine', 'aria-live': 'polite' })
@@ -433,25 +563,27 @@
         ev.preventDefault()
         var blobs = photos.blobs()
         if (!blobs.length) { UI.toast('Add at least one photo.'); return }
-        if (!ctx.assets) { msg.textContent = 'Photos cannot be uploaded from here.'; return }
         send.disabled = true; msg.textContent = 'Sending…'
-        var id = newId(), at = Date.now(), ids = []
+        var id = newId(), at = Date.now(), ids = [], written = false, doc
         upload(ctx, blobs).then(function (r) {
-          ids = r
-          if (!ids.length) throw new Error('no photos')
-          var doc = { at: at, unit: unit.value ? +unit.value : 0, topic: topic.value || '', kind: kind.value, note: String(note.value || '').trim().slice(0, 2000), photos: ids }
+          ids = r.ids
+          if (r.failed) throw r.error || new Error('upload failed')
+          doc = { at: at, unit: unit.value ? +unit.value : 0, topic: topic.value || '', kind: kind.value, note: String(note.value || '').trim().slice(0, 2000), photos: ids }
+          return ctx.db.doc('formats/' + ctx.uid).set({ at: at })
+        }).then(function () {
           return ctx.db.doc('formats/' + ctx.uid + '/items/' + id).set(doc)
         }).then(function () {
-          ctx.db.doc('formats/' + ctx.uid).set({ at: at }).catch(function () {})
-          if (ctx.owner) return ctx.db.doc('reviews/' + ctx.uid + '~' + id).set({ status: 'approved', at: Date.now() })
+          written = true
+          if (ctx.owner) return ctx.db.doc('reviews/' + ctx.uid + '/items/' + id).set({ status: 'approved', at: Date.now(), photos: ids, note: doc.note })
         }).then(function () {
           photos.clear(); note.value = ''; topic.value = ''
           msg.textContent = ''
           UI.toast(ctx.owner ? 'Added to the approved photos.' : 'Sent. The page owner will review it.')
           App.rerender(true)
         }, function (e) {
-          dropAssets(ctx, ids)
+          if (!written) dropAssets(ctx, ids) // once the item is stored, its photos stay with it
           if (refusedBy(ctx, e)) { UI.clear(f); f.appendChild(noAccess()); return }
+          if (written) { photos.clear(); App.rerender(true); UI.toast('The photos were added, but approving them did not save. Approve them in the queue.'); return }
           msg.textContent = e && e.code === 'unsupported_type' ? String(e.message || 'That kind of file cannot be uploaded.') : 'That did not send. Try again in a moment.'
         }).then(function () { send.disabled = false })
       })
@@ -460,13 +592,14 @@
 
     /** This visitor's own photos and what the owner decided. */
     function mine(ctx) {
-      var sec = h('section', { class: 'section' }, h('div', { class: 'section-head' }, h('h2', { text: 'What you sent' })))
+      var head = h('h2', { text: 'What you sent' })
+      var sec = h('section', { class: 'section' }, h('div', { class: 'section-head' }, head))
       var box = h('div', { class: 'stack' }, loading())
       sec.appendChild(box)
-      Promise.all([listMine(ctx, 'formats'), reviewsOf(ctx)]).then(function (r) {
+      Promise.all([listMine(ctx, 'formats'), reviewsOf(ctx, [ctx.uid])]).then(function (r) {
         UI.clear(box)
         if (!r[0].length) { box.appendChild(h('p', { class: 'fine', text: 'Nothing yet.' })); return }
-        r[0].forEach(function (x) { box.appendChild(card(ctx, x, statusOf(r[1], x), {}, false)) })
+        r[0].forEach(function (x) { box.appendChild(safely(function (x) { return card(ctx, x, statusOf(r[1], x), {}, false, null, head) }, x)) })
       }, function () { UI.clear(box); box.appendChild(h('p', { class: 'fine', text: 'Your photos could not be loaded.' })) })
       return sec
     }
@@ -478,37 +611,44 @@
       var tabs = h('div', { class: 'seg', role: 'group', 'aria-label': 'Show' }), box = h('div', { class: 'stack' }, loading())
       sec.appendChild(head); sec.appendChild(tabs); sec.appendChild(box)
       var all = [], reviews = {}, nm = {}, show = 'new'
-      function draw() {
+      function draw(refocus) {
         UI.clear(tabs); UI.clear(box)
-        var counts = { 'new': 0, approved: 0, rejected: 0 }
-        all.forEach(function (x) { var s = statusOf(reviews, x); counts[s === 'used' ? 'approved' : s]++ })
+        var counts = { 'new': 0, approved: 0, rejected: 0 }, current = null
+        all.forEach(function (x) { counts[bucket(statusOf(reviews, x))]++ })
         ;[['new', 'Waiting'], ['approved', 'Approved'], ['rejected', 'Not used']].forEach(function (o) {
-          tabs.appendChild(h('button', { type: 'button', class: 'seg-b', 'aria-pressed': String(show === o[0]), onclick: function () { show = o[0]; draw() } }, o[1] + ' (' + counts[o[0]] + ')'))
+          var b = h('button', { type: 'button', class: 'seg-b', 'aria-pressed': String(show === o[0]), onclick: function () { show = o[0]; draw(true) } }, o[1] + ' (' + counts[o[0]] + ')')
+          if (show === o[0]) current = b
+          tabs.appendChild(b)
         })
-        var list = all.filter(function (x) { var s = statusOf(reviews, x); return (s === 'used' ? 'approved' : s) === show })
+        if (refocus) focusSoon(current)
+        var list = all.filter(function (x) { return bucket(statusOf(reviews, x)) === show })
         if (!list.length) { box.appendChild(h('p', { class: 'fine', text: show === 'new' ? 'Nothing is waiting for review.' : 'None yet.' })); return }
-        list.forEach(function (x) { box.appendChild(card(ctx, x, statusOf(reviews, x), nm, true, decide)) })
+        list.forEach(function (x) { box.appendChild(safely(function (x) { return card(ctx, x, statusOf(reviews, x), nm, true, decide) }, x)) })
       }
       function decide(x, status) {
-        var key = 'reviews/' + x.uid + '~' + x.id
-        var p = status === 'delete'
-          ? ctx.db.doc(x.path).delete().then(function () { dropAssets(ctx, x.data.photos); all = all.filter(function (y) { return y !== x }); return ctx.db.doc(key).delete().catch(function () {}) })
-          : ctx.db.doc(key).set({ status: status, at: Date.now() }).then(function () { reviews[x.uid + '~' + x.id] = { status: status } })
-        return p.then(draw, function () { UI.toast('That did not save. Try again.') })
+        var key = 'reviews/' + x.uid + '/items/' + x.id, p
+        if (status === 'delete') {
+          p = ctx.db.doc(x.path).delete().then(function () { dropAssets(ctx, cleanIds(x.data.photos)); all = all.filter(function (y) { return y !== x }); return ctx.db.doc(key).delete().catch(function () {}) })
+        } else {
+          var rv = { status: status, at: Date.now(), photos: cleanIds(x.data.photos), note: str(x.data.note, 2000) } // exactly what was looked at
+          p = ctx.db.doc(key).set(rv).then(function () { reviews[x.uid + '/' + x.id] = rv })
+        }
+        return p.then(function () { draw(true) }, function () { UI.toast('That did not save. Try again.') })
       }
-      Promise.all([listAll(ctx, 'formats'), reviewsOf(ctx)]).then(function (r) {
-        all = r[0]; reviews = r[1]
-        return names(ctx, all.map(function (x) { return x.uid }).filter(function (u, i, a) { return a.indexOf(u) === i })).then(function (m) { nm = m; draw() })
+      listAll(ctx, 'formats').then(function (items) {
+        all = items
+        var uids = uniq(all.map(function (x) { return x.uid }))
+        return Promise.all([reviewsOf(ctx, uids), names(ctx, uids)]).then(function (r) { reviews = r[0]; nm = r[1]; draw(false) })
       }).catch(function () { UI.clear(box); box.appendChild(h('p', { class: 'fine', text: 'The photos could not be loaded. Try again later.' })) })
       return sec
     }
 
-    function card(ctx, x, status, nm, owner, decide) {
-      var d = x.data, bits = [d.kind, d.unit ? 'Unit ' + d.unit : 'Both units', d.topic ? topicLabel(d.topic) : null, when(d.at)].filter(Boolean)
+    function card(ctx, x, status, nm, owner, decide, backTo) {
+      var d = x.data, bits = [KINDS.indexOf(d.kind) >= 0 ? d.kind : null, d.unit === 1 || d.unit === 2 ? 'Unit ' + d.unit : 'Both units', d.topic && B().topic[d.topic] ? topicLabel(d.topic) : null, when(d.at)].filter(Boolean)
       var c = h('article', { class: 'card stack-sm fmt-card' },
         h('div', { class: 'row' }, owner ? h('b', { text: who(ctx, nm, x.uid) }) : null, h('span', { class: 'fine', text: bits.join(' · ') }), h('span', { class: 'spacer' }), statusChip(status)),
         thumbs(d.photos),
-        d.note ? h('p', { class: 'fmt-note', text: d.note }) : null)
+        str(d.note, 2000) ? h('p', { class: 'fmt-note', text: str(d.note, 2000) }) : null)
       var row = h('div', { class: 'row' })
       if (owner) {
         if (status !== 'approved' && status !== 'used') row.appendChild(UI.btn('Approve', { kind: 'primary', cls: 'btn-sm', onclick: function () { decide(x, 'approved') } }))
@@ -518,7 +658,7 @@
         row.appendChild(UI.btn('Delete', { kind: 'ghost', cls: 'btn-sm', onclick: function () {
           UI.confirm('Delete these photos?', 'They are removed before the page owner reviews them.', 'Delete', true).then(function (yes) {
             if (!yes) return
-            ctx.db.doc(x.path).delete().then(function () { dropAssets(ctx, d.photos); c.remove() }, function () { UI.toast('That could not be deleted. Try again.') })
+            ctx.db.doc(x.path).delete().then(function () { dropAssets(ctx, cleanIds(d.photos)); c.remove(); focusSoon(backTo) }, function () { UI.toast('That could not be deleted. Try again.') })
           })
         } }))
       }

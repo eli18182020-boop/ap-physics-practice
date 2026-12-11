@@ -22,7 +22,7 @@ Tabs: Multiple choice (exam or study mode; full practice final, half-length exam
 | `results.js` | the full review of one finished test |
 | `tabs.js` | Adaptive practice, Free-body diagrams, Free response gallery, Study guide |
 | `ai.js` | optional Claude help (needs the artifact's `sample` capability) |
-| `community.js` | the Ask a question and Teacher format tabs: questions and photos friends send to the owner (database paths `asks/`, `formats/`, `reviews/`; photos as artifact assets) |
+| `community.js` | the Ask a question and Teacher format tabs: questions and photos friends send to the owner (database paths `asks/`, `formats/`, `reviews/`, described at the top of the file; photos as artifact assets) |
 | `data/` | `topics.json`, `mcq.json`, `frq.json`, `sets.json`, `notes.json` |
 | `docs/` | scope (`TOPICS.md`) and writing guides for generators and review cards |
 | `tools/` | tests (below); `tools/legacy/` converted the earlier single-file page into `data/` once |
@@ -44,7 +44,7 @@ The data is loaded with `fetch`, so opening `index.html` as a file does not work
 ```sh
 node tools/test-engine.js            # test building, unit filters, class tests, scoring, follow-ups
 node tools/test-gen.js               # every generator: structure, text, determinism, variety (add an id prefix to filter)
-node tools/test-store.js             # saving: tabs closed mid-save, two devices open at once, visitors who may not save (about 30 s)
+node tools/test-store.js             # saving: tabs closed mid-save, two devices open at once, visitors who may not save, two accounts on one browser, merging Ask-tab questions (about 30 s)
 # with the local server running (Playwright and Chromium installed):
 node tools/browser-smoke.js          # every tab loads with the right heading and no console errors
 node tools/browser-test-flow.js      # a full class-style test in study mode, through free response and the review
@@ -61,7 +61,7 @@ Set `BASE` to test another address and `SHOTS` for the screenshot folder.
 The site is the artifact "AP Physics 1 Units 1 and 2 exam prep". It needs these capabilities:
 
 - `db` (saving progress per student, and what friends send), with these rules so only the owner reads what friends send and each friend writes only their own:
-  `{"path":"asks","read":"owner","write":"owner"}`, `{"path":"asks/{self}","read":"interact","write":"interact"}`, the same two for `formats`, and `{"path":"reviews","read":"interact","write":"owner"}`
+  `{"path":"asks","read":"owner","write":"owner"}`, `{"path":"asks/{self}","read":"interact","write":"interact"}`, the same two for `formats`, then `{"path":"reviews","read":"owner","write":"owner"}` and `{"path":"reviews/{self}","read":"interact","write":"owner"}` (each friend reads only the owner's decisions on their own photos)
 - `user` with `scopes: ["profile"]` (names in the owner's lists; only ids are stored)
 - `sample` with `images: true` (Claude help, and reading photos on the Ask tab)
 - `assets` with `upload: "interact"` (photos from Contributors)

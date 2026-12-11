@@ -24,10 +24,15 @@
    - Someone who may read but not write the database (a Viewer, or anyone from outside the owner's organization,
      whatever the share menu says) saves in this browser instead: the page switches to local mode when the platform
      says they cannot write, or when a write is refused as not allowed, and remembers that for RECHECK_MS before
-     trying the database again. No error is reported for this. */
+     trying the database again. No error is reported for this.
+   - Copies belong to one person. A database-mode copy records the id it was saved under (uid), and the browser notes
+     whose local-mode copies it holds (key "local-who"). Copies saved under another id are never merged into this
+     person's progress, so two accounts on one browser cannot leak into each other; a local-mode visitor who finds
+     another person's local copies starts fresh and replaces them. Copies saved with no id (no database at all) are
+     taken as this person's. */
 (function (g) {
   'use strict'
-  var LS = 'ap1-final.', SYNC = 'sync.', READONLY = 'readonly'
+  var LS = 'ap1-final.', SYNC = 'sync.', READONLY = 'readonly', LOCALWHO = 'local-who'
   var mode = 'loading' // loading | db | local | memory
   var col = null, pending = {}, writing = {}, timers = {}, listeners = [], lastError = null, mem = {}
   var HUNG_MS = 10000, RECHECK_MS = 3 * 86400000, uidNow = null
@@ -46,7 +51,11 @@
   function atOf(snap) { var d = snap.exists && snap.data(); return d ? (typeof d.at === 'number' ? d.at : 1) : 0 }
   function lsKeys() { var out = []; try { for (var i = 0; i < g.localStorage.length; i++) { var k = g.localStorage.key(i); if (k && k.indexOf(LS) === 0) out.push(k.slice(LS.length)) } } catch (e) {} return out }
   /** Database mode: keeps the newest value of a document on this device until the database confirms it. */
-  function keep(name, value) { return lsSet(SYNC + name, { v: value, base: known[name] || 0, sent: (sent[name] || []).slice(-5) }) }
+  function keep(name, value) { var k = { v: value, base: known[name] || 0, sent: (sent[name] || []).slice(-5) }; if (uidNow) k.uid = uidNow; return lsSet(SYNC + name, k) }
+  /** Whether a kept copy may be used by the person signed in now (one saved under another id may not). */
+  function keptFor(k, uid) { return isKept(k) && (!k.uid || !uid || k.uid === uid) }
+  /** Whether this browser's local-mode copies belong to someone else. */
+  function localForeign(uid) { var w = lsGet(LOCALWHO); return !!(w && uid && w !== uid) }
   /** Whether a kept copy was built on the stored version at (or sent it), so nothing newer came from elsewhere. */
   function builtOn(k, at) { return at === (k.base || 0) || (Array.isArray(k.sent) && k.sent.indexOf(at) >= 0) }
   function isKept(k) { return !!k && typeof k === 'object' && 'v' in k }
@@ -63,12 +72,15 @@
     mode = 'local'
     col = null
     if (uidNow) lsSet(READONLY, { uid: uidNow, at: Date.now() })
+    if (localForeign(uidNow)) tracked.forEach(function (n) { lsSet(n, null) }) // another person's local copies
     lsKeys().forEach(function (key) {
       if (key.indexOf(SYNC) !== 0) return
       var k = lsGet(key)
-      if (isKept(k)) lsSet(key.slice(SYNC.length), k.v)
+      if (!keptFor(k, uidNow)) return // another person's unsent copy stays for them
+      lsSet(key.slice(SYNC.length), k.v)
       lsSet(key, null)
     })
+    if (uidNow) lsSet(LOCALWHO, uidNow)
     Object.keys(pending).forEach(function (n) { clearTimeout(timers[n]); flush(n) })
     lastError = null
     notify()
@@ -97,9 +109,13 @@
     }
     function useLocal() {
       mode = hasLs ? 'local' : 'memory'
+      if (hasLs && uidNow) {
+        if (localForeign(uidNow)) names.forEach(function (n) { local[n] = null; lsSet(n, null) }) // another person's: start fresh
+        lsSet(LOCALWHO, uidNow)
+      }
       names.forEach(function (n) {
         var v = local[n], k = kept[n]
-        if (isKept(k)) { // the newest value from a database visit whose last write was never confirmed
+        if (keptFor(k, uidNow)) { // the newest value from a database visit whose last write was never confirmed
           v = k.v === null ? null : v === null ? k.v : combine(n, v, k.v, null)
           lsSet(n, v) // it becomes this browser's copy, merged with the database on a later visit
           lsSet(SYNC + n, null)
@@ -128,12 +144,12 @@
     return withTimeout(attempt, 10000).then(function (r) {
       if (mode !== 'loading') return { docs: docs, mode: mode, merged: [] } // the timeout already answered
       if (r.readOnly) return useLocal()
-      var merged = []
+      var merged = [], foreignLocal = hasLs && localForeign(uidNow)
       r.snaps.forEach(function (snap, i) {
-        var n = names[i], v = snap.exists ? parse(snap) : null, at = atOf(snap), k = kept[n], loc = local[n], touched = false
+        var n = names[i], v = snap.exists ? parse(snap) : null, at = atOf(snap), k = keptFor(kept[n], uidNow) ? kept[n] : null, loc = foreignLocal ? null : local[n], touched = false
         known[n] = at
         baseJson[n] = snap.exists ? JSON.stringify(v) : 'null'
-        if (isKept(k)) { // left over from a database visit whose last write was never confirmed
+        if (k) { // left over from a database visit whose last write was never confirmed
           var mine = builtOn(k, at)
           if (Array.isArray(k.sent)) sent[n] = k.sent.slice(-5)
           v = combine(n, v, k.v, !mine)
@@ -148,10 +164,10 @@
       tracked = names.slice()
       mergeFn = opts.merge || null
       merged.forEach(function (n) {
-        if (local[n] !== null && local[n] !== undefined) dropLocal[n] = true // removed once the merged value is written
+        if (!foreignLocal && local[n] !== null && local[n] !== undefined) dropLocal[n] = true // removed once the merged value is written
         save(n, docs[n]) // keeps a sync copy of the merged value until the database confirms it
       })
-      names.forEach(function (n) { if (merged.indexOf(n) < 0 && kept[n] !== null) lsSet(SYNC + n, null) })
+      names.forEach(function (n) { if (merged.indexOf(n) < 0 && kept[n] !== null && (!isKept(kept[n]) || keptFor(kept[n], uidNow))) lsSet(SYNC + n, null) })
       notify()
       setTimeout(function () { sweep(names) }, 1500)
       return { docs: docs, mode: mode, merged: merged }
@@ -169,6 +185,8 @@
         if (mode !== 'db' || name in pending || writing[name] || name in mem) return // switched to local, or saved since
         var val = lsGet(key), at = atOf(snap)
         if (val === null) return
+        if (isSync && isKept(val) && !keptFor(val, uidNow)) return // another person's: left for them
+        if (!isSync && localForeign(uidNow)) return
         if (isSync) {
           if (!isKept(val) || !builtOn(val, at)) { lsSet(key, null); return }
           known[name] = at
@@ -284,11 +302,11 @@
     if (name in mem && mem[name] !== null) return Promise.resolve(mem[name])
     if (mode === 'local') return Promise.resolve(lsGet(name))
     if (mode !== 'db' || !col) return Promise.resolve(null)
-    function fallback() { var k = lsGet(SYNC + name); return isKept(k) ? k.v : lsGet(name) }
+    function fallback() { var k = lsGet(SYNC + name); return keptFor(k, uidNow) ? k.v : localForeign(uidNow) ? null : lsGet(name) }
     return withTimeout(col.doc(name).get(), 10000).then(function (snap) {
       if (!snap.exists) return fallback()
       var k = lsGet(SYNC + name)
-      if (isKept(k) && builtOn(k, atOf(snap)) && k.v !== null) return k.v // a newer value from this device is still unsent
+      if (keptFor(k, uidNow) && builtOn(k, atOf(snap)) && k.v !== null) return k.v // a newer value from this device is still unsent
       return parse(snap)
     }).catch(fallback)
   }

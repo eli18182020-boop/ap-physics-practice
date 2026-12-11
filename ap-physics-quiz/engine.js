@@ -471,11 +471,11 @@
     }
     function frqTopicsOf(list) { return list.map(function (s) { return s.id }) }
     // the topics of questions asked on the Ask tab in the last ASK_DAYS days
-    var askedTop = an.topics.filter(function (s) { return s.asked }).sort(function (a, b) { return b.asked - a.asked || need(b) - need(a) }).slice(0, 4)
+    var askedTop = an.topics.filter(function (s) { return s.asked }).sort(function (a, b) { return b.asked - a.asked || need(b) - need(a) }).slice(0, 4), askedCard = null
     if (askedTop.length) {
       var fa = focusFor(askedTop, 3, 2)
-      out.push({ key: 'asked', title: 'Your questions quiz', detail: names(askedTop, 3), why: 'Checked questions on the topics you asked Claude about on the Ask a question tab, plus the topics they connect to.',
-        config: { kind: 'followup', title: 'Your questions quiz', focus: fa.focus, branch: fa.branch, long: 0, short: 0, mode: 'study', timed: false } })
+      askedCard = { key: 'asked', title: 'Your questions quiz', detail: names(askedTop, 3), why: 'Checked questions on the topics you asked Claude about on the Ask a question tab, plus the topics they connect to.',
+        config: { kind: 'followup', title: 'Your questions quiz', focus: fa.focus, branch: fa.branch, long: 0, short: 0, mode: 'study', timed: false } }
     }
     if (an.weak.length) {
       var top = an.weak.slice(0, 4), f = focusFor(top, 2, 3)
@@ -491,6 +491,8 @@
           config: { kind: 'followup', title: 'Unit ' + u + ' deep dive', focus: f2.focus, branch: f2.branch, long: 1, short: 0, frqTopics: frqTopicsOf(list), frqUnits: [+u], mode: 'study', timed: false } })
       })
     }
+    // after the fix-it quiz (which stays the main card), unless the fix-it quiz already covers every topic asked about
+    if (askedCard && !(an.weak.length && askedTop.every(function (s) { return an.weak.slice(0, 4).indexOf(s) >= 0 }))) out.splice(out.length && out[0].key === 'fix' ? 1 : 0, 0, askedCard)
     var missedIds = Object.keys(state.seen).filter(function (id) { return state.seen[id].lastOk === false && (B.q[id] || /^g\./.test(id)) })
     if (missedIds.length >= 3) out.push({ key: 'retry', title: 'Second chance', detail: missedIds.length + ' questions you missed', why: 'The questions you got wrong, with the choices in a new order (and new numbers where the question is generated). Getting them right now is what makes the fix stick.',
       config: { kind: 'retry', title: 'Second chance', ids: groupSets(shuffle(missedIds, rng(missedIds.length * 31 + (state.seq || 1))).slice(0, 20)), mode: 'study', timed: false } })
