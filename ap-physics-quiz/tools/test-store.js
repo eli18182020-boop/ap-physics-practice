@@ -188,6 +188,15 @@ const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMod
   S = load(ls); r = await open(S); await tick(5)
   ok(S.mode() === 'db' && srv('state') && srv('state').history.length === 2 && !ls._m['ap1-final.state'], 'once given access, their browser progress moves to the database')
 
+  // 14b. a friend refused earlier whom the owner has just made a Contributor: the platform now says they can write,
+  // so the note is dropped at once and their browser progress moves to the database (no waiting for the recheck)
+  reset(); netMode = 'refuse'; ls = fakeLS(); S = load(ls); await open(S)
+  S.save('state', st(['c1'])); await tick(5); S.flushAll(); await tick(5)
+  ok(S.mode() === 'local' && ls._m['ap1-final.readonly'], 'a refused friend saves in this browser and the page notes it')
+  netMode = 'ok'; canWrite = true; S = load(ls); r = await open(S); await tick(5)
+  ok(S.mode() === 'db' && !ls._m['ap1-final.readonly'] && srv('state') && srv('state').history[0].id === 'c1', 'once made a Contributor, the next visit saves to the database with their progress')
+  canWrite = null
+
   // 15. a value too large for the database is reported, not treated as a refusal
   reset(); netMode = 'refuse'; ls = fakeLS(); S = load(ls); await open(S)
   S.save('state', Object.assign(st(['big']), { pad: 'x'.repeat(300000) })); await tick(5)

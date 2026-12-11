@@ -38,23 +38,23 @@
         if (!x[0]) return { db: null }
         var ctx = { db: db, user: user, assets: assets, uid: x[0], owner: !!x[1], readOnly: x[2] === false }
         if (ctx.owner || x[2] !== null) return ctx
-        if (knownReadOnly(ctx.uid)) { ctx.readOnly = true; return ctx }
-        // can() does not know for people outside the owner's organization: try one small write to find out
+        // can() does not know for people outside the owner's organization: try one small write to find out (each
+        // visit, so a friend the owner has just given access to can send at once)
         return probe(ctx).then(function (no) { ctx.readOnly = no; return ctx })
       })
     }).catch(function () { return { db: null } })
     return hub
   }
-  /** The saved progress already found this visitor cannot write (store.js keeps that note for a few days). */
-  function knownReadOnly(uid) {
-    try { var m = JSON.parse(g.localStorage.getItem('ap1-final.readonly') || 'null'); return !!(m && m.uid === uid && Date.now() - (m.at || 0) < 3 * 86400000) } catch (e) { return false }
+  /** This visitor can write now: drop store.js's note that they could not, so progress saves to the database from the next visit. */
+  function forgetReadOnly(uid) {
+    try { var m = JSON.parse(g.localStorage.getItem('ap1-final.readonly') || 'null'); if (m && m.uid === uid) g.localStorage.removeItem('ap1-final.readonly') } catch (e) {}
   }
   /** Resolves true when the database refuses this visitor's write to their own index entry. */
   function probe(ctx) {
     return new Promise(function (res) {
       var t = setTimeout(function () { res(false) }, 8000)
       try {
-        ctx.db.doc('asks/' + ctx.uid).set({ at: Date.now() }).then(function () { clearTimeout(t); res(false) }, function (e) { clearTimeout(t); res(!!(e && e.code === 'invalid_argument')) })
+        ctx.db.doc('asks/' + ctx.uid).set({ at: Date.now() }).then(function () { clearTimeout(t); forgetReadOnly(ctx.uid); res(false) }, function (e) { clearTimeout(t); res(!!(e && e.code === 'invalid_argument')) })
       } catch (e) { clearTimeout(t); res(false) }
     })
   }

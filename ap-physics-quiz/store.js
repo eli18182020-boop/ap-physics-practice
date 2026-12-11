@@ -24,7 +24,8 @@
    - Someone who may read but not write the database (a Viewer, or anyone from outside the owner's organization,
      whatever the share menu says) saves in this browser instead: the page switches to local mode when the platform
      says they cannot write, or when a write is refused as not allowed, and remembers that for RECHECK_MS before
-     trying the database again. No error is reported for this.
+     trying the database again. When the platform says they can write (the owner made them a Contributor or an
+     Editor), that note is dropped at once. No error is reported for this.
    - Copies belong to one person. A database-mode copy records the id it was saved under (uid), and the browser notes
      whose local-mode copies it holds (key "local-who"). Copies saved under another id are never merged into this
      person's progress, so two accounts on one browser cannot leak into each other; a local-mode visitor who finds
@@ -35,7 +36,7 @@
   var LS = 'ap1-final.', SYNC = 'sync.', READONLY = 'readonly', LOCALWHO = 'local-who'
   var mode = 'loading' // loading | db | local | memory
   var col = null, pending = {}, writing = {}, timers = {}, listeners = [], lastError = null, mem = {}
-  var HUNG_MS = 10000, RECHECK_MS = 3 * 86400000, uidNow = null
+  var HUNG_MS = 10000, RECHECK_MS = 6 * 3600000, uidNow = null
   var known = {}, sent = {} // per document: the stored version last read or confirmed; versions sent, not yet confirmed
   var dropLocal = {} // local-mode copies merged into a database document, removed once that document is written
   var tracked = [], mergeFn = null, baseJson = {}, remotes = [] // documents checked for other devices' saves
@@ -135,6 +136,7 @@
         if (!uid) throw new Error('not signed in')
         uidNow = uid
         var ro = hasLs ? lsGet(READONLY) : null
+        if (u[1] === true && ro) { lsSet(READONLY, null); ro = null } // given access since that note was made
         // with this page's rules a viewer who may not write shared documents may not write their own either
         if (u[1] === false || (ro && ro.uid === uid && Date.now() - (ro.at || 0) < RECHECK_MS)) return { readOnly: true }
         var c = db.collection('data/users/' + uid)
