@@ -39,8 +39,28 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   const tops = await p.evaluate(() => (window.App.S.session || { items: [] }).items.map(i => i.topic))
   ok(tops.length >= 4 && tops.filter(t => t === '2.1').length >= 4, 'Practice starts a quiz on that topic: ' + JSON.stringify(tops))
   await p.evaluate(() => { window.App.S.session = null; window.Store.save('session', null) })
-  // the pop-up inside a test is unchanged
-  await p.goto(base + '#quiz'); await p.waitForTimeout(600)
+  // the equation sheet and other side panels fit the screen and scroll, from this tab and inside a test, on a short laptop and a phone
+  const fits = pg => pg.evaluate(() => { const d = document.querySelector('.dlg'), bd = d && d.querySelector('.dlg-body'); return d ? { fit: d.getBoundingClientRect().bottom <= innerHeight + 1, long: bd.scrollHeight > bd.clientHeight + 20 } : null })
+  const scrolls = async pg => { const r = await pg.evaluate(() => document.querySelector('.dlg-body').getBoundingClientRect()); await pg.mouse.move(r.left + r.width / 2, r.top + r.height / 2); await pg.mouse.wheel(0, 500); await pg.waitForTimeout(250); return pg.evaluate(() => document.querySelector('.dlg-body').scrollTop > 0) }
+  for (const [w, hh] of [[1280, 700], [375, 667]]) {
+    const sp = await (await b.newContext({ viewport: { width: w, height: hh } })).newPage()
+    sp.on('pageerror', e => errs.push('panel pageerror: ' + e.message))
+    await sp.goto(base + '#formulas'); await sp.waitForTimeout(1000)
+    await sp.click('button:has-text("The exam’s equation sheet")'); await sp.waitForTimeout(300)
+    let f = await fits(sp)
+    ok(f && f.fit && f.long && await scrolls(sp), 'at ' + w + 'x' + hh + ' the equation sheet fits the screen and scrolls: ' + JSON.stringify(f))
+    await sp.keyboard.press('Escape'); await sp.waitForTimeout(200)
+    await sp.evaluate(() => { window.App.openNote('2.5') }); await sp.waitForTimeout(300)
+    f = await fits(sp)
+    ok(f && f.fit && (!f.long || await scrolls(sp)), 'at ' + w + 'x' + hh + ' a review card fits the screen and scrolls: ' + JSON.stringify(f))
+    await sp.keyboard.press('Escape'); await sp.waitForTimeout(200)
+    await sp.evaluate(() => { window.App.start(window.App.presetConfig('quick', 'exam')) }); await sp.waitForTimeout(800)
+    const begin = sp.locator('button:has-text("Begin")'); if (await begin.count()) { await begin.first().click(); await sp.waitForTimeout(400) }
+    await sp.click('button[title="AP Physics 1 equation sheet"]'); await sp.waitForTimeout(300)
+    f = await fits(sp)
+    ok(f && f.fit && f.long && await scrolls(sp), 'at ' + w + 'x' + hh + ' the equation sheet inside a test fits and scrolls: ' + JSON.stringify(f))
+    await sp.context().close()
+  }
   // phone: nine tabs in a 3 x 3 grid, no sideways scrolling
   const ph = await (await b.newContext({ viewport: { width: 375, height: 800 } })).newPage()
   ph.on('pageerror', e => errs.push('phone pageerror: ' + e.message))

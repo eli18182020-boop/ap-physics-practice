@@ -53,7 +53,7 @@ node tools/browser-test-tabs.js      # adaptive practice, free-body checking, fr
 node tools/browser-test-no-write.js  # a visitor who may not save to the database: no warning, saved in their browser
 node tools/browser-test-two-devices.js # two devices open at once: neither overwrites the other, a test finished on one closes on the other
 node tools/browser-test-community.js # Ask a question and Teacher format as the owner, a friend who may save and a friend who may not
-node tools/browser-test-formulas.js  # Formula sheet: filters, search, quiz yourself, the equation-sheet pop-up, practice links, tab bar at every width
+node tools/browser-test-formulas.js  # Formula sheet: filters, search, quiz yourself, practice links, tab bar at every width; side panels (equation sheet, review cards) fit the screen and scroll
 ```
 
 Set `BASE` to test another address and `SHOTS` for the screenshot folder.
