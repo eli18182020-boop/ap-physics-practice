@@ -13336,9 +13336,244 @@
    "Thinks the radius alone fixes the speed. Friction must supply <i>mv</i><sup>2</sup>/<i>r</i>; with less friction available, the car can take the same radius only at a lower speed."
   ],
   "why": "On a flat curve static friction is the only horizontal force, so it supplies the centripetal force: <i>μ</i><sub>s</sub><i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i> gives <i>v</i><sub>max</sub> = √(<i>μ</i><sub>s</sub><i>gr</i>), which scales with √<i>μ</i><sub>s</sub>.",
-  "solution": "<ol><li>At the maximum speed static friction is at its maximum and supplies the centripetal force: <i>μ</i><sub>s</sub><i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>.</li><li>Solve: <i>v</i> = √(<i>μ</i><sub>s</sub><i>gr</i>). The mass cancels, and <i>g</i> and <i>r</i> stay the same.</li><li>New speed: <i>v</i>′ = √((<i>μ</i><sub>s</sub>/4)<i>gr</i>) = √(1/4) × <i>v</i> = <i>v</i>/2.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the same curve from above, first on the dry road and then on ice. On a flat road the only sideways force on the car is static friction from the road, and it points toward the center of the curve, the same way as the acceleration. On ice the road can give at most one-quarter as much friction, so that <i>f</i><sub>s</sub> arrow is one-quarter as long, and it can turn the car around the same circle only at half the speed. In the free-body diagram the car is seen from behind. In the sketch it moves right with the center below it, so it is turning to the driver’s right: the center of the curve, the friction arrow and the acceleration are all to the right. <i>F</i><sub>N</sub> and <i>F</i><sub>g</sub> are the same length and cancel, so friction is the net force.</li><li>At the maximum speed static friction is at its maximum and supplies the centripetal force: <i>μ</i><sub>s</sub><i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>. (The maximum friction is <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>, and <i>F</i><sub>N</sub> = <i>mg</i> on a flat road.)</li><li>Solve: <i>v</i> = √(<i>μ</i><sub>s</sub><i>gr</i>). The mass cancels, and <i>g</i> and <i>r</i> stay the same.</li><li>New speed: <i>v</i>′ = √((<i>μ</i><sub>s</sub>/4)<i>gr</i>) = √(1/4) × <i>v</i> = <i>v</i>/2. Check with the sketch: at <i>v</i>/2 the needed inward force <i>m</i>(<i>v</i>/2)<sup>2</sup>/<i>r</i> is one-quarter as large, just what the icy road can give.</li></ol>",
   "takeaway": "On a flat curve the maximum speed is √(<i>μ</i><sub>s</sub><i>gr</i>), so it scales with the square root of the friction coefficient: one-quarter the coefficient gives half the speed.",
-  "style": "class"
+  "style": "class",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Top view of the same flat circular curve of radius r twice. Left, the dry road: the car at the top of the curve moves to the right at speed v, and the road’s static friction on it points toward the center of the curve. Right, the icy road: the car moves at v/2, and the friction arrow toward the center is one-quarter as long.",
+    "caption": "Seen from above, same radius. On ice the road can give only one-quarter of the friction, which turns the car only at half the speed.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 110,
+      "y": 140,
+      "r": 87,
+      "from": 50,
+      "to": 130,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 110,
+      "y": 140,
+      "r": 103,
+      "from": 50,
+      "to": 130,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 110,
+      "y": 140,
+      "r": 95,
+      "from": 50,
+      "to": 130
+     },
+     {
+      "k": "dot",
+      "x": 110,
+      "y": 140
+     },
+     {
+      "k": "text",
+      "x": 119,
+      "y": 141,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       110,
+       140
+      ],
+      "to": [
+       48.9,
+       67.2
+      ],
+      "label": "<i>r</i>"
+     },
+     {
+      "k": "block",
+      "id": "c1",
+      "x": 110,
+      "y": 45,
+      "w": 40,
+      "h": 18,
+      "label": "car"
+     },
+     {
+      "k": "forces",
+      "on": "c1",
+      "accel": {
+       "dir": 270
+      },
+      "long": 72,
+      "list": [
+       {
+        "label": "<i>f</i><sub>s</sub> = <i>μ</i><sub>s</sub><i>mg</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       134,
+       45
+      ],
+      "dir": 0,
+      "len": 64,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 164,
+      "text": "dry road: <i>μ</i><sub>s</sub>",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 330,
+      "y": 140,
+      "r": 87,
+      "from": 50,
+      "to": 130,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 330,
+      "y": 140,
+      "r": 103,
+      "from": 50,
+      "to": 130,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 330,
+      "y": 140,
+      "r": 95,
+      "from": 50,
+      "to": 130
+     },
+     {
+      "k": "dot",
+      "x": 330,
+      "y": 140
+     },
+     {
+      "k": "text",
+      "x": 339,
+      "y": 141,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       330,
+       140
+      ],
+      "to": [
+       268.9,
+       67.2
+      ],
+      "label": "<i>r</i>"
+     },
+     {
+      "k": "block",
+      "id": "c2",
+      "x": 330,
+      "y": 45,
+      "w": 40,
+      "h": 18,
+      "label": "car"
+     },
+     {
+      "k": "forces",
+      "on": "c2",
+      "accel": {
+       "dir": 270
+      },
+      "long": 18,
+      "list": [
+       {
+        "label": "<i>f</i><sub>s</sub> = <i>μ</i><sub>s</sub><i>mg</i>/4",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       354,
+       45
+      ],
+      "dir": 0,
+      "len": 32,
+      "kind": "vel",
+      "label": "<i>v</i>/2"
+     },
+     {
+      "k": "text",
+      "x": 330,
+      "y": 164,
+      "text": "icy road: <i>μ</i><sub>s</sub>/4",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "car",
+    "w": 58,
+    "h": 36,
+    "surface": true,
+    "alt": "Free-body diagram of the car at its top speed on the dry road, seen from behind, so the center of the curve (on the driver’s right) is to the right: the normal force up and gravity down, the same length, and static friction mu_s mg to the right, toward the center. The acceleration points right, toward the center.",
+    "caption": "The car seen from behind, center of the curve to the right. <i>F</i><sub>N</sub> and <i>F</i><sub>g</sub> cancel, so friction at its maximum, <i>μ</i><sub>s</sub><i>mg</i>, is the net force toward the center.",
+    "accel": {
+     "dir": 0,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "center of the curve: to the right",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> = <i>mg</i>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>f</i><sub>s</sub> = <i>μ</i><sub>s</sub><i>mg</i>",
+      "dir": 0,
+      "size": 0.6
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "x29b",
@@ -13361,8 +13596,200 @@
    "Correct. The tension is the centripetal force, <i>mv</i>²/<i>r</i>, which depends on the square of the speed."
   ],
   "why": "The tension is the centripetal force, <i>mv</i>²/<i>r</i>, which depends on the square of the speed.",
-  "solution": "<ol><li>The tension is the only horizontal force, so it is the centripetal force: <i>F</i><sub>T</sub> = <i>mv</i>²/<i>r</i>.</li><li>Replace <i>v</i> with 2<i>v</i>: <i>m</i>(2<i>v</i>)²/<i>r</i> = 4<i>mv</i>²/<i>r</i>.</li><li>The tension is four times as large.</li></ol>",
-  "takeaway": "Circular motion requires a net inward force of <i>mv</i>² ÷ <i>r</i>; at fixed radius it scales with speed squared, whether tension, friction or gravity supplies it."
+  "solution": "<ol><li>The sketch in Picture it shows the puck from above, at the original speed and at twice the speed, on the same circle. The string pulls the puck along the string, toward the center, and that is the way the puck accelerates. In the free-body diagram (the puck seen from the side), the table’s normal force and gravity are the same length and cancel, and the table is frictionless, so nothing else acts sideways. At twice the speed the tension arrow in the sketch is four times as long, not twice.</li><li>The tension is the only horizontal force, so it is the centripetal force: <i>F</i><sub>T</sub> = <i>mv</i>²/<i>r</i>.</li><li>Replace <i>v</i> with 2<i>v</i>: <i>m</i>(2<i>v</i>)²/<i>r</i> = 4<i>mv</i>²/<i>r</i>.</li><li>The tension is four times as large.</li></ol>",
+  "takeaway": "Circular motion requires a net inward force of <i>mv</i>² ÷ <i>r</i>; at fixed radius it scales with speed squared, whether tension, friction or gravity supplies it.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Top view of the frictionless table, twice, with the puck on the same dashed circle around the center where the string is tied. Left: the puck moves at speed v and the string’s tension F_T points along the string toward the center. Right: the puck moves at 2v and the tension arrow, 4F_T, is four times as long.",
+    "caption": "Seen from above, same radius. Twice the speed needs four times the pull toward the center.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 90,
+      "y": 130,
+      "r": 88,
+      "from": 25,
+      "to": 155
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        90,
+        130
+       ],
+       [
+        90,
+        51
+       ]
+      ]
+     },
+     {
+      "k": "dot",
+      "x": 90,
+      "y": 130
+     },
+     {
+      "k": "text",
+      "x": 99,
+      "y": 131,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "ball",
+      "id": "p1",
+      "x": 90,
+      "y": 42,
+      "r": 9
+     },
+     {
+      "k": "forces",
+      "on": "p1",
+      "accel": {
+       "dir": 270
+      },
+      "long": 18,
+      "list": [
+       {
+        "label": "<i>F</i><sub>T</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       102,
+       42
+      ],
+      "dir": 0,
+      "len": 26,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "text",
+      "x": 90,
+      "y": 154,
+      "text": "original speed",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 280,
+      "y": 130,
+      "r": 88,
+      "from": 25,
+      "to": 155
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        280,
+        130
+       ],
+       [
+        280,
+        51
+       ]
+      ]
+     },
+     {
+      "k": "dot",
+      "x": 280,
+      "y": 130
+     },
+     {
+      "k": "text",
+      "x": 289,
+      "y": 131,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "ball",
+      "id": "p2",
+      "x": 280,
+      "y": 42,
+      "r": 9
+     },
+     {
+      "k": "forces",
+      "on": "p2",
+      "accel": {
+       "dir": 270
+      },
+      "long": 72,
+      "list": [
+       {
+        "label": "4<i>F</i><sub>T</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       292,
+       42
+      ],
+      "dir": 0,
+      "len": 52,
+      "kind": "vel",
+      "label": "2<i>v</i>"
+     },
+     {
+      "k": "text",
+      "x": 280,
+      "y": 154,
+      "text": "twice the speed",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "puck",
+    "w": 54,
+    "h": 22,
+    "surface": true,
+    "alt": "Free-body diagram of the puck at the original speed, seen from the side with the center of the circle to the left: the table’s normal force up and gravity down, the same length, and the string’s tension to the left, toward the center. No friction. The acceleration points left, toward the center.",
+    "caption": "The puck seen from the side, center to the left. The table’s push balances gravity, and there is no friction, so the tension is the net force.",
+    "accel": {
+     "dir": 180,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>T</sub>",
+      "dir": 180,
+      "size": 0.7
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "x29c",
@@ -13385,8 +13812,158 @@
    "That would mean zero net force and a straight path."
   ],
   "why": "At the bottom of a dip the center of the circle is above the rider, so the normal force must be larger than gravity.",
-  "solution": "<ol><li>At the bottom, the center of the circle is above the rider, so the net force must point up.</li><li>Newton’s second law toward the center: <i>F</i><sub>N</sub> − <i>mg</i> = <i>mv</i>²/<i>R</i>.</li><li>Solve: <i>F</i><sub>N</sub> = <i>mg</i> + <i>mv</i>²/<i>R</i>.</li></ol>",
-  "takeaway": "In vertical circles, set the net force toward the center equal to <i>mv</i>² ÷ <i>r</i>: at a low point, the normal force must exceed gravity."
+  "solution": "<ol><li>The sketch in Picture it shows the car at the lowest point of the dip. The dip is part of a circle whose center is above the rider, so the rider’s acceleration, <i>v</i>²/<i>R</i>, points up. Only two forces act on the rider: the seat pushes up (<i>F</i><sub>N</sub>) and Earth pulls down (<i>F</i><sub>g</sub> = <i>mg</i>). In the free-body diagram the <i>F</i><sub>N</sub> arrow is longer than the <i>F</i><sub>g</sub> arrow, so the net force points up, the same way as the acceleration.</li><li>At the bottom, the center of the circle is above the rider, so the net force must point up.</li><li>Newton’s second law toward the center: <i>F</i><sub>N</sub> − <i>mg</i> = <i>mv</i>²/<i>R</i>.</li><li>Solve: <i>F</i><sub>N</sub> = <i>mg</i> + <i>mv</i>²/<i>R</i>. The <i>F</i><sub>N</sub> arrow is longer than the <i>F</i><sub>g</sub> arrow by exactly <i>mv</i>²/<i>R</i>, and a faster ride makes the seat push even harder.</li></ol>",
+  "takeaway": "In vertical circles, set the net force toward the center equal to <i>mv</i>² ÷ <i>r</i>: at a low point, the normal force must exceed gravity.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A roller-coaster car with a rider at the lowest point of a circular dip of radius R. The center of the circle is above the car. The car moves to the right. On the rider, drawn from the rider’s center: the normal force from the seat up, longer than gravity down. The acceleration points up, toward the center.",
+    "caption": "At the bottom of the dip the center is above the rider, so the acceleration points up. The seat pushes up harder than gravity pulls down.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 170,
+      "y": 20,
+      "r": 150,
+      "from": 222,
+      "to": 318,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "dot",
+      "x": 170,
+      "y": 20
+     },
+     {
+      "k": "text",
+      "x": 179,
+      "y": 21,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       170,
+       20
+      ],
+      "to": [
+       274.2,
+       127.9
+      ],
+      "label": "<i>R</i>"
+     },
+     {
+      "k": "cart",
+      "id": "car",
+      "x": 170,
+      "ground": 170,
+      "w": 72,
+      "h": 26
+     },
+     {
+      "k": "block",
+      "id": "rd",
+      "x": 170,
+      "ground": 132,
+      "w": 48,
+      "h": 58
+     },
+     {
+      "k": "text",
+      "x": 140,
+      "y": 103,
+      "text": "rider",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 170,
+      "y": 145,
+      "text": "car",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "forces",
+      "on": "rd",
+      "accel": {
+       "dir": 90
+      },
+      "long": 38,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 1.6,
+        "shift": -5
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1,
+        "shift": -5
+       }
+      ],
+      "from": "center"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       202,
+       118
+      ],
+      "dir": 0,
+      "len": 30,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       100,
+       104
+      ],
+      "dir": 90,
+      "len": 32,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "rider",
+    "w": 58,
+    "h": 36,
+    "surface": true,
+    "alt": "Free-body diagram of the rider at the bottom of the dip: the normal force from the seat straight up, longer than gravity mg straight down. The acceleration points up, toward the center of the circle.",
+    "caption": "Drawn for one possible speed. <i>F</i><sub>N</sub> is longer than <i>F</i><sub>g</sub>; the difference, <i>mv</i>²/<i>R</i>, is the net force, up toward the center.",
+    "accel": {
+     "dir": 90,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 90,
+      "size": 1.6
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "x29d",
@@ -13409,9 +13986,149 @@
    "A constant velocity would mean no acceleration at all."
   ],
   "why": "Velocity includes direction, and the direction keeps changing. The acceleration that turns the object without changing its speed points toward the center.",
-  "solution": "<ol><li>Velocity is a vector. Its direction keeps turning, so the velocity changes even at constant speed.</li><li>A changing velocity means there is an acceleration.</li><li>The speed is not changing, so the acceleration has no component along the motion. It points toward the center, with size <i>v</i>²/<i>r</i>.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the object at four points on its circle. The green velocity arrows all have the same length, because the speed is constant, but each one points along the circle in a different direction. The orange acceleration arrows all point toward the center, at right angles to the velocity.</li><li>Velocity is a vector. Its direction keeps turning, so the velocity changes even at constant speed.</li><li>A changing velocity means there is an acceleration.</li><li>The speed is not changing, so the acceleration has no component along the motion. It points toward the center, with size <i>v</i>²/<i>r</i>. That is why each <i>a</i><sub>c</sub> arrow in the sketch is perpendicular to the <i>v</i> arrow at the same point.</li></ol>",
   "trap": true,
-  "takeaway": "Constant speed is not constant velocity: in uniform circular motion the direction keeps changing, so there is an acceleration, and it points toward the center."
+  "takeaway": "Constant speed is not constant velocity: in uniform circular motion the direction keeps changing, so there is an acceleration, and it points toward the center.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "An object moving counterclockwise at constant speed around a dashed circle, shown at four points: top, left, bottom and right. At each point the velocity arrow is tangent to the circle and has the same length, but points a different way. At each point the acceleration arrow points toward the center, perpendicular to the velocity.",
+    "caption": "Every <i>v</i> arrow has the same length (constant speed) but a different direction, so the velocity changes. Every <i>a</i><sub>c</sub> arrow points to the center.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 150,
+      "y": 130,
+      "r": 85
+     },
+     {
+      "k": "dot",
+      "x": 150,
+      "y": 130
+     },
+     {
+      "k": "text",
+      "x": 150,
+      "y": 146,
+      "text": "center",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "ball",
+      "x": 150,
+      "y": 45,
+      "r": 7
+     },
+     {
+      "k": "arrow",
+      "from": [
+       141,
+       45
+      ],
+      "dir": 180,
+      "len": 40,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       150,
+       54
+      ],
+      "dir": 270,
+      "len": 30,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     },
+     {
+      "k": "ball",
+      "x": 65,
+      "y": 130,
+      "r": 7
+     },
+     {
+      "k": "arrow",
+      "from": [
+       65,
+       139
+      ],
+      "dir": 270,
+      "len": 40,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       74,
+       130
+      ],
+      "dir": 0,
+      "len": 30,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     },
+     {
+      "k": "ball",
+      "x": 150,
+      "y": 215,
+      "r": 7
+     },
+     {
+      "k": "arrow",
+      "from": [
+       159,
+       215
+      ],
+      "dir": 0,
+      "len": 40,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       150,
+       206
+      ],
+      "dir": 90,
+      "len": 30,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     },
+     {
+      "k": "ball",
+      "x": 235,
+      "y": 130,
+      "r": 7
+     },
+     {
+      "k": "arrow",
+      "from": [
+       235,
+       121
+      ],
+      "dir": 90,
+      "len": 40,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       226,
+       130
+      ],
+      "dir": 180,
+      "len": 30,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "x29e",
@@ -13442,8 +14159,253 @@
    "Assumes every coin moves at the same speed, so <i>m</i><i>v</i><sup>2</sup>/<i>r</i> shrinks farther out. Coins carried around together share a period, not a speed: an outer coin covers a bigger circle in the same time, so it moves faster."
   ],
   "why": "Objects on a turntable share one period, so the speed 2π<i>r</i>/<i>T</i> and the centripetal acceleration <i>v</i><sup>2</sup>/<i>r</i> = 4π<sup>2</sup><i>r</i>/<i>T</i><sup>2</sup> are proportional to <i>r</i>, and the net force <i>m</i><i>a</i> is proportional to the product <i>m</i><i>r</i>.",
-  "solution": "<ol><li>Every coin goes around once in the same period <i>T</i>, so each coin’s speed is <i>v</i> = 2π<i>r</i>/<i>T</i>.</li><li>Centripetal acceleration: <i>a</i> = <i>v</i><sup>2</sup>/<i>r</i> = (2π<i>r</i>/<i>T</i>)<sup>2</sup>/<i>r</i> = 4π<sup>2</sup><i>r</i>/<i>T</i><sup>2</sup>, so Σ<i>F</i> = <i>m</i><i>a</i> = 4π<sup>2</sup><i>m</i><i>r</i>/<i>T</i><sup>2</sup> is proportional to <i>m</i><i>r</i>.</li><li>Coin 1: (2<i>m</i>)(<i>r</i>) = 2<i>m</i><i>r</i>. Coin 2: (<i>m</i>)(2<i>r</i>) = 2<i>m</i><i>r</i>. Coin 3: (<i>m</i>)(3<i>r</i>) = 3<i>m</i><i>r</i>. So (Σ<i>F</i><sub>1</sub> = Σ<i>F</i><sub>2</sub>) &lt; Σ<i>F</i><sub>3</sub>.</li></ol>",
-  "takeaway": "Objects carried around together share one period, so centripetal acceleration grows in proportion to radius and the net force in proportion to mass times radius."
+  "solution": "<ol><li>The sketch in Picture it shows the turntable from above. The coins go around together, once per turn, so a coin farther out covers a bigger circle in the same time and moves faster: the <i>v</i> arrows grow as <i>v</i>, 2<i>v</i>, 3<i>v</i>. Seen from the side (the free-body diagram), the normal force and gravity on a coin cancel, so the turntable’s static friction, pointing toward the center, is the coin’s net force. In the sketch the friction arrows are drawn in proportion to <i>mr</i>: coins 1 and 2 get the same length, and coin 3 one and a half times that.</li><li>Every coin goes around once in the same period <i>T</i>, so each coin’s speed is <i>v</i> = 2π<i>r</i>/<i>T</i>.</li><li>Centripetal acceleration: <i>a</i> = <i>v</i><sup>2</sup>/<i>r</i> = (2π<i>r</i>/<i>T</i>)<sup>2</sup>/<i>r</i> = 4π<sup>2</sup><i>r</i>/<i>T</i><sup>2</sup>, so Σ<i>F</i> = <i>m</i><i>a</i> = 4π<sup>2</sup><i>m</i><i>r</i>/<i>T</i><sup>2</sup> is proportional to <i>m</i><i>r</i>.</li><li>Coin 1: (2<i>m</i>)(<i>r</i>) = 2<i>m</i><i>r</i>. Coin 2: (<i>m</i>)(2<i>r</i>) = 2<i>m</i><i>r</i>. Coin 3: (<i>m</i>)(3<i>r</i>) = 3<i>m</i><i>r</i>. So (Σ<i>F</i><sub>1</sub> = Σ<i>F</i><sub>2</sub>) &lt; Σ<i>F</i><sub>3</sub>.</li></ol>",
+  "takeaway": "Objects carried around together share one period, so centripetal acceleration grows in proportion to radius and the net force in proportion to mass times radius.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Top view of part of the turntable, which turns clockwise, with coin 1 (mass 2m) at r, coin 2 (mass m) at 2r and coin 3 (mass m) at 3r from the center, all on one radius to the right of the center. Each coin’s velocity points down, along its circle, with lengths v, 2v and 3v. On each coin the turntable’s static friction points toward the center: f1 and f2 are the same length and f3 is one and a half times as long.",
+    "caption": "Seen from above, to scale. The coins share one period, so the speeds grow with <i>r</i>. Each friction arrow, the coin’s net force, is drawn in proportion to <i>mr</i>: 2, 2 and 3.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 40,
+      "y": 150,
+      "r": 216,
+      "from": -32,
+      "to": 32,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "text",
+      "x": 252,
+      "y": 26,
+      "text": "edge of the turntable",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        150
+       ],
+       [
+        232,
+        150
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "dot",
+      "x": 40,
+      "y": 150
+     },
+     {
+      "k": "text",
+      "x": 32,
+      "y": 151,
+      "text": "center",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       40,
+       106
+      ],
+      "to": [
+       104,
+       106
+      ],
+      "label": "<i>r</i>"
+     },
+     {
+      "k": "measure",
+      "from": [
+       104,
+       106
+      ],
+      "to": [
+       168,
+       106
+      ],
+      "label": "<i>r</i>"
+     },
+     {
+      "k": "measure",
+      "from": [
+       168,
+       106
+      ],
+      "to": [
+       232,
+       106
+      ],
+      "label": "<i>r</i>"
+     },
+     {
+      "k": "ball",
+      "id": "k1",
+      "x": 104,
+      "y": 150,
+      "r": 10
+     },
+     {
+      "k": "text",
+      "x": 104,
+      "y": 128,
+      "text": "<b>1</b>: 2<i>m</i>",
+      "size": 11
+     },
+     {
+      "k": "forces",
+      "on": "k1",
+      "accel": {
+       "dir": 180
+      },
+      "long": 20,
+      "list": [
+       {
+        "label": "<i>f</i><sub>1</sub>",
+        "dir": 180,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       104,
+       162
+      ],
+      "dir": 270,
+      "len": 14,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "ball",
+      "id": "k2",
+      "x": 168,
+      "y": 150,
+      "r": 8
+     },
+     {
+      "k": "text",
+      "x": 168,
+      "y": 128,
+      "text": "<b>2</b>: <i>m</i>",
+      "size": 11
+     },
+     {
+      "k": "forces",
+      "on": "k2",
+      "accel": {
+       "dir": 180
+      },
+      "long": 20,
+      "list": [
+       {
+        "label": "<i>f</i><sub>2</sub>",
+        "dir": 180,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       168,
+       160
+      ],
+      "dir": 270,
+      "len": 28,
+      "kind": "vel",
+      "label": "2<i>v</i>"
+     },
+     {
+      "k": "ball",
+      "id": "k3",
+      "x": 232,
+      "y": 150,
+      "r": 8
+     },
+     {
+      "k": "text",
+      "x": 232,
+      "y": 128,
+      "text": "<b>3</b>: <i>m</i>",
+      "size": 11
+     },
+     {
+      "k": "forces",
+      "on": "k3",
+      "accel": {
+       "dir": 180
+      },
+      "long": 30,
+      "list": [
+       {
+        "label": "<i>f</i><sub>3</sub>",
+        "dir": 180,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       232,
+       160
+      ],
+      "dir": 270,
+      "len": 42,
+      "kind": "vel",
+      "label": "3<i>v</i>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "coin",
+    "w": 50,
+    "h": 18,
+    "surface": true,
+    "alt": "Free-body diagram of one coin, seen from the side on the turntable with the center of the turntable to the left: the normal force up and gravity down, the same length, and static friction to the left, toward the center. The acceleration points left, toward the center.",
+    "caption": "Any one coin, seen from the side, center to the left. <i>F</i><sub>N</sub> and <i>F</i><sub>g</sub> cancel, so static friction is the net force.",
+    "accel": {
+     "dir": 180,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "center of the turntable: to the left",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>f</i><sub>s</sub>",
+      "dir": 180,
+      "size": 0.45
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y11a",
@@ -24540,9 +25502,105 @@
    "Assumes constant speed means zero net force. Zero net force means constant velocity; the Moon’s direction changes all the time, so it has a centripetal acceleration and a net force toward Earth."
   ],
   "why": "Constant speed is not constant velocity. Moving in a circle means accelerating toward the center, and for the Moon the only force, Earth’s gravity, is that net inward force.",
-  "solution": "<ol><li>The Moon moves in a circle, so its velocity keeps changing direction: it has an acceleration <i>v</i><sup>2</sup>/<i>r</i> toward the center, and the net force is not zero.</li><li>Only Earth interacts with the Moon (the Sun is ignored), so <i>F</i><sub>g</sub> is the only force and therefore the net force.</li><li><i>F</i><sub>g</sub> points toward Earth, at the center of the orbit, so the net force equals <i>F</i><sub>g</sub>, directed toward Earth.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the Moon at one point of its orbit. Its velocity points along the orbit, but only one force acts on it: Earth’s gravity, <i>F</i><sub>g</sub>, pointing toward Earth at the center. So the free-body diagram has that single arrow and nothing along the velocity, and the Moon’s acceleration points toward Earth too.</li><li>The Moon moves in a circle, so its velocity keeps changing direction: it has an acceleration <i>v</i><sup>2</sup>/<i>r</i> toward the center, and the net force is not zero.</li><li>Only Earth interacts with the Moon (the Sun is ignored), so <i>F</i><sub>g</sub> is the only force and therefore the net force.</li><li><i>F</i><sub>g</sub> points toward Earth, at the center of the orbit, so the net force equals <i>F</i><sub>g</sub>, directed toward Earth. There is no separate centripetal force to add: the single <i>F</i><sub>g</sub> arrow in the free-body diagram is the net inward force, the force that the name “centripetal” describes.</li></ol>",
   "takeaway": "Constant speed in a circle is not constant velocity: a net force toward the center is needed, and real forces such as gravity supply it.",
-  "style": "class"
+  "style": "class",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Earth at the center of the Moon’s dashed circular orbit, not to scale. The Moon is at the top of the orbit, moving counterclockwise: its velocity, about 1.0 km/s, points to the left along the orbit. The only force on it, Earth’s gravity F_g, points down toward Earth, and its acceleration also points toward Earth.",
+    "caption": "Not to scale. The Moon’s velocity is along the orbit, but the only force on it, <i>F</i><sub>g</sub>, points toward Earth, and so does its acceleration.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 170,
+      "y": 160,
+      "r": 110
+     },
+     {
+      "k": "ball",
+      "id": "earth",
+      "x": 170,
+      "y": 160,
+      "r": 26,
+      "label": "Earth"
+     },
+     {
+      "k": "ball",
+      "id": "moon",
+      "x": 170,
+      "y": 50,
+      "r": 9
+     },
+     {
+      "k": "text",
+      "x": 186,
+      "y": 36,
+      "text": "Moon",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "forces",
+      "on": "moon",
+      "accel": {
+       "dir": 270
+      },
+      "long": 46,
+      "list": [
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       158,
+       50
+      ],
+      "dir": 180,
+      "len": 48,
+      "kind": "vel",
+      "label": "<i>v</i> = 1.0 km/s"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       214,
+       70
+      ],
+      "dir": 270,
+      "len": 30,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "ball",
+    "name": "Moon",
+    "w": 48,
+    "alt": "Free-body diagram of the Moon: one arrow, Earth’s gravitational force F_g, pointing toward Earth. Nothing points along the velocity. The acceleration points toward Earth, the center of the orbit.",
+    "caption": "The Moon: one force, Earth’s gravity, toward Earth. Nothing pushes it along its path, so <i>F</i><sub>g</sub> is the net force.",
+    "accel": {
+     "dir": 270,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "toward Earth, the center of the orbit",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y29b",
@@ -24565,9 +25623,88 @@
    "Correct. In one period the car travels one circumference, so <i>v</i> = 2π<i>r</i>/<i>T</i>. The period is the time for one lap."
   ],
   "why": "In one period the car travels one circumference, so <i>v</i> = 2π<i>r</i>/<i>T</i>. The period is the time for one lap.",
-  "solution": "<ol><li>Find the period, the time for one lap: <i>T</i> = 20 s ÷ 5 = 4.0 s.</li><li>Find the distance for one lap, the circumference: 2π<i>r</i> = 2π × 2.0 m ≈ 12.6 m.</li><li>Divide: <i>v</i> = 2π<i>r</i>/<i>T</i> ≈ 12.6 m ÷ 4.0 s ≈ 3.1 m/s.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the track from above. In one lap the car goes once around the circle, so it travels one circumference, 2π<i>r</i>, not the radius and not the diameter. Its velocity arrow points along the circle, and its length, the speed, stays the same all the way around.</li><li>Find the period, the time for one lap: <i>T</i> = 20 s ÷ 5 = 4.0 s.</li><li>Find the distance for one lap, the circumference: 2π<i>r</i> = 2π × 2.0 m ≈ 12.6 m.</li><li>Divide: <i>v</i> = 2π<i>r</i>/<i>T</i> ≈ 12.6 m ÷ 4.0 s ≈ 3.1 m/s.</li></ol>",
   "ordered": true,
-  "takeaway": "Speed in uniform circular motion is one circumference per period, <i>v</i> = 2π<i>r</i>/<i>T</i>, where the period is one revolution’s time, not the total time."
+  "takeaway": "Speed in uniform circular motion is one circumference per period, <i>v</i> = 2π<i>r</i>/<i>T</i>, where the period is one revolution’s time, not the total time.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Top view of a circular track of radius 2.0 m with its center marked. The remote-controlled car is at the top of the circle, moving to the right, with its velocity arrow, about 3.1 m/s, along the circle. A note says one lap is 2 pi r, about 12.6 m, in T = 4.0 s.",
+    "caption": "Seen from above. Each lap the car covers one circumference, 2π<i>r</i>, in one period, <i>T</i> = 20 s ÷ 5 = 4.0 s.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 150,
+      "y": 130,
+      "r": 90,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "dot",
+      "x": 150,
+      "y": 130
+     },
+     {
+      "k": "text",
+      "x": 159,
+      "y": 131,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       150,
+       130
+      ],
+      "to": [
+       76.3,
+       181.6
+      ],
+      "label": "<i>r</i> = 2.0 m"
+     },
+     {
+      "k": "block",
+      "id": "c",
+      "x": 150,
+      "y": 40,
+      "w": 38,
+      "h": 18,
+      "label": "car"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       174,
+       40
+      ],
+      "dir": 0,
+      "len": 46,
+      "kind": "vel",
+      "label": "<i>v</i> ≈ 3.1 m/s"
+     },
+     {
+      "k": "text",
+      "x": 150,
+      "y": 240,
+      "text": "one lap: 2π<i>r</i> ≈ 12.6 m in <i>T</i> = 4.0 s",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 246,
+      "y": 214,
+      "text": "top view",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y29c",
@@ -24613,9 +25750,131 @@
    "Adds an outward force that no object exerts. The pressed feeling comes from the seat pushing the pilot toward the center."
   ],
   "why": "At the top of the loop the center of the circle is directly below the pilot, so the net force must point down. Gravity pulls down, and the seat is above the pilot, so it also pushes down.",
-  "solution": "<ol><li>The pilot moves in a circle, so the net force points toward the center. At the top of the loop the center is straight down.</li><li>Find what interacts with the pilot. Earth pulls down with gravity. The seat touches the pilot from above, and a surface can only push away from itself, so the normal force points down.</li><li>Nothing else pushes or pulls on the pilot. The diagram has two forces, both down, and together they supply <i>m</i><i>v</i>²/<i>r</i>.</li></ol>",
+  "solution": "<ol><li>In the sketch in Picture it, the plane is at the top of the loop and upside down, so the seat (the hatched line) is above the pilot and the center of the loop is below. The free-body diagram has only two arrows, and both point down: Earth pulls the pilot down, and the seat pushes the pilot away from itself, which is also down. There is no upward or outward arrow, and the two downward forces add up to point toward the center, the same way as the acceleration <i>a</i><sub>c</sub>.</li><li>The pilot moves in a circle, so the net force points toward the center. At the top of the loop the center is straight down.</li><li>Find what interacts with the pilot. Earth pulls down with gravity. The seat touches the pilot from above, and a surface can only push away from itself, so the normal force points down.</li><li>Nothing else pushes or pulls on the pilot. The diagram has two forces, both down, and together they supply <i>m</i><i>v</i>²/<i>r</i>.</li></ol>",
   "trap": true,
-  "takeaway": "Feeling pressed outward is not an outward force: at a loop’s top, a surface above you pushes down, joining gravity to supply the inward net force."
+  "takeaway": "Feeling pressed outward is not an outward force: at a loop’s top, a surface above you pushes down, joining gravity to supply the inward net force.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A plane flying around a vertical circular loop, at the top of the loop and upside down. The seat is drawn above the pilot, and the center of the loop is below. The plane moves to the right. On the pilot: the normal force from the seat pointing down and gravity pointing down. The acceleration points down, toward the center.",
+    "caption": "At the top the plane is upside down: the seat is above the pilot and the center of the loop is below.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 150,
+      "y": 175,
+      "r": 112,
+      "from": 20,
+      "to": 160
+     },
+     {
+      "k": "dot",
+      "x": 150,
+      "y": 175
+     },
+     {
+      "k": "text",
+      "x": 159,
+      "y": 176,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "ceiling",
+      "x1": 120,
+      "x2": 180,
+      "y": 50
+     },
+     {
+      "k": "text",
+      "x": 188,
+      "y": 43,
+      "text": "seat",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "block",
+      "id": "p",
+      "x": 150,
+      "y": 63,
+      "w": 50,
+      "h": 26,
+      "label": "pilot"
+     },
+     {
+      "k": "forces",
+      "on": "p",
+      "accel": {
+       "dir": 270
+      },
+      "long": 50,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 270,
+        "size": 0.6
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       182,
+       63
+      ],
+      "dir": 0,
+      "len": 40,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       220,
+       103
+      ],
+      "dir": 270,
+      "len": 32,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "pilot",
+    "surface": "above",
+    "alt": "Free-body diagram of the pilot at the top of the loop, with the seat drawn above: the normal force from the seat pointing down and gravity pointing down, side by side. The acceleration points down, toward the center.",
+    "caption": "Two forces, both down: the seat above can only push down. Together they point toward the center.",
+    "accel": {
+     "dir": 270,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "center of the loop: below",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 270,
+      "size": 0.6
+     },
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y29d",
@@ -24638,8 +25897,169 @@
    "The mass appears on both sides of <i>m</i><i>g</i> = <i>m</i><i>v</i>²/<i>r</i> and cancels. More water needs more force, but the gravitational force on it is larger by the same factor."
   ],
   "why": "At the minimum speed the bucket no longer pushes on the water, so gravity alone supplies the centripetal force: <i>m</i><i>g</i> = <i>m</i><i>v</i>²/<i>r</i>. The mass cancels.",
-  "solution": "<ol><li>At the top, gravity and the normal force from the bucket both point down, toward the center: <i>m</i><i>g</i> + <i>F</i><sub>N</sub> = <i>m</i><i>v</i>²/<i>r</i>.</li><li>The slowest possible speed is the one where <i>F</i><sub>N</sub> = 0. Then <i>m</i><i>g</i> = <i>m</i><i>v</i>²/<i>r</i>, so <i>v</i> = √(<i>g</i><i>r</i>). The mass cancels.</li><li>Put in the numbers: <i>v</i> = √(10 × 0.90) = √9.0 = 3.0 m/s.</li></ol>",
-  "takeaway": "The slowest speed that keeps contact at the top of a vertical circle makes the contact force zero, so gravity alone supplies <i>mv</i><sup>2</sup>/<i>r</i> and <i>v</i> = √(<i>gr</i>)."
+  "solution": "<ol><li>The sketch in Picture it shows the bucket at the top of its circle. It is upside down, so its bottom is above the water and the center of the circle is below. Both forces that can act on the water point down, toward the center: gravity, and the push of the bucket’s bottom. The first free-body diagram shows a speed above the minimum, with both arrows. The second shows the minimum speed, where the bucket’s push has dropped to zero and only <i>F</i><sub>g</sub> is left.</li><li>At the top, gravity and the normal force from the bucket both point down, toward the center: <i>m</i><i>g</i> + <i>F</i><sub>N</sub> = <i>m</i><i>v</i>²/<i>r</i>.</li><li>The slowest possible speed is the one where <i>F</i><sub>N</sub> = 0, as in the second free-body diagram. Then <i>m</i><i>g</i> = <i>m</i><i>v</i>²/<i>r</i>, so <i>v</i> = √(<i>g</i><i>r</i>). The mass cancels.</li><li>Put in the numbers: <i>v</i> = √(10 × 0.90) = √9.0 = 3.0 m/s.</li></ol>",
+  "takeaway": "The slowest speed that keeps contact at the top of a vertical circle makes the contact force zero, so gravity alone supplies <i>mv</i><sup>2</sup>/<i>r</i> and <i>v</i> = √(<i>gr</i>).",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A bucket of water swung in a vertical circle of radius 0.90 m, shown at the top of the circle. The bucket is upside down: its bottom is above the water and its open end faces the center below. The water moves to the right at 3.0 m/s. At this minimum speed the only force on the water is gravity, pointing down toward the center, and the acceleration points down.",
+    "caption": "At the top the bucket is upside down. At the slowest speed that works, the bucket stops pushing and only gravity acts on the water.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 150,
+      "y": 150,
+      "r": 95
+     },
+     {
+      "k": "dot",
+      "x": 150,
+      "y": 150
+     },
+     {
+      "k": "text",
+      "x": 159,
+      "y": 151,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       150,
+       150
+      ],
+      "to": [
+       72.2,
+       204.5
+      ],
+      "label": "<i>r</i> = 0.90 m"
+     },
+     {
+      "k": "path",
+      "pts": [
+       [
+        121,
+        81
+       ],
+       [
+        121,
+        42
+       ],
+       [
+        179,
+        42
+       ],
+       [
+        179,
+        81
+       ]
+      ]
+     },
+     {
+      "k": "block",
+      "id": "w",
+      "x": 150,
+      "y": 53,
+      "w": 46,
+      "h": 20,
+      "label": "water"
+     },
+     {
+      "k": "text",
+      "x": 114,
+      "y": 47,
+      "text": "bucket",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "forces",
+      "on": "w",
+      "accel": {
+       "dir": 270
+      },
+      "long": 34,
+      "list": [
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       185,
+       53
+      ],
+      "dir": 0,
+      "len": 40,
+      "kind": "vel",
+      "label": "<i>v</i> = 3.0 m/s"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       212,
+       89
+      ],
+      "dir": 270,
+      "len": 30,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "water",
+    "surface": "above",
+    "alt": "Free-body diagram of the water at the top, moving faster than the minimum speed, with the bucket bottom drawn above it: the normal force from the bucket pointing down and gravity pointing down. The acceleration points down, toward the center.",
+    "caption": "Faster than the minimum: the bucket’s bottom also pushes down on the water.",
+    "accel": {
+     "dir": 270,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 270,
+      "size": 0.5
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "water",
+    "surface": "above",
+    "alt": "Free-body diagram of the water at the top at the minimum speed, 3.0 m/s: gravity alone pointing down, with no normal force from the bucket. The acceleration, equal to g, points down toward the center.",
+    "caption": "At the minimum speed, 3.0 m/s: <i>F</i><sub>N</sub> = 0, so gravity alone supplies <i>m</i><i>v</i>²/<i>r</i>.",
+    "accel": {
+     "dir": 270,
+     "label": "<i>a</i><sub>c</sub> = <i>g</i>"
+    },
+    "note": "<i>F</i><sub>N</sub> = 0",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y29e",
@@ -24662,8 +26082,145 @@
    "Inverts the relationship. A satellite in a larger orbit moves more slowly."
   ],
   "why": "Gravity supplies the centripetal force, which gives <i>v</i> = √(<i>G</i><i>M</i>/<i>r</i>), where <i>M</i> is the planet’s mass. The speed depends on the orbit radius but not on the satellite’s mass.",
-  "solution": "<ol><li>Set the gravitational force equal to mass times centripetal acceleration: <i>G</i><i>M</i><i>m</i>/<i>r</i>² = <i>m</i><i>v</i>²/<i>r</i>.</li><li>The satellite’s mass <i>m</i> cancels, leaving <i>v</i> = √(<i>G</i><i>M</i>/<i>r</i>). So <i>v</i> ∝ 1/√<i>r</i>.</li><li>The radius is 9 times as large, so the speed is divided by √9 = 3. Satellite Y moves at <i>v</i>/3.</li></ol>",
-  "takeaway": "Orbital speed comes from setting gravity equal to <i>mv</i><sup>2</sup>/<i>r</i>: the orbiting object’s mass cancels, so <i>v</i> = √(<i>GM</i>/<i>r</i>) and larger orbits mean slower speeds."
+  "solution": "<ol><li>The sketch in Picture it shows both orbits around the same planet (not to scale). The only force on each satellite is the planet’s gravity, pointing toward the planet, so the free-body diagram of a satellite has a single arrow, and that arrow is the net force, toward the center of the orbit. The velocity arrows in the sketch are to scale: Y’s is one-third as long as X’s.</li><li>Set the gravitational force equal to mass times centripetal acceleration: <i>G</i><i>M</i><i>m</i>/<i>r</i>² = <i>m</i><i>v</i>²/<i>r</i>.</li><li>The satellite’s mass <i>m</i> cancels, leaving <i>v</i> = √(<i>G</i><i>M</i>/<i>r</i>). So <i>v</i> ∝ 1/√<i>r</i>, and Y’s three-times-larger mass does not change its speed.</li><li>The radius is 9 times as large, so the speed is divided by √9 = 3. Satellite Y moves at <i>v</i>/3.</li></ol>",
+  "takeaway": "Orbital speed comes from setting gravity equal to <i>mv</i><sup>2</sup>/<i>r</i>: the orbiting object’s mass cancels, so <i>v</i> = √(<i>GM</i>/<i>r</i>) and larger orbits mean slower speeds.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Not to scale: a planet at the center of two dashed circular orbits. Satellite X, mass m, is on the small orbit of radius r, at the top, moving to the left at speed v. Satellite Y, mass 3m, is on the large orbit of radius 9r, moving along its orbit at speed v/3, with a velocity arrow one-third as long. On each satellite the only force is the planet’s gravity, pointing toward the planet.",
+    "caption": "Not to scale. On each satellite the only force is the planet’s gravity, toward the planet. The velocity arrows are to scale: Y moves at one-third of X’s speed.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 160,
+      "y": 150,
+      "r": 124
+     },
+     {
+      "k": "circle",
+      "x": 160,
+      "y": 150,
+      "r": 62
+     },
+     {
+      "k": "ball",
+      "id": "pl",
+      "x": 160,
+      "y": 150,
+      "r": 12
+     },
+     {
+      "k": "text",
+      "x": 160,
+      "y": 173,
+      "text": "planet",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "ball",
+      "id": "X",
+      "x": 160,
+      "y": 88,
+      "r": 6
+     },
+     {
+      "k": "text",
+      "x": 172,
+      "y": 76,
+      "text": "<b>X</b>: <i>m</i>, radius <i>r</i>",
+      "anchor": "start",
+      "size": 11
+     },
+     {
+      "k": "forces",
+      "on": "X",
+      "accel": {
+       "dir": 270
+      },
+      "long": 24,
+      "list": [
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       151,
+       88
+      ],
+      "dir": 180,
+      "len": 48,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "ball",
+      "id": "Y",
+      "x": 277.9,
+      "y": 111.7,
+      "r": 7
+     },
+     {
+      "k": "text",
+      "x": 289.9,
+      "y": 115.7,
+      "text": "<b>Y</b>: 3<i>m</i>, radius 9<i>r</i>",
+      "anchor": "start",
+      "size": 11
+     },
+     {
+      "k": "forces",
+      "on": "Y",
+      "accel": {
+       "dir": 198
+      },
+      "long": 20,
+      "list": [
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 198,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       275.1,
+       103.1
+      ],
+      "dir": 108,
+      "len": 16,
+      "kind": "vel",
+      "label": "<i>v</i>/3"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "ball",
+    "name": "<i>m</i>",
+    "alt": "Free-body diagram of a satellite of mass m in a circular orbit, at the top of its orbit: one arrow, the planet’s gravitational force, pointing down toward the planet. The acceleration also points toward the planet.",
+    "caption": "Any satellite: one force, the planet’s gravity, toward the center of the orbit. It is the net force.",
+    "accel": {
+     "dir": 270,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "toward the planet",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>GMm</i>/<i>r</i><sup>2</sup>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y29f",
@@ -24686,9 +26243,196 @@
    "Finds <i>v</i>² and forgets to take the square root."
   ],
   "why": "The normal force from the wall points toward the center and supplies the centripetal force. Static friction points up and must balance gravity, and it can be no larger than <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>.",
-  "solution": "<ol><li>Toward the center, the only force is the normal force from the wall: <i>F</i><sub>N</sub> = <i>m</i><i>v</i>²/<i>R</i>.</li><li>Vertically the rider does not accelerate, so static friction balances gravity: <i>f</i><sub>s</sub> = <i>m</i><i>g</i>. This needs <i>m</i><i>g</i> ≤ <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>.</li><li>At the minimum speed, <i>m</i><i>g</i> = <i>μ</i><sub>s</sub><i>m</i><i>v</i>²/<i>R</i>. The mass cancels and <i>v</i> = √(<i>g</i><i>R</i>/<i>μ</i><sub>s</sub>).</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the spinning cylinder from the side, with the floor lowered and the rider pressed against the wall. Three forces act on her. The wall pushes her horizontally toward the axis (the normal force), static friction from the wall points up, and gravity points down. In the free-body diagram <i>f</i><sub>s</sub> and <i>F</i><sub>g</sub> are the same length, so they cancel; <i>F</i><sub>N</sub> is left over as the net force, pointing toward the center, the way she accelerates.</li><li>Toward the center, the only force is the normal force from the wall: <i>F</i><sub>N</sub> = <i>m</i><i>v</i>²/<i>R</i>.</li><li>Vertically the rider does not accelerate, so static friction balances gravity: <i>f</i><sub>s</sub> = <i>m</i><i>g</i>. This needs <i>m</i><i>g</i> ≤ <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>.</li><li>At the minimum speed, <i>m</i><i>g</i> = <i>μ</i><sub>s</sub><i>m</i><i>v</i>²/<i>R</i>. The mass cancels and <i>v</i> = √(<i>g</i><i>R</i>/<i>μ</i><sub>s</sub>). A faster spin makes <i>F</i><sub>N</sub> larger, which raises the most friction the wall can give.</li></ol>",
   "trap": true,
-  "takeaway": "Don’t copy the flat-turn formula: against a spinning wall the normal force supplies the centripetal force, and static friction, at most <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>, holds up the weight."
+  "takeaway": "Don’t copy the flat-turn formula: against a spinning wall the normal force supplies the centripetal force, and static friction, at most <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>, holds up the weight.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Side view of the spinning cylinder: two vertical walls with a dashed vertical axis in the middle. The floor has been lowered below the rider, who is pressed against the inside of the left-hand wall, a distance R from the axis. On the rider: the wall’s normal force pointing right, toward the axis; static friction from the wall pointing up; gravity pointing down, the same length as friction. The acceleration points right, toward the axis.",
+    "caption": "Side view. The wall pushes the rider toward the axis, and friction from the wall holds her up.",
+    "items": [
+     {
+      "k": "wall",
+      "x": 40,
+      "y1": 22,
+      "y2": 214,
+      "side": "left"
+     },
+     {
+      "k": "wall",
+      "x": 260,
+      "y1": 22,
+      "y2": 214,
+      "side": "right"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        150,
+        18
+       ],
+       [
+        150,
+        214
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 156,
+      "y": 56,
+      "text": "axis",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "path",
+      "pts": [
+       [
+        162,
+        24
+       ],
+       [
+        188,
+        16
+       ],
+       [
+        214,
+        24
+       ]
+      ],
+      "smooth": true,
+      "arrow": true
+     },
+     {
+      "k": "text",
+      "x": 222,
+      "y": 20,
+      "text": "spins",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        214
+       ],
+       [
+        260,
+        214
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 252,
+      "y": 205,
+      "text": "floor lowered",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       40,
+       198
+      ],
+      "to": [
+       150,
+       198
+      ],
+      "label": "<i>R</i>"
+     },
+     {
+      "k": "person",
+      "id": "p",
+      "x": 53.76,
+      "ground": 134,
+      "h": 58
+     },
+     {
+      "k": "forces",
+      "on": "p",
+      "from": "edge",
+      "accel": {
+       "dir": 0
+      },
+      "long": 52,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 0,
+        "size": 1.6
+       },
+       {
+        "label": "<i>f</i><sub>s</sub>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       76,
+       62
+      ],
+      "dir": 0,
+      "len": 30,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "rider",
+    "surface": "left",
+    "w": 50,
+    "h": 64,
+    "alt": "Free-body diagram of the rider, with the wall on her left: the wall’s normal force pointing right, toward the center; static friction pointing up; gravity pointing down. Friction and gravity are the same length. The acceleration points right, toward the center.",
+    "caption": "Up and down cancel, so <i>f</i><sub>s</sub> = <i>mg</i>. The normal force is left over: it points toward the center and equals <i>m</i><i>v</i>²/<i>R</i>.",
+    "accel": {
+     "dir": 0,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "center of the circle: to the right",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 0,
+      "size": 1.6
+     },
+     {
+      "label": "<i>f</i><sub>s</sub> = <i>mg</i>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y29g",
@@ -24711,9 +26455,201 @@
    "Correct. At constant speed the net force toward the center has the same size, <i>m</i><i>v</i>²/<i>r</i>, at every point. At the top it points down and at the bottom it points up."
   ],
   "why": "At constant speed the net force toward the center has the same size, <i>m</i><i>v</i>²/<i>r</i>, at every point. At the top it points down and at the bottom it points up.",
-  "solution": "<ol><li>The rider’s weight is <i>m</i><i>g</i> = 50 kg × 10 m/s² = 500 N. At the top the net force is 500 N − 450 N = 50 N downward, toward the center.</li><li>The speed and radius are the same at the bottom, so the net force there is also 50 N toward the center, which is now upward.</li><li>At the bottom, <i>F</i><sub>N</sub> − 500 N = 50 N, so the seat pushes up with <i>F</i><sub>N</sub> = 550 N.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the rider at the top and at the bottom of the wheel. At both points only two forces act on her: the seat pushes up (<i>F</i><sub>N</sub>) and Earth pulls down (<i>F</i><sub>g</sub>). The center of the wheel is below her at the top and above her at the bottom, so her acceleration <i>a</i><sub>c</sub> points down at the top and up at the bottom. In the free-body diagrams, drawn to one scale, the <i>F</i><sub>N</sub> arrow is 50 N shorter than <i>F</i><sub>g</sub> at the top and 50 N longer at the bottom.</li><li>The rider’s weight is <i>m</i><i>g</i> = 50 kg × 10 m/s² = 500 N. At the top the net force is 500 N − 450 N = 50 N downward, toward the center.</li><li>The speed and radius are the same at the bottom, so the net force there is also 50 N toward the center, which is now upward.</li><li>At the bottom, <i>F</i><sub>N</sub> − 500 N = 50 N, so the seat pushes up with <i>F</i><sub>N</sub> = 550 N.</li></ol>",
   "ordered": true,
-  "takeaway": "Uniform circular motion has the same-sized inward net force everywhere, so support from below is <i>mg</i> − <i>F</i><sub>net</sub> at the top and <i>mg</i> + <i>F</i><sub>net</sub> at the bottom."
+  "takeaway": "Uniform circular motion has the same-sized inward net force everywhere, so support from below is <i>mg</i> − <i>F</i><sub>net</sub> at the top and <i>mg</i> + <i>F</i><sub>net</sub> at the bottom.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A Ferris wheel turning at constant speed, with its center marked. A 50 kg rider sits on a seat at the top and at the bottom. At the top: the seat pushes up with 450 N and gravity pulls down with 500 N, a longer arrow; the acceleration points down, toward the center. At the bottom: the seat pushes up with 550 N, longer than gravity’s 500 N down; the acceleration points up, toward the center.",
+    "caption": "The center is below the rider at the top and above her at the bottom, so <i>a</i><sub>c</sub> flips. Arrows to one scale.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 150,
+      "y": 150,
+      "r": 106,
+      "dash": false
+     },
+     {
+      "k": "dot",
+      "x": 150,
+      "y": 150
+     },
+     {
+      "k": "text",
+      "x": 159,
+      "y": 151,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "ground",
+      "x1": 124,
+      "x2": 176,
+      "y": 44
+     },
+     {
+      "k": "block",
+      "id": "t",
+      "x": 150,
+      "ground": 44,
+      "w": 48,
+      "h": 24,
+      "label": "rider"
+     },
+     {
+      "k": "forces",
+      "on": "t",
+      "accel": {
+       "dir": 270
+      },
+      "long": 41,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub> = 450 N",
+        "dir": 90,
+        "size": 450
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 500 N",
+        "dir": 270,
+        "size": 500
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       98,
+       62
+      ],
+      "dir": 270,
+      "len": 28,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     },
+     {
+      "k": "text",
+      "x": 182,
+      "y": 30,
+      "text": "top",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "ground",
+      "x1": 124,
+      "x2": 176,
+      "y": 256
+     },
+     {
+      "k": "block",
+      "id": "b",
+      "x": 150,
+      "ground": 256,
+      "w": 48,
+      "h": 24,
+      "label": "rider"
+     },
+     {
+      "k": "forces",
+      "on": "b",
+      "accel": {
+       "dir": 90
+      },
+      "long": 45,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub> = 550 N",
+        "dir": 90,
+        "size": 550
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 500 N",
+        "dir": 270,
+        "size": 500
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       98,
+       238
+      ],
+      "dir": 90,
+      "len": 28,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     },
+     {
+      "k": "text",
+      "x": 182,
+      "y": 272,
+      "text": "bottom",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "rider",
+    "surface": true,
+    "long": 82,
+    "alt": "Free-body diagram of the rider at the top: the seat’s normal force 450 N up and gravity 500 N down, the gravity arrow longer. The acceleration points down, toward the center.",
+    "caption": "Top: <i>F</i><sub>g</sub> is 50 N larger than <i>F</i><sub>N</sub>, so the net force is 50 N down, toward the center.",
+    "accel": {
+     "dir": 270,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "top of the wheel",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> = 450 N",
+      "dir": 90,
+      "size": 450
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = 500 N",
+      "dir": 270,
+      "size": 500
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "rider",
+    "surface": true,
+    "long": 90,
+    "alt": "Free-body diagram of the rider at the bottom: the seat’s normal force 550 N up and gravity 500 N down, the normal force arrow longer. The acceleration points up, toward the center.",
+    "caption": "Bottom: the same 50 N net force, now up, so <i>F</i><sub>N</sub> must be 50 N larger than <i>F</i><sub>g</sub>.",
+    "accel": {
+     "dir": 90,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "bottom of the wheel",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> = 550 N",
+      "dir": 90,
+      "size": 550
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = 500 N",
+      "dir": 270,
+      "size": 500
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "c11a",
@@ -28780,11 +30716,158 @@
    "Correct. At the top of the bump the net force must point down, toward the center, with size <i>m</i><i>v</i>²/<i>r</i>. So <i>F</i><sub>N</sub> = <i>m</i><i>g</i> − <i>m</i><i>v</i>²/<i>r</i>: it starts at <i>m</i><i>g</i>, falls slowly at first and then faster, and reaches zero at <i>v</i> = √(<i>g</i><i>r</i>). Graph D shows this downward-bending curve."
   ],
   "why": "At the top of the bump the net force must point down, toward the center, with size <i>m</i><i>v</i>²/<i>r</i>. So <i>F</i><sub>N</sub> = <i>m</i><i>g</i> − <i>m</i><i>v</i>²/<i>r</i>: it starts at <i>m</i><i>g</i>, falls slowly at first and then faster, and reaches zero at <i>v</i> = √(<i>g</i><i>r</i>). Graph D shows this downward-bending curve.",
-  "solution": "<ol><li>At the top, gravity <i>m</i><i>g</i> points down and the normal force <i>F</i><sub>N</sub> points up. The net force points down, toward the center: <i>m</i><i>g</i> − <i>F</i><sub>N</sub> = <i>m</i><i>v</i>²/<i>r</i>.</li><li>So <i>F</i><sub>N</sub> = <i>m</i><i>g</i> − <i>m</i><i>v</i>²/<i>r</i>. At <i>v</i> = 0 it equals <i>m</i><i>g</i>, and it reaches zero when <i>v</i>² = <i>g</i><i>r</i>.</li><li><i>F</i><sub>N</sub> depends on <i>v</i>², so against <i>v</i> the graph starts flat and bends downward more and more steeply until it reaches zero. That is graph D: B is a straight line and C rises instead of falling.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the car at the top of the bump, with the center of the circle below it. Two forces act on the car: the track pushes up (<i>F</i><sub>N</sub>, what the sensor reads) and Earth pulls down (<i>F</i><sub>g</sub> = <i>mg</i>). The car’s acceleration points down, toward the center, so the <i>F</i><sub>N</sub> arrow is shorter than the <i>F</i><sub>g</sub> arrow.</li><li>At the top, gravity <i>m</i><i>g</i> points down and the normal force <i>F</i><sub>N</sub> points up. The net force points down, toward the center: <i>m</i><i>g</i> − <i>F</i><sub>N</sub> = <i>m</i><i>v</i>²/<i>r</i>.</li><li>So <i>F</i><sub>N</sub> = <i>m</i><i>g</i> − <i>m</i><i>v</i>²/<i>r</i>. At <i>v</i> = 0 it equals <i>m</i><i>g</i>, and it reaches zero when <i>v</i>² = <i>g</i><i>r</i>.</li><li>Compare the two free-body diagrams. At half the speed at which the car loses contact, <i>v</i> = ½√(<i>g</i><i>r</i>), the drop <i>m</i><i>v</i>²/<i>r</i> is only <i>mg</i>/4, so <i>F</i><sub>N</sub> is still ¾<i>mg</i>. The other ¾<i>mg</i> is lost in the second half of the speed range, ending at <i>F</i><sub>N</sub> = 0 at <i>v</i> = √(<i>g</i><i>r</i>).</li><li><i>F</i><sub>N</sub> depends on <i>v</i>², so against <i>v</i> the graph starts flat and bends downward more and more steeply until it reaches zero. That is graph D: B is a straight line and C rises instead of falling.</li></ol>",
   "ordered": true,
   "trap": true,
   "style": "class",
-  "takeaway": "A quantity depending on <i>v</i><sup>2</sup> is not a straight line against <i>v</i>: over a hump’s top, <i>F</i><sub>N</sub> = <i>mg</i> − <i>mv</i><sup>2</sup>/<i>r</i>, curving downward ever more steeply."
+  "takeaway": "A quantity depending on <i>v</i><sup>2</sup> is not a straight line against <i>v</i>: over a hump’s top, <i>F</i><sub>N</sub> = <i>mg</i> − <i>mv</i><sup>2</sup>/<i>r</i>, curving downward ever more steeply.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A toy car at the top of a rounded bump that is part of a vertical circle of radius r, with the center of the circle below. The car moves to the right. On the car: the normal force up, shorter than gravity down. The acceleration points down, toward the center.",
+    "caption": "At the top of the bump the center is below the car, so the net force points down: <i>F</i><sub>N</sub> is less than <i>mg</i>.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 150,
+      "y": 190,
+      "r": 120,
+      "from": 50,
+      "to": 130,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "dot",
+      "x": 150,
+      "y": 190
+     },
+     {
+      "k": "text",
+      "x": 159,
+      "y": 191,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       150,
+       190
+      ],
+      "to": [
+       90,
+       86.1
+      ],
+      "label": "<i>r</i>"
+     },
+     {
+      "k": "cart",
+      "id": "c",
+      "x": 150,
+      "ground": 70,
+      "w": 54,
+      "h": 20,
+      "label": "car"
+     },
+     {
+      "k": "forces",
+      "on": "c",
+      "accel": {
+       "dir": 270
+      },
+      "long": 46,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 0.75
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       184,
+       54
+      ],
+      "dir": 0,
+      "len": 38,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       206,
+       98
+      ],
+      "dir": 270,
+      "len": 30,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "cart",
+    "name": "car",
+    "surface": true,
+    "w": 56,
+    "h": 26,
+    "long": 70,
+    "alt": "Free-body diagram of the car at the top at half of the speed at which it loses contact: the normal force, three-quarters of mg, up and gravity mg down. The acceleration points down, toward the center.",
+    "caption": "At half the speed at which the car loses contact, <i>v</i> = ½√(<i>gr</i>): the drop <i>m</i><i>v</i>²/<i>r</i> is only <i>mg</i>/4, so <i>F</i><sub>N</sub> = ¾<i>mg</i>.",
+    "accel": {
+     "dir": 270,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "<i>v</i> = ½√(<i>gr</i>)",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> = ¾<i>mg</i>",
+      "dir": 90,
+      "size": 0.75
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "cart",
+    "name": "car",
+    "surface": true,
+    "w": 56,
+    "h": 26,
+    "long": 70,
+    "alt": "Free-body diagram of the car at the top at the speed square root of g r: gravity mg down and no normal force. The acceleration points down, toward the center.",
+    "caption": "At <i>v</i> = √(<i>gr</i>), the other three-quarters are gone: <i>F</i><sub>N</sub> = 0 and the car is about to leave the track.",
+    "accel": {
+     "dir": 270,
+     "label": "<i>a</i><sub>c</sub> = <i>g</i>"
+    },
+    "note": "<i>v</i> = √(<i>gr</i>), <i>F</i><sub>N</sub> = 0",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "c29b",
@@ -28807,10 +30890,160 @@
    "Correct. Moving in a circle at constant speed is still accelerating, because the direction of the velocity keeps changing. On a flat turn, static friction from the track is the only horizontal force, so it supplies the whole net force <i>m</i><i>v</i>²/<i>r</i>, pointing toward the center."
   ],
   "why": "Moving in a circle at constant speed is still accelerating, because the direction of the velocity keeps changing. On a flat turn, static friction from the track is the only horizontal force, so it supplies the whole net force <i>m</i><i>v</i>²/<i>r</i>, pointing toward the center.",
-  "solution": "<ol><li><i>a</i> = <i>v</i>²/<i>r</i> = (6.00 m/s)² ÷ 12.0 m = 3.00 m/s², directed toward the center.</li><li>The only horizontal force on the kart is friction from the track, so it is the net force: <i>f</i> = <i>m</i><i>a</i>.</li><li><i>f</i> = (150 kg)(3.00 m/s²) = 450 N, toward the center of the turn.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the turn from above. The kart moves to the left along the top of the curve, so it is turning left, with the center below it. Its speed is constant, but its velocity keeps changing direction, so it accelerates toward the center. In the free-body diagram (the kart seen from behind, center to the left), <i>F</i><sub>N</sub> and <i>F</i><sub>g</sub> are both 1500 N and cancel, so the friction arrow, pointing toward the center, is the whole net force. It is much shorter than <i>F</i><sub>g</sub>: static friction is only as large as the turn needs.</li><li><i>a</i> = <i>v</i>²/<i>r</i> = (6.00 m/s)² ÷ 12.0 m = 3.00 m/s², directed toward the center.</li><li>The only horizontal force on the kart is friction from the track, so it is the net force: <i>f</i> = <i>m</i><i>a</i>.</li><li><i>f</i> = (150 kg)(3.00 m/s²) = 450 N, toward the center of the turn.</li></ol>",
   "trap": true,
   "style": "class",
-  "takeaway": "Constant speed on a curve still means acceleration <i>v</i><sup>2</sup>/<i>r</i> toward the center: on a flat turn, static friction alone supplies <i>mv</i><sup>2</sup>/<i>r</i>, only as much as needed, pointing inward."
+  "takeaway": "Constant speed on a curve still means acceleration <i>v</i><sup>2</sup>/<i>r</i> toward the center: on a flat turn, static friction alone supplies <i>mv</i><sup>2</sup>/<i>r</i>, only as much as needed, pointing inward.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Top view of a flat circular turn of radius 12.0 m with its center marked. The go-kart is at the top of the turn, moving to the left at 6.00 m/s along the curve, so it is turning left. The only horizontal force on it, static friction from the track, 450 N, points down the page toward the center, and so does its acceleration, 3.00 m/s squared.",
+    "caption": "Seen from above. The kart’s velocity is along the curve, but friction from the track and the acceleration point toward the center.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 180,
+      "y": 190,
+      "r": 118,
+      "from": 25,
+      "to": 155,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 180,
+      "y": 190,
+      "r": 142,
+      "from": 25,
+      "to": 155,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 180,
+      "y": 190,
+      "r": 130,
+      "from": 25,
+      "to": 155
+     },
+     {
+      "k": "dot",
+      "x": 180,
+      "y": 190
+     },
+     {
+      "k": "text",
+      "x": 171,
+      "y": 191,
+      "text": "center",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       292.6,
+       125
+      ],
+      "to": [
+       180,
+       190
+      ],
+      "label": "<i>r</i> = 12.0 m"
+     },
+     {
+      "k": "block",
+      "id": "k",
+      "x": 180,
+      "y": 60,
+      "w": 40,
+      "h": 18,
+      "label": "kart"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       196,
+       84
+      ],
+      "dir": 270,
+      "len": 42,
+      "kind": "acc",
+      "label": "<i>a</i> = 3.00 m/s<sup>2</sup>"
+     },
+     {
+      "k": "forces",
+      "on": "k",
+      "accel": {
+       "dir": 270
+      },
+      "long": 56,
+      "list": [
+       {
+        "label": "<i>f</i><sub>s</sub> = 450 N",
+        "dir": 270,
+        "size": 450
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       156,
+       60
+      ],
+      "dir": 180,
+      "len": 50,
+      "kind": "vel",
+      "label": "<i>v</i> = 6.00 m/s"
+     },
+     {
+      "k": "text",
+      "x": 322,
+      "y": 46,
+      "text": "top view",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "cart",
+    "name": "kart",
+    "surface": true,
+    "w": 58,
+    "h": 26,
+    "alt": "Free-body diagram of the kart seen from behind, with the center of the turn to the left: the normal force 1500 N up and gravity 1500 N down, the same length, and static friction 450 N to the left, toward the center. The acceleration, 3.00 m/s squared, points left.",
+    "caption": "The kart seen from behind, center to the left. <i>F</i><sub>N</sub> and <i>F</i><sub>g</sub> cancel, so friction is the whole net force.",
+    "accel": {
+     "dir": 180,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "center of the turn: to the left",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> = 1500 N",
+      "dir": 90,
+      "size": 1500
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = 1500 N",
+      "dir": 270,
+      "size": 1500
+     },
+     {
+      "label": "<i>f</i><sub>s</sub> = 450 N",
+      "dir": 180,
+      "size": 450
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "c11c",
@@ -32738,10 +34971,163 @@
    "The net force needed is <i>m</i><i>v</i><sup>2</sup>/<i>r</i>, and the door’s push supplies all of it. Doubling <i>v</i> on the same curve makes <i>m</i><i>v</i><sup>2</sup>/<i>r</i> four times as large."
   ],
   "why": "In a turning car, the feeling of being thrown outward is the body’s tendency to keep going straight. The real force on the passenger points inward, from the door, and it supplies the whole net force <i>m</i><i>v</i><sup>2</sup>/<i>r</i> toward the center.",
-  "solution": "<ol><li>With a slippery seat, no sideways force acts on her at first, so she keeps going straight while the car turns left; relative to the car she slides to the right.</li><li>Once she touches the right-hand door, the door pushes her to the left, toward the center of the curve.</li><li>Moving in a circle at constant speed needs a net force <i>m</i><i>v</i><sup>2</sup>/<i>r</i> toward the center. Here the door supplies it, so doubling <i>v</i> needs four times the push.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the car from above as it turns left around the center. With no sideways force on her, she would keep going along the dashed straight line, so the car turns left beneath her and the right-hand door comes to meet her. Once she touches it, the door pushes her to the left, toward the center. In the free-body diagram (seen from behind), the seat’s push and gravity cancel, and the door’s push is the only sideways force, so it is the net force and points the same way as her acceleration. There is no outward arrow.</li><li>With a slippery seat, no sideways force acts on her at first, so she keeps going straight while the car turns left; relative to the car she slides to the right.</li><li>Once she touches the right-hand door, the door pushes her to the left, toward the center of the curve.</li><li>Moving in a circle at constant speed needs a net force <i>m</i><i>v</i><sup>2</sup>/<i>r</i> toward the center. Here the door supplies it, so doubling <i>v</i> needs four times the push: the <i>F</i><sub>door</sub> arrow would be four times as long.</li></ol>",
   "takeaway": "There is no outward centrifugal force: the outward feeling is inertia, and a real inward force of size <i>mv</i><sup>2</sup>/<i>r</i> is what keeps an object on the circle.",
   "trap": true,
-  "style": "class"
+  "style": "class",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Top view of the car turning left around a flat curve, with the center of the curve to the left. The car moves up the page along a dashed curved path. A dashed straight line continues straight up from the passenger: the path she would follow with no sideways force. She is pressed against the right-hand door, and the door pushes her to the left, toward the center.",
+    "caption": "Seen from above. With no sideways force she would go straight on; the car turns left under her until the right-hand door pushes her toward the center.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 40,
+      "y": 175,
+      "r": 152,
+      "from": -42,
+      "to": 44
+     },
+     {
+      "k": "dot",
+      "x": 40,
+      "y": 175
+     },
+     {
+      "k": "text",
+      "x": 40,
+      "y": 191,
+      "text": "center",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        205,
+        142
+       ],
+       [
+        205,
+        14
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 213,
+      "y": 22,
+      "text": "straight on",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "block",
+      "id": "car",
+      "x": 192,
+      "y": 175,
+      "w": 40,
+      "h": 66
+     },
+     {
+      "k": "ball",
+      "id": "p",
+      "x": 205,
+      "y": 167,
+      "r": 7
+     },
+     {
+      "k": "text",
+      "x": 218,
+      "y": 189,
+      "text": "right door",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 218,
+      "y": 165,
+      "text": "passenger",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "forces",
+      "on": "p",
+      "accel": {
+       "dir": 180
+      },
+      "long": 46,
+      "list": [
+       {
+        "label": "<i>F</i><sub>door</sub>",
+        "dir": 180,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "text",
+      "x": 218,
+      "y": 205,
+      "text": "car, turning left",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "arrow",
+      "from": [
+       180,
+       138
+      ],
+      "dir": 90,
+      "len": 34,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "passenger",
+    "w": 80,
+    "h": 44,
+    "alt": "Free-body diagram of the passenger seen from behind, with the center of the curve to the left: the seat’s normal force up and gravity down, the same length, and the door’s normal force to the left, toward the center. No outward force. The acceleration points left.",
+    "caption": "Seen from behind. The seat’s push and gravity cancel; the door’s push, toward the center, is the net force. Nothing pushes her outward.",
+    "accel": {
+     "dir": 180,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "seen from behind: door on her right, center to the left",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>seat</sub>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>door</sub>",
+      "dir": 180,
+      "size": 0.55
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "c29d",
@@ -32762,10 +35148,255 @@
    "Correct. On a flat curve, static friction supplies the net force toward the center: <i>m</i><i>v</i><sup>2</sup>/<i>r</i> ≤ <i>μ</i><sub>s</sub><i>m</i><i>g</i>. The mass cancels, so the maximum speed, √(<i>μ</i><sub>s</sub><i>g</i><i>r</i>), is the same for the empty and the loaded van."
   ],
   "why": "On a flat curve, the friction available, <i>μ</i><sub>s</sub><i>m</i><i>g</i>, and the friction needed, <i>m</i><i>v</i><sup>2</sup>/<i>r</i>, are both proportional to the mass, so the mass cancels: <i>v</i><sub>max</sub> = √(<i>μ</i><sub>s</sub><i>g</i><i>r</i>).",
-  "solution": "<ol><li>On a flat curve the normal force equals <i>m</i><i>g</i>, so the maximum static friction is <i>μ</i><sub>s</sub><i>m</i><i>g</i>.</li><li>At the maximum speed, friction supplies the whole net force toward the center: <i>m</i><i>v</i><sup>2</sup>/<i>r</i> = <i>μ</i><sub>s</sub><i>m</i><i>g</i>.</li><li>The mass cancels: <i>v</i><sub>max</sub> = √(<i>μ</i><sub>s</sub><i>g</i><i>r</i>), which is the same for the empty and the loaded van.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows both vans from above at their maximum speed on the same curve. Each moves to the left along the top of the curve, so it is turning left, with the center below it. Static friction from the road is the only sideways force, and it points toward the center. The free-body diagrams (each van seen from behind, so the center of this left turn is to the left) are drawn to one scale: the loaded van’s arrows are all twice as long, because twice the mass means twice the weight, twice the normal force and twice the maximum friction. Twice the mass also needs twice the net force for the same turn, so the same speed works for both.</li><li>On a flat curve the normal force equals <i>m</i><i>g</i>, so the maximum static friction is <i>μ</i><sub>s</sub><i>m</i><i>g</i>.</li><li>At the maximum speed, friction supplies the whole net force toward the center: <i>m</i><i>v</i><sup>2</sup>/<i>r</i> = <i>μ</i><sub>s</sub><i>m</i><i>g</i>.</li><li>The mass cancels: <i>v</i><sub>max</sub> = √(<i>μ</i><sub>s</sub><i>g</i><i>r</i>), which is the same for the empty and the loaded van.</li></ol>",
   "takeaway": "On a flat curve the friction available and the friction needed both grow with mass, so the maximum speed √(<i>μ</i><sub>s</sub><i>gr</i>) does not depend on mass.",
   "trap": true,
-  "style": "class"
+  "style": "class",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Top view of the same flat curve twice, each with its center marked. Each van is at the top of the curve, moving to the left, so it is turning left, with the center below it. Left: the empty van, mass m, at its maximum speed, with static friction mu_s m g pointing toward the center. Right: the loaded van, mass 2m, with a friction arrow twice as long, 2 mu_s m g, toward the center. The two velocity arrows, v_max, are the same length.",
+    "caption": "Seen from above. The loaded van can get twice the friction, and it needs twice the friction, so <i>v</i><sub>max</sub> is the same.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 115,
+      "y": 160,
+      "r": 92,
+      "from": 50,
+      "to": 130,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 115,
+      "y": 160,
+      "r": 116,
+      "from": 50,
+      "to": 130,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 115,
+      "y": 160,
+      "r": 104,
+      "from": 50,
+      "to": 130
+     },
+     {
+      "k": "dot",
+      "x": 115,
+      "y": 160
+     },
+     {
+      "k": "text",
+      "x": 124,
+      "y": 161,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "block",
+      "id": "v1",
+      "x": 115,
+      "y": 56,
+      "w": 40,
+      "h": 18,
+      "label": "van"
+     },
+     {
+      "k": "forces",
+      "on": "v1",
+      "accel": {
+       "dir": 270
+      },
+      "long": 26,
+      "list": [
+       {
+        "label": "<i>f</i><sub>s</sub> = <i>μ</i><sub>s</sub><i>mg</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       91,
+       56
+      ],
+      "dir": 180,
+      "len": 52,
+      "kind": "vel",
+      "label": "<i>v</i><sub>max</sub>"
+     },
+     {
+      "k": "text",
+      "x": 115,
+      "y": 182,
+      "text": "empty van: <i>m</i>",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 345,
+      "y": 160,
+      "r": 92,
+      "from": 50,
+      "to": 130,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 345,
+      "y": 160,
+      "r": 116,
+      "from": 50,
+      "to": 130,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 345,
+      "y": 160,
+      "r": 104,
+      "from": 50,
+      "to": 130
+     },
+     {
+      "k": "dot",
+      "x": 345,
+      "y": 160
+     },
+     {
+      "k": "text",
+      "x": 354,
+      "y": 161,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "block",
+      "id": "v2",
+      "x": 345,
+      "y": 56,
+      "w": 40,
+      "h": 18,
+      "label": "van"
+     },
+     {
+      "k": "forces",
+      "on": "v2",
+      "accel": {
+       "dir": 270
+      },
+      "long": 52,
+      "list": [
+       {
+        "label": "<i>f</i><sub>s</sub> = 2<i>μ</i><sub>s</sub><i>mg</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       321,
+       56
+      ],
+      "dir": 180,
+      "len": 52,
+      "kind": "vel",
+      "label": "<i>v</i><sub>max</sub>"
+     },
+     {
+      "k": "text",
+      "x": 345,
+      "y": 182,
+      "text": "loaded van: 2<i>m</i>",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "cart",
+    "name": "empty",
+    "surface": true,
+    "w": 60,
+    "h": 24,
+    "long": 44,
+    "alt": "Free-body diagram of the empty van at its maximum speed, seen from behind with the center of the curve to the left: the normal force mg up and gravity mg down, the same length, and maximum static friction mu_s m g to the left. The acceleration points left, toward the center.",
+    "caption": "Empty van, seen from behind: friction at its maximum, <i>μ</i><sub>s</sub><i>mg</i>, is the net force toward the center.",
+    "accel": {
+     "dir": 180,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "center of the curve: to the left",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> = <i>mg</i>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>f</i><sub>s</sub> = <i>μ</i><sub>s</sub><i>mg</i>",
+      "dir": 180,
+      "size": 0.5
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "cart",
+    "name": "loaded",
+    "surface": true,
+    "w": 60,
+    "h": 24,
+    "long": 88,
+    "alt": "Free-body diagram of the loaded van at its maximum speed, drawn to the same scale: the normal force 2mg up and gravity 2mg down, and maximum static friction 2 mu_s m g to the left. Every arrow is twice as long as for the empty van. The acceleration points left, toward the center.",
+    "caption": "Loaded van, same scale: every arrow is twice as long, so the ratio of friction to weight, and the acceleration, is unchanged.",
+    "accel": {
+     "dir": 180,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "center of the curve: to the left",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> = 2<i>mg</i>",
+      "dir": 90,
+      "size": 2
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = 2<i>mg</i>",
+      "dir": 270,
+      "size": 2
+     },
+     {
+      "label": "<i>f</i><sub>s</sub> = 2<i>μ</i><sub>s</sub><i>mg</i>",
+      "dir": 180,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "u2t01",
@@ -33730,9 +36361,203 @@
    "Points away from the center, the direction she feels thrown. No outward force acts on her; in uniform circular motion the net force points toward the center."
   ],
   "why": "In uniform circular motion the acceleration, and so the net force, points toward the center of the circle at every point of the path.",
-  "solution": "<ol><li>Constant speed in a circle means the acceleration is centripetal: magnitude <i>v</i><sup>2</sup>/<i>R</i>, directed toward the center.</li><li>By Newton’s second law, the net force points the same way as the acceleration.</li><li>At P, level with the center on the left side, the center is horizontally to the right, so the net force points horizontally to the right.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the rider at P, moving straight up, with the center of the wheel straight to her right. Two forces act on her: gravity pulls down, and the seat pushes up and toward the center. The free-body diagram splits the seat’s push into dashed parts. The upward part, <i>mg</i>, cancels her weight, and the horizontal part, <i>m</i><i>v</i><sup>2</sup>/<i>R</i>, is left over, pointing right. So the net force points right: not along <i>v</i>, and not straight down.</li><li>Constant speed in a circle means the acceleration is centripetal: magnitude <i>v</i><sup>2</sup>/<i>R</i>, directed toward the center.</li><li>By Newton’s second law, the net force points the same way as the acceleration.</li><li>At P, level with the center on the left side, the center is horizontally to the right, so the net force points horizontally to the right.</li></ol>",
   "takeaway": "In uniform circular motion the net force always points toward the center of the circle, not along the velocity and not straight down, wherever the object is.",
-  "trap": true
+  "trap": true,
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A Ferris wheel turning clockwise, with its center marked. The rider is at point P on the left side of the wheel, level with the center, sitting on a seat and moving straight up. On the rider: gravity straight down and the seat’s push up and to the right. The acceleration points horizontally to the right, toward the center.",
+    "caption": "At P the rider moves straight up, but the center is to her right, so her acceleration points right.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        180,
+        120
+       ],
+       [
+        132,
+        242
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        180,
+        120
+       ],
+       [
+        228,
+        242
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "ground",
+      "x1": 70,
+      "x2": 290,
+      "y": 242
+     },
+     {
+      "k": "circle",
+      "x": 180,
+      "y": 120,
+      "r": 96,
+      "dash": false
+     },
+     {
+      "k": "dot",
+      "x": 180,
+      "y": 120
+     },
+     {
+      "k": "text",
+      "x": 192,
+      "y": 118,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "path",
+      "pts": [
+       [
+        128.4,
+        22.9
+       ],
+       [
+        149.7,
+        14.3
+       ],
+       [
+        172.3,
+        10.3
+       ],
+       [
+        195.3,
+        11.1
+       ],
+       [
+        217.6,
+        16.6
+       ],
+       [
+        231.6,
+        22.9
+       ]
+      ],
+      "smooth": true,
+      "arrow": true
+     },
+     {
+      "k": "text",
+      "x": 239.6,
+      "y": 16.9,
+      "text": "turns clockwise",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "ground",
+      "x1": 80,
+      "x2": 112,
+      "y": 130
+     },
+     {
+      "k": "block",
+      "id": "r",
+      "x": 96,
+      "ground": 130,
+      "w": 26,
+      "h": 22,
+      "label": "P"
+     },
+     {
+      "k": "forces",
+      "on": "r",
+      "accel": {
+       "dir": 0
+      },
+      "long": 42,
+      "list": [
+       {
+        "label": "<i>F</i><sub>seat</sub>",
+        "dir": 59,
+        "size": 1.1662000000000001,
+        "shift": 6
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1,
+        "shift": 10
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       72,
+       126
+      ],
+      "dir": 90,
+      "len": 38,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       114,
+       142
+      ],
+      "dir": 0,
+      "len": 26,
+      "kind": "acc",
+      "label": "<i>a</i><sub>c</sub>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "rider",
+    "w": 54,
+    "h": 36,
+    "long": 92,
+    "alt": "Free-body diagram of the rider at P: gravity mg straight down and the seat’s push up and to the right. Dashed components split the seat’s push into a vertical part equal to mg and a horizontal part, m v squared over R, to the right. The acceleration points right, toward the center.",
+    "caption": "The seat’s upward part cancels gravity. Its horizontal part, toward the center, is left over: that is the net force.",
+    "accel": {
+     "dir": 0,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "center of the wheel: to the right",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>seat</sub>",
+      "dir": 59,
+      "size": 1.1662000000000001,
+      "parts": [
+       "<i>m</i><i>v</i><sup>2</sup>/<i>R</i>",
+       "<i>mg</i>"
+      ]
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "u2t07",
@@ -35594,8 +38419,223 @@
    "Correct. Static friction supplies the centripetal force: <i>μ</i><sub>s</sub><i>mg</i> ≥ <i>mv</i><sup>2</sup>/<i>r</i>, so the smallest coefficient that works is <i>v</i><sup>2</sup>/(<i>gr</i>). At constant speed this is proportional to 1/<i>r</i>: halving the radius doubles the coefficient needed."
   ],
   "why": "On a flat turn, static friction is the only horizontal force, so it must supply <i>mv</i><sup>2</sup>/<i>r</i>. The coefficient needed is <i>v</i><sup>2</sup>/(<i>gr</i>), which at a fixed speed is proportional to 1/<i>r</i> and does not depend on mass.",
-  "solution": "<ol><li>On the flat track the normal force is <i>F</i><sub>N</sub> = <i>mg</i>, and static friction, pointing toward the center, is the net force: <i>f</i><sub>s</sub> = <i>mv</i><sup>2</sup>/<i>r</i>.</li><li>No skid requires <i>f</i><sub>s</sub> ≤ <i>μ</i><sub>s</sub><i>mg</i>, so <i>μ</i><sub>s</sub> ≥ <i>v</i><sup>2</sup>/(<i>gr</i>); the mass cancels.</li><li>With <i>v</i> and <i>g</i> fixed, the coefficient needed is proportional to 1/<i>r</i>: it increases as the radius decreases, doubling when the radius halves.</li></ol>",
-  "takeaway": "On a flat turn the friction coefficient needed is <i>v</i><sup>2</sup>/(<i>gr</i>): mass cancels, it grows with speed squared, and it grows in inverse proportion to the radius."
+  "solution": "<ol><li>The sketch in Picture it shows two of the turns from above, taken at the same speed. Each bike moves to the left along the top of its turn, so it is turning left, as in the question’s figure, with the center below it. On a level track the only sideways force on the bicycle is static friction from the track, and it points toward the center. On the turn with half the radius the friction arrow is twice as long, because the needed force <i>m</i><i>v</i><sup>2</sup>/<i>r</i> doubles. In the free-body diagram (the bike seen from behind, so the center of this left turn is to the left), <i>F</i><sub>N</sub> and <i>F</i><sub>g</sub> cancel, so friction is the net force.</li><li>On the flat track the normal force is <i>F</i><sub>N</sub> = <i>mg</i>, and static friction, pointing toward the center, is the net force: <i>f</i><sub>s</sub> = <i>mv</i><sup>2</sup>/<i>r</i>.</li><li>No skid requires <i>f</i><sub>s</sub> ≤ <i>μ</i><sub>s</sub><i>mg</i>, so <i>μ</i><sub>s</sub> ≥ <i>v</i><sup>2</sup>/(<i>gr</i>); the mass cancels.</li><li>With <i>v</i> and <i>g</i> fixed, the coefficient needed is proportional to 1/<i>r</i>: it increases as the radius decreases, doubling when the radius halves.</li></ol>",
+  "takeaway": "On a flat turn the friction coefficient needed is <i>v</i><sup>2</sup>/(<i>gr</i>): mass cancels, it grows with speed squared, and it grows in inverse proportion to the radius.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Top view of two flat circular turns taken at the same speed v. Each bicycle is at the top of its turn, moving to the left, so it is turning left, with the center below it. Left: a turn of radius r; the static friction on the bicycle points toward the center. Right: a turn of radius r/2; the friction arrow toward the center is twice as long, 2 f_s. The two velocity arrows are the same length.",
+    "caption": "Seen from above, same speed. Halving the radius doubles the friction the turn needs, <i>m</i><i>v</i><sup>2</sup>/<i>r</i>, so <i>μ</i><sub>s</sub> must double.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 120,
+      "y": 180,
+      "r": 136,
+      "from": 45,
+      "to": 135,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "dot",
+      "x": 120,
+      "y": 180
+     },
+     {
+      "k": "text",
+      "x": 129,
+      "y": 181,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       120,
+       180
+      ],
+      "to": [
+       23.8,
+       83.8
+      ],
+      "label": "<i>r</i>"
+     },
+     {
+      "k": "block",
+      "id": "b1",
+      "x": 120,
+      "y": 44,
+      "w": 30,
+      "h": 10
+     },
+     {
+      "k": "text",
+      "x": 140,
+      "y": 34,
+      "text": "bike",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "forces",
+      "on": "b1",
+      "accel": {
+       "dir": 270
+      },
+      "long": 24,
+      "list": [
+       {
+        "label": "<i>f</i><sub>s</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       102,
+       44
+      ],
+      "dir": 180,
+      "len": 40,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "text",
+      "x": 120,
+      "y": 202,
+      "text": "needs <i>μ</i><sub>s</sub> ≥ <i>v</i><sup>2</sup>/(<i>gr</i>)",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 350,
+      "y": 180,
+      "r": 68,
+      "from": 20,
+      "to": 160,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "dot",
+      "x": 350,
+      "y": 180
+     },
+     {
+      "k": "text",
+      "x": 359,
+      "y": 181,
+      "text": "center",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       350,
+       180
+      ],
+      "to": [
+       301.9,
+       131.9
+      ],
+      "label": "<i>r</i>/2"
+     },
+     {
+      "k": "block",
+      "id": "b2",
+      "x": 350,
+      "y": 112,
+      "w": 30,
+      "h": 10
+     },
+     {
+      "k": "text",
+      "x": 370,
+      "y": 102,
+      "text": "bike",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "forces",
+      "on": "b2",
+      "accel": {
+       "dir": 270
+      },
+      "long": 48,
+      "list": [
+       {
+        "label": "2<i>f</i><sub>s</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       332,
+       112
+      ],
+      "dir": 180,
+      "len": 40,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "text",
+      "x": 350,
+      "y": 202,
+      "text": "needs <i>μ</i><sub>s</sub> ≥ 2<i>v</i><sup>2</sup>/(<i>gr</i>)",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "bike",
+    "surface": true,
+    "w": 54,
+    "h": 34,
+    "alt": "Free-body diagram of the bicycle and cyclist seen from behind, with the center of the turn to the left: the normal force mg up and gravity mg down, the same length, and static friction to the left, toward the center. The acceleration points left, toward the center.",
+    "caption": "Seen from behind. <i>F</i><sub>N</sub> = <i>mg</i>, so the most friction the track can give is <i>μ</i><sub>s</sub><i>mg</i>; it must reach <i>m</i><i>v</i><sup>2</sup>/<i>r</i>.",
+    "accel": {
+     "dir": 180,
+     "label": "<i>a</i><sub>c</sub>"
+    },
+    "note": "center of the turn: to the left",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> = <i>mg</i>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>f</i><sub>s</sub>",
+      "dir": 180,
+      "size": 0.45
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "u2t17",
