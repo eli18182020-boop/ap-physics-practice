@@ -12,6 +12,7 @@ Tabs: Multiple choice (exam or study mode; full practice final, half-length exam
 | `styles.css` | all styles, light and dark |
 | `rich.js` | safe rendering of the small HTML subset used in the data |
 | `fig.js` | figures: inline SVG, tables, graphs |
+| `diagrams.js` | free-body diagrams and sketches of each situation for the answer explanations, drawn from data (`docs/DIAGRAMS.md`) |
 | `ref.js` | the equation sheet (the pop-up shown in tests) |
 | `gen.js`, `gen-u*.js` | framework and generators for fresh-number questions (`docs/GEN_GUIDE.md`) |
 | `engine.js` | test building, scoring, analysis and follow-up quizzes (no page code) |
@@ -45,6 +46,7 @@ The data is loaded with `fetch`, so opening `index.html` as a file does not work
 ```sh
 node tools/test-engine.js            # test building, unit filters, class tests, scoring, follow-ups
 node tools/test-gen.js               # every generator: structure, text, determinism, variety (add an id prefix to filter)
+node tools/check-diagrams.js --bank . # explanation diagrams: fields, labels, and forces that add up to the acceleration
 node tools/test-store.js             # saving: tabs closed mid-save, two devices open at once, visitors who may not save, two accounts on one browser, merging Ask-tab questions (about 30 s)
 # with the local server running (Playwright and Chromium installed):
 node tools/browser-smoke.js          # every tab loads with the right heading and no console errors
@@ -55,6 +57,8 @@ node tools/browser-test-two-devices.js # two devices open at once: neither overw
 node tools/browser-test-community.js # Ask a question and Teacher format as the owner, a friend who may save and a friend who may not
 node tools/browser-test-formulas.js  # Formula sheet: filters, search, quiz yourself, practice links, tab bar at every width; side panels (equation sheet, review cards) fit the screen and scroll
 node tools/browser-test-forms.js     # written answers on forms (tick boxes, agree or disagree, ranking table or one of the Or boxes) and graph paper: saved as text, back after a reload, fit a phone
+node tools/browser-test-diagrams.js  # every explanation diagram draws (light and dark, phone width), generated questions draw theirs again after a reload
+node tools/browser-check-diagrams.js . FILE.json OUTDIR # draws diagrams from a file, reports overlapping labels, saves a picture of each
 ```
 
 Set `BASE` to test another address and `SHOTS` for the screenshot folder.

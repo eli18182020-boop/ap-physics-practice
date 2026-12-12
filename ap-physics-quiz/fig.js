@@ -632,5 +632,7 @@
     ;(list || []).forEach(function (s) { d.appendChild(render(s, opts)) })
     return d
   }
-  g.Fig = { render: render, renderAll: renderAll }
+  /** Adds a figure type drawn by another file (diagrams.js adds 'fbd' and 'scene'). */
+  function register(type, fn) { R[type] = fn }
+  g.Fig = { render: render, renderAll: renderAll, register: register }
 })(typeof window !== 'undefined' ? window : globalThis)

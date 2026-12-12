@@ -80,6 +80,23 @@
     return cur === pos ? undefined : pos
   }
 
+  /** The diagrams for an explanation: a sketch of what is happening and a free-body diagram, where they help. A generated
+      question keeps them out of saved tests (they would make every save bigger), so they are drawn again from its
+      generator and seed, and used only when that gives the same question. */
+  function explainFigs(it, q) {
+    if (q.explainFigures) return q.explainFigures
+    if (it.gen && g.Gen) { try { var r = g.Gen.make(it.gen, it.seed); if (r && r.stem === q.stem && r.explainFigures) return r.explainFigures } catch (e) {} }
+    return null
+  }
+  function pictureBlock(it, q) {
+    var figs = explainFigs(it, q)
+    if (!figs || !figs.length) return null
+    var d = h('div', { class: 'ex-figs' })
+    figs.forEach(function (f) { d.appendChild(Fig.render(f)) })
+    return h('div', { class: 'ex-block ex-picture' }, h('h4', null, UI.icon('eye', 15), 'Picture it'), d)
+  }
+  App.explainFigs = explainFigs
+
   /** Why each choice is right or wrong. o: { item, answer } */
   App.renderExplain = function (o) {
     if (Engine.isMulti(o.item)) return explainMulti(o)
@@ -92,6 +109,8 @@
       ok ? 'Correct' : chose(a) ? 'Not quite. You chose ' + LETTERS[a] + '; the answer is ' + LETTERS[key] + '.' : 'Not answered. The answer is ' + LETTERS[key] + '.'))
     if (chose(a) && !ok) box.appendChild(block('bad', 'x', 'Why ' + LETTERS[a] + ' is not right', h('div', { class: 'ex-text', rich: why(a) })))
     box.appendChild(block('good', 'check', 'Why ' + LETTERS[key] + ' is right', h('div', { class: 'ex-text', rich: why(key).replace(/^\s*Correct\.\s*/i, '') })))
+    var pic = pictureBlock(it, q)
+    if (pic) box.appendChild(pic)
     box.appendChild(block('', 'edit', 'Work it through', h('div', { class: 'ex-text', rich: q.solution })))
     var rest = it.perm.map(function (x, pos) { return pos }).filter(function (pos) { return pos !== key && pos !== a })
     if (rest.length) {
@@ -130,6 +149,8 @@
           h('div', { class: 'tf' }, h('span', { class: 'chip ' + (tru ? 'chip-good' : 'chip-bad'), text: tru ? 'True' : 'False' }), any ? h('span', { class: 'fine', text: miss ? (tru ? 'You did not select it' : 'You selected it') : (sel ? 'You selected it' : 'You left it out') }) : null),
           h('div', { rich: q.rationales[orig] || '' })))
     }))))
+    var pic = pictureBlock(it, q)
+    if (pic) box.appendChild(pic)
     box.appendChild(h('div', { class: 'ex-block' }, h('h4', null, UI.icon('edit', 15), 'Work it through'), h('div', { class: 'ex-text', rich: q.solution })))
     explainTail(box, it, q, o.answer)
     return box

@@ -754,9 +754,108 @@
    "The normal force is perpendicular to the surface, not vertical."
   ],
   "why": "Three things interact with the block. Earth pulls it straight down. The surface pushes on it perpendicular to the incline. The rough surface also exerts kinetic friction opposite to the sliding, which is down the incline.",
-  "solution": "<ol><li>List what touches the block: only the incline. Add Earth for gravity.</li><li>The surface gives a normal force perpendicular to it and a friction force along it.</li><li>Friction points opposite to the sliding. The block slides up the incline, so friction points down the incline.</li></ol>",
+  "solution": "<ol><li>Look at the sketch in Picture it: the hand has let go, and the block is still sliding up the incline, so its velocity points up the slope. Only Earth and the incline act on it now, so the free-body diagram has three arrows and no push. Friction and the downhill part of gravity both point down the slope, so the block slows down: its acceleration points down the incline.</li><li>List what touches the block: only the incline. Add Earth for gravity.</li><li>The surface gives a normal force perpendicular to it and a friction force along it. That is why the <i>F</i><sub>N</sub> arrow in the free-body diagram tilts away from the incline instead of pointing straight up.</li><li>Friction points opposite to the sliding. The block slides up the incline, so friction points down the incline.</li></ol>",
   "core": true,
-  "takeaway": "Free-body diagrams show only present interactions: once a push ends, draw gravity, a normal force perpendicular to the surface, and kinetic friction opposing the sliding."
+  "takeaway": "Free-body diagrams show only present interactions: once a push ends, draw gravity, a normal force perpendicular to the surface, and kinetic friction opposing the sliding.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A block sliding up an incline that rises to the right. Its velocity points up the slope. Three forces act on it: gravity straight down, the normal force perpendicular to the incline, and kinetic friction down the incline. Its acceleration points down the incline.",
+    "caption": "The push is over, but the block is still sliding up. Friction points down the slope, against the sliding.",
+    "items": [
+     {
+      "k": "incline",
+      "id": "r",
+      "x": 0,
+      "y": 150,
+      "w": 220,
+      "angle": 30
+     },
+     {
+      "k": "block",
+      "id": "b",
+      "on": "r",
+      "at": 0.45,
+      "label": "block"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       110,
+       35.7
+      ],
+      "dir": 30,
+      "len": 40,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       125.8,
+       -8.1
+      ],
+      "dir": 210,
+      "len": 36,
+      "kind": "acc",
+      "label": "<i>a</i>"
+     },
+     {
+      "k": "forces",
+      "on": "b",
+      "accel": {
+       "dir": 210
+      },
+      "list": [
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 120,
+        "size": 0.866
+       },
+       {
+        "label": "<i>f</i><sub>k</sub>",
+        "dir": 210,
+        "size": 0.3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "block",
+    "tilt": 30,
+    "axes": true,
+    "alt": "Free-body diagram of the block sliding up the incline: gravity straight down, the normal force perpendicular to the incline, and kinetic friction down the incline. There is no push. The acceleration points down the incline.",
+    "caption": "Three forces, no push. Friction and the downhill part of gravity both point down the slope, so the block slows down.",
+    "accel": {
+     "dir": 210
+    },
+    "forces": [
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 120,
+      "size": 0.866
+     },
+     {
+      "label": "<i>f</i><sub>k</sub>",
+      "dir": 210,
+      "size": 0.3
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "f10",
@@ -779,9 +878,131 @@
    "Correct. The sled has no vertical acceleration, so <i>F</i><sub>N</sub> + <i>F</i> sin <i>θ</i> − <i>mg</i> = 0. The upward component of the pull supports part of the weight, so the snow pushes up with less than <i>mg</i>."
   ],
   "why": "The sled has no vertical acceleration, so <i>F</i><sub>N</sub> + <i>F</i> sin <i>θ</i> − <i>mg</i> = 0. The upward component of the pull supports part of the weight, so the snow pushes up with less than <i>mg</i>.",
-  "solution": "<ol><li>Draw the forces: gravity down, the normal force up, and the tension at angle <i>θ</i> above the horizontal.</li><li>Split the tension: <i>F</i> cos <i>θ</i> horizontally and <i>F</i> sin <i>θ</i> vertically upward.</li><li>There is no vertical acceleration: <i>F</i><sub>N</sub> + <i>F</i> sin <i>θ</i> = <i>mg</i>, so <i>F</i><sub>N</sub> = <i>mg</i> − <i>F</i> sin <i>θ</i>.</li></ol>",
+  "solution": "<ol><li>In the sketch in Picture it, the child pulls the rope up and forward at angle <i>θ</i>. The free-body diagram shows the three forces on the sled, and its dashed arrows split the pull into <i>F</i> cos <i>θ</i> along the snow and <i>F</i> sin <i>θ</i> straight up. The sled does not lift off or sink in, so its vertical acceleration is zero, and the <i>F</i><sub>N</sub> arrow is shorter than <i>F</i><sub>g</sub> because the rope holds up part of the weight.</li><li>Draw the forces: gravity down, the normal force up, and the tension at angle <i>θ</i> above the horizontal.</li><li>Split the tension: <i>F</i> cos <i>θ</i> horizontally and <i>F</i> sin <i>θ</i> vertically upward.</li><li>There is no vertical acceleration: <i>F</i><sub>N</sub> + <i>F</i> sin <i>θ</i> = <i>mg</i>, so <i>F</i><sub>N</sub> = <i>mg</i> − <i>F</i> sin <i>θ</i>. Any friction from the snow acts along the ground, so it does not change this vertical balance.</li></ol>",
   "core": true,
-  "takeaway": "On level ground the normal force equals <i>mg</i> only if no other force has a vertical component: an upward pull reduces it and a downward push increases it."
+  "takeaway": "On level ground the normal force equals <i>mg</i> only if no other force has a vertical component: an upward pull reduces it and a downward push increases it.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A child pulls a sled across level snow with a rope that rises at angle theta above the horizontal. On the sled: gravity down, the normal force up (shorter than gravity), and the rope's pull F along the rope.",
+    "caption": "The rope pulls up and forward, so it lifts a little of the sled's weight.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 0,
+      "x2": 229,
+      "y": 130
+     },
+     {
+      "k": "block",
+      "id": "s",
+      "x": 70,
+      "ground": 130,
+      "w": 60,
+      "h": 20,
+      "label": "sled"
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        100,
+        120
+       ],
+       [
+        168.7,
+        80.3
+       ]
+      ]
+     },
+     {
+      "k": "person",
+      "id": "c",
+      "x": 189,
+      "ground": 130,
+      "h": 92
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        100,
+        120
+       ],
+       [
+        136,
+        120
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "angle",
+      "x": 100,
+      "y": 120,
+      "r": 26,
+      "from": 0,
+      "to": 30,
+      "label": "<i>θ</i>"
+     },
+     {
+      "k": "forces",
+      "on": "s",
+      "accel": "skip",
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 0.7
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i>",
+        "dir": 30,
+        "size": 0.6
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "sled",
+    "surface": true,
+    "axes": true,
+    "alt": "Free-body diagram of the sled: gravity down, the normal force up, and the rope's pull F at angle theta above the horizontal, split into F cos theta along the snow and F sin theta upward. The normal force arrow is shorter than the gravity arrow.",
+    "caption": "Up and down balance: <i>F</i><sub>N</sub> + <i>F</i> sin <i>θ</i> = <i>mg</i>, so <i>F</i><sub>N</sub> is less than <i>mg</i>.",
+    "accel": "skip",
+    "note": "<i>a</i><sub><i>y</i></sub> = 0",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 90,
+      "size": 0.7
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i>",
+      "dir": 30,
+      "size": 0.6,
+      "parts": [
+       "<i>F</i> cos <i>θ</i>",
+       "<i>F</i> sin <i>θ</i>"
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "f11",
@@ -1817,9 +2038,112 @@
    "Correct. Earth and the floor are the only things interacting with the box. Constant velocity means zero net force, so the two forces are equal."
   ],
   "why": "Earth and the floor are the only things interacting with the box. Constant velocity means zero net force, so the two forces are equal.",
-  "solution": "<ol><li>List what touches the box: only the floor. Add Earth for gravity.</li><li>So the forces are gravity down and the normal force up.</li><li>Constant velocity means zero acceleration, so the two forces balance.</li></ol>",
+  "solution": "<ol><li>The sketch in Picture it shows the box riding up with the elevator: its velocity points up, but its speed does not change, so its acceleration is zero. The free-body diagram has only two arrows, gravity down and the floor's normal force up, drawn the same length. Nothing in it stands for the motion itself.</li><li>List what touches the box: only the floor. Add Earth for gravity.</li><li>So the forces are gravity down and the normal force up.</li><li>Constant velocity means zero acceleration, so the two forces balance: <i>F</i><sub>N</sub> = <i>F</i><sub>g</sub>. That is why the two arrows in the free-body diagram have the same length, even though the box is moving up.</li></ol>",
   "trap": true,
-  "takeaway": "There is no “force of motion”: draw only forces exerted by things touching the object, plus gravity; at constant velocity, even moving upward, they balance."
+  "takeaway": "There is no “force of motion”: draw only forces exerted by things touching the object, plus gravity; at constant velocity, even moving upward, they balance.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A box on the floor of an elevator that moves upward at constant speed. The velocity arrow points up. On the box: the normal force up and gravity down, equal in length.",
+    "caption": "The box moves up at a steady speed: <i>v</i> points up, but <i>a</i> = 0.",
+    "items": [
+     {
+      "k": "ceiling",
+      "x1": 50,
+      "x2": 110,
+      "y": -24
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        80,
+        -24
+       ],
+       [
+        80,
+        10
+       ]
+      ]
+     },
+     {
+      "k": "rect",
+      "x": 20,
+      "y": 10,
+      "w": 120,
+      "h": 120,
+      "fill": "none"
+     },
+     {
+      "k": "block",
+      "id": "b",
+      "x": 80,
+      "ground": 130,
+      "w": 52,
+      "h": 34,
+      "label": "box"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       170,
+       105
+      ],
+      "dir": 90,
+      "len": 44,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "text",
+      "x": 172,
+      "y": 122,
+      "text": "constant",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "forces",
+      "on": "b",
+      "accel": 0,
+      "long": 50,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "box",
+    "surface": true,
+    "alt": "Free-body diagram of the box: the normal force from the floor up and gravity down, the same length. The acceleration is zero.",
+    "caption": "Only two forces, equal in size. There is no arrow for the motion.",
+    "accel": 0,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "x22b",
@@ -1842,9 +2166,136 @@
    "Counts the weight twice."
   ],
   "why": "Only the vertical component of each tension, <i>F</i><sub>T</sub> sin 30° = <i>F</i><sub>T</sub>/2, helps hold the sign up. Two of these must add to <i>W</i>.",
-  "solution": "<ol><li>Draw the forces on the sign: two tensions along the strings and gravity straight down.</li><li>Vertical balance: 2<i>F</i><sub>T</sub> sin 30° = <i>W</i>.</li><li>sin 30° = ½, so <i>F</i><sub>T</sub> = <i>W</i>.</li></ol>",
+  "solution": "<ol><li>In the sketch in Picture it, the sign hangs still from two strings that each rise at 30° above the horizontal, and the free-body diagram shows the three forces on it: a tension <i>F</i><sub>T</sub> pulling along each string and gravity <i>W</i> straight down. The dashed arrows split each tension: the sideways parts, <i>F</i><sub>T</sub> cos 30°, point in opposite directions and cancel, and the two upward parts, <i>F</i><sub>T</sub> sin 30° each, hold up the sign. Notice that each tension arrow is as long as the weight arrow: that is the result you are about to find.</li><li>Draw the forces on the sign: two tensions along the strings and gravity straight down.</li><li>Vertical balance: 2<i>F</i><sub>T</sub> sin 30° = <i>W</i>.</li><li>sin 30° = ½, so <i>F</i><sub>T</sub> = <i>W</i>.</li></ol>",
   "trap": true,
-  "takeaway": "Splitting the weight evenly works only for vertical supports: with angled strings, only each tension’s vertical component holds the load, so strings nearer horizontal need larger tension."
+  "takeaway": "Splitting the weight evenly works only for vertical supports: with angled strings, only each tension’s vertical component holds the load, so strings nearer horizontal need larger tension.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A sign hangs at rest from two strings attached to the ceiling. Each string makes a 30 degree angle with the horizontal. On the sign: a tension up along each string and gravity W straight down.",
+    "caption": "Each string rises at 30° above the horizontal and pulls along its own length.",
+    "items": [
+     {
+      "k": "ceiling",
+      "x1": -15,
+      "x2": 275,
+      "y": 10
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        1,
+        10
+       ],
+       [
+        98,
+        66
+       ]
+      ]
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        162,
+        66
+       ],
+       [
+        259,
+        10
+       ]
+      ]
+     },
+     {
+      "k": "block",
+      "id": "s",
+      "x": 130,
+      "y": 81,
+      "w": 64,
+      "h": 30,
+      "label": "sign"
+     },
+     {
+      "k": "angle",
+      "x": 1,
+      "y": 10,
+      "r": 30,
+      "from": 0,
+      "to": -30,
+      "label": "30°"
+     },
+     {
+      "k": "angle",
+      "x": 259,
+      "y": 10,
+      "r": 30,
+      "from": 180,
+      "to": 210,
+      "label": "30°"
+     },
+     {
+      "k": "forces",
+      "on": "s",
+      "accel": 0,
+      "long": 50,
+      "list": [
+       {
+        "label": "<i>F</i><sub>T</sub>",
+        "dir": 150,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>T</sub>",
+        "dir": 30,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>W</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "sign",
+    "w": 58,
+    "h": 34,
+    "long": 96,
+    "alt": "Free-body diagram of the sign: two tensions F_T, one up and to the left and one up and to the right at 30 degrees above the horizontal, and gravity W straight down. Dashed components: F_T cos 30 degrees sideways and F_T sin 30 degrees up for each string. All three arrows have the same length.",
+    "caption": "The sideways parts cancel. The two upward parts, <i>F</i><sub>T</sub> sin 30° each, add up to <i>W</i>.",
+    "accel": 0,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>T</sub>",
+      "dir": 150,
+      "size": 1,
+      "parts": [
+       "<i>F</i><sub>T</sub> cos 30°",
+       "<i>F</i><sub>T</sub> sin 30°"
+      ]
+     },
+     {
+      "label": "<i>F</i><sub>T</sub>",
+      "dir": 30,
+      "size": 1,
+      "parts": [
+       "<i>F</i><sub>T</sub> cos 30°",
+       "<i>F</i><sub>T</sub> sin 30°"
+      ]
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>W</i>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "x22c",
@@ -1867,8 +2318,118 @@
    "Uses the horizontal component of the push in the vertical direction."
   ],
   "why": "The push has a downward component, <i>F</i> sin <i>θ</i>, so the floor must push up with more than <i>mg</i>.",
-  "solution": "<ol><li>Draw the forces: gravity down, the normal force up, and the push angled downward.</li><li>Split the push: <i>F</i> cos <i>θ</i> along the floor and <i>F</i> sin <i>θ</i> downward.</li><li>There is no vertical acceleration, so <i>F</i><sub>N</sub> = <i>mg</i> + <i>F</i> sin <i>θ</i>.</li></ol>",
-  "takeaway": "On a level surface, the normal force equals <i>mg</i> only if no other force has a vertical part; add downward components of applied forces, subtract upward ones."
+  "solution": "<ol><li>In the sketch in Picture it, the worker pushes the crate forward and down at angle <i>θ</i> below the horizontal. The free-body diagram shows the three forces on the crate, and its dashed arrows split the push into <i>F</i> cos <i>θ</i> along the floor and <i>F</i> sin <i>θ</i> straight down. The crate stays on the floor, so its vertical acceleration is zero, and the <i>F</i><sub>N</sub> arrow is longer than <i>F</i><sub>g</sub> because the floor has to hold up the weight and the downward part of the push.</li><li>Draw the forces: gravity down, the normal force up, and the push angled downward.</li><li>Split the push: <i>F</i> cos <i>θ</i> along the floor and <i>F</i> sin <i>θ</i> downward.</li><li>There is no vertical acceleration, so <i>F</i><sub>N</sub> = <i>mg</i> + <i>F</i> sin <i>θ</i>. Any friction from the floor acts along the floor, so it does not change this vertical balance.</li></ol>",
+  "takeaway": "On a level surface, the normal force equals <i>mg</i> only if no other force has a vertical part; add downward components of applied forces, subtract upward ones.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A crate on a level floor. The worker's push F points down and to the right at angle theta below the horizontal, into the crate's upper-left corner. On the crate: the normal force up, longer than gravity down.",
+    "caption": "The worker's push is angled down, so it presses the crate into the floor.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 37.4,
+      "x2": 233,
+      "y": 130
+     },
+     {
+      "k": "block",
+      "id": "c",
+      "x": 150,
+      "ground": 130,
+      "w": 66,
+      "h": 44,
+      "label": "crate"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        117,
+        86
+       ],
+       [
+        65,
+        86
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "angle",
+      "x": 117,
+      "y": 86,
+      "r": 24,
+      "from": 150,
+      "to": 180,
+      "label": "<i>θ</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       77.4,
+       63.1
+      ],
+      "to": [
+       117,
+       86
+      ],
+      "kind": "force",
+      "label": "<i>F</i>"
+     },
+     {
+      "k": "forces",
+      "on": "c",
+      "accel": "skip",
+      "long": 80,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 1.4
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "crate",
+    "axes": true,
+    "alt": "Free-body diagram of the crate: gravity down, the normal force up (longer than gravity), and the push F at angle theta below the horizontal, split into F cos theta along the floor and F sin theta downward.",
+    "caption": "Up and down balance: <i>F</i><sub>N</sub> = <i>mg</i> + <i>F</i> sin <i>θ</i>, so <i>F</i><sub>N</sub> is more than <i>mg</i>.",
+    "accel": "skip",
+    "note": "<i>a</i><sub><i>y</i></sub> = 0",
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 90,
+      "size": 1.4
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i>",
+      "dir": 330,
+      "size": 0.8,
+      "parts": [
+       "<i>F</i> cos <i>θ</i>",
+       "<i>F</i> sin <i>θ</i>"
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "x23a",
@@ -3721,8 +4282,82 @@
    "Assumes the cord must pull harder than gravity to hold the lamp up. A larger upward force would make the lamp accelerate upward."
   ],
   "why": "Only two objects interact with the lamp: Earth pulls it down and the cord pulls it up. The lamp is at rest, so these two forces are equal in size.",
-  "solution": "<ol><li>List the objects that interact with the lamp. Earth pulls it down (gravity) and the cord pulls it up (tension).</li><li>The ceiling touches the cord, not the lamp, so the ceiling exerts no force on the lamp.</li><li>The lamp is at rest, so the net force is zero. The tension arrow and the gravity arrow must have the same length.</li></ol>",
-  "takeaway": "Free-body diagrams include gravity plus forces from things in direct contact; anything touching only the support is left off, and at rest the arrows balance."
+  "solution": "<ol><li>The sketch in Picture it shows the lamp hanging still from the cord. Only the cord touches the lamp, so the free-body diagram has just two arrows: tension <i>F</i><sub>T</sub> up from the cord and gravity <i>F</i><sub>g</sub> down from Earth. They are drawn the same length because the lamp's acceleration is zero.</li><li>List the objects that interact with the lamp. Earth pulls it down (gravity) and the cord pulls it up (tension).</li><li>The ceiling touches the cord, not the lamp, so the ceiling exerts no force on the lamp.</li><li>The lamp is at rest, so the net force is zero. The tension arrow and the gravity arrow must have the same length.</li></ol>",
+  "takeaway": "Free-body diagrams include gravity plus forces from things in direct contact; anything touching only the support is left off, and at rest the arrows balance.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A lamp hangs at rest from a single vertical cord attached to the ceiling. On the lamp: tension up along the cord and gravity down, equal in length.",
+    "caption": "The cord touches the lamp; the ceiling touches only the cord.",
+    "items": [
+     {
+      "k": "ceiling",
+      "x1": 40,
+      "x2": 160,
+      "y": 0
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        100,
+        0
+       ],
+       [
+        100,
+        92
+       ]
+      ]
+     },
+     {
+      "k": "block",
+      "id": "l",
+      "x": 100,
+      "y": 106,
+      "w": 52,
+      "h": 28,
+      "label": "lamp"
+     },
+     {
+      "k": "forces",
+      "on": "l",
+      "accel": 0,
+      "long": 48,
+      "list": [
+       {
+        "label": "<i>F</i><sub>T</sub>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "dot",
+    "alt": "Free-body diagram of the lamp as a dot: tension up from the cord and gravity down, equal in length. The acceleration is zero.",
+    "caption": "The lamp: tension up, gravity down, the same length.",
+    "accel": 0,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>T</sub>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y22b",
@@ -3745,8 +4380,121 @@
    "Includes the motor. The motor pulls on the rope, and only the rope pulls on the skier."
   ],
   "why": "Every force on an object is exerted by another object. Earth acts at a distance through gravity, and the rope and the snow act through contact.",
-  "solution": "<ol><li>Start with the field force: Earth pulls down on the skier with the gravitational force.</li><li>Next list everything that touches the skier: the rope (tension) and the snow (normal force and friction).</li><li>The motor touches the rope, not the skier, so it is not on the list. The answer is Earth, the rope and the snow.</li></ol>",
-  "takeaway": "Every force has an agent: list Earth for gravity, then everything in direct contact, and leave out anything that acts only through an intermediate object."
+  "solution": "<ol><li>The sketch in Picture it shows the skier pulled up the slope by the tow rope, which runs up to the motor at the top. The free-body diagram labels each force with the object that exerts it: Earth pulls down (<i>F</i><sub>g</sub>), the rope pulls up the slope (<i>T</i>), and the snow pushes perpendicular to the slope (<i>F</i><sub>N</sub>) and rubs on the skis down the slope (<i>f</i><sub>k</sub>). The speed is constant, so the arrows balance: the rope's pull is as long as the downhill part of gravity plus friction.</li><li>Start with the field force: Earth pulls down on the skier with the gravitational force.</li><li>Next list everything that touches the skier: the rope (tension) and the snow (normal force and friction). The snow gives two of the arrows in the free-body diagram, but it is one object.</li><li>The motor touches the rope, not the skier, so it is not on the list. The answer is Earth, the rope and the snow.</li></ol>",
+  "takeaway": "Every force has an agent: list Earth for gravity, then everything in direct contact, and leave out anything that acts only through an intermediate object.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A skier, treated as one object with the skis, is pulled up a snowy slope at constant speed by a tow rope that runs up the slope to a motor at the top. On the skier: gravity down, the normal force from the snow perpendicular to the slope, kinetic friction from the snow down the slope, and the rope's tension up the slope.",
+    "caption": "The motor pulls the rope; only the rope pulls the skier.",
+    "items": [
+     {
+      "k": "incline",
+      "id": "r",
+      "x": 0,
+      "y": 160,
+      "w": 270,
+      "angle": 25,
+      "label": ""
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        113.9,
+        91.4
+       ],
+       [
+        245.2,
+        30.2
+       ]
+      ]
+     },
+     {
+      "k": "pulley",
+      "x": 245.2,
+      "y": 30.2,
+      "r": 9
+     },
+     {
+      "k": "text",
+      "x": 245.2,
+      "y": 10.2,
+      "text": "motor",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "block",
+      "id": "k",
+      "on": "r",
+      "at": 0.36,
+      "w": 50,
+      "h": 28,
+      "label": "skier"
+     },
+     {
+      "k": "forces",
+      "on": "k",
+      "accel": 0,
+      "list": [
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 115,
+        "size": 0.906
+       },
+       {
+        "label": "<i>T</i>",
+        "dir": 25,
+        "size": 0.723
+       },
+       {
+        "label": "<i>f</i><sub>k</sub>",
+        "dir": 205,
+        "size": 0.3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "skier",
+    "tilt": 25,
+    "axes": true,
+    "alt": "Free-body diagram of the skier: gravity straight down from Earth, tension up the slope from the rope, and from the snow a normal force perpendicular to the slope and kinetic friction down the slope. The acceleration is zero.",
+    "caption": "Earth: <i>F</i><sub>g</sub>. Rope: <i>T</i>. Snow: <i>F</i><sub>N</sub> and <i>f</i><sub>k</sub>. Constant speed, so they balance.",
+    "accel": 0,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 115,
+      "size": 0.906
+     },
+     {
+      "label": "<i>T</i>",
+      "dir": 25,
+      "size": 0.723
+     },
+     {
+      "label": "<i>f</i><sub>k</sub>",
+      "dir": 205,
+      "size": 0.3
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y22c",
@@ -3792,8 +4540,79 @@
    "Points friction down. Both vertical forces would then point down and the book could not stay at rest."
   ],
   "why": "The book is at rest, so the forces balance in each direction. The wall pushes back horizontally with the normal force, and static friction from the wall holds the book up against gravity.",
-  "solution": "<ol><li>List the interactions: Earth (gravity, down), the hand (push, right) and the wall (normal force and friction).</li><li>A normal force is perpendicular to the surface. The wall is vertical, so its normal force points left and balances the push.</li><li>Gravity pulls down and the book does not slide, so static friction from the wall must point up with the same size as the gravitational force.</li></ol>",
-  "takeaway": "Because a normal force is perpendicular to its surface, a vertical wall pushes horizontally, and static friction from the wall must hold up an object pressed against it."
+  "solution": "<ol><li>In the sketch in Picture it, the hand presses the book against the wall and the book stays put. The free-body diagram shows four forces: the push <i>F</i><sub>app</sub> to the right, the wall's normal force <i>F</i><sub>N</sub> to the left, gravity <i>F</i><sub>g</sub> down, and static friction <i>f</i><sub>s</sub> from the wall pointing up. The book is at rest, so its acceleration is zero: the two horizontal arrows have the same length, and so do the two vertical ones.</li><li>List the interactions: Earth (gravity, down), the hand (push, right) and the wall (normal force and friction).</li><li>A normal force is perpendicular to the surface. The wall is vertical, so its normal force points left and balances the push.</li><li>Gravity pulls down and the book does not slide, so static friction from the wall must point up with the same size as the gravitational force.</li></ol>",
+  "takeaway": "Because a normal force is perpendicular to its surface, a vertical wall pushes horizontally, and static friction from the wall must hold up an object pressed against it.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A student presses a book against a rough vertical wall that is on the right of the book. The hand pushes the book to the right, and the book stays at rest above the floor.",
+    "caption": "The hand pushes the book to the right, into the wall. The book does not slide.",
+    "items": [
+     {
+      "k": "wall",
+      "x": 210,
+      "y1": 10,
+      "y2": 160,
+      "side": "right"
+     },
+     {
+      "k": "ground",
+      "x1": 110.1,
+      "x2": 210,
+      "y": 160
+     },
+     {
+      "k": "person",
+      "id": "p",
+      "x": 150.1,
+      "ground": 160,
+      "h": 104
+     },
+     {
+      "k": "block",
+      "id": "b",
+      "x": 192,
+      "y": 103.8,
+      "w": 36,
+      "h": 54,
+      "label": "book"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "book",
+    "w": 44,
+    "h": 60,
+    "axes": true,
+    "alt": "Free-body diagram of the book: the push to the right and the wall's normal force to the left, equal in length; gravity down and static friction from the wall up, equal in length. The acceleration is zero.",
+    "caption": "The two horizontal arrows are equal, and so are the two vertical ones. Friction from the wall holds the book up.",
+    "accel": 0,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>app</sub>",
+      "dir": 0,
+      "size": 1.4
+     },
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 180,
+      "size": 1.4
+     },
+     {
+      "label": "<i>f</i><sub>s</sub>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y22d",
@@ -3816,8 +4635,113 @@
    "Correct. With axes along and perpendicular to the incline, gravity has a component <i>mg</i> sin <i>θ</i> down the incline and <i>mg</i> cos <i>θ</i> into the incline. The rope balances the first and the normal force balances the second."
   ],
   "why": "With axes along and perpendicular to the incline, gravity has a component <i>mg</i> sin <i>θ</i> down the incline and <i>mg</i> cos <i>θ</i> into the incline. The rope balances the first and the normal force balances the second.",
-  "solution": "<ol><li>Choose axes along the incline and perpendicular to it. Split gravity into <i>mg</i> sin <i>θ</i> down the incline and <i>mg</i> cos <i>θ</i> into the surface.</li><li>Along the incline there is no friction, so the rope alone balances the component down the incline: <i>F</i><sub>T</sub> = <i>mg</i> sin <i>θ</i>.</li><li>Perpendicular to the incline the normal force balances the other component: <i>F</i><sub>N</sub> = <i>mg</i> cos <i>θ</i>. Check with <i>θ</i> = 0: the tension is zero and the normal force is <i>mg</i>, as on a level surface.</li></ol>",
-  "takeaway": "Tilt axes along an incline: gravity splits into <i>mg</i> sin θ along the slope and <i>mg</i> cos θ into it; check by setting θ = 0."
+  "solution": "<ol><li>The sketch in Picture it shows the block held still on the smooth incline by the rope, which runs up the slope. The free-body diagram shows its three forces: gravity <i>mg</i> straight down, the normal force perpendicular to the incline, and the tension up along the incline (no friction). The dashed arrows split gravity along the tilted axes; the <i>F</i><sub>T</sub> arrow is as long as the <i>mg</i> sin <i>θ</i> part and the <i>F</i><sub>N</sub> arrow is as long as the <i>mg</i> cos <i>θ</i> part, because the block does not accelerate.</li><li>Choose axes along the incline and perpendicular to it. Split gravity into <i>mg</i> sin <i>θ</i> down the incline and <i>mg</i> cos <i>θ</i> into the surface.</li><li>Along the incline there is no friction, so the rope alone balances the component down the incline: <i>F</i><sub>T</sub> = <i>mg</i> sin <i>θ</i>.</li><li>Perpendicular to the incline the normal force balances the other component: <i>F</i><sub>N</sub> = <i>mg</i> cos <i>θ</i>. Check with <i>θ</i> = 0: the tension is zero and the normal force is <i>mg</i>, as on a level surface.</li></ol>",
+  "takeaway": "Tilt axes along an incline: gravity splits into <i>mg</i> sin θ along the slope and <i>mg</i> cos θ into it; check by setting θ = 0.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A block of mass m held at rest on a frictionless incline that rises to the right at angle theta, by a rope parallel to the incline tied to a post at the top. On the block: gravity straight down, the normal force perpendicular to the incline, and the tension up along the incline.",
+    "caption": "No friction: the rope alone keeps the block from sliding down.",
+    "items": [
+     {
+      "k": "incline",
+      "id": "r",
+      "x": 0,
+      "y": 150,
+      "w": 230,
+      "angle": 30
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        224,
+        20.7
+       ],
+       [
+        224,
+        -10.6
+       ]
+      ]
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        115.1,
+        66.3
+       ],
+       [
+        224,
+        3.4
+       ]
+      ]
+     },
+     {
+      "k": "block",
+      "id": "b",
+      "on": "r",
+      "at": 0.45,
+      "w": 44,
+      "h": 30,
+      "label": "<i>m</i>"
+     },
+     {
+      "k": "forces",
+      "on": "b",
+      "accel": 0,
+      "list": [
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 120,
+        "size": 0.866
+       },
+       {
+        "label": "<i>F</i><sub>T</sub>",
+        "dir": 30,
+        "size": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "dot",
+    "name": "<i>m</i>",
+    "tilt": 30,
+    "axes": true,
+    "alt": "Free-body diagram of the block with axes along and perpendicular to the incline: gravity mg straight down, split into mg sin theta down the slope and mg cos theta into the surface; the tension up the slope, as long as mg sin theta; the normal force away from the surface, as long as mg cos theta. The acceleration is zero.",
+    "caption": "The block (the dot). Along the slope <i>F</i><sub>T</sub> balances <i>mg</i> sin <i>θ</i>; across it <i>F</i><sub>N</sub> balances <i>mg</i> cos <i>θ</i>.",
+    "accel": 0,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+      "dir": 270,
+      "size": 1,
+      "parts": [
+       "<i>mg</i> sin <i>θ</i>",
+       "<i>mg</i> cos <i>θ</i>"
+      ]
+     },
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 120,
+      "size": 0.866
+     },
+     {
+      "label": "<i>F</i><sub>T</sub>",
+      "dir": 30,
+      "size": 0.5
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y22e",
@@ -3864,9 +4788,97 @@
    "Adds a “force of motion” because the box moves upward, and makes the normal force equal to the weight. Only Earth and the floor interact with the box, and since it is slowing down the forces cannot balance: <i>F</i><sub>N</sub> must be less than <i>F</i><sub>g</sub>."
   ],
   "why": "The net force points along the acceleration, not the velocity. Moving up while slowing down means a downward acceleration, so <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> − <i>a</i>) is less than <i>F</i><sub>g</sub>, but not by much, because <i>a</i> is only about a quarter of <i>g</i>.",
-  "solution": "<ol><li>The box moves up and slows down, so its acceleration is 2.50 m/s<sup>2</sup> downward.</li><li>Only Earth (<i>F</i><sub>g</sub>, down) and the floor (<i>F</i><sub>N</sub>, up) interact with the box.</li><li>Take down as positive: <i>F</i><sub>g</sub> − <i>F</i><sub>N</sub> = <i>ma</i>, so <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> − <i>a</i>) = (20.0 kg)(9.8 − 2.50) m/s<sup>2</sup> = 146 N.</li><li><i>F</i><sub>g</sub> = <i>mg</i> = (20.0 kg)(9.8 m/s<sup>2</sup>) = 196 N, and 146/196 ≈ 0.75, so the <i>F</i><sub>N</sub> arrow is about three-quarters as long as the <i>F</i><sub>g</sub> arrow.</li></ol>",
+  "solution": "<ol><li>Start with the sketch: the elevator and the box move up, so the green <i>v</i> arrow points up, but they are slowing down, so the orange <i>a</i> arrow points down. Only two forces act on the box, and in the free-body diagram the <i>F</i><sub>N</sub> arrow (up) is shorter than the <i>F</i><sub>g</sub> arrow (down), so they add up to a downward net force, the same way as the acceleration.</li><li>The box moves up and slows down, so its acceleration is 2.50 m/s<sup>2</sup> downward.</li><li>Only Earth (<i>F</i><sub>g</sub>, down) and the floor (<i>F</i><sub>N</sub>, up) interact with the box.</li><li>Take down as positive: <i>F</i><sub>g</sub> − <i>F</i><sub>N</sub> = <i>ma</i>, so <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> − <i>a</i>) = (20.0 kg)(9.8 − 2.50) m/s<sup>2</sup> = 146 N.</li><li><i>F</i><sub>g</sub> = <i>mg</i> = (20.0 kg)(9.8 m/s<sup>2</sup>) = 196 N, and 146/196 ≈ 0.75, so the <i>F</i><sub>N</sub> arrow is about three-quarters as long as the <i>F</i><sub>g</sub> arrow, as in the free-body diagram above. The 50 N difference is the net force, <i>ma</i> = (20.0 kg)(2.50 m/s<sup>2</sup>), pointing down.</li></ol>",
   "takeaway": "Arrow lengths follow the acceleration, not the motion: an object moving up while slowing has a downward net force, so the normal force is less than its weight.",
-  "style": "class"
+  "style": "class",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A 20.0 kg box on the floor of an elevator. The elevator moves up (velocity arrow up) but slows down (acceleration arrow down). On the box: the normal force up, shorter than gravity down.",
+    "caption": "Moving up but slowing down: the velocity points up, the acceleration points down.",
+    "items": [
+     {
+      "k": "rect",
+      "x": 20,
+      "y": 10,
+      "w": 130,
+      "h": 120,
+      "fill": "none"
+     },
+     {
+      "k": "block",
+      "id": "b",
+      "x": 85,
+      "ground": 130,
+      "w": 60,
+      "h": 30,
+      "label": "20.0 kg"
+     },
+     {
+      "k": "forces",
+      "on": "b",
+      "accel": {
+       "dir": 270
+      },
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub> = 146 N",
+        "dir": 90,
+        "size": 146
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 196 N",
+        "dir": 270,
+        "size": 196
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       180,
+       105
+      ],
+      "dir": 90,
+      "len": 44,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       225,
+       40
+      ],
+      "dir": 270,
+      "len": 40,
+      "kind": "acc",
+      "label": "<i>a</i> = 2.50 m/s<sup>2</sup>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "dot",
+    "alt": "Free-body diagram of the box as a dot: normal force 146 N up, gravity 196 N down. The upward arrow is about three-quarters as long as the downward one. Acceleration down.",
+    "caption": "Free-body diagram of the box (the dot). <i>F</i><sub>N</sub> is about three-quarters of <i>F</i><sub>g</sub>, so the net force points down, along <i>a</i>.",
+    "accel": {
+     "dir": 270
+    },
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> = 146 N",
+      "dir": 90,
+      "size": 146
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = 196 N",
+      "dir": 270,
+      "size": 196
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y22f",
@@ -3912,9 +4924,93 @@
    "Sets the floor’s normal force equal to the weight of box B alone. The downward forces would then be twice the upward force and box B could not stay at rest."
   ],
   "why": "Three objects interact with box B: Earth pulls it down, box A presses down on it with a normal force, and the floor pushes up on it with a normal force. The gravitational force on box A acts on box A, not on box B.",
-  "solution": "<ol><li>List the objects that interact with box B: Earth (gravity, down), box A (contact, down) and the floor (contact, up).</li><li>Box B holds box A up with a force equal to A’s weight, so by Newton’s third law A pushes down on B with a normal force of that size. The boxes are identical, so this arrow is as long as B’s gravity arrow.</li><li>Box B is at rest, so the floor’s upward normal force equals the two downward forces together. It is twice as long as either one.</li></ol>",
+  "solution": "<ol><li>Look at the sketch: box B is the only box touching the floor, and box A sits on top of it. In the free-body diagram of box B, the two downward arrows (Earth’s pull and box A’s push) are the same length, and the floor’s upward arrow is twice as long, so the forces cancel and B stays at rest. The diagram of box A shows where the push on B comes from. Call the weight of each box <i>W</i>.</li><li>List the objects that interact with box B: Earth (gravity, down), box A (contact, down) and the floor (contact, up).</li><li>Box B holds box A up with a force equal to A’s weight (<i>F</i><sub>N,B</sub> = <i>W</i> in A’s diagram), so by Newton’s third law A pushes down on B with a normal force of that size, <i>F</i><sub>N,A</sub> = <i>W</i>. The boxes are identical, so this arrow is as long as B’s gravity arrow. A’s own gravitational force acts on A, so it is not drawn on B.</li><li>Box B is at rest, so the floor’s upward normal force equals the two downward forces together: <i>F</i><sub>N,floor</sub> = <i>W</i> + <i>W</i> = 2<i>W</i>. It is twice as long as either one.</li></ol>",
   "trap": true,
-  "takeaway": "Never draw one object’s weight on another’s diagram: a stacked object pushes down through a normal force, and at rest the support below balances all downward forces."
+  "takeaway": "Never draw one object’s weight on another’s diagram: a stacked object pushes down through a normal force, and at rest the support below balances all downward forces.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Two identical boxes stacked at rest on a level floor: box A on top of box B.",
+    "caption": "Box A rests on box B, and box B rests on the floor. Box B touches both box A and the floor.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 10,
+      "x2": 190,
+      "y": 110
+     },
+     {
+      "k": "block",
+      "id": "B",
+      "x": 100,
+      "ground": 110,
+      "w": 56,
+      "h": 34,
+      "label": "B"
+     },
+     {
+      "k": "block",
+      "id": "A",
+      "x": 100,
+      "ground": 76,
+      "w": 56,
+      "h": 34,
+      "label": "A"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "B",
+    "surface": true,
+    "alt": "Free-body diagram of box B: gravity W down, the normal force from box A W down beside it, and the normal force from the floor 2W up, twice as long as either downward arrow. Acceleration zero.",
+    "caption": "Box B: Earth pulls down (<i>F</i><sub>g</sub>), box A pushes down (<i>F</i><sub>N,A</sub>), and the floor pushes up with twice as much (<i>F</i><sub>N,floor</sub>).",
+    "accel": 0,
+    "long": 100,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N,floor</sub> = 2<i>W</i>",
+      "dir": 90,
+      "size": 2
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>W</i>",
+      "dir": 270,
+      "size": 1,
+      "shift": 10
+     },
+     {
+      "label": "<i>F</i><sub>N,A</sub> = <i>W</i>",
+      "dir": 270,
+      "size": 1,
+      "shift": -10
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "A",
+    "surface": true,
+    "alt": "Free-body diagram of box A: gravity W down and an equal normal force W up from box B. Acceleration zero.",
+    "caption": "Box A: box B holds it up with <i>W</i>. By Newton’s third law, A pushes down on B with <i>W</i>.",
+    "accel": 0,
+    "long": 50,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N,B</sub> = <i>W</i>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>W</i>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y22g",
@@ -3938,9 +5034,261 @@
    "Correct. On the level floor the vertical forces balance: <i>F</i><sub>N1</sub> = <i>W</i>, <i>F</i><sub>N2</sub> = <i>W</i> + <i>W</i>/2 = 1.5<i>W</i> and <i>F</i><sub>N3</sub> = <i>W</i> − <i>W</i>/2 = 0.5<i>W</i>. On the ramp the forces perpendicular to the surface balance, and the rope is parallel to it, so <i>F</i><sub>N4</sub> = <i>W</i> cos 60° = 0.5<i>W</i>."
   ],
   "why": "The normal force is whatever the surface must supply to keep the box from moving into it. It equals the weight only on a level surface with no other vertical forces; an extra push, an upward pull or a tilt changes it.",
-  "solution": "<ol><li>Level floor, vertical balance: <i>F</i><sub>N1</sub> = <i>W</i>; <i>F</i><sub>N2</sub> − <i>W</i> − <i>W</i>/2 = 0, so <i>F</i><sub>N2</sub> = 1.5<i>W</i>; <i>F</i><sub>N3</sub> + <i>W</i>/2 − <i>W</i> = 0, so <i>F</i><sub>N3</sub> = 0.5<i>W</i>.</li><li>Ramp, balance perpendicular to the surface (the rope has no perpendicular component): <i>F</i><sub>N4</sub> = <i>W</i> cos 60° = 0.5<i>W</i>.</li><li>Order: 0.5<i>W</i> = 0.5<i>W</i> &lt; <i>W</i> &lt; 1.5<i>W</i>, so (<i>F</i><sub>N3</sub> = <i>F</i><sub>N4</sub>) &lt; <i>F</i><sub>N1</sub> &lt; <i>F</i><sub>N2</sub>.</li></ol>",
+  "solution": "<ol><li>Look at the sketches. Each box is at rest, so on each one the forces cancel. In the first sketch the hand presses down on top of box 2 and the rope pulls straight up on box 3. On the floor, the normal force is the only force that can make up the difference between the downward and upward forces: the hand’s push adds to what the floor must supply, and the rope’s pull takes some of it away, so the <i>F</i><sub>N2</sub> arrow is the longest and <i>F</i><sub>N3</sub> the shortest. On the ramp, the normal force is perpendicular to the surface, so it balances only the part of the weight that presses into the ramp.</li><li>Level floor, vertical balance: <i>F</i><sub>N1</sub> = <i>W</i>; <i>F</i><sub>N2</sub> − <i>W</i> − <i>W</i>/2 = 0, so <i>F</i><sub>N2</sub> = 1.5<i>W</i>; <i>F</i><sub>N3</sub> + <i>W</i>/2 − <i>W</i> = 0, so <i>F</i><sub>N3</sub> = 0.5<i>W</i>.</li><li>Ramp, balance perpendicular to the surface (the rope has no perpendicular component): <i>F</i><sub>N4</sub> = <i>W</i> cos 60° = 0.5<i>W</i>. In the free-body diagram of box 4, the dashed <i>W</i> cos 60° part is the one <i>F</i><sub>N4</sub> cancels; the <i>W</i> sin 60° part along the ramp is cancelled by the rope.</li><li>Order: 0.5<i>W</i> = 0.5<i>W</i> &lt; <i>W</i> &lt; 1.5<i>W</i>, so (<i>F</i><sub>N3</sub> = <i>F</i><sub>N4</sub>) &lt; <i>F</i><sub>N1</sub> &lt; <i>F</i><sub>N2</sub>.</li></ol>",
   "takeaway": "The normal force is not automatically the weight: balance the forces perpendicular to the surface, counting extra pushes and pulls and only the perpendicular part of the weight.",
-  "style": "class"
+  "style": "class",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Boxes 1, 2 and 3 on a level floor with the forces on each, drawn to one scale. Box 1: normal force W up, gravity W down. Box 2: a hand presses straight down on its top; normal force 1.5W up, gravity W and the hand’s push W/2 down. Box 3: a rope tied to its top pulls straight up; normal force W/2 and the rope’s pull W/2 up, gravity W down.",
+    "caption": "Boxes 1 to 3, all arrows to the same scale. The hand adds to the load the floor must carry; the rope takes part of it.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 0,
+      "x2": 310,
+      "y": 120
+     },
+     {
+      "k": "block",
+      "id": "b1",
+      "x": 45,
+      "ground": 120,
+      "w": 40,
+      "h": 28,
+      "label": "1"
+     },
+     {
+      "k": "block",
+      "id": "b2",
+      "x": 155,
+      "ground": 120,
+      "w": 40,
+      "h": 28,
+      "label": "2"
+     },
+     {
+      "k": "block",
+      "id": "b3",
+      "x": 265,
+      "ground": 120,
+      "w": 40,
+      "h": 28,
+      "label": "3"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        143,
+        50
+       ],
+       [
+        143,
+        92
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 132,
+      "y": 50,
+      "text": "hand",
+      "anchor": "end",
+      "muted": true
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        265,
+        92
+       ],
+       [
+        265,
+        28
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 276,
+      "y": 32,
+      "text": "rope",
+      "anchor": "start",
+      "muted": true
+     },
+     {
+      "k": "forces",
+      "on": "b1",
+      "accel": 0,
+      "long": 44,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N1</sub> = <i>W</i>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>W</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "forces",
+      "on": "b2",
+      "accel": 0,
+      "long": 66,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N2</sub> = 1.5<i>W</i>",
+        "dir": 90,
+        "size": 1.5
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>W</i>",
+        "dir": 270,
+        "size": 1,
+        "shift": -10
+       },
+       {
+        "label": "<i>F</i><sub>hand</sub> = <i>W</i>/2",
+        "dir": 270,
+        "size": 0.5,
+        "shift": 12
+       }
+      ]
+     },
+     {
+      "k": "forces",
+      "on": "b3",
+      "accel": 0,
+      "long": 44,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N3</sub> = <i>W</i>/2",
+        "dir": 90,
+        "size": 0.5,
+        "shift": -12
+       },
+       {
+        "label": "<i>T</i> = <i>W</i>/2",
+        "dir": 90,
+        "size": 0.5,
+        "shift": 0
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>W</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "alt": "Box 4 on a smooth ramp inclined at 60 degrees, held by a rope parallel to the ramp tied to a post at the top. Forces on the box: gravity W down, the normal force W/2 perpendicular to the ramp, and the tension along the rope up the ramp.",
+    "caption": "Box 4: the rope runs along the ramp, so it does not push the box into the ramp or pull it away.",
+    "items": [
+     {
+      "k": "incline",
+      "id": "r",
+      "x": 0,
+      "y": 160,
+      "w": 120,
+      "angle": 60,
+      "label": "60°"
+     },
+     {
+      "k": "wall",
+      "x": 120,
+      "y1": -89.8,
+      "y2": -47.8,
+      "side": "right"
+     },
+     {
+      "k": "block",
+      "id": "b4",
+      "on": "r",
+      "at": 0.6,
+      "w": 40,
+      "h": 28,
+      "label": "4"
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        69.9,
+        11
+       ],
+       [
+        120,
+        -75.8
+       ]
+      ]
+     },
+     {
+      "k": "forces",
+      "on": "b4",
+      "accel": 0,
+      "long": 44,
+      "list": [
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>W</i>",
+        "dir": 270,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>N4</sub>",
+        "dir": 150,
+        "size": 0.5
+       },
+       {
+        "label": "<i>T</i>",
+        "dir": 60,
+        "size": 0.8660254037844386
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "4",
+    "tilt": 60,
+    "axes": true,
+    "alt": "Free-body diagram of box 4 on the 60 degree ramp: gravity W down, split into W sin 60 down the ramp and W cos 60 into the ramp; the normal force W/2 perpendicular to the ramp; the tension W sin 60 up the ramp. Acceleration zero.",
+    "caption": "Box 4, with +<i>x</i> up the ramp. The normal force balances only the part of <i>W</i> that presses into the ramp, <i>W</i> cos 60° = 0.5<i>W</i>.",
+    "accel": 0,
+    "long": 84,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>g</sub> = <i>W</i>",
+      "dir": 270,
+      "size": 1,
+      "parts": [
+       "<i>W</i> sin 60°",
+       "<i>W</i> cos 60°"
+      ]
+     },
+     {
+      "label": "<i>F</i><sub>N4</sub> = 0.5<i>W</i>",
+      "dir": 150,
+      "size": 0.5
+     },
+     {
+      "label": "<i>T</i>",
+      "dir": 60,
+      "size": 0.8660254037844386
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "y23a",
@@ -5690,10 +7038,134 @@
    "The push is horizontal, so it cannot hold up any of the bag’s weight. The vertical part of the tension must equal the weight by itself, so the tension cannot be smaller than the weight."
   ],
   "why": "The tension is the only force with an upward part, so its vertical component by itself must equal the weight. A tilted force whose vertical component equals the weight is larger than the weight, and its horizontal component balances the push.",
-  "solution": "<ol><li>The bag is at rest, so the forces balance vertically and horizontally.</li><li>Vertical: <i>F</i><sub>T</sub> cos 37° = <i>F</i><sub>g</sub>, so <i>F</i><sub>T</sub> = <i>F</i><sub>g</sub>/cos 37° ≈ 1.25<i>F</i><sub>g</sub>.</li><li>Horizontal: <i>F</i><sub>app</sub> = <i>F</i><sub>T</sub> sin 37° ≈ 0.75<i>F</i><sub>g</sub>. The tension is the longest arrow, then gravity, then the push.</li></ol>",
+  "solution": "<ol><li>Start with the sketch: three things act on the bag. Earth pulls it down (<i>F</i><sub>g</sub>), the trainer pushes it to the right (<i>F</i><sub>app</sub>), and the chain pulls it up and to the left along the chain (<i>F</i><sub>T</sub>), at 37° from the vertical. In the free-body diagram the tension is split into dashed parts: only its upward part holds the bag up, and only its leftward part balances the push.</li><li>The bag is at rest, so the forces balance vertically and horizontally.</li><li>Vertical: <i>F</i><sub>T</sub> cos 37° = <i>F</i><sub>g</sub>, so <i>F</i><sub>T</sub> = <i>F</i><sub>g</sub>/cos 37° ≈ 1.25<i>F</i><sub>g</sub>. The push is horizontal, so it holds up none of the weight.</li><li>Horizontal: <i>F</i><sub>app</sub> = <i>F</i><sub>T</sub> sin 37° ≈ 0.75<i>F</i><sub>g</sub>. The tension is the longest arrow, then gravity, then the push, as in the free-body diagram.</li></ol>",
   "trap": true,
   "style": "class",
-  "takeaway": "Tension equals weight only when a rope hangs vertically: if a horizontal push tilts it, its vertical component alone balances gravity, so tension exceeds weight."
+  "takeaway": "Tension equals weight only when a rope hangs vertically: if a horizontal push tilts it, its vertical component alone balances gravity, so tension exceeds weight.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A punching bag hangs from a chain fixed to the ceiling. A trainer standing to its left pushes it to the right, so the chain makes 37 degrees with the vertical. On the bag: tension up and to the left along the chain (longest), gravity down, and the push to the right (shortest).",
+    "caption": "The trainer’s horizontal push holds the bag out to the side, so the chain tilts 37° from the vertical.",
+    "items": [
+     {
+      "k": "ceiling",
+      "x1": 40,
+      "x2": 200,
+      "y": 0
+     },
+     {
+      "k": "line",
+      "from": [
+       90,
+       0
+      ],
+      "to": [
+       90,
+       100
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        90,
+        0
+       ],
+       [
+        162.2178027782458,
+        95.83626120567514
+       ]
+      ]
+     },
+     {
+      "k": "angle",
+      "x": 90,
+      "y": 0,
+      "r": 30,
+      "from": 270,
+      "to": 307,
+      "label": "37°"
+     },
+     {
+      "k": "block",
+      "id": "bag",
+      "x": 162.2178027782458,
+      "y": 123.83626120567514,
+      "w": 34,
+      "h": 56,
+      "label": "bag"
+     },
+     {
+      "k": "person",
+      "id": "p",
+      "x": 126.73780277824581,
+      "ground": 195,
+      "h": 84
+     },
+     {
+      "k": "ground",
+      "x1": 92.73780277824581,
+      "x2": 154.2178027782458,
+      "y": 195
+     },
+     {
+      "k": "forces",
+      "on": "bag",
+      "accel": 0,
+      "long": 50,
+      "list": [
+       {
+        "label": "<i>F</i><sub>T</sub>",
+        "dir": 127,
+        "size": 1.2521356581562257
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>app</sub>",
+        "dir": 0,
+        "size": 0.7535540501027942
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "dot",
+    "alt": "Free-body diagram of the bag as a dot: tension about 1.25 times the weight, up and to the left at 37 degrees from the vertical, with dashed components F_T cos 37 up and F_T sin 37 left; gravity down; the push about 0.75 times the weight to the right. Acceleration zero.",
+    "caption": "The bag (the dot). The dashed upward part of <i>F</i><sub>T</sub> alone matches <i>F</i><sub>g</sub>, so <i>F</i><sub>T</sub> itself is longer; its sideways part matches <i>F</i><sub>app</sub>.",
+    "accel": 0,
+    "long": 92,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>T</sub> ≈ 1.25<i>F</i><sub>g</sub>",
+      "dir": 127,
+      "size": 1.2521356581562257,
+      "parts": [
+       "<i>F</i><sub>T</sub> sin 37°",
+       "<i>F</i><sub>T</sub> cos 37°"
+      ]
+     },
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>app</sub> ≈ 0.75<i>F</i><sub>g</sub>",
+      "dir": 0,
+      "size": 0.7535540501027942
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "c22b",
@@ -5720,11 +7192,127 @@
    "On frictionless ice nothing pushes or pulls the puck horizontally, and no force is needed to keep it moving at constant velocity. Only gravity and the normal force act, and they are equal."
   ],
   "why": "A free-body diagram shows every force that acts, including forces that cancel. Two equal vertical forces fit an object on a level surface with no other pushes, pulls or friction, whether it is at rest or moving at constant velocity.",
-  "solution": "<ol><li>List every force in each situation by the object that exerts it.</li><li>The laptop and the puck each feel only Earth’s pull and the upward push of a level surface, and neither accelerates vertically, so the two forces are equal.</li><li>The suitcase also has strap tension and friction, and the toolbox on the ramp has a tilted normal force and friction, so the diagram fits only the laptop and the puck.</li></ol>",
+  "solution": "<ol><li>Look at the sketch: the laptop sits still on the desk, and the puck slides along the ice at constant velocity. Each touches only a level surface that pushes straight up, and Earth pulls each straight down. Neither accelerates, so the two arrows are the same length, which is exactly the free-body diagram in the question. No arrow points along the puck’s velocity: on frictionless ice nothing pushes it forward, and nothing needs to.</li><li>List every force in each situation by the object that exerts it.</li><li>The laptop and the puck each feel only Earth’s pull and the upward push of a level surface, and neither accelerates vertically, so the two forces are equal.</li><li>The suitcase also has strap tension and friction, and the toolbox on the ramp has a tilted normal force and friction, so the diagram fits only the laptop and the puck.</li></ol>",
   "ordered": true,
   "trap": true,
   "style": "class",
-  "takeaway": "Forces that cancel still get drawn: only gravity and an equal upward normal force means a level surface, no friction or other pulls, and rest or constant velocity."
+  "takeaway": "Forces that cancel still get drawn: only gravity and an equal upward normal force means a level surface, no friction or other pulls, and rest or constant velocity.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "Left: a laptop resting on a level desk, with the normal force up and gravity down, equal. Right: a hockey puck sliding to the right at constant velocity on level frictionless ice, with the normal force up and gravity down, equal, and no horizontal force.",
+    "caption": "The laptop at rest and the puck sliding at constant velocity: each has only two forces, equal and opposite.",
+    "items": [
+     {
+      "k": "table",
+      "id": "desk",
+      "x": 10,
+      "y": 100,
+      "w": 104,
+      "h": 56
+     },
+     {
+      "k": "block",
+      "id": "lap",
+      "x": 62,
+      "ground": 100,
+      "w": 60,
+      "h": 18,
+      "label": "laptop"
+     },
+     {
+      "k": "forces",
+      "on": "lap",
+      "accel": 0,
+      "long": 46,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "ground",
+      "x1": 160,
+      "x2": 310,
+      "y": 156
+     },
+     {
+      "k": "text",
+      "x": 305,
+      "y": 172,
+      "text": "frictionless ice",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "block",
+      "id": "puck",
+      "x": 210,
+      "ground": 156,
+      "w": 44,
+      "h": 18,
+      "label": "puck"
+     },
+     {
+      "k": "forces",
+      "on": "puck",
+      "accel": 0,
+      "long": 46,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       246,
+       118
+      ],
+      "dir": 0,
+      "len": 40,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "dot",
+    "alt": "The free-body diagram from the question: a dot with gravity down and a normal force up of the same length. Acceleration zero.",
+    "caption": "The diagram in the question. It fits the laptop and the puck, and nothing in it says whether the object is moving.",
+    "accel": 0,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub>",
+      "dir": 90,
+      "size": 1
+     },
+     {
+      "label": "<i>F</i><sub>g</sub>",
+      "dir": 270,
+      "size": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "c23a",
@@ -6685,10 +8273,142 @@
    "Treats gravity as if it pressed the book up into the ceiling, adding the weight to the hand’s push. Gravity pulls the book down, the same way the ceiling pushes, so gravity and the normal force together balance the 15.0 N push."
   ],
   "why": "A normal force is a push perpendicular to a surface, directed away from the surface, with whatever size keeps the object from moving into it. Here the ceiling pushes down, and together with gravity it balances the hand’s upward push.",
-  "solution": "<ol><li>Forces on the book: the hand’s push, 15.0 N up; gravity, 5.0 N down; and the ceiling’s normal force, which points down, away from the ceiling.</li><li>The book is at rest, so the upward and downward forces balance: 15.0 N = 5.0 N + <i>F</i><sub>N</sub>.</li><li><i>F</i><sub>N</sub> = 10.0 N, directed down.</li></ol>",
+  "solution": "<ol><li>Start with the sketch: the book touches the hand below it and the ceiling above it, and Earth pulls on it. A normal force pushes away from the surface that exerts it, so the ceiling pushes the book down. In the free-body diagram the hand’s arrow points up, and the gravity and normal-force arrows both point down; together they are as long as the hand’s arrow because the book is at rest.</li><li>Forces on the book: the hand’s push, 15.0 N up; gravity, 5.0 N down; and the ceiling’s normal force, which points down, away from the ceiling.</li><li>The book is at rest, so the upward and downward forces balance: 15.0 N = 5.0 N + <i>F</i><sub>N</sub>.</li><li><i>F</i><sub>N</sub> = 10.0 N, directed down. That is why the <i>F</i><sub>N</sub> arrow is twice as long as the <i>F</i><sub>g</sub> arrow.</li></ol>",
   "takeaway": "The normal force is not always upward or equal to the weight: it pushes away from the touching surface with whatever size stops motion into it.",
   "trap": true,
-  "style": "class"
+  "style": "class",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A student standing on a stepladder directly under a book reaches straight up and presses the book against a level ceiling, holding it at rest. The forearm is vertical and ends on the bottom of the book.",
+    "caption": "The hand pushes the book up into the ceiling. The ceiling is above the book, so it can only push down on it.",
+    "items": [
+     {
+      "k": "ceiling",
+      "x1": 30,
+      "x2": 190,
+      "y": 0
+     },
+     {
+      "k": "block",
+      "id": "book",
+      "x": 106,
+      "y": 12,
+      "w": 56,
+      "h": 24,
+      "label": "book"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        100,
+        55.4
+       ],
+       [
+        113,
+        46.4
+       ],
+       [
+        113,
+        24
+       ]
+      ]
+     },
+     {
+      "k": "person",
+      "id": "p",
+      "x": 100,
+      "ground": 103,
+      "h": 70
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        77,
+        103
+       ],
+       [
+        123,
+        103
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        77,
+        103
+       ],
+       [
+        63,
+        173
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        123,
+        103
+       ],
+       [
+        137,
+        173
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        138
+       ],
+       [
+        130,
+        138
+       ]
+      ]
+     },
+     {
+      "k": "ground",
+      "x1": 30,
+      "x2": 190,
+      "y": 173
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "box",
+    "name": "book",
+    "alt": "Free-body diagram of the book: the hand’s push 15.0 N up; gravity 5.0 N down and the ceiling’s normal force 10.0 N down, side by side. Acceleration zero.",
+    "caption": "The book: the hand pushes up with 15.0 N; gravity and the ceiling’s normal force both point down and add up to 15.0 N.",
+    "accel": 0,
+    "long": 84,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>hand</sub> = 15.0 N",
+      "dir": 90,
+      "size": 15
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = 5.0 N",
+      "dir": 270,
+      "size": 5
+     },
+     {
+      "label": "<i>F</i><sub>N</sub> = 10.0 N",
+      "dir": 270,
+      "size": 10
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "c22d",
@@ -6711,11 +8431,102 @@
    "The push is not a free choice. The box is at rest on a frictionless ramp, so along the ramp <i>F</i> cos 30.0° must equal <i>m</i><i>g</i> sin 30.0°, which gives <i>F</i> = 57.7 N. Once the push is known, the normal force follows."
   ],
   "why": "The normal force balances every force component perpendicular to the surface, not just gravity’s. A push that presses an object into a ramp makes the normal force larger than <i>m</i><i>g</i> cos <i>θ</i>, here even larger than the weight.",
-  "solution": "<ol><li>Along the ramp (no friction): <i>F</i> cos 30.0° = <i>m</i><i>g</i> sin 30.0°, so <i>F</i> = <i>m</i><i>g</i> tan 30.0° = (100 N)(0.5774) = 57.74 N.</li><li>Perpendicular to the ramp: <i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos 30.0° + <i>F</i> sin 30.0° = 86.60 N + 28.87 N = 115.47 N.</li><li>So <i>F</i><sub>N</sub> ≈ 115 N, which is more than the box’s 100 N weight.</li></ol>",
+  "solution": "<ol><li>Start with the sketch: three forces act on the box. Earth pulls it down (<i>F</i><sub>g</sub> = <i>mg</i> = 100 N), the worker pushes it horizontally (<i>F</i>), and the ramp pushes perpendicular to its surface (<i>F</i><sub>N</sub>). There is no friction. The free-body diagram draws the box as a dot with its axes tilted to match the ramp: +<i>x</i> up the ramp and +<i>y</i> perpendicular to it. The dashed parts show that gravity and the push each have a part along the ramp and a part pressing into it.</li><li>Along the ramp (no friction): <i>F</i> cos 30.0° = <i>m</i><i>g</i> sin 30.0°, so <i>F</i> = <i>m</i><i>g</i> tan 30.0° = (100 N)(0.5774) = 57.74 N.</li><li>Perpendicular to the ramp: <i>F</i><sub>N</sub> = <i>m</i><i>g</i> cos 30.0° + <i>F</i> sin 30.0° = 86.60 N + 28.87 N = 115.47 N. The push presses the box into the ramp, so the ramp must push back harder than it would on its own.</li><li>So <i>F</i><sub>N</sub> ≈ 115 N, which is more than the box’s 100 N weight: the <i>F</i><sub>N</sub> arrow is the longest in the diagram.</li></ol>",
   "takeaway": "On an incline the normal force is not always <i>mg</i> cos <i>θ</i>: it balances every component pressing into the surface, so a push can make it exceed <i>mg</i>.",
   "trap": true,
   "style": "class",
-  "ordered": true
+  "ordered": true,
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A 10.0 kg box held at rest on a frictionless ramp that rises to the right at 30 degrees. On the box: the worker’s horizontal push to the right, gravity down, and the normal force perpendicular to the ramp, the longest of the three.",
+    "caption": "The worker’s push <i>F</i> is horizontal: part of it points up the ramp and part presses the box into the ramp.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 0,
+      "x2": 260,
+      "y": 160
+     },
+     {
+      "k": "incline",
+      "id": "r",
+      "x": 20,
+      "y": 160,
+      "w": 230,
+      "angle": 30,
+      "label": "30.0°"
+     },
+     {
+      "k": "block",
+      "id": "b",
+      "on": "r",
+      "at": 0.5,
+      "w": 56,
+      "h": 30,
+      "label": "10.0 kg"
+     },
+     {
+      "k": "forces",
+      "on": "b",
+      "accel": 0,
+      "long": 60,
+      "list": [
+       {
+        "label": "<i>F</i>",
+        "dir": 0,
+        "size": 57.735026918962575
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 100
+       },
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 120,
+        "size": 115.47005383792516
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "dot",
+    "tilt": 30,
+    "axes": true,
+    "alt": "Free-body diagram of the box drawn as a dot, with +x up the 30 degree ramp and +y perpendicular to it: gravity 100 N down, with dashed parts mg sin 30 down the ramp and mg cos 30 into the ramp; the horizontal push 57.7 N, with dashed parts F cos 30 up the ramp and F sin 30 into the ramp; the normal force 115 N perpendicular to the ramp, away from it. Acceleration zero.",
+    "caption": "The box as a dot, with +<i>x</i> up the ramp: <i>F</i> cos 30.0° balances <i>mg</i> sin 30.0°. Perpendicular to the ramp, <i>F</i><sub>N</sub> balances both dashed parts that press into it.",
+    "accel": 0,
+    "long": 104,
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> = 115 N",
+      "dir": 120,
+      "size": 115.47005383792516
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> = 100 N",
+      "dir": 270,
+      "size": 100,
+      "parts": [
+       "<i>mg</i> sin 30.0°",
+       "<i>mg</i> cos 30.0°"
+      ]
+     },
+     {
+      "label": "<i>F</i> = 57.7 N",
+      "dir": 0,
+      "size": 57.735026918962575,
+      "parts": [
+       "<i>F</i> cos 30.0°",
+       "<i>F</i> sin 30.0°"
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "c23c",
@@ -7239,9 +9050,188 @@
    "Correct. Constant velocity means zero acceleration, so the net force is zero (Newton’s first law). The rope’s 8000 N forward pull is balanced by an equal backward drag from the water."
   ],
   "why": "Constant velocity means zero acceleration, so the net force is zero. The rope’s forward pull is balanced by the water’s backward drag; neither force alone is the net force.",
-  "solution": "<ol><li>Constant velocity means the same speed in the same straight line, so <i>a</i> = 0.</li><li>Newton’s second law: Σ<i>F</i> = <i>ma</i> = 0.</li><li>So the water must drag back on the barge with 8000 N to balance the rope; the net force is zero.</li></ol>",
+  "solution": "<ol><li>Start with the sketch: the barge moves to the right at a steady 3.0 m/s. The rope pulls it forward with 8000 N, and the water drags it backward. In the free-body diagram the two horizontal arrows are the same length, so they cancel. No arrow is drawn for the velocity: moving does not need a net force.</li><li>Constant velocity means the same speed in the same straight line, so <i>a</i> = 0.</li><li>Newton’s second law: Σ<i>F</i> = <i>ma</i> = 0.</li><li>So the water must drag back on the barge with 8000 N to balance the rope; the net force is zero.</li></ol>",
   "takeaway": "Constant velocity means zero net force: every forward force is balanced by a backward one, and a single force is the net force only if it acts alone.",
-  "trap": true
+  "trap": true,
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A tugboat on the right tows a barge to the right across calm water with a rope, at a constant 3.0 m/s. On the barge: the rope pulls forward with 8000 N and the water drags back with 8000 N.",
+    "caption": "Constant velocity to the right: the rope’s pull and the water’s drag are equal and opposite.",
+    "items": [
+     {
+      "k": "path",
+      "pts": [
+       [
+        0,
+        110
+       ],
+       [
+        15,
+        113
+       ],
+       [
+        30,
+        110
+       ],
+       [
+        45,
+        113
+       ],
+       [
+        60,
+        110
+       ],
+       [
+        75,
+        113
+       ],
+       [
+        90,
+        110
+       ],
+       [
+        105,
+        113
+       ],
+       [
+        120,
+        110
+       ],
+       [
+        135,
+        113
+       ],
+       [
+        150,
+        110
+       ],
+       [
+        165,
+        113
+       ],
+       [
+        180,
+        110
+       ],
+       [
+        195,
+        113
+       ],
+       [
+        210,
+        110
+       ],
+       [
+        225,
+        113
+       ],
+       [
+        240,
+        110
+       ],
+       [
+        255,
+        113
+       ],
+       [
+        270,
+        110
+       ],
+       [
+        285,
+        113
+       ],
+       [
+        300,
+        110
+       ]
+      ],
+      "smooth": true
+     },
+     {
+      "k": "block",
+      "id": "barge",
+      "x": 100,
+      "y": 98,
+      "w": 80,
+      "h": 26,
+      "label": "barge"
+     },
+     {
+      "k": "block",
+      "id": "tug",
+      "x": 262,
+      "y": 99,
+      "w": 48,
+      "h": 24,
+      "label": "tug"
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        140,
+        88
+       ],
+       [
+        238,
+        90
+       ]
+      ]
+     },
+     {
+      "k": "forces",
+      "on": "barge",
+      "accel": 0,
+      "long": 46,
+      "list": [
+       {
+        "label": "<i>T</i>",
+        "dir": 0,
+        "size": 8000
+       },
+       {
+        "label": "<i>F</i><sub>drag</sub>",
+        "dir": 180,
+        "size": 8000
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       130,
+       50
+      ],
+      "dir": 0,
+      "len": 50,
+      "kind": "vel",
+      "label": "<i>v</i> = 3.0 m/s"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "dot",
+    "alt": "Horizontal forces on the barge, drawn as a dot: the rope’s pull 8000 N forward and the water’s drag 8000 N backward, equal in length. Acceleration zero.",
+    "caption": "Horizontal forces on the barge (the dot). They are equal and opposite, so the net force is zero.",
+    "note": "The vertical forces also balance and are not drawn.",
+    "accel": 0,
+    "forces": [
+     {
+      "label": "<i>T</i> = 8000 N",
+      "dir": 0,
+      "size": 8000
+     },
+     {
+      "label": "<i>F</i><sub>drag</sub> = 8000 N",
+      "dir": 180,
+      "size": 8000
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "u2t02",
@@ -7634,9 +9624,106 @@
    "Adds a forward “force of motion”. Nothing pushes the car forward while it brakes; it keeps moving because of its inertia, not because of a force."
   ],
   "why": "Vertically the car does not accelerate, so <i>F</i><sub>N</sub> = <i>F</i><sub>g</sub>. Horizontally, friction from the road is the only force; it causes the slowing, so it points backward with <i>f</i> = <i>ma</i>, here half of the weight.",
-  "solution": "<ol><li>Vertical: no vertical acceleration, so <i>F</i><sub>N</sub> = <i>F</i><sub>g</sub> = <i>mg</i> = (1400 kg)(9.8 m/s<sup>2</sup>) ≈ 13,700 N. The two arrows are equal.</li><li>Horizontal: the car moves right and slows, so its acceleration points left. The only horizontal force is friction from the road: <i>f</i> = <i>ma</i> = (1400 kg)(4.9 m/s<sup>2</sup>) = 6860 N, to the left.</li><li><i>f</i>/<i>F</i><sub>g</sub> = <i>a</i>/<i>g</i> = 4.9/9.8 = 0.5, so the friction arrow is half as long as the <i>F</i><sub>g</sub> arrow, and no forward force is drawn.</li></ol>",
+  "solution": "<ol><li>Start with the sketch: the car moves to the right (green <i>v</i>) but slows down, so its acceleration (orange <i>a</i>) points left. Only Earth and the road act on the car: gravity down, the road’s normal force up, and the road’s friction on the tires. The tires do not skid, so this is static friction, <i>f</i><sub>s</sub>. In the free-body diagram the vertical arrows are equal, and the friction arrow points left, along the acceleration.</li><li>Vertical: no vertical acceleration, so <i>F</i><sub>N</sub> = <i>F</i><sub>g</sub> = <i>mg</i> = (1400 kg)(9.8 m/s<sup>2</sup>) ≈ 13,700 N. The two arrows are equal.</li><li>Horizontal: the car moves right and slows, so its acceleration points left. The only horizontal force is friction from the road: <i>f</i> = <i>ma</i> = (1400 kg)(4.9 m/s<sup>2</sup>) = 6860 N, to the left.</li><li><i>f</i>/<i>F</i><sub>g</sub> = <i>a</i>/<i>g</i> = 4.9/9.8 = 0.5, so the friction arrow is half as long as the <i>F</i><sub>g</sub> arrow, and no forward force is drawn.</li></ol>",
   "takeaway": "A braking car’s free-body diagram has no forward force: road friction points backward and equals <i>ma</i>, while the normal force balances the weight on level ground.",
-  "trap": true
+  "trap": true,
+  "explainFigures": [
+   {
+    "type": "scene",
+    "alt": "A car moving to the right on a level road while braking: velocity to the right, acceleration 4.9 m/s squared to the left. On the car: the normal force up and gravity down, equal, and static friction from the road to the left, half as long.",
+    "caption": "The car moves right but slows down, so its acceleration points left, the same way as the road’s friction.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 0,
+      "x2": 300,
+      "y": 140
+     },
+     {
+      "k": "cart",
+      "id": "car",
+      "x": 150,
+      "ground": 140,
+      "w": 72,
+      "h": 26,
+      "label": "car"
+     },
+     {
+      "k": "forces",
+      "on": "car",
+      "accel": {
+       "dir": 180
+      },
+      "long": 56,
+      "list": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 13720.000000000002
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 13720.000000000002
+       },
+       {
+        "label": "<i>f</i><sub>s</sub>",
+        "dir": 180,
+        "size": 6860.000000000001
+       }
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       215,
+       40
+      ],
+      "dir": 0,
+      "len": 44,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       110,
+       40
+      ],
+      "dir": 180,
+      "len": 44,
+      "kind": "acc",
+      "label": "<i>a</i> = 4.9 m/s<sup>2</sup>"
+     }
+    ]
+   },
+   {
+    "type": "fbd",
+    "body": "dot",
+    "alt": "Free-body diagram of the car as a dot: normal force about 13,700 N up, gravity about 13,700 N down, equal; static friction 6860 N to the left, half as long. Acceleration to the left.",
+    "caption": "The car (the dot). <i>F</i><sub>N</sub> and <i>F</i><sub>g</sub> cancel; friction alone points left, half as long as <i>F</i><sub>g</sub>. No forward force.",
+    "accel": {
+     "dir": 180
+    },
+    "forces": [
+     {
+      "label": "<i>F</i><sub>N</sub> ≈ 13,700 N",
+      "dir": 90,
+      "size": 13720.000000000002
+     },
+     {
+      "label": "<i>F</i><sub>g</sub> ≈ 13,700 N",
+      "dir": 270,
+      "size": 13720.000000000002
+     },
+     {
+      "label": "<i>f</i><sub>s</sub> = 6860 N",
+      "dir": 180,
+      "size": 6860.000000000001
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "u2t13",

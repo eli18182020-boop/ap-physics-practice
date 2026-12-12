@@ -28,6 +28,8 @@
   --fig-axis: #c2c2c2;
   --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
   --on1: #ffffff; --on2: #0b0b0b; --on3: #0b0b0b; --on4: #0b0b0b; --on5: #0b0b0b; --on6: #ffffff;
+  /* diagram arrows in explanations: forces, acceleration, velocity */
+  --dg-force: #2a4bd0; --dg-acc: #c2410c; --dg-vel: #15803d; --dg-obj: #eef1f6; --dg-ramp: #dde3ec;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -55,6 +57,7 @@
     --fig-axis: #474747;
     --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
     --on1: #0b0b0b; --on2: #0b0b0b; --on3: #0b0b0b; --on4: #0b0b0b; --on5: #0b0b0b; --on6: #0b0b0b;
+    --dg-force: #8ea6ff; --dg-acc: #fb923c; --dg-vel: #4ade80; --dg-obj: #263042; --dg-ramp: #2c3546;
     color-scheme: dark;
   }
 }
@@ -82,6 +85,7 @@
   --fig-axis: #474747;
   --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
   --on1: #0b0b0b; --on2: #0b0b0b; --on3: #0b0b0b; --on4: #0b0b0b; --on5: #0b0b0b; --on6: #0b0b0b;
+  --dg-force: #8ea6ff; --dg-acc: #fb923c; --dg-vel: #4ade80; --dg-obj: #263042; --dg-ramp: #2c3546;
   color-scheme: dark;
 }
 
@@ -116,6 +120,34 @@ figure.fig-svg { width: auto; }
 .fg-spot { fill: var(--fig-ink); fill-opacity: .72; }
 .fg-obox { fill: none; stroke: var(--fig-ink2); stroke-width: 1.2; }
 .fig-scroll { overflow-x: auto; max-width: 100%; }
+/* free-body diagrams and sketches in explanations (diagrams.js) */
+figure.fig-dg { width: 100%; }
+.fig-dg figcaption { font-size: .84rem; color: var(--ink-2); margin-top: 6px; line-height: 1.35; }
+svg.dg text { font-family: var(--font-ui); }
+.dg-t { fill: var(--fig-ink); paint-order: stroke; stroke: var(--fig-surface); stroke-width: 3px; stroke-linejoin: round; }
+.dg-tm { fill: var(--fig-ink2); } .dg-ta { fill: var(--dg-acc); } .dg-tv { fill: var(--dg-vel); } .dg-tc { fill: var(--dg-force); }
+.dg-tn { fill: var(--fig-ink); stroke: none; }
+.dg-l { fill: none; stroke-linecap: round; }
+.dg-l.dg-force, .dg-l.dg-comp { stroke: var(--dg-force); } .dg-h.dg-force, .dg-h.dg-comp { fill: var(--dg-force); }
+.dg-l.dg-acc { stroke: var(--dg-acc); } .dg-h.dg-acc { fill: var(--dg-acc); }
+.dg-l.dg-vel { stroke: var(--dg-vel); } .dg-h.dg-vel { fill: var(--dg-vel); }
+.dg-l.dg-mute { stroke: var(--fig-ink2); } .dg-h.dg-mute { fill: var(--fig-ink2); }
+.dg-obj { fill: var(--dg-obj); stroke: var(--fig-ink); stroke-width: 1.5; }
+.dg-wheel { fill: var(--fig-surface); stroke: var(--fig-ink); stroke-width: 1.5; }
+.dg-dot { fill: var(--fig-ink); }
+.dg-ramp { fill: var(--dg-ramp); stroke: var(--fig-ink); stroke-width: 1.3; }
+.dg-outline { fill: none; stroke: var(--fig-ink); stroke-width: 1.4; }
+.dg-ground { stroke: var(--fig-ink); stroke-width: 1.5; }
+.dg-hatch { stroke: var(--fig-ink2); stroke-width: 1; }
+.dg-rope { fill: none; stroke: var(--fig-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.dg-path { fill: none; stroke: var(--fig-ink); stroke-width: 1.6; }
+.dg-path.dg-pm { stroke: var(--fig-ink2); }
+.dg-arc { fill: none; stroke: var(--fig-ink); stroke-width: 1.2; }
+.dg-meas { stroke: var(--fig-ink2); stroke-width: 1.1; }
+.dg-person circle, .dg-person path { fill: none; stroke: var(--fig-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ex-figs { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: flex-start; margin: 4px 0 2px; }
+.figs > figure.fig-dg, .ex-figs > figure.fig-dg { width: auto; flex: 1 1 200px; }
+.ex-block.ex-picture { background: var(--fig-surface); }
 .fig-table table { border-collapse: collapse; font-family: var(--font-ui); font-size: .92rem; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--surface); }
 .fig-table th, .fig-table td { border: 1px solid var(--line); padding: 6px 14px; text-align: center; }
 .fig-table th { background: var(--surface-2); font-weight: 600; }

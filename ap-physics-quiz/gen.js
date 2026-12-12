@@ -105,6 +105,8 @@
       return c.ok && !/^\s*correct\b/i.test(c.why) ? 'Correct. ' + c.why : c.why
     })
     q.takeaway = raw.takeaway
+    // the explanation's diagrams stay off saved tests (exam.js draws them again from the generator and seed)
+    if (raw.explainFigures) Object.defineProperty(q, 'explainFigures', { value: raw.explainFigures, enumerable: false, configurable: true, writable: true })
     return q
   }
 
