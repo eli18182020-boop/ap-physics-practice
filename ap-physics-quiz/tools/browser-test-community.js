@@ -48,7 +48,7 @@ blobs.add('b_seed')
       const user = { id: () => Promise.resolve(me.uid), isOwner: () => Promise.resolve(!!me.owner), can: () => Promise.resolve(me.level === 'view' ? null : true),
         profiles: ids => Promise.resolve(Object.fromEntries(ids.map(i => [i, { name: i === 'u_friend' ? 'Friend One' : 'Friend Two' }]))) }
       const assets = me.level === 'view' ? null : { upload: () => window.assetOp('up').then(id => ({ id, url: '/_blob/' + id })), delete: id => window.assetOp('del', id) }
-      const sample = (p, o) => window.samplePrompt(p, (o.images || []).length).then(() => new Promise(res => {
+      const sample = me.deny ? () => Promise.reject({ code: 'not_granted', message: 'the viewer has not allowed Claude access for this artifact' }) : (p, o) => window.samplePrompt(p, (o.images || []).length).then(() => new Promise(res => {
         const text = '1. What the question asks: the time to go up and come back down.\n2. The idea: free fall, a = -9.8 m/s^2 the whole time.\nTOPIC: 1.3'
         setTimeout(() => { o.onText && o.onText({ text: text.slice(0, 40) }) }, 50)
         setTimeout(() => { o.onText && o.onText({ text }); res({ text }) }, 150)
@@ -212,6 +212,16 @@ blobs.add('b_seed')
   ok(await P.locator('.note-warn', { hasText: 'Claude is not available' }).count() === 1 && await P.locator('button:has-text("Explain step by step")').isDisabled(), 'with Claude unavailable the Ask tab says so and the button is off')
   await P.goto(base + '#format'); await P.waitForTimeout(1500)
   ok(await P.locator('text=You cannot send photos from here').count() === 1, 'a public-link visitor is told how to send photos instead')
+
+  // ---------- someone who chose "Don't allow" in the box Claude.ai shows ----------
+  const D = await person('denied', { uid: 'u_den', owner: false, level: 'view', deny: true })
+  await D.goto(base + '#ask'); await D.waitForTimeout(1500)
+  ok(await D.locator('.fine', { hasText: 'Allow use of Claude' }).count() >= 1, 'the Ask tab says to choose Allow use of Claude when Claude.ai asks')
+  await ask(D, 'Why does a dropped ball speed up?', false)
+  const said = await D.locator('.ask-answer').first().textContent()
+  ok(/Don’t allow/.test(said) && /reload this page/.test(said) && /Allow use of Claude/.test(said), 'after Don’t allow the answer says how to get the box back: ' + said.slice(0, 80))
+  ok(!(await D.locator('button:has-text("Explain step by step")').isDisabled()), 'and the button stays on')
+  ok(await D.evaluate(() => document.documentElement.classList.contains('has-ai')), 'and the other Ask Claude buttons stay')
 
   // ---------- phone layout: all eight tabs fit ----------
   const ph = await (await b.newContext({ viewport: { width: 375, height: 800 } })).newPage()

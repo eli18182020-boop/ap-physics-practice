@@ -13,12 +13,19 @@
       .replace(/<sub>([\s\S]*?)<\/sub>/g, function (m, x) { return /^[\d.,+\-−]+$/.test(x) ? x : '_' + x }))
   }
   function figs(list) { return list && list.length ? ' ' + list.map(function (f) { return '[Figure: ' + (f.alt || f.type) + ']' }).join(' ') : '' }
+  // Claude.ai asks each person, at their first request in a visit, whether this page may use Claude ("Give this artifact
+  // access?"). "Don't allow" makes every request fail with not_granted, and closing the box makes them fail with an error
+  // saying access is not confirmed. Either way it does not ask again until the whole page is reloaded (reloading the
+  // page's own frame is not enough), so the messages say how to get the box back instead of "try again in a moment".
+  var RELOAD = 'reload this page (in the Claude app, close it and open it again)'
+  var CONSENT = 'The first time you ask, Claude.ai shows a box called “Give this artifact access?”. Choose “Allow use of Claude”. Answers count toward your own Claude usage.'
   function failText(e) {
-    var code = e && e.code
-    if (code === 'not_granted') { App.S.sample = null; document.documentElement.classList.remove('has-ai'); return 'Claude is not available on this page right now.' }
-    if (code === 'rate_limited') return 'Claude is busy right now. Wait a minute and try again.'
+    var code = e && e.code, msg = String((e && e.message) || '')
     if (e && e.name === 'AbortError') return 'Stopped.'
-    return 'That did not work. Try again in a moment.'
+    if (code === 'not_granted') return 'Claude was not allowed to answer on this page: “Don’t allow” was chosen in the box Claude.ai shows the first time you ask. To change that, ' + RELOAD + ', ask again, and choose “Allow use of Claude”.'
+    if (code === 'rate_limited') return 'Claude is busy, or your Claude usage limit has been reached (answers here count toward your own usage). Wait a while and try again.'
+    if (/access|confirm|consent|permission/i.test(msg)) return 'The box asking whether this page may use Claude was closed without an answer, so Claude cannot answer during this visit. ' + RELOAD.charAt(0).toUpperCase() + RELOAD.slice(1) + ', ask again, and choose “Allow use of Claude”.'
+    return 'That did not work. Try again in a minute. If the box asking to “Allow use of Claude” was closed or refused, ' + RELOAD + ' first.'
   }
   var STYLE = 'Write plain text only: no Markdown, no asterisks, no LaTeX. Write formulas like v = v0 + at, a = F_net/m and 6.67 × 10^-11. Speak to the student as "you".'
   // the class's scope, shared by every prompt (the tutor, the free-response grader and the study plan)
@@ -67,7 +74,7 @@
     }
     var quick = ['Explain this more simply', 'Why is my answer wrong?', 'What should I review for this?', 'Give me a similar question']
     var body = h('div', { class: 'chat' },
-      h('p', { class: 'fine', text: 'Claude sees this question, its solution and your answer. Its replies are generated, so check anything surprising against the worked solution.' }),
+      h('p', { class: 'fine', text: 'Claude sees this question, its solution and your answer. Its replies are generated, so check anything surprising against the worked solution. ' + CONSENT }),
       h('div', { class: 'row' }, quick.map(function (t) { return UI.btn(t, { cls: 'btn-sm', onclick: function () { ask(t) } }) })),
       log,
       h('form', { class: 'chat-form', onsubmit: function (ev) { ev.preventDefault(); ask(input.value) } }, input, send))
@@ -162,5 +169,5 @@
       .then(function () { button.disabled = false })
   }
 
-  App.AI = { openAsk: openAsk, grade: grade, showGrade: showGrade, coach: coach, plain: plain, SCOPE: SCOPE }
+  App.AI = { openAsk: openAsk, grade: grade, showGrade: showGrade, coach: coach, plain: plain, SCOPE: SCOPE, failText: failText, CONSENT: CONSENT }
 })(window)

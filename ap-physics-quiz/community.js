@@ -282,7 +282,8 @@
       photos.el,
       h('p', { class: 'fine', text: 'Crop out names, grades and your school before adding a photo.' }),
       field('Topic (optional)', hint),
-      h('div', { class: 'row' }, go, stop))
+      h('div', { class: 'row' }, go, stop),
+      h('p', { class: 'fine', text: App.AI.CONSENT }))
     page.appendChild(form)
     page.appendChild(live)
     page.appendChild(out)
@@ -311,12 +312,17 @@
     drawStatus()
     connect().then(function (c) { ctx = c; ready = true; if (!page.isConnected) return; drawStatus(); drawEarlier(); drawInbox() })
     if (waiting) { // the page was opened on this tab, before Claude finished connecting
-      var c0 = g.claude
-      settle(c0 && typeof c0.use === 'function' ? c0.use('sample') : null, 20000).then(function (fn) {
-        waiting = false
+      var c0 = g.claude, asked = c0 && typeof c0.use === 'function' ? Promise.resolve(c0.use('sample')).catch(function () { return null }) : null
+      var take = function (fn) {
         if (fn && !S().sample) { S().sample = fn; document.documentElement.classList.add('has-ai') }
         sample = S().sample
         if (page.isConnected) drawStatus()
+      }
+      settle(asked, 20000).then(function (fn) {
+        waiting = false
+        take(fn)
+        // Claude can take more than 20 s to connect: if it does, the form still lights up when it arrives
+        if (!fn && asked) asked.then(function (late) { if (late) take(late) })
       })
     }
 
@@ -446,13 +452,9 @@
         text.value = ''; photos.clear(); hint.value = ''
         drawHistory()
       }).catch(function (e) {
-        var code = e && e.code
-        box.textContent = code === 'no_images' ? 'Claude cannot read photos on this page. Type the question instead.'
-          : code === 'not_granted' ? 'Claude is not available on this page right now.'
-          : code === 'rate_limited' ? 'Claude is busy right now. Wait a minute and try again.'
-          : e && e.name === 'AbortError' ? 'Stopped.' : 'That did not work. Try again in a moment.'
+        // the button stays on: Claude.ai may ask again after a reload, and the message says how
+        box.textContent = e && e.code === 'no_images' ? 'Claude cannot read photos on this page. Type the question instead.' : App.AI.failText(e)
         live.textContent = box.textContent
-        if (code === 'not_granted') { S().sample = null; sample = null; document.documentElement.classList.remove('has-ai') }
       }).then(function () {
         busy = false; stop.hidden = true; ctl = null; box.removeAttribute('aria-busy')
         if (page.isConnected) drawStatus()
