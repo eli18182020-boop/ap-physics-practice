@@ -130,7 +130,11 @@
     this.svg.setAttribute('aria-hidden', 'true')
     var scale = num(spec.scale, 1)
     this.svg.style.maxWidth = Math.round(w * scale) + 'px'
-    f.style.maxWidth = Math.round(Math.max(w * scale, spec.caption ? 300 : 0)) + 'px'
+    var natural = Math.round(Math.max(w * scale, spec.caption ? 300 : 0))
+    f.style.maxWidth = natural + 'px'
+    // start from the natural width, so figures side by side wrap onto new lines before either one is shrunk:
+    // diagrams meant to be compared keep the same scale whenever the screen has room
+    f.style.flexBasis = natural + 'px'
     f.appendChild(this.svg)
     if (spec.caption) { var fc = document.createElement('figcaption'); Rich.fill(fc, spec.caption); f.appendChild(fc) }
     return f
@@ -180,9 +184,11 @@
       var sg = arms === 'right' ? 1 : -1
       d += 'M' + r1(x) + ' ' + r1(sh) + 'L' + r1(x + sg * R) + ' ' + r1(sh) + 'M' + r1(x) + ' ' + r1(sh + 3) + 'L' + r1(x + sg * R) + ' ' + r1(sh + 1)
       if (sg > 0) hi = Math.max(hi, x + R); else lo = Math.min(lo, x - R)
-    } else if (arms === 'up') { // both arms raised, hands at (x ± 0.12 h, shoulder − reach)
-      d += 'M' + r1(x - h * 0.12) + ' ' + r1(sh - R) + 'L' + r1(x) + ' ' + r1(sh) + 'L' + r1(x + h * 0.12) + ' ' + r1(sh - R)
-      top = Math.min(top, sh - R)
+    } else if (arms === 'up') { // both arms raised, hands at (x ± 0.12 h, shoulder − reach), moved out if they would sit on the head
+      var hx = h * 0.12, dy = sh - R - (ground - h + head), clear = head + 3
+      if (hx * hx + dy * dy < clear * clear) hx = Math.sqrt(clear * clear - dy * dy)
+      d += 'M' + r1(x - hx) + ' ' + r1(sh - R) + 'L' + r1(x) + ' ' + r1(sh) + 'L' + r1(x + hx) + ' ' + r1(sh - R)
+      top = Math.min(top, sh - R); lo = Math.min(lo, x - hx); hi = Math.max(hi, x + hx)
     } else d += 'M' + r1(x - h * 0.22) + ' ' + r1(neck + h * 0.2) + 'L' + r1(x) + ' ' + r1(sh) + 'L' + r1(x + h * 0.22) + ' ' + r1(neck + h * 0.2)
     el('path', { d: d }, gp)
     bd.rect([lo, top, hi, ground])
