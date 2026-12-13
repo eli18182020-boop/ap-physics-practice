@@ -39,7 +39,7 @@
       "criterion": "Hanging block: tension up and gravitational force down, with gravity drawn longer than tension"
      }
     ],
-    "model": "<p>The hanging block accelerates downward, so gravity on it must be larger than the tension.</p>",
+    "model": "<p>The hanging block accelerates downward, so gravity on it must be larger than the tension. The scene below draws these forces on the actual blocks.</p>",
     "pads": [
      {
       "id": "A-a1",
@@ -64,6 +64,154 @@
       "svg": "<svg class=\"fig\" viewBox=\"0 0 170 170\" width=\"170\" height=\"170\" role=\"img\" aria-label=\"Free-body diagram\"><line x1=\"85.0\" y1=\"85.0\" x2=\"85.0\" y2=\"49.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"85.0,41.0 81.0,49.0 89.0,49.0\" class=\"f-acc\"/><text x=\"85.0\" y=\"32.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">T</tspan></text><line x1=\"85.0\" y1=\"85.0\" x2=\"85.0\" y2=\"139.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"85.0,147.0 89.0,139.0 81.0,139.0\" class=\"f-acc\"/><text x=\"85.0\" y=\"164.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><circle cx=\"85\" cy=\"85\" r=\"5\" class=\"f-ink\"/></svg>",
       "alt": "Free-body diagram",
       "caption": "Hanging block"
+     },
+     {
+      "type": "scene",
+      "alt": "A block of mass m on an incline that rises to the right at angle theta, tied by a string parallel to the incline that runs over a pulley at the top to a hanging block of mass M. On the block on the incline: gravity straight down, the normal force perpendicular to the incline, the tension up the incline along the string, and a short kinetic friction arrow down the incline; its acceleration points up the incline. On the hanging block: the tension up along the string and gravity down, longer than the tension; its acceleration points down.",
+      "caption": "Drawn to scale for <i>θ</i> = 30°, <i>μ</i><sub>k</sub> = 0.4 and <i>M</i> = 1.5<i>m</i>. The string pulls each block along the string with the same <i>F</i><sub>T</sub>; on the hanging block <i>F</i><sub>T</sub> is shorter than <i>F</i><sub>g</sub>.",
+      "items": [
+       {
+        "k": "incline",
+        "id": "r",
+        "x": 0,
+        "y": 160,
+        "w": 210,
+        "angle": 30
+       },
+       {
+        "k": "line",
+        "from": [
+         222,
+         28.4
+        ],
+        "to": [
+         210,
+         38.8
+        ]
+       },
+       {
+        "k": "rope",
+        "pts": [
+         [
+          99,
+          87.8
+         ],
+         [
+          217,
+          19.7
+         ]
+        ]
+       },
+       {
+        "k": "rope",
+        "pts": [
+         [
+          232,
+          28.4
+         ],
+         [
+          232,
+          103
+         ]
+        ]
+       },
+       {
+        "k": "pulley",
+        "x": 222,
+        "y": 28.4,
+        "r": 10
+       },
+       {
+        "k": "block",
+        "id": "m",
+        "on": "r",
+        "at": 0.42,
+        "w": 40,
+        "h": 26,
+        "label": "<i>m</i>"
+       },
+       {
+        "k": "block",
+        "id": "M",
+        "x": 232,
+        "y": 120,
+        "w": 30,
+        "h": 34,
+        "label": "<i>M</i>"
+       },
+       {
+        "k": "forces",
+        "on": "m",
+        "accel": {
+         "dir": 30
+        },
+        "long": 47.3,
+        "list": [
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 270,
+          "size": 1
+         },
+         {
+          "label": "<i>F</i><sub>N</sub>",
+          "dir": 120,
+          "size": 0.8660254037844387
+         },
+         {
+          "label": "<i>F</i><sub>T</sub>",
+          "dir": 30,
+          "size": 1.1078460969082653
+         },
+         {
+          "label": "<i>f</i><sub>k</sub>",
+          "dir": 210,
+          "size": 0.3464101615137755
+         }
+        ]
+       },
+       {
+        "k": "forces",
+        "on": "M",
+        "accel": {
+         "dir": 270
+        },
+        "long": 64,
+        "list": [
+         {
+          "label": "<i>F</i><sub>T</sub>",
+          "dir": 90,
+          "size": 1.1078460969082653
+         },
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 270,
+          "size": 1.5
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         107.7,
+         30.8
+        ],
+        "dir": 30,
+        "len": 30,
+        "kind": "acc",
+        "label": "<i>a</i>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         266,
+         104
+        ],
+        "dir": 270,
+        "len": 30,
+        "kind": "acc",
+        "label": "<i>a</i>"
+       }
+      ]
      }
     ]
    },
@@ -86,7 +234,49 @@
       "criterion": "Correct result: <i>a</i> = <i>g</i>(<i>M</i> − <i>m</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>m</i> cos <i>θ</i>) / (<i>M</i> + <i>m</i>)"
      }
     ],
-    "model": "<p>Hanging block: <i>Mg</i> − <i>F</i><sub>T</sub> = <i>Ma</i>.</p><p>Block on the incline, along the incline: <i>F</i><sub>T</sub> − <i>mg</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i> = <i>ma</i>.</p><p>Adding the two equations removes the tension: <i>a</i> = <i>g</i>(<i>M</i> − <i>m</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>m</i> cos <i>θ</i>) / (<i>M</i> + <i>m</i>).</p>"
+    "model": "<p>Hanging block: <i>Mg</i> − <i>F</i><sub>T</sub> = <i>Ma</i>.</p><p>Block on the incline, along the incline: <i>F</i><sub>T</sub> − <i>mg</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i> = <i>ma</i>.</p><p>Adding the two equations removes the tension: <i>a</i> = <i>g</i>(<i>M</i> − <i>m</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>m</i> cos <i>θ</i>) / (<i>M</i> + <i>m</i>). The tilted free-body diagram below splits gravity into <i>mg</i> sin <i>θ</i> down the incline and <i>mg</i> cos <i>θ</i> into it.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "<i>m</i>",
+      "tilt": 30,
+      "axes": true,
+      "w": 54,
+      "h": 32,
+      "alt": "Free-body diagram of the block on the incline, turned with the incline, with +x up the incline: the tension up the incline, kinetic friction down the incline, the normal force perpendicular to the incline and gravity straight down. Dashed lines split gravity into mg sin theta down the incline and mg cos theta into the incline. The acceleration points up the incline.",
+      "caption": "Block on the incline, with +<i>x</i> up the incline: <i>F</i><sub>T</sub> is larger than <i>mg</i> sin <i>θ</i> and <i>f</i><sub>k</sub> together, so the block speeds up the incline.",
+      "accel": {
+       "dir": 30
+      },
+      "forces": [
+       {
+        "label": "<i>F</i><sub>T</sub>",
+        "dir": 30,
+        "size": 1.1078460969082653
+       },
+       {
+        "label": "<i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i>",
+        "dir": 210,
+        "size": 0.3464101615137755
+       },
+       {
+        "label": "<i>F</i><sub>N</sub> = <i>mg</i> cos <i>θ</i>",
+        "dir": 120,
+        "size": 0.8660254037844387
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+        "dir": 270,
+        "size": 1,
+        "parts": [
+         "<i>mg</i> sin <i>θ</i>",
+         "<i>mg</i> cos <i>θ</i>"
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(c)",
@@ -116,7 +306,115 @@
       "criterion": "Uses <i>v</i>² = <i>v</i><sub>0</sub>² + 2<i>a</i>Δ<i>x</i> with a final speed of zero to get <i>d</i> = <i>v</i><sub>0</sub>² / [2<i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>)]"
      }
     ],
-    "model": "<p>With no tension, the forces along the incline are <i>mg</i> sin <i>θ</i> and <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i>, both down the incline. So the block slows at <i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>).</p><p>0 = <i>v</i><sub>0</sub>² − 2<i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>)<i>d</i>, so <i>d</i> = <i>v</i><sub>0</sub>² / [2<i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>)].</p>"
+    "model": "<p>With no tension, the forces along the incline are <i>mg</i> sin <i>θ</i> and <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i>, both down the incline. So the block slows at <i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>).</p><p>0 = <i>v</i><sub>0</sub>² − 2<i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>)<i>d</i>, so <i>d</i> = <i>v</i><sub>0</sub>² / [2<i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>)].</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "After the string is cut, the block is still sliding up the incline. Its velocity points up the incline and its acceleration points down the incline. On the block: gravity straight down, the normal force perpendicular to the incline and kinetic friction down the incline. There is no tension.",
+      "caption": "The string is cut: the block still slides up the incline (<i>v</i>), but no force pulls it up. Friction and the downhill pull of gravity both point down the incline, so <i>a</i> does too.",
+      "items": [
+       {
+        "k": "incline",
+        "id": "r",
+        "x": 0,
+        "y": 140,
+        "w": 220,
+        "angle": 30
+       },
+       {
+        "k": "block",
+        "id": "b",
+        "on": "r",
+        "at": 0.45,
+        "w": 40,
+        "h": 26,
+        "label": "<i>m</i>"
+       },
+       {
+        "k": "forces",
+        "on": "b",
+        "accel": {
+         "dir": 210
+        },
+        "long": 50,
+        "list": [
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 270,
+          "size": 1
+         },
+         {
+          "label": "<i>F</i><sub>N</sub>",
+          "dir": 120,
+          "size": 0.8660254037844387
+         },
+         {
+          "label": "<i>f</i><sub>k</sub>",
+          "dir": 210,
+          "size": 0.3464101615137755
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         113.2,
+         35.4
+        ],
+        "dir": 30,
+        "len": 34,
+        "kind": "vel",
+        "label": "<i>v</i>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         137.3,
+         -10.9
+        ],
+        "dir": 210,
+        "len": 34,
+        "kind": "acc",
+        "label": "<i>a</i>"
+       }
+      ]
+     },
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "<i>m</i>",
+      "tilt": 30,
+      "axes": true,
+      "w": 54,
+      "h": 32,
+      "alt": "Free-body diagram of the block after the string is cut, turned with the incline: gravity straight down, split by dashed lines into mg sin theta down the incline and mg cos theta into the incline; the normal force perpendicular to the incline; kinetic friction down the incline. The acceleration points down the incline.",
+      "caption": "With no tension, <i>mg</i> sin <i>θ</i> and <i>f</i><sub>k</sub> both point down the incline, so the block slows at <i>g</i>(sin <i>θ</i> + <i>μ</i><sub>k</sub> cos <i>θ</i>).",
+      "accel": {
+       "dir": 210
+      },
+      "forces": [
+       {
+        "label": "<i>f</i><sub>k</sub>",
+        "dir": 210,
+        "size": 0.3464101615137755
+       },
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 120,
+        "size": 0.8660254037844387
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1,
+        "parts": [
+         "<i>mg</i> sin <i>θ</i>",
+         "<i>mg</i> cos <i>θ</i>"
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(e)",
@@ -129,7 +427,42 @@
       "criterion": "States that the block stays at rest if <i>μ</i><sub>s</sub> ≥ tan <i>θ</i>, justified by comparing <i>mg</i> sin <i>θ</i> with the maximum static friction <i>μ</i><sub>s</sub><i>mg</i> cos <i>θ</i>"
      }
     ],
-    "model": "<p>At rest, static friction must balance <i>mg</i> sin <i>θ</i>. The most it can supply is <i>μ</i><sub>s</sub><i>mg</i> cos <i>θ</i>. The block stays put if <i>mg</i> sin <i>θ</i> ≤ <i>μ</i><sub>s</sub><i>mg</i> cos <i>θ</i>, which is <i>μ</i><sub>s</sub> ≥ tan <i>θ</i>. Otherwise it slides back down.</p>"
+    "model": "<p>At rest, static friction must balance <i>mg</i> sin <i>θ</i>. The most it can supply is <i>μ</i><sub>s</sub><i>mg</i> cos <i>θ</i>. The block stays put if <i>mg</i> sin <i>θ</i> ≤ <i>μ</i><sub>s</sub><i>mg</i> cos <i>θ</i>, which is <i>μ</i><sub>s</sub> ≥ tan <i>θ</i>. Otherwise it slides back down.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "<i>m</i>",
+      "tilt": 30,
+      "axes": true,
+      "w": 54,
+      "h": 32,
+      "alt": "Free-body diagram of the block at rest on the incline, turned with the incline: gravity straight down, split by dashed lines into mg sin theta down the incline and mg cos theta into the incline; the normal force perpendicular to the incline; static friction up the incline, balancing mg sin theta. The acceleration is zero.",
+      "caption": "At rest, static friction points up the incline and balances <i>mg</i> sin <i>θ</i>. It can do that only if <i>mg</i> sin <i>θ</i> ≤ <i>μ</i><sub>s</sub><i>mg</i> cos <i>θ</i>.",
+      "accel": 0,
+      "forces": [
+       {
+        "label": "<i>f</i><sub>s</sub>",
+        "dir": 30,
+        "size": 0.49999999999999994
+       },
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 120,
+        "size": 0.8660254037844387
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1,
+        "parts": [
+         "<i>mg</i> sin <i>θ</i>",
+         "<i>mg</i> cos <i>θ</i>"
+        ]
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -202,6 +535,79 @@
       "svg": "<svg class=\"fig\" viewBox=\"0 0 190 190\" width=\"190\" height=\"190\" role=\"img\" aria-label=\"Free-body diagram\"><line x1=\"95.0\" y1=\"95.0\" x2=\"151.0\" y2=\"95.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"159.0,95.0 151.0,91.0 151.0,99.0\" class=\"f-acc\"/><text x=\"172.0\" y=\"99.0\" text-anchor=\"start\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\"></tspan></text><line x1=\"95.0\" y1=\"95.0\" x2=\"73.0\" y2=\"95.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"65.0,95.0 73.0,99.0 73.0,91.0\" class=\"f-acc\"/><text x=\"52.0\" y=\"99.0\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">f<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">s</tspan></text><line x1=\"86.0\" y1=\"95.0\" x2=\"86.0\" y2=\"135.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"86.0,143.0 90.0,135.0 82.0,135.0\" class=\"f-acc\"/><text x=\"86.0\" y=\"160.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><line x1=\"104.0\" y1=\"95.0\" x2=\"104.0\" y2=\"113.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"104.0,121.0 108.0,113.0 100.0,113.0\" class=\"f-acc\"/><text x=\"104.0\" y=\"138.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N,A</tspan></text><line x1=\"95.0\" y1=\"95.0\" x2=\"95.0\" y2=\"31.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"95.0,23.0 91.0,31.0 99.0,31.0\" class=\"f-acc\"/><text x=\"95.0\" y=\"14.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N,table</tspan></text><circle cx=\"95\" cy=\"95\" r=\"5\" class=\"f-ink\"/></svg>",
       "alt": "Free-body diagram",
       "caption": "Block B"
+     },
+     {
+      "type": "scene",
+      "alt": "Block A rests on block B on a frictionless table. Only the horizontal forces are drawn. On block A: static friction from block B, to the right. On block B: the force F to the right and friction from block A to the left, the same length as the friction on A. Both blocks accelerate to the right.",
+      "caption": "Only the horizontal forces are drawn. Friction from B pushes A forward; by Newton’s third law, A pushes back on B with a friction force of the same size.",
+      "items": [
+       {
+        "k": "ground",
+        "x1": 0,
+        "x2": 280,
+        "y": 120
+       },
+       {
+        "k": "block",
+        "id": "B",
+        "x": 130,
+        "ground": 120,
+        "w": 120,
+        "h": 40,
+        "label": "B (2<i>m</i>)"
+       },
+       {
+        "k": "block",
+        "id": "A",
+        "x": 118,
+        "ground": 80,
+        "w": 60,
+        "h": 30,
+        "label": "A (<i>m</i>)"
+       },
+       {
+        "k": "forces",
+        "on": "A",
+        "accel": "skip",
+        "long": 20,
+        "list": [
+         {
+          "label": "<i>f</i><sub>s</sub>",
+          "dir": 0,
+          "size": 0.2
+         }
+        ]
+       },
+       {
+        "k": "forces",
+        "on": "B",
+        "accel": "skip",
+        "long": 60,
+        "list": [
+         {
+          "label": "<i>F</i>",
+          "dir": 0,
+          "size": 0.6
+         },
+         {
+          "label": "<i>f</i><sub>s</sub>",
+          "dir": 180,
+          "size": 0.2
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         200,
+         40
+        ],
+        "dir": 0,
+        "len": 34,
+        "kind": "acc",
+        "label": "<i>a</i>"
+       }
+      ]
      }
     ]
    },
@@ -224,7 +630,70 @@
       "criterion": "Applies Newton’s second law to the two-block system to get <i>F</i><sub>max</sub> = 3<i>μ</i><sub>s</sub><i>mg</i>"
      }
     ],
-    "model": "<p>Block A: <i>f</i><sub>s</sub> = <i>ma</i>, and <i>f</i><sub>s</sub> ≤ <i>μ</i><sub>s</sub><i>mg</i>, so the largest acceleration the blocks can share is <i>μ</i><sub>s</sub><i>g</i>.</p><p>System: <i>F</i><sub>max</sub> = (<i>m</i> + 2<i>m</i>)(<i>μ</i><sub>s</sub><i>g</i>) = 3<i>μ</i><sub>s</sub><i>mg</i>.</p>"
+    "model": "<p>Block A: <i>f</i><sub>s</sub> = <i>ma</i>, and <i>f</i><sub>s</sub> ≤ <i>μ</i><sub>s</sub><i>mg</i>, so the largest acceleration the blocks can share is <i>μ</i><sub>s</sub><i>g</i>.</p><p>System: <i>F</i><sub>max</sub> = (<i>m</i> + 2<i>m</i>)(<i>μ</i><sub>s</sub><i>g</i>) = 3<i>μ</i><sub>s</sub><i>mg</i>.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "A",
+      "w": 50,
+      "h": 30,
+      "alt": "Free-body diagram of block A at the largest force without slipping: gravity mg down and the normal force mg up, the same length, and static friction mu_s m g to the right, the only horizontal force. The acceleration, mu_s g, points right.",
+      "caption": "Block A at the limit: friction, the only horizontal force on it, has its largest value, <i>μ</i><sub>s</sub><i>mg</i>.",
+      "accel": {
+       "dir": 0,
+       "label": "<i>a</i> = <i>μ</i><sub>s</sub><i>g</i>"
+      },
+      "forces": [
+       {
+        "label": "<i>f</i><sub>s</sub> = <i>μ</i><sub>s</sub><i>mg</i>",
+        "dir": 0,
+        "size": 0.4
+       },
+       {
+        "label": "<i>F</i><sub>N</sub> = <i>mg</i>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "A + B",
+      "w": 80,
+      "h": 44,
+      "surface": true,
+      "alt": "Free-body diagram of blocks A and B together as one object: gravity 3mg down, the normal force from the table 3mg up, and F max = 3 mu_s m g to the right. No friction appears. The acceleration, mu_s g, points right.",
+      "caption": "Blocks A and B as one object: the friction between them is internal and does not appear, so <i>F</i><sub>max</sub> = 3<i>m</i>(<i>μ</i><sub>s</sub><i>g</i>).",
+      "accel": {
+       "dir": 0,
+       "label": "<i>a</i> = <i>μ</i><sub>s</sub><i>g</i>"
+      },
+      "forces": [
+       {
+        "label": "<i>F</i><sub>max</sub>",
+        "dir": 0,
+        "size": 1.2
+       },
+       {
+        "label": "<i>F</i><sub>N</sub> = 3<i>mg</i>",
+        "dir": 90,
+        "size": 3
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 3<i>mg</i>",
+        "dir": 270,
+        "size": 3
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(c)",
@@ -290,7 +759,82 @@
       "criterion": "Justifies it: A’s acceleration is fixed at <i>μ</i><sub>k</sub><i>g</i>, while B’s is (<i>F</i> − <i>μ</i><sub>k</sub><i>mg</i>)/(2<i>m</i>), which is larger than <i>μ</i><sub>s</sub><i>g</i> when <i>F</i> &gt; 3<i>μ</i><sub>s</sub><i>mg</i>"
      }
     ],
-    "model": "<p>Block B’s acceleration is greater. The only horizontal force on A is kinetic friction, so <i>a</i><sub>A</sub> = <i>μ</i><sub>k</sub><i>g</i>. For B, <i>a</i><sub>B</sub> = (<i>F</i> − <i>μ</i><sub>k</sub><i>mg</i>)/(2<i>m</i>). With <i>F</i> &gt; 3<i>μ</i><sub>s</sub><i>mg</i>, this is more than (3<i>μ</i><sub>s</sub> − <i>μ</i><sub>k</sub>)<i>g</i>/2, which is more than <i>μ</i><sub>s</sub><i>g</i> and so more than <i>a</i><sub>A</sub>. Block B pulls ahead, and block A slides backward relative to it.</p>"
+    "model": "<p>Block B’s acceleration is greater. The only horizontal force on A is kinetic friction, so <i>a</i><sub>A</sub> = <i>μ</i><sub>k</sub><i>g</i>. For B, <i>a</i><sub>B</sub> = (<i>F</i> − <i>μ</i><sub>k</sub><i>mg</i>)/(2<i>m</i>). With <i>F</i> &gt; 3<i>μ</i><sub>s</sub><i>mg</i>, this is more than (3<i>μ</i><sub>s</sub> − <i>μ</i><sub>k</sub>)<i>g</i>/2, which is more than <i>μ</i><sub>s</sub><i>g</i> and so more than <i>a</i><sub>A</sub>. Block B pulls ahead, and block A slides backward relative to it.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "A",
+      "w": 50,
+      "h": 30,
+      "long": 50,
+      "alt": "Free-body diagram of block A while it slips, drawn to the same scale as block B: gravity mg down and the normal force mg from block B up, the same length, and kinetic friction mu_k m g from block B to the right. Its acceleration a_A points right.",
+      "caption": "Block A slips: kinetic friction <i>μ</i><sub>k</sub><i>mg</i> is the only horizontal force on it, so <i>a</i><sub>A</sub> = <i>μ</i><sub>k</sub><i>g</i> however large <i>F</i> is.",
+      "accel": {
+       "dir": 0,
+       "label": "<i>a</i><sub>A</sub>"
+      },
+      "forces": [
+       {
+        "label": "<i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>mg</i>",
+        "dir": 0,
+        "size": 0.3
+       },
+       {
+        "label": "<i>F</i><sub>N</sub> = <i>mg</i>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "B",
+      "w": 80,
+      "h": 40,
+      "surface": true,
+      "long": 150,
+      "alt": "Free-body diagram of block B while block A slips on it, drawn for F = 1.5 F max with mu_s = 0.4 and mu_k = 0.3, so F = 1.8mg, and to the same scale as block A: F to the right; kinetic friction mu_k m g from block A to the left, much shorter, the same size as the friction on block A; the normal force mg from block A down, the same size as the normal force on block A; gravity 2mg down; and the normal force 3mg from the table up, equal to the two downward forces together. Its acceleration a_B points right.",
+      "caption": "Block B, drawn for <i>F</i> = 1.5<i>F</i><sub>max</sub> = 1.8<i>mg</i> (with <i>μ</i><sub>s</sub> = 0.4 and <i>μ</i><sub>k</sub> = 0.3): <i>F</i> minus the same friction acts on 2<i>m</i>, which gives a larger acceleration than <i>μ</i><sub>k</sub><i>g</i>.",
+      "accel": {
+       "dir": 0,
+       "label": "<i>a</i><sub>B</sub>"
+      },
+      "forces": [
+       {
+        "label": "<i>F</i> = 1.8<i>mg</i>",
+        "dir": 0,
+        "size": 1.8
+       },
+       {
+        "label": "<i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>mg</i>",
+        "dir": 180,
+        "size": 0.3
+       },
+       {
+        "label": "<i>F</i><sub>N,A</sub> = <i>mg</i>",
+        "dir": 270,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 2<i>mg</i>",
+        "dir": 270,
+        "size": 2
+       },
+       {
+        "label": "<i>F</i><sub>N,table</sub> = 3<i>mg</i>",
+        "dir": 90,
+        "size": 3
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -333,7 +877,112 @@
       "criterion": "Repeats trials at each distance and averages the times"
      }
     ],
-    "model": "<p>Mark a finish line near the bottom of the board with tape. Measure a distance <i>d</i> up the board from the line with the meterstick. Release the block from rest at that point, without pushing it, and time its slide to the line. Repeat three times and average. Do the same for five different distances.</p>"
+    "model": "<p>Mark a finish line near the bottom of the board with tape. Measure a distance <i>d</i> up the board from the line with the meterstick. Release the block from rest at that point, without pushing it, and time its slide to the line. Repeat three times and average. Do the same for five different distances.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "The board at 30 degrees with a strip of tape across it near the bottom as the finish line. The block sits at rest higher up the board. A dimension line parallel to the board marks the distance d from the front of the block down to the tape.",
+      "caption": "Release the block from rest a measured distance <i>d</i> above the tape and time its slide to the tape. Repeat and average, then do the same for other distances.",
+      "items": [
+       {
+        "k": "incline",
+        "id": "r",
+        "x": 0,
+        "y": 160,
+        "w": 260,
+        "angle": 30,
+        "label": "30°"
+       },
+       {
+        "k": "block",
+        "id": "b",
+        "on": "r",
+        "at": 0.8,
+        "w": 44,
+        "h": 26,
+        "label": "block"
+       },
+       {
+        "k": "line",
+        "from": [
+         79.5,
+         117.6
+        ],
+        "to": [
+         73,
+         106.3
+        ]
+       },
+       {
+        "k": "line",
+        "from": [
+         78.2,
+         118.3
+        ],
+        "to": [
+         71.7,
+         107.1
+        ]
+       },
+       {
+        "k": "text",
+        "x": 108,
+        "y": 127,
+        "text": "tape (finish)",
+        "anchor": "start",
+        "size": 11,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "from": [
+         72,
+         104.6
+        ],
+        "to": [
+         53,
+         71.7
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "from": [
+         173.9,
+         24.9
+        ],
+        "to": [
+         163.9,
+         7.6
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "measure",
+        "from": [
+         56,
+         76.9
+        ],
+        "to": [
+         166.9,
+         12.8
+        ],
+        "label": "<i>d</i>"
+       },
+       {
+        "k": "text",
+        "x": 190.7,
+        "y": -10.1,
+        "text": "released from rest",
+        "anchor": "middle",
+        "size": 11,
+        "muted": true
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(b)",
@@ -441,7 +1090,44 @@
       "criterion": "Uses <i>a</i> = <i>g</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>g</i> cos <i>θ</i> to get <i>μ</i><sub>k</sub> ≈ 0.25 (accept 0.23 to 0.27, consistent with the acceleration found)"
      }
     ],
-    "model": "<p>Along the incline, <i>mg</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i> = <i>ma</i>. So <i>μ</i><sub>k</sub> = (<i>g</i> sin <i>θ</i> − <i>a</i>) / (<i>g</i> cos <i>θ</i>) = (4.9 − 2.8) ÷ 8.5 ≈ 0.25.</p>"
+    "model": "<p>Along the incline, <i>mg</i> sin <i>θ</i> − <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i> = <i>ma</i>. So <i>μ</i><sub>k</sub> = (<i>g</i> sin <i>θ</i> − <i>a</i>) / (<i>g</i> cos <i>θ</i>) = (4.9 − 2.8) ÷ 8.5 ≈ 0.25.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "block",
+      "tilt": 30,
+      "w": 56,
+      "h": 30,
+      "alt": "Free-body diagram of the block sliding down the board, turned with the board: gravity mg straight down, split by dashed lines into mg sin theta down the board and mg cos theta into the board; the normal force perpendicular to the board; kinetic friction up the board, shorter than mg sin theta. The acceleration, 2.8 meters per second squared, points down the board.",
+      "caption": "Down the board is positive: <i>mg</i> sin <i>θ</i> − <i>f</i><sub>k</sub> = <i>ma</i>. For each kilogram of block that is 4.9 N − 2.1 N = 2.8 N, and <i>μ</i><sub>k</sub> = 2.1/8.5 ≈ 0.25.",
+      "accel": {
+       "dir": 210,
+       "label": "<i>a</i> = 2.8 m/s<sup>2</sup>"
+      },
+      "forces": [
+       {
+        "label": "<i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>mg</i> cos <i>θ</i>",
+        "dir": 30,
+        "size": 2.1
+       },
+       {
+        "label": "<i>F</i><sub>N</sub> = <i>mg</i> cos <i>θ</i>",
+        "dir": 120,
+        "size": 8.4870489570875
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+        "dir": 270,
+        "size": 9.8,
+        "parts": [
+         "<i>mg</i> sin <i>θ</i>",
+         "<i>mg</i> cos <i>θ</i>"
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(e)",
@@ -493,7 +1179,98 @@
       "criterion": "Explains that gravity is the only force and provides the centripetal force. More mass means a stronger pull, but also proportionally more force needed to keep the satellite on the same circle at the same speed"
      }
     ],
-    "model": "<p>The student is not correct. Gravity is the only force on the satellite, and it is what bends the path into a circle. A satellite with twice the mass is pulled twice as hard, but it also needs twice the force to follow the same circle at the same speed. The two effects cancel, in the same way that all objects fall with the same acceleration.</p>"
+    "model": "<p>The student is not correct. Gravity is the only force on the satellite, and it is what bends the path into a circle. A satellite with twice the mass is pulled twice as hard, but it also needs twice the force to follow the same circle at the same speed. The two effects cancel, in the same way that all objects fall with the same acceleration.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "A planet of mass M with a dashed circular orbit around it. A satellite of mass m on the right side of the orbit moves up along the orbit, and a satellite of mass 2m on the left side moves down along the same orbit; their velocity arrows are the same length. Each is pulled toward the planet’s center by gravity; the arrow on the 2m satellite is twice as long as the arrow on the m satellite.",
+      "caption": "Same orbit, same speed: the satellite with twice the mass is pulled twice as hard, and it needs exactly twice the force to follow the same circle.",
+      "items": [
+       {
+        "k": "circle",
+        "x": 150,
+        "y": 110,
+        "r": 92
+       },
+       {
+        "k": "ball",
+        "id": "P",
+        "x": 150,
+        "y": 110,
+        "r": 26,
+        "label": "<i>M</i>"
+       },
+       {
+        "k": "ball",
+        "id": "s1",
+        "x": 242,
+        "y": 110,
+        "r": 11,
+        "label": "<i>m</i>"
+       },
+       {
+        "k": "ball",
+        "id": "s2",
+        "x": 58,
+        "y": 110,
+        "r": 13,
+        "label": "2<i>m</i>"
+       },
+       {
+        "k": "forces",
+        "on": "s1",
+        "accel": {
+         "dir": 180
+        },
+        "long": 25,
+        "list": [
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 180,
+          "size": 1
+         }
+        ]
+       },
+       {
+        "k": "forces",
+        "on": "s2",
+        "accel": {
+         "dir": 0
+        },
+        "long": 50,
+        "list": [
+         {
+          "label": "2<i>F</i><sub>g</sub>",
+          "dir": 0,
+          "size": 2
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         242,
+         97
+        ],
+        "dir": 90,
+        "len": 34,
+        "kind": "vel",
+        "label": "<i>v</i>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         58,
+         125
+        ],
+        "dir": 270,
+        "len": 34,
+        "kind": "vel",
+        "label": "<i>v</i>"
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(b)",
@@ -514,7 +1291,29 @@
       "criterion": "Uses <i>v</i> = 2π<i>r</i>/<i>T</i> to get <i>T</i> = 2π√(<i>r</i>³/(<i>GM</i>))"
      }
     ],
-    "model": "<p><i>GMm</i>/<i>r</i>² = <i>mv</i>²/<i>r</i>, so <i>v</i> = √(<i>GM</i>/<i>r</i>).</p><p>The satellite travels one circumference each period, so <i>T</i> = 2π<i>r</i>/<i>v</i> = 2π√(<i>r</i>³/(<i>GM</i>)).</p>"
+    "model": "<p><i>GMm</i>/<i>r</i>² = <i>mv</i>²/<i>r</i>, so <i>v</i> = √(<i>GM</i>/<i>r</i>).</p><p>The satellite travels one circumference each period, so <i>T</i> = 2π<i>r</i>/<i>v</i> = 2π√(<i>r</i>³/(<i>GM</i>)).</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "ball",
+      "name": "<i>m</i>",
+      "w": 32,
+      "alt": "Free-body diagram of the satellite: one force, gravity GMm over r squared, pointing toward the planet’s center. The acceleration, v squared over r, points the same way.",
+      "caption": "Gravity, toward the planet’s center, is the only force, so it alone supplies the centripetal acceleration: <i>GMm</i>/<i>r</i><sup>2</sup> = <i>mv</i><sup>2</sup>/<i>r</i>.",
+      "note": "The planet’s center is to the left.",
+      "accel": {
+       "dir": 180,
+       "label": "<i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>"
+      },
+      "forces": [
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>GMm</i>/<i>r</i><sup>2</sup>",
+        "dir": 180,
+        "size": 1
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(c)",
@@ -544,7 +1343,106 @@
       "criterion": "Period is 8 times as long, because <i>T</i> ∝ <i>r</i><sup>3/2</sup>, or because the path is 4 times as long and the speed is half"
      }
     ],
-    "model": "<p><i>v</i> ∝ 1/√<i>r</i>, so the speed is half. <i>T</i> ∝ <i>r</i><sup>3/2</sup>, so the period is 4<sup>3/2</sup> = 8 times as long. These agree: the circumference is 4 times as long and the satellite covers it at half the speed, so one orbit takes 8 times as long.</p>"
+    "model": "<p><i>v</i> ∝ 1/√<i>r</i>, so the speed is half. <i>T</i> ∝ <i>r</i><sup>3/2</sup>, so the period is 4<sup>3/2</sup> = 8 times as long. These agree: the circumference is 4 times as long and the satellite covers it at half the speed, so one orbit takes 8 times as long.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "A planet with two circular orbits, radius r and radius 4r, with a line from the planet’s center to each satellite marking the radius. The satellite on the inner orbit has a velocity arrow labelled v, along the orbit; the satellite on the outer orbit has a velocity arrow half as long, labelled v over 2.",
+      "caption": "Four times the radius, half the speed. The path is 4 times as long and is covered at half the speed, so one orbit takes 8 times as long.",
+      "items": [
+       {
+        "k": "circle",
+        "x": 150,
+        "y": 150,
+        "r": 32
+       },
+       {
+        "k": "circle",
+        "x": 150,
+        "y": 150,
+        "r": 128
+       },
+       {
+        "k": "line",
+        "from": [
+         150,
+         150
+        ],
+        "to": [
+         182,
+         150
+        ],
+        "muted": true
+       },
+       {
+        "k": "line",
+        "from": [
+         150,
+         150
+        ],
+        "to": [
+         254.9,
+         223.4
+        ],
+        "muted": true
+       },
+       {
+        "k": "ball",
+        "x": 150,
+        "y": 150,
+        "r": 12
+       },
+       {
+        "k": "ball",
+        "x": 182,
+        "y": 150,
+        "r": 5
+       },
+       {
+        "k": "ball",
+        "x": 254.9,
+        "y": 223.4,
+        "r": 5
+       },
+       {
+        "k": "text",
+        "x": 172,
+        "y": 141,
+        "text": "<i>r</i>",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 225.7,
+        "y": 188.4,
+        "text": "4<i>r</i>",
+        "size": 12
+       },
+       {
+        "k": "arrow",
+        "from": [
+         182,
+         143
+        ],
+        "dir": 90,
+        "len": 40,
+        "kind": "vel",
+        "label": "<i>v</i>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         263.9,
+         229.7
+        ],
+        "dir": 55,
+        "len": 20,
+        "kind": "vel",
+        "label": "<i>v</i>/2"
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -581,7 +1479,167 @@
       "criterion": "Lists at least one valid assumption, for example that braking starts at the instant the reaction time ends (the brakes do not take time to build up), or that the cyclist and bike move together as one object. Stating that the speed stays exactly <i>v</i><sub>0</sub> during the reaction time and that the braking acceleration stays constant also counts, because the equations need them."
      }
     ],
-    "model": "<p>Reaction stage, constant velocity: <i>d</i><sub>1</sub> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub>. Braking stage, constant acceleration: <i>v</i>² = <i>v</i><sub>0</sub>² − 2<i>a</i><i>d</i><sub>2</sub>. The bike stops, so <i>v</i> = 0 and <i>d</i><sub>2</sub> = <i>v</i><sub>0</sub>²/(2<i>a</i>). Total: <i>D</i> = <i>d</i><sub>1</sub> + <i>d</i><sub>2</sub> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub> + <i>v</i><sub>0</sub>²/(2<i>a</i>). Assumptions: the speed stays exactly <i>v</i><sub>0</sub> during the reaction time; braking starts at the instant the reaction time ends, and the braking acceleration is constant from that instant (it does not build up gradually); the path is straight; the cyclist and bike move together as one object.</p>"
+    "model": "<p>Reaction stage, constant velocity: <i>d</i><sub>1</sub> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub>. Braking stage, constant acceleration: <i>v</i>² = <i>v</i><sub>0</sub>² − 2<i>a</i><i>d</i><sub>2</sub>. The bike stops, so <i>v</i> = 0 and <i>d</i><sub>2</sub> = <i>v</i><sub>0</sub>²/(2<i>a</i>). Total: <i>D</i> = <i>d</i><sub>1</sub> + <i>d</i><sub>2</sub> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub> + <i>v</i><sub>0</sub>²/(2<i>a</i>). Assumptions: the speed stays exactly <i>v</i><sub>0</sub> during the reaction time; braking starts at the instant the reaction time ends, and the braking acceleration is constant from that instant (it does not build up gradually); the path is straight; the cyclist and bike move together as one object.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "The bike on a straight level path, moving east to the right with velocity v0, and a branch farther ahead. Below, dots mark the bike’s position at equal time intervals: three equally spaced dots during the reaction time, then gaps that shrink steadily to the stop. During braking the acceleration points west, opposite to the velocity. Dimension lines mark d1 = v0 t_r for the reaction stage, d2 = v0 squared over 2a for the braking stage, and the total D.",
+      "caption": "Dots at equal time intervals (spaced with the values of part (b)). Equal gaps while she reacts: constant velocity. Shrinking gaps while she brakes: <i>a</i> points opposite to <i>v</i>.",
+      "items": [
+       {
+        "k": "ground",
+        "x1": 0,
+        "x2": 336,
+        "y": 60
+       },
+       {
+        "k": "cart",
+        "id": "bike",
+        "x": 24,
+        "ground": 60,
+        "w": 44,
+        "h": 20,
+        "label": "bike"
+       },
+       {
+        "k": "block",
+        "x": 318,
+        "ground": 60,
+        "w": 30,
+        "h": 7
+       },
+       {
+        "k": "text",
+        "x": 318,
+        "y": 42,
+        "text": "branch",
+        "size": 11,
+        "muted": true
+       },
+       {
+        "k": "arrow",
+        "from": [
+         50,
+         36
+        ],
+        "dir": 0,
+        "len": 36,
+        "kind": "vel",
+        "label": "<i>v</i><sub>0</sub>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         239,
+         24
+        ],
+        "dir": 180,
+        "len": 34,
+        "kind": "acc",
+        "label": "<i>a</i> (braking)"
+       },
+       {
+        "k": "dots",
+        "pts": [
+         [
+          24,
+          86
+         ],
+         [
+          68,
+          86
+         ],
+         [
+          112,
+          86
+         ],
+         [
+          153.3,
+          86
+         ],
+         [
+          189,
+          86
+         ],
+         [
+          219.3,
+          86
+         ],
+         [
+          244,
+          86
+         ],
+         [
+          263.3,
+          86
+         ],
+         [
+          277,
+          86
+         ],
+         [
+          285.3,
+          86
+         ],
+         [
+          288,
+          86
+         ]
+        ],
+        "r": 3,
+        "labels": [
+         "<i>t</i> = 0",
+         "",
+         "brakes",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "stop"
+        ]
+       },
+       {
+        "k": "measure",
+        "from": [
+         24,
+         116
+        ],
+        "to": [
+         112,
+         116
+        ],
+        "label": "<i>d</i><sub>1</sub> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub>"
+       },
+       {
+        "k": "measure",
+        "from": [
+         112,
+         116
+        ],
+        "to": [
+         288,
+         116
+        ],
+        "label": "<i>d</i><sub>2</sub> = <i>v</i><sub>0</sub><sup>2</sup>/(2<i>a</i>)"
+       },
+       {
+        "k": "measure",
+        "from": [
+         24,
+         150
+        ],
+        "to": [
+         288,
+         150
+        ],
+        "label": "<i>D</i> = <i>d</i><sub>1</sub> + <i>d</i><sub>2</sub>"
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(b)",
@@ -598,7 +1656,151 @@
       "criterion": "Braking distance: (8.0 m/s)²/(2 × 4.0 m/s²) = 8.0 m, so the total distance is 12 m."
      }
     ],
-    "model": "<p><i>d</i><sub>1</sub> = (8.0 m/s)(0.50 s) = 4.0 m. <i>d</i><sub>2</sub> = (8.0 m/s)²/(2 × 4.0 m/s²) = (64 m²/s²)/(8.0 m/s²) = 8.0 m. <i>D</i> = 4.0 m + 8.0 m = 12 m.</p>"
+    "model": "<p><i>d</i><sub>1</sub> = (8.0 m/s)(0.50 s) = 4.0 m. <i>d</i><sub>2</sub> = (8.0 m/s)²/(2 × 4.0 m/s²) = (64 m²/s²)/(8.0 m/s²) = 8.0 m. <i>D</i> = 4.0 m + 8.0 m = 12 m.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "The bike at three moments on the path: at t = 0 moving at 8.0 m/s; at t = 0.50 s, 4.0 m farther, still at 8.0 m/s, when braking starts; and at t = 2.5 s, stopped 8.0 m after that, 12 m from where she saw the branch.",
+      "caption": "Reaction distance 4.0 m at a steady 8.0 m/s, then 8.0 m of braking: 12 m in all.",
+      "items": [
+       {
+        "k": "ground",
+        "x1": 0,
+        "x2": 350,
+        "y": 80
+       },
+       {
+        "k": "cart",
+        "x": 24,
+        "ground": 80,
+        "w": 40,
+        "h": 18,
+        "label": "bike"
+       },
+       {
+        "k": "cart",
+        "x": 112,
+        "ground": 80,
+        "w": 40,
+        "h": 18,
+        "label": "bike"
+       },
+       {
+        "k": "cart",
+        "x": 288,
+        "ground": 80,
+        "w": 40,
+        "h": 18,
+        "label": "bike"
+       },
+       {
+        "k": "block",
+        "x": 330,
+        "ground": 80,
+        "w": 24,
+        "h": 7
+       },
+       {
+        "k": "text",
+        "x": 332,
+        "y": 62,
+        "text": "branch",
+        "size": 11,
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 24,
+        "y": 12,
+        "text": "<i>t</i> = 0",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 112,
+        "y": 12,
+        "text": "<i>t</i> = 0.50 s",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 288,
+        "y": 12,
+        "text": "<i>t</i> = 2.5 s",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "arrow",
+        "from": [
+         12,
+         36
+        ],
+        "dir": 0,
+        "len": 24,
+        "kind": "vel",
+        "label": "8.0 m/s"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         100,
+         36
+        ],
+        "dir": 0,
+        "len": 24,
+        "kind": "vel",
+        "label": "8.0 m/s"
+       },
+       {
+        "k": "text",
+        "x": 288,
+        "y": 36,
+        "text": "<i>v</i> = 0",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "measure",
+        "from": [
+         24,
+         104
+        ],
+        "to": [
+         112,
+         104
+        ],
+        "label": "4.0 m"
+       },
+       {
+        "k": "measure",
+        "from": [
+         112,
+         104
+        ],
+        "to": [
+         288,
+         104
+        ],
+        "label": "8.0 m"
+       },
+       {
+        "k": "measure",
+        "from": [
+         24,
+         134
+        ],
+        "to": [
+         288,
+         134
+        ],
+        "label": "12 m"
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(c)",
@@ -678,6 +1880,157 @@
       "svg": "<svg class=\"fig\" viewBox=\"0 0 260 170\" width=\"260\" height=\"170\" role=\"img\" aria-label=\"Acceleration against time: zero from 0 to 0.50 s, then a horizontal line at +4.0 m/s² from 0.50 s to 2.5 s.\"><line x1=\"71.11111111111111\" x2=\"71.11111111111111\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"102.22222222222223\" x2=\"102.22222222222223\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"133.33333333333331\" x2=\"133.33333333333331\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"164.44444444444446\" x2=\"164.44444444444446\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"195.55555555555554\" x2=\"195.55555555555554\" y1=\"22\" y2=\"146\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"108.80000000000001\" y2=\"108.80000000000001\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"84\" y2=\"84\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"59.2\" y2=\"59.2\" class=\"s-line\"/><line x1=\"40\" x2=\"208\" y1=\"34.39999999999999\" y2=\"34.39999999999999\" class=\"s-line\"/><line x1=\"40.0\" y1=\"146.0\" x2=\"40.0\" y2=\"20.0\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"40.0,12.0 36.0,20.0 44.0,20.0\" class=\"f-ink\"/><line x1=\"40.0\" y1=\"133.6\" x2=\"208.0\" y2=\"133.6\" class=\"s-ink\" stroke-width=\"1.5\"/><polygon points=\"216.0,133.6 208.0,129.6 208.0,137.6\" class=\"f-ink\"/><text x=\"47\" y=\"13\">a (m/s/s)</text><text x=\"220\" y=\"137.6\">t (s)</text><line x1=\"71.11111111111111\" x2=\"71.11111111111111\" y1=\"130.6\" y2=\"136.6\" class=\"s-ink\"/><text x=\"71.11111111111111\" y=\"148.6\" text-anchor=\"middle\" class=\"t-sm\">0.5</text><line x1=\"102.22222222222223\" x2=\"102.22222222222223\" y1=\"130.6\" y2=\"136.6\" class=\"s-ink\"/><text x=\"102.22222222222223\" y=\"148.6\" text-anchor=\"middle\" class=\"t-sm\">1</text><line x1=\"133.33333333333331\" x2=\"133.33333333333331\" y1=\"130.6\" y2=\"136.6\" class=\"s-ink\"/><text x=\"133.33333333333331\" y=\"148.6\" text-anchor=\"middle\" class=\"t-sm\">1.5</text><line x1=\"164.44444444444446\" x2=\"164.44444444444446\" y1=\"130.6\" y2=\"136.6\" class=\"s-ink\"/><text x=\"164.44444444444446\" y=\"148.6\" text-anchor=\"middle\" class=\"t-sm\">2</text><line x1=\"195.55555555555554\" x2=\"195.55555555555554\" y1=\"130.6\" y2=\"136.6\" class=\"s-ink\"/><text x=\"195.55555555555554\" y=\"148.6\" text-anchor=\"middle\" class=\"t-sm\">2.5</text><line x1=\"37\" x2=\"43\" y1=\"108.80000000000001\" y2=\"108.80000000000001\" class=\"s-ink\"/><text x=\"34\" y=\"112.80000000000001\" text-anchor=\"end\" class=\"t-sm\">1</text><line x1=\"37\" x2=\"43\" y1=\"84\" y2=\"84\" class=\"s-ink\"/><text x=\"34\" y=\"88\" text-anchor=\"end\" class=\"t-sm\">2</text><line x1=\"37\" x2=\"43\" y1=\"59.2\" y2=\"59.2\" class=\"s-ink\"/><text x=\"34\" y=\"63.2\" text-anchor=\"end\" class=\"t-sm\">3</text><line x1=\"37\" x2=\"43\" y1=\"34.39999999999999\" y2=\"34.39999999999999\" class=\"s-ink\"/><text x=\"34\" y=\"38.39999999999999\" text-anchor=\"end\" class=\"t-sm\">4</text><polyline fill=\"none\" class=\"s-acc\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" points=\"40.0,133.6 71.1,133.6\"/><polyline fill=\"none\" class=\"s-acc\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" points=\"71.1,34.4 195.6,34.4\"/></svg>",
       "alt": "Acceleration against time: zero from 0 to 0.50 s, then a horizontal line at +4.0 m/s² from 0.50 s to 2.5 s.",
       "caption": "Acceleration"
+     },
+     {
+      "type": "scene",
+      "alt": "The path with a position axis whose positive direction points west, to the left. The bike starts at x = 0 and rides east, to the right, with velocity −8.0 m/s. Braking starts at x = −4.0 m and the bike stops at x = −12 m. While she brakes the acceleration arrow points west and is labelled +4.0 m/s squared.",
+      "caption": "West is positive. She rides east, so her velocity and her positions are negative. While she brakes, <i>a</i> points west, so it is positive.",
+      "items": [
+       {
+        "k": "ground",
+        "x1": 0,
+        "x2": 336,
+        "y": 80
+       },
+       {
+        "k": "cart",
+        "x": 24,
+        "ground": 80,
+        "w": 40,
+        "h": 18,
+        "label": "bike"
+       },
+       {
+        "k": "cart",
+        "x": 288,
+        "ground": 80,
+        "w": 40,
+        "h": 18,
+        "label": "bike"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         10,
+         36
+        ],
+        "dir": 0,
+        "len": 32,
+        "kind": "vel",
+        "label": "<i>v</i> = −8.0 m/s"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         239,
+         12
+        ],
+        "dir": 180,
+        "len": 34,
+        "kind": "acc",
+        "label": "<i>a</i> = +4.0 m/s<sup>2</sup>"
+       },
+       {
+        "k": "line",
+        "from": [
+         24,
+         104
+        ],
+        "to": [
+         296,
+         104
+        ],
+        "muted": true
+       },
+       {
+        "k": "line",
+        "from": [
+         24,
+         100
+        ],
+        "to": [
+         24,
+         108
+        ]
+       },
+       {
+        "k": "line",
+        "from": [
+         112,
+         100
+        ],
+        "to": [
+         112,
+         108
+        ]
+       },
+       {
+        "k": "line",
+        "from": [
+         288,
+         100
+        ],
+        "to": [
+         288,
+         108
+        ]
+       },
+       {
+        "k": "text",
+        "x": 24,
+        "y": 120,
+        "text": "<i>x</i> = 0",
+        "anchor": "middle",
+        "size": 11
+       },
+       {
+        "k": "text",
+        "x": 112,
+        "y": 120,
+        "text": "−4.0 m",
+        "anchor": "middle",
+        "size": 11
+       },
+       {
+        "k": "text",
+        "x": 288,
+        "y": 120,
+        "text": "−12 m",
+        "anchor": "middle",
+        "size": 11
+       },
+       {
+        "k": "text",
+        "x": 112,
+        "y": 134,
+        "text": "brakes",
+        "anchor": "middle",
+        "size": 11,
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 288,
+        "y": 134,
+        "text": "stops",
+        "anchor": "middle",
+        "size": 11,
+        "muted": true
+       },
+       {
+        "k": "arrow",
+        "from": [
+         107,
+         156
+        ],
+        "to": [
+         57,
+         156
+        ],
+        "kind": "mute",
+        "label": "+<i>x</i> (west)"
+       }
+      ]
      }
     ]
    },
@@ -696,7 +2049,167 @@
       "criterion": "The time increases to 4.5 s, less than double: the braking time, proportional to <i>v</i><sub>0</sub>, doubles to 4.0 s while the reaction time stays 0.50 s."
      }
     ],
-    "model": "<p>From part (a), <i>D</i> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub> + <i>v</i><sub>0</sub>²/(2<i>a</i>). Doubling <i>v</i><sub>0</sub> doubles the first term, from 4.0 m to 8.0 m, and quadruples the second, from 8.0 m to 32 m, so <i>D</i> = 40 m, more than twice 12 m. The braking time <i>v</i><sub>0</sub>/<i>a</i> doubles from 2.0 s to 4.0 s, but the reaction time does not change, so the total time is 0.50 s + 4.0 s = 4.5 s, less than twice 2.5 s.</p>"
+    "model": "<p>From part (a), <i>D</i> = <i>v</i><sub>0</sub><i>t</i><sub>r</sub> + <i>v</i><sub>0</sub>²/(2<i>a</i>). Doubling <i>v</i><sub>0</sub> doubles the first term, from 4.0 m to 8.0 m, and quadruples the second, from 8.0 m to 32 m, so <i>D</i> = 40 m, more than twice 12 m. The braking time <i>v</i><sub>0</sub>/<i>a</i> doubles from 2.0 s to 4.0 s, but the reaction time does not change, so the total time is 0.50 s + 4.0 s = 4.5 s, less than twice 2.5 s.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "Two rows drawn to the same scale. Top: the bike at 8.0 m/s travels 4.0 m while she reacts and 8.0 m while braking, and stops at 2.5 s. Bottom: the bike at 16 m/s, with a velocity arrow twice as long, travels 8.0 m while she reacts and 32 m while braking, and stops at 4.5 s. In each row an acceleration arrow labelled a (braking) points backward above the braking stretch only, not above the reaction stretch; the two acceleration arrows are the same length.",
+      "caption": "Twice the speed: the reaction distance doubles (4.0 m to 8.0 m) and the braking distance quadruples (8.0 m to 32 m), so she needs 40 m instead of 12 m. The acceleration acts only while she brakes, and it is the same in both rows.",
+      "items": [
+       {
+        "k": "ground",
+        "x1": 0,
+        "x2": 336,
+        "y": 56
+       },
+       {
+        "k": "cart",
+        "x": 26,
+        "ground": 56,
+        "w": 40,
+        "h": 18,
+        "label": "bike"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         48,
+         34
+        ],
+        "dir": 0,
+        "len": 20,
+        "kind": "vel",
+        "label": "8.0 m/s"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         108,
+         20
+        ],
+        "dir": 180,
+        "len": 28,
+        "kind": "acc",
+        "label": "<i>a</i> (braking)"
+       },
+       {
+        "k": "measure",
+        "from": [
+         26,
+         74
+        ],
+        "to": [
+         56,
+         74
+        ],
+        "label": "4.0 m"
+       },
+       {
+        "k": "measure",
+        "from": [
+         56,
+         74
+        ],
+        "to": [
+         116,
+         74
+        ],
+        "label": "8.0 m"
+       },
+       {
+        "k": "text",
+        "x": 124,
+        "y": 74,
+        "text": "stops at 2.5 s",
+        "anchor": "start",
+        "size": 11,
+        "muted": true
+       },
+       {
+        "k": "ground",
+        "x1": 0,
+        "x2": 336,
+        "y": 150
+       },
+       {
+        "k": "cart",
+        "x": 26,
+        "ground": 150,
+        "w": 40,
+        "h": 18,
+        "label": "bike"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         48,
+         128
+        ],
+        "dir": 0,
+        "len": 40,
+        "kind": "vel",
+        "label": "16 m/s"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         220,
+         114
+        ],
+        "dir": 180,
+        "len": 28,
+        "kind": "acc",
+        "label": "<i>a</i> (braking)"
+       },
+       {
+        "k": "line",
+        "from": [
+         326,
+         120
+        ],
+        "to": [
+         326,
+         150
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 320,
+        "y": 136,
+        "text": "stops at 4.5 s",
+        "anchor": "end",
+        "size": 11,
+        "muted": true
+       },
+       {
+        "k": "measure",
+        "from": [
+         26,
+         168
+        ],
+        "to": [
+         86,
+         168
+        ],
+        "label": "8.0 m"
+       },
+       {
+        "k": "measure",
+        "from": [
+         86,
+         168
+        ],
+        "to": [
+         326,
+         168
+        ],
+        "label": "32 m"
+       }
+      ]
+     }
+    ]
    }
   ],
   "style": "class"
@@ -760,6 +2273,107 @@
       "svg": "<svg class=\"fig\" viewBox=\"0 0 180 180\" width=\"180\" height=\"180\" role=\"img\" aria-label=\"Box 2: child alone\"><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"138.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,146.0 94.0,138.0 86.0,138.0\" class=\"f-acc\"/><text x=\"90.0\" y=\"163.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"42.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,34.0 86.0,42.0 94.0,42.0\" class=\"f-acc\"/><text x=\"90.0\" y=\"25.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"72.0\" y2=\"90.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"64.0,90.0 72.0,94.0 72.0,86.0\" class=\"f-acc\"/><text x=\"51.0\" y=\"94.0\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">f<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">s</tspan></text><circle cx=\"90\" cy=\"90\" r=\"5\" class=\"f-ink\"/></svg>",
       "alt": "Box 2: child alone",
       "caption": "Box 2: child alone"
+     },
+     {
+      "type": "scene",
+      "alt": "A parent on the left pulls a sled with a rope that runs from the front of the sled up and to the left, at angle theta above the horizontal, to the parent’s hands. The child sits on the back of the sled. The sled moves to the left and speeds up: the velocity and acceleration arrows point left. Two forces are drawn on the sled: the tension along the rope, up and to the left, and kinetic friction from the snow to the right, shorter than the tension.",
+      "caption": "The rope pulls along itself, up and to the left; kinetic friction from the snow points right, against the motion. (Gravity and the normal force are in the free-body diagrams.)",
+      "items": [
+       {
+        "k": "ground",
+        "x1": 0,
+        "x2": 300,
+        "y": 140
+       },
+       {
+        "k": "rope",
+        "pts": [
+         [
+          188,
+          122
+         ],
+         [
+          135.8,
+          82.9
+         ]
+        ]
+       },
+       {
+        "k": "person",
+        "x": 109.8,
+        "ground": 140,
+        "h": 84,
+        "arms": "right",
+        "reach": 26,
+        "label": "parent"
+       },
+       {
+        "k": "block",
+        "id": "sled",
+        "x": 200,
+        "ground": 140,
+        "w": 100,
+        "h": 18,
+        "label": "sled"
+       },
+       {
+        "k": "block",
+        "x": 224,
+        "ground": 122,
+        "w": 40,
+        "h": 30,
+        "label": "child"
+       },
+       {
+        "k": "angle",
+        "x": 188,
+        "y": 122,
+        "r": 22,
+        "from": 143.13010235415598,
+        "to": 180,
+        "label": "<i>θ</i>"
+       },
+       {
+        "k": "forces",
+        "on": "sled",
+        "accel": "skip",
+        "long": 50,
+        "list": [
+         {
+          "label": "<i>F</i><sub>T</sub>",
+          "dir": 143.13,
+          "size": 100
+         },
+         {
+          "label": "<i>f</i><sub>k</sub>",
+          "dir": 0,
+          "size": 37
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         240,
+         70
+        ],
+        "dir": 180,
+        "len": 36,
+        "kind": "vel",
+        "label": "<i>v</i>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         240,
+         48
+        ],
+        "dir": 180,
+        "len": 36,
+        "kind": "acc",
+        "label": "<i>a</i>"
+       }
+      ]
      }
     ]
    },
@@ -778,7 +2392,48 @@
       "criterion": "Box 2: Σ<i>F</i><sub>x</sub> = <i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i> and Σ<i>F</i><sub>y</sub> = <i>F</i><sub>N2</sub> − <i>m</i><sub>c</sub><i>g</i> = 0."
      }
     ],
-    "model": "<p>Box 1: Σ<i>F</i><sub>x</sub> = <i>F</i><sub>T</sub> cos <i>θ</i> − <i>f</i><sub>k</sub> = (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>a</i>. Σ<i>F</i><sub>y</sub> = <i>F</i><sub>N1</sub> + <i>F</i><sub>T</sub> sin <i>θ</i> − (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> = 0, since there is no vertical acceleration. Box 2: Σ<i>F</i><sub>x</sub> = <i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i>. Σ<i>F</i><sub>y</sub> = <i>F</i><sub>N2</sub> − <i>m</i><sub>c</sub><i>g</i> = 0. The horizontal part of the tension is positive because it pulls to the left, and the friction on the sled is negative because it points to the right.</p>"
+    "model": "<p>Box 1: Σ<i>F</i><sub>x</sub> = <i>F</i><sub>T</sub> cos <i>θ</i> − <i>f</i><sub>k</sub> = (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>a</i>. Σ<i>F</i><sub>y</sub> = <i>F</i><sub>N1</sub> + <i>F</i><sub>T</sub> sin <i>θ</i> − (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> = 0, since there is no vertical acceleration. Box 2: Σ<i>F</i><sub>x</sub> = <i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i>. Σ<i>F</i><sub>y</sub> = <i>F</i><sub>N2</sub> − <i>m</i><sub>c</sub><i>g</i> = 0. The horizontal part of the tension is positive because it pulls to the left, and the friction on the sled is negative because it points to the right. In the free-body diagram below, the dashed arrows are <i>F</i><sub>T</sub> cos <i>θ</i> and <i>F</i><sub>T</sub> sin <i>θ</i>.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "child + sled",
+      "w": 96,
+      "h": 40,
+      "surface": true,
+      "alt": "Free-body diagram of the child and sled together: gravity down; the normal force from the snow up, shorter than gravity; the tension up and to the left at angle theta, with dashed parts F_T cos theta to the left and F_T sin theta up; kinetic friction to the right, shorter than the left part of the tension. The acceleration points left.",
+      "caption": "Left is +<i>x</i>, up is +<i>y</i>. <i>F</i><sub>N1</sub> is shorter than <i>F</i><sub>g</sub> because <i>F</i><sub>T</sub> sin <i>θ</i> holds up part of the weight.",
+      "accel": {
+       "dir": 180
+      },
+      "forces": [
+       {
+        "label": "<i>F</i><sub>T</sub>",
+        "dir": 143.13,
+        "size": 0.5,
+        "parts": [
+         "<i>F</i><sub>T</sub> cos <i>θ</i>",
+         "<i>F</i><sub>T</sub> sin <i>θ</i>"
+        ]
+       },
+       {
+        "label": "<i>f</i><sub>k</sub>",
+        "dir": 0,
+        "size": 0.21
+       },
+       {
+        "label": "<i>F</i><sub>N1</sub>",
+        "dir": 90,
+        "size": 0.7
+       },
+       {
+        "label": "<i>F</i><sub>g</sub>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(c)",
@@ -816,7 +2471,75 @@
       "criterion": "<i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i> = (38 kg)(1.0 m/s²) = 38 N."
      }
     ],
-    "model": "<p>The total mass is 43 kg, so (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> = 430 N. <i>F</i><sub>T</sub> sin <i>θ</i> = 60 N, so <i>F</i><sub>N1</sub> = 370 N and <i>f</i><sub>k</sub> = (0.10)(370 N) = 37 N. <i>F</i><sub>T</sub> cos <i>θ</i> = 80 N, so the net force is 80 N − 37 N = 43 N and <i>a</i> = (43 N)/(43 kg) = 1.0 m/s². Starting from rest, <i>v</i> = <i>a</i><i>t</i> = (1.0 m/s²)(4.0 s) = 4.0 m/s. For the child alone, <i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i> = (38 kg)(1.0 m/s²) = 38 N, directed to the left.</p>"
+    "model": "<p>The total mass is 43 kg, so (<i>m</i><sub>c</sub> + <i>m</i><sub>s</sub>)<i>g</i> = 430 N. <i>F</i><sub>T</sub> sin <i>θ</i> = 60 N, so <i>F</i><sub>N1</sub> = 370 N and <i>f</i><sub>k</sub> = (0.10)(370 N) = 37 N. <i>F</i><sub>T</sub> cos <i>θ</i> = 80 N, so the net force is 80 N − 37 N = 43 N and <i>a</i> = (43 N)/(43 kg) = 1.0 m/s². Starting from rest, <i>v</i> = <i>a</i><i>t</i> = (1.0 m/s²)(4.0 s) = 4.0 m/s. For the child alone, <i>f</i><sub>s</sub> = <i>m</i><sub>c</sub><i>a</i> = (38 kg)(1.0 m/s²) = 38 N, directed to the left.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "child + sled",
+      "w": 96,
+      "h": 40,
+      "surface": true,
+      "long": 120,
+      "alt": "Free-body diagram of the child and sled with values: gravity 430 N down, the normal force from the snow 370 N up, the tension 100 N up and to the left, and kinetic friction 37 N to the right. The acceleration, 1.0 m/s squared, points left.",
+      "caption": "Child and sled: the net force is 80 N − 37 N = 43 N to the left, so <i>a</i> = 1.0 m/s<sup>2</sup>.",
+      "accel": {
+       "dir": 180
+      },
+      "forces": [
+       {
+        "label": "<i>F</i><sub>T</sub> = 100 N",
+        "dir": 143.13,
+        "size": 100
+       },
+       {
+        "label": "<i>f</i><sub>k</sub> = 37 N",
+        "dir": 0,
+        "size": 37
+       },
+       {
+        "label": "<i>F</i><sub>N1</sub> = 370 N",
+        "dir": 90,
+        "size": 370
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 430 N",
+        "dir": 270,
+        "size": 430
+       }
+      ]
+     },
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "child",
+      "w": 50,
+      "h": 34,
+      "long": 106,
+      "alt": "Free-body diagram of the child alone: gravity 380 N down and the normal force from the sled 380 N up, the same length, and static friction from the sled 38 N to the left. The acceleration, 1.0 m/s squared, points left.",
+      "caption": "The child: static friction from the sled, 38 N to the left, is the only horizontal force, and 38 N = (38 kg)(1.0 m/s<sup>2</sup>).",
+      "accel": {
+       "dir": 180
+      },
+      "forces": [
+       {
+        "label": "<i>f</i><sub>s</sub> = 38 N",
+        "dir": 180,
+        "size": 38
+       },
+       {
+        "label": "<i>F</i><sub>N2</sub> = 380 N",
+        "dir": 90,
+        "size": 380
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 380 N",
+        "dir": 270,
+        "size": 380
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(e)",
@@ -904,6 +2627,151 @@
       "svg": "<svg class=\"fig\" viewBox=\"0 0 210 210\" width=\"210\" height=\"210\" role=\"img\" aria-label=\"Model free-body diagram for crate 2 (mass m), drawn to the same scale as crate 1: Fg points straight down and FN points straight up, equal, 1 unit each (half as long as on crate 1). T2 (tension from the stagehand’s rope) points right, 1.8 units long, the longest arrow. Two arrows point left: T1 (tension from the rope between the crates), 1.2 units long, the same length as T1 on crate 1, and fk (kinetic friction from the floor), 0.5 unit long, half of crate 1’s friction; fk is drawn just below T1 so both can be seen.\"><line x1=\"105.0\" y1=\"105.0\" x2=\"105.0\" y2=\"137.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"105.0,145.0 101.0,137.0 109.0,137.0\" class=\"f-acc\"/><text x=\"105.0\" y=\"162.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><line x1=\"105.0\" y1=\"105.0\" x2=\"105.0\" y2=\"73.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"105.0,65.0 109.0,73.0 101.0,73.0\" class=\"f-acc\"/><text x=\"105.0\" y=\"56.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">N</tspan></text><line x1=\"105.0\" y1=\"105.0\" x2=\"169.0\" y2=\"105.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"177.0,105.0 169.0,109.0 169.0,101.0\" class=\"f-acc\"/><text x=\"188.0\" y=\"109.0\" text-anchor=\"start\" font-style=\"italic\" font-size=\"13\">T<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">2</tspan></text><line x1=\"105.0\" y1=\"105.0\" x2=\"65.0\" y2=\"105.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"57.0,105.0 65.0,101.0 65.0,109.0\" class=\"f-acc\"/><text x=\"46.0\" y=\"109.0\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">T<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">1</tspan></text><g transform=\"translate(0,14)\"><line x1=\"105.0\" y1=\"105.0\" x2=\"89.0\" y2=\"105.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"81.0,105.0 89.0,101.0 89.0,109.0\" class=\"f-acc\"/><text x=\"70.0\" y=\"109.0\" text-anchor=\"end\" font-style=\"italic\" font-size=\"13\">f<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">k</tspan></text></g><circle cx=\"105\" cy=\"105\" r=\"5\" class=\"f-ink\"/></svg>",
       "alt": "Model free-body diagram for crate 2 (mass m), drawn to the same scale as crate 1: Fg points straight down and FN points straight up, equal, 1 unit each (half as long as on crate 1). T2 (tension from the stagehand’s rope) points right, 1.8 units long, the longest arrow. Two arrows point left: T1 (tension from the rope between the crates), 1.2 units long, the same length as T1 on crate 1, and fk (kinetic friction from the floor), 0.5 unit long, half of crate 1’s friction; fk is drawn just below T1 so both can be seen.",
       "caption": "Crate 2"
+     },
+     {
+      "type": "scene",
+      "alt": "Crate 1 (2m), a rope, crate 2 (m), a second rope, and the stagehand, from left to right on a level floor, with the forces on each crate drawn to one scale. Crate 1: gravity down and the normal force up, equal; T1 to the right along the rope; kinetic friction to the left, a little shorter than T1. Crate 2: gravity down and the normal force up, equal and half as long as on crate 1; T2 to the right along the rope to the stagehand, the longest horizontal arrow; T1 to the left, the same length as T1 on crate 1; and kinetic friction to the left, half as long as on crate 1. Both crates accelerate to the right.",
+      "caption": "One scale for both crates, drawn for <i>μ</i><sub>k</sub> = 0.5 and <i>a</i> = 0.1<i>g</i>. The rope between the crates pulls crate 1 forward and crate 2 backward with the same <i>T</i><sub>1</sub>.",
+      "items": [
+       {
+        "k": "ground",
+        "x1": 0,
+        "x2": 366,
+        "y": 140
+       },
+       {
+        "k": "rope",
+        "pts": [
+         [
+          98,
+          111
+         ],
+         [
+          192,
+          111
+         ]
+        ]
+       },
+       {
+        "k": "rope",
+        "pts": [
+         [
+          252,
+          111
+         ],
+         [
+          340,
+          111
+         ]
+        ]
+       },
+       {
+        "k": "block",
+        "id": "c1",
+        "x": 60,
+        "ground": 140,
+        "w": 76,
+        "h": 58,
+        "label": "crate 1"
+       },
+       {
+        "k": "block",
+        "id": "c2",
+        "x": 222,
+        "ground": 140,
+        "w": 60,
+        "h": 40,
+        "label": "crate 2"
+       },
+       {
+        "k": "person",
+        "x": 340,
+        "ground": 140,
+        "h": 64,
+        "label": "stagehand"
+       },
+       {
+        "k": "forces",
+        "on": "c1",
+        "accel": {
+         "dir": 0
+        },
+        "long": 50,
+        "list": [
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 270,
+          "size": 2
+         },
+         {
+          "label": "<i>F</i><sub>N</sub>",
+          "dir": 90,
+          "size": 2
+         },
+         {
+          "label": "<i>T</i><sub>1</sub>",
+          "dir": 0,
+          "size": 1.2,
+          "shift": 0
+         },
+         {
+          "label": "<i>f</i><sub>k</sub>",
+          "dir": 180,
+          "size": 1,
+          "shift": -14
+         }
+        ]
+       },
+       {
+        "k": "forces",
+        "on": "c2",
+        "accel": {
+         "dir": 0
+        },
+        "long": 45,
+        "list": [
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 270,
+          "size": 1
+         },
+         {
+          "label": "<i>F</i><sub>N</sub>",
+          "dir": 90,
+          "size": 1
+         },
+         {
+          "label": "<i>T</i><sub>2</sub>",
+          "dir": 0,
+          "size": 1.8,
+          "shift": -9
+         },
+         {
+          "label": "<i>T</i><sub>1</sub>",
+          "dir": 180,
+          "size": 1.2,
+          "shift": 9
+         },
+         {
+          "label": "<i>f</i><sub>k</sub>",
+          "dir": 180,
+          "size": 0.5,
+          "shift": -4
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         150,
+         30
+        ],
+        "dir": 0,
+        "len": 36,
+        "kind": "acc",
+        "label": "<i>a</i>"
+       }
+      ]
      }
     ]
    },
@@ -922,7 +2790,44 @@
       "criterion": "Solves correctly: <i>a</i> = (<i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i>)/(3<i>m</i>), which is the same as <i>a</i> = <i>T</i><sub>2</sub>/(3<i>m</i>) − <i>μ</i><sub>k</sub><i>g</i>."
      }
     ],
-    "model": "<p>System: crate 1, crate 2 and the rope between them. Vertically, neither crate accelerates, so the normal forces equal the weights: <i>F</i><sub>N</sub> = 2<i>m</i><i>g</i> on crate 1 and <i>m</i><i>g</i> on crate 2. The friction forces are therefore 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> and <i>μ</i><sub>k</sub><i>m</i><i>g</i>, both to the left. Taking right as positive, the external horizontal forces on the system are <i>T</i><sub>2</sub> and the two friction forces:</p><p>Σ<i>F</i><sub>x</sub> = <i>T</i><sub>2</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> − <i>μ</i><sub>k</sub><i>m</i><i>g</i> = (3<i>m</i>)<i>a</i></p><p><i>a</i> = (<i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i>)/(3<i>m</i>) = <i>T</i><sub>2</sub>/(3<i>m</i>) − <i>μ</i><sub>k</sub><i>g</i>.</p><p>Check with single crates: crate 1 gives <i>T</i><sub>1</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> = 2<i>m</i><i>a</i> and crate 2 gives <i>T</i><sub>2</sub> − <i>T</i><sub>1</sub> − <i>μ</i><sub>k</sub><i>m</i><i>g</i> = <i>m</i><i>a</i>. Adding them cancels <i>T</i><sub>1</sub> and gives the same result.</p>"
+    "model": "<p>System: crate 1, crate 2 and the rope between them. Vertically, neither crate accelerates, so the normal forces equal the weights: <i>F</i><sub>N</sub> = 2<i>m</i><i>g</i> on crate 1 and <i>m</i><i>g</i> on crate 2. The friction forces are therefore 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> and <i>μ</i><sub>k</sub><i>m</i><i>g</i>, both to the left. Taking right as positive, the external horizontal forces on the system are <i>T</i><sub>2</sub> and the two friction forces:</p><p>Σ<i>F</i><sub>x</sub> = <i>T</i><sub>2</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> − <i>μ</i><sub>k</sub><i>m</i><i>g</i> = (3<i>m</i>)<i>a</i></p><p><i>a</i> = (<i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i>)/(3<i>m</i>) = <i>T</i><sub>2</sub>/(3<i>m</i>) − <i>μ</i><sub>k</sub><i>g</i>.</p><p>Check with single crates: crate 1 gives <i>T</i><sub>1</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> = 2<i>m</i><i>a</i> and crate 2 gives <i>T</i><sub>2</sub> − <i>T</i><sub>1</sub> − <i>μ</i><sub>k</sub><i>m</i><i>g</i> = <i>m</i><i>a</i>. Adding them cancels <i>T</i><sub>1</sub> and gives the same result.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "crates 1 + 2",
+      "w": 96,
+      "h": 40,
+      "surface": true,
+      "alt": "Free-body diagram of crates 1 and 2 together as one object: gravity 3mg down and the normal force 3mg up, equal; T2 to the right; kinetic friction from the floor, 3 mu_k m g in all, to the left, shorter than T2. T1 does not appear. The acceleration points right.",
+      "caption": "Both crates as one object: only external forces. <i>T</i><sub>1</sub> does not appear, and the friction is 2<i>μ</i><sub>k</sub><i>mg</i> + <i>μ</i><sub>k</sub><i>mg</i> from the floor under the two crates.",
+      "accel": {
+       "dir": 0
+      },
+      "forces": [
+       {
+        "label": "<i>T</i><sub>2</sub>",
+        "dir": 0,
+        "size": 1.8
+       },
+       {
+        "label": "<i>f</i><sub>k</sub> = 3<i>μ</i><sub>k</sub><i>mg</i>",
+        "dir": 180,
+        "size": 1.5
+       },
+       {
+        "label": "<i>F</i><sub>N</sub> = 3<i>mg</i>",
+        "dir": 90,
+        "size": 3
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 3<i>mg</i>",
+        "dir": 270,
+        "size": 3
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(c)",
@@ -959,7 +2864,135 @@
       "criterion": "States that only external forces appear in Newton’s second law for the system, so the net force is <i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i> (<i>T</i><sub>2</sub> minus the two friction forces), not <i>T</i><sub>1</sub> + <i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i>. Showing that adding the two single-crate equations cancels <i>T</i><sub>1</sub> also earns this point."
      }
     ],
-    "model": "<p>The rope between the crates does pull crate 1 forward with a force <i>T</i><sub>1</sub>, but it also pulls crate 2 backward with a force of the same size, because a light rope has the same tension at both ends. When both crates are in the system, both of these pulls act inside the system: they are internal forces and add to zero. Only external forces change the motion of a system, so Σ<i>F</i><sub>x</sub> = <i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i> = (3<i>m</i>)<i>a</i>. Adding the separate equations for the two crates shows the same thing: +<i>T</i><sub>1</sub> on crate 1 and −<i>T</i><sub>1</sub> on crate 2 cancel. Counting <i>T</i><sub>1</sub> once, as the student does, would give <i>a</i> = (<i>T</i><sub>1</sub> + <i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i>)/(3<i>m</i>), which is too large.</p>"
+    "model": "<p>The rope between the crates does pull crate 1 forward with a force <i>T</i><sub>1</sub>, but it also pulls crate 2 backward with a force of the same size, because a light rope has the same tension at both ends. When both crates are in the system, both of these pulls act inside the system: they are internal forces and add to zero. Only external forces change the motion of a system, so Σ<i>F</i><sub>x</sub> = <i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i> = (3<i>m</i>)<i>a</i>. Adding the separate equations for the two crates shows the same thing: +<i>T</i><sub>1</sub> on crate 1 and −<i>T</i><sub>1</sub> on crate 2 cancel. Counting <i>T</i><sub>1</sub> once, as the student does, would give <i>a</i> = (<i>T</i><sub>1</sub> + <i>T</i><sub>2</sub> − 3<i>μ</i><sub>k</sub><i>m</i><i>g</i>)/(3<i>m</i>), which is too large. In the sketch below, both pulls of the rope between the crates lie inside the system’s outline.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "The two crates joined by the rope, with an outline drawn around both crates and the rope between them, labelled system. Only the horizontal forces are drawn. Inside the outline, the rope pulls crate 1 to the right with T1 and crate 2 to the left with an equal T1. The external horizontal forces are T2 to the right on crate 2, from the rope that leaves the outline toward the stagehand, and kinetic friction to the left on each crate.",
+      "caption": "Only the horizontal forces are drawn. The two <i>T</i><sub>1</sub> arrows are equal and opposite and both act inside the system, so they add to zero; <i>T</i><sub>2</sub> and friction come from outside.",
+      "items": [
+       {
+        "k": "ground",
+        "x1": 0,
+        "x2": 366,
+        "y": 140
+       },
+       {
+        "k": "rect",
+        "x": 10,
+        "y": 66,
+        "w": 262,
+        "h": 74,
+        "fill": "none"
+       },
+       {
+        "k": "text",
+        "x": 14,
+        "y": 56,
+        "text": "system: crates 1 + 2 and the rope between them",
+        "anchor": "start",
+        "size": 11,
+        "muted": true
+       },
+       {
+        "k": "rope",
+        "pts": [
+         [
+          98,
+          111
+         ],
+         [
+          192,
+          111
+         ]
+        ]
+       },
+       {
+        "k": "rope",
+        "pts": [
+         [
+          252,
+          111
+         ],
+         [
+          340,
+          111
+         ]
+        ]
+       },
+       {
+        "k": "block",
+        "id": "c1",
+        "x": 60,
+        "ground": 140,
+        "w": 76,
+        "h": 58,
+        "label": "crate 1"
+       },
+       {
+        "k": "block",
+        "id": "c2",
+        "x": 222,
+        "ground": 140,
+        "w": 60,
+        "h": 40,
+        "label": "crate 2"
+       },
+       {
+        "k": "person",
+        "x": 340,
+        "ground": 140,
+        "h": 64
+       },
+       {
+        "k": "forces",
+        "on": "c1",
+        "accel": "skip",
+        "long": 30,
+        "list": [
+         {
+          "label": "<i>T</i><sub>1</sub>",
+          "dir": 0,
+          "size": 1.2,
+          "shift": 0
+         },
+         {
+          "label": "<i>f</i><sub>k</sub>",
+          "dir": 180,
+          "size": 1,
+          "shift": -14
+         }
+        ]
+       },
+       {
+        "k": "forces",
+        "on": "c2",
+        "accel": "skip",
+        "long": 45,
+        "list": [
+         {
+          "label": "<i>T</i><sub>2</sub>",
+          "dir": 0,
+          "size": 1.8,
+          "shift": -9
+         },
+         {
+          "label": "<i>T</i><sub>1</sub>",
+          "dir": 180,
+          "size": 1.2,
+          "shift": 9
+         },
+         {
+          "label": "<i>f</i><sub>k</sub>",
+          "dir": 180,
+          "size": 0.5,
+          "shift": -4
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(e)",
@@ -1002,7 +3035,44 @@
       "criterion": "<i>T</i><sub>1</sub> &gt; friction on crate 1: crate 1 speeds up, so the net force on it, <i>T</i><sub>1</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> = 2<i>m</i><i>a</i>, is positive."
      }
     ],
-    "model": "<p>Crate 1 alone: <i>T</i><sub>1</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> = 2<i>m</i><i>a</i>. Because crate 1 speeds up, <i>a</i> &gt; 0, so <i>T</i><sub>1</sub> is larger than the friction force 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> on crate 1. Substituting <i>a</i> from part (b): <i>T</i><sub>1</sub> = 2<i>m</i>(<i>a</i> + <i>μ</i><sub>k</sub><i>g</i>) = 2<i>m</i> × <i>T</i><sub>2</sub>/(3<i>m</i>) = 2<i>T</i><sub>2</sub>/3, so <i>T</i><sub>1</sub> is smaller than <i>T</i><sub>2</sub>. This makes sense: <i>T</i><sub>2</sub> must accelerate both crates and overcome friction on both, while <i>T</i><sub>1</sub> only has to do this for crate 1. So <i>T</i><sub>2</sub> &gt; <i>T</i><sub>1</sub> &gt; 2<i>μ</i><sub>k</sub><i>m</i><i>g</i>. None of the three is zero, and the ranking does not depend on the values of <i>T</i><sub>2</sub>, <i>m</i> or <i>μ</i><sub>k</sub>, as long as the crates speed up.</p>"
+    "model": "<p>Crate 1 alone: <i>T</i><sub>1</sub> − 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> = 2<i>m</i><i>a</i>. Because crate 1 speeds up, <i>a</i> &gt; 0, so <i>T</i><sub>1</sub> is larger than the friction force 2<i>μ</i><sub>k</sub><i>m</i><i>g</i> on crate 1. Substituting <i>a</i> from part (b): <i>T</i><sub>1</sub> = 2<i>m</i>(<i>a</i> + <i>μ</i><sub>k</sub><i>g</i>) = 2<i>m</i> × <i>T</i><sub>2</sub>/(3<i>m</i>) = 2<i>T</i><sub>2</sub>/3, so <i>T</i><sub>1</sub> is smaller than <i>T</i><sub>2</sub>. This makes sense: <i>T</i><sub>2</sub> must accelerate both crates and overcome friction on both, while <i>T</i><sub>1</sub> only has to do this for crate 1. So <i>T</i><sub>2</sub> &gt; <i>T</i><sub>1</sub> &gt; 2<i>μ</i><sub>k</sub><i>m</i><i>g</i>. None of the three is zero, and the ranking does not depend on the values of <i>T</i><sub>2</sub>, <i>m</i> or <i>μ</i><sub>k</sub>, as long as the crates speed up.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "crate 1",
+      "w": 70,
+      "h": 44,
+      "surface": true,
+      "alt": "Free-body diagram of crate 1 alone: gravity 2mg down and the normal force 2mg up, equal; T1, two thirds of T2, to the right; kinetic friction 2 mu_k m g to the left, a little shorter than T1. The acceleration points right.",
+      "caption": "Crate 1 speeds up, so <i>T</i><sub>1</sub> is longer than the friction on it. <i>T</i><sub>1</sub> = 2<i>T</i><sub>2</sub>/3: <i>T</i><sub>1</sub> does for crate 1 (2<i>m</i>) what <i>T</i><sub>2</sub> does for both crates (3<i>m</i>).",
+      "accel": {
+       "dir": 0
+      },
+      "forces": [
+       {
+        "label": "<i>T</i><sub>1</sub> = 2<i>T</i><sub>2</sub>/3",
+        "dir": 0,
+        "size": 1.2
+       },
+       {
+        "label": "<i>f</i><sub>k</sub> = 2<i>μ</i><sub>k</sub><i>mg</i>",
+        "dir": 180,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>N</sub> = 2<i>mg</i>",
+        "dir": 90,
+        "size": 2
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 2<i>mg</i>",
+        "dir": 270,
+        "size": 2
+       }
+      ]
+     }
+    ]
    }
   ],
   "style": "class"
@@ -1048,7 +3118,83 @@
       "criterion": "Ticks Gravity only. No point if Centripetal force or any contact force (friction, normal, tension) is also ticked: “centripetal force” is not a separate force but the name for the net inward force, which here is gravity."
      }
     ],
-    "model": "<p>Gravity only. Earth’s gravitational pull is the only force on the satellite, and it always points toward Earth’s center, so it alone supplies the center-directed net force that keeps the satellite on its circle. Nothing touches the satellite, so there is no friction, normal force or tension, and “centripetal force” is not an extra force: it is the role that gravity plays here.</p>"
+    "model": "<p>Gravity only. Earth’s gravitational pull is the only force on the satellite, and it always points toward Earth’s center, so it alone supplies the center-directed net force that keeps the satellite on its circle. Nothing touches the satellite, so there is no friction, normal force or tension, and “centripetal force” is not an extra force: it is the role that gravity plays here.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "Earth with the dashed orbit of satellite A around it. Satellite A, on the right side of the orbit, moves up along the orbit. The only force on it, gravity from Earth, points left toward Earth’s center, perpendicular to the velocity.",
+      "caption": "Gravity on satellite A points toward Earth’s center, across its velocity, and bends its path into a circle. Nothing else touches it.",
+      "items": [
+       {
+        "k": "circle",
+        "x": 150,
+        "y": 150,
+        "r": 90
+       },
+       {
+        "k": "ball",
+        "x": 150,
+        "y": 150,
+        "r": 30,
+        "label": "Earth"
+       },
+       {
+        "k": "ball",
+        "id": "A",
+        "x": 240,
+        "y": 150,
+        "r": 10,
+        "label": "A"
+       },
+       {
+        "k": "forces",
+        "on": "A",
+        "accel": {
+         "dir": 180
+        },
+        "long": 40,
+        "list": [
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 180,
+          "size": 11522
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         240,
+         137
+        ],
+        "dir": 90,
+        "len": 40,
+        "kind": "vel",
+        "label": "<i>v</i>"
+       }
+      ]
+     },
+     {
+      "type": "fbd",
+      "body": "ball",
+      "name": "A",
+      "w": 32,
+      "alt": "Free-body diagram of satellite A: one force, gravity from Earth, about 1.15 times 10 to the 4 newtons, pointing toward Earth’s center. The centripetal acceleration points the same way.",
+      "caption": "Satellite A: gravity is the only force. It is the net force, so it points along the centripetal acceleration.",
+      "note": "Earth’s center is to the left.",
+      "accel": {
+       "dir": 180,
+       "label": "<i>a</i><sub>c</sub>"
+      },
+      "forces": [
+       {
+        "label": "<i>F</i><sub>g</sub> ≈ 1.15 × 10<sup>4</sup> N",
+        "dir": 180,
+        "size": 11522
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(b)",
@@ -1091,7 +3237,97 @@
       "criterion": "Applies it to the satellites: C has 4 times A’s mass at 2 times A’s radius, so its force is 4/2<sup>2</sup> = 1 times A’s (equal, about 1.15 × 10<sup>4</sup> N); B is at the same radius as A with a mass 250 times smaller, so its force is 250 times smaller (about 46 N). Numerical values are not required if the ratios are shown."
      }
     ],
-    "model": "<p>Newton’s law of gravitation gives <i>F</i><sub>g</sub> = <i>G</i><i>M</i><sub>E</sub><i>m</i>/<i>r</i><sup>2</sup>, so the force grows in proportion to the satellite’s mass and falls with the square of its distance from Earth’s center. A and B are at the same radius, so their forces are in the ratio of their masses: 1500 kg to 6.0 kg, so the force on B is 250 times smaller than on A. C has 6000/1500 = 4 times A’s mass, but it is 2 times as far from Earth’s center, which divides the force by 2<sup>2</sup> = 4. The two effects cancel, so the force on C equals the force on A. Numerically, <i>F</i><sub>A</sub> = (6.67 × 10<sup>−11</sup>)(5.97 × 10<sup>24</sup>)(1500)/(7.20 × 10<sup>6</sup>)<sup>2</sup> ≈ 1.15 × 10<sup>4</sup> N = <i>F</i><sub>C</sub>, and <i>F</i><sub>B</sub> ≈ 46.1 N.</p>"
+    "model": "<p>Newton’s law of gravitation gives <i>F</i><sub>g</sub> = <i>G</i><i>M</i><sub>E</sub><i>m</i>/<i>r</i><sup>2</sup>, so the force grows in proportion to the satellite’s mass and falls with the square of its distance from Earth’s center. A and B are at the same radius, so their forces are in the ratio of their masses: 1500 kg to 6.0 kg, so the force on B is 250 times smaller than on A. C has 6000/1500 = 4 times A’s mass, but it is 2 times as far from Earth’s center, which divides the force by 2<sup>2</sup> = 4. The two effects cancel, so the force on C equals the force on A. Numerically, <i>F</i><sub>A</sub> = (6.67 × 10<sup>−11</sup>)(5.97 × 10<sup>24</sup>)(1500)/(7.20 × 10<sup>6</sup>)<sup>2</sup> ≈ 1.15 × 10<sup>4</sup> N = <i>F</i><sub>C</sub>, and <i>F</i><sub>B</sub> ≈ 46.1 N.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "Earth with two dashed orbits, radius r and 2r. Satellite A is on the right of the inner orbit and satellite B on the left of it; satellite C is on the outer orbit at the upper right. Gravity arrows point toward Earth’s center: the arrows on A and C are the same length, about 1.15 times 10 to the 4 newtons. The force on B, 46 N, is 250 times smaller, too short to draw.",
+      "caption": "C has 4 times A’s mass at twice A’s distance: 4/2<sup>2</sup> = 1, so its arrow is as long as A’s. The pull on B, 46 N, is 250 times smaller than on A, too short to draw.",
+      "items": [
+       {
+        "k": "circle",
+        "x": 150,
+        "y": 150,
+        "r": 60
+       },
+       {
+        "k": "circle",
+        "x": 150,
+        "y": 150,
+        "r": 120
+       },
+       {
+        "k": "ball",
+        "x": 150,
+        "y": 150,
+        "r": 24,
+        "label": "Earth"
+       },
+       {
+        "k": "ball",
+        "id": "A",
+        "x": 210,
+        "y": 150,
+        "r": 10,
+        "label": "A"
+       },
+       {
+        "k": "ball",
+        "id": "B",
+        "x": 90,
+        "y": 150,
+        "r": 9,
+        "label": "B"
+       },
+       {
+        "k": "ball",
+        "id": "C",
+        "x": 234.9,
+        "y": 65.1,
+        "r": 12,
+        "label": "C"
+       },
+       {
+        "k": "forces",
+        "on": "A",
+        "accel": {
+         "dir": 180
+        },
+        "long": 34,
+        "list": [
+         {
+          "label": "<i>F</i><sub>A</sub>",
+          "dir": 180,
+          "size": 11522
+         }
+        ]
+       },
+       {
+        "k": "forces",
+        "on": "C",
+        "accel": {
+         "dir": 225
+        },
+        "long": 34,
+        "list": [
+         {
+          "label": "<i>F</i><sub>C</sub>",
+          "dir": 225,
+          "size": 11522
+         }
+        ]
+       },
+       {
+        "k": "text",
+        "x": 63.9,
+        "y": 176.3,
+        "text": "<i>F</i><sub>B</sub> ≈ 46 N",
+        "anchor": "middle",
+        "size": 10
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(d)",
@@ -1125,7 +3361,89 @@
       "criterion": "<i>v</i><sub>C</sub> = √(<i>G</i><i>M</i><sub>E</sub>/(2<i>r</i>)) = (7.44 km/s)/√2 ≈ 5.26 km/s (5.26 × 10<sup>3</sup> m/s), by direct calculation or by dividing A’s speed by √2; answers from 5.2 to 5.3 km/s earn the point."
      }
     ],
-    "model": "<p>Satellite B: <i>v</i> = √(<i>G</i><i>M</i><sub>E</sub>/<i>r</i>) has no satellite mass in it, and B’s radius is <i>r</i>, so <i>v</i><sub>B</sub> = 7.44 km/s, the same as A. Satellite C: <i>v</i><sub>C</sub> = √(<i>G</i><i>M</i><sub>E</sub>/(2<i>r</i>)) = √((6.67 × 10<sup>−11</sup>)(5.97 × 10<sup>24</sup>)/(1.44 × 10<sup>7</sup>)) ≈ 5.26 × 10<sup>3</sup> m/s = 5.26 km/s. This is (7.44 km/s)/√2, since doubling the radius divides the speed by √2. A and C feel the same gravitational force, but C’s mass is 4 times as large, so its centripetal acceleration <i>G</i><i>M</i><sub>E</sub>/(2<i>r</i>)<sup>2</sup> is 4 times smaller, and on a circle twice as large that requires a smaller speed.</p>"
+    "model": "<p>Satellite B: <i>v</i> = √(<i>G</i><i>M</i><sub>E</sub>/<i>r</i>) has no satellite mass in it, and B’s radius is <i>r</i>, so <i>v</i><sub>B</sub> = 7.44 km/s, the same as A. Satellite C: <i>v</i><sub>C</sub> = √(<i>G</i><i>M</i><sub>E</sub>/(2<i>r</i>)) = √((6.67 × 10<sup>−11</sup>)(5.97 × 10<sup>24</sup>)/(1.44 × 10<sup>7</sup>)) ≈ 5.26 × 10<sup>3</sup> m/s = 5.26 km/s. This is (7.44 km/s)/√2, since doubling the radius divides the speed by √2. A and C feel the same gravitational force, but C’s mass is 4 times as large, so its centripetal acceleration <i>G</i><i>M</i><sub>E</sub>/(2<i>r</i>)<sup>2</sup> is 4 times smaller, and on a circle twice as large that requires a smaller speed.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "Earth with two dashed orbits, radius r and 2r. Satellites A and B on the inner orbit have velocity arrows of the same length, 7.44 km/s, along the orbit. Satellite C on the outer orbit has a shorter velocity arrow, 5.26 km/s, along its orbit.",
+      "caption": "A and B share an orbit, so they share a speed, 7.44 km/s, whatever their masses. C, on the circle twice as large, moves at (7.44 km/s)/√2 ≈ 5.26 km/s.",
+      "items": [
+       {
+        "k": "circle",
+        "x": 150,
+        "y": 150,
+        "r": 60
+       },
+       {
+        "k": "circle",
+        "x": 150,
+        "y": 150,
+        "r": 120
+       },
+       {
+        "k": "ball",
+        "x": 150,
+        "y": 150,
+        "r": 24,
+        "label": "Earth"
+       },
+       {
+        "k": "ball",
+        "x": 210,
+        "y": 150,
+        "r": 10,
+        "label": "A"
+       },
+       {
+        "k": "ball",
+        "x": 90,
+        "y": 150,
+        "r": 9,
+        "label": "B"
+       },
+       {
+        "k": "ball",
+        "x": 234.9,
+        "y": 65.1,
+        "r": 12,
+        "label": "C"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         210,
+         137
+        ],
+        "dir": 90,
+        "len": 40,
+        "kind": "vel",
+        "label": "<i>v</i><sub>A</sub>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         90,
+         162
+        ],
+        "dir": 270,
+        "len": 40,
+        "kind": "vel",
+        "label": "<i>v</i><sub>B</sub>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         246.2,
+         53.8
+        ],
+        "dir": 135,
+        "len": 28.3,
+        "kind": "vel",
+        "label": "<i>v</i><sub>C</sub>"
+       }
+      ]
+     }
+    ]
    }
   ],
   "style": "class"
@@ -1229,6 +3547,254 @@
       "svg": "<svg class=\"fig\" viewBox=\"0 0 180 180\" width=\"180\" height=\"180\" role=\"img\" aria-label=\"Model free-body diagram for the bag in phase C: Fsp points straight up and Fg points straight down; Fsp is longer than Fg (16.5 N against 14.7 N), and Fg is the same length as in phases A and B.\"><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"32.0\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,24.0 94.0,32.0 86.0,32.0\" class=\"f-acc\"/><text x=\"90.0\" y=\"15.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">sp</tspan></text><line x1=\"90.0\" y1=\"90.0\" x2=\"90.0\" y2=\"140.8\" class=\"s-acc\" stroke-width=\"2.5\"/><polygon points=\"90.0,148.8 86.0,140.8 94.0,140.8\" class=\"f-acc\"/><text x=\"90.0\" y=\"165.8\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">F<tspan dy=\"3\" font-size=\"9.5\" font-style=\"normal\">g</tspan></text><circle cx=\"90\" cy=\"90\" r=\"5\" class=\"f-ink\"/></svg>",
       "alt": "Model free-body diagram for the bag in phase C: Fsp points straight up and Fg points straight down; Fsp is longer than Fg (16.5 N against 14.7 N), and Fg is the same length as in phases A and B.",
       "caption": "Phase C"
+     },
+     {
+      "type": "scene",
+      "alt": "Three elevator cars side by side, phases A, B and C, each moving down (velocity arrow down) with the bag hanging from a spring attached to the ceiling. In each, the spring force points up beside the spring and gravity points down, drawn to one scale, with gravity the same length in all three. Phase A: the acceleration points down and the spring force is shorter than gravity. Phase B: a = 0 and the two forces are equal. Phase C: the acceleration points up and the spring force is longer than gravity.",
+      "caption": "One scale for all three. <i>v</i> points down every time, but <i>a</i> does not: the spring force is 12.9 N, 14.7 N and 16.5 N against the same <i>F</i><sub>g</sub> = 14.7 N.",
+      "items": [
+       {
+        "k": "rect",
+        "x": 0,
+        "y": -14,
+        "w": 104,
+        "h": 164,
+        "fill": "none"
+       },
+       {
+        "k": "spring",
+        "from": [
+         34,
+         -14
+        ],
+        "to": [
+         34,
+         59
+        ],
+        "coils": 6,
+        "width": 5
+       },
+       {
+        "k": "block",
+        "id": "bagA",
+        "x": 34,
+        "y": 72,
+        "w": 38,
+        "h": 26,
+        "label": "bag"
+       },
+       {
+        "k": "forces",
+        "on": "bagA",
+        "accel": {
+         "dir": 270
+        },
+        "long": 35.6,
+        "list": [
+         {
+          "label": "<i>F</i><sub>sp</sub>",
+          "dir": 90,
+          "size": 12.9,
+          "shift": 17
+         },
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 270,
+          "size": 14.7
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         82,
+         22
+        ],
+        "dir": 270,
+        "len": 30,
+        "kind": "vel",
+        "label": "<i>v</i>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         82,
+         86
+        ],
+        "dir": 270,
+        "len": 30,
+        "kind": "acc",
+        "label": "<i>a</i>"
+       },
+       {
+        "k": "text",
+        "x": 52,
+        "y": 166,
+        "text": "phase A",
+        "anchor": "middle",
+        "size": 12,
+        "muted": true
+       },
+       {
+        "k": "rect",
+        "x": 114,
+        "y": -14,
+        "w": 104,
+        "h": 164,
+        "fill": "none"
+       },
+       {
+        "k": "spring",
+        "from": [
+         148,
+         -14
+        ],
+        "to": [
+         148,
+         59
+        ],
+        "coils": 6,
+        "width": 5
+       },
+       {
+        "k": "block",
+        "id": "bagB",
+        "x": 148,
+        "y": 72,
+        "w": 38,
+        "h": 26,
+        "label": "bag"
+       },
+       {
+        "k": "forces",
+        "on": "bagB",
+        "accel": 0,
+        "long": 35.6,
+        "list": [
+         {
+          "label": "<i>F</i><sub>sp</sub>",
+          "dir": 90,
+          "size": 14.7,
+          "shift": 17
+         },
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 270,
+          "size": 14.7
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         196,
+         22
+        ],
+        "dir": 270,
+        "len": 30,
+        "kind": "vel",
+        "label": "<i>v</i>"
+       },
+       {
+        "k": "text",
+        "x": 196,
+        "y": 104,
+        "text": "<i>a</i> = 0",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 166,
+        "y": 166,
+        "text": "phase B",
+        "anchor": "middle",
+        "size": 12,
+        "muted": true
+       },
+       {
+        "k": "rect",
+        "x": 228,
+        "y": -14,
+        "w": 104,
+        "h": 164,
+        "fill": "none"
+       },
+       {
+        "k": "spring",
+        "from": [
+         262,
+         -14
+        ],
+        "to": [
+         262,
+         59
+        ],
+        "coils": 6,
+        "width": 5
+       },
+       {
+        "k": "block",
+        "id": "bagC",
+        "x": 262,
+        "y": 72,
+        "w": 38,
+        "h": 26,
+        "label": "bag"
+       },
+       {
+        "k": "forces",
+        "on": "bagC",
+        "accel": {
+         "dir": 90
+        },
+        "long": 40,
+        "list": [
+         {
+          "label": "<i>F</i><sub>sp</sub>",
+          "dir": 90,
+          "size": 16.5,
+          "shift": 17
+         },
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 270,
+          "size": 14.7
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         310,
+         22
+        ],
+        "dir": 270,
+        "len": 30,
+        "kind": "vel",
+        "label": "<i>v</i>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         310,
+         124
+        ],
+        "dir": 90,
+        "len": 30,
+        "kind": "acc",
+        "label": "<i>a</i>"
+       },
+       {
+        "k": "text",
+        "x": 280,
+        "y": 166,
+        "text": "phase C",
+        "anchor": "middle",
+        "size": 12,
+        "muted": true
+       }
+      ]
      }
     ]
    },
@@ -1273,7 +3839,161 @@
       "criterion": "Gives the direction of the acceleration in each phase: downward in A (moving down and speeding up), zero in B (constant velocity), upward in C (moving down and slowing down), so the stretch is greatest in C and least in A."
      }
     ],
-    "model": "<p>The spring force is <i>k</i><i>x</i>, so the stretch is proportional to the spring force. Newton’s second law for the bag, up positive: <i>k</i><i>x</i> − <i>m</i><i>g</i> = <i>m</i><i>a</i><sub>y</sub>, so <i>x</i> = <i>m</i>(<i>g</i> + <i>a</i><sub>y</sub>)/<i>k</i>. In phase A the elevator moves down and speeds up, so its acceleration points down (<i>a</i><sub>y</sub> = −1.20 m/s²) and <i>x</i> = (1.50)(8.6)/300 = 0.0430 m. In phase B the velocity is constant, so <i>a</i><sub>y</sub> = 0 and <i>x</i> = (1.50)(9.8)/300 = 0.0490 m. In phase C the elevator moves down and slows down, so its acceleration points up (<i>a</i><sub>y</sub> = +1.20 m/s²) and <i>x</i> = (1.50)(11.0)/300 = 0.0550 m. So the stretch is greatest in C, then B, then A.</p>"
+    "model": "<p>The spring force is <i>k</i><i>x</i>, so the stretch is proportional to the spring force. Newton’s second law for the bag, up positive: <i>k</i><i>x</i> − <i>m</i><i>g</i> = <i>m</i><i>a</i><sub>y</sub>, so <i>x</i> = <i>m</i>(<i>g</i> + <i>a</i><sub>y</sub>)/<i>k</i>. In phase A the elevator moves down and speeds up, so its acceleration points down (<i>a</i><sub>y</sub> = −1.20 m/s²) and <i>x</i> = (1.50)(8.6)/300 = 0.0430 m. In phase B the velocity is constant, so <i>a</i><sub>y</sub> = 0 and <i>x</i> = (1.50)(9.8)/300 = 0.0490 m. In phase C the elevator moves down and slows down, so its acceleration points up (<i>a</i><sub>y</sub> = +1.20 m/s²) and <i>x</i> = (1.50)(11.0)/300 = 0.0550 m. So the stretch is greatest in C, then B, then A.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "Three identical springs hanging side by side, labelled phase A, B and C, with a dashed line marking where the bottom of the spring is when it is not stretched. Below that line the springs are stretched 4.30 cm, 4.90 cm and 5.50 cm, drawn to scale.",
+      "caption": "The stretch, <i>x</i> = <i>F</i><sub>sp</sub>/<i>k</i>, drawn to scale below the dashed line, where the unstretched spring would end.",
+      "items": [
+       {
+        "k": "ceiling",
+        "x1": 0,
+        "x2": 300,
+        "y": 10
+       },
+       {
+        "k": "line",
+        "from": [
+         10,
+         50
+        ],
+        "to": [
+         290,
+         50
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "spring",
+        "from": [
+         40,
+         10
+        ],
+        "to": [
+         40,
+         93
+        ],
+        "coils": 7,
+        "width": 6
+       },
+       {
+        "k": "block",
+        "x": 40,
+        "y": 106,
+        "w": 30,
+        "h": 26,
+        "label": "bag"
+       },
+       {
+        "k": "measure",
+        "from": [
+         66,
+         50
+        ],
+        "to": [
+         66,
+         93
+        ],
+        "label": "4.30 cm"
+       },
+       {
+        "k": "text",
+        "x": 40,
+        "y": 150,
+        "text": "phase A",
+        "anchor": "middle",
+        "size": 12,
+        "muted": true
+       },
+       {
+        "k": "spring",
+        "from": [
+         140,
+         10
+        ],
+        "to": [
+         140,
+         99
+        ],
+        "coils": 7,
+        "width": 6
+       },
+       {
+        "k": "block",
+        "x": 140,
+        "y": 112,
+        "w": 30,
+        "h": 26,
+        "label": "bag"
+       },
+       {
+        "k": "measure",
+        "from": [
+         166,
+         50
+        ],
+        "to": [
+         166,
+         99
+        ],
+        "label": "4.90 cm"
+       },
+       {
+        "k": "text",
+        "x": 140,
+        "y": 150,
+        "text": "phase B",
+        "anchor": "middle",
+        "size": 12,
+        "muted": true
+       },
+       {
+        "k": "spring",
+        "from": [
+         240,
+         10
+        ],
+        "to": [
+         240,
+         105
+        ],
+        "coils": 7,
+        "width": 6
+       },
+       {
+        "k": "block",
+        "x": 240,
+        "y": 118,
+        "w": 30,
+        "h": 26,
+        "label": "bag"
+       },
+       {
+        "k": "measure",
+        "from": [
+         266,
+         50
+        ],
+        "to": [
+         266,
+         105
+        ],
+        "label": "5.50 cm"
+       },
+       {
+        "k": "text",
+        "x": 240,
+        "y": 150,
+        "text": "phase C",
+        "anchor": "middle",
+        "size": 12,
+        "muted": true
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(d)",
@@ -1290,7 +4010,34 @@
       "criterion": "<i>x</i><sub>C</sub> = (1.50 kg)(9.8 m/s² + 1.20 m/s²)/(300 N/m) = 0.0550 m = 5.50 cm."
      }
     ],
-    "model": "<p>In phase C the elevator moves down and slows down, so the acceleration of the bag points up, with magnitude <i>a</i>. Up positive: Σ<i>F</i><sub>y</sub> = <i>k</i><i>x</i><sub>C</sub> − <i>m</i><i>g</i> = <i>m</i><i>a</i>, so <i>x</i><sub>C</sub> = <i>m</i>(<i>g</i> + <i>a</i>)/<i>k</i>. With the given values: <i>x</i><sub>C</sub> = (1.50 kg)(9.8 m/s² + 1.20 m/s²)/(300 N/m) = (16.5 N)/(300 N/m) = 0.0550 m = 5.50 cm.</p>"
+    "model": "<p>In phase C the elevator moves down and slows down, so the acceleration of the bag points up, with magnitude <i>a</i>. Up positive: Σ<i>F</i><sub>y</sub> = <i>k</i><i>x</i><sub>C</sub> − <i>m</i><i>g</i> = <i>m</i><i>a</i>, so <i>x</i><sub>C</sub> = <i>m</i>(<i>g</i> + <i>a</i>)/<i>k</i>. With the given values: <i>x</i><sub>C</sub> = (1.50 kg)(9.8 m/s² + 1.20 m/s²)/(300 N/m) = (16.5 N)/(300 N/m) = 0.0550 m = 5.50 cm.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "bag",
+      "w": 46,
+      "h": 32,
+      "alt": "Free-body diagram of the bag in phase C: the spring force 16.5 N up and gravity 14.7 N down, shorter. The acceleration, 1.20 m/s squared, points up.",
+      "caption": "Phase C: the spring force must exceed <i>mg</i> by <i>ma</i> = 1.80 N, so <i>k</i><i>x</i><sub>C</sub> = 16.5 N.",
+      "accel": {
+       "dir": 90,
+       "label": "<i>a</i> = 1.20 m/s<sup>2</sup>"
+      },
+      "forces": [
+       {
+        "label": "<i>k</i><i>x</i><sub>C</sub> = 16.5 N",
+        "dir": 90,
+        "size": 16.5
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 14.7 N",
+        "dir": 270,
+        "size": 14.7
+       }
+      ]
+     }
+    ]
    },
    {
     "label": "(e)",
@@ -1323,7 +4070,31 @@
       "criterion": "Explains that at constant velocity the acceleration is zero, so the net force on the bag is zero and <i>k</i><i>x</i> = <i>m</i><i>g</i>, exactly as when the elevator is at rest (<i>x</i> = 4.90 cm both times); the speed of a constant velocity does not change the forces needed (Newton’s first law)."
      }
     ],
-    "model": "<p>In phase B the bag moves in a straight line at a constant 3.00 m/s, so its acceleration is zero, just as it is when the elevator is parked. By Newton’s first law, zero acceleration means zero net force, so in both cases <i>k</i><i>x</i> = <i>m</i><i>g</i> and <i>x</i> = (1.50 kg)(9.8 m/s²)/(300 N/m) = 0.0490 m = 4.90 cm. A moving object does not need an extra force to keep moving; only a change in velocity (phases A and C) changes the stretch.</p>"
+    "model": "<p>In phase B the bag moves in a straight line at a constant 3.00 m/s, so its acceleration is zero, just as it is when the elevator is parked. By Newton’s first law, zero acceleration means zero net force, so in both cases <i>k</i><i>x</i> = <i>m</i><i>g</i> and <i>x</i> = (1.50 kg)(9.8 m/s²)/(300 N/m) = 0.0490 m = 4.90 cm. A moving object does not need an extra force to keep moving; only a change in velocity (phases A and C) changes the stretch.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "bag",
+      "w": 46,
+      "h": 32,
+      "alt": "Free-body diagram of the bag, the same whether the elevator is parked or moving down at a constant 3.00 m/s: the spring force 14.7 N up and gravity 14.7 N down, the same length. The acceleration is zero.",
+      "caption": "Parked, or moving down at a steady 3.00 m/s: <i>a</i> = 0 both times, so the forces are the same and <i>kx</i> = <i>mg</i> = 14.7 N.",
+      "accel": 0,
+      "forces": [
+       {
+        "label": "<i>F</i><sub>sp</sub> = 14.7 N",
+        "dir": 90,
+        "size": 14.7
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 14.7 N",
+        "dir": 270,
+        "size": 14.7
+       }
+      ]
+     }
+    ]
    }
   ],
   "style": "class"

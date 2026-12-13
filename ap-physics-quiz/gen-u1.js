@@ -18,6 +18,784 @@
   function betweenDir(i, j) { var ns = i % 2 === 0 ? i : j, ew = i % 2 === 0 ? j : i; return 'pointing between ' + COMPASS[ns] + ' and ' + COMPASS[ew] }
   function sq(s) { return s + '<sup>2</sup>' }
 
+  // ---------------------------------------------------------------------------------------------------------------
+  // Explanation figures ("Picture it", drawn by diagrams.js; see docs/DIAGRAMS.md): a sketch of the motion (the path,
+  // green velocity and orange acceleration arrows, dimension lines) and, for anything in free flight, a free-body
+  // diagram with gravity alone. They are built only from values make() has already computed and never call a random
+  // helper (h.int, h.pick, h.step, h.chance, h.shuffle, h.sample), so a saved seed always draws the same pictures.
+  var D2R = Math.PI / 180
+  var CVEC = [[0, 1], [1, 0], [0, -1], [-1, 0]]   // compass index (COMPASS order) -> [east, north] unit step
+  /** A drawing coordinate, rounded to 0.1 unit, and a point made of two. */
+  function q1(x) { return Math.round(x * 10) / 10 }
+  function qp(p) { return [q1(p[0]), q1(p[1])] }
+  /** The on-screen step for a compass direction: north up, east right (screen y points down). */
+  function cscr(i) { return [CVEC[i][0], -CVEC[i][1]] }
+  function add(p, v, k) { return [p[0] + v[0] * k, p[1] + v[1] * k] }
+  function mid(p, r) { return [(p[0] + r[0]) / 2, (p[1] + r[1]) / 2] }
+  function unitv(a, b) { var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy) || 1; return [dx / L, dy / L] }
+  /** The unit normal of the segment a–b that points away from the point c. */
+  function awayFrom(a, b, c) { var u = unitv(a, b), n = [-u[1], u[0]], m = mid(a, b); return (c[0] - m[0]) * n[0] + (c[1] - m[1]) * n[1] > 0 ? [-n[0], -n[1]] : n }
+  /** Text without markup (alt texts), and the rough width of a label of the given size. */
+  function bare(s) { return String(s).replace(/<[^>]+>/g, '') }
+  function textW(s, size) { return bare(s).length * (size || 12) * 0.57 }
+  function figScene(alt, caption, items, more) { var f = { type: 'scene', alt: alt, caption: caption, items: items }; if (more) for (var k in more) f[k] = more[k]; return f }
+  /** The opening paragraph of a worked solution that walks through the picture. */
+  function look(text) { return '<p>' + text + '</p>' }
+  function tText(p, text, o) { o = o || {}; var it = { k: 'text', x: q1(p[0]), y: q1(p[1]), text: text, anchor: o.anchor || 'middle', size: o.size || 12 }; if (o.muted) it.muted = true; return it }
+  function tArrow(a, b, kind, label) { var it = { k: 'arrow', from: qp(a), to: qp(b), kind: kind }; if (label) it.label = label; return it }
+  function tPath(pts, o) { var it = { k: 'path', pts: pts.map(qp) }; if (o) for (var k in o) it[k] = o[k]; return it }
+  function tMeasure(a, b, label) { var it = { k: 'measure', from: qp(a), to: qp(b) }; if (label) it.label = label; return it }
+  var DASH = { dash: true, muted: true }, DASHA = { dash: true, muted: true, arrow: true }
+  /** How far beyond a point a label must sit, on the side n (a unit vector), to clear it. */
+  function sideOff(n, text, size, gap) { return Math.abs(n[0]) * textW(text, size) / 2 + Math.abs(n[1]) * (size || 12) * 0.6 + (gap === undefined ? 5 : gap) }
+  /** A text centred beside the point p on the side n, clear of the line through p that it labels. */
+  function sideText(p, n, text, o) { o = o || {}; var d = sideOff(n, text, o.size, o.gap); return tText(add(p, n, d), text, { size: o.size, muted: o.muted }) }
+  function northArrow(x, y) { return tArrow([x, y + 28], [x, y], 'mute', 'N') }
+  /** Free-body diagram of an object in flight: gravity is the only force, so a = g downward. */
+  function flightFbd(name, gTxt, caption) {
+    return { type: 'fbd', body: 'ball', name: name, accel: { dir: 270, label: '<i>a</i> = <i>g</i>' }, caption: caption,
+      alt: 'Free-body diagram of the ' + name + ' in flight: one force, gravity, pointing straight down. The acceleration, g = ' + gTxt + ' m/s², points down too.',
+      forces: [{ label: '<i>F</i><sub>g</sub> = <i>mg</i>', dir: 270, size: 1 }] }
+  }
+  /** Places text items clear of what is already drawn: it keeps the lines (as segments) and boxes it has been told
+      about and puts each text at the first candidate spot whose box touches none of them. */
+  function Avoid() { this.segs = []; this.rects = [] }
+  Avoid.prototype.line = function (pts) { for (var i = 1; i < pts.length; i++) this.segs.push([pts[i - 1], pts[i]]); return this }
+  Avoid.prototype.box = function (p, rx, ry) { this.rects.push([p[0] - rx, p[1] - ry, p[0] + rx, p[1] + ry]); return this }
+  /** How much the box r runs into what is kept: overlapping area with the boxes, plus points of the lines inside it. */
+  Avoid.prototype.cost = function (r) {
+    var i, j, c = 0
+    for (i = 0; i < this.rects.length; i++) {
+      var q = this.rects[i], ox = Math.min(r[2], q[2]) - Math.max(r[0], q[0]), oy = Math.min(r[3], q[3]) - Math.max(r[1], q[1])
+      if (ox > 0 && oy > 0) c += 40 + ox * oy   // any overlap with a kept box counts for more than a line running through
+    }
+    for (i = 0; i < this.segs.length; i++) {
+      var a = this.segs[i][0], b = this.segs[i][1], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2) || 1
+      for (j = 0; j <= n; j++) { var x = a[0] + (b[0] - a[0]) * j / n, y = a[1] + (b[1] - a[1]) * j / n; if (x > r[0] && x < r[2] && y > r[1] && y < r[3]) c += 20 }
+    }
+    return c
+  }
+  /** A text item at the first clear spot of cands (else the one that runs into the least); its box is then kept too.
+      A candidate [x, y, anchor] carries its own anchor; otherwise o.anchor (default middle) is used. */
+  Avoid.prototype.text = function (cands, text, o) {
+    o = o || {}
+    var w = textW(text, o.size), hh = (o.size || 12) * 0.6 + 2, best = cands[0], bc = Infinity, k
+    function anc(p) { return p[2] || o.anchor || 'middle' }
+    function rectAt(p) { var x0 = anc(p) === 'start' ? p[0] : anc(p) === 'end' ? p[0] - w : p[0] - w / 2; return [x0 - 3, p[1] - hh, x0 + w + 3, p[1] + hh] }
+    for (k = 0; k < cands.length; k++) { var c = this.cost(rectAt(cands[k])); if (c < bc) { bc = c; best = cands[k] } if (c === 0) break }
+    this.rects.push(rectAt(best))
+    return tText(best, text, { size: o.size, muted: o.muted, anchor: anc(best) })
+  }
+  /** The first candidate centre whose box (half-sizes rx, ry) is clear (else the one that runs into the least); the box
+      is then kept. For a small mark such as the north arrow. */
+  Avoid.prototype.spot = function (cands, rx, ry) {
+    var best = cands[0], bc = Infinity, k
+    for (k = 0; k < cands.length; k++) { var p = cands[k], c = this.cost([p[0] - rx, p[1] - ry, p[0] + rx, p[1] + ry]); if (c < bc) { bc = c; best = p } if (c === 0) break }
+    this.box(best, rx, ry)
+    return best
+  }
+  /** Keeps an arrow from a to b: its shaft and a box round its head. */
+  Avoid.prototype.arrow = function (a, b) { return this.line([a, b]).box(b, 6, 6) }
+  /** Spots for a centred text beside the segment a–b: on each side in sides (unit normals) in turn, at its middle and then
+      nearer either end, a little farther out each round; then just past b, in line with the segment or beside that. */
+  function segSpots(a, b, sides, text, size) {
+    var out = [], u = unitv(a, b), w = textW(text, size) / 2, hh = (size || 12) * 0.6
+    ;[0, 10, 22, 36].forEach(function (extra) {
+      sides.forEach(function (side) {
+        var d = sideOff(side, text, size) + extra
+        ;[0.5, 0.35, 0.65, 0.2, 0.8, 0.08, 0.92].forEach(function (f) { out.push(add([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], side, d)) })
+      })
+    })
+    var past = add(b, u, Math.abs(u[0]) * w + Math.abs(u[1]) * hh + 12)
+    out.push(past)
+    sides.forEach(function (side) { out.push(add(past, side, Math.abs(side[0]) * w + Math.abs(side[1]) * hh + 6)) })
+    return out
+  }
+  /** Spots beside the segment a–b for a centred text: at its middle, then nearer either end, on the side n first, then
+      the same a little farther out. */
+  function besideSpots(a, b, n, text, size) {
+    var out = [], m = [-n[0], -n[1]]
+    ;[0, 14].forEach(function (extra) {
+      ;[n, m].forEach(function (side) {
+        var d = sideOff(side, text, size) + extra
+        ;[0.5, 0.32, 0.68, 0.2, 0.8].forEach(function (f) { out.push(add([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], side, d)) })
+      })
+    })
+    return out
+  }
+  /** Spots for the label of an arrow whose tip is p, pointing along the unit vector u: just past the tip, then beside
+      it on either side, nearer the tail, and farther out. */
+  function tipCands(p, u, text, size) {
+    var w = textW(text, size) / 2, hh = (size || 12) * 0.6, ext = Math.abs(u[0]) * w + Math.abs(u[1]) * hh + 6, n = [-u[1], u[0]]
+    var side = Math.abs(n[0]) * w + Math.abs(n[1]) * hh + 6, out = [add(p, u, ext)]
+    ;[8, 22, 0, -ext].forEach(function (back) { [1, -1].forEach(function (sg) { out.push(add(add(p, u, -back), n, sg * side)) }) })
+    out.push(add(p, u, ext + 14))
+    ;[1, -1].forEach(function (sg) { out.push(add(add(p, u, -8), n, sg * (side + 14))) })
+    return out
+  }
+  /** Spots around a point for a centred text of the given size: below, above, right, left, then the corners. */
+  function roundSpots(p, r, text, size) {
+    var w = textW(text, size) / 2, hh = (size || 12) * 0.6
+    return [[p[0], p[1] + r + hh + 3], [p[0], p[1] - r - hh - 3], [p[0] + r + w + 5, p[1]], [p[0] - r - w - 5, p[1]],
+      [p[0] + r + w + 2, p[1] + r + hh], [p[0] - r - w - 2, p[1] + r + hh], [p[0] + r + w + 2, p[1] - r - hh], [p[0] - r - w - 2, p[1] - r - hh]]
+  }
+
+  /** u1-distance-displacement: the trip seen from above, to scale (dashed legs, the solid displacement), and the right
+      triangle of the displacement's two perpendicular parts. o: legs [[compass index, length] × 3], backA, iA, netIdx,
+      netAbs, iS, Ls, len (writes a length), Rt, Dt, lineR, sqrtTxt. */
+  function tripFigs(o) {
+    var P = [[0, 0]], i
+    o.legs.forEach(function (lg) { P.push(add(P[P.length - 1], CVEC[lg[0]], lg[1])) })
+    var xs = P.map(function (p) { return p[0] }), ys = P.map(function (p) { return p[1] })
+    var lx = Math.min.apply(null, xs), hx = Math.max.apply(null, xs), ly = Math.min.apply(null, ys), hy = Math.max.apply(null, ys)
+    var s = Math.min(230 / (hx - lx), 210 / (hy - ly))
+    function S(p) { return [30 + (p[0] - lx) * s, 30 + (hy - p[1]) * s] }
+    var Q = P.map(S), C = [0, 0]
+    for (i = 0; i < 4; i++) { C[0] += Q[i][0] / 4; C[1] += Q[i][1] / 4 }
+    function legTxt(k) { return o.len(o.legs[k][1]) + ' ' + COMPASS[o.legs[k][0]] }
+    var outA = cscr(o.iA), av = new Avoid(), items = [tPath([Q[0], Q[1]], DASHA), tPath([Q[1], Q[2]], DASHA)], leg3, n2, n3
+    av.line([Q[0], Q[1], Q[2]])
+    if (o.backA) {
+      leg3 = [Q[2], Q[3]]; items.push(tPath(leg3, DASHA)); av.line(leg3)
+      n2 = awayFrom(Q[1], Q[2], C); n3 = awayFrom(Q[2], Q[3], C)
+    } else {
+      // the last leg runs back along the second one: draw it just beside it, on the side away from the start
+      var along = unitv(Q[2], Q[3]), d = Math.min(9, o.legs[2][1] * s / 3)
+      var br = [Q[2], add(add(Q[2], outA, d), along, d), add(add(Q[3], outA, d), along, -d), Q[3]]
+      items.push(tPath(br, DASHA)); av.line(br)
+      leg3 = [br[1], br[2]]; n3 = outA; n2 = [-outA[0], -outA[1]]
+    }
+    items.push(tPath([Q[0], Q[3]], { arrow: true }), { k: 'ball', x: q1(Q[0][0]), y: q1(Q[0][1]), r: 4 }, { k: 'ball', x: q1(Q[3][0]), y: q1(Q[3][1]), r: 4 })
+    av.line([Q[0], Q[3]]).box(Q[0], 6, 6).box(Q[3], 6, 6).box(Q[1], 6, 6).box(Q[2], 6, 6)
+    var NX = q1(30 + (hx - lx) * s + 50)
+    items.push(northArrow(NX, 4)); av.box([NX, 12], 9, 22)
+    // Leg labels, each beside its own leg and clear of every line (the displacement too) and of the labels already
+    // placed. When the last leg runs back along the second, its label goes on the outer side of its lane, where nothing
+    // else is drawn, and is placed first; then the shorter of the other two (it has the fewest clear spots), and the
+    // second leg's label takes the inner side if it is clear there. In a U-shaped trip each label goes outside the U
+    // first, the shortest leg's first.
+    function neg(n) { return [-n[0], -n[1]] }
+    var segs = [[Q[0], Q[1]], [Q[1], Q[2]], leg3], sides, order
+    if (o.backA) {
+      sides = [awayFrom(Q[0], Q[1], Q[2]), awayFrom(Q[1], Q[2], Q[0]), awayFrom(Q[2], Q[3], Q[1])].map(function (n) { return [n, neg(n)] })
+      order = [0, 1, 2].sort(function (a, b) { return o.legs[a][1] - o.legs[b][1] })
+    } else {
+      sides = [[awayFrom(Q[0], Q[1], Q[3]), neg(awayFrom(Q[0], Q[1], Q[3]))], [n2, n3], [n3, n2]]
+      order = [2].concat(o.legs[0][1] < o.legs[1][1] ? [0, 1] : [1, 0])
+    }
+    var legLab = []
+    // (the second leg's label tries the inner side and then just past its tip before it would stack beside the lane's)
+    order.forEach(function (k) {
+      var c = o.backA || k !== 1 ? segSpots(segs[k][0], segs[k][1], sides[k], legTxt(k)) : segSpots(segs[k][0], segs[k][1], [n2], legTxt(k)).concat(segSpots(segs[k][0], segs[k][1], [n3], legTxt(k)))
+      legLab[k] = av.text(c, legTxt(k))
+    })
+    var dl = 'displacement ' + o.Rt, nd = awayFrom(Q[0], Q[3], Q[1])
+    items.push(legLab[0], legLab[1], legLab[2], av.text(segSpots(Q[0], Q[3], [nd, neg(nd)], dl), dl),
+      av.text(roundSpots(Q[0], 4, 'start', 11).concat(roundSpots(Q[0], 14, 'start', 11)), 'start', { size: 11, muted: true }),
+      av.text(roundSpots(Q[3], 4, 'end', 11).concat(roundSpots(Q[3], 14, 'end', 11)), 'end', { size: 11, muted: true }))
+    var legList = legTxt(0) + ', then ' + legTxt(1) + ', then ' + legTxt(2)
+    var f1 = figScene('Map of the trip seen from above, north up, to scale. Dashed arrows from the start: ' + legList + '. A solid arrow from the start to the end is the displacement, ' + o.Rt + '.',
+      'Seen from above, to scale' + (o.backA ? '' : ' (the last leg runs back along the second and is drawn just beside it)') + '. The dashed legs add up to the distance, ' + o.Dt + '; the solid arrow from start to end is the displacement.', items)
+    // the two perpendicular parts
+    var T = [[0, 0]]
+    T.push(add(T[0], CVEC[o.netIdx], o.netAbs)); T.push(add(T[1], CVEC[o.iS], o.Ls))
+    var tx = T.map(function (p) { return p[0] }), ty = T.map(function (p) { return p[1] })
+    var ux = Math.min.apply(null, tx), uy = Math.max.apply(null, ty)
+    var U = T.map(function (p) { return [30 + (p[0] - ux) * s, 30 + (uy - p[1]) * s] })
+    var b1 = unitv(U[1], U[0]), b2 = unitv(U[1], U[2]), sq8 = Math.min(8, o.netAbs * s / 3, o.Ls * s / 3)
+    var p1 = o.len(o.netAbs) + ' ' + COMPASS[o.netIdx], p2 = o.len(o.Ls) + ' ' + COMPASS[o.iS], av2 = new Avoid()
+    var NX2 = q1(Math.max(U[0][0], U[1][0], U[2][0]) + 60)
+    av2.line([U[0], U[1], U[2], U[0]]).box([NX2, 12], 9, 22)
+    var items2 = [tPath([U[0], U[1]], DASHA), tPath([U[1], U[2]], DASHA), tPath([U[0], U[2]], { arrow: true }),
+      tPath([add(U[1], b1, sq8), add(add(U[1], b1, sq8), b2, sq8), add(U[1], b2, sq8)], { muted: true }), northArrow(NX2, 4),
+      av2.text(besideSpots(U[0], U[1], awayFrom(U[0], U[1], U[2]), p1), p1), av2.text(besideSpots(U[1], U[2], awayFrom(U[1], U[2], U[0]), p2), p2),
+      av2.text(besideSpots(U[0], U[2], awayFrom(U[0], U[2], U[1]), o.Rt), o.Rt)]
+    var f2 = figScene('Right triangle, same scale: a dashed arrow ' + p1 + ', then a dashed arrow ' + p2 + '. The solid arrow from the start of the first to the tip of the second is the displacement, ' + o.Rt + '.',
+      'First combine the ' + o.lineR + ' legs into ' + p1 + '. That part and the ' + p2 + ' are perpendicular, so the displacement is ' + o.sqrtTxt + ' = ' + o.Rt + '.', items2)
+    return { figs: [f1, f2], look: 'The first sketch in Picture it shows the trip from above: the dashed legs, ' + legTxt(0) + ', ' + legTxt(1) + ' and ' + legTxt(2) + ', add up to the distance, and the solid arrow from start to end is the displacement. The second sketch shows that arrow as the long side of a right triangle.' }
+  }
+
+  /** u1-velocity-change, rebound: the object before and after (velocity arrows, away from the surface positive), and
+      the change in velocity on a number line. o: B (the context), v1, v2, sum, acc, dt. */
+  function bounceFigs(h, o) {
+    var B = o.B, v1 = o.v1, v2 = o.v2, f1 = h.fix(v1, 1), f2 = h.fix(v2, 1), vI = '<i>v</i><sub>i</sub>', vF = '<i>v</i><sub>f</sub>'
+    var labI = vI + ' = −' + f1 + ' m/s', labF = vF + ' = +' + f2 + ' m/s', dv = '+' + h.sig(o.sum, 3) + ' m/s'
+    var k = 110 / Math.max(v1, v2), L1 = Math.max(16, v1 * k), L2 = Math.max(16, v2 * k), items
+    var floor = B.obj === 'rubber ball', kick = B.obj === 'soccer ball', puck = B.obj === 'hockey puck'
+    if (floor) {
+      var Y = 160, y1 = Y - 30 - L1, y2 = Y - 12
+      items = [{ k: 'ground', x1: 30, x2: 270, y: Y },
+        { k: 'ball', x: 80, y: q1(y1), r: 10 }, tArrow([80, y1 + 11], [80, y1 + 11 + L1], 'vel', labI),
+        tText([80, y1 - 24], 'before it hits the floor', { size: 11, muted: true }),
+        { k: 'ball', x: 200, y: y2, r: 10 }, tArrow([200, y2 - 11], [200, y2 - 11 - L2], 'vel', labF),
+        tText([200, y2 - 11 - L2 - 34], 'after it bounces', { size: 11, muted: true }),
+        tArrow([300, Y - 20], [300, Y - 64], 'mute', '+')]
+    } else {
+      var what = kick ? 'the player' : puck ? 'the boards' : 'the wall'
+      items = []
+      ;[60, 134].forEach(function (g, r) {
+        items.push({ k: 'ground', x1: kick ? 10 : 30, x2: 330, y: g })
+        if (kick) items.push({ k: 'person', x: 46, ground: g, h: 50 })
+        var hw = puck ? 14 : 10, cy = puck ? g - 4 : g - 10
+        items.push(puck ? { k: 'block', x: 210, y: cy, w: 28, h: 8 } : { k: 'ball', x: 210, y: cy, r: 10 })
+        var ay = puck ? g - 18 : cy
+        var a0 = r === 0 ? 210 - hw - 2 : 210 + hw + 2, a1 = r === 0 ? a0 - L1 : a0 + L2
+        // the value sits above the arrow, starting at the object's side and running the way the arrow points, so a short
+        // arrow's label never reaches back over the ball or the puck
+        items.push(tArrow([a0, ay], [a1, ay], 'vel'), tText([r === 0 ? a0 - 1 : a0 + 1, ay - 13], r === 0 ? labI : labF, { anchor: r === 0 ? 'end' : 'start' }))
+        items.push(tText([kick ? 76 : 42, g - 46], r === 0 ? (kick ? 'rolling toward the player' : 'before it hits ' + what) : (kick ? 'after the kick' : 'after it bounces back'), { anchor: 'start', size: 11, muted: true }))
+      })
+      if (!kick) items.unshift({ k: 'wall', x: 30, y1: 6, y2: 140, side: 'left' })
+      items.push(tArrow([210, 162], [260, 162], 'mute', '+'))
+    }
+    var cap1 = 'Taking ' + B.aw + ' as positive, the velocity reverses: −' + f1 + ' m/s before, +' + f2 + ' m/s after.'
+    var f1g = figScene('The ' + B.obj + ' before and after. Before, its velocity arrow points ' + B.tw + ': minus ' + f1 + ' m/s. After, it points ' + B.aw + ': plus ' + f2 + ' m/s. The plus direction is ' + B.aw + '.', cap1, items)
+    var aLab2 = '<i>a</i> = ' + h.sig(o.sum / o.dt, 3) + ' ' + MS2
+    if (floor) {
+      // a vertical bounce: the number line stands upright, up positive, with +v_f at the top and −v_i at the bottom
+      var kv = 180 / (v1 + v2), YF = 50, Z = YF + v2 * kv, YI = Z + v1 * kv, xa = 40, xi = 80, xf = 120, xd = 250
+      var it3 = [tText([xa, YF - 40], 'positive: upward', { size: 11, muted: true }), tText([xa, YF - 26], '<i>v</i> (m/s)'),
+        tPath([[xa, YI + 14], [xa, YF - 16]], { arrow: true, muted: true }), tPath([[xa - 4, Z], [xa + 4, Z]], { muted: true }),
+        tText([xa - 8, Z], '0', { anchor: 'end', size: 11, muted: true }), tPath([[xa + 6, Z], [xd - 10, Z]], DASH),
+        tArrow([xi, Z], [xi, YI], 'vel'), tText([xi + 8, (Z + YI) / 2], labI, { anchor: 'start' }),
+        tArrow([xf, Z], [xf, YF], 'vel'), tText([xf + 8, (Z + YF) / 2], labF, { anchor: 'start' }),
+        tPath([[xi + 4, YI], [xd - 4, YI]], DASH), tPath([[xf + 4, YF], [xd - 4, YF]], DASH),
+        tPath([[xd, YI], [xd, YF]], { arrow: true }), tPath([[xd - 5, Z], [xd + 5, Z]], { muted: true }), tText([xd, YF - 14], 'Δ<i>v</i> = ' + dv, { size: 13 }),
+        tText([xd + 10, (Z + YI) / 2], f1 + ' m/s', { anchor: 'start', size: 11, muted: true }), tText([xd + 10, (Z + YF) / 2], f2 + ' m/s', { anchor: 'start', size: 11, muted: true })]
+      if (o.acc) it3.push(tArrow([xd + 92, Z + 30], [xd + 92, Z - 30], 'acc'), tText([xd + 102, Z], aLab2, { anchor: 'start' }))
+      var f3g = figScene('An upright velocity number line, upward positive. Green arrows from zero: the initial velocity, ' + f1 + ' m/s pointing down (minus ' + f1 + '), and the final velocity, ' + f2 + ' m/s pointing up (plus ' + f2 + '). Beside them the change in velocity runs from minus ' + f1 + ' up to plus ' + f2 + ': ' + f1 + ' m/s up to zero and ' + f2 + ' m/s more, ' + bare(dv) + '.' + (o.acc ? ' An orange arrow shows the average acceleration pointing up, the same way.' : ''),
+        'Up is positive. Δ<i>v</i> runs from the tip of ' + vI + ' up to the tip of ' + vF + ': ' + f1 + ' m/s up to zero, then ' + f2 + ' m/s more, so ' + dv + '.' + (o.acc ? ' The average acceleration points the same way: upward.' : ''), it3)
+      return { figs: [f1g, f3g], look: 'The first sketch in Picture it shows the ' + B.obj + ' before and after: with upward positive, its green velocity arrow points down (−' + f1 + ' m/s) and then up (+' + f2 + ' m/s). On the upright number line in the second sketch, Δ<i>v</i> runs from −' + f1 + ' up to +' + f2 + ' m/s: ' + f1 + ' m/s up to zero and ' + f2 + ' m/s more' + (o.acc ? ', so the average acceleration points up' : '') + '.' }
+    }
+    // the change in velocity on a number line
+    var k2 = 220 / (v1 + v2), X0 = 40 + v1 * k2, XI = 40, XF = 260, mx = 150
+    var it2 = [tText([150, 0], 'positive: ' + B.aw, { size: 11, muted: true }),
+      tArrow([X0, 22], [XI, 22], 'vel', labI), tArrow([X0, 46], [XF, 46], 'vel', labF),
+      tPath([[X0, 12], [X0, 74]], DASH), tPath([[20, 80], [284, 80]], { arrow: true, muted: true }),
+      tPath([[X0, 76], [X0, 84]], { muted: true }), tText([X0, 95], '0', { size: 11, muted: true }), tText([292, 80], '<i>v</i> (m/s)', { anchor: 'start' }),
+      tPath([[XI, 28], [XI, 110]], DASH), tPath([[XF, 52], [XF, 110]], DASH),
+      tPath([[XI, 114], [XF, 114]], { arrow: true }), tText([mx, 130], 'Δ<i>v</i> = ' + dv, { size: 13 }),
+      tMeasure([XI, 150], [X0, 150], f1 + ' m/s'), tMeasure([X0, 150], [XF, 150], f2 + ' m/s')]
+    if (o.acc) it2.push(tArrow([mx - 30, 184], [mx + 30, 184], 'acc', aLab2))
+    var f2g = figScene('A velocity number line with ' + B.aw + ' positive. Green arrows from zero: the initial velocity, minus ' + f1 + ' m/s, and the final velocity, plus ' + f2 + ' m/s. Below, the change in velocity runs from minus ' + f1 + ' to plus ' + f2 + ': ' + f1 + ' m/s back to zero and ' + f2 + ' m/s more, ' + bare(dv) + '.' + (o.acc ? ' An orange arrow shows the average acceleration pointing the same way.' : ''),
+      'Δ<i>v</i> runs from the tip of ' + vI + ' to the tip of ' + vF + ': ' + f1 + ' m/s back to zero, then ' + f2 + ' m/s more, so ' + dv + '.' + (o.acc ? ' The average acceleration points the same way: ' + B.aw + '.' : ''), it2)
+    return { figs: [f1g, f2g], look: 'The first sketch in Picture it shows the ' + B.obj + ' before and after: with ' + B.aw + ' positive, its green velocity arrow points ' + B.tw + ' (−' + f1 + ' m/s) and then ' + B.aw + ' (+' + f2 + ' m/s). On the number line in the second sketch, Δ<i>v</i> runs from −' + f1 + ' to +' + f2 + ' m/s: ' + f1 + ' m/s back to zero and ' + f2 + ' m/s more.' }
+  }
+
+  /** u1-velocity-change, right-angle turn: the turn seen from above, and Δv = v_f + (−v_i) tip to tail, to scale.
+      o: T (the context), iA, iB, v1, v2, R, dirOk, acc, dt, equal. */
+  function turnFigs(h, o) {
+    function spd(x) { return h.fix(x, 1) + ' m/s' }
+    var vI = '<i>v</i><sub>i</sub>', vF = '<i>v</i><sub>f</sub>', uA = cscr(o.iA), uB = cscr(o.iB), C = [150, 150]
+    var k = 60 / Math.max(o.v1, o.v2), L1 = o.v1 * k, L2 = o.v2 * k
+    var B1 = add(C, uA, -95), B2 = add(C, uB, 62)
+    function car(p, u, lab) { var along = Math.abs(u[0]) > 0; return { k: 'block', x: q1(p[0]), y: q1(p[1]), w: along ? 24 : 12, h: along ? 12 : 24, label: lab } }
+    var pts = [add(C, uA, -140), add(C, uA, -28), C, add(C, uB, 28), add(C, uB, 140)]
+    var xsT = pts.map(function (p) { return p[0] }), ysT = pts.map(function (p) { return p[1] })
+    var items = [tPath(pts, { smooth: true, dash: true, muted: true }),
+      car(B1, uA, 'before'), tArrow(add(B1, uA, 15), add(B1, uA, 15 + L1), 'vel', vI + ' = ' + spd(o.v1)),
+      car(B2, uB, 'after'), tArrow(add(B2, uB, 15), add(B2, uB, 15 + L2), 'vel', vF + ' = ' + spd(o.v2)),
+      northArrow(q1(Math.max.apply(null, xsT) + 40), q1(Math.min.apply(null, ysT)))]
+    var f1 = figScene('The ' + o.T.obj + '’s path seen from above, north up. Before the turn its velocity arrow points ' + COMPASS[o.iA] + ', ' + spd(o.v1) + '; after the turn it points ' + COMPASS[o.iB] + ', ' + spd(o.v2) + '.',
+      'Seen from above. Before the turn the ' + o.T.obj + ' moves ' + COMPASS[o.iA] + ' at ' + spd(o.v1) + '; after it, ' + COMPASS[o.iB] + ' at ' + spd(o.v2) + '.' + (o.equal ? ' Same speed, different direction.' : ''), items)
+    var k2 = 120 / Math.max(o.v1, o.v2), O = [40, 40], F = add(O, uB, o.v2 * k2), E = add(F, cscr(opp(o.iA)), o.v1 * k2)
+    var n = awayFrom(O, E, F), dTxt = 'Δ<i>v</i> = ' + h.sig(o.R, 3) + ' m/s', b1 = unitv(F, O), b2 = unitv(F, E)
+    var lF = vF + ' = ' + spd(o.v2), lI = '−' + vI + ' = ' + spd(o.v1), av = new Avoid()
+    av.arrow(O, F).arrow(F, E).arrow(O, E)
+    var items2 = [tArrow(O, F, 'vel'), tArrow(F, E, 'vel'), tPath([O, E], { arrow: true }),
+      tPath([add(F, b1, 8), add(add(F, b1, 8), b2, 8), add(F, b2, 8)], { muted: true })]
+    // every label is placed beside its own arrow, outside the triangle first, clear of the arrows and of each other;
+    // then the north mark goes in a corner that none of them uses
+    var nF = awayFrom(O, F, E), nI = awayFrom(F, E, O)
+    items2.push(av.text(segSpots(O, F, [nF, [-nF[0], -nF[1]]], lF, 13), lF, { size: 13 }), av.text(segSpots(F, E, [nI, [-nI[0], -nI[1]]], lI, 13), lI, { size: 13 }),
+      av.text(segSpots(O, E, [n, [-n[0], -n[1]]], dTxt, 13), dTxt, { size: 13 }))
+    if (o.acc) {
+      var c = add(mid(O, E), n, 2 * sideOff(n, dTxt, 13) + 14), u = unitv(O, E), aT = '<i>a</i> = ' + h.sig(o.R / o.dt, 3) + ' ' + MS2
+      var c0 = add(c, u, -26), c1 = add(c, u, 26)
+      av.arrow(c0, c1)
+      items2.push(tArrow(c0, c1, 'acc'), av.text(segSpots(c0, c1, [n, [-n[0], -n[1]]], aT, 13), aT, { size: 13 }))
+    }
+    var xs2 = [O[0], F[0], E[0]], ys2 = [O[1], F[1], E[1]], R2 = Math.max.apply(null, xs2) + 40, L2x = Math.min.apply(null, xs2) - 40
+    var T2 = Math.min.apply(null, ys2), B2y = Math.max.apply(null, ys2)
+    var np = av.spot([[R2 + 20, T2 + 14], [R2 + 60, T2 + 14], [L2x - 20, T2 + 14], [R2 + 20, B2y - 14], [L2x - 20, B2y - 14], [R2 + 110, T2 + 14], [L2x - 70, T2 + 14]], 10, 28)
+    items2.push(northArrow(q1(np[0]), q1(np[1] - 10)))
+    var f2 = figScene('Vector subtraction to scale, north up: the final velocity, ' + spd(o.v2) + ' ' + COMPASS[o.iB] + ', then from its tip the reversed initial velocity, ' + spd(o.v1) + ' ' + COMPASS[opp(o.iA)] + '. The arrow from the start of the first to the tip of the second is the change in velocity, ' + h.sig(o.R, 3) + ' m/s, ' + o.dirOk + '.' + (o.acc ? ' An orange arrow beside it shows the average acceleration pointing the same way.' : ''),
+      'Tip to tail, to scale: ' + vF + ' (' + spd(o.v2) + ' ' + COMPASS[o.iB] + ') plus −' + vI + ' (' + spd(o.v1) + ' ' + COMPASS[opp(o.iA)] + '). They are perpendicular, so Δ<i>v</i> is the hypotenuse, ' + h.sig(o.R, 3) + ' m/s, ' + o.dirOk + '.' + (o.acc ? ' The average acceleration points the same way.' : ''), items2)
+    return { figs: [f1, f2], look: 'In the first sketch in Picture it the ' + o.T.obj + '’s velocity arrow points ' + COMPASS[o.iA] + ' before the turn and ' + COMPASS[o.iB] + ' after it' + (o.equal ? '; the two arrows have the same length but point different ways' : '') + '. The second sketch adds ' + vF + ' and the reversed initial velocity, −' + vI + ', tip to tail; Δ<i>v</i> is the arrow from the start of the first to the tip of the second.' }
+  }
+
+  /** u1-stopping-distance: the two stretches of the stop, to scale. o: v, tr, a, dR, dB, S. */
+  function stopFigs(h, o) {
+    function m(x) { return h.sig(x, 3) + ' m' }
+    var x0 = 70, W = 250, k = W / o.S, xb = x0 + o.dR * k, xs = x0 + W, Y = 80, vT = h.sig(o.v, 3) + ' m/s', aT = h.fix(o.a, 1) + ' ' + MS2
+    var items = [{ k: 'ground', x1: 0, x2: xs + 30, y: Y }, { k: 'cart', x: x0 - 28, ground: Y, w: 54, label: 'car' },
+      tArrow([x0 - 50, 30], [x0 - 6, 30], 'vel'), tText([x0 - 56, 30], '<i>v</i><sub>0</sub> = ' + vT, { anchor: 'end' }),
+      tPath([[xb, 26], [xb, Y]], DASH), tText([xb, 14], 'brakes on', { size: 11, muted: true }),
+      tPath([[xs, 26], [xs, Y]], DASH), tText([xs, 14], 'stops', { size: 11, muted: true }),
+      tArrow([(xb + xs) / 2 + 20, 48], [(xb + xs) / 2 - 20, 48], 'acc')]
+    // The acceleration and its label stay between the two dashed lines, where the car brakes: on one line above the
+    // arrow when it fits there, otherwise a above the arrow and its value below it.
+    var aLab = '<i>a</i> = ' + aT, cx = (xb + xs) / 2
+    if (textW(aLab, 13) + 12 <= xs - xb) items.push(tText([cx, 34], aLab, { size: 13 }))
+    else items.push(tText([cx, 34], '<i>a</i>', { size: 13 }), tText([cx, 63], aT))
+    items.push(tMeasure([x0, 100], [xb, 100]), tText([(x0 + xb) / 2, 113], m(o.dR)), tMeasure([xb, 100], [xs, 100]), tText([(xb + xs) / 2, 113], m(o.dB)),
+      tMeasure([x0, 136], [xs, 136]), tText([(x0 + xs) / 2, 149], m(o.S) + ' in all'))
+    var f = figScene('A car on a level road, to scale. Moving at ' + vT + ', it travels ' + m(o.dR) + ' before the brakes go on (a dashed line), then ' + m(o.dB) + ' while braking, with an acceleration of ' + bare(aT) + ' pointing backward, until it stops: ' + m(o.S) + ' in all.',
+      'To scale. For the ' + h.sig(o.tr, 2) + ' s reaction time the car keeps ' + vT + ', with no acceleration, and covers ' + m(o.dR) + '. Then the acceleration, ' + aT + ', points backward, against the velocity, and the car covers ' + m(o.dB) + ' more before it stops.', items)
+    return { figs: [f], look: 'The sketch in Picture it shows the two stretches to scale. Until the brakes go on nothing slows the car, so its velocity stays ' + vT + '; after that the orange acceleration arrow points backward, opposite the green velocity, so the car slows down until it stops.' }
+  }
+
+  /** u1-vertical-throw-signs: the trip up and the trip down side by side, to scale, with the object at the asked instant,
+      and its free-body diagram. o: place, H, v0, gv, gTxt, up, mode, t, tT, vUp, yUp, tTop, cv, cy, aTxt. */
+  function throwFigs(h, o) {
+    function plus(x) { return (x > 0 ? '+' : '') + h.sig(x, 3) }
+    var obj = o.place.obj, yTop = o.v0 * o.v0 / (2 * o.gv), s = 250 / (yTop + o.H)
+    function Y(y) { return 30 + (yTop - y) * s }
+    var Y0 = Y(0), Yt = Y(yTop), Yg = Y(-o.H), xu = 95, xd = 235, xm = 165, XR = 330, c = Math.min(10, (Y0 - Yt) / 2)
+    // up one column and down the other, joined over the top (the apex is at the true height)
+    var pts = [[xu, Y0], [xu, Yt + c], [xu, Yt], [xm, Yt], [xd, Yt], [xd, Yt + c], [xd, Yg]]
+    var Yb = Y(o.yUp), rising = o.vUp > 0, xb = rising ? xu : xd, inner = rising ? 1 : -1
+    var bridge = o.place.gr === 'the river', items = [{ k: 'ground', x1: 0, x2: XR + 20, y: q1(Yg) }]
+    if (bridge) items.push({ k: 'rect', x: 10, y: q1(Y0), w: 72, h: 7 }, { k: 'rect', x: 40, y: q1(Y0 + 7), w: 12, h: q1(Yg - Y0 - 7) })
+    else items.push({ k: 'rect', x: 20, y: q1(Y0), w: 62, h: q1(Yg - Y0) })
+    var vmax = Math.sqrt(o.v0 * o.v0 + 2 * o.gv * o.H), Lv = Math.max(14, Math.abs(o.vUp) * 60 / vmax)
+    if (!rising) Lv = Math.max(14, Math.min(Lv, Yg - Yb - 14))
+    var vLab = o.mode === 'v' ? '<i>v</i> = ' + plus(o.cv) + ' m/s' : '<i>v</i>', aLab = '<i>a</i> = ' + o.aTxt + ' ' + MS2
+    var tLab = '<i>t</i> = ' + o.tT + ' s', tw = textW(tLab, 12)
+    // a falling ball’s velocity value sits just past the arrow tip (or a little lower), in a gap left in the dashed path
+    var gapV = !rising && o.mode === 'v', tyV = Yb + 9 + Lv, gapEnd = tyV + (Yb - Yt < 24 ? 42 : 28)   // lower when its acceleration label is pushed down by the top of the path
+    if (gapV) pts[pts.length - 1] = [xd, tyV]
+    // the launch level and the ball's level, labelled at the right; kept at least 15 apart
+    var yL = Y0, yB = Yb
+    if (o.mode === 'y' && Math.abs(yB - yL) < 15) { var mid2 = (yL + yB) / 2, sg = yB > yL ? 1 : -1; yL = mid2 - sg * 7.5; yB = mid2 + sg * 7.5 }
+    // the launch level is marked to the right of the down column; a falling ball's time label sits just above it
+    // when the ball is near that level
+    var xL = xd + 12, tY = !rising && Math.abs(Yb - Y0) < 14 ? Math.min(Yb, Y0) - 12 : Yb
+    if (gapV && Y0 > tyV - 4 && Y0 < gapEnd + 4) xL = Math.max(xL, xb + textW(vLab, 13) / 2 + 10)
+    if (gapV && gapEnd < Yg - 4) items.push(tPath([[xd, gapEnd], [xd, Yg]], DASH))
+    // The acceleration arrow stands beside the ball on the side toward the middle; near the top of the flight it starts
+    // just under the path over the top, so it never crosses it. Its label is placed on the open side, clear of the
+    // roof, cliff or bridge, the dashed lines and the other labels.
+    var ax = xb + inner * 18, aTop = Math.max(Yb - 14, Yt + 5), aBot = aTop + 28
+    // y mode: the ball's level, dashed to its label at the right; for a rising ball right under the top it would run
+    // along the path over the top, so only the part right of the trip down is drawn
+    var lvl = o.mode === 'y' && Math.abs(Yb - Y0) >= 8 ? [[rising ? (Yb - Yt < 8 ? xd + 12 : xb + 26) : tY !== Yb ? xb + 12 : xb + 16 + tw, Yb], [XR, Yb]] : null
+    var tItem = rising ? tText([xb - 12, Math.min(Yb, Y0 - 9)], tLab, { anchor: 'end' }) : tText([xb + 12, tY], tLab, { anchor: 'start' })
+    var vA = rising ? [[xb, Yb - 9], [xb, Yb - 9 - Lv]] : [[xb, Yb + 9], [xb, Yb + 9 + Lv]], av = new Avoid()
+    av.line(pts).line([[xL, Y0], [XR, Y0]]).line([[0, Yg], [XR + 20, Yg]]).box([xb, Yb], 8, 8).box([xm, Yt - 10], textW('top, 0.000 s', 11) / 2 + 3, 9)
+      .box([tItem.anchor === 'end' ? tItem.x - tw / 2 : tItem.x + tw / 2, tItem.y], tw / 2 + 3, 9).arrow(vA[0], vA[1]).line([[ax, aTop], [ax, aBot]])
+    if (bridge) av.box([46, Y0 + 3.5], 36, 3.5).box([46, (Y0 + Yg) / 2], 6, (Yg - Y0) / 2)
+    else av.box([51, (Y0 + Yg) / 2], 31, (Yg - Y0) / 2)
+    if (lvl) av.line(lvl)
+    var am = aTop + 14, as = inner > 0 ? 'start' : 'end', ox = ax + inner * 8
+    var aItem = av.text([[ox, am, as], [ox, am + 12, as], [ox, am - 12, as], [ox, aBot - 2, as], [ox, aTop + 2, as], [ox, aBot + 12, as], [ox, aTop - 10, as],
+      [ax, aBot + 12], [ax + inner * 20, aBot + 14, as], [ox, am + 24, as], [ox, am - 24, as]], aLab, { size: 13 })
+    items.push(tPath([[xL, Y0], [XR, Y0]], DASH), tText([XR + 6, yL], '<i>y</i> = 0 (launch)', { anchor: 'start', size: 11 }),
+      tPath(pts, { smooth: true, dash: true, muted: true }), tText([xm, Yt - 10], 'top, ' + h.sig(o.tTop, 3) + ' s', { size: 11, muted: true }),
+      { k: 'ball', x: xb, y: q1(Yb), r: 7 }, tItem, tArrow([ax, aTop], [ax, aBot], 'acc'), aItem,
+      tArrow(vA[0], vA[1], 'vel', vLab),
+      tMeasure([8, Yg], [8, Y0], '<i>H</i> = ' + h.fix(o.H, 0) + ' m'),
+      tText([XR - 20, Yg + 18], o.place.gr, { size: 11, muted: true }),
+      tArrow([XR + 100, Yg - (o.up ? 20 : 56)], [XR + 100, Yg - (o.up ? 56 : 20)], 'mute', '+'))
+    if (o.mode === 'y') {
+      if (lvl) items.push(tPath(lvl, DASH))
+      items.push(tText([XR + 6, yB], '<i>y</i> = ' + plus(o.cy) + ' m', { anchor: 'start' }))
+    }
+    var posWord = o.up ? 'upward' : 'downward', where = o.yUp > 0 ? 'above' : 'below'
+    var f1 = figScene('The ' + obj + '’s trip up and trip down drawn side by side, to scale, from a launch point ' + h.fix(o.H, 0) + ' m over ' + o.place.gr + '. The plus direction is ' + posWord + '. At ' + o.tT + ' s the ' + obj + ' is ' + h.sig(Math.abs(o.yUp), 3) + ' m ' + where + ' the launch point, moving ' + (rising ? 'up' : 'down') + '; its acceleration arrow points down, a = ' + bare(o.aTxt) + ' m/s².',
+      'The trip up and the trip down are drawn side by side; the ' + obj + ' really moves along one vertical line. With ' + posWord + ' positive, <i>a</i> = ' + o.aTxt + ' ' + MS2 + ' everywhere. At ' + o.tT + ' s it is ' + (rising ? 'still rising' : 'on its way down') + (o.mode === 'y' ? ', ' + h.sig(Math.abs(o.yUp), 3) + ' m ' + where + ' the launch point' : '') + '.', items)
+    var f2 = flightFbd(obj, o.gTxt, 'Once it leaves the hand, gravity is the only force on the ' + obj + ', so its acceleration is <i>g</i> downward the whole flight, even at the top.')
+    return { figs: [f1, f2], look: 'In the sketch in Picture it, ' + posWord + ' is positive and <i>y</i> = 0 at the launch point. Once the ' + obj + ' leaves the hand, gravity is the only force on it, so the orange acceleration arrow points down everywhere, even at the top. At ' + o.tT + ' s it has ' + (rising ? 'not yet reached' : 'already passed') + ' the top (' + h.sig(o.tTop, 3) + ' s), so its green velocity arrow points ' + (rising ? 'up' : 'down') + '.' }
+  }
+
+  /** u1-vt-area: the trip the graph describes, to scale: the leg out while v > 0, the leg back while v < 0, and the
+      displacement from start to end. Drawn upright for the elevator. o: obj, A1, A2, A3p, A3n, D, S, tc, t3, mode, x0. */
+  function vtFigs(h, o) {
+    var U = o.obj.u, n = o.obj.n, Aout = o.A1 + o.A2 + o.A3p, p0 = o.x0, pT = p0 + Aout, pE = p0 + o.D
+    function m(x) { return h.sig(x, 3) + ' ' + U }
+    var lo = Math.min(p0, pE), hi = pT, vert = n === 'elevator', items = []
+    var outTxt = '0 to ' + o.tc + ' s: ' + m(Aout), backTxt = o.tc + ' to ' + o.t3 + ' s: ' + m(o.A3n) + ' back'
+    var dTxt = 'displacement ' + (o.D > 0 ? '+' : '') + m(o.D), vPos = '<i>v</i> positive', vNeg = '<i>v</i> negative'
+    var startTxt = o.mode === 'pos' ? 'start, <i>x</i> = ' + h.fix(o.x0, 1) + ' ' + U : 'start, 0 s'
+    var endTxt = o.mode === 'pos' ? o.t3 + ' s, <i>x</i> = ' + m(o.x0 + o.D) : 'end, ' + o.t3 + ' s'
+    if (!vert) {
+      var k = 240 / (hi - lo), y1 = 46, y2 = 104, y3 = 144
+      var X = function (p) { return 40 + (p - lo) * k }
+      // the leg-back text sits over its leg if it fits there (clear of the turn and of the line dropped from the start),
+      // otherwise beside the turn
+      var bw = Math.max(textW(backTxt, 12), textW(vNeg, 11)) / 2 + 4, bx = Math.min((X(pT) + X(pE)) / 2, X(pT) - 6 - bw), over = Math.abs(bx - X(p0)) > bw + 4
+      items.push(tText([(X(p0) + X(pT)) / 2, y1 - 28], outTxt), tText([(X(p0) + X(pT)) / 2, y1 - 14], vPos, { size: 11, muted: true }),
+        tPath([[X(p0), y1], [X(pT), y1]], DASHA),
+        tPath([[X(pT) + 3, y1 + 2], [X(pT) + 22, (y1 + y2) / 2], [X(pT) + 3, y2 - 2]], { smooth: true, muted: true }),
+        tText([X(pT) + 28, (y1 + y2) / 2], 'turns at ' + o.tc + ' s', { anchor: 'start', size: 11, muted: true }),
+        over ? tText([bx, y2 - 30], backTxt) : tText([X(pT) + 14, y2 + 16], backTxt, { anchor: 'start' }),
+        over ? tText([bx, y2 - 16], vNeg, { size: 11, muted: true }) : tText([X(pT) + 14, y2 + 30], vNeg, { anchor: 'start', size: 11, muted: true }),
+        tPath([[X(pT), y2], [X(pE), y2]], DASHA),
+        tPath([[X(p0), y3], [X(pE), y3]], { arrow: true }), tText([(X(p0) + X(pE)) / 2, y3 + 16], dTxt),
+        tPath([[X(p0), y1 + 4], [X(p0), y3]], DASH), tPath([[X(pE), y2 + 4], [X(pE), y3]], DASH),
+        tText([X(p0) - 8, y1], startTxt, { anchor: 'end', size: 11, muted: true }),
+        // the end label sits left of the leg back's tip; when the line dropped from the start would run through it (a
+        // small displacement to the right), it goes just below the leg back, starting right of the tip, instead
+        X(p0) < X(pE) + 2 && X(p0) > X(pE) - 12 - textW(endTxt, 11) ? tText([X(pE) + 6, y2 + 16], endTxt, { anchor: 'start', size: 11, muted: true })
+          : tText([X(pE) - 8, y2], endTxt, { anchor: 'end', size: 11, muted: true }))
+    } else {
+      var kv = 180 / (hi - lo), c1 = 60, c2 = 200, c3 = Math.max(330, c2 + 34 + textW(backTxt, 12))
+      var Y = function (p) { return 40 + (hi - p) * kv }, ym = Math.min((Y(pT) + Y(pE)) / 2, Y(pE) - 8)   // clear of the end label below the tip
+      items.push(tPath([[c1, Y(p0)], [c1, Y(pT)]], DASHA), tText([c1 + 10, (Y(p0) + Y(pT)) / 2 - 8], outTxt, { anchor: 'start' }),
+        tText([c1 + 10, (Y(p0) + Y(pT)) / 2 + 8], vPos, { anchor: 'start', size: 11, muted: true }),
+        tPath([[c1 + 2, Y(pT) - 4], [(c1 + c2) / 2, Y(pT) - 30], [c2 - 2, Y(pT) - 4]], { smooth: true, muted: true }),
+        tText([(c1 + c2) / 2, Y(pT) - 32], 'turns at ' + o.tc + ' s', { size: 11, muted: true }),
+        tPath([[c2, Y(pT)], [c2, Y(pE)]], DASHA), tText([c2 + 10, ym - 8], backTxt, { anchor: 'start' }),
+        tText([c2 + 10, ym + 8], vNeg, { anchor: 'start', size: 11, muted: true }),
+        tPath([[c3, Y(p0)], [c3, Y(pE)]], { arrow: true }), tText([c3 + 10, (Y(p0) + Y(pE)) / 2], dTxt, { anchor: 'start' }),
+        tText([c1, Y(p0) + 15], startTxt, { size: 11, muted: true }), tText([c2, Y(pE) + 15], endTxt, { size: 11, muted: true }),
+        tText([c3, Y(p0) + (o.D > 0 ? 15 : -12)], 'start', { size: 11, muted: true }), tText([c3, Y(pE) + (o.D > 0 ? -12 : 15)], 'end', { size: 11, muted: true }))
+    }
+    var cap = 'While the velocity is positive the ' + n + ' moves ' + m(Aout) + ' (all the area on the positive side); while it is negative it comes ' + m(o.A3n) + ' back. '
+    cap += o.mode === 'dist' ? 'Distance counts both dashed legs: ' + h.sig(Aout, 3) + ' + ' + h.sig(o.A3n, 3) + ' = ' + m(o.S) + '.'
+      : o.mode === 'pos' ? 'Starting at <i>x</i> = ' + h.fix(o.x0, 1) + ' ' + U + ', the displacement of ' + m(o.D) + ' brings it to <i>x</i> = ' + m(o.x0 + o.D) + '.'
+        : 'The solid arrow from start to end is the displacement, ' + m(o.D) + '.'
+    var f = figScene('The ' + n + '’s trip drawn from the graph' + (vert ? ', upward positive' : '') + '. A dashed arrow out: ' + bare(outTxt) + ', with positive velocity. It turns at ' + o.tc + ' s, and a dashed arrow back: ' + bare(backTxt) + ', with negative velocity. A solid arrow from the start to the end: ' + bare(dTxt) + '.', cap, items)
+    return { figs: [f], look: 'The sketch in Picture it turns the graph into the ' + n + '’s trip: from 0 to ' + o.tc + ' s the velocity is positive and the ' + n + ' moves ' + m(Aout) + ' ' + o.obj.pos + '; from ' + o.tc + ' to ' + o.t3 + ' s it is negative and the ' + n + ' comes ' + m(o.A3n) + ' back. The solid arrow from start to end is the displacement.' }
+  }
+
+  /** Time labels beside a row or column of dots, leaving out any that would crowd the next one (the last is always kept).
+      at(i) is the dot's screen position; side 'below' (a row) or 'left' (a column). */
+  function dotLabels(labels, at, side) {
+    var out = [], edge = Infinity, i
+    for (i = labels.length - 1; i >= 0; i--) {
+      var p = at(i), w = textW(labels[i], 11)
+      if (side === 'below') {
+        if (p[0] + w / 2 + 4 > edge) continue
+        out.push(tText([p[0], p[1] + 16], labels[i], { size: 11, muted: true })); edge = p[0] - w / 2
+      } else {
+        var d = Math.abs(edge - p[1])
+        if (edge !== Infinity && d < 15) continue
+        out.push(tText([p[0] - 12, p[1]], labels[i], { anchor: 'end', size: 11, muted: true })); edge = p[1]
+      }
+    }
+    return out
+  }
+
+  /** u1-linearize-xt2: the data as a motion diagram, and x plotted against t² with its slope.
+      o: ctx, tau, n, c, cm, a, k, tf (writes a time), xnTxt, xLab (the last position in m, as text), tn. */
+  function linFigs(h, o) {
+    var n = o.n, pos = [], labels = [], i, obj = o.ctx.obj
+    for (i = 0; i <= n; i++) { pos.push(o.c * i * i * (o.cm ? 0.01 : 1)); labels.push(o.tf(i * o.tau) + ' s') }
+    var pn = pos[n], dir = o.ctx.drop ? 'down' : obj === 'elevator' ? 'up' : 'right', items
+    if (dir === 'right') {
+      var k = 250 / pn, Yr = 50
+      var at = function (j) { return [40 + pos[j] * k, Yr] }
+      items = [{ k: 'dots', pts: pos.map(function (p, j) { return qp(at(j)) }) }].concat(dotLabels(labels, at, 'below'))
+      items.push(tArrow([40, 20], [96, 20], 'acc', '<i>a</i>'), tMeasure([40, 84], [40 + pn * k, 84], o.xnTxt + ' in ' + o.tf(o.tn) + ' s'),
+        tText([30, Yr], 'from rest', { anchor: 'end', size: 11, muted: true }))
+    } else {
+      var kv = 190 / pn
+      var atv = function (j) { return [70, dir === 'down' ? 30 + pos[j] * kv : 30 + (pn - pos[j]) * kv] }
+      items = [{ k: 'dots', pts: pos.map(function (p, j) { return qp(atv(j)) }) }].concat(dotLabels(labels, atv, 'left'))
+      var ym = 30 + 95
+      items.push(tArrow([110, dir === 'down' ? ym - 28 : ym + 28], [110, dir === 'down' ? ym + 28 : ym - 28], 'acc', '<i>a</i>'),
+        tMeasure([150, atv(0)[1]], [150, atv(n)[1]], o.xnTxt + ' in ' + o.tf(o.tn) + ' s'))
+    }
+    var f1 = figScene('Motion diagram of the ' + obj + ': one dot for each time in the table, ' + o.tf(o.tau) + ' s apart, starting from rest' + (dir === 'right' ? '' : dir === 'down' ? ', moving down' : ', moving up') + '. Each gap is longer than the one before. An orange arrow shows the constant acceleration in the direction of motion. The ' + obj + ' covers ' + bare(o.xnTxt) + ' in ' + o.tf(o.tn) + ' s.',
+      'Equal times between dots, ' + o.tf(o.tau) + ' s apart, and each gap is longer than the one before: the ' + obj + ' speeds up from rest with a constant acceleration (orange).' + (dir === 'down' ? ' Here <i>x</i> is measured downward from the release point.' : ''), items)
+    // x against t²: a straight line through the origin
+    var t2n = o.tn * o.tn, GX = 220, GY = 130, O = [60, 170]
+    var GP = function (t2, x) { return [O[0] + t2 / t2n * GX, O[1] - x / pn * GY] }
+    var last = GP(t2n, pn), M = GP(t2n / 2, pn / 2), pts = []
+    for (i = 0; i <= n; i++) pts.push(qp(GP(i * o.tau * i * o.tau, pos[i])))
+    var items2 = [tPath([[O[0], O[1] + 8], [O[0], O[1] - GY - 26]], { arrow: true, muted: true }), tPath([[O[0] - 8, O[1]], [O[0] + GX + 30, O[1]]], { arrow: true, muted: true }),
+      tText([O[0] + 8, O[1] - GY - 30], '<i>x</i> (m)', { anchor: 'start' }), tText([O[0] + GX + 36, O[1]], '<i>t</i><sup>2</sup> (s<sup>2</sup>)', { anchor: 'start' }),
+      tPath([O, GP(1.08 * t2n, 1.08 * pn)]), { k: 'dots', r: 3.5, pts: pts },
+      tPath([last, [last[0], O[1]]], DASH), tPath([last, [O[0], last[1]]], DASH),
+      tPath([[last[0], O[1] - 3], [last[0], O[1] + 3]], { muted: true }), tText([last[0], O[1] + 14], h.sig(t2n, 3), { size: 11, muted: true }),
+      tText([O[0] - 6, last[1]], o.xLab, { anchor: 'end', size: 11, muted: true }),
+      tText([M[0] + 16, M[1] + 16], 'slope = ½<i>a</i>', { anchor: 'start' }), tText([M[0] + 16, M[1] + 31], '= ' + h.sig(o.k, 3) + ' ' + MS2, { anchor: 'start' })]
+    var f2 = figScene('Graph of position x in metres against time squared. The ' + (n + 1) + ' data points lie on a straight line through the origin, ending at ' + bare(o.xLab) + ' m at ' + h.sig(t2n, 3) + ' s². The slope is one half of a: ' + h.sig(o.k, 3) + ' m/s².',
+      'Plotted against <i>t</i><sup>2</sup>, the data lie on a straight line through the origin. Its slope, ' + h.sig(o.k, 3) + ' ' + MS2 + ', is ½<i>a</i>, so <i>a</i> = ' + h.sig(o.a, 3) + ' ' + MS2 + '.', items2, { legend: false })
+    return { figs: [f1, f2], look: 'The first sketch in Picture it shows the data as a motion diagram: equal times between dots, with gaps that keep growing, so the ' + obj + ' speeds up from rest with a constant acceleration. The second sketch plots <i>x</i> against <i>t</i><sup>2</sup>: the points lie on a straight line through the origin, and its slope is ½<i>a</i>.' }
+  }
+
+  /** u1-river-crossing: the crossing seen from above. o: ctx, vb, vc, W, mode, drift, vAcross. */
+  function riverFigs(h, o) {
+    function sp(x) { return h.fix(x, 1) + ' m/s' }
+    var n = o.ctx.n, top = 30, bot = 170, vbL = '<i>v</i><sub>b</sub> = ' + sp(o.vb), vcL = '<i>v</i><sub>c</sub> = ' + sp(o.vc)
+    var items = [{ k: 'ceiling', x1: 0, x2: 330, y: top }, { k: 'ground', x1: 0, x2: 330, y: bot },
+      tArrow([236, 62], [282, 62], 'mute'), tText([259, 50], 'current', { size: 11, muted: true }), tArrow([236, 140], [282, 140], 'mute'),
+      tMeasure([318, bot], [318, top]), tText([326, 100], '<i>W</i> = ' + h.fix(o.W, 0) + ' m', { anchor: 'start' }),
+      tText([160, bot + 22], 'view from above', { size: 11, muted: true })]
+    function boat(x, y, rot) { return o.ctx.self ? { k: 'ball', x: x, y: y, r: 7 } : { k: 'block', x: x, y: y, w: 14, h: 26, rot: q1(rot || 0) } }
+    var f
+    if (o.mode !== 'aim') {
+      var x0 = 90, y0 = bot - 18, xl = x0 + (bot - top) * o.vc / o.vb, Lc = 50 * o.vc / o.vb
+      items.push(tPath([[x0, y0 - 70], [x0, top]], DASH), tPath([[x0, y0], [xl, top]], DASH), boat(x0, y0), tText([x0 - 14, y0], n, { anchor: 'end' }),
+        { k: 'dot', x: q1(xl), y: top },
+        tArrow([x0, y0 - 15], [x0, y0 - 65], 'vel'), tText([x0 - 8, y0 - 42], vbL, { anchor: 'end' }),
+        tArrow([x0 + 9, y0], [x0 + 9 + Lc, y0], 'vel'), tText([x0 + 15 + Lc, y0 + 1], vcL, { anchor: 'start' }),
+        tMeasure([x0, 12], [xl, 12]), tText([(x0 + xl) / 2, 0], o.mode === 'drift' ? h.sig(o.drift, 3) + ' m' : 'downstream', o.mode === 'drift' ? {} : { size: 11, muted: true }),
+        tText([(x0 + xl) / 2 + 12, (y0 + top) / 2 + 2], 'path over the ground', { anchor: 'start', size: 11, muted: true }))
+      f = figScene('View from above of a river ' + h.fix(o.W, 0) + ' m wide. The ' + n + ' starts at the near bank pointed straight across. Its velocity relative to the water, ' + sp(o.vb) + ', points straight across; the current adds ' + sp(o.vc) + ' along the banks. Its path over the ground is a dashed diagonal that reaches the far bank downstream' + (o.mode === 'drift' ? ', ' + h.sig(o.drift, 3) + ' m from the point straight across' : ' of the point straight across') + '.',
+        'Seen from above. The ' + n + ' points straight across at ' + sp(o.vb) + '; the current adds ' + sp(o.vc) + ' along the banks. It lands downstream' + (o.mode === 'drift' ? ', ' + h.sig(o.drift, 3) + ' m from the point opposite the start' : '') + ', but it still moves across at ' + sp(o.vb) + '.', items)
+      return { figs: [f], look: 'The sketch in Picture it, seen from above, shows the ' + n + '’s own velocity, ' + sp(o.vb) + ', pointing straight across and the current’s ' + sp(o.vc) + ' pointing along the banks. The two arrows are perpendicular, so the current never brings the ' + n + ' closer to the far bank; it only carries it downstream along the dashed path.' }
+    }
+    var phi = Math.asin(o.vc / o.vb), xa = 150, ya = bot - 18, L = 92, P = [xa, ya - 14]
+    var T1 = [xa - L * Math.sin(phi), P[1] - L * Math.cos(phi)], T2 = [xa, T1[1]], across = h.sig(o.vAcross, 3) + ' m/s', acL = across + ' across'
+    items.push(tPath([[xa, T2[1] - 4], [xa, top]], DASH), boat(xa, ya, phi / D2R), tText([xa + 14, ya + 4], n, { anchor: 'start' }), { k: 'dot', x: xa, y: top },
+      tArrow(P, T1, 'mute'), tArrow(T1, T2, 'mute'), tArrow(P, T2, 'vel'),
+      sideText(mid(P, T1), awayFrom(P, T1, T2), vbL), tText([T1[0] - 6, T1[1]], vcL, { anchor: 'end' }), tText([xa + 8, (P[1] + T2[1]) / 2], acL, { anchor: 'start' }))
+    f = figScene('View from above of a river ' + h.fix(o.W, 0) + ' m wide. The ' + n + ' is aimed partly upstream. Tip to tail: a grey arrow for its velocity relative to the water, ' + sp(o.vb) + ', up and upstream; from its tip a grey arrow for the current, ' + sp(o.vc) + ', downstream, ending straight across from the start. The green arrow, the velocity relative to the ground, points straight across: ' + across + '.',
+      'Seen from above. Tip to tail, the ' + n + '’s ' + sp(o.vb) + ' relative to the water (grey, aimed upstream) plus the current’s ' + sp(o.vc) + ' (grey) gives ' + across + ' straight across (green).', items)
+    return { figs: [f], look: 'The sketch in Picture it adds the two velocities tip to tail, as seen from above: the ' + n + '’s ' + sp(o.vb) + ' relative to the water is the long side of a right triangle, the current’s ' + sp(o.vc) + ' is one short side, and the green velocity relative to the ground, straight across the river, is the other short side.' }
+  }
+
+  /** u1-relative-line, one moving object seen from another: two lanes, seen from the ground and from the first object,
+      the plus direction to the right. o: pr, P, vA, vB (ground) or rr (relative), mode, u, dp, V (writes v with a subscript). */
+  function laneFigs(h, o) {
+    var pr = o.pr, a = pr.a, b = pr.b, V = o.V
+    function pl(x) { return (x > 0 ? '+' : '') + h.fix(x, o.dp) + ' ' + o.u }
+    function body(name, g) {
+      if (/car|truck|train/.test(name)) return { k: 'cart', id: name, x: 150, ground: g, w: /train/.test(name) ? 112 : 64, label: name }
+      if (/boat|kayak/.test(name)) return { k: 'block', id: name, x: 150, ground: g, w: 72, h: 18, label: name }
+      return { k: 'person', id: name, x: 150, ground: g, h: 44, label: name }
+    }
+    var vB = o.mode === 'rel' ? o.vB : o.Bg, r = o.mode === 'rel' ? o.r : o.rr
+    var k = 90 / Math.max(Math.abs(o.vA), Math.abs(vB), Math.abs(r))
+    function lanes(title, va, vb, la, lb) {
+      var items = [tText([150, -14], title, { muted: true }), { k: 'ground', x1: 0, x2: 300, y: 64 }, { k: 'ground', x1: 0, x2: 300, y: 144 }, body(pr.A, 64), body(pr.B, 144)]
+      ;[[va, 64, la], [vb, 144, lb]].forEach(function (q) {
+        var y = q[1] - 50
+        items.push(q[0] === 0 ? tText([150, y], q[2]) : tArrow([150, y], [150 + (q[0] > 0 ? 1 : -1) * Math.max(14, Math.abs(q[0]) * k), y], 'vel', q[2]))
+      })
+      items.push(tArrow([10, 168], [44, 168], 'mute', '+ ' + o.P))
+      return items
+    }
+    var ground = lanes('seen from the ground', o.vA, vB, V(a + 'G') + ' = ' + pl(o.vA), V(b + 'G') + ' = ' + pl(vB))
+    var fromA = lanes('seen from the ' + pr.A, 0, r, '<i>v</i> = 0', V(b + a) + ' = ' + pl(r))
+    var gAlt = 'Seen from the ground, ' + o.P + ' positive (to the right): the ' + pr.A + ' moves at ' + pl(o.vA) + ' and the ' + pr.B + ' at ' + pl(vB) + '.'
+    var aAlt = 'Seen from the ' + pr.A + ', which is at rest in its own frame: the ' + pr.B + ' moves at ' + pl(r) + '.'
+    if (o.mode === 'rel') {
+      return { figs: [figScene(gAlt, 'Seen from the ground, ' + o.P + ' positive: the ' + pr.A + ' moves at ' + pl(o.vA) + ' and the ' + pr.B + ' at ' + pl(vB) + '.', ground),
+        figScene(aAlt, 'Seen from the ' + pr.A + ', the ' + pr.A + ' is at rest: take its ' + pl(o.vA) + ' away from every velocity, so the ' + pr.B + ' moves at ' + pl(r) + '.', fromA)],
+        look: 'The first sketch in Picture it shows both velocities relative to the ground, with ' + o.P + ' positive. The second shows the same moment as seen from the ' + pr.A + ', which is at rest in its own frame: every velocity loses the ' + pr.A + '’s ' + pl(o.vA) + ', so the ' + pr.B + '’s arrow becomes ' + pl(r) + '.' }
+    }
+    return { figs: [figScene(aAlt, 'Seen from the ' + pr.A + ': the ' + pr.A + ' is at rest and the ' + pr.B + ' moves at ' + pl(r) + ' (' + o.P + ' positive).', fromA),
+      figScene(gAlt, 'Seen from the ground: add the ' + pr.A + '’s ' + pl(o.vA) + ' to every velocity, so the ' + pr.B + ' moves at ' + pl(vB) + '.', ground)],
+      look: 'The first sketch in Picture it shows what ' + pr.obs + ' sees: the ' + pr.A + ' at rest and the ' + pr.B + ' moving at ' + pl(r) + '. The second shows the ground’s view: every velocity gains the ' + pr.A + '’s ' + pl(o.vA) + ', so the ' + pr.B + ' moves at ' + pl(vB) + '.' }
+  }
+
+  /** u1-relative-line, walking on a moving vehicle: the vehicle and the walker, and the two velocities added tip to tail.
+      o: wk, vT, vP, vPs, w, fwd, P, V, dirOf. */
+  function walkFigs(h, o) {
+    var wk = o.wk, t = wk.t, V = o.V
+    function pl(x) { return (x > 0 ? '+' : '') + h.fix(x, 1) + ' m/s' }
+    var thing = wk.thing, who = wk.wS, k = 100 / Math.max(Math.abs(o.vT), Math.abs(o.vP)), short = false
+    function len(v) { var L = Math.abs(v) * k; if (L < 16) { short = true; L = 16 } return L * (v > 0 ? 1 : -1) }
+    var items, floor, carY, cx = 140
+    if (thing === 'train') {
+      floor = 112; carY = 22
+      items = [{ k: 'rect', x: 0, y: 40, w: 280, h: 72, fill: 'none' }, { k: 'ball', x: 40, y: 118, r: 6 }, { k: 'ball', x: 240, y: 118, r: 6 },
+        { k: 'ground', x1: -10, x2: 290, y: 124 }, tText([10, 54], 'train', { anchor: 'start', size: 11, muted: true })]
+    } else if (thing === 'walkway') {
+      floor = 100; carY = 130
+      items = [{ k: 'rect', x: 0, y: 100, w: 280, h: 12, fill: 'none' }, tText([10, 148], 'moving walkway', { anchor: 'start', size: 11, muted: true })]
+    } else {
+      floor = 90; carY = 142
+      items = [{ k: 'rect', x: 0, y: 90, w: 280, h: 34, label: 'ship' }]
+    }
+    items.push({ k: 'person', x: cx, ground: floor, h: 56 })
+    var sh = floor - 56 * 0.62
+    items.push(tArrow([cx, carY], [cx + len(o.vT), carY], 'vel', V(t + 'G') + ' = ' + pl(o.vT)),
+      tArrow([cx + (o.vP > 0 ? 12 : -12), sh], [cx + (o.vP > 0 ? 12 : -12) + len(o.vP), sh], 'vel', V('P' + t) + ' = ' + pl(o.vP)),
+      tArrow([216, carY === 22 ? 148 : carY + 30], [250, carY === 22 ? 148 : carY + 30], 'mute', '+ ' + o.P))
+    var dirW = o.fwd ? wk.fw : wk.bw
+    var f1 = figScene('The ' + thing + ' moves ' + o.dirOf(o.vT) + ' at ' + h.fix(Math.abs(o.vT), 1) + ' m/s relative to the ground. On it the ' + who + ' walks ' + dirW + ' at ' + h.fix(o.vPs, 1) + ' m/s relative to the ' + thing + '. ' + o.P + ' is positive, to the right.',
+      (short ? 'Not to scale. ' : '') + 'The ' + thing + ' moves ' + o.dirOf(o.vT) + ' at ' + h.fix(Math.abs(o.vT), 1) + ' m/s over the ground; on it the ' + who + ' walks ' + dirW + ' at ' + h.fix(o.vPs, 1) + ' m/s relative to the ' + thing + '.', items)
+    // tip to tail, in screen units: the vehicle's arrow, then the walker's from its tip, then their sum
+    var kk = 220 / Math.max(Math.abs(o.vT), Math.abs(o.w), Math.abs(o.vP)), short2 = false
+    var LT = o.vT * kk, LP = o.vP * kk
+    if (Math.abs(LP) < 16) { short2 = true; LP = 16 * (o.vP > 0 ? 1 : -1) }
+    var lo = Math.min(0, LT, LT + LP), p0 = 20 - lo, p1 = p0 + LT, p2 = p1 + LP
+    var items2 = [tText([(p0 + p1) / 2, 8], 'the ' + thing + ' relative to the ground: ' + pl(o.vT), { size: 11 }),
+      tArrow([p0, 24], [p1, 24], 'vel'), tPath([[p1, 28], [p1, 54]], DASH),
+      tText([p1 + (o.vP > 0 ? 8 : -8), 44], 'the ' + who + ' relative to the ' + thing + ': ' + pl(o.vP), { anchor: o.vP > 0 ? 'start' : 'end', size: 11 }),
+      tArrow([p1, 58], [p2, 58], 'vel'), tPath([[p2, 62], [p2, 88]], DASH), tArrow([p0, 92], [p2, 92], 'vel'),
+      tText([(p0 + p2) / 2, 108], 'the ' + who + ' relative to the ground: ' + pl(o.w), { size: 11 })]
+    var f2 = figScene('The two velocities added tip to tail' + (short2 ? '' : ', to scale') + ', ' + o.P + ' positive. An arrow of ' + pl(o.vT) + ' for the ' + thing + ' relative to the ground; from its tip an arrow of ' + pl(o.vP) + ' for the ' + who + ' relative to the ' + thing + '. Their sum, drawn below from the same start, is ' + pl(o.w) + ', pointing ' + o.dirOf(o.w) + '.',
+      (short2 ? 'Not to scale' : 'To scale') + ', ' + o.P + ' positive. Tip to tail, ' + pl(o.vT) + ' and ' + pl(o.vP) + ' make ' + pl(o.w) + ': ' + o.dirOf(o.w) + '.', items2, { legend: false })
+    return { figs: [f1, f2], look: 'In the first sketch in Picture it the ' + thing + ' carries the ' + who + ' ' + o.dirOf(o.vT) + ' at ' + h.fix(Math.abs(o.vT), 1) + ' m/s while the ' + who + ' walks ' + dirW + ' at ' + h.fix(o.vPs, 1) + ' m/s relative to it. The second sketch adds the two velocities tip to tail; the bottom arrow, ' + pl(o.w) + ', is the ' + who + '’s velocity relative to the ground.' }
+  }
+
+  /** The support a horizontal launch leaves from, its edge at x = xe and top at y = yt, over the ground at y = yg.
+      Returns [items, x of its left side]. */
+  function launchSite(kind, xe, yt, yg) {
+    if (kind === 'table') return [[{ k: 'table', x: q1(xe - 46), y: q1(yt), w: 46, h: q1(yg - yt) }], xe - 46]
+    if (kind === 'platform') return [[{ k: 'rect', x: q1(xe - 40), y: q1(yt), w: 40, h: 5 }, { k: 'rect', x: q1(xe - 34), y: q1(yt + 5), w: 7, h: q1(yg - yt - 5) }], xe - 40]
+    if (kind === 'drone') return [[{ k: 'rect', x: q1(xe - 16), y: q1(yt - 19), w: 32, h: 7 }, tPath([[xe, yt + 8], [xe, yg]], DASH)], xe - 16]
+    return [[{ k: 'rect', x: q1(xe - 52), y: q1(yt), w: 52, h: q1(yg - yt) }], xe - 52]
+  }
+  var SITE = { marble: 'table', stone: 'cliff', ball: 'roof', diver: 'platform', package: 'drone' }
+
+  /** u1-horizontal-launch: the path (to scale), the landing velocity (speed mode), two launches side by side (scale
+      mode), and the free-body diagram in flight. o: ctx, gv, gTxt, H, u, t, R, vy, vimp, Ht, ut, mode, and for the
+      scale mode byHeight, kk, kTxt, nn, rt, tA, RA. */
+  function hLaunchFigs(h, o) {
+    function m(x) { return h.sig(x, 3) + ' m' }
+    function sp(x) { return h.sig(x, 3) + ' m/s' }
+    var obj = o.ctx.obj, kind = SITE[obj], Yg = 200, figs = [], look
+    function path(xe, yt, u, T, s) { var pts = [], j; for (j = 0; j <= 12; j++) { var tt = T * j / 12; pts.push([xe + u * tt * s, yt + 0.5 * o.gv * tt * tt * s]) } return pts }
+    var fbdCap = 'In flight gravity is the only force on the ' + obj + ', and it points straight down. Nothing pushes the ' + obj + ' forward, so its horizontal velocity never changes.'
+    if (o.mode !== 'scale') {
+      var s = Math.min(230 / o.R, 160 / o.H), xe = 90, yt = Yg - o.H * s, st = launchSite(kind, xe, yt, Yg), pts = path(xe, yt, o.u, o.t, s), mt = pts[6]
+      var items = [{ k: 'ground', x1: q1(st[1] - 40), x2: q1(xe + o.R * s + 40), y: Yg }].concat(st[0])
+      items.push(tPath(pts, { smooth: true, dash: true, muted: true }), { k: 'ball', x: xe, y: q1(yt), r: 6 })
+      if (o.mode === 'range') items.push({ k: 'dots', r: 3.5, pts: [pts[3], pts[6], pts[9], pts[12]].map(qp) })
+      items.push(tArrow([xe + (kind === 'drone' ? 20 : 9), yt - 12], [xe + (kind === 'drone' ? 62 : 51), yt - 12], 'vel', '<i>u</i> = ' + o.ut),
+        tArrow([mt[0] + 22, mt[1] - 40], [mt[0] + 22, mt[1] - 12], 'acc', '<i>g</i>'),
+        tMeasure([st[1] - 14, Yg], [st[1] - 14, yt], '<i>H</i> = ' + o.Ht))
+      if (o.mode === 'range') items.push(tMeasure([xe, Yg + 18], [xe + o.R * s, Yg + 18], m(o.R)))
+      figs.push(figScene('The ' + obj + ' leaves its launch point ' + bare(o.Ht) + ' up moving horizontally at ' + bare(o.ut) + ' and follows a dashed curved path down to ' + o.ctx.gr + (o.mode === 'range' ? ', landing ' + m(o.R) + ' away. Dots mark equal times: equal sideways steps, growing drops' : '') + '. An orange arrow shows its acceleration g pointing down.',
+        o.mode === 'range' ? 'Dots at equal times: the same sideways step each time, while the drops grow. ' + o.ut + ' for ' + h.sig(o.t, 3) + ' s carries the ' + obj + ' ' + m(o.R) + '.'
+          : 'Launched horizontally at ' + o.ut + '. The acceleration <i>g</i> (orange) points only downward, so the horizontal velocity stays ' + o.ut + ' all the way down.', items))
+      look = 'The sketch in Picture it shows the ' + obj + ' launched horizontally at ' + o.ut + ' from ' + o.Ht + ' up. In flight gravity is the only force on it (free-body diagram), and it points straight down, so it changes only the vertical motion' + (o.mode === 'range' ? ': the dots, at equal times, are equally spaced sideways while the drops between them grow.' : '.')
+      if (o.mode === 'speed') {
+        var kv = 130 / Math.max(o.u, o.vy), A = [30 + o.u * kv, 20], B = [A[0], 20 + o.vy * kv]
+        figs.push(figScene('The velocity just before landing, to scale: a grey arrow ' + bare(o.ut) + ' horizontally, then from its tip a grey arrow ' + sp(o.vy) + ' straight down. The green arrow from the start of the first to the tip of the second is the velocity, ' + sp(o.vimp) + '.',
+          'Just before landing, to scale: <i>v</i><sub><i>x</i></sub> is still ' + o.ut + ' and <i>v</i><sub><i>y</i></sub> has grown to ' + sp(o.vy) + '. They are perpendicular, so the speed is the long side: ' + sp(o.vimp) + '.',
+          [tArrow([30, 20], A, 'mute'), tArrow(A, B, 'mute'), tArrow([30, 20], B, 'vel'),
+            sideText(mid([30, 20], A), [0, -1], '<i>v</i><sub><i>x</i></sub> = ' + o.ut, { gap: 9 }), sideText(mid(A, B), [1, 0], '<i>v</i><sub><i>y</i></sub> = ' + sp(o.vy)),
+            sideText(mid([30, 20], B), awayFrom([30, 20], B, A), '<i>v</i> = ' + sp(o.vimp))], { legend: false }))
+        look += ' The second sketch shows the velocity just before landing: the horizontal part is still ' + o.ut + ', the vertical part has grown to ' + sp(o.vy) + ', and the speed is the long side of that right triangle.'
+      }
+    } else {
+      var H2 = o.byHeight ? o.nn * o.H : o.H, u2 = o.byHeight ? o.u : o.kk * o.u, T2 = o.byHeight ? o.rt * o.tA : o.tA, R2 = o.byHeight ? o.rt * o.RA : o.kk * o.RA
+      var s2 = Math.min(190 / (o.RA + R2), 160 / Math.max(o.H, H2)), xe1 = 80, yt1 = Yg - o.H * s2, yt2 = Yg - H2 * s2, um = Math.max(o.u, u2)
+      // the second site starts right of everything the first launch puts there (its path and the label of its velocity
+      // arrow), leaving room for its own height line and that line's label on its left
+      var off = kind === 'drone' ? 20 : 9, Lu1 = Math.max(14, 44 * o.u / um), H2t = o.byHeight ? m(H2) : o.Ht
+      var right1 = Math.max(xe1 + o.RA * s2, xe1 + off + Lu1 + 6 + textW(o.ut, 13)) + 10
+      var siteW = { table: 46, platform: 40, drone: 16 }[kind] || 52
+      var xe2 = Math.max(xe1 + o.RA * s2 + 112, right1 + textW(H2t, 12) + 10 + 12 + siteW)
+      var st1 = launchSite(kind, xe1, yt1, Yg), st2 = launchSite(kind, xe2, yt2, Yg)
+      var it = [{ k: 'ground', x1: q1(st1[1] - 40), x2: q1(xe2 + R2 * s2 + 30), y: Yg }].concat(st1[0], st2[0])
+      it.push(tPath(path(xe1, yt1, o.u, o.tA, s2), { smooth: true, dash: true, muted: true }), tPath(path(xe2, yt2, u2, T2, s2), { smooth: true, dash: true, muted: true }),
+        { k: 'ball', x: xe1, y: q1(yt1), r: 6 }, { k: 'ball', x: xe2, y: q1(yt2), r: 6 },
+        tArrow([xe1 + off, yt1 - 12], [xe1 + off + Lu1, yt1 - 12], 'vel', o.ut),
+        tArrow([xe2 + (kind === 'drone' ? 20 : 9), yt2 - 12], [xe2 + (kind === 'drone' ? 20 : 9) + Math.max(14, 44 * u2 / um), yt2 - 12], 'vel', h.fix(u2, 1) + ' m/s'),
+        tMeasure([st1[1] - 12, Yg], [st1[1] - 12, yt1], o.Ht), tMeasure([st2[1] - 12, Yg], [st2[1] - 12, yt2], H2t),
+        tMeasure([xe1, Yg + 18], [xe1 + o.RA * s2, Yg + 18], h.sig(o.RA, 3) + ' m, ' + h.sig(o.tA, 3) + ' s'),
+        tMeasure([xe2, Yg + 18], [xe2 + R2 * s2, Yg + 18], h.sig(R2, 3) + ' m, ' + h.sig(T2, 3) + ' s'))
+      var cap = o.byHeight
+        ? 'Same scale. ' + (o.nn === 0.25 ? 'One-fourth' : o.nn === 4 ? '4 times' : '9 times') + ' the height changes the fall time by √' + h.sig(o.nn, 2) + ' = ' + h.sig(o.rt, 2) + ': ' + h.sig(T2, 3) + ' s. At the same speed for that time, the second ' + obj + ' lands ' + m(R2) + ' away.'
+        : 'Same scale. Same height, so the same ' + h.sig(o.tA, 3) + ' s in the air; at ' + o.kTxt + ' the speed the second ' + obj + ' lands ' + (o.kk === 0.5 ? 'half' : o.kTxt) + ' as far, ' + m(R2) + '.'
+      figs.push(figScene('Two launches drawn side by side to the same scale. The first: from ' + bare(o.Ht) + ' at ' + bare(o.ut) + ', in the air ' + h.sig(o.tA, 3) + ' s, landing ' + m(o.RA) + ' away. The second: from ' + (o.byHeight ? m(H2) : bare(o.Ht)) + ' at ' + h.fix(u2, 1) + ' m/s, in the air ' + h.sig(T2, 3) + ' s, landing ' + m(R2) + ' away.', cap, it))
+      look = 'The sketch in Picture it draws both launches to the same scale. In flight gravity is the only force (free-body diagram), and it is vertical, so the horizontal speed cannot change how long the fall takes; only the height can. The distance is then the horizontal speed times that time.'
+    }
+    figs.push(flightFbd(obj, o.gTxt, fbdCap))
+    return { figs: figs, look: look }
+  }
+
+  /** A velocity split into its parts, to scale (k px per m/s), with its corner at O: grey v_x, then grey v_y from its
+      tip, and the green velocity from O. Labels sit outside the triangle. */
+  function velTriangle(O, k, vx, vy, labX, labY, labV, items) {
+    var A = [O[0] + vx * k, O[1]], B = [A[0], O[1] - vy * k]
+    items.push(tArrow(O, A, 'mute'), tArrow(A, B, 'mute'), tArrow(O, B, 'vel'),
+      sideText(mid(O, A), awayFrom(O, A, B), labX, { size: 11, gap: 9 }),
+      sideText(mid(A, B), [1, 0], labY, { size: 11 }), sideText(mid(O, B), awayFrom(O, B, A), labV, { size: 11 }))
+    return B
+  }
+
+  /** u1-angled-launch: the path on level ground (to scale) with the velocity at the top or at the asked instant, the
+      launch velocity split into its parts (to scale), and the free-body diagram in flight. o: who, obj, gv, gTxt, v0,
+      th, vx, vy0, tTop, T, Hm, R, mode, and for the v mode t, tT, vy, spd. */
+  function aLaunchFigs(h, o) {
+    function m(x) { return h.sig(x, 3) + ' m' }
+    function sp(x) { return h.sig(x, 3) + ' m/s' }
+    var s = Math.min(280 / o.R, 150 / o.Hm), Xl = 40, Yg = 190, figs = [], look
+    if (o.mode === 'v' && o.vy < 0) {
+      // close to landing the ball is near the ground: the whole scene is drawn larger (still to scale), up to 1.8 times,
+      // so its velocity arrow fits above the ground
+      var yb = o.vy0 * o.t - 0.5 * o.gv * o.t * o.t, phi = Math.atan2(-o.vy, o.vx)
+      s *= Math.min(1.8, Math.max(1, (26 * Math.sin(phi) + 5 + 4.2 * Math.cos(phi)) / Math.max(yb * s, 0.01)))
+    }
+    function at(tt) { return [Xl + o.vx * tt * s, Yg - (o.vy0 * tt - 0.5 * o.gv * tt * tt) * s] }
+    var pts = [], j
+    for (j = 0; j <= 20; j++) pts.push(at(o.T * j / 20))
+    var top = at(o.tTop), right = Xl + o.R * s, rad = o.th * D2R
+    var vxL = '<i>v</i><sub><i>x</i></sub> = ' + sp(o.vx), vy0L = '<i>v</i><sub><i>y</i>0</sub> = ' + sp(o.vy0), v0L = '<i>v</i><sub>0</sub> = ' + h.fix(o.v0, 1) + ' m/s'
+    var items = [{ k: 'ground', x1: 10, x2: q1(right + 40), y: Yg }, tPath(pts, { smooth: true, dash: true, muted: true }),
+      tArrow([Xl, Yg], [Xl + 46 * Math.cos(rad), Yg - 46 * Math.sin(rad)], 'vel', '<i>v</i><sub>0</sub>')]
+    // the launch velocity and its parts, to scale
+    var kv = Math.min(150 / o.vy0, Math.max(110 / o.v0, 64 / o.vx)), base = 16 + o.vy0 * kv, tri = []
+    velTriangle([30, base], kv, o.vx, o.vy0, vxL, vy0L, v0L, tri)
+    tri.push({ k: 'angle', x: 30, y: q1(base), r: 24, from: 0, to: o.th, label: o.th + '°' })
+    if (o.mode !== 'v') {
+      // g below the ball when the arch leaves room, otherwise above and to the left of it
+      var roomy = Yg - top[1] > 54
+      items.push({ k: 'ball', x: q1(top[0]), y: q1(top[1]), r: 6 }, tArrow([top[0] + 8, top[1]], [top[0] + 38, top[1]], 'vel', '<i>v</i><sub><i>x</i></sub>'),
+        roomy ? tArrow([top[0], top[1] + 8], [top[0], top[1] + 36], 'acc', '<i>g</i>') : tArrow([top[0] - 24, top[1] - 38], [top[0] - 24, top[1] - 10], 'acc', '<i>g</i>'),
+        roomy ? tText([top[0], top[1] - 15], '<i>v</i><sub><i>y</i></sub> = 0', { size: 11 }) : tText([top[0] + 14, top[1] - 16], '<i>v</i><sub><i>y</i></sub> = 0', { anchor: 'start', size: 11 }))
+      if (o.mode === 'H') items.push(tPath([[top[0] + 66, top[1]], [right + 24, top[1]]], DASH), tMeasure([right + 18, Yg], [right + 18, top[1]], '<i>H</i> = ' + m(o.Hm)))
+      else items.push(tMeasure([Xl, Yg + 20], [right, Yg + 20], m(o.R) + ' in ' + h.sig(o.T, 3) + ' s'))
+      if (o.mode === 'H') {
+        figs.push(figScene('The path of ' + o.who + ' over level ground, to scale, launched at ' + h.fix(o.v0, 1) + ' m/s and ' + o.th + '°. At the top the velocity is horizontal, ' + sp(o.vx) + ', the vertical part is zero, and the acceleration g still points down. The top is ' + m(o.Hm) + ' above the ground.',
+          'At the top the velocity is horizontal: <i>v</i><sub><i>y</i></sub> = 0, but <i>v</i><sub><i>x</i></sub> = ' + sp(o.vx) + ' remains. The acceleration <i>g</i> (orange) points down the whole time.', items))
+        look = 'The second sketch in Picture it splits the launch velocity into its parts, ' + sp(o.vy0) + ' up and ' + sp(o.vx) + ' sideways. Gravity, the only force in flight (free-body diagram), points straight down, so it changes only the vertical part: at the top (first sketch) <i>v</i><sub><i>y</i></sub> = 0 while <i>v</i><sub><i>x</i></sub> is unchanged.'
+      } else {
+        figs.push(figScene('The path of ' + o.who + ' over level ground, to scale, launched at ' + h.fix(o.v0, 1) + ' m/s and ' + o.th + '°. At the top the velocity is horizontal, ' + sp(o.vx) + ', and the acceleration g points down. It lands ' + m(o.R) + ' from the launch point after ' + h.sig(o.T, 3) + ' s.',
+          'The horizontal velocity stays ' + sp(o.vx) + ' all the way, so in ' + h.sig(o.T, 3) + ' s ' + o.who + ' goes ' + m(o.R) + '. The acceleration <i>g</i> (orange) points down the whole time.', items))
+        look = 'The second sketch in Picture it splits the launch velocity into its parts, ' + sp(o.vy0) + ' up and ' + sp(o.vx) + ' sideways. Gravity, the only force in flight (free-body diagram), points straight down, so the vertical part alone sets how long ' + o.who + ' stays in the air, and the unchanging horizontal part sets how far it goes in that time.'
+      }
+      figs.push(figScene('The launch velocity split into its parts, to scale: a grey arrow ' + sp(o.vx) + ' sideways, then from its tip a grey arrow ' + sp(o.vy0) + ' up. The green arrow from the start of the first to the tip of the second is the launch velocity, ' + h.fix(o.v0, 1) + ' m/s at ' + o.th + '° above the horizontal.',
+        'To scale: <i>v</i><sub><i>x</i></sub> = ' + h.fix(o.v0, 1) + ' cos ' + o.th + '° = ' + sp(o.vx) + ' and <i>v</i><sub><i>y</i>0</sub> = ' + h.fix(o.v0, 1) + ' sin ' + o.th + '° = ' + sp(o.vy0) + '.', tri, { legend: false }))
+    } else {
+      // the velocity arrow is drawn to the same scale as the launch arrow (46 units for v0), so near landing it is
+      // nearly as long as v0; when that runs it past the ground line, the caption says why
+      var b = at(o.t), sp1 = Math.sqrt(o.vx * o.vx + o.vy * o.vy), un = [o.vx / sp1, -o.vy / sp1], Lb = Math.max(16, 46 * sp1 / o.v0)
+      var landing = un[1] > 0 && b[1] + un[1] * (8 + Lb) + 4.2 * un[0] > Yg - 3
+      // g hangs right above a falling ball (the path ahead runs below it, the path behind comes in from the left) and
+      // behind a rising one
+      var gx = b[0] + (o.vy < 0 ? 0 : -16), nearStart = Math.sqrt((b[0] - Xl) * (b[0] - Xl) + (b[1] - Yg) * (b[1] - Yg)) < 70
+      items.splice(2, 1)   // the launch arrow is drawn again below with its label placed clear of the rest
+      var L0 = [Xl + 46 * Math.cos(rad), Yg - 46 * Math.sin(rad)], v1 = add(b, un, 8), v2 = add(b, un, 8 + Lb)
+      var g1 = o.vy < 0 ? [gx, b[1] - 40] : [gx, b[1] - 34], g2 = o.vy < 0 ? [gx, b[1] - 12] : [gx, b[1] - 6]
+      var av = new Avoid(), tl = '<i>t</i> = ' + o.tT + ' s', tp = 'top, ' + h.sig(o.tTop, 3) + ' s'
+      av.line(pts).arrow(v1, v2).arrow(g1, g2).box(b, 8, 8)
+      if (!nearStart) av.arrow([Xl, Yg], L0)   // just after launch the short launch arrow would sit under the ball's own arrows
+      av.box([(right + 50) / 2, Yg + 4], (right + 30) / 2, 6)   // the ground and its hatching
+      function above(c) { return c[1] < Yg - 12 }
+      // labels: the time beside the ball, v past its arrow's tip or beside it, g likewise, then the top and v0
+      // (behind the ball first: its velocity arrow and that label take the side ahead)
+      var ordr = o.vy < 0 ? [3, 7, 1, 2, 6, 5, 0, 4] : [3, 7, 5, 1, 0, 6, 2, 4]
+      function behind(r) { var c = roundSpots(b, r, tl, 12); return ordr.map(function (i) { return c[i] }) }
+      var tItem = av.text(behind(6).concat(behind(24), behind(42)).filter(above), tl)
+      // past the tip if that is above the ground, else beside the part of the arrow above it, else around the ball
+      var vTop = landing ? add(b, un, Math.max(8, (Yg - 12 - b[1]) / un[1])) : v2
+      var vC = tipCands(v2, un, '<i>v</i>', 13).concat(besideSpots(v1, vTop, [un[1], -un[0]], '<i>v</i>', 13), roundSpots(b, 16, '<i>v</i>', 13)).filter(above)
+      var vItem = av.text(vC.length ? vC : tipCands(v2, un, '<i>v</i>', 13), '<i>v</i>', { size: 13 })
+      var gItem = av.text(tipCands(g2, [0, 1], '<i>g</i>', 13).filter(above), '<i>g</i>', { size: 13 })
+      var pItem = av.text([[top[0], top[1] - 12], [top[0], top[1] - 26], [top[0] - 48, top[1] - 14], [top[0] + 48, top[1] - 14], [top[0], top[1] - 40],
+        [top[0] - 70, top[1] - 12], [top[0] + 70, top[1] - 12], [top[0] - 48, top[1] - 30], [top[0] + 48, top[1] - 30], [top[0], top[1] + 16], [top[0], top[1] - 54]], tp, { size: 11, muted: true })
+      items.push({ k: 'ball', x: q1(b[0]), y: q1(b[1]), r: 6 }, tArrow(v1, v2, 'vel'), tArrow(g1, g2, 'acc'), tItem, vItem, gItem, pItem)
+      if (!nearStart) items.push(tArrow([Xl, Yg], L0, 'vel'), av.text(tipCands(L0, [Math.cos(rad), -Math.sin(rad)], '<i>v</i><sub>0</sub>', 13).filter(above), '<i>v</i><sub>0</sub>', { size: 13 }))
+      figs.push(figScene('The path of ' + o.who + ' over level ground, to scale, launched at ' + h.fix(o.v0, 1) + ' m/s and ' + o.th + '°. At ' + o.tT + ' s it is ' + (o.vy < 0 ? 'past the top, moving down and forward' : 'still rising') + '; a green arrow shows its velocity along the path and an orange arrow its acceleration g, straight down.',
+        'At ' + o.tT + ' s ' + o.who + ' is ' + (o.vy < 0 ? 'past the top (' + h.sig(o.tTop, 3) + ' s), on its way down' : 'still rising; it reaches the top at ' + h.sig(o.tTop, 3) + ' s') + '.' + (landing ? ' It is moving at ' + sp(sp1) + ' (it was launched at ' + h.fix(o.v0, 1) + ' m/s), so its velocity arrow, drawn to the same scale as <i>v</i><sub>0</sub>, runs past the ground line; it lands at ' + h.sig(o.T, 3) + ' s.' : '') + ' The acceleration <i>g</i> (orange) points down the whole time.', items))
+      // the velocity at launch and at the instant, to one scale, side by side
+      var O2 = [30 + o.vx * kv + 100, base], vyL = '<i>v</i><sub><i>y</i></sub> = ' + h.sig(o.vy, 3) + ' m/s', vL = '<i>v</i> = ' + sp(sp1)
+      // move the second triangle right if its speed label would run into the first triangle's vy0 label
+      var probe = [], tv, ty0
+      velTriangle(O2, kv, o.vx, o.vy, vxL, vyL, vL, probe)
+      tv = probe[probe.length - 1]; ty0 = tri.filter(function (it) { return it.text === vy0L })[0]
+      if (Math.abs(tv.y - ty0.y) < 16) O2[0] += Math.max(0, ty0.x + textW(vy0L, 11) / 2 + 12 - (tv.x - textW(vL, 11) / 2))
+      velTriangle(O2, kv, o.vx, o.vy, vxL, vyL, vL, tri)
+      tri.push(tText([22, base], 'at launch', { anchor: 'end', size: 11, muted: true }), tText([O2[0] - 8, base], 'at ' + o.tT + ' s', { anchor: 'end', size: 11, muted: true }))
+      figs.push(figScene('Two velocity triangles to the same scale. At launch: a grey arrow ' + sp(o.vx) + ' sideways, a grey arrow ' + sp(o.vy0) + ' up, and the green velocity ' + h.fix(o.v0, 1) + ' m/s. At ' + o.tT + ' s: the same ' + sp(o.vx) + ' sideways, a grey arrow ' + sp(Math.abs(o.vy)) + ' ' + (o.vy < 0 ? 'down' : 'up') + ', and the green velocity ' + sp(sp1) + '.',
+        'Same scale. <i>v</i><sub><i>x</i></sub> is ' + sp(o.vx) + ' in both; only <i>v</i><sub><i>y</i></sub> changes, from ' + sp(o.vy0) + ' to ' + h.sig(o.vy, 3) + ' m/s. The speed is the long side: ' + sp(sp1) + ' at ' + o.tT + ' s.', tri, { legend: false }))
+      look = 'The first sketch in Picture it shows ' + o.who + ' at ' + o.tT + ' s. Gravity, the only force in flight (free-body diagram), points straight down, so it changes only the vertical part of the velocity; the second sketch draws both parts at launch and at ' + o.tT + ' s to the same scale.'
+    }
+    figs.push(flightFbd(o.obj, o.gTxt, 'In flight gravity is the only force, so the acceleration is <i>g</i> downward and nothing changes <i>v</i><sub><i>x</i></sub>.'))
+    return { figs: figs, look: look }
+  }
+
   /* ---------------------------------------------------------------- 1.1 */
 
   Gen.define({
@@ -49,7 +827,10 @@
       var netAbs = Math.abs(net), netDir = COMPASS[net > 0 ? iR : opp(iR)]
       var sumComp = h.clean(netAbs + Ls), same = Math.hypot(Lr + L3, Ls), allSq = Math.sqrt(L1 * L1 + L2 * L2 + L3 * L3)
       var sqrtTxt = '√(' + sq(h.fix(netAbs, who.dp)) + ' + ' + sq(h.fix(Ls, who.dp)) + ')'
+      var X = tripFigs({ legs: [[iA, L1], [iB, L2], [opp(iR), L3]], backA: backA, iA: iA, netIdx: net > 0 ? iR : opp(iR), netAbs: netAbs,
+        iS: iS, Ls: Ls, len: len, Rt: Rt, Dt: Dt, lineR: lineName(iR), sqrtTxt: sqrtTxt })
       return {
+        explainFigures: X.figs,
         stem: '<p>' + who.n + ' ' + who.verb + ' ' + len(L1) + ' ' + COMPASS[iA] + ', then ' + len(L2) + ' ' + COMPASS[iB] +
           ', then ' + len(L3) + ' ' + COMPASS[opp(iR)] + '. Each leg is a straight line.</p>' +
           '<p>For the whole trip, what are the total distance traveled and the magnitude of the displacement?</p>',
@@ -62,7 +843,7 @@
           { text: pair(Dt, h.sig(allSq, 3) + ' ' + who.u), why: 'Applies the Pythagorean theorem to all three legs at once. Only perpendicular parts combine that way; the ' + COMPASS[iR] + ' and ' + COMPASS[opp(iR)] + ' legs lie along one line and must be combined first.' },
           { text: pair(Rt, Rt), why: 'Uses the straight-line distance for both. Distance counts every ' + who.unitWord + ' actually traveled along the path, ' + Dt + ', which is longer than the displacement.' }
         ],
-        solution: '<p>Distance is a scalar, so add the lengths of all three legs: ' + h.fix(L1, who.dp) + ' + ' + h.fix(L2, who.dp) + ' + ' + h.fix(L3, who.dp) + ' = ' + Dt + '.</p>' +
+        solution: look(X.look) + '<p>Distance is a scalar, so add the lengths of all three legs: ' + h.fix(L1, who.dp) + ' + ' + h.fix(L2, who.dp) + ' + ' + h.fix(L3, who.dp) + ' = ' + Dt + '.</p>' +
           '<p>Displacement is a vector from the start to the finish. First combine the legs that lie along the same line: ' + lineName(iR) + ', ' +
           len(Lr) + ' ' + COMPASS[iR] + ' and ' + len(L3) + ' ' + COMPASS[opp(iR)] + ' give ' + len(netAbs) + ' ' + netDir + '. The ' + lineName(iS) + ' part is ' +
           len(Ls) + ' ' + COMPASS[iS] + '. These two parts are perpendicular, so the magnitude is ' + sqrtTxt + ' = ' + Rt + '.</p>',
@@ -146,6 +927,10 @@
         }
         if (equal) out.difficulty = 3
       }
+      var X = bounce ? bounceFigs(h, { B: B, v1: v1, v2: v2, sum: sum, acc: acc, dt: dt })
+        : turnFigs(h, { T: T, iA: iA, iB: iB, v1: v1, v2: v2, R: R, dirOk: dirOk, acc: acc, dt: dt, equal: equal })
+      out.explainFigures = X.figs
+      out.solution = look(X.look) + out.solution
       return out
     }
   })
@@ -181,12 +966,14 @@
         { text: m(dR + 3 * dB), v: dR + 3 * dB, why: 'Takes the braking acceleration as positive in Δ' + h.v('x') + ' = ' + v0 + h.v('t') + ' + ½' + h.v('a') + sq(h.v('t')) + ' with ' + h.v('t') + ' = ' + h.sig(v / a, 3) + ' s. The car is slowing down, so ' + h.v('a') + ' is negative and the braking distance is ' + m(dB) + '.' }
       ]
       if (kmh) wrong.push({ text: m(V * tr + V * V / (2 * a)), v: V * tr + V * V / (2 * a), why: 'Uses ' + h.fix(V, 0) + ' km/h as if it were ' + h.fix(V, 0) + ' m/s. With the acceleration in m/s<sup>2</sup> the speed must be in m/s: ' + h.fix(V, 0) + ' ÷ 3.6 = ' + h.sig(v, 3) + ' m/s.' })
+      var X = stopFigs(h, { v: v, tr: tr, a: a, dR: dR, dB: dB, S: S })
       return {
+        explainFigures: X.figs,
         stem: '<p>A car is traveling at ' + speedTxt + ' on a straight, level road when the driver ' + sit.s + '. The driver’s reaction time is ' + h.sig(tr, 2) + ' s, and only after that are the brakes applied. The brakes then slow the car at a constant ' + h.fix(a, 1) + ' ' + MS2 + ' until it stops.</p>' +
           '<p>How far does the car travel from the moment the driver sees the danger until the car stops?</p>',
         correct: { text: m(S), v: S, why: 'The car covers ' + m(dR) + ' at constant speed during the reaction time and ' + m(dB) + ' while braking, for a total of ' + m(S) + '.' },
         wrong: wrong,
-        solution: (kmh ? '<p>Convert the speed: ' + h.fix(V, 0) + ' km/h ÷ 3.6 = ' + h.sig(v, 3) + ' m/s.</p>' : '') +
+        solution: look(X.look) + (kmh ? '<p>Convert the speed: ' + h.fix(V, 0) + ' km/h ÷ 3.6 = ' + h.sig(v, 3) + ' m/s.</p>' : '') +
           '<p>Reaction phase: the brakes are not on yet, so the velocity is constant. Δ' + h.v('x') + '<sub>1</sub> = ' + v0 + h.v('t') + ' = ' + h.sig(v, 3) + ' × ' + h.sig(tr, 2) + ' = ' + m(dR) + '.</p>' +
           '<p>Braking phase: no time is given, so use ' + sq(h.v('v')) + ' = ' + sq(v0) + ' + 2' + h.v('a') + 'Δ' + h.v('x') + ' with ' + h.v('v') + ' = 0 and ' + h.v('a') + ' = −' + h.fix(a, 1) + ' ' + MS2 + ': Δ' + h.v('x') + '<sub>2</sub> = ' + sq(v0) + '/(2|' + h.v('a') + '|) = ' + sq(h.sig(v, 3)) + ' ÷ (2 × ' + h.fix(a, 1) + ') = ' + m(dB) + '.</p>' +
           '<p>Total: ' + h.sig(dR, 3) + ' + ' + h.sig(dB, 3) + ' = ' + m(S) + '.</p>',
@@ -258,7 +1045,8 @@
           '<p>' + h.v('y') + ' = ' + v0s + h.v('t') + ' + ½' + a + sq(h.v('t')) + ' = (' + v0Txt + ')(' + tT + ') + ½(' + aTxt + ')(' + tT + ')<sup>2</sup> = ' + plus(cy) + ' m.</p>' +
           '<p>The ' + place.obj + ' is ' + h.sig(Math.abs(yUp), 3) + ' m ' + where + ' the launch point' + (vUp < 0 ? ', on its way down' : ', still rising') + '. It has not reached ' + place.gr + ' yet, which is ' + h.fix(H, 0) + ' m below the launch point.</p>'
       }
-      return { stem: stem, correct: correct, wrong: wrong, solution: solution,
+      var X = throwFigs(h, { place: place, H: H, v0: v0, gv: gv, gTxt: G.txt, up: up, mode: mode, t: t, tT: tT, vUp: vUp, yUp: yUp, tTop: tTop, cv: cv, cy: cy, aTxt: aTxt })
+      return { stem: stem, correct: correct, wrong: wrong, solution: look(X.look) + solution, explainFigures: X.figs,
         takeaway: 'Pick a positive direction first; then g, v₀, v and y all take signs from it, and a = −g (up positive) even at the top.' }
     }
   })
@@ -341,9 +1129,10 @@
         solution = '<p>The displacement is the area between the graph and the ' + h.v('v') + ' = 0 line, counting area where ' + h.v('v') + ' &lt; 0 as negative.</p><p>' + parts + '</p>' +
           '<p>Displacement = ' + h.sig(A1, 3) + ' + ' + h.sig(A2, 3) + ' + ' + h.sig(A3p, 3) + ' − ' + h.sig(A3n, 3) + ' = ' + m(D) + '. Position = ' + h.fix(x0, 1) + ' + (' + h.sig(D, 3) + ') = ' + m(X) + '.</p>'
       }
+      var XF = vtFigs(h, { obj: obj, A1: A1, A2: A2, A3p: A3p, A3n: A3n, D: D, S: S, tc: tc, t3: t3, mode: mode, x0: x0 })
       return {
         stem: '<p>' + obj.s + '. The ' + obj.n + '’s velocity as a function of time is shown in the graph below. Positive velocity means motion ' + obj.pos + '.</p>',
-        figures: [fig], ask: ask, correct: correct, wrong: wrong, solution: solution,
+        figures: [fig], ask: ask, correct: correct, wrong: wrong, solution: look(XF.look) + solution, explainFigures: XF.figs,
         takeaway: 'Area under a v–t graph is displacement, with area where v &lt; 0 counted negative; distance adds all areas as positive.'
       }
     }
@@ -383,13 +1172,15 @@
         { text: ch(xt2, 2 * xnM / tn), why: 'Divides by ' + h.v('t') + ' instead of ' + h.v('t') + '<sup>2</sup> for the last data point. 2' + h.v('x') + '/' + h.v('t') + ' = ' + h.sig(2 * xnM / tn, 3) + ' is the ' + ctx.obj + '’s final speed in m/s, not its acceleration.' }
       ]
       if (cm) wrong.push({ text: ch(xt2, 2 * k * 100), why: 'Right graph and right factor of 2, but it leaves the positions in centimetres. ' + xnTxt + ' is ' + h.fix(xnM, 3) + ' m, so the acceleration in ' + MS2 + ' is 100 times smaller.' })
+      var X = linFigs(h, { ctx: ctx, tau: tau, n: n, c: c, cm: cm, a: a, k: k, tf: tf, xnTxt: xnTxt, xLab: cm ? h.fix(xnM, 3) : xf(xn), tn: tn })
       return {
+        explainFigures: X.figs,
         stem: '<p>' + ctx.s + ' The data are shown in the table below. A student analyzing these data wants a straight-line graph whose slope gives the acceleration.</p>',
         figures: [fig],
         ask: '<p>Which graph should the student make, and what acceleration does its slope give?</p>',
         correct: { text: ch(xt2, a), why: 'From rest, ' + h.v('x') + ' = ½' + h.v('a') + h.v('t') + '<sup>2</sup>, so ' + xt2 + ' is a straight line through the origin with slope ½' + h.v('a') + ' = ' + h.sig(k, 3) + ' ' + MS2 + '. Then ' + h.v('a') + ' = 2 × ' + h.sig(k, 3) + ' = ' + h.sig(a, 3) + ' ' + MS2 + '.' },
         wrong: wrong,
-        solution: '<p>For constant acceleration from rest, ' + h.v('x') + ' = ½' + h.v('a') + h.v('t') + '<sup>2</sup>. Position is proportional to ' + h.v('t') + '<sup>2</sup>, so a graph of ' + h.v('x') + ' (vertical) against ' + h.v('t') + '<sup>2</sup> (horizontal) is a straight line through the origin, while ' + xt + ' curves upward.</p>' +
+        solution: look(X.look) + '<p>For constant acceleration from rest, ' + h.v('x') + ' = ½' + h.v('a') + h.v('t') + '<sup>2</sup>. Position is proportional to ' + h.v('t') + '<sup>2</sup>, so a graph of ' + h.v('x') + ' (vertical) against ' + h.v('t') + '<sup>2</sup> (horizontal) is a straight line through the origin, while ' + xt + ' curves upward.</p>' +
           '<p>The slope of the straight line is ½' + h.v('a') + '. Using the last data point (every point gives the same ratio): ' + slopeTxt + '.</p>' +
           '<p>So ' + h.v('a') + ' = 2 × slope = 2 × ' + h.sig(k, 3) + ' = ' + h.sig(a, 3) + ' ' + MS2 + '.</p>',
         takeaway: 'To linearize x = ½at² from rest, graph x against t²; the slope is ½a, so the acceleration is twice the slope.'
@@ -467,7 +1258,8 @@
         solution = '<p>To land directly opposite, the velocity relative to the ground must point straight across. Velocity relative to ground = velocity relative to water + velocity of water. The ' + ctx.n + '’s velocity relative to the water (' + sp(vb) + ') is the hypotenuse of a right triangle; one leg is the upstream part that cancels the current (' + sp(vc) + '), the other is the speed across.</p>' +
           '<p>Speed across = √(' + sq(h.fix(vb, 1)) + ' − ' + sq(h.fix(vc, 1)) + ') = ' + h.sig(vAcross, 3) + ' m/s, so ' + h.v('t') + ' = ' + h.fix(W, 0) + ' ÷ ' + h.sig(vAcross, 3) + ' = ' + s(tA) + '.</p>'
       }
-      return { stem: stem, correct: correct, wrong: wrong, solution: solution, difficulty: diff,
+      var X = riverFigs(h, { ctx: ctx, vb: vb, vc: vc, W: W, mode: mode, drift: drift, vAcross: vAcross })
+      return { stem: stem, correct: correct, wrong: wrong, solution: look(X.look) + solution, difficulty: diff, explainFigures: X.figs,
         takeaway: 'Only the velocity component across the river sets the crossing time; the current along the banks only shifts where the ' + ctx.n + ' lands.' }
     }
   })
@@ -561,7 +1353,9 @@
           '<p>With ' + P + ' positive, ' + V(t + 'G') + ' = ' + val(vT) + ' and ' + V('P' + t) + ' = ' + val(vP) + ' for walking ' + (fwd ? wk.fw : wk.bw) + ', so ' + V('PG') + ' = (' + num(vP) + ') + (' + num(vT) + ') = ' + val(w) + '.</p>' +
           '<p>Relative to the ground the ' + wk.wS + ' moves ' + dirOf(w) + ' at ' + h.fix(Math.abs(w), 1) + ' m/s.</p>'
       }
-      return { stem: stem, correct: correct, wrong: wrong, solution: solution,
+      var X = mode === 'walk' ? walkFigs(h, { wk: wk, vT: vT, vP: vP, vPs: vPs, w: w, fwd: fwd, P: P, V: V, dirOf: dirOf })
+        : laneFigs(h, { pr: pr, P: P, vA: vA, vB: vB, r: r, Bg: Bg, rr: rr, mode: mode, u: u, dp: dp, V: V })
+      return { stem: stem, correct: correct, wrong: wrong, solution: look(X.look) + solution, explainFigures: X.figs,
         takeaway: 'Velocities add with signs: v<sub>AC</sub> = v<sub>AB</sub> + v<sub>BC</sub>. To see B from A, subtract A’s velocity: v<sub>BA</sub> = v<sub>BG</sub> − v<sub>AG</sub>.' }
     }
   })
@@ -654,7 +1448,9 @@
         }
         takeaway = 'Horizontal speed never changes the fall time; height sets the time (t ∝ √H), and distance = horizontal speed × time.'
       }
-      return { stem: stem, correct: correct, wrong: wrong, solution: solution, takeaway: takeaway, skill: mode === 'scale' ? 'scale' : undefined }
+      var X = hLaunchFigs(h, { ctx: ctx, gv: gv, gTxt: G.txt, H: H, u: u, t: t, R: R, vy: vy, vimp: vimp, Ht: Ht, ut: ut, mode: mode,
+        byHeight: byHeight, kk: kk, kTxt: kTxt, nn: nn, rt: rt, tA: tA, RA: RA })
+      return { stem: stem, correct: correct, wrong: wrong, solution: look(X.look) + solution, takeaway: takeaway, skill: mode === 'scale' ? 'scale' : undefined, explainFigures: X.figs }
     }
   })
 
@@ -733,7 +1529,9 @@
           '<p>Horizontal motion is at constant velocity: range = ' + h.v('v', 'x') + h.v('T') + ' = ' + h.sig(vx, 3) + ' × ' + h.sig(T, 3) + ' = ' + m(R) + '.</p>'
         takeaway = 'The vertical component sets the time of flight; the constant horizontal component times that time gives the range.'
       }
-      return { stem: stem, correct: correct, wrong: wrong, solution: solution, takeaway: takeaway }
+      var X = aLaunchFigs(h, { who: who, obj: ctx.drop ? 'drop' : ctx.obj, gv: gv, gTxt: G.txt, v0: v0, th: th, vx: vx, vy0: vy0, tTop: tTop, T: T, Hm: Hm, R: R,
+        mode: mode, t: t, tT: tT, vy: vy, spd: spd })
+      return { stem: stem, correct: correct, wrong: wrong, solution: look(X.look) + solution, takeaway: takeaway, explainFigures: X.figs }
     }
   })
 })(typeof window !== 'undefined' ? window : globalThis)
