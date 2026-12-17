@@ -226,7 +226,7 @@ const STUDY=`
 </ul>
 </section>
 
-<section class="card guide">
+<section class="card guide" id="sg-u1">
 <h2>Unit 1: Kinematics</h2>
 <h3>1.1 Scalars and vectors</h3>
 <ul><li>Distance and speed are scalars. Displacement, velocity and acceleration are vectors. In one dimension the sign gives the direction.</li>
@@ -253,7 +253,7 @@ const STUDY=`
 <div class="trapbox"><b>Unit 1 traps.</b> Zero velocity does not mean zero acceleration. Negative acceleration does not always mean slowing down. Average speed is not the average of two speeds unless the times are equal. A dropped object and one fired horizontally from the same height land at the same time. The distance covered in the second second of a fall is 3 times the first, not 4 times.</div>
 </section>
 
-<section class="card guide">
+<section class="card guide" id="sg-u2">
 <h2>Unit 2: Force and translational dynamics</h2>
 <h3>2.1 Systems and center of mass</h3>
 <ul><li><span class="eq">x<sub>cm</sub> = (m₁x₁ + m₂x₂ + …) / (m₁ + m₂ + …)</span>. It lies closer to the larger mass.</li>
@@ -297,7 +297,7 @@ const STUDY=`
 <div class="trapbox"><b>Unit 2 traps.</b> Static friction equals ${v('μ','s')}${v('F','N')} only at the point of slipping. The tension in a string is not the hanging weight when the system accelerates. A normal force and a weight are never a third-law pair. At the top of a loop at minimum speed the net force is ${v('mg')}, not zero. A height of ${v('R')} above the surface is a distance of 2${v('R')} from the center. A spring scale between two equal weights reads one weight.</div>
 </section>
 
-<section class="card guide">
+<section class="card guide" id="sg-frq">
 <h2>Writing free-response answers</h2>
 <ul>
 <li><b>Derive:</b> start from a fundamental equation such as Newton’s second law, and show each step in symbols. Give the answer in the quantities the question names.</li>
@@ -721,21 +721,73 @@ const STUDY=`
   // ======================================================================
   // Study guide
   // ======================================================================
+  // The unit sections of the study guide come from data/guide.json ({ units: [{ unit, title, weight, overview, topics:
+  // [{ id, name, points }], examTypes, traps }] }, written for every unit); the static Unit 1 and 2 sections in STUDY
+  // are shown until it loads, or if it cannot.
+  var guideData = null
+  function loadGuide() {
+    if (guideData) return Promise.resolve(guideData)
+    return fetch('data/guide.json').then(function (r) { if (!r.ok) throw new Error('guide ' + r.status); return r.json() }).then(function (d) { guideData = (d && d.units) || []; return guideData })
+  }
+  function guideSection(gd) {
+    var B = S().B, fin = gd.unit <= 2, w = gd.weight ? (/exam/.test(gd.weight) ? gd.weight : gd.weight + ' of the AP exam') : ''
+    function list(items) { return h('ul', null, (items || []).map(function (x) { return h('li', { rich: x }) })) }
+    return h('section', { class: 'card guide', id: 'sg-u' + gd.unit },
+      h('h2', null, 'Unit ' + gd.unit + ': ' + gd.title + ' ', h('span', { class: 'chip ' + (fin ? 'chip-warn' : 'chip-accent'), text: fin ? 'On your final' : 'Learn ahead' })),
+      w ? h('p', { class: 'fine', text: w }) : null,
+      gd.overview ? h('div', { class: 'sg-over', rich: gd.overview }) : null,
+      (gd.topics || []).map(function (t) {
+        var ready = App.learnReady && App.learnReady(t.id)
+        return [h('h3', { class: 'sg-topic' }, h('span', { text: t.id + ' ' + (t.name || (B.topic[t.id] && B.topic[t.id].name) || '') }),
+          ready ? h('a', { class: 'btn btn-sm btn-ghost', href: '#learn-' + t.id }, UI.icon('book'), h('span', { text: 'Lesson' })) : null,
+          B.notes[t.id] ? UI.btn('Review card', { cls: 'btn-sm btn-ghost', onclick: function () { App.openNote(t.id) } }) : null),
+          list(t.points)]
+      }),
+      gd.examTypes && gd.examTypes.length ? [h('h3', { text: 'Questions that keep coming up' }), list(gd.examTypes)] : null,
+      gd.traps && gd.traps.length ? h('div', { class: 'trapbox' }, h('b', { text: 'Unit ' + gd.unit + ' traps.' }), list(gd.traps)) : null)
+  }
+  function jump(id) { return function (e) { var t = document.getElementById(id); if (!t) return; e.preventDefault(); t.scrollIntoView({ block: 'start' }) } }
+
   App.views.study = function (el, arg) {
-    var page = h('div', { class: 'page fade-in' }), hd = hero('Review', 'Study guide', 'How to use this site before the final, what each topic asks, and a review card for every topic with the mistakes that cost points.')
+    var page = h('div', { class: 'page fade-in' }), hd = hero('Review', 'Study guide', 'How to use this site before the final, what every unit asks, and a review card for every topic with the mistakes that cost points. Units 1 and 2 are on your final; Units 3 to 8 are here to learn ahead.')
     page.appendChild(hd.el)
     var toc = h('nav', { class: 'row toc', 'aria-label': 'On this page' },
-      h('a', { class: 'btn btn-sm', href: '#study', onclick: function (e) { e.preventDefault(); var t = document.getElementById('guide-top'); if (t) t.scrollIntoView({ block: 'start' }) }, text: 'How to use this site' }),
-      h('a', { class: 'btn btn-sm', href: '#unit-1', onclick: function (e) { var t = document.getElementById('unit-sec-1'); if (!t) return; e.preventDefault(); t.scrollIntoView({ block: 'start' }) }, text: 'Unit 1 review cards' }),
-      h('a', { class: 'btn btn-sm', href: '#unit-2', onclick: function (e) { var t = document.getElementById('unit-sec-2'); if (!t) return; e.preventDefault(); t.scrollIntoView({ block: 'start' }) }, text: 'Unit 2 review cards' }))
+      h('a', { class: 'btn btn-sm', href: '#study', onclick: function (e) { e.preventDefault(); var t = document.getElementById('guide-top'); if (t) t.scrollIntoView({ block: 'start' }) }, text: 'How to use this site' }))
+    function tocUnits(list) {
+      Array.prototype.slice.call(toc.querySelectorAll('.toc-u')).forEach(function (a) { a.remove() })
+      list.forEach(function (u) { toc.appendChild(h('a', { class: 'btn btn-sm toc-u', href: '#unit-' + u, onclick: jump('sg-u' + u), text: 'Unit ' + u })) })
+      toc.appendChild(h('a', { class: 'btn btn-sm toc-u', href: '#study', onclick: jump('topics-head'), text: 'Review cards' }))
+    }
+    tocUnits([1, 2])
     page.appendChild(toc)
     var guide = html('guide-wrap', STUDY)
     guide.id = 'guide-top'
     page.appendChild(guide)
-    page.appendChild(h('div', { class: 'section-head', style: { 'margin-top': '30px' } }, h('h2', { text: 'Topics and review cards' }), h('p', { text: 'Open a topic for what you must know, the formulas, and the mistakes that cost points, then practice it.' })))
-    App.renderTopics(page, arg)
+    page.appendChild(h('div', { class: 'section-head', id: 'topics-head', style: { 'margin-top': '30px' } }, h('h2', { text: 'Topics and review cards' }), h('p', { text: 'Open a topic for what you must know, the formulas, and the mistakes that cost points, then practice it or open its lesson.' })))
+    var topicsBox = h('div')
+    page.appendChild(topicsBox)
+    App.renderTopics(topicsBox, arg)
     page.appendChild(App.footer())
     el.appendChild(page)
     if (!(arg && arg.unit)) App.focusHead(hd.h1)
+    var view = S().view
+    Promise.all([loadGuide().catch(function () { return [] }), App.loadLessonIndex ? App.loadLessonIndex().catch(function () { return [] }) : null]).then(function (r) {
+      if (S().view !== view || !guide.isConnected) return
+      var frq = guide.querySelector('#sg-frq'), shown = []
+      r[0].slice().sort(function (a, b) { return a.unit - b.unit }).forEach(function (gd) {
+        var sec = guideSection(gd), old = guide.querySelector('#sg-u' + gd.unit)
+        if (old) guide.replaceChild(sec, old); else guide.insertBefore(sec, frq)
+        shown.push(gd.unit)
+      })
+      ;[1, 2].forEach(function (u) { if (shown.indexOf(u) < 0) shown.push(u) })
+      // the static sections (shown when data/guide.json is missing) get their lesson links too
+      Array.prototype.forEach.call(guide.querySelectorAll('h3'), function (h3) {
+        var m = /^(\d\.\d) /.exec(h3.textContent)
+        if (m && !h3.querySelector('a') && App.learnReady && App.learnReady(m[1])) { h3.appendChild(document.createTextNode(' ')); h3.appendChild(h('a', { class: 'btn btn-sm btn-ghost', href: '#learn-' + m[1] }, UI.icon('book'), h('span', { text: 'Lesson' }))) }
+      })
+      tocUnits(shown.sort())
+      UI.clear(topicsBox); App.renderTopics(topicsBox, null) // lesson links now known
+      if (arg && arg.unit) { var t = document.getElementById('sg-u' + arg.unit) || document.getElementById('unit-sec-' + arg.unit); if (t) t.scrollIntoView({ block: 'start' }) }
+    }).catch(function () {})
   }
 })(window)

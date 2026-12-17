@@ -98,11 +98,57 @@ Items are drawn in order; give an `id` to anything a later item refers to.
 | `rect` | `x`, `y` (top-left), `w`, `h`, `fill: "none"` for an outline (an elevator car), `label`, `id`. |
 | `table` | `x`, `y` (top), `w`, `h` (legs included). |
 | `measure` | `from`, `to`, `label`: a dimension line ("<i>h</i> = 20 m"). |
+| `fluid` | `x`, `y` (top-left of the liquid; its surface), `w`, `h`, `walls: true` (an open-topped container around it, rising `rim` units above the surface, default 16), `surface: false` (no surface line, for a liquid filling a closed pipe), `label` (e.g. "water"), `id`. Draw objects that float or sink after it. |
+| `poly` | `pts: [[x, y], ...]` (3 or more): a filled outline. `fill`: `ramp` (grey, default: a curved hill, a wedge), `obj` (an object, drawn with the objects), `fluid` (liquid: a pipe that narrows, a U-tube), `none` (outline only). `label`, `id`. Draw the walls of a pipe as `line`s on top. |
+| `pivot` | `x`, `y` (the axis), `size` (12), `label`: a pin on a triangular support, under a seesaw or beam. `style: "pin"` draws the pin alone (a wheel's axle, a hinge, a door's hinge seen from above). |
+| `turn` | `x`, `y` (the centre), `r` (26), `from`, `to` (degrees; counterclockwise when `to` > `from`, clockwise when `to` < `from`; at least 30° apart), `kind`: `force` (a torque, blue), `vel` (angular velocity ω, green), `acc` (angular acceleration α, orange) or `mute` (the sense of a rotation), `label`. |
 
 A scene's `accel: { "at": [x, y], "dir": 90 }` draws an acceleration arrow for the whole picture. `legend: false`
 hides the key.
 
-## What to draw
+## `bars`: energy and momentum bar charts
+
+```json
+{ "type": "bars", "blocks": true,
+  "alt": "Energy bar charts for a ball dropped from rest: 4 blocks of gravitational potential energy before, 4 blocks of kinetic energy just before it lands.",
+  "caption": "Earth–ball system: potential energy becomes kinetic energy; the total stays 4 blocks.",
+  "groups": [ { "title": "Initial", "bars": [ { "label": "<i>K</i>", "value": 0 }, { "label": "<i>U</i><sub>g</sub>", "value": 4 }, { "label": "<i>U</i><sub>s</sub>", "value": 0 } ] },
+              { "title": "Work", "flow": true, "bars": [ { "label": "<i>W</i>", "value": 0 } ] },
+              { "title": "Final", "bars": [ { "label": "<i>K</i>", "value": 4 }, { "label": "<i>U</i><sub>g</sub>", "value": 0 }, { "label": "<i>U</i><sub>s</sub>", "value": 0 }, { "label": "Δ<i>E</i><sub>int</sub>", "value": 0 } ] } ] }
+```
+
+| Field | Meaning |
+| --- | --- |
+| `groups` | Side by side, each with a `title` ("Initial", "Final", "Before", "After") and `bars: [{ label, value, text?, show? }]`. A group with `flow: true` is what crosses the system boundary between two others (work done on the system, energy that leaves). |
+| `blocks` | `true`: values are whole numbers of blocks and each block is drawn (the usual energy "bar chart" of AP Physics). |
+| `values` | `true`: writes each value above (or below) its bar; `text` replaces the number, `show: false` hides it. Use for momentum charts with signs (+8, −2). |
+| `barWidth`, `note` | Bar width (24) and a short line under the chart. |
+
+Values may be negative (momentum to the left, or a negative gravitational potential energy when the zero is above).
+The totals must be right: in an energy chart, initial total + work in = final total; in a momentum chart of an
+isolated system, the totals before and after are equal.
+
+## What to draw in Units 3–8
+
+- **Energy (Unit 3, 6.1, 7.4)**: a scene of the start and end positions (heights with `measure`, speeds with `vel`
+  arrows, a spring's compression), and energy bar charts (`bars` with `blocks`) for the chosen system. Name the system
+  in the caption ("Earth–ball system").
+- **Work**: a scene with the force and the displacement (a `mute` arrow labelled Δ<i>x</i>, or a `measure`), the angle
+  between them, and an `xy` force–position graph with the area that equals the work.
+- **Momentum (Unit 4)**: before and after scenes (velocity arrows on each object, with values), momentum bar charts
+  (`bars` with `values`), and `xy` force–time graphs whose area is the impulse.
+- **Rotation (Units 5–6)**: the object with its `pivot`, the forces where they act (scene `arrow`s of kind `force`
+  starting at the point of application, so the lever arm shows), a `measure` for each lever arm, `turn` arrows for
+  torques, ω and α, and `xy` graphs of θ, ω or α against time. A beam in equilibrium: the clockwise and
+  counterclockwise torques in the caption.
+- **Oscillations (Unit 7)**: the mass on its spring (or pendulum) at the turning points and at equilibrium, with `vel`
+  and `acc` arrows, and `xy` graphs of x, v and a against time (one period or two, `mode: "curve"`, points every
+  1/16 period).
+- **Fluids (Unit 8)**: a `fluid` container, the object in it with its forces (`forces` with F<sub>b</sub>,
+  F<sub>g</sub>, T or F<sub>N</sub>), `measure` lines for depths, and pipes drawn with `poly` (fill `fluid`) and
+  velocity arrows longer where the pipe is narrower.
+
+## What to draw (Units 1–2)
 
 - **Forces** (Unit 2): a scene with the forces on the actual object, and a free-body diagram of the object the
   question asks about. Two objects that interact (pushing, a rope between them, stacked): one free-body diagram

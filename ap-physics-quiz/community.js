@@ -171,17 +171,17 @@
     var h1 = h('h1', { text: title })
     return { el: h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: eyebrow }), h1, lede ? h('p', { class: 'lede', text: lede }) : null), h1: h1 }
   }
-  function topicSelect(id, first) {
+  function topicSelect(id, first, all) {
     var sel = h('select', { id: id })
     sel.appendChild(h('option', { value: '', text: first }))
-    B().units.forEach(function (u) {
+    ;(all ? (B().allUnits || B().units) : B().units).forEach(function (u) {
       var grp = h('optgroup', { label: 'Unit ' + u.unit + ': ' + u.name })
-      B().topics.filter(function (t) { return t.unit === u.unit }).forEach(function (t) { grp.appendChild(h('option', { value: t.id, text: t.id + ' ' + t.name })) })
+      ;(all ? (B().allTopics || B().topics) : B().topics).filter(function (t) { return t.unit === u.unit }).forEach(function (t) { grp.appendChild(h('option', { value: t.id, text: t.id + ' ' + t.name })) })
       sel.appendChild(grp)
     })
     return sel
   }
-  function topicLabel(t) { var x = B().topic[t]; return x ? t + ' ' + x.name : 'Outside Units 1 and 2' }
+  function topicLabel(t) { var x = B().topic[t]; return x ? t + ' ' + x.name : 'Outside AP Physics 1' }
   function when(at) { return typeof at === 'number' && at > 0 ? UI.fmtDate(at) : '' }
   function field(label, ctl, hint) { return h('label', { class: 'field' }, h('span', { class: 'label', text: label }), ctl, hint ? h('span', { class: 'fine', text: hint }) : null) }
   function banner(kind, text) { return h('p', { class: 'note note-' + kind, text: text }) }
@@ -195,14 +195,20 @@
   /** Remembers that this person asked about topic t, so their follow-up quizzes lean toward it. */
   function noteAsked(t) {
     var st = S().state
-    if (!B().topic[t]) return
+    if (!B().topic[t] || (App.hasPractice && !App.hasPractice(t))) return // only topics practice can lean toward
     st.asked = st.asked || {}
     var a = st.asked[t] || (st.asked[t] = { n: 0 })
     a.n++; a.last = Math.floor(Date.now() / DAY)
   }
   function practiceCard(t) {
     var x = B().topic[t]
-    if (!x) return h('section', { class: 'card stack-sm' }, h('h3', { text: 'Practice' }), h('p', { class: 'fine', text: 'This question is outside Units 1 and 2, so there is no practice for it here.' }))
+    if (!x) return h('section', { class: 'card stack-sm' }, h('h3', { text: 'Practice' }), h('p', { class: 'fine', text: 'This question is outside AP Physics 1, so there is no practice for it here.' }))
+    if (App.hasPractice && !App.hasPractice(t)) return h('section', { class: 'card stack-sm ask-practice' },
+      h('p', { class: 'eyebrow', text: 'Learn this topic' }), h('h3', { text: topicLabel(t) }),
+      h('p', { class: 'fine', text: 'Unit ' + x.unit + ' is not on your final. Its practice questions are on their way; the lesson and review card teach it now.' }),
+      h('div', { class: 'row' },
+        App.learnReady && App.learnReady(t) ? h('a', { class: 'btn btn-primary', href: '#learn-' + t }, UI.icon('book'), h('span', { text: 'Open the lesson' })) : null,
+        B().notes && B().notes[t] ? UI.btn('Review card', { kind: 'plain', icon: 'book', onclick: function () { App.openNote(t) } }) : null))
     var stat = Engine.analyze(S().state, null).topics.filter(function (s) { return s.id === t })[0], lv = stat && App.LEVEL[stat.level]
     return h('section', { class: 'card stack-sm ask-practice' },
       h('p', { class: 'eyebrow', text: 'Practice on this topic' }),
@@ -220,9 +226,9 @@
   // ======================================================================
   var STYLE = 'Write plain text only: no Markdown, no asterisks, no LaTeX. Write formulas like v = v0 + at, a = F_net/m and 6.67 × 10^-11. Speak to the student as "you".'
   function askPrompt(text, hint, nPhotos) {
-    var list = B().topics.map(function (t) { return t.id + ' ' + t.name }).join('; ')
-    return ['You are a patient AP Physics 1 tutor. A high-school student preparing for a final exam on Units 1 and 2 asks for help with a question' + (nPhotos ? ' shown in the ' + (nPhotos === 1 ? 'attached photo' : nPhotos + ' attached photos') : '') + '.',
-      App.AI.SCOPE + ' If the question needs ideas outside that scope, say so in one sentence, explain only the part Units 1 and 2 cover, and do not teach the excluded topic.',
+    var list = (B().allTopics || B().topics).map(function (t) { return t.id + ' ' + t.name }).join('; ')
+    return ['You are a patient AP Physics 1 tutor. A high-school student taking AP Physics 1 (their semester final covers Units 1 and 2) asks for help with a question' + (nPhotos ? ' shown in the ' + (nPhotos === 1 ? 'attached photo' : nPhotos + ' attached photos') : '') + '.',
+      App.AI.SCOPE + ' If the question needs ideas outside that scope or outside AP Physics 1, say so in one sentence, explain only the part the scope covers, and do not teach the excluded topic.',
       'Work it step by step, numbering the steps: what the question asks; the physics idea and why it applies (describe the free-body diagram in words when forces matter, and state the sign convention); the working, with equations, numbers and units; the answer; a quick check that it makes sense; and the most common mistake on this kind of question. Keep it under 380 words.',
       'If the photo or text is unreadable or incomplete, say what is missing instead of guessing. If a photo shows names, grades or a school, do not repeat them.',
       STYLE,
@@ -270,7 +276,7 @@
     page.appendChild(status)
 
     var text = h('textarea', { id: 'ask-text', rows: 5, maxlength: String(MAX_Q), placeholder: 'For example: A ball is thrown straight up at 12 m/s. How long until it comes back down?' })
-    var hint = topicSelect('ask-topic', 'Let Claude work it out')
+    var hint = topicSelect('ask-topic', 'Let Claude work it out', true)
     var photos = picker('Add photos')
     var go = UI.btn('Explain step by step', { kind: 'primary' })
     go.type = 'submit'

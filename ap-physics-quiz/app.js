@@ -9,7 +9,7 @@
   var S = App.S = { state: null, session: null, last: null, ready: false, sample: null, view: null, cleanup: null, B: null }
   var root = null
 
-  var UNIT_SYM = { 1: 'Δx', 2: 'ΣF' }
+  var UNIT_SYM = { 1: 'Δx', 2: 'ΣF', 3: 'W', 4: 'p', 5: 'τ', 6: 'L', 7: 'T', 8: 'ρ' }
   var OLD_KEY = 'ap1-u12-prep-v1' // the earlier one-page version of this practice site
   var LEVEL = { 'new': { label: 'Not tried yet', cls: '' }, weak: { label: 'Needs work', cls: 'chip-bad' }, shaky: { label: 'Getting there', cls: 'chip-warn' }, strong: { label: 'Strong', cls: 'chip-good' } }
   var MODES = {
@@ -22,7 +22,7 @@
   // ---------- saved progress ----------
   function normalizeState(st) {
     if (!st || typeof st !== 'object') st = Engine.emptyState()
-    ;['seen', 'frqSeen', 'topics', 'prefs', 'fbd', 'frqDrafts', 'padDrafts', 'asked'].forEach(function (k) { if (!st[k] || typeof st[k] !== 'object') st[k] = {} })
+    ;['seen', 'frqSeen', 'topics', 'prefs', 'fbd', 'frqDrafts', 'padDrafts', 'asked', 'learn'].forEach(function (k) { if (!st[k] || typeof st[k] !== 'object') st[k] = {} })
     if (!Array.isArray(st.asks)) st.asks = []
     if (!Array.isArray(st.asksGone)) st.asksGone = []
     if (st.ad && typeof st.ad !== 'object') st.ad = null
@@ -55,6 +55,7 @@
     fold('frqSeen', function (x) { return x.n || 0 })
     fold('topics', function (x) { return (x.a || 0) + (x.fa || 0) })
     fold('asked', function (x) { return x.n || 0 })
+    fold('learn', function (x) { return Object.keys(x.c || {}).length + (x.d ? 1000 : 0) })
     a.asksGone = goneList(a.asksGone, b.asksGone)
     a.asks = byNewest(a.asks.concat(b.asks.filter(function (q) { return !a.asks.some(function (p) { return p.id === q.id }) })), a.asksGone)
     b.kept.forEach(function (id) { if (a.kept.indexOf(id) < 0) a.kept.push(id) })
@@ -151,8 +152,10 @@
   function route() {
     if (!S.ready) return
     var name = (location.hash || '#quiz').slice(1), arg = {}
-    var m = /^unit-([12])$/.exec(name)
+    var m = /^unit-([1-8])$/.exec(name)
     if (m) { name = 'study'; arg.unit = +m[1] }
+    m = /^learn-(\d\.\d)$/.exec(name)
+    if (m) { name = 'learn'; arg.topic = m[1] }
     if (name === 'home' || name === 'topics') name = name === 'home' ? 'quiz' : 'study'
     if (name === 'history') name = 'results'
     if (!App.views[name]) name = 'quiz'
@@ -318,8 +321,12 @@
       list('Formulas and relationships', n.formulas, 'formulas'),
       list('Mistakes that cost points', n.traps, 'traps'),
       n.tip ? h('div', { class: 'note' }, h('b', { text: 'Exam tip. ' }), h('span', { rich: n.tip })) : null,
-      h('div', { class: 'row' }, UI.btn('Practice ' + t.id, { kind: 'primary', cls: 'btn-sm', icon: 'target', onclick: function () { closeLayers(); App.start(App.topicConfig(topicId)) } })))
+      h('div', { class: 'row' },
+        App.learnReady && App.learnReady(topicId) ? h('a', { class: 'btn btn-sm', href: '#learn-' + topicId, onclick: closeLayers }, UI.icon('book'), h('span', { text: 'Lesson' })) : null,
+        App.hasPractice(topicId) ? UI.btn('Practice ' + t.id, { kind: 'primary', cls: 'btn-sm', icon: 'target', onclick: function () { closeLayers(); App.start(App.topicConfig(topicId)) } }) : null))
   }
+  /** Whether a topic has practice questions (written or generated). */
+  App.hasPractice = function (topicId) { return S.B.topics.some(function (t) { return t.id === topicId }) }
   var noteHandle = null
   function closeLayers() { if (noteHandle && noteHandle.close) noteHandle.close() }
   App.openNote = function (topicId) {
@@ -569,20 +576,24 @@
 
   // ---------- topics and review cards (shown in the Study guide tab) ----------
   App.renderTopics = function (page, arg) {
-    var B = S.B, an = Engine.analyze(S.state, null), stats = {}
+    var B = S.B, an = Engine.analyze(S.state, null), stats = {}, ustats = {}
     an.topics.forEach(function (t) { stats[t.id] = t })
-    an.units.forEach(function (u) {
-      var sec = h('section', { class: 'section', id: 'unit-sec-' + u.unit, 'aria-labelledby': 'h-unit-' + u.unit })
+    an.units.forEach(function (u) { ustats[u.unit] = u })
+    ;(B.allUnits || an.units).forEach(function (u0) {
+      var u = ustats[u0.unit], list = (B.allTopics || B.topics).filter(function (t) { return t.unit === u0.unit })
+      if (!list.some(function (t) { return u || B.notes[t.id] })) return // nothing to show yet for this unit
+      var sec = h('section', { class: 'section', id: 'unit-sec-' + u0.unit, 'aria-labelledby': 'h-unit-' + u0.unit })
       sec.appendChild(h('div', { class: 'unit-head' },
-        h('span', { class: 'unit-sym', text: UNIT_SYM[u.unit], 'aria-hidden': 'true' }),
-        h('div', { style: { flex: '1 1 220px' } }, h('h2', { id: 'h-unit-' + u.unit, text: 'Unit ' + u.unit + ' · ' + u.name }),
-          h('p', { class: 'fine', text: (u.a ? u.c + ' of ' + u.a + ' multiple-choice questions right so far' : 'Not practiced yet') + ' · ' + u.topics + ' topics' })),
-        UI.btn('Unit ' + u.unit + ' quiz', { cls: 'btn-sm', icon: 'play', onclick: function () { App.start(App.unitConfig(u.unit)) } })))
-      B.topics.filter(function (t) { return t.unit === u.unit }).forEach(function (t) {
+        h('span', { class: 'unit-sym', text: UNIT_SYM[u0.unit] || String(u0.unit), 'aria-hidden': 'true' }),
+        h('div', { style: { flex: '1 1 220px' } }, h('h2', { id: 'h-unit-' + u0.unit, text: 'Unit ' + u0.unit + ' · ' + u0.name }),
+          h('p', { class: 'fine', text: u ? (u.a ? u.c + ' of ' + u.a + ' multiple-choice questions right so far' : 'Not practiced yet') + ' · ' + u.topics + ' topics' : list.length + ' topics · review cards and lessons (practice questions are on their way)' })),
+        u ? UI.btn('Unit ' + u0.unit + ' quiz', { cls: 'btn-sm', icon: 'play', onclick: function () { App.start(App.unitConfig(u0.unit)) } }) : null))
+      list.forEach(function (t) {
         var st = stats[t.id], body = h('div'), filled = false
+        if (!st && !B.notes[t.id]) return
         var d = h('details', { class: 'topic', id: 'topic-' + t.id.replace('.', '-'), ontoggle: function () { if (d.open && !filled) { filled = true; body.appendChild(App.noteCard(t.id)) } } },
           h('summary', null, h('span', { class: 'tid', text: t.id }), h('span', { class: 'tn', text: t.name }),
-            st.a ? h('span', { class: 'fine num', text: st.c + '/' + st.a + ' right' }) : null, App.levelChip(st.level)), body)
+            st && st.a ? h('span', { class: 'fine num', text: st.c + '/' + st.a + ' right' }) : null, st ? App.levelChip(st.level) : h('span', { class: 'chip', text: 'Review card' })), body)
         sec.appendChild(d)
       })
       page.appendChild(sec)

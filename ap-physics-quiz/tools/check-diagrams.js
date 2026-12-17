@@ -4,7 +4,7 @@
 //        node dgcheck.js --bank DIR        checks explainFigures in DIR/data/mcq.json and modelFigures in DIR/data/frq.json
 const fs = require('fs'), path = require('path')
 const DEG = Math.PI / 180
-const KINDS = ['ground', 'ceiling', 'wall', 'incline', 'block', 'cart', 'ball', 'dot', 'person', 'pulley', 'rope', 'line', 'path', 'spring', 'circle', 'dots', 'arrow', 'forces', 'angle', 'text', 'rect', 'table', 'measure']
+const KINDS = ['ground', 'ceiling', 'wall', 'incline', 'block', 'cart', 'ball', 'dot', 'person', 'pulley', 'rope', 'line', 'path', 'spring', 'circle', 'dots', 'arrow', 'forces', 'angle', 'text', 'rect', 'table', 'measure', 'fluid', 'poly', 'pivot', 'turn']
 const TAGS = /<\/?([a-zA-Z]+)[^>]*>/g, OKTAGS = { i: 1, sub: 1, sup: 1, b: 1 }
 // words that never belong on a free-body diagram as a force
 const NOT_FORCES = [/\bm\s*a\b/i, /<i>m<\/i>\s*<i>a<\/i>/i, /centripetal/i, /inertia/i, /momentum/i, /<i>v<\/i>(?!<sub>)/, /\bvelocity\b/i, /\bnet\b/i, /force of motion/i]
@@ -66,7 +66,7 @@ function checkFigure(where, f, errs) {
       if (!it || !KINDS.includes(it.k)) { errs.push(w + ': unknown kind; use one of ' + KINDS.join(', ')); return }
       ;['x', 'y', 'w', 'h', 'r', 'x1', 'x2', 'y1', 'y2', 'angle', 'dir', 'len', 'at', 'ground', 'from', 'to', 'rot', 'size', 'long', 'axis', 'hang'].forEach(k => {
         if (it[k] === undefined) return
-        if (k === 'from' || k === 'to') { if (!(Array.isArray(it[k]) && it[k].length === 2 && it[k].every(isNum)) && !((it.k === 'angle' || it.k === 'circle') && isNum(it[k])) && !(it.k === 'forces' && k === 'from' && (it[k] === 'edge' || it[k] === 'center'))) errs.push(w + ': ' + k + ' must be [x, y]') }
+        if (k === 'from' || k === 'to') { if (!(Array.isArray(it[k]) && it[k].length === 2 && it[k].every(isNum)) && !((it.k === 'angle' || it.k === 'circle' || it.k === 'turn') && isNum(it[k])) && !(it.k === 'forces' && k === 'from' && (it[k] === 'edge' || it[k] === 'center'))) errs.push(w + ': ' + k + ' must be [x, y]') }
         else if (!isNum(it[k])) errs.push(w + ': ' + k + ' must be a number')
       })
       if (it.pts !== undefined && !(Array.isArray(it.pts) && it.pts.every(p => Array.isArray(p) && p.length === 2 && p.every(isNum)))) errs.push(w + ': pts must be [[x, y], ...]')
@@ -80,11 +80,24 @@ function checkFigure(where, f, errs) {
         if (fl.length) checkNet(w, fl, it.accel, errs)
       }
       if (it.k === 'arrow' && !['force', 'vel', 'velocity', 'acc', 'acceleration', 'mute'].includes(it.kind)) errs.push(w + ': arrow kind is force, vel, acc or mute')
+      if (it.k === 'turn' && it.kind !== undefined && !['force', 'vel', 'velocity', 'acc', 'acceleration', 'mute'].includes(it.kind)) errs.push(w + ': turn kind is force, vel, acc or mute')
+      if (it.k === 'turn' && (!isNum(it.from) || !isNum(it.to) || Math.abs(it.to - it.from) < 30)) errs.push(w + ': turn needs from and to (degrees) at least 30° apart')
+      if ((it.k === 'poly') && !(Array.isArray(it.pts) && it.pts.length >= 3)) errs.push(w + ': poly needs 3 or more pts')
+      if (it.k === 'poly' && it.fill !== undefined && !['ramp', 'obj', 'fluid', 'none'].includes(it.fill)) errs.push(w + ': poly fill is ramp, obj, fluid or none')
       if (it.id) ids[it.id] = it.k
     })
+  } else if (f.type === 'bars') {
+    if (!Array.isArray(f.groups) || !f.groups.length) { errs.push(where + ': bars needs groups'); return }
+    f.groups.forEach((gr, i) => {
+      const w = where + ' group ' + (i + 1)
+      if (!gr || !Array.isArray(gr.bars) || !gr.bars.length) { errs.push(w + ': needs bars'); return }
+      checkLabel(w + ' title', gr.title, errs)
+      gr.bars.forEach((b, j) => { if (!b || !isNum(b.value)) errs.push(w + ' bar ' + (j + 1) + ': value must be a number'); if (!b || !b.label) errs.push(w + ' bar ' + (j + 1) + ': needs a label'); else checkLabel(w + ' bar ' + (j + 1), b.label, errs) })
+    })
+    if (f.blocks) f.groups.forEach((gr, i) => (gr.bars || []).forEach((b, j) => { if (b && isNum(b.value) && Math.abs(b.value - Math.round(b.value)) > 1e-9) errs.push(where + ' group ' + (i + 1) + ' bar ' + (j + 1) + ': with blocks: true each value is a whole number of blocks') }))
   } else if (f.type === 'svg' || f.type === 'xy' || f.type === 'table') {
     // older figure types: drawn by fig.js, checked by the browser pass
-  } else errs.push(where + ': type must be fbd or scene')
+  } else errs.push(where + ': type must be fbd, scene, bars, xy or table')
 }
 
 function load(arg) {

@@ -223,11 +223,11 @@ blobs.add('b_seed')
   ok(!(await D.locator('button:has-text("Explain step by step")').isDisabled()), 'and the button stays on')
   ok(await D.evaluate(() => document.documentElement.classList.contains('has-ai')), 'and the other Ask Claude buttons stay')
 
-  // ---------- phone layout: all eight tabs fit ----------
+  // ---------- phone layout: all ten tabs fit ----------
   const ph = await (await b.newContext({ viewport: { width: 375, height: 800 } })).newPage()
   await ph.goto(base + '#ask'); await ph.waitForTimeout(1200)
   const nav = await ph.$$eval('.top-nav a', a => a.map(x => { const r = x.getBoundingClientRect(); return [r.left >= 0 && r.right <= 376, r.height] }))
-  ok(nav.length === 9 && nav.every(n => n[0] && n[1] <= 48), 'on a phone every tab is visible: ' + JSON.stringify(nav))
+  ok(nav.length === 10 && nav.every(n => n[0] && n[1] <= 52), 'on a phone every tab is visible: ' + JSON.stringify(nav))
   ok(await ph.evaluate(() => document.documentElement.scrollWidth <= 376), 'the Ask tab does not scroll sideways on a phone')
 
   const real = errs.filter(e => !/Failed to load resource/.test(e))

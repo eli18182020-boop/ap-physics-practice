@@ -1,8 +1,8 @@
-# AP Physics 1 final review: Units 1 and 2
+# AP Physics 1: learn the course, review for the Units 1 and 2 final
 
-A study site for an AP Physics 1 final on Units 1 (kinematics) and 2 (forces and translational dynamics). It is published as a private Claude artifact and kept here as source. `QUIZ_FORMAT.md` describes what the site must include; `examples/` holds the class quiz and Unit 2 test formats it copies.
+A study site for AP Physics 1: a lesson for every topic of all eight units, and practice for a final on Units 1 (kinematics) and 2 (forces and translational dynamics). It is published as a private Claude artifact and kept here as source. `QUIZ_FORMAT.md` describes what the site must include; `examples/` holds the class quiz and Unit 2 test formats it copies.
 
-Tabs: Multiple choice (exam or study mode; full practice final, half-length exam, quick check, class-style test, build your own, follow-up quizzes), Adaptive practice, Free-body diagrams, Free response (AP-style and class-style written questions; the class ones follow the teacher's Unit 2 test, with graph paper for free-body diagrams and tick-box, agree-or-disagree and Greatest-to-Least ranking answers), Study guide, Formula sheet (every Unit 1 and 2 formula by topic, marked as on or off the exam's equation sheet, with a quiz-yourself mode; the equation-sheet pop-up in tests stays as it is), Ask a question (Claude explains a typed or photographed question step by step, then practice on its topic), Teacher format (photos of how a teacher writes questions, for the owner to approve), Results (past tests with full reviews).
+Tabs: Multiple choice (exam or study mode; full practice final, half-length exam, quick check, class-style test, build your own, follow-up quizzes), Learn (a lesson for each of the 43 topics of Units 1–8, with drawings, worked examples that open step by step and quick checks), Adaptive practice, Free-body diagrams, Free response (AP-style and class-style written questions; the class ones follow the teacher's Unit 2 test, with graph paper for free-body diagrams and tick-box, agree-or-disagree and Greatest-to-Least ranking answers), Study guide (every unit), Formula sheet (every formula by unit and topic, opening on Units 1–2, marked as on or off the exam's equation sheet, with a quiz-yourself mode; the equation-sheet pop-up in tests stays as it is), Ask a question (Claude explains a typed or photographed question step by step, then practice on its topic), Teacher format (photos of how a teacher writes questions, for the owner to approve), Results (past tests with full reviews).
 
 ## Files
 
@@ -21,12 +21,13 @@ Tabs: Multiple choice (exam or study mode; full practice final, half-length exam
 | `app.js` | start-up, routing, the Multiple choice tab, test builder, Results tab, carry-over of old progress |
 | `exam.js` | the exam player (multiple choice and free response) |
 | `results.js` | the full review of one finished test |
-| `tabs.js` | Adaptive practice, Free-body diagrams, Free response gallery, Study guide |
+| `tabs.js` | Adaptive practice, Free-body diagrams, Free response gallery, Study guide (unit sections from `data/guide.json`) |
+| `learn.js` | the Learn tab: course map, lessons (loaded from `data/lessons/` when opened), quick checks, progress |
 | `ai.js` | optional Claude help (needs the artifact's `sample` capability) |
 | `formulas.js` | the Formula sheet tab: every formula with what the symbols mean, when to use it and the usual trap (data checked by `tools/test-engine.js`) |
 | `community.js` | the Ask a question and Teacher format tabs: questions and photos friends send to the owner (database paths `asks/`, `formats/`, `reviews/`, described at the top of the file; photos as artifact assets) |
-| `data/` | `topics.json`, `mcq.json`, `frq.json`, `sets.json`, `notes.json` |
-| `docs/` | scope (`TOPICS.md`) and writing guides for generators and review cards |
+| `data/` | `topics.json` (all 8 units; practice uses the topics that have questions), `mcq.json`, `frq.json`, `sets.json`, `notes.json`, `guide.json`, `lessons/<topic>.json` and `lessons/index.json`; per-unit sources `guide/u<N>.json`, `notes-u<N>.json`, `formulas-u<N>.json` (folded in by `tools/build-content.js`) |
+| `docs/` | scope (`TOPICS.md`, all eight units) and writing guides for lessons (`LESSONS_GUIDE.md`), diagrams, generators and review cards |
 | `tools/` | tests (below); `tools/legacy/` converted the earlier single-file page into `data/` once |
 
 `data/*.json` is the source of truth for the questions. Edit it directly. The legacy converter would overwrite it, so do not re-run it.
@@ -47,6 +48,8 @@ The data is loaded with `fetch`, so opening `index.html` as a file does not work
 node tools/test-engine.js            # test building, unit filters, class tests, scoring, follow-ups
 node tools/test-gen.js               # every generator: structure, text, determinism, variety (add an id prefix to filter)
 node tools/check-diagrams.js --bank . # explanation diagrams: fields, labels, and forces that add up to the acceleration
+node tools/check-lessons.js .         # every lesson: format, markup, counts, figures; writes data/lessons/index.json
+node tools/build-content.js . --approved LIST # folds the per-unit guide, cards and formulas in, and lists the approved lessons
 node tools/test-store.js             # saving: tabs closed mid-save, two devices open at once, visitors who may not save, two accounts on one browser, merging Ask-tab questions (about 30 s)
 # with the local server running (Playwright and Chromium installed):
 node tools/browser-smoke.js          # every tab loads with the right heading and no console errors
@@ -57,6 +60,7 @@ node tools/browser-test-two-devices.js # two devices open at once: neither overw
 node tools/browser-test-community.js # Ask a question and Teacher format as the owner, a friend who may save and a friend who may not
 node tools/browser-test-formulas.js  # Formula sheet: filters, search, quiz yourself, practice links, tab bar at every width; side panels (equation sheet, review cards) fit the screen and scroll
 node tools/browser-test-forms.js     # written answers on forms (tick boxes, agree or disagree, ranking table or one of the Or boxes) and graph paper: saved as text, back after a reload, fit a phone
+node tools/browser-test-learn.js     # Learn tab: course map, a lesson, steps, checks, finished mark after a reload, links, phone width
 node tools/browser-test-diagrams.js  # every explanation diagram draws (light and dark, phone width), generated questions draw theirs again after a reload
 node tools/browser-check-diagrams.js . FILE.json OUTDIR # draws diagrams from a file, reports overlapping labels, saves a picture of each
 ```
@@ -74,4 +78,4 @@ The site is the artifact "AP Physics 1 Units 1 and 2 exam prep". It needs these 
 - `assets` with `upload: "interact"` (photos from Contributors)
 - `ui` with `claims: "all"`
 
-Only the owner, Editors and Contributors inside the organization can save to the database; Viewers, Commenters and everyone from outside the organization save in their own browser (the page switches by itself, with no warning). The same limit applies to sending questions and photos to the owner: the page tells other visitors their questions stay private and that photos go to the owner directly. Declare capabilities before publishing code that uses them, then publish every file above except `tools/`, `docs/`, the Markdown files and `examples/`, keeping their paths (`data/mcq.json` and so on).
+Only the owner, Editors and Contributors inside the organization can save to the database; Viewers, Commenters and everyone from outside the organization save in their own browser (the page switches by itself, with no warning). The same limit applies to sending questions and photos to the owner: the page tells other visitors their questions stay private and that photos go to the owner directly. Declare capabilities before publishing code that uses them, then publish every file above except `tools/`, `docs/`, the Markdown files, `examples/` and the per-unit sources (`data/guide/`, `data/notes-u*.json`, `data/formulas-u*.json`), keeping their paths (`data/mcq.json`, `data/lessons/2.5.json` and so on).

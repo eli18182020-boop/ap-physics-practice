@@ -26,8 +26,14 @@
 
   /** data: { topics: {units, topics}, mcq, sets, frq, notes } */
   function init(data) {
-    B = { units: data.topics.units, topics: data.topics.topics, topic: {}, q: {}, byTopic: {}, also: {}, sets: {}, setQs: {}, frq: {}, frqByUnit: {}, notes: {}, mcqCount: data.mcq.length }
-    B.topics.forEach(function (t) { B.topic[t.id] = t; B.byTopic[t.id] = []; B.also[t.id] = [] })
+    // allUnits/allTopics: the whole course (the Learn tab, the study guide). units/topics: only those with practice
+    // questions (written or generated), so tests, adaptive practice and results never meet a topic they cannot ask about
+    var has = {}
+    data.mcq.forEach(function (q) { has[q.topic] = 1 })
+    B = { allUnits: data.topics.units, allTopics: data.topics.topics, units: null, topics: null, topic: {}, q: {}, byTopic: {}, also: {}, sets: {}, setQs: {}, frq: {}, frqByUnit: {}, notes: {}, mcqCount: data.mcq.length }
+    B.topics = B.allTopics.filter(function (t) { return has[t.id] || gens(t.id).length })
+    B.units = B.allUnits.filter(function (u) { return B.topics.some(function (t) { return t.unit === u.unit }) })
+    B.allTopics.forEach(function (t) { B.topic[t.id] = t; B.byTopic[t.id] = []; B.also[t.id] = [] })
     data.sets.forEach(function (s) { B.sets[s.id] = s; B.setQs[s.id] = [] })
     data.mcq.forEach(function (q) {
       B.q[q.id] = q

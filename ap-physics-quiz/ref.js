@@ -1,24 +1,25 @@
-/* Reference data: the parts of the AP Physics 1 equation sheet that Units 1 and 2 use, as a student may consult them
-   during the exam. Text uses the same small markup as the question bank. */
+/* Reference data: the AP Physics 1 equation sheet, all eight units, as a student may consult it during the exam
+   (Units 1 and 2 first: they are what the semester final covers). Text uses the same small markup as the question bank. */
 (function (g) {
   'use strict'
   var sheet = [
     { title: 'Constants', rows: [
       ['Acceleration due to gravity at Earth’s surface', '<i>g</i> = 9.8 m/s<sup>2</sup> (your class often uses 10 m/s<sup>2</sup>; every question says which)'],
       ['Universal gravitational constant', '<i>G</i> = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>'],
-      ['Magnitude of the gravitational field at Earth’s surface', '<i>g</i> = 9.8 N/kg']
+      ['Magnitude of the gravitational field at Earth’s surface', '<i>g</i> = 9.8 N/kg'],
+      ['Atmospheric pressure', '1 atm = 1.0 × 10<sup>5</sup> Pa = 1.0 × 10<sup>5</sup> N/m<sup>2</sup>']
     ] },
-    { title: 'Kinematics (constant acceleration)', rows: [
+    { title: 'Unit 1: Kinematics (constant acceleration)', rows: [
       ['<i>v</i><sub>x</sub> = <i>v</i><sub>x0</sub> + <i>a</i><sub>x</sub><i>t</i>', '<i>v</i> = velocity, <i>a</i> = acceleration, <i>t</i> = time'],
       ['<i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>x0</sub><i>t</i> + ½<i>a</i><sub>x</sub><i>t</i><sup>2</sup>', '<i>x</i> = position'],
       ['<i>v</i><sub>x</sub><sup>2</sup> = <i>v</i><sub>x0</sub><sup>2</sup> + 2<i>a</i><sub>x</sub>(<i>x</i> − <i>x</i><sub>0</sub>)', 'no time in this one'],
       ['<i>v</i><sub>avg</sub> = Δ<i>x</i>/Δ<i>t</i>, <i>a</i><sub>avg</sub> = Δ<i>v</i>/Δ<i>t</i>', 'average velocity and average acceleration'],
       ['Projectiles', '<i>a</i><sub>x</sub> = 0 and <i>a</i><sub>y</sub> = −<i>g</i>; the two directions share only the time']
     ] },
-    { title: 'Center of mass', rows: [
+    { title: 'Unit 2: Center of mass', rows: [
       ['<i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub> ÷ Σ<i>m</i><sub>i</sub>', 'position of the center of mass of a system']
     ] },
-    { title: 'Force and translational dynamics', rows: [
+    { title: 'Unit 2: Force and translational dynamics', rows: [
       ['<i>a</i><sub>sys</sub> = Σ<i>F</i> ÷ <i>m</i><sub>sys</sub> = <i>F</i><sub>net</sub> ÷ <i>m</i><sub>sys</sub>', 'Newton’s second law, applied along each axis'],
       ['|<i>F</i><sub>f</sub>| ≤ <i>μ</i>|<i>F</i><sub>N</sub>|', 'static friction: up to <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>; kinetic friction: equal to <i>μ</i><sub>k</sub><i>F</i><sub>N</sub>'],
       ['<i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>', 'spring force (Hooke’s law), <i>k</i> = spring constant, Δ<i>x</i> = stretch or compression'],
@@ -26,14 +27,62 @@
       ['<i>F</i><sub>g</sub> = <i>mg</i>', 'weight near a planet’s surface'],
       ['<i>g</i> = <i>G</i><i>M</i> ÷ <i>r</i><sup>2</sup>', 'gravitational field of a planet of mass <i>M</i>']
     ] },
-    { title: 'Circular motion', rows: [
+    { title: 'Unit 2: Circular motion', rows: [
       ['<i>a</i><sub>c</sub> = <i>v</i><sup>2</sup> ÷ <i>r</i>', 'centripetal acceleration, toward the center'],
       ['<i>v</i> = 2π<i>r</i> ÷ <i>T</i>', '<i>T</i> = period, the time for one revolution'],
       ['<i>T</i> = 1 ÷ <i>f</i>', '<i>f</i> = frequency (revolutions per second)']
     ] },
+    { title: 'Unit 3: Work, energy and power', rows: [
+      ['<i>K</i> = ½<i>mv</i><sup>2</sup>', 'translational kinetic energy'],
+      ['<i>W</i> = <i>F</i><sub>∥</sub><i>d</i> = <i>Fd</i> cos <i>θ</i>', 'work done by a constant force; <i>θ</i> = angle between the force and the displacement'],
+      ['Δ<i>K</i> = Σ<i>W</i><sub>i</sub> = Σ<i>F</i><sub>∥,i</sub><i>d</i><sub>i</sub>', 'work–energy theorem: the net work done on an object changes its kinetic energy'],
+      ['Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i>', 'gravitational potential energy near a planet’s surface'],
+      ['<i>U</i><sub>G</sub> = −<i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub> ÷ <i>r</i>', 'gravitational potential energy of two objects at any distance (zero when far apart)'],
+      ['<i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>', 'elastic potential energy of a spring stretched or compressed by Δ<i>x</i>'],
+      ['<i>P</i><sub>avg</sub> = <i>W</i> ÷ Δ<i>t</i> = Δ<i>E</i> ÷ Δ<i>t</i>', 'average power'],
+      ['<i>P</i><sub>inst</sub> = <i>F</i><sub>∥</sub><i>v</i> = <i>Fv</i> cos <i>θ</i>', 'instantaneous power delivered by a force']
+    ] },
+    { title: 'Unit 4: Linear momentum', rows: [
+      ['<i>p</i> = <i>mv</i>', 'momentum, a vector along the velocity'],
+      ['<i>J</i> = <i>F</i><sub>avg</sub>Δ<i>t</i> = Δ<i>p</i>', 'impulse (also the area under a force–time graph) equals the change in momentum'],
+      ['<i>F</i><sub>net</sub> = Δ<i>p</i> ÷ Δ<i>t</i>', 'Newton’s second law in terms of momentum'],
+      ['<i>v</i><sub>cm</sub> = Σ<i>p</i><sub>i</sub> ÷ Σ<i>m</i><sub>i</sub> = Σ<i>m</i><sub>i</sub><i>v</i><sub>i</sub> ÷ Σ<i>m</i><sub>i</sub>', 'velocity of a system’s center of mass']
+    ] },
+    { title: 'Unit 5: Torque and rotational dynamics', rows: [
+      ['<i>θ</i> = <i>θ</i><sub>0</sub> + <i>ω</i><sub>0</sub><i>t</i> + ½<i>αt</i><sup>2</sup>', 'angular position with constant angular acceleration <i>α</i>'],
+      ['<i>ω</i> = <i>ω</i><sub>0</sub> + <i>αt</i>', 'angular velocity with constant <i>α</i>'],
+      ['<i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>(<i>θ</i> − <i>θ</i><sub>0</sub>)', 'no time in this one'],
+      ['<i>v</i> = <i>rω</i>, <i>a</i><sub>T</sub> = <i>rα</i>, Δ<i>s</i> = <i>r</i>Δ<i>θ</i>', 'linking a point at distance <i>r</i> from the axis to the rotation (angles in radians)'],
+      ['<i>τ</i> = <i>r</i><sub>⊥</sub><i>F</i> = <i>rF</i> sin <i>θ</i>', 'torque about an axis; <i>r</i><sub>⊥</sub> = lever arm'],
+      ['<i>I</i> = Σ<i>m</i><sub>i</sub><i>r</i><sub>i</sub><sup>2</sup>', 'rotational inertia of point masses'],
+      ['<i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>', 'parallel-axis theorem: axis a distance <i>d</i> from the center of mass'],
+      ['<i>α</i><sub>sys</sub> = Σ<i>τ</i> ÷ <i>I</i><sub>sys</sub> = <i>τ</i><sub>net</sub> ÷ <i>I</i><sub>sys</sub>', 'Newton’s second law for rotation']
+    ] },
+    { title: 'Unit 6: Energy and momentum of rotating systems', rows: [
+      ['<i>K</i> = ½<i>Iω</i><sup>2</sup>', 'rotational kinetic energy'],
+      ['<i>W</i> = <i>τ</i>Δ<i>θ</i>', 'work done by a constant torque'],
+      ['<i>L</i> = <i>Iω</i>', 'angular momentum of a rotating object'],
+      ['<i>L</i> = <i>rmv</i> sin <i>θ</i>', 'angular momentum of a point object about an axis'],
+      ['Δ<i>L</i> = <i>τ</i>Δ<i>t</i>', 'angular impulse changes angular momentum']
+    ] },
+    { title: 'Unit 7: Oscillations', rows: [
+      ['<i>T</i> = 1 ÷ <i>f</i> = 2π ÷ <i>ω</i>', 'period, frequency and angular frequency'],
+      ['<i>T</i><sub>s</sub> = 2π√(<i>m</i> ÷ <i>k</i>)', 'period of a mass on a spring'],
+      ['<i>T</i><sub>p</sub> = 2π√(ℓ ÷ <i>g</i>)', 'period of a simple pendulum (small angles)'],
+      ['<i>x</i> = <i>A</i> cos(2π<i>ft</i>) or <i>x</i> = <i>A</i> sin(2π<i>ft</i>)', 'position in simple harmonic motion; <i>A</i> = amplitude']
+    ] },
+    { title: 'Unit 8: Fluids', rows: [
+      ['<i>ρ</i> = <i>m</i> ÷ <i>V</i>', 'density'],
+      ['<i>P</i> = <i>F</i><sub>⊥</sub> ÷ <i>A</i>', 'pressure'],
+      ['<i>P</i> = <i>P</i><sub>0</sub> + <i>ρgh</i>', 'pressure at depth <i>h</i> below a surface at pressure <i>P</i><sub>0</sub>; <i>ρgh</i> alone is the gauge pressure'],
+      ['<i>F</i><sub>b</sub> = <i>ρVg</i>', 'buoyant force: <i>ρ</i> of the fluid, <i>V</i> of the fluid displaced'],
+      ['<i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>', 'continuity: the volume flow rate stays the same'],
+      ['<i>P</i><sub>1</sub> + <i>ρgy</i><sub>1</sub> + ½<i>ρv</i><sub>1</sub><sup>2</sup> = <i>P</i><sub>2</sub> + <i>ρgy</i><sub>2</sub> + ½<i>ρv</i><sub>2</sub><sup>2</sup>', 'Bernoulli’s equation along a streamline']
+    ] },
     { title: 'Geometry and trigonometry', rows: [
       ['Right triangle', '<i>c</i> = hypotenuse, <i>a</i> = side opposite <i>θ</i>, <i>b</i> = side adjacent to <i>θ</i>: <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>, sin <i>θ</i> = <i>a</i>/<i>c</i>, cos <i>θ</i> = <i>b</i>/<i>c</i>, tan <i>θ</i> = <i>a</i>/<i>b</i>'],
       ['Circle', 'circumference = 2π<i>r</i>, area = π<i>r</i><sup>2</sup>'],
+      ['Solids', 'rectangular solid <i>V</i> = ℓ<i>wh</i>; cylinder <i>V</i> = π<i>r</i><sup>2</sup>ℓ; sphere <i>V</i> = (4/3)π<i>r</i><sup>3</sup>, surface area 4π<i>r</i><sup>2</sup>'],
       ['Vector components', '<i>A</i><sub>x</sub> = <i>A</i> cos <i>θ</i>, <i>A</i><sub>y</sub> = <i>A</i> sin <i>θ</i> (with <i>θ</i> measured from the +<i>x</i> axis)']
     ] },
     { title: 'Prefixes', rows: [

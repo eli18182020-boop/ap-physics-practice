@@ -1,8 +1,8 @@
 # Writing review cards (one per topic)
 
 Each topic in `data/topics.json` gets one review card. The student opens it from the Topics page before practising the
-topic, so it must be short, exact, and exam-focused. Scope: `docs/TOPICS.md` (never include anything it lists as not in
-scope: no energy, work, momentum, impulse, torque, rotation, banked curves, simple harmonic motion).
+topic, so it must be short, exact, and exam-focused. Scope: `docs/TOPICS.md` for the card's unit (a Unit 1 or 2 card uses nothing from later units: no energy,
+work, momentum, impulse, torque, rotation, banked curves, simple harmonic motion; a later unit's card may use earlier units).
 
 Format: a JSON array of objects, one per topic:
 

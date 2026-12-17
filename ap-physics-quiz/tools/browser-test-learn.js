@@ -1,0 +1,82 @@
+// Browser test of the Learn tab: the course map, opening a lesson, quick checks, worked examples that open step by
+// step, marking a lesson finished (kept after a reload), links between lessons, review cards and the study guide,
+// and phone layout. Usage (local server running): node tools/browser-test-learn.js   (BASE sets the address)
+const { chromium } = require('playwright')
+;(async () => {
+  const base = process.env.BASE || 'http://127.0.0.1:8766/index.html'
+  const b = await chromium.launch()
+  const errs = []
+  let fails = 0
+  const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++ }
+  const ctx = await b.newContext({ viewport: { width: 1200, height: 900 } })
+  const p = await ctx.newPage()
+  p.on('pageerror', e => errs.push('pageerror: ' + e.message))
+  p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) errs.push('console: ' + m.text()) })
+  await p.goto(base + '#learn'); await p.waitForSelector('.learn h1', { timeout: 15000 })
+  const map = await p.evaluate(() => ({ h1: document.querySelector('h1').textContent, units: document.querySelectorAll('.learn-unit').length, ready: [...document.querySelectorAll('a.learn-item')].map(a => a.getAttribute('href')), soon: document.querySelectorAll('.learn-item.off').length, tab: (document.querySelector('.top-nav a[aria-current="page"]') || {}).textContent }))
+  ok(map.h1 === 'Learn AP Physics 1' && map.tab === 'Learn', 'the Learn tab opens on the course map: ' + map.h1)
+  ok(map.units === 8, 'the map lists all 8 units: ' + map.units)
+  ok(map.ready.length + map.soon === 43, 'every one of the 43 topics is listed, ready or coming soon: ' + map.ready.length + ' + ' + map.soon)
+  if (!map.ready.length) { console.log('no lessons ready yet: lesson checks skipped'); await b.close(); process.exit(fails || errs.length ? 1 : 0) }
+  const first = map.ready[0], id = first.replace('#learn-', '')
+  await p.click('a.learn-item[href="' + first + '"]'); await p.waitForSelector('.lesson .lx-sec', { timeout: 15000 })
+  const les = await p.evaluate(() => ({ h1: document.querySelector('h1').textContent, secs: document.querySelectorAll('.lx-sec[id^="lx-sec-"]').length, toc: document.querySelectorAll('.lx-toc a').length, checks: document.querySelectorAll('.lx-check').length, ex: document.querySelectorAll('.lx-ex').length, figs: document.querySelectorAll('.lesson figure').length, fallback: document.querySelectorAll('.fig-fallback').length, calls: document.querySelectorAll('.lx-call').length, hash: location.hash }))
+  ok(les.hash === first && les.secs >= 5 && les.toc === les.secs, 'lesson ' + id + ' opens with its sections and contents list: ' + JSON.stringify(les))
+  ok(les.checks >= 4 && les.ex >= 3 && les.figs >= 4 && les.fallback === 0, 'it shows its checks, worked examples and drawings, none failed to draw')
+  // contents link scrolls to a section without leaving the lesson
+  await p.click('.lx-toc li:nth-child(3) a'); await p.waitForTimeout(300)
+  ok(await p.evaluate(() => location.hash) === first && await p.evaluate(() => { const r = document.getElementById('lx-sec-2').getBoundingClientRect(); return r.top >= -2 && r.top < 200 }), 'a contents link jumps to its section')
+  // a worked example opens one step at a time
+  const ex = p.locator('.lx-ex').first()
+  const nSteps = await ex.evaluate(e => e.querySelectorAll('.lx-step').length)
+  await ex.locator('.lx-ex-btns .btn').first().click()
+  const one = await ex.evaluate(e => ({ steps: e.querySelectorAll('.lx-step').length, ans: !e.querySelector('.lx-answer').hidden }))
+  await ex.locator('.lx-ex-btns .btn').nth(1).click()
+  const all = await ex.evaluate(e => ({ steps: e.querySelectorAll('.lx-step').length, ans: !e.querySelector('.lx-answer').hidden, btns: [...e.querySelectorAll('.lx-ex-btns .btn')].filter(x => !x.hidden).length }))
+  ok(nSteps === 0 && one.steps === 1 && !one.ans && all.steps >= 2 && all.ans && all.btns === 0, 'a worked example shows one step, then the whole solution and the answer: ' + JSON.stringify([one, all]))
+  // a quick check: wrong answer first
+  const chk = p.locator('.lx-check').first()
+  const choices = await chk.locator('.lx-choice').count()
+  // find the right answer from the lesson file
+  const L = await p.evaluate(id => fetch('data/lessons/' + id + '.json').then(r => r.json()), id)
+  let firstCheck = null, key = null
+  L.sections.some((s, si) => s.blocks.some((bl, bi) => { if (bl.kind === 'check') { firstCheck = bl; key = 's' + si + 'b' + bi; return true } return false }))
+  const wrongIdx = (firstCheck.answer + 1) % choices
+  await chk.locator('.lx-choice').nth(wrongIdx).click()
+  const fb = await chk.evaluate(e => ({ no: !!e.querySelector('.lx-fb-in.no'), right: e.querySelectorAll('.lx-choice.right').length, wrong: e.querySelectorAll('.lx-choice.wrong').length, disabled: [...e.querySelectorAll('.lx-choice')].every(x => x.disabled), text: e.querySelector('.lx-fb-in').textContent.length }))
+  ok(fb.no && fb.right === 1 && fb.wrong === 1 && fb.disabled && fb.text > 40, 'a wrong answer is marked, the right one shown, with the explanation: ' + JSON.stringify(fb))
+  await chk.locator('.lx-fb .btn').click()
+  await chk.locator('.lx-choice').nth(firstCheck.answer).click()
+  ok(await chk.evaluate(e => !!e.querySelector('.lx-fb-in.ok')), 'trying again with the right answer says so')
+  // finish the lesson
+  await p.click('.lx-end .btn-primary'); await p.waitForTimeout(800)
+  await p.reload(); await p.waitForSelector('.lesson .lx-sec', { timeout: 15000 })
+  const kept = await p.evaluate(() => ({ chip: [...document.querySelectorAll('.lesson-meta .chip')].map(c => c.textContent), done: document.querySelector('.lx-end .btn').textContent, before: (document.querySelector('.lx-check .lx-call-h .fine') || {}).textContent }))
+  ok(kept.chip.includes('Finished') && /Finished/.test(kept.done), 'the finished mark is kept after a reload: ' + JSON.stringify(kept))
+  ok(kept.before === '(you missed this one before)', 'the check remembers the first answer was wrong: ' + kept.before)
+  // the map shows it finished and offers to continue
+  await p.goto(base + '#learn'); await p.waitForSelector('.learn-sum', { timeout: 15000 })
+  const m2 = await p.evaluate(id => ({ sum: document.querySelector('.learn-sum b').textContent, cont: (document.querySelector('.learn-sum .btn-primary') || {}).textContent || '', chip: document.querySelector('a.learn-item[href="#learn-' + id + '"] .chip').textContent }), id)
+  ok(/^1 of \d+ lessons finished$/.test(m2.sum) && m2.chip === 'Finished' && m2.cont.indexOf(id) >= 0, 'the map counts it and offers to continue: ' + JSON.stringify(m2))
+  // review card and study guide link to the lesson
+  await p.goto(base + '#study'); await p.waitForTimeout(1500)
+  const sg = await p.evaluate(id => ({ link: !!document.querySelector('.guide a[href="#learn-' + id + '"]'), units: [...document.querySelectorAll('.guide[id^="sg-u"]')].map(s => s.id), toc: [...document.querySelectorAll('.toc a')].map(a => a.textContent) }), id)
+  ok(sg.units.length >= 2 && sg.toc.indexOf('Unit 1') >= 0, 'the study guide lists its unit sections: ' + JSON.stringify(sg))
+  ok(sg.link, 'the study guide links to the lesson ' + id)
+  await p.click('#topic-' + id.replace('.', '-') + ' > summary'); await p.waitForTimeout(300)
+  ok(await p.evaluate(id => !!document.querySelector('#topic-' + id.replace('.', '-') + ' a[href="#learn-' + id + '"]'), id), 'the review card has a Lesson button')
+  // a lesson that is not ready, and one that does not exist
+  await p.goto(base + '#learn-9.9'); await p.waitForTimeout(800)
+  ok(await p.evaluate(() => document.querySelector('h1').textContent === 'Lesson not found'), 'an unknown lesson says so')
+  // phone
+  const ph = await (await b.newContext({ viewport: { width: 375, height: 800 }, deviceScaleFactor: 1 })).newPage()
+  ph.on('pageerror', e => errs.push('phone pageerror: ' + e.message))
+  await ph.goto(base + '#learn-' + id); await ph.waitForSelector('.lesson .lx-sec', { timeout: 15000 })
+  ok(await ph.evaluate(() => document.documentElement.scrollWidth <= 376), 'the lesson does not scroll sideways on a phone')
+  await ph.goto(base + '#learn'); await ph.waitForSelector('.learn-unit', { timeout: 15000 })
+  ok(await ph.evaluate(() => document.documentElement.scrollWidth <= 376), 'the course map does not scroll sideways on a phone')
+  console.log(errs.length ? errs.join('\n') : 'no errors')
+  console.log(fails ? fails + ' failed' : 'all passed')
+  await b.close()
+  process.exit(fails || errs.length ? 1 : 0)
+})()

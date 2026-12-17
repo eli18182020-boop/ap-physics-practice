@@ -1,13 +1,13 @@
-# AP Physics 1 Units 1–2: topics, what is assessed, and what is NOT assessed
+# AP Physics 1: topics, what is assessed, and what is NOT assessed
 
-This is a working summary of the AP Physics 1 (algebra-based) Course and Exam Description for Units 1 and 2, limited to
-what the student's class has covered before their final exam. Every question must test something in the "Assessed"
-lines and must not require anything in the "Not assessed" lines. Topic codes (e.g. `2.7`) are the ones used in the
-question bank.
+This is a working summary of the AP Physics 1 (algebra-based) Course and Exam Description, all eight units. Topic
+codes (e.g. `2.7`) are the ones used in the question bank and the lessons. Every question must test something in the
+"Assessed" lines of its topic and must not need anything in the "Not assessed" lines or a later unit.
 
-**Never in scope (not taught yet):** banked curves or banked surfaces; work, energy, power, elastic potential energy;
-torque, rotation, rolling, angular momentum; impulse, linear momentum, collisions. Springs are Hooke's law only.
-Center of mass is position only (no momentum of the center of mass).
+**The student's semester final covers Units 1 and 2 only.** Units 3–8 are in the app for learning ahead and for the
+whole-course review. Questions tagged with a Unit 1 or 2 topic must stay within Units 1–2: no energy, work, power,
+momentum, impulse, torque, rotation, rolling, angular momentum, simple harmonic motion, fluids or banked curves, and
+springs are Hooke's law only. Questions in a later unit may use anything from earlier units.
 
 Conventions: magnitude of g is 9.8 m/s² unless a question says to use 10 m/s² (the student's class uses 10 m/s² in many
 quiz keys, so state the value in every calculation question). Air resistance is negligible unless stated. Answers to
@@ -20,7 +20,7 @@ questioning and experimental design (variables, procedures, data and graphs from
 
 ---
 
-## Unit 1 — Kinematics
+## Unit 1 — Kinematics (10–15% of the AP exam)
 
 **1.1 Scalars and Vectors.** Assessed: scalar vs. vector quantities; distance vs. displacement, speed vs. velocity;
 adding and subtracting vectors graphically and by components along one line or at right angles; magnitude of a
@@ -46,7 +46,7 @@ launched horizontally or at an angle (constant horizontal velocity, vertical fre
 height, velocity components at any instant; launch angle effects (complementary angles give the same range on level
 ground). Not assessed: air resistance in projectile motion except qualitatively.
 
-## Unit 2 — Force and Translational Dynamics
+## Unit 2 — Force and Translational Dynamics (18–23%)
 
 **2.1 Systems and Center of Mass.** Assessed: choosing a system; internal vs. external forces; the center of mass of
 a system of point masses along a line or in a plane, x_cm = Σmx/Σm; the center of mass of symmetric uniform objects;
@@ -89,3 +89,183 @@ the center; the net force toward the center supplied by real forces (tension, fr
 horizontal circles (flat curves, conical pendulums, objects on turntables) and vertical circles (top and bottom of a
 loop, hill or dip); circular orbits (v from GM/r); period T = 2πr/v. Not assessed: banked curves; non-uniform circular
 motion beyond the top and bottom of a vertical circle; angular quantities.
+
+**Not in AP Physics 1 at all (any unit):** calculus; heat engines, thermodynamics and gases; waves, sound and optics;
+electricity and magnetism; relativity; vector cross products; moments of inertia that need integration (they are given
+or are sums of point masses); drag formulas; viscosity in calculations; surface tension.
+
+## Unit 3 — Work, Energy, and Power (18–23%)
+
+**3.1 Translational Kinetic Energy.** Assessed: K = ½mv²; kinetic energy is a scalar and never negative; it depends
+on speed only, not direction; scaling (double the speed, four times the kinetic energy); kinetic energy depends on the
+reference frame. Not assessed: relativistic energy.
+
+**3.2 Work.** Assessed: work done by a constant force, W = F∥d = Fd cos θ, using only the force component along the
+displacement of its point of application; positive, negative and zero work (a force at right angles to the motion,
+such as the normal force on level ground or the tension in a circular orbit, does no work); work as the area under a
+force–position graph, including a spring force; the work–energy theorem, net work = ΔK; work done on a system by
+forces from outside it changes the system's energy. Not assessed: work done by forces that vary in direction along a
+curved path except as zero or by energy; calculus.
+
+**3.3 Potential Energy.** Assessed: potential energy belongs to a system of two or more interacting objects, not to one
+object; gravitational potential energy near Earth ΔU_g = mgΔy, with a zero chosen freely; elastic potential energy of
+a spring U_s = ½kx² (x from the natural length); gravitational potential energy at any distance U_G = −Gm₁m₂/r (zero
+at infinite separation, so it is negative); conservative forces (gravity, springs) and the work they do, W = −ΔU;
+reading potential energy graphs (energy versus position) qualitatively, including turning points. Not assessed:
+electric potential energy; deriving force from the slope of a U graph except qualitatively.
+
+**3.4 Conservation of Energy.** Assessed: choosing a system and deciding whether it is closed (no work from outside
+forces) or open; for a closed system with no nonconservative internal forces, mechanical energy K + U is constant;
+ΔE_system = W_external; friction turns mechanical energy into internal (thermal) energy, ΔE_internal = f_k d; energy
+bar charts (pie charts) before and after; solving for speeds, heights and spring compressions; comparing paths
+(energy does not depend on the path for conservative forces). Not assessed: heat and temperature beyond "internal
+energy increases".
+
+**3.5 Power.** Assessed: average power P = W/Δt = ΔE/Δt; instantaneous power of a force P = F∥v = Fv cos θ; units
+(1 W = 1 J/s; kilowatt-hours as energy); motors lifting loads at constant speed. Not assessed: efficiency beyond a
+simple ratio.
+
+## Unit 4 — Linear Momentum (10–15%)
+
+**4.1 Linear Momentum.** Assessed: p = mv is a vector in the direction of the velocity; signs along one line; the
+momentum of a system is the vector sum of its parts; the velocity of a system's center of mass v_cm = Σp/Σm;
+comparing objects with the same momentum or the same kinetic energy (K = p²/2m). Not assessed: relativistic momentum.
+
+**4.2 Change in Momentum and Impulse.** Assessed: impulse J = F_avg Δt = Δp (impulse–momentum theorem); impulse as the
+area under a force–time graph; Newton's second law as F_net = Δp/Δt; spreading a collision over a longer time lowers the
+average force (air bags, padding, bending knees); bounces have a larger momentum change than sticking; the impulse on
+each object in an interaction is equal and opposite. Not assessed: calculus; variable-mass systems such as rockets in
+calculations.
+
+**4.3 Conservation of Linear Momentum.** Assessed: the total momentum of a system stays constant when the net external
+force (or impulse) on it is zero, and it changes by the net external impulse otherwise; internal forces cannot change
+a system's momentum (Newton's third law); collisions and explosions (objects pushing apart from rest) along one line;
+the center of mass of an isolated system moves at constant velocity; choosing the system so that momentum is
+conserved; two-dimensional collisions by components (x and y separately) in simple cases. Not assessed: rockets in
+calculations.
+
+**4.4 Elastic and Inelastic Collisions.** Assessed: momentum is conserved in every collision of an isolated system;
+elastic collisions also conserve total kinetic energy; inelastic collisions do not (kinetic energy becomes internal
+energy, sound, deformation); perfectly inelastic collisions (objects stick together) lose the most kinetic energy that
+momentum allows; finding final velocities and checking kinetic energy before and after; the ballistic pendulum
+(momentum in the collision, then energy in the swing). Not assessed: coefficient of restitution by name.
+
+## Unit 5 — Torque and Rotational Dynamics (10–15%)
+
+**5.1 Rotational Kinematics.** Assessed: angular position, displacement θ (radians), angular velocity ω and angular
+acceleration α of a rigid object about a fixed axis; counterclockwise positive as a sign convention; the
+constant-angular-acceleration equations ω = ω₀ + αt, θ = θ₀ + ω₀t + ½αt², ω² = ω₀² + 2α(θ − θ₀); graphs of θ, ω
+and α versus time (slopes and areas as in Unit 1); converting revolutions, radians and degrees (1 rev = 2π rad), rpm.
+Not assessed: angular quantities as vectors in three dimensions.
+
+**5.2 Connecting Linear and Rotational Motion.** Assessed: for a point at distance r from the axis, arc length s = rθ,
+speed v = rω and tangential acceleration a_t = rα; every point on a rigid object has the same ω and α but points
+farther out move faster; centripetal acceleration a_c = v²/r = ω²r; a string unwinding from a pulley without slipping
+moves at v = rω. Not assessed: total acceleration as a vector sum beyond qualitatively.
+
+**5.3 Torque.** Assessed: torque τ = r⊥F = rF sin θ about a chosen axis; the lever arm (perpendicular distance from the
+axis to the line of action); a force through the axis or along the radius makes zero torque; clockwise and
+counterclockwise torques and signs; comparing torques by changing where and at what angle a force is applied (doors,
+wrenches); the weight of a uniform object acts at its center. Not assessed: torque as a cross product.
+
+**5.4 Rotational Inertia.** Assessed: rotational inertia measures how hard it is to change an object's rotation and
+depends on the mass and how far it is from the axis; I = Σmr² for point masses; rotational inertia of common shapes
+is given (hoop MR², disk ½MR², rod about its center 1/12 ML² and about an end 1/3 ML², solid sphere 2/5 MR²);
+the same object has different I about different axes; the parallel-axis theorem I = I_cm + Md². Not assessed:
+deriving I by integration; memorizing shape formulas (they are given).
+
+**5.5 Rotational Equilibrium and Newton's First Law in Rotational Form.** Assessed: an object in rotational equilibrium
+has zero net torque and rotates at constant angular velocity (or stays at rest); static equilibrium needs both
+ΣF = 0 and Στ = 0; choosing a convenient axis (through an unknown force) for the torque equation; seesaws, beams on
+supports, hanging signs and strings at angles, ladders against walls; extended free-body (force) diagrams that show
+where each force acts. Not assessed: three-dimensional equilibrium.
+
+**5.6 Newton's Second Law in Rotational Form.** Assessed: α = τ_net/I; a larger net torque or smaller rotational
+inertia gives a larger angular acceleration; pulleys with mass (the tensions on the two sides differ), Atwood machines
+with a massive pulley, a mass hanging from a string wound on a wheel; combining ΣF = ma for the hanging object with
+Στ = Iα for the wheel and a = rα. Not assessed: non-fixed axes except rolling (Unit 6).
+
+## Unit 6 — Energy and Momentum of Rotating Systems (5–8%)
+
+**6.1 Rotational Kinetic Energy.** Assessed: K_rot = ½Iω²; an object can have rotational kinetic energy while its
+center of mass is at rest; total kinetic energy of an object that moves and spins is ½Mv_cm² + ½Iω²; energy
+conservation including rotating parts (a falling mass turning a pulley). Not assessed: energy in three-dimensional
+rotation.
+
+**6.2 Torque and Work.** Assessed: work done by a torque W = τΔθ (θ in radians); work as the area under a
+torque–angular position graph; net work done by torques = ΔK_rot (rotational work–energy theorem). Not assessed:
+calculus.
+
+**6.3 Angular Momentum and Angular Impulse.** Assessed: angular momentum of a rigid object L = Iω; angular momentum of a
+point object moving in a straight line relative to an axis L = mvr⊥ (= rmv sin θ); angular impulse τΔt = ΔL; angular
+impulse as the area under a torque–time graph; sign by sense of rotation. Not assessed: angular momentum as a cross
+product or vector in three dimensions.
+
+**6.4 Conservation of Angular Momentum.** Assessed: the angular momentum of a system stays constant when the net
+external torque on it is zero; changing rotational inertia changes ω (skaters, divers, people on rotating platforms,
+a collapsing star); a moving object that sticks to or hits a rotating object (L of the particle mvr⊥ before equals
+total Iω after); rotational kinetic energy is not conserved in these interactions (it can go up when a skater pulls
+in, from the skater's work, or down in a sticking collision). Not assessed: precession, gyroscopes.
+
+**6.5 Rolling.** Assessed: rolling without slipping, v_cm = rω and a_cm = rα; the contact point is momentarily at rest;
+static friction on a rolling object does no work, so mechanical energy is conserved when it rolls without slipping;
+objects rolling down a ramp (the one with the smallest I/(MR²) reaches the bottom first, whatever its mass or radius);
+kinetic energy split between translation and rotation; rolling with slipping (kinetic friction, v_cm ≠ rω, energy is
+lost). Not assessed: rolling resistance.
+
+**6.6 Motion of Orbiting Satellites.** Assessed: circular orbits (gravity supplies the centripetal force,
+v = √(GM/r), period from T = 2πr/v, T² proportional to r³); elliptical orbits: the satellite's angular momentum about
+the central body is conserved (it moves fastest at the closest point), and the mechanical energy of the
+satellite–planet system is conserved, using U_G = −GMm/r; escape speed from energy conservation, v_esc = √(2GM/r);
+the total energy of a bound orbit is negative. Not assessed: Kepler's laws by name beyond these ideas; orbital
+transfers in calculations.
+
+## Unit 7 — Oscillations (5–8%)
+
+**7.1 Defining Simple Harmonic Motion.** Assessed: simple harmonic motion happens when the restoring force (net force)
+is proportional to the displacement from equilibrium and points back toward equilibrium, F = −kx; equilibrium
+position, displacement, amplitude A; a mass on a spring (horizontal or vertical: the vertical one oscillates about the
+new stretched equilibrium); a simple pendulum at small angles. Not assessed: damped and driven oscillations beyond
+qualitatively; physical pendulums.
+
+**7.2 Frequency and Period of SHM.** Assessed: period T and frequency f = 1/T (hertz); angular frequency ω = 2πf;
+mass–spring period T_s = 2π√(m/k); pendulum period T_p = 2π√(ℓ/g); the period does not depend on the amplitude (for a
+pendulum, at small angles) and a pendulum's period does not depend on its mass; scaling (four times the mass doubles
+the period); finding k or g from measured periods (linearizing T² versus m or ℓ). Not assessed: physical pendulums,
+large-angle corrections.
+
+**7.3 Representing and Analyzing SHM.** Assessed: x(t) = A cos(2πft) or A sin(2πft) depending on where it starts;
+position, velocity and acceleration graphs versus time and how they relate (velocity is greatest at equilibrium and
+zero at the turning points; acceleration is greatest at the turning points, opposite the displacement, and zero at
+equilibrium); reading A, T and f from graphs; motion diagrams and free-body diagrams at key points. Not assessed:
+phase constants in calculations; calculus.
+
+**7.4 Energy of Simple Harmonic Oscillators.** Assessed: total mechanical energy of a mass–spring system E = ½kA²; it
+moves back and forth between kinetic and potential energy (½kA² = ½mv_max²); energy bar charts and energy–position
+graphs; a pendulum's energy as K and mgh; doubling the amplitude quadruples the energy but leaves the period the same.
+Not assessed: energy loss rates in damped systems.
+
+## Unit 8 — Fluids (10–15%)
+
+**8.1 Internal Structure and Density.** Assessed: density ρ = m/V (kg/m³; water 1000 kg/m³ = 1 g/cm³); an ideal fluid
+is incompressible, has no viscosity and flows smoothly (laminar); the density of a uniform object does not depend on
+its size; comparing densities to predict sinking and floating. Not assessed: compressibility in calculations.
+
+**8.2 Pressure.** Assessed: pressure P = F/A (pascals, 1 Pa = 1 N/m²); a fluid pushes at right angles on every surface;
+pressure at depth P = P₀ + ρgh (absolute pressure) and gauge pressure ρgh; pressure depends only on depth (and the
+fluid and the surface pressure), not on the container's shape or the amount of fluid; atmospheric pressure about
+1.0 × 10⁵ Pa; Pascal's principle (a pressure change spreads through the whole fluid). Not assessed: barometers beyond
+the idea; surface tension.
+
+**8.3 Fluids and Newton's Laws.** Assessed: the buoyant force comes from the pressure difference between the bottom
+and top of a submerged object; Archimedes' principle F_b = ρ_fluid V_displaced g; free-body diagrams of floating,
+sinking, hanging and submerged objects; floating objects: F_b = weight, and the fraction submerged equals
+ρ_object/ρ_fluid; apparent weight in a fluid; hydraulic lifts (F₁/A₁ = F₂/A₂). Not assessed: buoyancy in gases in
+calculations beyond the same rule.
+
+**8.4 Fluids and Conservation Laws.** Assessed: the continuity equation A₁v₁ = A₂v₂ (volume flow rate Av is constant
+for an incompressible fluid, conservation of mass); Bernoulli's equation P₁ + ρgy₁ + ½ρv₁² = P₂ + ρgy₂ + ½ρv₂²
+(conservation of energy per volume along a streamline); where a fluid flows faster its pressure is lower (same height);
+Torricelli's result v = √(2gh) for a hole at depth h in an open tank; flow out of a hose or tank and then projectile
+motion of the stream. Not assessed: viscosity, turbulence, Poiseuille's law.
+

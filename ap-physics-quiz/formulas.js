@@ -1,4 +1,5 @@
-/* The Formula sheet tab: every formula for Units 1 and 2, grouped by topic. Each one says whether the exam's equation
+/* The Formula sheet tab: every formula of AP Physics 1, grouped by unit and topic (Units 1 and 2, the semester final,
+   shown first by default). Each one says whether the exam's equation
    sheet (ref.js, the sheet shown during tests) gives it, what the symbols mean, when to use it, and the usual trap.
    Text uses the same small markup as the question bank (static, written here, never from users).
    The data loads in Node too (g.Formulas), so tools/test-engine.js can check it. */
@@ -167,11 +168,14 @@
       trap: 'The satellite’s own mass cancels. Astronauts in orbit feel weightless because they are in free fall, not because gravity is gone.' },
     { t: '2.9', name: 'Conical pendulum', sheet: false, f: '<i>F</i><sub>T</sub> cos <i>θ</i> = <i>mg</i>, <i>F</i><sub>T</sub> sin <i>θ</i> = <i>m</i><i>v</i><sup>2</sup> / <i>r</i>, so tan <i>θ</i> = <i>v</i><sup>2</sup> / (<i>g</i><i>r</i>)',
       sym: '<i>F</i><sub>T</sub> = tension, <i>θ</i> = angle of the string from the vertical, <i>r</i> = radius of the horizontal circle (<i>r</i> = <i>L</i> sin <i>θ</i> for a string of length <i>L</i>)', use: 'A ball on a string swung in a horizontal circle, or a swing ride.',
-      trap: 'The tension is always larger than <i>mg</i>, because only its vertical part holds the ball up. The radius is not the string length.' }
+      trap: 'The tension is always larger than <i>mg</i>, because only its vertical part holds the ball up. The radius is not the string length.' },
+    // ---------- Units 3–8 (from data/formulas-u*.json, written by tools/build-content.js) ----------
+    // ---------- end of Units 3–8 ----------
   ]
   var GENERAL = [
-    { name: 'Units', rows: ['1 N = 1 kg·m/s<sup>2</sup>', 'km/h ÷ 3.6 = m/s', '1 min = 60 s, 1 h = 3600 s'] },
-    { name: 'Constants on the sheet', rows: ['<i>g</i> = 9.8 m/s<sup>2</sup> = 9.8 N/kg at Earth’s surface (10 m/s<sup>2</sup> when your class or the question says so)', '<i>G</i> = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>'] },
+    { name: 'Units', rows: ['1 N = 1 kg·m/s<sup>2</sup>', 'km/h ÷ 3.6 = m/s', '1 min = 60 s, 1 h = 3600 s', '1 J = 1 N·m = 1 kg·m<sup>2</sup>/s<sup>2</sup>; 1 W = 1 J/s (Unit 3)', 'momentum and impulse: 1 kg·m/s = 1 N·s (Unit 4)', '1 rev = 2π rad = 360°; rpm ÷ 60 × 2π = rad/s (Units 5–6)', '1 Hz = 1 per second (Unit 7)', '1 Pa = 1 N/m<sup>2</sup>; 1 g/cm<sup>3</sup> = 1000 kg/m<sup>3</sup> (Unit 8)'] },
+    { name: 'Constants on the sheet', rows: ['<i>g</i> = 9.8 m/s<sup>2</sup> = 9.8 N/kg at Earth’s surface (10 m/s<sup>2</sup> when your class or the question says so)', '<i>G</i> = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>', '1 atm = 1.0 × 10<sup>5</sup> Pa (Unit 8)'] },
+    { name: 'Worth knowing (not on the sheet)', rows: ['density of water: 1000 kg/m<sup>3</sup> = 1.00 g/cm<sup>3</sup>', 'rotational inertias are given in questions when you need them: hoop <i>MR</i><sup>2</sup>, disk ½<i>MR</i><sup>2</sup>, solid sphere (2/5)<i>MR</i><sup>2</sup>, rod about its center (1/12)<i>ML</i><sup>2</sup>, rod about one end (1/3)<i>ML</i><sup>2</sup>'] },
     { name: 'Math on the sheet', rows: ['right triangle with hypotenuse <i>c</i>, side <i>a</i> opposite <i>θ</i> and side <i>b</i> next to it: <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>, sin <i>θ</i> = <i>a</i>/<i>c</i>, cos <i>θ</i> = <i>b</i>/<i>c</i>, tan <i>θ</i> = <i>a</i>/<i>b</i>', 'circumference = 2π<i>r</i>, area = π<i>r</i><sup>2</sup>', 'kilo 10<sup>3</sup>, centi 10<sup>−2</sup>, milli 10<sup>−3</sup>, micro 10<sup>−6</sup>'] }
   ]
   g.Formulas = { list: LIST, general: GENERAL }
@@ -180,7 +184,10 @@
   var UI = g.UI, h = UI.h, App = g.App
   function S() { return App.S }
   function B() { return App.S.B }
-  var view = { unit: 'all', show: 'all', q: '', quiz: false, open: {} } // kept while the page is open
+  var view = { unit: 'final', show: 'all', q: '', quiz: false, open: {} } // kept while the page is open
+  var FINAL = [1, 2]
+  function unitsOnSheet() { var u = {}; LIST.forEach(function (x) { var t = B().topic[x.t]; if (t) u[t.unit] = 1 }); return Object.keys(u).map(Number).sort() }
+  function inView(unit) { return view.unit === 'all' || (view.unit === 'final' ? FINAL.indexOf(unit) >= 0 : String(unit) === view.unit) }
 
   function plain(src) { return g.Rich ? g.Rich.plain(src) : String(src) }
   function matches(x, q) {
@@ -202,8 +209,10 @@
   App.views.formulas = function (el) {
     var page = h('div', { class: 'page fade-in' })
     var h1 = h('h1', { text: 'Formula sheet' })
-    page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Units 1 and 2' }), h1,
-      h('p', { class: 'lede', text: 'Every formula for the final: the ones the exam’s equation sheet gives you, and the ones it does not, with what each symbol means, when to use it and the usual trap.' })))
+    var many = unitsOnSheet().length > 2
+    if (!many && view.unit !== 'all' && view.unit !== '1' && view.unit !== '2') view.unit = 'all'
+    page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: many ? 'All units' : 'Units 1 and 2' }), h1,
+      h('p', { class: 'lede', text: many ? 'Every formula of AP Physics 1: the ones the exam’s equation sheet gives you, and the ones it does not, with what each symbol means, when to use it and the usual trap. It opens on Units 1 and 2, your final.' : 'Every formula for the final: the ones the exam’s equation sheet gives you, and the ones it does not, with what each symbol means, when to use it and the usual trap.' })))
     var search = h('input', { type: 'search', id: 'fx-search', placeholder: 'Search, for example friction or projectile', value: view.q, 'aria-label': 'Search formulas' })
     var controls = h('div', { class: 'fx-controls' })
     var counts = h('p', { class: 'fine', 'aria-live': 'polite' })
@@ -219,7 +228,13 @@
     function drawControls() {
       UI.clear(controls)
       controls.appendChild(h('div', { class: 'fx-search' }, search))
-      controls.appendChild(seg('Unit', view.unit, [['all', 'Both units'], ['1', 'Unit 1'], ['2', 'Unit 2']], function (v) { view.unit = v; redraw('unit') }))
+      if (many) {
+        var sel = h('select', { id: 'fx-unit', 'aria-label': 'Unit', onchange: function () { view.unit = sel.value; redraw('unit') } })
+        ;[['final', 'Units 1 and 2 (your final)'], ['all', 'All units']].concat(unitsOnSheet().map(function (u) { var x = (B().allUnits || B().units).filter(function (y) { return y.unit === u })[0]; return [String(u), 'Unit ' + u + (x ? ': ' + x.name : '')] }))
+          .forEach(function (o) { sel.appendChild(h('option', { value: o[0], text: o[1] })) })
+        sel.value = view.unit
+        controls.appendChild(h('label', { class: 'field fx-unit' }, h('span', { class: 'sr-only', text: 'Unit' }), sel))
+      } else controls.appendChild(seg('Unit', view.unit, [['all', 'Both units'], ['1', 'Unit 1'], ['2', 'Unit 2']], function (v) { view.unit = v; redraw('unit') }))
       controls.appendChild(seg('Which formulas', view.show, [['all', 'All'], ['sheet', 'On the sheet'], ['learn', 'Not on the sheet']], function (v) { view.show = v; redraw('show') }))
       controls.appendChild(h('div', { class: 'row' },
         UI.btn(view.quiz ? 'Show all formulas' : 'Quiz yourself', { kind: view.quiz ? 'primary' : 'plain', icon: view.quiz ? 'eye' : 'target', onclick: function () { view.quiz = !view.quiz; view.open = {}; redraw('quiz') } }),
@@ -229,7 +244,7 @@
       var q = view.q.trim().toLowerCase()
       return LIST.filter(function (x) {
         var t = B().topic[x.t]
-        return t && (view.unit === 'all' || String(t.unit) === view.unit) && (view.show === 'all' || (view.show === 'sheet') === !!x.sheet) && matches(x, q)
+        return t && inView(t.unit) && (view.show === 'all' || (view.show === 'sheet') === !!x.sheet) && matches(x, q)
       })
     }
     function entry(x, i) {
@@ -256,13 +271,14 @@
       items.forEach(function (x) { if (!byT[x.t]) { byT[x.t] = []; order.push(x.t) } byT[x.t].push(x) })
       var onSheet = items.filter(function (x) { return x.sheet }).length
       counts.textContent = items.length ? items.length + (items.length === 1 ? ' formula' : ' formulas') + ': ' + onSheet + ' on the sheet, ' + (items.length - onSheet) + ' not on the sheet.' + (view.quiz ? ' Formulas are hidden: try each one before you show it.' : '') : ''
-      if (!items.length) { body.appendChild(h('p', { class: 'fine', text: 'No formulas match. Try another word, or show both units.' })); return }
+      if (!items.length) { body.appendChild(h('p', { class: 'fine', text: 'No formulas match. Try another word, or show all units.' })); return }
       order.forEach(function (tid) {
         var t = B().topic[tid]
         var head = h('div', { class: 'section-head fx-topic' }, h('h2', { text: t.id + ' ' + t.name }),
           h('div', { class: 'row' },
             B().notes && B().notes[tid] ? UI.btn('Review card', { kind: 'ghost', cls: 'btn-sm', icon: 'book', onclick: function () { App.openNote(tid) } }) : null,
-            UI.btn('Practice', { kind: 'ghost', cls: 'btn-sm', icon: 'play', onclick: function () { practice(tid) } })))
+            App.learnReady && App.learnReady(tid) ? h('a', { class: 'btn btn-ghost btn-sm', href: '#learn-' + tid }, UI.icon('book'), h('span', { text: 'Lesson' })) : null,
+            !App.hasPractice || App.hasPractice(tid) ? UI.btn('Practice', { kind: 'ghost', cls: 'btn-sm', icon: 'play', onclick: function () { practice(tid) } }) : null))
         var grid = h('div', { class: 'fx-grid' })
         byT[tid].forEach(function (x, i) { grid.appendChild(entry(x, i)) })
         body.appendChild(h('section', { class: 'section fx-sec' }, head, grid))
@@ -270,7 +286,7 @@
     }
     function drawGeneral() {
       UI.clear(gen)
-      if (view.unit !== 'all' || view.q.trim() || view.show === 'learn') return
+      if ((view.unit !== 'all' && view.unit !== 'final') || view.q.trim() || view.show === 'learn') return
       gen.appendChild(h('div', { class: 'section-head' }, h('h2', { text: 'Units, constants and math' })))
       var grid = h('div', { class: 'fx-grid' })
       GENERAL.forEach(function (sec) {
@@ -280,7 +296,7 @@
       gen.appendChild(grid)
     }
     function redraw(what) {
-      var focusSel = what === 'unit' ? '[aria-label="Unit"] [aria-pressed="true"]' : what === 'show' ? '[aria-label="Which formulas"] [aria-pressed="true"]' : what === 'quiz' ? '.fx-controls .row .btn' : null
+      var focusSel = what === 'unit' ? (many ? '#fx-unit' : '[aria-label="Unit"] [aria-pressed="true"]') : what === 'show' ? '[aria-label="Which formulas"] [aria-pressed="true"]' : what === 'quiz' ? '.fx-controls .row .btn' : null
       drawControls(); draw(); drawGeneral()
       if (focusSel) { var b = controls.querySelector(focusSel); if (b) b.focus() }
     }

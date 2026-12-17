@@ -412,6 +412,58 @@
         ;[m0, m1].forEach(function (q) { el('line', { x1: r1(q[0] + muy * 5), y1: r1(q[1] - mux * 5), x2: r1(q[0] - muy * 5), y2: r1(q[1] + mux * 5), class: 'dg-meas' }, bd.under) })
         bd.grow(m0[0], m0[1], m1[0], m1[1])
         if (it.label) { var mm = [(m0[0] + m1[0]) / 2, (m0[1] + m1[1]) / 2], lm = measure(it.label, 12), side2 = Math.abs(muy) * lm.w / 2 + Math.abs(mux) * lm.h / 2 + 5; bd.place(it.label, [[mm[0] + muy * side2, mm[1] - mux * side2], [mm[0] - muy * side2, mm[1] + mux * side2]], { size: 12 }) }
+      } else if (k === 'fluid') {
+        // a liquid: a tinted region with its surface line; walls: true draws an open-topped container around it,
+        // rising rim units above the surface
+        var fw = num(it.w, 120), fh = num(it.h, 60), rim = num(it.rim, 16)
+        el('rect', { x: r1(x), y: r1(y), width: r1(fw), height: r1(fh), class: 'dg-fluid' }, bd.under)
+        if (it.surface !== false) el('line', { x1: r1(x), y1: r1(y), x2: r1(x + fw), y2: r1(y), class: 'dg-surf' }, bd.under)
+        if (it.walls) {
+          el('path', { d: 'M' + r1(x) + ' ' + r1(y - rim) + 'L' + r1(x) + ' ' + r1(y + fh) + 'L' + r1(x + fw) + ' ' + r1(y + fh) + 'L' + r1(x + fw) + ' ' + r1(y - rim), class: 'dg-vessel' }, bd.under)
+          bd.seg(x, y - rim, x, y + fh, 1); bd.seg(x, y + fh, x + fw, y + fh, 1); bd.seg(x + fw, y + fh, x + fw, y - rim, 1)
+          bd.grow(x, y - rim, x + fw, y + fh)
+        }
+        bd.grow(x, y, x + fw, y + fh)
+        if (it.label) { var fm = measure(it.label, 11); bd.place(it.label, [[x + fw - fm.w / 2 - 6, y + fh - 10], [x + fm.w / 2 + 6, y + fh - 10], [x + fw / 2, y + fh - 10]], { size: 11, cls: 'dg-tm' }) }
+        if (it.id) ids[it.id] = new Shape('box', x + fw / 2, y + fh / 2, fw, fh, 0)
+      } else if (k === 'poly') {
+        // a filled outline through pts: fill 'ramp' (default), 'obj' (an object, drawn with the objects), 'fluid' or 'none'
+        var pp = (it.pts || []).map(function (q) { return pt(q) })
+        if (pp.length < 3) return
+        var pcls = { fluid: 'dg-fluid dg-fluid-edge', none: 'dg-outline', obj: 'dg-obj' }[it.fill] || 'dg-ramp'
+        el('polygon', { points: pp.map(function (q) { return r1(q[0]) + ',' + r1(q[1]) }).join(' '), class: pcls }, it.fill === 'obj' ? bd.mid : bd.under)
+        var px0 = Infinity, py0 = Infinity, px1 = -Infinity, py1 = -Infinity, pcx = 0, pcy = 0
+        pp.forEach(function (q, n) { var q2 = pp[(n + 1) % pp.length]; bd.seg(q[0], q[1], q2[0], q2[1], 1); px0 = Math.min(px0, q[0]); py0 = Math.min(py0, q[1]); px1 = Math.max(px1, q[0]); py1 = Math.max(py1, q[1]); pcx += q[0] / pp.length; pcy += q[1] / pp.length })
+        if (it.fill === 'obj') bd.rect([px0, py0, px1, py1])
+        if (it.label) label(it.fill === 'obj' ? bd.mid : bd.under, it.label, pcx, pcy, { size: 12, cls: it.fill === 'obj' ? 'dg-tn' : 'dg-tm' })
+        if (it.id) ids[it.id] = new Shape('box', (px0 + px1) / 2, (py0 + py1) / 2, px1 - px0, py1 - py0, 0)
+      } else if (k === 'pivot') {
+        // the axis an object turns about: a pin (a small circle) on a triangular support below it, or style 'pin' alone
+        var ps = num(it.size, 12)
+        if (it.style !== 'pin') {
+          el('polygon', { points: [[x, y], [x - ps * 0.8, y + ps * 1.3], [x + ps * 0.8, y + ps * 1.3]].map(function (q) { return r1(q[0]) + ',' + r1(q[1]) }).join(' '), class: 'dg-ramp' }, bd.under)
+          bd.rect([x - ps * 0.8, y + 4, x + ps * 0.8, y + ps * 1.3])
+        }
+        el('circle', { cx: r1(x), cy: r1(y), r: 3.4, class: 'dg-pin' }, bd.top)
+        bd.grow(x - 4, y - 4, x + 4, y + 4)
+        if (it.label) bd.place(it.label, [[x, y + ps * 1.3 + 10], [x - ps - 12, y + ps * 0.6], [x + ps + 12, y + ps * 0.6]], { size: 11, cls: 'dg-tm' })
+      } else if (k === 'turn') {
+        // a curved arrow around (x, y): the sense of a rotation (kind mute), an angular velocity (vel), an angular
+        // acceleration (acc) or a torque (force); counterclockwise when to > from
+        var tr = num(it.r, 26), t0 = num(it.from, 30), t1 = num(it.to, 300), tk = { force: 'force', vel: 'vel', velocity: 'vel', acc: 'acc', acceleration: 'acc' }[it.kind] || 'mute'
+        var sgn = t1 >= t0 ? 1 : -1, hd = (18 / tr) / DEG * sgn, tb = Math.abs(t1 - t0) > Math.abs(hd) * 1.2 ? t1 - hd : t0
+        var at = function (a) { var u = unit(a); return [x + u[0] * tr, y + u[1] * tr] }, nseg = Math.max(4, Math.ceil(Math.abs(tb - t0) / 6)), TP = []
+        for (var ti = 0; ti <= nseg; ti++) TP.push(at(t0 + (tb - t0) * ti / nseg))
+        el('path', { d: TP.map(function (q, n) { return (n ? 'L' : 'M') + r1(q[0]) + ' ' + r1(q[1]) }).join(''), class: 'dg-l dg-' + tk, 'stroke-width': 2 }, bd.top)
+        TP.forEach(function (q, n) { if (n) bd.seg(TP[n - 1][0], TP[n - 1][1], q[0], q[1], 2) })
+        var pb = at(tb), pe = at(t1)
+        bd.arrow(pb[0], pb[1], pe[0], pe[1], tk, { w: 2, head: 9 })
+        if (tk === 'mute') bd.kinds.mute = 0
+        if (it.label) {
+          var tm2 = (t0 + t1) / 2, lw2 = measure(it.label, 13), cands2 = []
+          ;[12, 20, 30].forEach(function (d) { [tm2, (t0 + tm2) / 2, (tm2 + t1) / 2].forEach(function (a) { var u = unit(a), e = Math.abs(u[0]) * lw2.w / 2 + Math.abs(u[1]) * lw2.h / 2; cands2.push([x + u[0] * (tr + d + e), y + u[1] * (tr + d + e)]) }) })
+          bd.place(it.label, cands2, { size: 13, cls: tk === 'acc' ? 'dg-ta' : tk === 'vel' ? 'dg-tv' : tk === 'force' ? 'dg-tc' : null })
+        }
       } else throw new Error('unknown scene item ' + k)
     })
     if (s.accel && s.accel.at) { var ap = pt(s.accel.at); drawAccel(bd, s.accel, ap[0] - 30, ap[1]) }
@@ -419,6 +471,39 @@
     return bd.done(s)
   }
 
-  if (g.Fig && g.Fig.register) { g.Fig.register('fbd', fbd); g.Fig.register('scene', scene) }
-  g.Diagrams = { fbd: fbd, scene: scene }
+  /* ---------- 'bars': an energy (or momentum) bar chart ----------
+     groups: [{ title, bars: [{ label, value }] }]; a group with flow: true is drawn between two others as what crosses
+     the system's boundary (work done on it, energy dissipated). blocks: true draws each whole unit as one block. */
+  function bars(s) {
+    var bd = new Board(), groups = s.groups || [], all = []
+    groups.forEach(function (gr) { (gr.bars || []).forEach(function (b) { all.push(num(b.value, 0)) }) })
+    var top = Math.max.apply(null, all.concat([0])), bot = Math.min.apply(null, all.concat([0])), range = Math.max(top - bot, 1e-9)
+    var px = s.blocks ? Math.min(16, 150 / range) : 140 / range, BW = num(s.barWidth, 24), GAP = 9, vpad = s.values ? 14 : 0, baseY = top * px + 30 + vpad, x = 0
+    var maxLab = 0
+    groups.forEach(function (gr) { (gr.bars || []).forEach(function (b) { maxLab = Math.max(maxLab, measure(b.label || '', 12).w) }) })
+    var slot = Math.max(BW + GAP, maxLab + 8)
+    groups.forEach(function (gr, gi) {
+      var n = (gr.bars || []).length, gw = Math.max(n * slot, measure(gr.title || '', 12).w + 10), x0 = x, xb = x0 + (gw - n * slot) / 2
+      if (gi) { el('line', { x1: r1(x0 - 9), y1: r1(baseY - top * px - 18 - vpad), x2: r1(x0 - 9), y2: r1(baseY - bot * px + 30 + vpad), class: 'dg-sep' }, bd.under); bd.grow(x0 - 9, baseY - top * px - 18 - vpad, x0 - 9, baseY - bot * px + 30 + vpad) }
+      if (gr.title) { label(bd.top, gr.title, x0 + gw / 2, baseY - top * px - 18 - vpad, { size: 12, cls: gr.flow ? 'dg-tm' : 'dg-tn' }); bd.grow(x0, baseY - top * px - 26 - vpad, x0 + gw, baseY - top * px - 10) }
+      el('line', { x1: r1(x0), y1: r1(baseY), x2: r1(x0 + gw), y2: r1(baseY), class: 'dg-base' }, bd.under)
+      ;(gr.bars || []).forEach(function (b, bi) {
+        var v = num(b.value, 0), cx = xb + bi * slot + slot / 2, y0 = Math.min(baseY, baseY - v * px), hgt = Math.abs(v) * px
+        if (hgt > 0.5) {
+          el('rect', { x: r1(cx - BW / 2), y: r1(y0), width: r1(BW), height: r1(hgt), class: 'dg-bar' + (gr.flow ? ' dg-bar-flow' : '') }, bd.mid)
+          if (s.blocks) for (var u = 1; u < Math.round(Math.abs(v)); u++) { var yy = baseY - Math.sign(v) * u * px; el('line', { x1: r1(cx - BW / 2), y1: r1(yy), x2: r1(cx + BW / 2), y2: r1(yy), class: 'dg-bar-line' }, bd.mid) }
+        }
+        var ly = baseY - bot * px + 16 + (s.values && bot < 0 ? 14 : 0)
+        label(bd.top, b.label || '', cx, ly, { size: 12, cls: 'dg-tn' })
+        if (s.values && b.show !== false) label(bd.top, b.text || String(v).replace('-', '−'), cx, v >= 0 ? y0 - 9 : y0 + hgt + 10, { size: 11, cls: 'dg-tm' })
+        bd.grow(cx - slot / 2, Math.min(y0, baseY) - (s.values ? 18 : 0), cx + slot / 2, ly + 8)
+      })
+      x = x0 + gw + 18
+    })
+    if (s.note) { var b3 = bd.box; label(bd.top, s.note, (b3[0] + b3[2]) / 2, b3[3] + 14, { size: 11, cls: 'dg-tm' }); bd.grow(b3[0], b3[3], b3[2], b3[3] + 22) }
+    return bd.done(s)
+  }
+
+  if (g.Fig && g.Fig.register) { g.Fig.register('fbd', fbd); g.Fig.register('scene', scene); g.Fig.register('bars', bars) }
+  g.Diagrams = { fbd: fbd, scene: scene, bars: bars }
 })(typeof window !== 'undefined' ? window : globalThis)

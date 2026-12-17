@@ -61,19 +61,19 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(f && f.fit && f.long && await scrolls(sp), 'at ' + w + 'x' + hh + ' the equation sheet inside a test fits and scrolls: ' + JSON.stringify(f))
     await sp.context().close()
   }
-  // phone: nine tabs in a 3 x 3 grid, no sideways scrolling
+  // phone: ten tabs in a 5 x 2 grid, no sideways scrolling
   const ph = await (await b.newContext({ viewport: { width: 375, height: 800 } })).newPage()
   ph.on('pageerror', e => errs.push('phone pageerror: ' + e.message))
   await ph.goto(base + '#formulas'); await ph.waitForTimeout(1200)
   const nav = await ph.$$eval('.top-nav a', a => a.map(x => { const r = x.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), r.right <= 376] }))
-  ok(nav.length === 9 && nav.every(n => n[2]) && new Set(nav.map(n => n[1])).size === 3, 'on a phone all nine tabs show in three rows')
+  ok(nav.length === 10 && nav.every(n => n[2]) && new Set(nav.map(n => n[1])).size === 2, 'on a phone all ten tabs show in two rows')
   ok(await ph.evaluate(() => document.documentElement.scrollWidth <= 376), 'the Formula sheet does not scroll sideways on a phone')
   const narrow = await (await b.newContext({ viewport: { width: 320, height: 700 } })).newPage()
   await narrow.goto(base + '#formulas'); await narrow.waitForTimeout(900)
   const segRows = await narrow.$$eval('.fx-controls .seg', s => s.map(g => new Set([...g.querySelectorAll('.seg-b')].map(x => Math.round(x.getBoundingClientRect().top))).size))
   ok(segRows.length === 2 && segRows.every(n => n === 1) && await narrow.evaluate(() => document.documentElement.scrollWidth <= 320), 'at 320 px each filter row stays on one line: ' + JSON.stringify(segRows))
   await narrow.context().close()
-  for (const w of [1440, 1280, 1200, 1181, 1180, 1100, 1024, 900, 768, 600, 561]) {
+  for (const w of [1440, 1300, 1291, 1290, 1280, 1200, 1181, 1180, 1100, 1024, 900, 768, 600, 561]) {
     const pg = await (await b.newContext({ viewport: { width: w, height: 800 } })).newPage()
     await pg.goto(base + '#formulas'); await pg.waitForTimeout(900)
     const r = await pg.evaluate(() => { const n = document.querySelector('.top-nav'), links = [...n.querySelectorAll('a')], rows = new Set(links.map(a => Math.round(a.getBoundingClientRect().top))).size; return { page: document.documentElement.scrollWidth <= innerWidth, navFits: n.scrollWidth <= n.clientWidth + 1 && links.every(a => a.getBoundingClientRect().right <= innerWidth), rows, w: innerWidth } })
