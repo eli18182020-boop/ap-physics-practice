@@ -65,6 +65,21 @@
       return { id: t.id, unit: t.unit, name: t.name, related: t.related || [], a: ts.a || 0, c: ts.c || 0, m: m, level: level(m, n), fa: ts.fa || 0, fc: ts.fc || 0, lastMiss: ts.lastMiss || 0, last: ts.last || 0 }
     })
   }
+  /** The units the follow-up quizzes draw on: the final's units, plus any later unit the student has practiced or
+      finished a lesson in (so the coach never pushes topics that have not been taught yet). */
+  function activeUnits(state) {
+    var on = UNITS.slice(), tp = (state && state.topics) || {}, lr = (state && state.learn) || {}
+    B.topics.forEach(function (t) {
+      var ts = tp[t.id], ls = lr[t.id]
+      if (on.indexOf(t.unit) < 0 && ((ts && (ts.a || ts.fa)) || (ls && ls.d))) on.push(t.unit)
+    })
+    return on.sort(function (a, b) { return a - b })
+  }
+  /** Midpoint of a unit's exam weight ("18–23%" → 20.5), or null. */
+  function unitWeight(u) {
+    var x = B.allUnits.filter(function (y) { return y.unit === +u })[0], m = x && /(\d+)\s*[–-]\s*(\d+)/.exec(x.weight || '')
+    return m ? (+m[1] + +m[2]) / 2 : null
+  }
   /** How much a topic needs practice, 0–1 (never attempted counts as high). */
   function need(st) { return st.m === null ? 0.8 : 1 - st.m }
 
@@ -165,8 +180,12 @@
     var byUnit = {}
     allowed.forEach(function (t) { (byUnit[t.unit] = byUnit[t.unit] || []).push(t) })
     var us = Object.keys(byUnit), share = {}, given = 0, least = n >= us.length ? 1 : 0
-    us.forEach(function (u) { share[u] = Math.max(least, Math.floor(n * byUnit[u].length / allowed.length)); given += share[u] })
-    var rest = us.slice().sort(function (a, b) { return (n * byUnit[b].length / allowed.length) % 1 - (n * byUnit[a].length / allowed.length) % 1 })
+    // by number of topics, or (a whole-course exam) by each unit's weight on the AP exam
+    var size = {}, total = 0
+    us.forEach(function (u) { var w = config.byWeight ? unitWeight(u) : null; size[u] = w === null ? byUnit[u].length : w; total += size[u] })
+    if (config.byWeight && us.some(function (u) { return unitWeight(u) === null })) { total = 0; us.forEach(function (u) { size[u] = byUnit[u].length; total += size[u] }) }
+    us.forEach(function (u) { share[u] = Math.max(least, Math.floor(n * size[u] / total)); given += share[u] })
+    var rest = us.slice().sort(function (a, b) { return (n * size[b] / total) % 1 - (n * size[a] / total) % 1 })
     for (var k = 0; given < n; k++, given++) share[rest[k % rest.length]]++
     for (k = 0; given > n; k++) { var u = rest[rest.length - 1 - (k % rest.length)]; if (share[u] > least) { share[u]--; given-- } if (k > 50) break }
     us.forEach(function (u2) {
@@ -459,7 +478,8 @@
       list.forEach(function (s) { a += s.a; c += s.c })
       return { unit: u.unit, name: u.name, a: a, c: c, pct: a ? c / a : null, mastery: tried.length ? tried.reduce(function (t, s) { return t + s.m }, 0) / tried.length : null, covered: tried.length, topics: list.length, weak: list.filter(function (s) { return weak.indexOf(s) >= 0 }).length }
     })
-    return { topics: stats, weak: weak, units: units, untried: stats.filter(function (s) { return s.m === null }) }
+    var act = activeUnits(state)
+    return { topics: stats, weak: weak, units: units, active: act, untried: stats.filter(function (s) { return s.m === null && act.indexOf(s.unit) >= 0 }) }
   }
   function names(list, k) { return list.slice(0, k).map(function (s) { return s.name }).join(', ') + (list.length > k ? ', and more' : '') }
   /** Follow-up quizzes that branch out from the weak topics into the topics connected to them. */
@@ -502,18 +522,22 @@
     var missedIds = Object.keys(state.seen).filter(function (id) { return state.seen[id].lastOk === false && (B.q[id] || /^g\./.test(id)) })
     if (missedIds.length >= 3) out.push({ key: 'retry', title: 'Second chance', detail: missedIds.length + ' questions you missed', why: 'The questions you got wrong, with the choices in a new order (and new numbers where the question is generated). Getting them right now is what makes the fix stick.',
       config: { kind: 'retry', title: 'Second chance', ids: groupSets(shuffle(missedIds, rng(missedIds.length * 31 + (state.seq || 1))).slice(0, 20)), mode: 'study', timed: false } })
-    if (an.untried.length && an.untried.length < B.topics.length) {
+    var activeTopics = B.topics.filter(function (t) { return an.active.indexOf(t.unit) >= 0 }).length
+    if (an.untried.length && an.untried.length < activeTopics) {
       var un = an.untried.slice(0, 12), fq = {}
       un.forEach(function (s) { fq[s.id] = 1 })
       out.push({ key: 'gaps', title: 'Topics you have not seen yet', detail: names(un, 3), why: 'One question on each topic that has not come up in your practice so far.', config: { kind: 'followup', title: 'Untested topics', focus: fq, mode: 'study', timed: false } })
     }
-    out.push({ key: 'traps', title: 'Trap-question drill', detail: 'Zero velocity at the top, third-law pairs, normal force ≠ weight, and more', why: 'Ten questions built around the misconceptions that cost the most points in Units 1 and 2, weighted toward your weaker topics.',
-      config: { kind: 'followup', title: 'Trap-question drill', trapDrill: true, nMcq: 10, mode: 'study', timed: false } })
+    var later = an.active.length > UNITS.length
+    out.push({ key: 'traps', title: 'Trap-question drill', detail: later ? 'Classic misconceptions from every unit you have studied' : 'Zero velocity at the top, third-law pairs, normal force ≠ weight, and more', why: 'Ten questions built around the misconceptions that cost the most points in ' + unitList(an.active) + ', weighted toward your weaker topics.',
+      config: { kind: 'followup', title: 'Trap-question drill', trapDrill: true, nMcq: 10, units: an.active.slice(), mode: 'study', timed: false } })
     return { analysis: an, quizzes: out }
   }
+  /** "Units 1 and 2", "Units 1, 2 and 3", "Unit 4" */
+  function unitList(us) { return us.length === 1 ? 'Unit ' + us[0] : 'Units ' + us.slice(0, -1).join(', ') + ' and ' + us[us.length - 1] }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i }) }
   function sum(list) { return list.reduce(function (t, s) { return t + s.priority }, 0) }
 
-  g.Engine = { init: init, bank: function () { return B }, PRESETS: PRESETS, SKILLS: SKILLS, UNITS: UNITS, MIN_PER_MCQ: MIN_PER_MCQ, MIN_PER_FRQ: MIN_PER_FRQ, emptyState: emptyState, buildExam: buildExam, frqPool: frqPool, apTypes: apTypes, mcqPool: mcqPool, groupSets: groupSets, question: question, keyPos: keyPos, isMulti: isMulti, isRight: isRight, isBlank: isBlank, score: score, record: record, foldFrq: foldFrq, need: need, level: level, weighted: weighted,
+  g.Engine = { init: init, bank: function () { return B }, PRESETS: PRESETS, SKILLS: SKILLS, UNITS: UNITS, activeUnits: activeUnits, unitList: unitList, unitWeight: unitWeight, MIN_PER_MCQ: MIN_PER_MCQ, MIN_PER_FRQ: MIN_PER_FRQ, emptyState: emptyState, buildExam: buildExam, frqPool: frqPool, apTypes: apTypes, mcqPool: mcqPool, groupSets: groupSets, question: question, keyPos: keyPos, isMulti: isMulti, isRight: isRight, isBlank: isBlank, score: score, record: record, foldFrq: foldFrq, need: need, level: level, weighted: weighted,
     analyze: analyze, recommend: recommend, topicStats: topicStats, mastery: mastery, apBand: apBand, rng: rng, shuffle: shuffle }
 })(typeof window !== 'undefined' ? window : globalThis)

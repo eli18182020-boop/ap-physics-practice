@@ -550,7 +550,7 @@
     }
 
     function form(ctx) {
-      var unit = h('select', { id: 'fmt-unit' }, h('option', { value: '1', text: 'Unit 1: Kinematics' }), h('option', { value: '2', text: 'Unit 2: Force and translational dynamics' }), h('option', { value: '', text: 'Both, or not sure' }))
+      var unit = h('select', { id: 'fmt-unit' }, (B().allUnits || B().units).map(function (u) { return h('option', { value: String(u.unit), text: 'Unit ' + u.unit + ': ' + u.name }) }), h('option', { value: '', text: 'Several units, or not sure' }))
       var topic = topicSelect('fmt-topic', 'Not sure, or several topics')
       var kind = h('select', { id: 'fmt-kind' }, KINDS.map(function (k) { return h('option', { value: k, text: k }) }))
       var note = h('textarea', { id: 'fmt-note', rows: 4, maxlength: '2000', placeholder: 'What stands out about the format? For example: every multiple-choice question has a graph, answers need units and 3 significant figures, free response asks you to justify with a free-body diagram.' })
@@ -652,7 +652,7 @@
     }
 
     function card(ctx, x, status, nm, owner, decide, backTo) {
-      var d = x.data, bits = [KINDS.indexOf(d.kind) >= 0 ? d.kind : null, d.unit === 1 || d.unit === 2 ? 'Unit ' + d.unit : 'Both units', d.topic && B().topic[d.topic] ? topicLabel(d.topic) : null, when(d.at)].filter(Boolean)
+      var d = x.data, bits = [KINDS.indexOf(d.kind) >= 0 ? d.kind : null, d.unit >= 1 && d.unit <= 8 ? 'Unit ' + d.unit : 'Several units', d.topic && B().topic[d.topic] ? topicLabel(d.topic) : null, when(d.at)].filter(Boolean)
       var c = h('article', { class: 'card stack-sm fmt-card' },
         h('div', { class: 'row' }, owner ? h('b', { text: who(ctx, nm, x.uid) }) : null, h('span', { class: 'fine', text: bits.join(' · ') }), h('span', { class: 'spacer' }), statusChip(status)),
         thumbs(d.photos),

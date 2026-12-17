@@ -229,9 +229,17 @@
       UI.confirm('Replace the test in progress?', 'Starting a new test discards the one in progress. ' + App.discardText(S.session), 'Discard and start', true).then(function (yes) { if (yes) begin() })
     } else begin()
   }
+  /** What the full, half and quick tests cover: 'final' (Units 1 and 2, the default) or 'all' (every unit that has
+      practice questions, weighted like the AP exam). Only offered once a later unit has practice questions. */
+  App.scope = function () { return App.pref('scope') === 'all' && S.B.units.length > Engine.UNITS.length ? 'all' : 'final' }
+  App.scopeUnits = function () { return App.scope() === 'all' ? S.B.units.map(function (u) { return u.unit }) : Engine.UNITS.slice() }
   App.presetConfig = function (key, mode) {
     var p = Engine.PRESETS[key]
     var cfg = { kind: key, title: p.title, nMcq: p.nMcq, long: p.long, short: p.short, units: Engine.UNITS.slice(), difficulty: 'standard', order: 'mixed', mode: mode, timed: mode === 'exam' }
+    if (key !== 'class' && App.scope() === 'all') {
+      cfg.units = App.scopeUnits(); cfg.byWeight = true
+      cfg.title = key === 'full' ? 'Full AP Physics 1 practice exam' : p.title + ', all units'
+    }
     if (key === 'class') {
       var cu = App.pref('classUnit') || 0
       cfg.style = 'class'; cfg.genShare = 0.08
@@ -243,7 +251,7 @@
   App.topicConfig = function (topicId) {
     var t = S.B.topic[topicId], focus = {}
     focus[topicId] = 4
-    var branch = (t.related || []).slice(0, 2)
+    var branch = (t.related || []).filter(function (r) { return App.hasPractice(r) }).slice(0, 2)
     branch.forEach(function (r) { focus[r] = 1 })
     return { kind: 'followup', title: topicId + ' ' + t.name, focus: focus, branch: branch, mode: 'study', timed: false }
   }
@@ -353,11 +361,11 @@
     var an = Engine.analyze(st, null), rec = Engine.recommend(st, null)
     var page = h('div', { class: 'page fade-in' })
     var h1 = h('h1', { text: 'Multiple choice' })
-    var nGen = g.Gen ? g.Gen.list().length : 0
+    var nGen = g.Gen ? g.Gen.list().length : 0, many = B.units.length > Engine.UNITS.length, scope = App.scope()
     page.appendChild(h('header', { class: 'hero' },
-      h('p', { class: 'eyebrow', text: 'Units 1 and 2 · ' + B.topics.length + ' topics · ' + B.mcqCount + ' questions' + (nGen ? ' + ' + nGen + ' that come with new numbers each time' : '') }),
+      h('p', { class: 'eyebrow', text: (many ? Engine.unitList(B.units.map(function (u) { return u.unit })) : 'Units 1 and 2') + ' · ' + B.topics.length + ' topics · ' + B.mcqCount + ' questions' + (nGen ? ' + ' + nGen + ' that come with new numbers each time' : '') }),
       h1,
-      h('p', { class: 'lede', text: 'Choose a test. Every one draws questions you have not seen first, explains every answer choice, and feeds the follow-up quizzes below.' })))
+      h('p', { class: 'lede', text: 'Choose a test. Every one draws questions you have not seen first, explains every answer choice, and feeds the follow-up quizzes below.' + (many ? ' The tests start on Units 1 and 2, your final; switch to all units for whole-course AP practice.' : '') })))
 
     if (S.session) {
       var s = S.session, done = Object.keys(s.answers).length
@@ -374,12 +382,16 @@
       return h('button', { type: 'button', class: 'seg-b', role: 'radio', 'aria-checked': k === mode ? 'true' : 'false', text: MODES[k].label, onclick: function () { App.pref('mode', k); App.rerender(true) } })
     }))
     var cards = h('div', { class: 'grid grid-cards' })
+    var scopeSeg = many ? h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'What the tests cover' }, [['final', 'Units 1 and 2 (your final)'], ['all', 'All units']].map(function (o) {
+      return h('button', { type: 'button', class: 'seg-b', role: 'radio', 'aria-checked': o[0] === scope ? 'true' : 'false', text: o[1], onclick: function () { App.pref('scope', o[0]); App.rerender(true) } })
+    })) : null
+    var BLURB_ALL = { full: 'Forty questions spread over every unit by its weight on the AP exam, plus the four kinds of AP free-response question. Timed like the real exam.', half: 'Twenty questions from every unit, weighted toward your weaker topics, plus two free-response questions.', quick: 'Ten mixed questions from every unit when you only have twenty minutes.' }
     ;['full', 'half', 'quick'].forEach(function (key) {
       var p = Engine.PRESETS[key], mins = App.minutes(p.nMcq, p.long, p.short)
       cards.appendChild(h('article', { class: 'card preset' + (key === 'full' ? ' preset-main' : '') },
-        h('h3', { text: p.title }),
+        h('h3', { text: scope === 'all' ? (key === 'full' ? 'Full AP practice exam' : p.title) : p.title }),
         h('div', { class: 'meta' }, h('span', { class: 'chip', text: p.nMcq + ' multiple-choice' }), p.long + p.short ? h('span', { class: 'chip', text: (p.long + p.short) + ' free-response' }) : null, h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(mins) : 'untimed' })),
-        h('p', { text: p.blurb }),
+        h('p', { text: scope === 'all' ? BLURB_ALL[key] : p.blurb }),
         UI.btn('Start', { kind: key === 'full' ? 'primary' : 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig(key, mode)) } })))
     })
     // a test written the way the student's teacher writes them
@@ -400,7 +412,7 @@
       h('a', { class: 'btn', href: '#build' }, h('span', { text: 'Set it up' }), UI.icon('right'))))
     page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-start' },
       h('div', { class: 'section-head' }, h('h2', { id: 'h-start', text: 'Start a test' })),
-      h('div', { class: 'mode-row' }, seg, modeBlurb), cards))
+      h('div', { class: 'mode-row' }, seg, modeBlurb), scopeSeg ? h('div', { class: 'mode-row' }, scopeSeg, h('p', { text: scope === 'all' ? 'The full, half and quick tests draw on every unit with practice questions.' : 'The full, half and quick tests cover Units 1 and 2, the units on your final.' })) : null, cards))
 
     // next quizzes
     var tried = st.history.length > 0
@@ -458,14 +470,14 @@
   }
   App.footer = function () {
     return h('footer', { class: 'site-foot' },
-      h('p', { class: 'fine', text: 'These are original practice questions written in the style of the AP Physics 1 exam, for a final on Units 1 and 2. This page is not affiliated with or endorsed by College Board, and AP score estimates are rough guides, not predictions.' }),
+      h('p', { class: 'fine', text: 'These are original lessons and practice questions written in the style of the AP Physics 1 exam, set up for a semester final on Units 1 and 2. This page is not affiliated with or endorsed by College Board, and AP score estimates are rough guides, not predictions.' }),
       h('p', { class: 'fine save-note', text: savedText() }))
   }
 
   // ---------- build your own ----------
   App.views.build = function (el) {
     var B = S.B, saved = App.pref('build') || {}
-    var cfg = { nMcq: saved.nMcq === undefined ? 20 : saved.nMcq, units: (saved.units || Engine.UNITS).filter(function (u) { return Engine.UNITS.indexOf(u) >= 0 }), off: Object.assign({}, saved.off || {}), long: saved.long || 0, short: 0,
+    var cfg = { nMcq: saved.nMcq === undefined ? 20 : saved.nMcq, units: (saved.units || Engine.UNITS).filter(function (u) { return B.units.some(function (x) { return x.unit === u }) }), off: Object.assign({}, saved.off || {}), long: saved.long || 0, short: 0,
       difficulty: saved.difficulty || 'standard', order: saved.order || 'mixed', mode: saved.mode || App.pref('mode') || 'exam', timed: saved.timed === undefined ? true : saved.timed, fresh: saved.fresh || 'some', style: saved.style || 'mixed' }
     var page = h('div', { class: 'page page-narrow fade-in' })
     var h1 = h('h1', { text: 'Build your own test' })
@@ -509,7 +521,7 @@
       B.units.forEach(function (u) {
         var on = cfg.units.indexOf(u.unit) >= 0
         unitBox.appendChild(h('button', { type: 'button', class: 'btn btn-sm' + (on ? ' btn-on' : ''), 'aria-pressed': on ? 'true' : 'false', title: u.name, onclick: function () {
-          if (on) cfg.units = cfg.units.filter(function (x) { return x !== u.unit }); else { cfg.units.push(u.unit); cfg.units.sort() }
+          if (on) cfg.units = cfg.units.filter(function (x) { return x !== u.unit }); else { cfg.units.push(u.unit); cfg.units.sort(function (a, b) { return a - b }) }
           drawUnits(); drawTopics(); refresh()
         } }, h('span', { text: 'Unit ' + u.unit + ' · ' + u.name })))
       })

@@ -324,6 +324,8 @@ const STUDY=`
   function B() { return S().B }
   function bank() { return Object.keys(B().q).map(function (id) { return B().q[id] }) }
   function topicIds() { return B().topics.map(function (t) { return t.id }) }
+  // 'all' is the final's units (Units 1 and 2); 'course' is every unit with practice questions
+  function finalIds() { return topicIds().filter(function (k) { return Engine.UNITS.indexOf(B().topic[k].unit) >= 0 }) }
   function qOf(id) { return B().q[id] || null }
   /** The latest result for a question: {ok} or null when it has never been answered. */
   function hist(id) { var s = S().state.seen[id]; return s && s.n ? { ok: s.lastOk !== false } : null }
@@ -338,7 +340,7 @@ const STUDY=`
     })
     return st
   }
-  function adNew() { return { v: 2, scope: 'all', list: topicIds(), cur: null, perm: null, rev: false, pick: null, elim: [], checked: false, res: null, n: 0, ok: 0, tp: {}, seen: {}, review: [], free: false, note: '' } }
+  function adNew() { return { v: 2, scope: 'all', list: finalIds(), cur: null, perm: null, rev: false, pick: null, elim: [], checked: false, res: null, n: 0, ok: 0, tp: {}, seen: {}, review: [], free: false, note: '' } }
   function ad() {
     var st = S().state, A = st.ad
     var ok = A && typeof A === 'object' && A.tp && Array.isArray(A.list) && A.list.length && A.list.every(function (t) { return B().topic[t] })
@@ -354,8 +356,10 @@ const STUDY=`
   function adT(t) { var c = S().state.ad, A = c && typeof c === 'object' && c.tp ? c : ad(); return A.tp[t] || (A.tp[t] = { streak: 0, lvl: 0, n: 0, ok: 0, last: -1, done: false }) } // never resets a list that is being rebuilt
   function adList(sc) {
     var ks = topicIds()
-    if (sc === 'u1') return ks.filter(function (k) { return k[0] === '1' })
-    if (sc === 'u2') return ks.filter(function (k) { return k[0] === '2' })
+    var um = /^u([1-8])$/.exec(sc)
+    if (um) return ks.filter(function (k) { return B().topic[k].unit === +um[1] })
+    if (sc === 'all') return finalIds()
+    if (sc === 'course') return ks
     if (sc === 'weak') { var st = mastery(); return ks.filter(function (k) { return st[k] && st[k].miss.length }) }
     return B().topic[sc] ? [sc] : ks
   }
@@ -400,7 +404,7 @@ const STUDY=`
       var now = adList('weak'), old = Array.isArray(A.wk) ? A.wk : []
       A.wk = topicIds().filter(function (t) { return now.indexOf(t) >= 0 || (old.indexOf(t) >= 0 && !adT(t).done) })
       list = A.wk
-      if (!list.length) { list = topicIds(); A.note = Object.keys(S().state.seen).length ? 'None of your latest answers is wrong, so there are no weak topics right now. This is using every topic instead.' : 'You have no results yet, so this is using every topic. Take a test in the Multiple choice tab to find your weak topics.' }
+      if (!list.length) { list = finalIds(); var every = B().units.length > Engine.UNITS.length ? 'every Unit 1 and 2 topic' : 'every topic'; A.note = Object.keys(S().state.seen).length ? 'None of your latest answers is wrong, so there are no weak topics right now. This is using ' + every + ' instead.' : 'You have no results yet, so this is using ' + every + '. Take a test in the Multiple choice tab to find your weak topics.' }
     } else list = adList(A.scope)
     if (list.join() !== A.list.join()) { A.list = list; A.end = false; A.free = false }
   }
@@ -484,7 +488,8 @@ const STUDY=`
 
     // topic picker and counts
     var sel = h('select', { id: 'ad-scope', onchange: function () { scope(sel.value) } })
-    ;[['all', 'Both units (' + topicIds().length + ' topics)'], ['u1', 'Unit 1 only'], ['u2', 'Unit 2 only'], ['weak', 'My weak topics from past results']].forEach(function (o) { sel.appendChild(h('option', { value: o[0], text: o[1] })) })
+    var manyU = B().units.length > Engine.UNITS.length
+    ;[['all', (manyU ? 'Units 1 and 2, your final (' : 'Both units (') + finalIds().length + ' topics)']].concat(B().units.map(function (u) { return ['u' + u.unit, 'Unit ' + u.unit + ' only' + (manyU ? ': ' + u.name : '')] }), manyU ? [['course', 'All units (' + topicIds().length + ' topics)']] : [], [['weak', 'My weak topics from past results']]).forEach(function (o) { sel.appendChild(h('option', { value: o[0], text: o[1] })) })
     var grp = h('optgroup', { label: 'One topic' })
     B().topics.forEach(function (t) { grp.appendChild(h('option', { value: t.id, text: t.id + ' ' + t.name })) })
     sel.appendChild(grp)

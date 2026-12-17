@@ -66,7 +66,8 @@
 
   function summaryText(s, res, an) {
     var B = App.S.B, L = []
-    L.push('AP Physics 1 final practice (Units 1 and 2): ' + s.title + ' (' + (s.mode === 'study' ? 'study mode' : 'exam mode') + ', ' + UI.fmtDate(s.finished || s.updated || Date.now()) + ')')
+    var us = Object.keys(res.byUnit).map(Number).sort(function (x, y) { return x - y })
+    L.push('AP Physics 1 ' + (us.some(function (u) { return Engine.UNITS.indexOf(u) < 0 }) ? 'practice (' + Engine.unitList(us) + ')' : 'final practice (Units 1 and 2)') + ': ' + s.title + ' (' + (s.mode === 'study' ? 'study mode' : 'exam mode') + ', ' + UI.fmtDate(s.finished || s.updated || Date.now()) + ')')
     if (res.mcq.n) L.push('Multiple choice: ' + res.mcq.correct + '/' + res.mcq.n + ' (' + UI.pct(res.mcq.pct) + ')')
     if (res.frq.scored) L.push('Free response: ' + res.frq.pts + '/' + res.frq.scoredMax + ' (' + UI.pct(res.frq.pct) + ')')
     if (apEligible(res) && res.ap) L.push('Rough AP estimate: ' + res.ap + (res.frq.scored ? '' : ' (from multiple choice only)'))
