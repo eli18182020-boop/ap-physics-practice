@@ -65,6 +65,7 @@ node tools/browser-test-forms.js     # written answers on forms (tick boxes, agr
 node tools/browser-test-learn.js     # Learn tab: course map, a lesson, steps, checks, finished mark after a reload, links, phone width
 node tools/browser-test-learn-v2.js  # derivations, setups, a demonstration, Test yourself, the recap, My progress, a review session, phone width
 node tools/test-expr.js              # the demonstrations' formula reader
+node tools/browser-lesson-pictures.js 1.2 OUTDIR [--dark]   # pictures of a lesson's derivations, setups, demonstrations (start, lowest, highest) and recap, for checking a lesson by eye
 node tools/browser-test-diagrams.js  # every explanation diagram draws (light and dark, phone width), generated questions draw theirs again after a reload
 node tools/browser-check-diagrams.js . FILE.json OUTDIR # draws diagrams from a file, reports overlapping labels, saves a picture of each
 ```
