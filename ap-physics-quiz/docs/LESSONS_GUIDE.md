@@ -8,6 +8,10 @@ small things teachers mention once (units, signs, notation, vocabulary, how answ
 Each lesson is one file, `data/lessons/<topic>.json` (for example `data/lessons/3.2.json`).
 `node tools/check-lessons.js APPDIR` checks every lesson and writes `data/lessons/index.json`, the list the tab reads.
 
+New lessons are **version 2** (`"v": 2`, see "Version 2: teach from the ground up" below): besides everything here
+they show where every equation comes from, how it gets set up in different problems, a demonstration to play with,
+and Test yourself cards that the review sessions reuse for long-term memory.
+
 ## Format
 
 ```json
@@ -48,7 +52,8 @@ Each lesson is one file, `data/lessons/<topic>.json` (for example `data/lessons/
 | `intro` | Rich text, 60–200 words. Starts from something familiar. |
 | `goals` | 4–8 "you will be able to" lines, matching what AP asks (plain text, inline markup allowed). |
 | `before` | Topic ids the student should know first (earlier topics only); may be empty. |
-| `sections` | 5–9 sections in teaching order, each with a short title and 2–12 blocks. |
+| `sections` | 5–9 sections (version 2: up to 12) in teaching order, each with a short title and 2–14 blocks. |
+| `v` | `2` for a version 2 lesson (below); leave it out for a first-version lesson. |
 | `summary`, `vocab` | Inline markup only. `vocab` has 5–15 terms, every one used in the lesson. |
 
 ### Blocks
@@ -115,6 +120,115 @@ tick values, `ticks: "none"` hides numbers (a sketch graph).
    g = 9.8 m/s² unless an example says it uses 10 m/s². Figures agree with the text and their numbers (forces add up,
    bars total correctly, graphs have the right slopes and areas).
 7. **Length.** 2,500–6,000 words of lesson text. Long enough to teach from scratch; no filler.
+
+## Version 2: teach from the ground up
+
+The student learns best from the fundamentals: why something works, seeing an equation built from a picture, a graph
+or a definition with plain logic, then seeing the many ways it gets set up, then playing with it. They also want to
+remember it for years. A version 2 lesson has `"v": 2` and adds three block kinds and a `recall` list.
+
+### Teaching order inside each section
+
+1. **The picture first.** A situation the student can see (a `scene`, a graph, a table of measurements, a motion
+   diagram) and a question it raises.
+2. **The idea in words**, from what they already know. No equation yet.
+3. **The equation, derived** (`derive`): each step one move with its reason, from a definition, a graph (slope or
+   area), a diagram (components from a right triangle, Newton's second law from a free-body diagram) or a pattern in
+   data. Say when it applies and when it does not, what every symbol means with units, and a sense check (units,
+   a limiting case, proportional reasoning).
+4. **Ways it gets set up** (`setups`): the same equation in 3–8 different situations the exam uses, each showing the
+   set-up line(s): which quantity is known, which sign, which form, which is solved for. Include symbolic set-ups and
+   one where the equation does *not* apply and why.
+5. **Worked examples** (`example`), then a quick `check`.
+6. **A demonstration** (`demo`) where moving a slider shows the relationship: a graph that redraws, values that
+   update, a table or drawing that changes.
+
+Derive every equation that can be derived at this level (kinematics from the definitions and the area under a
+velocity graph; components from trigonometry; Newton's second law set-ups from free-body diagrams; centripetal
+acceleration from the geometry of a circle at the level AP uses; work from force and displacement; and so on). If a
+relationship is experimental or a definition (Hooke's law, friction, Newton's law of gravitation), say so and show
+the evidence instead: the graph of measurements whose slope gives the constant.
+
+### `derive`
+
+```json
+{ "kind": "derive", "title": "Where <i>v</i> = <i>v</i><sub>0</sub> + <i>at</i> comes from",
+  "start": "<p>What we start from: the definition of acceleration.</p>",
+  "steps": [ { "text": "<p>The reason for this move.</p>", "eq": "<i>a</i> = Δ<i>v</i>/Δ<i>t</i>", "figures": [] } ],
+  "result": "<i>v</i> = <i>v</i><sub>0</sub> + <i>at</i>", "sheet": true,
+  "symbols": [ { "sym": "<i>v</i><sub>0</sub>", "means": "velocity at <i>t</i> = 0", "unit": "m/s" } ],
+  "when": "<p>When it applies, and when it does not.</p>",
+  "sense": "<p>A units check and a limiting case.</p>" }
+```
+
+The student sees `start`, then the steps one at a time ("Next step"), then the result with its symbols. 2–10 steps;
+`eq` and `figures` are optional per step (a graph or diagram where the step uses one). `sheet` says whether the
+result is on the AP Physics 1 equation sheet in this form. The recap page lists every derived result with its
+symbols and `when`, so make them complete.
+
+### `setups`
+
+```json
+{ "kind": "setups", "title": "Setting up <i>v</i> = <i>v</i><sub>0</sub> + <i>at</i>", "intro": "<p>...</p>",
+  "items": [ { "title": "Ball thrown straight up", "situation": "<p>...</p>", "figures": [],
+               "setup": ["0 = 12 m/s + (−9.8 m/s<sup>2</sup>)<i>t</i>", "<i>t</i> = 1.2 s"],
+               "note": "<p>Why: at the top the velocity is zero; up is positive so <i>a</i> is negative.</p>" } ] }
+```
+
+3–10 items, each hidden until "Show the setup" so the student can try it first. `setup` lines are inline markup
+(one equation per line). Cover the variety: from rest, stopping, negative signs, two objects, a graph to read, a
+symbolic answer, a units conversion, choosing between equations, a case where the equation does not apply.
+
+### `demo`
+
+```json
+{ "kind": "demo", "title": "...", "intro": "<p>Move the sliders, or press Play.</p>",
+  "params": [ { "id": "v0", "label": "Initial velocity", "sym": "<i>v</i><sub>0</sub>", "min": -10, "max": 10, "step": 0.5, "value": 6, "unit": "m/s" } ],
+  "values": [ { "id": "v", "label": "Velocity now", "sym": "<i>v</i>", "expr": "v0 + a*t", "unit": "m/s", "digits": 1 } ],
+  "plots": [ { "alt": "Velocity against time for v0 = {v0} m/s", "xLabel": "Time (s)", "yLabel": "Velocity (m/s)",
+               "x": { "min": 0, "max": 6 }, "y": { "min": -40, "max": 40 },
+               "curves": [ { "name": "v(t)", "y": "v0 + a*t", "var": "t" } ],
+               "points": [ { "x": "t", "y": "v", "text": "now" } ] } ],
+  "figures": [ { "type": "table", "alt": "...", "headers": ["t (s)", "v (m/s)"], "rows": [["{t|1}", "{v|1}"]] } ],
+  "play": { "param": "t", "seconds": 4 },
+  "notice": ["<p>What to notice: the slope of the line is <i>a</i>.</p>"] }
+```
+
+- `params` are sliders (1–6): `id` (letters and digits), `label`, optional `sym`, numbers `min` `max` `step`
+  `value`, and `unit` as **plain text** (`m/s²`, not markup).
+- `values` are worked out from the sliders in order; each `expr` may use the sliders and the values listed above it.
+  `digits` is decimal places; `hide: true` keeps a helper value off the readout.
+- Formulas (`expr`, curve `y`/`x`/`from`/`to`, point `x`/`y`, "=formula" strings, `{formula}` or `{formula|1}`
+  placeholders in text): `+ − * / ^`, parentheses, comparisons, `&& || !`, `pi`, `e`, and `sin cos tan` (radians),
+  `sind cosd tand asind acosd atand atan2d` (degrees), `sqrt abs exp ln log floor ceil round sign min max hypot pow
+  clamp`, and `if(condition, a, b)`. `0/0` gives "not a number", shown as "—" (use it for "no answer here").
+- `plots` are graphs redrawn as the sliders move: each curve sweeps `var` (default `x`, may be a slider's id) across
+  the x axis, or from `from` to `to`; `points` mark single points. Axis limits are numbers or "=formula" strings.
+  Pick axis ranges that keep the curves on the graph at every slider setting.
+- `figures` are ordinary figures (any type in `docs/DIAGRAMS.md`, or `xy`/`table`) where any string may be
+  "=formula" (becomes a number) or contain `{formula}` placeholders: a `scene` whose arrow lengths follow the
+  sliders, an `fbd` whose force sizes follow the mass, a `bars` chart, a table of values.
+- `play` sweeps one slider from its current value to its end over `seconds`. `notice` lists what to look for.
+
+The checker compiles every formula and draws every plot and figure at the start, with each slider at each end, and
+with all sliders at their lowest and highest, so a demonstration cannot break while the student plays with it.
+
+### `recall` (Test yourself)
+
+```json
+"recall": [ { "q": "<p>Where does <i>v</i> = <i>v</i><sub>0</sub> + <i>at</i> come from?</p>", "a": "<p>...</p>" } ]
+```
+
+8–16 short questions answered from memory (top level, after `vocab`). Mix: where an equation comes from, when it
+applies, what a graph's slope or area means, a sign rule, a typical value, a quick prediction, a definition, a
+common mistake. Answers are one to three sentences. Review sessions show three of them at a time, days and weeks
+later, so each card must make sense on its own, without the lesson in front of the student.
+
+### Version 2 minimums
+
+At least 1 `derive` (and one for every derivable equation, usually 2–5), 1 `setups` block with at least 3 items in
+all (usually 2–3 blocks with 4–6 items each), 1 `demo` (usually 1–3), and 8–16 `recall` cards; still at least 3
+worked examples, 4 checks, 4 figures, 2 traps, 2 details and 1 exam block. Up to 12 sections and about 10,000 words.
 
 ## Checking
 

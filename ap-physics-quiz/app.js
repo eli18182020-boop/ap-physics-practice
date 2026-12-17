@@ -55,7 +55,7 @@
     fold('frqSeen', function (x) { return x.n || 0 })
     fold('topics', function (x) { return (x.a || 0) + (x.fa || 0) })
     fold('asked', function (x) { return x.n || 0 })
-    fold('learn', function (x) { return Object.keys(x.c || {}).length + (x.d ? 1000 : 0) })
+    Object.keys(b.learn).forEach(function (k) { a.learn[k] = mergeLearn(a.learn[k], b.learn[k]) })
     a.asksGone = goneList(a.asksGone, b.asksGone)
     a.asks = byNewest(a.asks.concat(b.asks.filter(function (q) { return !a.asks.some(function (p) { return p.id === q.id }) })), a.asksGone)
     b.kept.forEach(function (id) { if (a.kept.indexOf(id) < 0) a.kept.push(id) })
@@ -64,6 +64,18 @@
     a.seq = Math.max(a.seq, b.seq)
     if (!stale) Object.keys(b.prefs).forEach(function (k) { a.prefs[k] = b.prefs[k] }) // settings changed elsewhere since win
     return a
+  }
+  /** One topic's lesson and review record from two devices: opened first, finished if either finished, every quick
+      check and section seen on either, and the review record with more reviews in it (the later one on a tie). */
+  function mergeLearn(x, y) {
+    if (!isObj(x)) return y
+    if (!isObj(y)) return x
+    var o = { o: Math.min(x.o || y.o || 0, y.o || x.o || 0), d: Math.max(x.d || 0, y.d || 0), c: Object.assign({}, y.c || {}, x.c || {}) }
+    var sn = Object.assign({}, y.s || {}, x.s || {})
+    if (Object.keys(sn).length) o.s = sn
+    var r = !isObj(x.r) ? y.r : !isObj(y.r) ? x.r : ((x.r.n || 0) > (y.r.n || 0) || ((x.r.n || 0) === (y.r.n || 0) && (x.r.last || 0) >= (y.r.last || 0))) ? x.r : y.r
+    if (r) o.r = r
+    return o
   }
   // Two devices open at once: a three-way merge against base, the version both last agreed on, keeps each change
   // made on either device since. Where both changed the same thing, this device's change wins.
@@ -116,6 +128,11 @@
       var x = s.asked[k], y = l.asked[k], z = b.asked[k] || { n: 0, last: 0 }
       if (y && !same(x, z) && !same(y, z)) out.asked[k] = { n: (x.n || 0) + (y.n || 0) - (z.n || 0), last: Math.max(x.last || 0, y.last || 0) }
     })
+    // a topic's lesson record changed on both devices: combine the two (checks, sections, reviews)
+    out.learn = Object.assign({}, out.learn)
+    Object.keys(s.learn).forEach(function (k) {
+      if (l.learn[k] && !same(s.learn[k], b.learn[k]) && !same(l.learn[k], b.learn[k])) out.learn[k] = mergeLearn(s.learn[k], l.learn[k])
+    })
     out.ad = merge3(s.ad, l.ad, b.ad, 0) // adaptive practice moves as a whole
     out.seq = Math.max(s.seq || 1, l.seq || 1)
     return normalizeState(out)
@@ -156,6 +173,10 @@
     if (m) { name = 'study'; arg.unit = +m[1] }
     m = /^learn-(\d\.\d)$/.exec(name)
     if (m) { name = 'learn'; arg.topic = m[1] }
+    m = /^recap-(\d\.\d)$/.exec(name)
+    if (m) { name = 'learn'; arg.topic = m[1]; arg.recap = true }
+    m = /^reviews-(\d\.\d)$/.exec(name)
+    if (m) { name = 'reviews'; arg.topic = m[1] }
     if (name === 'home' || name === 'topics') name = name === 'home' ? 'quiz' : 'study'
     if (name === 'history') name = 'results'
     if (!App.views[name]) name = 'quiz'
@@ -168,7 +189,7 @@
     S.arg = arg || {}
     UI.clear(root)
     document.body.setAttribute('data-view', name)
-    var tab = { build: 'quiz', review: 'results', exam: (S.session && S.session.tab) || 'quiz' }[name] || name
+    var tab = { build: 'quiz', review: 'results', reviews: 'learn', progress: 'learn', exam: (S.session && S.session.tab) || 'quiz' }[name] || name
     Array.prototype.forEach.call(document.querySelectorAll('.top-nav a'), function (a) {
       var on = a.getAttribute('href') === '#' + tab
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current')
@@ -375,6 +396,10 @@
         UI.btn('Discard', { kind: 'ghost', onclick: function () { UI.confirm('Discard this test?', App.discardText(s), 'Discard', true).then(function (yes) { if (yes) { S.session = null; Store.save('session', null); App.rerender() } }) } }),
         UI.btn('Resume', { kind: 'primary', iconEnd: 'right', onclick: function () { App.go('exam') } })))
     }
+
+    // topics due for spaced review
+    var dueN = App.Progress ? App.Progress.dueList().length : 0
+    if (dueN) page.appendChild(h('div', { class: 'note note-warn rv-banner' }, h('span', { text: dueN + (dueN === 1 ? ' topic you learned is' : ' topics you learned are') + ' due for a short review, so they stay with you. ' }), h('a', { href: '#reviews', text: 'Review now' })))
 
     // start a test
     var modeBlurb = h('p', { text: MODES[mode].blurb })
@@ -619,7 +644,8 @@
     var any = st.history.length || Object.keys(st.seen).length
     page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Progress' }), h1,
       h('p', { class: 'lede', text: st.history.length ? 'Every test and quiz you have finished, each with a full review, plus your weak areas across everything you have answered (adaptive practice included).'
-        : any ? 'Your answers so far are counted below. Finish a test in the Multiple choice tab and it will show up here with a full review.' : 'Nothing here yet. Finish a test and it will show up with a full review.' })))
+        : any ? 'Your answers so far are counted below. Finish a test in the Multiple choice tab and it will show up here with a full review.' : 'Nothing here yet. Finish a test and it will show up with a full review.' }),
+      App.Progress ? h('p', null, h('a', { class: 'btn btn-sm', href: '#progress' }, UI.icon('list'), h('span', { text: 'What you have learned, unit by unit (My progress)' }))) : null))
     if (any) {
       var an = Engine.analyze(st, null), rec = Engine.recommend(st, null)
       page.appendChild(h('section', { class: 'section' }, h('div', { class: 'section-head' }, h('h2', { text: 'Where you stand' }), h('p', { text: 'Recent-weighted mastery in each unit and topic.' })),

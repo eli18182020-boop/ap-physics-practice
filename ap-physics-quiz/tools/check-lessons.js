@@ -7,6 +7,8 @@
 //   --figures OUT.json   also save every figure of the checked lessons as { "<topic> <where>": [figure, ...] },
 //                        the input of tools/check-diagrams.js and tools/browser-check-diagrams.js
 //   --approved 1.1,1.2   list only these lessons in the index (lessons still being written or reviewed stay out)
+// Lessons with "v": 2 must also have derivations, setups, a demonstration and Test yourself cards; every formula in a
+// demonstration is compiled with expr.js and its graphs and figures are drawn at the start and at the slider ends.
 // Exit code 1 when any lesson has a problem.
 'use strict'
 const fs = require('fs'), path = require('path')
@@ -28,9 +30,14 @@ for (const p of [path.join(__dirname, 'check-diagrams.js'), path.join(__dirname,
 
 const BLOCK = { p: 1, br: 1, ul: 1, ol: 1, li: 1, i: 1, b: 1, em: 1, strong: 1, sub: 1, sup: 1 }
 const INLINE = { i: 1, b: 1, em: 1, strong: 1, sub: 1, sup: 1, br: 1 }
-const KINDS = ['text', 'figures', 'key', 'equation', 'example', 'check', 'trap', 'detail', 'exam', 'lab']
+const KINDS = ['text', 'figures', 'key', 'equation', 'example', 'check', 'trap', 'detail', 'exam', 'lab', 'derive', 'setups', 'demo']
 const FIGTYPES = ['fbd', 'scene', 'bars', 'xy', 'table']
 const MIN = { sections: 5, maxSections: 10, examples: 3, checks: 4, figures: 4, traps: 2, details: 2, exams: 1, words: 2500, maxWords: 7000, vocab: 5, maxVocab: 18, summary: 6, maxSummary: 14, goals: 3 }
+// version 2 lessons teach from the ground up: where each equation comes from, how it gets set up, a demonstration to play with
+const MIN2 = { maxSections: 12, maxWords: 10000, derives: 1, setups: 1, setupItems: 3, demos: 1, recall: 8, maxRecall: 16 }
+let Expr = null
+for (const p of [path.join(__dirname, '../expr.js'), path.join(__dirname, '../../phys/expr.js')]) { if (fs.existsSync(p)) { Expr = require(p); break } }
+const RESERVED = new Set(['pi', 'e', 'if'].concat(Expr ? Expr.functions : []))
 
 const topicsDoc = JSON.parse(fs.readFileSync(path.join(app, 'data/topics.json'), 'utf8'))
 const topics = topicsDoc.topics, byId = {}
@@ -81,7 +88,9 @@ function lessonCheck(file, topicId) {
   else L.goals.forEach((g, i) => markup('goal ' + (i + 1), g, true, errs))
   if (!Array.isArray(L.before)) errs.push('before must be a list of topic ids (may be empty)')
   else L.before.forEach(b => { if (!byId[b]) errs.push('before: unknown topic ' + b); else if (t && byId[b].order >= t.order) errs.push('before: ' + b + ' is not an earlier topic') })
-  const n = { examples: 0, checks: 0, figures: 0, traps: 0, details: 0, exams: 0, labs: 0, keys: 0 }
+  const n = { examples: 0, checks: 0, figures: 0, traps: 0, details: 0, exams: 0, labs: 0, keys: 0, derives: 0, setups: 0, setupItems: 0, demos: 0 }
+  const v2 = L.v === 2
+  if (L.v !== undefined && L.v !== 2) errs.push('v must be 2 (or left out for a first-version lesson)')
   const addFigs = (where, list) => {
     if (!Array.isArray(list) || !list.length) { errs.push(where + ': figures must be a non-empty list'); return }
     if (list.length > 3) warns.push(where + ': more than 3 figures in one place')
@@ -100,12 +109,15 @@ function lessonCheck(file, topicId) {
         ;(f.headers || []).forEach((h, j) => markup(w + ' header ' + (j + 1), String(h), true, errs))
         ;(f.rows || []).forEach((r, j) => { if (!Array.isArray(r)) errs.push(w + ' row ' + (j + 1) + ': must be a list'); else if (f.headers && r.length !== f.headers.length) errs.push(w + ' row ' + (j + 1) + ': ' + r.length + ' cells but ' + f.headers.length + ' headers') })
       } else if (checkFigure) checkFigure(w, f, errs)
+      else if (f.type === 'svg') errs.push(w + ': svg figures are not allowed')
       if (f.caption) markup(w + ' caption', f.caption, true, errs)
       n.figures++
     })
     figs[topicId + ' ' + where] = list
   }
-  if (!Array.isArray(L.sections) || L.sections.length < MIN.sections || L.sections.length > MIN.maxSections) errs.push('needs ' + MIN.sections + '–' + MIN.maxSections + ' sections (has ' + (L.sections ? L.sections.length : 0) + ')')
+  const maxSec = v2 ? MIN2.maxSections : MIN.maxSections
+  if (!Array.isArray(L.sections) || L.sections.length < MIN.sections || L.sections.length > maxSec) errs.push('needs ' + MIN.sections + '–' + maxSec + ' sections (has ' + (L.sections ? L.sections.length : 0) + ')')
+  const opt = (where, v, inline) => { if (v !== undefined && v !== null) { markup(where, v, inline, errs); wc += words(v) } }
   ;(L.sections || []).forEach((s, si) => {
     const sw = 'section ' + (si + 1)
     if (!s || !s.title) errs.push(sw + ': needs a title'); else markup(sw + ' title', s.title, true, errs)
@@ -151,9 +163,161 @@ function lessonCheck(file, topicId) {
           markup(w + ' explain', b.explain, false, errs); wc += words(b.explain || '')
           if (b.figures) addFigs(w, b.figures)
           break
+        case 'derive':
+          n.derives++
+          if (b.title === undefined) errs.push(w + ': needs a title (for example "Where v = v0 + at comes from")')
+          markup(w + ' start', b.start, false, errs); wc += words(b.start || '')
+          if (!Array.isArray(b.steps) || b.steps.length < 2 || b.steps.length > 10) errs.push(w + ': needs 2–10 steps')
+          else b.steps.forEach((st, k) => {
+            const sw2 = w + ' step ' + (k + 1)
+            if (!st || typeof st !== 'object') { errs.push(sw2 + ': must be { text, eq?, figures? }'); return }
+            markup(sw2 + ' text', st.text, false, errs); wc += words(st.text || '')
+            opt(sw2 + ' eq', st.eq, true)
+            if (st.figures) addFigs(sw2, st.figures)
+          })
+          markup(w + ' result', b.result, true, errs); wc += words(b.result || '')
+          if (typeof b.sheet !== 'boolean') errs.push(w + ': sheet must be true or false (is the result on the AP equation sheet in this form?)')
+          if (!Array.isArray(b.symbols) || !b.symbols.length) errs.push(w + ': symbols must list what each symbol in the result means')
+          else b.symbols.forEach((x, k) => { if (!x || !x.sym || !x.means) errs.push(w + ' symbol ' + (k + 1) + ': needs sym and means'); else { markup(w + ' symbol ' + (k + 1) + ' sym', x.sym, true, errs); markup(w + ' symbol ' + (k + 1) + ' means', x.means, true, errs); if (x.unit !== undefined) markup(w + ' symbol ' + (k + 1) + ' unit', x.unit, true, errs); wc += words(x.means) } })
+          markup(w + ' when', b.when, false, errs); wc += words(b.when || '')
+          opt(w + ' sense', b.sense, false)
+          break
+        case 'setups':
+          n.setups++
+          opt(w + ' intro', b.intro, false)
+          if (!Array.isArray(b.items) || b.items.length < 3 || b.items.length > 10) errs.push(w + ': needs 3–10 items')
+          else b.items.forEach((it, k) => {
+            const iw = w + ' item ' + (k + 1)
+            if (!it || typeof it !== 'object') { errs.push(iw + ': must be { title, situation, setup, note? }'); return }
+            n.setupItems++
+            markup(iw + ' title', it.title, true, errs)
+            markup(iw + ' situation', it.situation, false, errs); wc += words(it.situation || '')
+            if (!Array.isArray(it.setup) || !it.setup.length) errs.push(iw + ': setup must be a list of equation lines')
+            else it.setup.forEach((x, j) => { markup(iw + ' setup ' + (j + 1), x, true, errs); wc += words(x) })
+            opt(iw + ' note', it.note, false)
+            if (it.figures) addFigs(iw, it.figures)
+          })
+          break
+        case 'demo':
+          n.demos++
+          if (b.title === undefined) errs.push(w + ': needs a title')
+          opt(w + ' intro', b.intro, false)
+          demoCheck(w, b)
+          break
       }
     })
   })
+  function demoCheck(w, b) {
+    if (!Expr) { warns.push(w + ': expr.js not found, formulas not checked'); return }
+    const params = Array.isArray(b.params) ? b.params : [], vals = Array.isArray(b.values) ? b.values : []
+    if (!params.length || params.length > 6) errs.push(w + ': needs 1–6 params (sliders)')
+    const ids = new Set(), names = []
+    const idOk = (x, kind) => {
+      if (!x || typeof x.id !== 'string' || !/^[A-Za-z][A-Za-z0-9]*$/.test(x.id)) { errs.push(w + ' ' + kind + ': id must be letters and digits, starting with a letter'); return false }
+      if (RESERVED.has(x.id)) { errs.push(w + ' ' + kind + ' ' + x.id + ': id is the name of a constant or function'); return false }
+      if (ids.has(x.id)) { errs.push(w + ' ' + kind + ' ' + x.id + ': id used twice'); return false }
+      ids.add(x.id); names.push(x.id); return true
+    }
+    const plainUnit = (where, u) => { if (u !== undefined && (typeof u !== 'string' || /[<>]/.test(u))) errs.push(where + ': unit is plain text (write m/s², not markup)') }
+    params.forEach((p, k) => {
+      const pw = w + ' param ' + (k + 1)
+      if (!idOk(p, 'param ' + (k + 1))) return
+      markup(pw + ' label', p.label, true, errs)
+      if (p.sym !== undefined) markup(pw + ' sym', p.sym, true, errs)
+      if (![p.min, p.max, p.value].every(v => typeof v === 'number' && isFinite(v)) || !(p.min < p.max)) errs.push(pw + ': min, max and value must be numbers with min below max')
+      else if (p.value < p.min || p.value > p.max) errs.push(pw + ': value must be between min and max')
+      if (p.step !== undefined && !(typeof p.step === 'number' && p.step > 0)) errs.push(pw + ': step must be a positive number')
+      plainUnit(pw, p.unit)
+    })
+    const pnames = names.slice(), vf = []
+    vals.forEach((v, k) => {
+      const vw = w + ' value ' + (k + 1)
+      if (!v || typeof v.expr !== 'string') { errs.push(vw + ': needs id, label and expr'); vf.push(null); return }
+      const known = names.slice() // a value may use the params and the values above it
+      if (!idOk(v, 'value ' + (k + 1))) { vf.push(null); return }
+      if (!v.hide) markup(vw + ' label', v.label, true, errs)
+      if (v.sym !== undefined) markup(vw + ' sym', v.sym, true, errs)
+      if (v.digits !== undefined && !(Number.isInteger(v.digits) && v.digits >= 0 && v.digits <= 4)) errs.push(vw + ': digits is 0–4 (decimal places)')
+      plainUnit(vw, v.unit)
+      try { vf.push(Expr.compile(v.expr, known)) } catch (e) { errs.push(vw + ': ' + e.message + (names.indexOf(v.id) >= 0 ? '' : '') + ' (a value may use the sliders and the values listed above it)'); vf.push(null) }
+    })
+    const comp = (where, src, nm) => { try { return Expr.compile(String(src), nm) } catch (e) { errs.push(where + ': ' + e.message); return null } }
+    const fillOk = (where, str) => { if (typeof str !== 'string') return; Expr.formulas(str).forEach(f => comp(where, f, names)) }
+    const plots = Array.isArray(b.plots) ? b.plots : []
+    const figsLive = Array.isArray(b.figures) ? b.figures : []
+    if (!plots.length && !figsLive.length) errs.push(w + ': needs plots or figures that follow the sliders')
+    if (plots.length > 3 || figsLive.length > 3) warns.push(w + ': more than 3 plots or figures')
+    const P = plots.map((pl, k) => {
+      const lw = w + ' plot ' + (k + 1)
+      if (!pl || typeof pl !== 'object') { errs.push(lw + ': must be an object'); return null }
+      if (!pl.alt || String(pl.alt).length < 20) errs.push(lw + ': needs an alt text (20+ characters, may use {formula} placeholders)')
+      fillOk(lw + ' alt', pl.alt); fillOk(lw + ' caption', pl.caption)
+      if (pl.caption) markup(lw + ' caption', String(pl.caption).replace(/\{[^{}]+\}/g, '0'), true, errs)
+      ;['xLabel', 'yLabel'].forEach(q => { if (!pl[q]) warns.push(lw + ': no ' + q) })
+      ;['x', 'y'].forEach(q => { const a = pl[q] || {}; ['min', 'max'].forEach(m => { if (a[m] === undefined) errs.push(lw + ': needs ' + q + '.' + m); else if (typeof a[m] === 'string') { if (a[m][0] !== '=') errs.push(lw + ' ' + q + '.' + m + ': a number, or "=formula"'); else comp(lw + ' ' + q + '.' + m, a[m].slice(1), names) } }) })
+      if (!Array.isArray(pl.curves) || !pl.curves.length) { errs.push(lw + ': needs curves'); return null }
+      const curves = pl.curves.map((c, j) => {
+        const cw = lw + ' curve ' + (j + 1), nm = names.concat([c && c['var'] || 'x'])
+        if (!c || c.y === undefined) { errs.push(cw + ': needs y (a formula in the sweep variable, "var", default x)'); return null }
+        return { y: comp(cw + ' y', c.y, nm), x: c.x !== undefined ? comp(cw + ' x', c.x, nm) : null, v: c['var'] || 'x',
+          from: c.from !== undefined ? comp(cw + ' from', c.from, names) : null, to: c.to !== undefined ? comp(cw + ' to', c.to, names) : null }
+      })
+      const pts = (pl.points || []).map((pt, j) => { const qw = lw + ' point ' + (j + 1); if (!pt || pt.x === undefined || pt.y === undefined) { errs.push(qw + ': needs x and y'); return null } if (pt.text) fillOk(qw + ' text', pt.text); return { x: comp(qw + ' x', pt.x, names), y: comp(qw + ' y', pt.y, names) } })
+      return { pl, curves, pts }
+    })
+    figsLive.forEach((f, k) => Expr.formulas(f).forEach(x => comp(w + ' figure ' + (k + 1), x, names)))
+    if (b.play !== undefined && (!b.play || !params.some(p => p.id === b.play.param) || !(b.play.seconds > 0))) errs.push(w + ': play must be { param: a slider id, seconds: a positive number }')
+    if (b.notice !== undefined) { if (!Array.isArray(b.notice)) errs.push(w + ': notice must be a list'); else b.notice.forEach((x, k) => { markup(w + ' notice ' + (k + 1), x, false, errs); wc += words(x) }) }
+    if (errs.some(e => e.indexOf(w) === 0)) return // formulas must compile before the settings are tried
+    // try the start, every slider at each end, and all sliders at each end together
+    const goodParams = params.filter(p => typeof p.min === 'number' && typeof p.max === 'number')
+    const settings = [{ name: 'at the start', s: {} }], seenFig = new Set()
+    goodParams.forEach(p => { settings.push({ name: p.id + ' = ' + p.min, s: { [p.id]: p.min } }); settings.push({ name: p.id + ' = ' + p.max, s: { [p.id]: p.max } }) })
+    settings.push({ name: 'every slider at its lowest', s: Object.fromEntries(goodParams.map(p => [p.id, p.min])) }, { name: 'every slider at its highest', s: Object.fromEntries(goodParams.map(p => [p.id, p.max])) })
+    settings.forEach((st, si) => {
+      const scope = {}
+      params.forEach(p => { scope[p.id] = p.id in st.s ? st.s[p.id] : p.value })
+      vals.forEach((v, k) => { scope[v.id] = vf[k] ? vf[k](scope) : NaN })
+      if (si === 0) vals.forEach(v => { if (!v.hide && !isFinite(scope[v.id])) warns.push(w + ' value ' + v.id + ': shows "—" at the start (not a number)') })
+      P.forEach((Q, k) => {
+        if (!Q) return
+        const lw = w + ' plot ' + (k + 1) + ' (' + st.name + ')'
+        let ax
+        try { ax = Expr.live({ x: Q.pl.x, y: Q.pl.y }, scope, names) } catch (e) { errs.push(lw + ': ' + e.message); return }
+        if (!(ax.x.min < ax.x.max && ax.y.min < ax.y.max)) { errs.push(lw + ': axis min must be below max'); return }
+        let inside = 0, total = 0
+        Q.curves.forEach(C => {
+          if (!C || !C.y) return
+          const lo = C.from ? C.from(scope) : ax.x.min, hi = C.to ? C.to(scope) : ax.x.max
+          if (!(isFinite(lo) && isFinite(hi))) return
+          for (let i = 0; i <= 40; i++) {
+            const s2 = Object.assign({}, scope); s2[C.v] = lo + (hi - lo) * i / 40
+            const X = C.x ? C.x(s2) : s2[C.v], Y = C.y(s2)
+            if (isFinite(X) && isFinite(Y)) { total++; if (X >= ax.x.min - 1e-9 && X <= ax.x.max + 1e-9 && Y >= ax.y.min - 1e-9 && Y <= ax.y.max + 1e-9) inside++ }
+          }
+        })
+        if (si === 0 && inside < 2) errs.push(lw + ': the curves are off the graph at the start (check the axis ranges)')
+        else if (si > 0 && total && inside === 0) warns.push(lw + ': every curve leaves the graph (widen the axes, or use "=formula" ranges)')
+      })
+      figsLive.forEach((f, k) => {
+        let live
+        try { live = Expr.live(f, scope, names) } catch (e) { errs.push(w + ' figure ' + (k + 1) + ' (' + st.name + '): ' + e.message); return }
+        const fe = []
+        if (!live || !FIGTYPES.includes(live.type)) fe.push('type must be ' + FIGTYPES.join(', '))
+        else if (live.type === 'table') { if (!Array.isArray(live.rows) || !live.rows.length) fe.push('table needs rows') }
+        else if (live.type === 'xy') { if (!Array.isArray(live.series) || !live.series.length) fe.push('xy needs series') }
+        else if (checkFigure) checkFigure('', live, fe)
+        if (!live || !live.alt || String(live.alt).length < 20) fe.push('needs an alt text (20+ characters)')
+        fe.forEach(e => { const msg = e.replace(/^\s*:?\s*/, ''), key = k + ' ' + msg; if (!seenFig.has(key)) { seenFig.add(key); errs.push(w + ' figure ' + (k + 1) + ' (' + st.name + '): ' + msg) } })
+      })
+    })
+    if (figsLive.length) figs[topicId + ' ' + w + ' (at the start)'] = figsLive.map(f => { const sc = {}; params.forEach(p => { sc[p.id] = p.value }); vals.forEach((v, k) => { sc[v.id] = vf[k] ? vf[k](sc) : NaN }); try { return Expr.live(f, sc, names) } catch (e) { return f } })
+  }
+  // Test yourself: short questions to answer from memory (the review sessions use them too)
+  if (L.recall !== undefined || v2) {
+    if (!Array.isArray(L.recall) || L.recall.length < (v2 ? MIN2.recall : 1) || L.recall.length > MIN2.maxRecall) errs.push('recall needs ' + (v2 ? MIN2.recall : 1) + '–' + MIN2.maxRecall + ' cards { q, a }')
+    else L.recall.forEach((c, i) => { if (!c || !c.q || !c.a) errs.push('recall ' + (i + 1) + ': needs q and a'); else { markup('recall ' + (i + 1) + ' q', c.q, false, errs); markup('recall ' + (i + 1) + ' a', c.a, false, errs); wc += words(c.q) + words(c.a) } })
+  }
   if (!Array.isArray(L.summary) || L.summary.length < MIN.summary || L.summary.length > MIN.maxSummary) errs.push('summary needs ' + MIN.summary + '–' + MIN.maxSummary + ' bullets')
   else L.summary.forEach((x, i) => { markup('summary ' + (i + 1), x, true, errs); wc += words(x) })
   if (!Array.isArray(L.vocab) || L.vocab.length < MIN.vocab || L.vocab.length > MIN.maxVocab) errs.push('vocab needs ' + MIN.vocab + '–' + MIN.maxVocab + ' terms')
@@ -161,7 +325,14 @@ function lessonCheck(file, topicId) {
   const need = [['examples', 'worked examples'], ['checks', 'check questions'], ['figures', 'figures'], ['traps', 'trap blocks'], ['details', 'detail blocks'], ['exams', 'exam blocks']]
   need.forEach(([k, name]) => { if (n[k] < MIN[k]) errs.push('needs at least ' + MIN[k] + ' ' + name + ' (has ' + n[k] + ')') })
   if (wc < MIN.words) errs.push('too short: ' + wc + ' words (at least ' + MIN.words + ')')
-  if (wc > MIN.maxWords) warns.push('long: ' + wc + ' words (aim for at most ' + MIN.maxWords + ')')
+  if (wc > (v2 ? MIN2.maxWords : MIN.maxWords)) warns.push('long: ' + wc + ' words (aim for at most ' + (v2 ? MIN2.maxWords : MIN.maxWords) + ')')
+  if (v2) {
+    const need2 = [['derives', 'derivations ("Where it comes from")'], ['setups', 'setups blocks ("Ways it gets set up")'], ['demos', 'demonstrations ("Try it")']]
+    need2.forEach(([k, name]) => { if (n[k] < MIN2[k]) errs.push('a version 2 lesson needs at least ' + MIN2[k] + ' ' + name + ' (has ' + n[k] + ')') })
+    if (n.setupItems < MIN2.setupItems) errs.push('the setups blocks need at least ' + MIN2.setupItems + ' items in all (has ' + n.setupItems + ')')
+    const eqs = (L.sections || []).reduce((a, s) => a + (s.blocks || []).filter(b => b && b.kind === 'equation').reduce((c, b) => c + (b.items || []).length, 0), 0)
+    if (n.derives < 2 && eqs >= 3) warns.push('only ' + n.derives + ' derivation for ' + eqs + ' equations: derive every equation that can be derived')
+  } else if (!quiet) warns.push('first-version lesson: no derivations, setups, demonstration or Test yourself cards required')
   // checks should not all sit in the last section
   const checkSecs = (L.sections || []).map((s, i) => (s.blocks || []).some(b => b && b.kind === 'check') ? i : -1).filter(i => i >= 0)
   if (checkSecs.length && new Set(checkSecs).size < 2) warns.push('all check questions are in one section: spread them through the lesson')
@@ -183,8 +354,8 @@ want.forEach(id => {
   r.errs.forEach(e => console.log('PROBLEM ' + id + ' ' + e))
   if (!quiet) r.warns.forEach(e => console.log('note ' + id + ' ' + e))
   if (r.errs.length) bad++
-  else if (!quiet) console.log('ok ' + id + ': ' + r.wc + ' words, ' + r.L.sections.length + ' sections, ' + r.n.examples + ' examples, ' + r.n.checks + ' checks, ' + r.n.figures + ' figures')
-  if (r.L && !r.errs.length && (!approved || approved.includes(id))) index.push({ topic: id, unit: r.L.unit, title: r.L.title, minutes: r.L.minutes, words: r.wc, sections: r.L.sections.map(s => s.title), checks: r.n.checks, examples: r.n.examples })
+  else if (!quiet) console.log('ok ' + id + (r.L.v === 2 ? ' (v2)' : '') + ': ' + r.wc + ' words, ' + r.L.sections.length + ' sections, ' + r.n.examples + ' examples, ' + r.n.checks + ' checks, ' + r.n.figures + ' figures' + (r.L.v === 2 ? ', ' + r.n.derives + ' derivations, ' + r.n.setupItems + ' setups, ' + r.n.demos + ' demonstrations, ' + r.L.recall.length + ' recall cards' : ''))
+  if (r.L && !r.errs.length && (!approved || approved.includes(id))) index.push(Object.assign({ topic: id, unit: r.L.unit, title: r.L.title, minutes: r.L.minutes, words: r.wc, sections: r.L.sections.map(s => s.title), checks: r.n.checks, examples: r.n.examples }, r.L.v === 2 ? { v: 2, derives: r.n.derives, demos: r.n.demos } : {}))
 })
 if (figOut) fs.writeFileSync(figOut, JSON.stringify(allFigs))
 if (!only.length && !noIndex && fs.existsSync(dir)) {

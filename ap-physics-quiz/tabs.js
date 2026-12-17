@@ -443,6 +443,7 @@ const STUDY=`
     ts.last = day
     ts.recent.push(ok ? 1 : 0); if (ts.recent.length > 8) ts.recent.shift()
   }
+  App.recordOne = recordOne
   var adAt = 0
   function adCheck() {
     var A = ad(), q = qOf(A.cur)

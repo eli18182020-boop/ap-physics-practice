@@ -280,6 +280,22 @@ const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMod
   mAsk = mergeDoc('state', withAsks(Array.from({ length: 25 }, (_, i) => 'k' + i)), withAsks([]), { stale: null })
   ok(mAsk.asks.length === 20 && mAsk.asks[0].id === 'k24', 'the newest 20 questions are kept')
 
+  // lessons and spaced reviews: what was learned on either device is kept
+  const withLearn = (learn) => Object.assign(st([]), { learn })
+  const lnA = { o: 100, d: 0, c: { a: 1 }, s: { 0: 1, 1: 1 }, r: { b: 2, due: 50, last: 40, n: 3, lapse: 0, h: [[40, 90]] } }
+  const lnB = { o: 90, d: 500, c: { b: 0 }, s: { 2: 1 }, r: { b: 1, due: 45, last: 44, n: 2, lapse: 1, h: [[44, 60]] } }
+  let mL = mergeDoc('state', withLearn({ '1.2': lnA }), withLearn({ '1.2': lnB }), { stale: null }).learn['1.2']
+  ok(mL && mL.o === 90 && mL.d === 500 && mL.c.a === 1 && mL.c.b === 0 && Object.keys(mL.s).length === 3, 'a lesson read on two devices: first opened, finished, every check and section kept: ' + JSON.stringify(mL))
+  ok(mL.r && mL.r.n === 3 && mL.r.b === 2, 'the review record with more reviews in it is kept: ' + JSON.stringify(mL && mL.r))
+  mL = mergeDoc('state', withLearn({ '1.1': lnA }), withLearn({ '1.2': lnB }), { stale: null }).learn
+  ok(mL['1.1'] && mL['1.2'], 'lessons on different topics from each device both stay')
+  const lBase = { o: 90, d: 0, c: {}, r: { b: 1, due: 41, last: 38, n: 2, lapse: 0, h: [] } }
+  const lnS = Object.assign({}, lBase, { d: 600 }), lnL = Object.assign({}, lBase, { r: { b: 2, due: 52, last: 45, n: 3, lapse: 0, h: [[45, 100]] } })
+  mL = mergeDoc('state', withLearn({ '1.2': lnS }), withLearn({ '1.2': lnL }), { stale: true, base: withLearn({ '1.2': lBase }) }).learn['1.2']
+  ok(mL && mL.d === 600 && mL.r.n === 3 && mL.r.b === 2, 'three-way: a lesson finished on one device and reviewed on the other keeps both: ' + JSON.stringify(mL))
+  mL = mergeDoc('state', withLearn({ '1.2': lBase }), withLearn({ '1.2': lnL }), { stale: true, base: withLearn({ '1.2': lBase }) }).learn['1.2']
+  ok(mL && mL.r.n === 3, 'three-way: a review on this device only is kept')
+
   console.log(pass + ' passed, ' + fails + ' failed')
   process.exit(fails ? 1 : 0)
 })()
