@@ -31,7 +31,7 @@
   function unitOf(n) { return units().filter(function (u) { return u.unit === n })[0] || { unit: n, name: '' } }
   function rec(id, make) {
     var L = S().state.learn
-    if (!L[id] && make) L[id] = { o: Date.now(), d: 0, c: {} }
+    if (make) { if (!L[id]) L[id] = { o: Date.now(), d: 0, c: {} }; else if (!L[id].o) L[id].o = Date.now() } // a review alone leaves o at 0
     return L[id] || null
   }
   function status(id) { var r = rec(id); return !r ? 'new' : r.d ? 'done' : 'started' }
@@ -178,7 +178,7 @@
     el.appendChild(page)
     App.focusHead(h1)
     watchSections(t.id, page)
-    if (jump && jump.topic === t.id) { var target = document.getElementById(jump.id); jump = null; if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }) }, 0) }
+    if (jump && jump.topic === t.id) { var target = document.getElementById(jump.id); jump = null; if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }); App.focusHead(target.querySelector('h2') || target) }, 0) }
   }
 
   /** Marks each section read once most of it has been on screen (saved, at most every few seconds). */
@@ -341,7 +341,11 @@
       var to = Math.min(steps.length, shown + n)
       for (; shown < to; shown++) ol.appendChild(stepNode(steps[shown]))
       live.textContent = 'Step ' + shown + ' of ' + steps.length + ' shown.'
-      if (shown >= steps.length) { tail.hidden = false; nextBtn.hidden = true; allBtn.hidden = true; live.textContent = 'Every step and the result shown.' }
+      if (shown >= steps.length) {
+        var had = document.activeElement === nextBtn || document.activeElement === allBtn
+        tail.hidden = false; nextBtn.hidden = true; allBtn.hidden = true; live.textContent = 'Every step and the result shown.'
+        if (had) App.focusHead(tail) // the button that had focus is gone: keep the place on the page
+      }
       else nextBtn.querySelector('span').textContent = 'Next step (' + (shown + 1) + ' of ' + steps.length + ')'
     }
     if (open) steps.forEach(function (st) { ol.appendChild(stepNode(st)) })
@@ -358,7 +362,7 @@
       var body = h('div', { class: 'lx-setup-ans', hidden: !open },
         h('div', { class: 'lx-setup-eqs' }, (it.setup || []).map(function (e) { return h('div', { class: 'lx-eq-f', rich: e }) })),
         it.note ? h('div', { class: 'lx-text lx-setup-note', rich: it.note }) : null)
-      var btn = open ? null : UI.btn('Show the setup', { cls: 'btn-sm', icon: 'eye', onclick: function () { body.hidden = false; btn.hidden = true } })
+      var btn = open ? null : UI.btn('Show the setup', { cls: 'btn-sm', icon: 'eye', onclick: function () { var had = document.activeElement === btn; body.hidden = false; btn.hidden = true; if (had) App.focusHead(body) } })
       return h('div', { class: 'card card-flat lx-setup' }, h('p', { class: 'lx-setup-h' }, h('span', { class: 'lx-num', text: String(i + 1) }), h('b', { rich: it.title })),
         it.situation ? h('div', { class: 'lx-text', rich: it.situation }) : null, it.figures && it.figures.length ? figs(it.figures) : null, btn, body)
     }))
@@ -369,6 +373,10 @@
 
   // ---------- a demonstration to try ----------
   function decimals(step) { var t = String(step || 1); return t.indexOf('.') < 0 ? 0 : Math.min(4, t.length - t.indexOf('.') - 1) }
+  /** A slider's step: its own, or a hundredth of its range (the readout shows as many decimals as the step has). */
+  function stepOf(p) { return p.step || (p.max - p.min) / 100 }
+  /** The unit after a number: none when the number is missing, and no space before a bare degree sign (30°). */
+  function unitAfter(x, u) { return u && isFinite(x) ? (u === '°' ? '' : ' ') + u : '' }
   function demo(b) {
     var E = g.Expr, params = b.params || [], vals = b.values || [], names = params.map(function (p) { return p.id }).concat(vals.map(function (v) { return v.id }))
     var scope = {}, vf, plots
@@ -388,13 +396,21 @@
     reset()
     var outs = {}, inputs = {}, uid = 'dm' + (++demoSeq)
     var ctrls = h('div', { class: 'lx-demo-ctrls' }, params.map(function (p, i) {
-      var out = h('output', { class: 'num', 'for': uid + '-' + i })
-      var inp = h('input', { type: 'range', id: uid + '-' + i, min: String(p.min), max: String(p.max), step: String(p.step || (p.max - p.min) / 100), value: String(p.value),
-        oninput: function () { stop(); scope[p.id] = +inp.value; schedule() } })
+      // aria-live off: an output is a live region by default, and Play changes it every frame (the slider itself has aria-valuetext)
+      var out = h('output', { class: 'num', 'for': uid + '-' + i, 'aria-live': 'off' })
+      var inp = h('input', { type: 'range', id: uid + '-' + i, min: String(p.min), max: String(p.max), step: String(stepOf(p)), value: String(p.value),
+        oninput: function () { stop(); scope[p.id] = +inp.value; schedule() }, onchange: function () { announce() } })
       outs[p.id] = out; inputs[p.id] = inp
       return h('div', { class: 'lx-demo-ctrl' }, h('label', { class: 'lx-demo-lab', 'for': uid + '-' + i }, h('span', { rich: p.label }), p.sym ? ' ' : null, p.sym ? h('span', { rich: p.sym }) : null), inp, out)
     }))
-    var readBox = vals.length ? h('dl', { class: 'lx-demo-vals', 'aria-live': 'polite' }) : null
+    var readBox = vals.length ? h('dl', { class: 'lx-demo-vals' }) : null
+    // the results are read out once a slider is let go or Play stops, not on every frame
+    var said = h('p', { class: 'sr-only', 'aria-live': 'polite' })
+    function announce() {
+      if (!readBox) return
+      if (pending) { g.cancelAnimationFrame && g.cancelAnimationFrame(pending); draw() }
+      said.textContent = Array.prototype.map.call(readBox.children, function (d) { var dt = d.querySelector('dt'), dd = d.querySelector('dd'); return (dt ? dt.textContent : '') + ': ' + (dd ? dd.textContent : '') }).join('; ')
+    }
     var plotBox = h('div', { class: 'figs lx-figs lx-demo-plots' }), figBox = h('div', { class: 'figs lx-figs lx-demo-figs' })
     function num(v) { return Math.round(v * 1e6) / 1e6 }
     function plotSpec(P) {
@@ -405,6 +421,7 @@
         Object.keys(scope).forEach(function (k) { s2[k] = scope[k] })
         for (var i = 0; i <= n; i++) {
           s2[v] = lo + (hi - lo) * i / n
+          vals.forEach(function (w, j) { if (w.id !== v) s2[w.id] = vf[j](s2) }) // values that depend on the swept variable follow it
           var X = C.x ? C.x(s2) : s2[v], Y = C.y(s2)
           if (isFinite(X) && isFinite(Y)) pts.push([num(X), num(Y)])
         }
@@ -420,7 +437,7 @@
       pending = 0
       vals.forEach(function (v, i) { scope[v.id] = vf[i](scope) })
       params.forEach(function (p) {
-        var t = E.fmt(scope[p.id], decimals(p.step)) + (p.unit && isFinite(scope[p.id]) ? ' ' + p.unit : '')
+        var t = E.fmt(scope[p.id], decimals(stepOf(p))) + unitAfter(scope[p.id], p.unit)
         outs[p.id].textContent = t; inputs[p.id].setAttribute('aria-valuetext', t)
         if (+inputs[p.id].value !== scope[p.id]) inputs[p.id].value = String(scope[p.id])
       })
@@ -429,7 +446,7 @@
         vals.forEach(function (v) {
           if (v.hide) return
           readBox.appendChild(h('div', { class: 'lx-demo-val' }, h('dt', null, h('span', { rich: v.label }), v.sym ? ' ' : null, v.sym ? h('span', { rich: v.sym }) : null),
-            h('dd', { class: 'num', text: E.fmt(scope[v.id], v.digits) + (v.unit && isFinite(scope[v.id]) ? ' ' + v.unit : '') })))
+            h('dd', { class: 'num', text: E.fmt(scope[v.id], v.digits) + unitAfter(scope[v.id], v.unit) })))
         })
       }
       UI.clear(plotBox)
@@ -441,7 +458,7 @@
     function schedule() { if (!pending) pending = (g.requestAnimationFrame || function (f) { return setTimeout(f, 16) })(draw) }
     // Play: sweeps one slider from where it is to its end
     var raf = 0, playBtn = null, pp = b.play ? params.filter(function (p) { return p.id === b.play.param })[0] : null
-    function stop() { if (raf) { g.cancelAnimationFrame(raf); raf = 0 } if (playBtn) playBtn.querySelector('span').textContent = 'Play' }
+    function stop() { var was = !!raf; if (raf) { g.cancelAnimationFrame(raf); raf = 0 } if (playBtn) playBtn.querySelector('span').textContent = 'Play'; if (was) announce() }
     function start() {
       if (scope[pp.id] >= pp.max - 1e-9) scope[pp.id] = pp.min
       var rate = (pp.max - pp.min) / ((b.play.seconds || 4) * 1000), t0 = null, v0 = scope[pp.id]
@@ -451,7 +468,7 @@
         if (t0 === null) t0 = ts
         scope[pp.id] = Math.min(pp.max, v0 + rate * (ts - t0))
         draw()
-        if (scope[pp.id] >= pp.max) { raf = 0; stop(); return }
+        if (scope[pp.id] >= pp.max) { raf = 0; stop(); announce(); return }
         raf = g.requestAnimationFrame(frame)
       }
       raf = g.requestAnimationFrame(frame)
@@ -461,7 +478,7 @@
     var box = h('div', { class: 'card lx-demo' },
       h('p', { class: 'lx-call-h' }, UI.icon('chart'), h('span', { class: 'lx-call-k', text: 'Try it' }), b.title ? h('b', { rich: b.title }) : null),
       b.intro ? h('div', { class: 'lx-text', rich: b.intro }) : null,
-      ctrls, h('div', { class: 'row lx-demo-btns' }, playBtn, resetBtn), readBox, plotBox, figBox,
+      ctrls, h('div', { class: 'row lx-demo-btns' }, playBtn, resetBtn), readBox, said, plotBox, figBox,
       b.notice && b.notice.length ? h('div', { class: 'lx-dnote' }, h('p', { class: 'lx-call-k', text: 'What to notice' }), h('ul', { class: 'lx-list' }, b.notice.map(function (x) { return h('li', { rich: x }) }))) : null)
     draw()
     return box

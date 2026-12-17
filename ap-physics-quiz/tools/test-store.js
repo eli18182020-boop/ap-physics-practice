@@ -295,6 +295,17 @@ const reset = () => { Object.keys(server).forEach(k => delete server[k]); netMod
   ok(mL && mL.d === 600 && mL.r.n === 3 && mL.r.b === 2, 'three-way: a lesson finished on one device and reviewed on the other keeps both: ' + JSON.stringify(mL))
   mL = mergeDoc('state', withLearn({ '1.2': lBase }), withLearn({ '1.2': lnL }), { stale: true, base: withLearn({ '1.2': lBase }) }).learn['1.2']
   ok(mL && mL.r.n === 3, 'three-way: a review on this device only is kept')
+  // "mark as not finished" on one device survives the other device only reading a section since
+  const lDone = Object.assign({}, lBase, { d: 600 })
+  const lnU = Object.assign({}, lDone, { d: 0 }), lnR = Object.assign({}, lDone, { s: Object.assign({}, lDone.s || {}, { 5: 1 }) })
+  mL = mergeDoc('state', withLearn({ '1.2': lnU }), withLearn({ '1.2': lnR }), { stale: true, base: withLearn({ '1.2': lDone }) }).learn['1.2']
+  ok(mL && mL.d === 0 && mL.s && mL.s[5] === 1, 'three-way: marked not finished on the other device, a section read here: both kept: ' + JSON.stringify(mL))
+  mL = mergeDoc('state', withLearn({ '1.2': lnR }), withLearn({ '1.2': lnU }), { stale: true, base: withLearn({ '1.2': lDone }) }).learn['1.2']
+  ok(mL && mL.d === 0 && mL.s && mL.s[5] === 1, 'three-way: marked not finished here, a section read on the other device: both kept: ' + JSON.stringify(mL))
+  // both devices reviewed the same topic the same day: this device's record wins the tie
+  const rS = { b: 1, due: 53, last: 50, n: 1, lapse: 0, h: [[50, 100]] }, rL = { b: 0, due: 51, last: 50, n: 1, lapse: 1, h: [[50, 20]] }
+  mL = mergeDoc('state', withLearn({ '1.2': Object.assign({}, lBase, { r: rS }) }), withLearn({ '1.2': Object.assign({}, lBase, { r: rL }) }), { stale: true, base: withLearn({ '1.2': lBase }) }).learn['1.2']
+  ok(mL && mL.r && mL.r.h[0][1] === 20, 'three-way: a review on both devices with the same count and day keeps this device\'s: ' + JSON.stringify(mL && mL.r))
 
   console.log(pass + ' passed, ' + fails + ' failed')
   process.exit(fails ? 1 : 0)

@@ -228,7 +228,7 @@ later, so each card must make sense on its own, without the lesson in front of t
 
 At least 1 `derive` (and one for every derivable equation, usually 2–5), 1 `setups` block with at least 3 items in
 all (usually 2–3 blocks with 4–6 items each), 1 `demo` (usually 1–3), and 8–16 `recall` cards; still at least 3
-worked examples, 4 checks, 4 figures, 2 traps, 2 details and 1 exam block. Up to 12 sections and about 10,000 words.
+worked examples, 4 checks, 4 figures, 2 traps, 2 details and 1 exam block. Up to 12 sections and about 11,000 words: teach everything the topic needs, but cut anything said twice.
 
 ## Checking
 

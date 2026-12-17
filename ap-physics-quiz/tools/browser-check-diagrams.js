@@ -33,8 +33,14 @@ const tmp = path.join(outDir, '_page.html'); fs.writeFileSync(tmp, html)
         row.appendChild(node)
         if (node.classList.contains('fig-fallback')) { probs.push('figure ' + (i + 1) + ' did not draw (check its fields)'); return }
         const svg = node.querySelector('svg'); if (!svg) return
-        const vb = svg.viewBox.baseVal, texts = [...svg.querySelectorAll('text')].map(t => ({ t: t.textContent, b: t.getBBox(), inShape: !!t.closest('g[transform]') }))
-        const heads = [...svg.querySelectorAll('polygon.dg-h')].map(pg => pg.getBBox())
+        // boxes in the drawing's own coordinates, with any rotate/translate on the element or its groups applied
+        // (getBBox alone ignores them, so a rotated axis title looked as if it ran outside the drawing)
+        const inv = svg.getScreenCTM().inverse()
+        const box = el => { const b = el.getBBox(), m = inv.multiply(el.getScreenCTM())
+          const xs = [], ys = []; [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].forEach(([x, y]) => { xs.push(m.a * x + m.c * y + m.e); ys.push(m.b * x + m.d * y + m.f) })
+          const x0 = Math.min(...xs), y0 = Math.min(...ys); return { x: x0, y: y0, width: Math.max(...xs) - x0, height: Math.max(...ys) - y0 } }
+        const vb = svg.viewBox.baseVal, texts = [...svg.querySelectorAll('text')].map(t => ({ t: t.textContent, b: box(t), inShape: !!t.closest('g[transform]') }))
+        const heads = [...svg.querySelectorAll('polygon.dg-h')].map(box)
         const shafts = [...svg.querySelectorAll('line.dg-l')].map(l => ['x1', 'y1', 'x2', 'y2'].map(k => +l.getAttribute(k)))
         const onShaft = (a, l) => { const n = Math.max(1, Math.ceil(Math.hypot(l[2] - l[0], l[3] - l[1]) / 2)); for (let k = 0; k <= n; k++) { const x = l[0] + (l[2] - l[0]) * k / n, y = l[1] + (l[3] - l[1]) * k / n; if (x > a.x + 2 && x < a.x + a.width - 2 && y > a.y + 2 && y < a.y + a.height - 2) return true } return false }
         const over = (a, c, m) => a.x + m < c.x + c.width && c.x + m < a.x + a.width && a.y + m < c.y + c.height && c.y + m < a.y + a.height

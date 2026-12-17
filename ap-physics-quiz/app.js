@@ -65,15 +65,29 @@
     if (!stale) Object.keys(b.prefs).forEach(function (k) { a.prefs[k] = b.prefs[k] }) // settings changed elsewhere since win
     return a
   }
-  /** One topic's lesson and review record from two devices: opened first, finished if either finished, every quick
-      check and section seen on either, and the review record with more reviews in it (the later one on a tie). */
-  function mergeLearn(x, y) {
+  /** One topic's lesson and review record from two devices: opened first, every quick check and section seen on
+      either, finished if either finished, and the review record with more reviews in it (the later one on a tie).
+      With base z (the version both devices last agreed on; x is the stored copy, y this device's), a change made on
+      only one device wins: "mark as not finished" on one device is kept even if the other only read a section, and
+      so is the review record of the only device that reviewed. Where both changed it, this device's (y) wins a tie. */
+  function mergeLearn(x, y, z) {
     if (!isObj(x)) return y
     if (!isObj(y)) return x
-    var o = { o: Math.min(x.o || y.o || 0, y.o || x.o || 0), d: Math.max(x.d || 0, y.d || 0), c: Object.assign({}, y.c || {}, x.c || {}) }
+    var b = isObj(z) ? z : null
+    var dx = x.d || 0, dy = y.d || 0, d = Math.max(dx, dy)
+    if (b) { var dz = b.d || 0; d = dx === dz ? dy : dy === dz ? dx : Math.max(dx, dy) }
+    var o = { o: Math.min(x.o || y.o || 0, y.o || x.o || 0), d: d, c: Object.assign({}, y.c || {}, x.c || {}) }
     var sn = Object.assign({}, y.s || {}, x.s || {})
     if (Object.keys(sn).length) o.s = sn
-    var r = !isObj(x.r) ? y.r : !isObj(y.r) ? x.r : ((x.r.n || 0) > (y.r.n || 0) || ((x.r.n || 0) === (y.r.n || 0) && (x.r.last || 0) >= (y.r.last || 0))) ? x.r : y.r
+    var r
+    if (!isObj(x.r)) r = y.r
+    else if (!isObj(y.r)) r = x.r
+    else if (b && same(x.r, b.r)) r = y.r
+    else if (b && same(y.r, b.r)) r = x.r
+    else {
+      var nx = x.r.n || 0, ny = y.r.n || 0, lx = x.r.last || 0, ly = y.r.last || 0
+      r = nx !== ny ? (nx > ny ? x.r : y.r) : lx !== ly ? (lx > ly ? x.r : y.r) : b ? y.r : x.r
+    }
     if (r) o.r = r
     return o
   }
@@ -131,7 +145,7 @@
     // a topic's lesson record changed on both devices: combine the two (checks, sections, reviews)
     out.learn = Object.assign({}, out.learn)
     Object.keys(s.learn).forEach(function (k) {
-      if (l.learn[k] && !same(s.learn[k], b.learn[k]) && !same(l.learn[k], b.learn[k])) out.learn[k] = mergeLearn(s.learn[k], l.learn[k])
+      if (l.learn[k] && !same(s.learn[k], b.learn[k]) && !same(l.learn[k], b.learn[k])) out.learn[k] = mergeLearn(s.learn[k], l.learn[k], b.learn[k])
     })
     out.ad = merge3(s.ad, l.ad, b.ad, 0) // adaptive practice moves as a whole
     out.seq = Math.max(s.seq || 1, l.seq || 1)
@@ -891,7 +905,10 @@
     root = document.getElementById('view')
     loadingView('Loading the question bank…')
     storeOpen = storeOpen || Store.open(['state', 'session'], { merge: mergeDoc })
-    Promise.all([Promise.all(['topics', 'mcq', 'sets', 'frq', 'notes'].map(getJson)), storeOpen]).then(function (r) {
+    // the lesson list loads with the bank: the review and progress pages, the home page's review banner and the
+    // "Lesson" links all need to know which lessons exist (a failed load leaves the Learn tab to try again)
+    var lessons = App.loadLessonIndex ? App.loadLessonIndex().catch(function () { return null }) : null
+    Promise.all([Promise.all(['topics', 'mcq', 'sets', 'frq', 'notes'].map(getJson)), storeOpen, lessons]).then(function (r) {
       var d = r[0]
       Engine.init({ topics: d[0], mcq: d[1], sets: d[2], frq: d[3], notes: d[4] })
       S.B = Engine.bank()

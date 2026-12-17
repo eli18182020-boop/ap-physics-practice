@@ -64,6 +64,7 @@ node tools/browser-test-formulas.js  # Formula sheet: filters, search, quiz your
 node tools/browser-test-forms.js     # written answers on forms (tick boxes, agree or disagree, ranking table or one of the Or boxes) and graph paper: saved as text, back after a reload, fit a phone
 node tools/browser-test-learn.js     # Learn tab: course map, a lesson, steps, checks, finished mark after a reload, links, phone width
 node tools/browser-test-learn-v2.js  # derivations, setups, a demonstration, Test yourself, the recap, My progress, a review session, phone width
+node tools/browser-test-review-fixes.js  # review sessions and progress after a fresh load, review days in local time, keyboard focus, sliders without a step, live readouts
 node tools/test-expr.js              # the demonstrations' formula reader
 node tools/browser-lesson-pictures.js 1.2 OUTDIR [--dark]   # pictures of a lesson's derivations, setups, demonstrations (start, lowest, highest) and recap, for checking a lesson by eye
 node tools/browser-test-diagrams.js  # every explanation diagram draws (light and dark, phone width), generated questions draw theirs again after a reload

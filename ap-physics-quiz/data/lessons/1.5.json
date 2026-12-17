@@ -1,0 +1,4341 @@
+{
+ "topic": "1.5",
+ "unit": 1,
+ "title": "Vectors and Motion in Two Dimensions",
+ "minutes": 70,
+ "v": 2,
+ "intro": "<p>Toss your keys to a friend, kick a soccer ball, or roll a marble off a table. Once the object leaves your hand, foot or the table edge, it follows a curved path, and nothing but gravity steers it. Objects moving like this are <b>projectiles</b>.</p><p>The key idea: a projectile does two motions at once. Sideways it coasts at constant velocity; up and down it is in free fall, like a ball dropped or thrown straight up (topic 1.2). The two share only the clock. With that and the components of topic 1.1 you will find how long a projectile flies, how high and far it goes, its velocity at any instant, and why 30° and 60° launches land together.</p>",
+ "goals": [
+  "Explain why a projectile’s horizontal and vertical motions are independent and share only the time.",
+  "Split a launch velocity into <i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> cos <i>θ</i> and <i>v</i><sub>y0</sub> = <i>v</i><sub>0</sub> sin <i>θ</i>, and apply <i>a</i><sub>x</sub> = 0 and <i>a</i><sub>y</sub> = −<i>g</i>.",
+  "Solve horizontal launches: fall time, landing distance, and launch speed from measurements.",
+  "Find the time to the top, maximum height, time of flight and range, on level ground and from a height.",
+  "Find the velocity at any instant (components, speed, direction), including at the top.",
+  "Predict how launch angle and speed change the time, height and range, including why complementary angles share a range.",
+  "Sketch and read <i>x</i>–<i>t</i>, <i>y</i>–<i>t</i>, <i>v</i><sub>x</sub>–<i>t</i> and <i>v</i><sub>y</sub>–<i>t</i> graphs, and describe qualitatively what air resistance changes.",
+  "Analyze a projectile experiment with a linearized graph, and write full-credit derivations and justifications."
+ ],
+ "before": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "sections": [
+  {
+   "title": "Two motions at once",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>Two identical balls start at the same height above the floor. At the same instant one is launched sideways and the other is simply let go. Which reaches the floor first? Most people guess the dropped ball, because its path is shorter. Look at the flash picture (one flash every 0.10 s).</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Motion diagram, flashes every 0.10 s. Left: a ball dropped from rest, six dots straight down with growing gaps. Right: a ball launched sideways at 3.0 m/s from the same height, six dots on a curve, 0.30 m apart sideways. Dashed horizontal lines join the two balls at each flash: they are always at the same height and reach the floor together.",
+       "caption": "At every flash the two balls are at the same height (dashed lines). The launched ball also moves 0.30 m sideways per flash, in equal steps.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 400,
+         "y": 281
+        },
+        {
+         "k": "line",
+         "from": [
+          28,
+          39.8
+         ],
+         "to": [
+          382,
+          39.8
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          28,
+          69.2
+         ],
+         "to": [
+          382,
+          69.2
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          28,
+          118.2
+         ],
+         "to": [
+          382,
+          118.2
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          28,
+          186.8
+         ],
+         "to": [
+          382,
+          186.8
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          28,
+          275.0
+         ],
+         "to": [
+          382,
+          275.0
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           40,
+           30.0
+          ],
+          [
+           40,
+           39.8
+          ],
+          [
+           40,
+           69.2
+          ],
+          [
+           40,
+           118.2
+          ],
+          [
+           40,
+           186.8
+          ],
+          [
+           40,
+           275.0
+          ]
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           70,
+           30.0
+          ],
+          [
+           130,
+           39.8
+          ],
+          [
+           190,
+           69.2
+          ],
+          [
+           250,
+           118.2
+          ],
+          [
+           310,
+           186.8
+          ],
+          [
+           370,
+           275.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 40,
+         "y": 14,
+         "text": "dropped",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 76,
+         "y": 14,
+         "text": "launched sideways at 3.0 m/s",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>At every flash the two balls are at the <em>same height</em>, fallen ½<i>gt</i><sup>2</sup> (0.049 m, 0.196 m, 0.441 m after 0.10, 0.20, 0.30 s), and they land together. The launched ball’s sideways steps are all equal, 0.30 m per flash: horizontally it moves at constant velocity, as if gravity were not there.</p><p>Why? Off the table, only gravity acts (air resistance is ignored unless stated), and it pulls straight down. That changes the vertical velocity but has no sideways part, so nothing changes the horizontal velocity: perpendicular components (topic 1.1) do not affect each other.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "fbd",
+       "body": "ball",
+       "name": "ball",
+       "axes": [
+        "+<i>x</i>",
+        "+<i>y</i>"
+       ],
+       "alt": "Free-body diagram of a ball in flight: a single force, gravity, pointing straight down. The acceleration points down too.",
+       "caption": "A ball in flight, anywhere on its path: one force, gravity, so <i>a</i> = <i>g</i> straight down. Nothing pushes it forward.",
+       "accel": {
+        "dir": 270,
+        "label": "<i>a</i> = <i>g</i>"
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>g</sub>",
+         "dir": 270,
+         "size": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "The big idea: two independent motions that share one clock",
+     "html": "<p>A <b>projectile</b> moves under gravity alone after it is launched. Its motion is two separate straight-line motions:</p><ul><li><b>Horizontally:</b> constant velocity, <i>a</i><sub>x</sub> = 0.</li><li><b>Vertically:</b> free fall, <i>a</i><sub>y</sub> = −<i>g</i> with up positive (<i>g</i> = 9.8 m/s<sup>2</sup>).</li></ul><p>They share only the time <i>t</i>. Solve each direction on its own and pass the time between them. The path, the <b>trajectory</b>, is a parabola.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Two identical marbles roll off the same level table, one at 2.0 m/s and one at 4.0 m/s. Air resistance is negligible. Which is correct?</p>",
+     "choices": [
+      "The 2.0 m/s marble lands first; the 4.0 m/s marble lands twice as far out.",
+      "They land at the same time; the 4.0 m/s marble lands twice as far out.",
+      "They land at the same time and at the same distance from the table.",
+      "The 4.0 m/s marble lands first; it lands four times as far out."
+     ],
+     "answer": 1,
+     "explain": "<p>Same height, both horizontal: identical vertical motions, so they land together; the faster one covers twice the distance.</p><ul><li>“The slower one lands first” lets horizontal speed affect the fall.</li><li>“Same distance” forgets each keeps its own horizontal speed.</li><li>“Four times as far” needs twice the speed <em>and</em> twice the time.</li></ul>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: a forward push, or forward motion that “runs out”",
+     "html": "<p>Nothing pushes a projectile forward, and its horizontal velocity does not run out (the cartoon run off a cliff, straight out and then straight down). With no sideways push, <i>v</i><sub>x</sub> simply stays the same. Gravity acts from the first instant, so the path bends down at once, gently at first.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Words, and when the rules apply",
+     "html": "<p>Projectiles: a thrown or kicked ball, a long jumper in the air, a crate dropped from a plane. Start the clock (<i>t</i> = 0) at the <b>launch</b>, the instant it leaves the hand, foot or table. While being thrown or after it hits something, it is not a projectile.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Splitting the launch velocity into components",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>A soccer ball leaves a foot at 20.0 m/s, 30.0° above the ground. Part of that velocity carries it forward and part lifts it. Since each direction is solved separately, the first move in every angled problem is to split the launch velocity into components, as in topic 1.1.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> cos <i>θ</i> and <i>v</i><sub>y0</sub> = <i>v</i><sub>0</sub> sin <i>θ</i> come from",
+     "start": "<p>Start from the launch velocity: an arrow of length <i>v</i><sub>0</sub> (the launch speed) at the angle <i>θ</i> above the horizontal.</p>",
+     "steps": [
+      {
+       "text": "<p>Draw its components tip to tail. They reach the same point as <i>v</i><sub>0</sub>, so <i>v</i><sub>0</sub> is the hypotenuse of a right triangle.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "The launch velocity as a green arrow at angle theta above the horizontal. Its horizontal component runs along the bottom and its vertical component rises from the end of that, making a right triangle with the launch velocity as the hypotenuse.",
+         "caption": "The launch velocity is the hypotenuse; <i>v</i><sub>x0</sub> is the side next to <i>θ</i>, <i>v</i><sub>y0</sub> the side opposite.",
+         "items": [
+          {
+           "k": "line",
+           "from": [
+            30,
+            130
+           ],
+           "to": [
+            168.6,
+            130
+           ],
+           "dash": true,
+           "arrow": true
+          },
+          {
+           "k": "line",
+           "from": [
+            168.6,
+            130
+           ],
+           "to": [
+            168.6,
+            50.0
+           ],
+           "dash": true,
+           "arrow": true
+          },
+          {
+           "k": "arrow",
+           "from": [
+            30,
+            130
+           ],
+           "to": [
+            168.6,
+            50.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "angle",
+           "x": 30,
+           "y": 130,
+           "r": 34,
+           "from": 0,
+           "to": 30,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "text",
+           "x": 84,
+           "y": 68,
+           "text": "<i>v</i><sub>0</sub>",
+           "size": 13
+          },
+          {
+           "k": "text",
+           "x": 99.3,
+           "y": 146,
+           "text": "<i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> cos <i>θ</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 176.6,
+           "y": 92,
+           "text": "<i>v</i><sub>y0</sub> = <i>v</i><sub>0</sub> sin <i>θ</i>",
+           "anchor": "start",
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>The horizontal component is the side next to <i>θ</i>. The sheet’s cos <i>θ</i> = <i>b</i>/<i>c</i> is adjacent over hypotenuse:</p>",
+       "eq": "cos <i>θ</i> = <i>v</i><sub>x0</sub>/<i>v</i><sub>0</sub>"
+      },
+      {
+       "text": "<p>The vertical component is the side opposite <i>θ</i>; sin <i>θ</i> = <i>a</i>/<i>c</i>:</p>",
+       "eq": "sin <i>θ</i> = <i>v</i><sub>y0</sub>/<i>v</i><sub>0</sub>"
+      },
+      {
+       "text": "<p>Multiply each by <i>v</i><sub>0</sub>:</p>",
+       "eq": "<i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> cos <i>θ</i>,  <i>v</i><sub>y0</sub> = <i>v</i><sub>0</sub> sin <i>θ</i>"
+      },
+      {
+       "text": "<p>Backward (components known), use <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup> and tan <i>θ</i> = <i>a</i>/<i>b</i>:</p>",
+       "eq": "<i>v</i><sub>0</sub> = √(<i>v</i><sub>x0</sub><sup>2</sup> + <i>v</i><sub>y0</sub><sup>2</sup>),  tan <i>θ</i> = <i>v</i><sub>y0</sub>/<i>v</i><sub>x0</sub>"
+      }
+     ],
+     "result": "<i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> cos <i>θ</i>,  <i>v</i><sub>y0</sub> = <i>v</i><sub>0</sub> sin <i>θ</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i><sub>0</sub>",
+       "means": "launch speed (always positive)",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "launch angle above the horizontal",
+       "unit": "°"
+      },
+      {
+       "sym": "<i>v</i><sub>x0</sub>",
+       "means": "horizontal launch component (+ in the direction of travel)",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>y0</sub>",
+       "means": "vertical launch component (+ for an upward launch)",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>Whenever <i>θ</i> is measured from the horizontal. From the vertical, the vertical side is the adjacent one and gets the cosine. A launch below the horizontal has a negative <i>v</i><sub>y0</sub>; a horizontal launch has <i>v</i><sub>y0</sub> = 0. Any vector splits the same way (a displacement, an acceleration): <i>A</i><sub>x</sub> = <i>A</i> cos <i>θ</i>, <i>A</i><sub>y</sub> = <i>A</i> sin <i>θ</i>, with <i>θ</i> from the +<i>x</i> axis. Built from the sheet’s right-triangle rules, not printed on it.</p>",
+     "sense": "<p>Units: sin and cos are pure numbers, so the components are in m/s, each smaller than <i>v</i><sub>0</sub>. At 0° all horizontal, at 90° all vertical. The soccer ball: 17.3 m/s and 10.0 m/s.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Notation: what the equation sheet calls each symbol",
+     "html": "<p>The sheet writes <i>v</i><sub>x0</sub> (“v x naught”): <i>x</i> for the direction, 0 for <i>t</i> = 0. The app’s review card and some books write <i>v</i><sub>0x</sub>; same thing. The sheet gives <i>g</i> = 9.8 m/s<sup>2</sup> as a positive size; the minus sign for “down” is yours. Use 10 m/s<sup>2</sup> only when told. The sheet has the right-triangle rules and the kinematics equations, nothing written for projectiles: this lesson is built from those.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “cosine always goes with <i>x</i>”",
+     "html": "<p>Cosine goes with the side <em>next to</em> the angle. “40° from the vertical” flips the usual pairing. Quick check: a steep launch must have the larger vertical component (at 70°, <i>v</i><sub>y0</sub> = 0.94<i>v</i><sub>0</sub> and <i>v</i><sub>x0</sub> = 0.34<i>v</i><sub>0</sub>).</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A ball is kicked at 25.0 m/s at 40.0° <em>from the vertical</em>. What is the vertical component of its launch velocity?</p>",
+     "choices": [
+      "16.1 m/s",
+      "19.2 m/s",
+      "21.0 m/s",
+      "25.0 m/s"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Correct: 19.2 m/s.</b> From the vertical, the vertical side is next to the angle: (25.0 m/s) cos 40.0° = 19.2 m/s; the horizontal part is (25.0 m/s) sin 40.0° = 16.1 m/s.</p><ul><li>16.1 m/s uses sine out of habit; that is the horizontal part here.</li><li>21.0 m/s is (25.0 m/s) tan 40.0°, a ratio of legs, not a component.</li><li>25.0 m/s is the whole speed; a component is smaller.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "The projectile equations",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>You already have the tools: the constant-acceleration equations of topic 1.2, which hold along any one line with constant acceleration. A projectile has two such lines, so it gets a set of equations for each. Any motion in a plane with constant acceleration works this way, one axis at a time; a projectile is the special case <i>a</i><sub>x</sub> = 0, <i>a</i><sub>y</sub> = −<i>g</i>.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where the projectile equations come from",
+     "start": "<p>Start from the sheet’s three constant-acceleration equations (topic 1.2), used once per direction. Take +<i>x</i> in the direction of travel and +<i>y</i> up.</p>",
+     "steps": [
+      {
+       "text": "<p>Horizontally nothing changes the velocity: put <i>a</i><sub>x</sub> = 0 in <i>v</i><sub>x</sub> = <i>v</i><sub>x0</sub> + <i>a</i><sub>x</sub><i>t</i>:</p>",
+       "eq": "<i>v</i><sub>x</sub> = <i>v</i><sub>x0</sub>  (at every instant)"
+      },
+      {
+       "text": "<p>With <i>a</i><sub>x</sub> = 0 the <i>t</i><sup>2</sup> term vanishes: distance = rate × time.</p>",
+       "eq": "<i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>x0</sub><i>t</i>"
+      },
+      {
+       "text": "<p>Vertically, <i>a</i><sub>y</sub> = −<i>g</i> (up positive). Write the velocity equation for <i>y</i>:</p>",
+       "eq": "<i>v</i><sub>y</sub> = <i>v</i><sub>y0</sub> − <i>gt</i>"
+      },
+      {
+       "text": "<p>The position equation for <i>y</i> (also the area under the <i>v</i><sub>y</sub>–<i>t</i> line, topic 1.3: rectangle <i>v</i><sub>y0</sub><i>t</i> minus triangle ½<i>gt</i><sup>2</sup>):</p>",
+       "eq": "<i>y</i> = <i>y</i><sub>0</sub> + <i>v</i><sub>y0</sub><i>t</i> − ½<i>gt</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>And the one without time:</p>",
+       "eq": "<i>v</i><sub>y</sub><sup>2</sup> = <i>v</i><sub>y0</sub><sup>2</sup> − 2<i>g</i>(<i>y</i> − <i>y</i><sub>0</sub>)"
+      },
+      {
+       "text": "<p>The same <i>t</i> appears in both directions: one ball, one instant. Find <i>t</i> from one direction; use it in the other.</p>"
+      },
+      {
+       "text": "<p>Why the path is a parabola: launch from the origin, so <i>t</i> = <i>x</i>/<i>v</i><sub>x0</sub>. Put that time into the <i>y</i> equation. Height depends on <i>x</i> and <i>x</i><sup>2</sup> with a negative <i>x</i><sup>2</sup> term: a downward-opening parabola.</p>",
+       "eq": "<i>y</i> = (<i>v</i><sub>y0</sub>/<i>v</i><sub>x0</sub>)<i>x</i> − [<i>g</i>/(2<i>v</i><sub>x0</sub><sup>2</sup>)]<i>x</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>v</i><sub>x</sub> = <i>v</i><sub>x0</sub>;  <i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>x0</sub><i>t</i>;  <i>v</i><sub>y</sub> = <i>v</i><sub>y0</sub> − <i>gt</i>;  <i>y</i> = <i>y</i><sub>0</sub> + <i>v</i><sub>y0</sub><i>t</i> − ½<i>gt</i><sup>2</sup>;  <i>v</i><sub>y</sub><sup>2</sup> = <i>v</i><sub>y0</sub><sup>2</sup> − 2<i>g</i>(<i>y</i> − <i>y</i><sub>0</sub>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>x</i>, <i>x</i><sub>0</sub>",
+       "means": "horizontal position at time <i>t</i> and at launch",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>y</i>, <i>y</i><sub>0</sub>",
+       "means": "vertical position (up positive) at time <i>t</i> and at launch",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>v</i><sub>x0</sub>, <i>v</i><sub>y0</sub>",
+       "means": "launch velocity components (<i>v</i><sub>x</sub> keeps the value <i>v</i><sub>x0</sub>)",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>y</sub>",
+       "means": "vertical velocity at time <i>t</i> (negative on the way down)",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "free-fall acceleration, 9.8 m/s<sup>2</sup> (positive)",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>t</i>",
+       "means": "time since launch, shared by both directions",
+       "unit": "s"
+      }
+     ],
+     "when": "<p>In flight, air resistance negligible: from launch until it lands or hits something; not for things the air holds up (a feather, a paper airplane). They are the sheet’s kinematics with <i>a</i><sub>x</sub> = 0 and <i>a</i><sub>y</sub> = −<i>g</i>, so on the exam start from the sheet’s forms. The <i>v</i><sub>y</sub><sup>2</sup> equation gives only the size of <i>v</i><sub>y</sub>; choose its sign.</p>",
+     "sense": "<p>Units: every term of a position equation is in meters. With <i>v</i><sub>x0</sub> = 0 they describe a throw straight up (topic 1.2); with <i>g</i> = 0 the <i>x</i><sup>2</sup> term vanishes and the path would be a straight line.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Signs: choosing which way is positive",
+     "html": "<p><b>Up positive</b> is usual: <i>a</i><sub>y</sub> = −9.8 m/s<sup>2</sup>, <i>v</i><sub>y0</sub> &gt; 0 for an upward launch, <i>v</i><sub>y</sub> &lt; 0 on the way down, and a landing point below the launch has negative <i>y</i>. <b>Down positive</b> is handy for horizontal launches: <i>a</i><sub>y</sub> = +<i>g</i> and the fall distance is positive. Either works if you state it and keep it.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: mixing the two directions in one equation",
+     "html": "<p><i>R</i> = <i>v</i><sub>0</sub><i>t</i> + ½<i>gt</i><sup>2</sup>, or the whole launch speed in a vertical equation, mixes the motions. Each equation holds only horizontal or only vertical quantities, plus <i>t</i>. Label every number before substituting: “<i>v</i><sub>x0</sub> = 14.7 m/s”, “<i>a</i><sub>y</sub> = −9.8 m/s<sup>2</sup>”, “Δ<i>y</i> = −0.900 m”.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Launched horizontally",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>The simplest projectile leaves horizontally: a marble off a table, water from a level hose, a crate released from a plane in level flight. Then <i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> and <i>v</i><sub>y0</sub> = 0, so vertically it starts exactly like a dropped object. How long does it fall, and how far out does it land?</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A ball leaves the edge of a table of height h moving horizontally at speed v0. Its path curves down to the floor a horizontal distance D from the table. An orange arrow shows the acceleration g pointing straight down.",
+       "caption": "Horizontal launch: <i>v</i><sub>y0</sub> = 0, so vertically it starts like a dropped ball, while it keeps moving sideways at <i>v</i><sub>0</sub>.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": -10,
+         "x2": 270,
+         "y": 160
+        },
+        {
+         "k": "table",
+         "x": 10,
+         "y": 60,
+         "w": 90,
+         "h": 100
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           94.0,
+           52.0
+          ],
+          [
+           105.3,
+           52.7
+          ],
+          [
+           116.7,
+           54.8
+          ],
+          [
+           128.0,
+           58.2
+          ],
+          [
+           139.3,
+           63.1
+          ],
+          [
+           150.7,
+           69.4
+          ],
+          [
+           162.0,
+           77.0
+          ],
+          [
+           173.3,
+           86.0
+          ],
+          [
+           184.7,
+           96.4
+          ],
+          [
+           196.0,
+           108.2
+          ],
+          [
+           207.3,
+           121.4
+          ],
+          [
+           218.7,
+           136.0
+          ],
+          [
+           230.0,
+           152.0
+          ]
+         ],
+         "smooth": true,
+         "dash": true
+        },
+        {
+         "k": "ball",
+         "id": "b",
+         "x": 94,
+         "y": 52,
+         "r": 8
+        },
+        {
+         "k": "ball",
+         "x": 230,
+         "y": 152,
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          104,
+          52
+         ],
+         "dir": 0,
+         "len": 44,
+         "kind": "vel",
+         "label": "<i>v</i><sub>0</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          200,
+          70
+         ],
+         "dir": 270,
+         "len": 40,
+         "kind": "acc",
+         "label": "<i>g</i>"
+        },
+        {
+         "k": "measure",
+         "from": [
+          -4,
+          60
+         ],
+         "to": [
+          -4,
+          160
+         ],
+         "label": "<i>h</i>"
+        },
+        {
+         "k": "measure",
+         "from": [
+          100,
+          182
+         ],
+         "to": [
+          230,
+          182
+         ],
+         "label": "<i>D</i>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>t</i> = √(2<i>h</i>/<i>g</i>) and <i>D</i> = <i>v</i><sub>0</sub>√(2<i>h</i>/<i>g</i>) come from",
+     "start": "<p>Start from <i>y</i> = <i>y</i><sub>0</sub> + <i>v</i><sub>y0</sub><i>t</i> − ½<i>gt</i><sup>2</sup>, up positive, origin at the launch point, which is a height <i>h</i> above the floor.</p>",
+     "steps": [
+      {
+       "text": "<p>Horizontal launch: <i>v</i><sub>y0</sub> = 0. It lands on the floor at <i>y</i> = −<i>h</i>:</p>",
+       "eq": "−<i>h</i> = 0 + 0 − ½<i>gt</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Multiply both sides by −2/<i>g</i> and take the positive root:</p>",
+       "eq": "<i>t</i> = √(2<i>h</i>/<i>g</i>)"
+      },
+      {
+       "text": "<p>Horizontally it keeps <i>v</i><sub>0</sub> the whole time, so the landing distance is rate × time:</p>",
+       "eq": "<i>D</i> = <i>v</i><sub>0</sub><i>t</i> = <i>v</i><sub>0</sub>√(2<i>h</i>/<i>g</i>)"
+      },
+      {
+       "text": "<p>The vertical velocity at landing, from <i>v</i><sub>y</sub> = −<i>gt</i>, is the same as for a ball dropped from <i>h</i>:</p>",
+       "eq": "<i>v</i><sub>y</sub> = −√(2<i>gh</i>)"
+      }
+     ],
+     "result": "<i>t</i> = √(2<i>h</i>/<i>g</i>),  <i>D</i> = <i>v</i><sub>0</sub>√(2<i>h</i>/<i>g</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>t</i>",
+       "means": "time in the air",
+       "unit": "s"
+      },
+      {
+       "sym": "<i>h</i>",
+       "means": "height of the launch point above the landing point",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>v</i><sub>0</sub>",
+       "means": "horizontal launch speed",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>D</i>",
+       "means": "horizontal distance from launch point to landing point",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Only for an exactly horizontal launch (<i>v</i><sub>y0</sub> = 0) landing <i>h</i> below, air resistance negligible; angled launches need the full <i>y</i> equation. Not on the sheet: derive it as above.</p>",
+     "sense": "<p>Units: √(m/(m/s<sup>2</sup>)) = s. No <i>v</i><sub>0</sub> in the time. <i>t</i> ∝ √<i>h</i> (4 times the height, twice the time); <i>D</i> ∝ <i>v</i><sub>0</sub>. Typical: 0.45 s from 1.0 m, 1.0 s from 4.9 m, 2.0 s from 19.6 m.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Calculation: a marble rolls off a table",
+     "problem": "<p>A marble rolls off a level table 0.900 m high at 2.40 m/s. Use <i>g</i> = 9.8 m/s<sup>2</sup>; air resistance is negligible. (a) How long is it in the air? (b) How far from the base of the table does it land?</p>",
+     "steps": [
+      "<p>Origin at the table edge, up positive. Known: <i>v</i><sub>x0</sub> = 2.40 m/s, <i>v</i><sub>y0</sub> = 0, <i>a</i><sub>y</sub> = −9.8 m/s<sup>2</sup>, Δ<i>y</i> = −0.900 m.</p>",
+      "<p>Vertical first, because the fall sets the time: −0.900 m = −½(9.8 m/s<sup>2</sup>)<i>t</i><sup>2</sup>, so <i>t</i><sup>2</sup> = 0.1837 s<sup>2</sup> and <i>t</i> = 0.429 s.</p>",
+      "<p>Horizontal: Δ<i>x</i> = (2.40 m/s)(0.4286 s) = 1.03 m (carry the unrounded time).</p>",
+      "<p>Sense check: a 1 m drop takes about 0.45 s, and about 2.4 m/s for about 0.43 s is about 1 m.</p>"
+     ],
+     "answer": "<p>(a) 0.429 s; (b) 1.03 m from the base of the table.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up horizontal launches",
+     "intro": "<p>Decide which direction gives the time, then use it in the other. Up positive, <i>g</i> = 9.8 m/s<sup>2</sup>. Try each before opening it.</p>",
+     "items": [
+      {
+       "title": "Time from the height",
+       "situation": "<p>A stone is kicked horizontally off a 45.0 m cliff at 8.00 m/s. How long until it lands, and how far out?</p>",
+       "setup": [
+        "−45.0 m = −½(9.8 m/s<sup>2</sup>)<i>t</i><sup>2</sup>",
+        "<i>t</i> = √(2 × 45.0 m / 9.8 m/s<sup>2</sup>) = 3.03 s",
+        "Δ<i>x</i> = (8.00 m/s)(3.03 s) = 24.2 m",
+        "displacement from the launch point = √((24.2 m)<sup>2</sup> + (45.0 m)<sup>2</sup>) = 51.1 m"
+       ],
+       "note": "<p>The height gives the time; the 8.00 m/s plays no part in it. The straight-line displacement adds the two perpendicular parts (topic 1.1); it is not the length of the curved path.</p>"
+      },
+      {
+       "title": "Launch speed from where it lands",
+       "situation": "<p>A ball rolls off a 0.800 m bench and lands 1.20 m from its base. How fast was it rolling?</p>",
+       "setup": [
+        "<i>t</i> = √(2 × 0.800 m / 9.8 m/s<sup>2</sup>) = 0.404 s",
+        "<i>v</i><sub>0</sub> = Δ<i>x</i>/<i>t</i> = 1.20 m / 0.404 s = 2.97 m/s"
+       ],
+       "note": "<p>Vertical gives the time; horizontal turns distance into speed (the lab’s meter-stick method).</p>"
+      },
+      {
+       "title": "Does it clear the net?",
+       "situation": "<p>A tennis ball is served horizontally at 25.0 m/s from 2.40 m above the court. The net is 12.0 m away and 0.900 m high. Does it clear?</p>",
+       "setup": [
+        "<i>t</i> = 12.0 m / 25.0 m/s = 0.480 s",
+        "drop = ½(9.8 m/s<sup>2</sup>)(0.480 s)<sup>2</sup> = 1.13 m",
+        "height at the net = 2.40 m − 1.13 m = 1.27 m: clears by 0.37 m"
+       ],
+       "note": "<p>Here the horizontal motion gives the time and the vertical motion uses it.</p>"
+      },
+      {
+       "title": "Released from a plane",
+       "situation": "<p>A plane flying level at 216 km/h, 245 m above flat ground, releases a crate. Where does it land, and where is the plane then?</p>",
+       "setup": [
+        "<i>v</i><sub>x0</sub> = 216 km/h ÷ 3.6 = 60.0 m/s (the plane’s velocity), <i>v</i><sub>y0</sub> = 0",
+        "<i>t</i> = √(2 × 245 m / 9.8 m/s<sup>2</sup>) = 7.07 s",
+        "Δ<i>x</i> = (60.0 m/s)(7.07 s) = 424 m past the release point"
+       ],
+       "note": "<p>Convert first: 1 m/s = 3.6 km/h. The crate starts with the plane’s velocity (topic 1.4) and keeps its <i>v</i><sub>x</sub>, so the plane is directly above the crate when it lands.</p>"
+      },
+      {
+       "title": "Symbolic: change the height and the speed",
+       "situation": "<p>Launched horizontally at speed <i>v</i> from height <i>h</i>, a ball lands a distance <i>D</i> away after time <i>t</i>. Where does it land if launched at 2<i>v</i> from 4<i>h</i>?</p>",
+       "setup": [
+        "<i>t</i>′ = √(2(4<i>h</i>)/<i>g</i>) = 2<i>t</i>",
+        "<i>D</i>′ = (2<i>v</i>)(2<i>t</i>) = 4<i>D</i>"
+       ],
+       "note": "<p>Four times the height doubles the time (square root); twice the speed doubles the distance again.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A marble rolls off a table and lands 0.60 m from its base. An identical marble rolls at the same speed off a table 4 times as high. How far out does it land?</p>",
+     "choices": [
+      "0.60 m",
+      "1.2 m",
+      "2.4 m",
+      "0.30 m"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Correct: 1.2 m.</b> The fall time √(2<i>h</i>/<i>g</i>) grows by √4 = 2; at the same speed, twice the time is twice the distance.</p><ul><li>0.60 m ignores the height, which sets the time.</li><li>2.4 m scales with the height itself, forgetting the square root.</li><li>0.30 m has a higher table giving a shorter fall.</li></ul>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “the faster ball stays up longer”",
+     "html": "<p>A faster sideways launch does not “float”: the fall time depends only on the height and <i>g</i>. A bullet fired horizontally and one dropped from the same height hit level ground together (air resistance aside).</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Launched sideways or dropped: what sets the time and the distance",
+     "intro": "<p>Two balls leave the same height at the same instant: one launched sideways at <i>v</i><sub>0</sub>, one simply dropped. Each dot is 0.25 s after the one before. Move the sliders, or press Play to raise the launch speed.</p>",
+     "params": [
+      {
+       "id": "h",
+       "label": "Launch height",
+       "sym": "<i>h</i>",
+       "min": 0.5,
+       "max": 20,
+       "step": 0.5,
+       "value": 5,
+       "unit": "m"
+      },
+      {
+       "id": "v0",
+       "label": "Sideways launch speed",
+       "sym": "<i>v</i><sub>0</sub>",
+       "min": 0,
+       "max": 20,
+       "step": 0.5,
+       "value": 8,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "tf",
+       "label": "Time to land (both balls)",
+       "sym": "<i>t</i>",
+       "expr": "sqrt(2*h/9.8)",
+       "unit": "s",
+       "digits": 2
+      },
+      {
+       "id": "D",
+       "label": "Launched ball lands this far out",
+       "sym": "<i>D</i>",
+       "expr": "v0*tf",
+       "unit": "m",
+       "digits": 1
+      },
+      {
+       "id": "vyl",
+       "label": "Vertical speed at landing (both)",
+       "expr": "9.8*tf",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "vl",
+       "label": "Launched ball’s speed at landing",
+       "expr": "hypot(v0, vyl)",
+       "unit": "m/s",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Paths of a ball launched sideways at {v0|1} m/s and a ball dropped, both from {h|1} m; both land after {tf|2} s, the launched one {D|1} m out.",
+       "xLabel": "Horizontal distance (m)",
+       "yLabel": "Height (m)",
+       "x": {
+        "min": "=-1*tf",
+        "max": "=22*tf"
+       },
+       "y": {
+        "min": 0,
+        "max": "=1.1*h"
+       },
+       "curves": [
+        {
+         "name": "launched",
+         "var": "s",
+         "from": "0",
+         "to": "tf",
+         "x": "v0*s",
+         "y": "h - 4.9*s^2"
+        },
+        {
+         "name": "dropped",
+         "var": "s",
+         "from": "0",
+         "to": "tf",
+         "x": "0",
+         "y": "h - 4.9*s^2",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "v0*0.25",
+         "y": "h - 4.9*0.0625"
+        },
+        {
+         "x": "v0*0.5",
+         "y": "h - 4.9*0.25"
+        },
+        {
+         "x": "v0*0.75",
+         "y": "h - 4.9*0.5625"
+        },
+        {
+         "x": "v0*1",
+         "y": "h - 4.9*1"
+        },
+        {
+         "x": "v0*1.25",
+         "y": "h - 4.9*1.5625"
+        },
+        {
+         "x": "v0*1.5",
+         "y": "h - 4.9*2.25"
+        },
+        {
+         "x": "v0*1.75",
+         "y": "h - 4.9*3.0625"
+        },
+        {
+         "x": "v0*2",
+         "y": "h - 4.9*4"
+        },
+        {
+         "x": "0",
+         "y": "h - 4.9*0.0625"
+        },
+        {
+         "x": "0",
+         "y": "h - 4.9*0.25"
+        },
+        {
+         "x": "0",
+         "y": "h - 4.9*0.5625"
+        },
+        {
+         "x": "0",
+         "y": "h - 4.9*1"
+        },
+        {
+         "x": "0",
+         "y": "h - 4.9*1.5625"
+        },
+        {
+         "x": "0",
+         "y": "h - 4.9*2.25"
+        },
+        {
+         "x": "0",
+         "y": "h - 4.9*3.0625"
+        },
+        {
+         "x": "0",
+         "y": "h - 4.9*4"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Table comparing the launched ball and the dropped ball: the same time in the air and the same vertical speed at landing; only the launched ball moves sideways.",
+       "headers": [
+        "Quantity",
+        "Launched",
+        "Dropped"
+       ],
+       "rows": [
+        [
+         "Time in the air",
+         "{tf|2} s",
+         "{tf|2} s"
+        ],
+        [
+         "Lands from the start point",
+         "{D|1} m",
+         "0 m"
+        ],
+        [
+         "<i>v</i><sub>x</sub> at landing",
+         "{v0|1} m/s",
+         "0 m/s"
+        ],
+        [
+         "<i>v</i><sub>y</sub> at landing",
+         "{vyl|1} m/s down",
+         "{vyl|1} m/s down"
+        ]
+       ]
+      }
+     ],
+     "play": {
+      "param": "v0",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Change only the launch speed: the dots slide sideways but stay level with the dropped ball’s dots, and the time to land does not change. Only the height sets the time.</p>",
+      "<p>Try <i>h</i> = 5 m, then 20 m. The axes rescale, so count the dots (0.25 s apart): twice as many, so four times the height only doubles the time, and so the distance.</p>",
+      "<p>At <i>v</i><sub>0</sub> = 0 the balls do the same thing: a horizontal launch is a drop plus a sideways velocity.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The velocity at any instant",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>In flight the velocity keeps turning: level as the marble leaves the table, steeply down as it lands. Yet its horizontal component never changes, while <i>v</i><sub>y</sub> = <i>v</i><sub>y0</sub> − <i>gt</i> changes by 9.8 m/s each second. The velocity is their vector sum, and since the ball goes where its velocity points, it always points along the path.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The marble just before it lands, with the end of its curved path behind it. From the marble, a horizontal green arrow of 2.40 m/s, then from its tip a downward green arrow of 4.20 m/s; the resultant green arrow from the marble to the last tip is 4.84 m/s at 60.3 degrees below the horizontal, along the path.",
+       "caption": "Just before landing: 2.40 m/s sideways and 4.20 m/s down add tip to tail to 4.84 m/s, 60.3° below the horizontal, along the path.",
+       "items": [
+        {
+         "k": "path",
+         "pts": [
+          [
+           25.5,
+           -17.5
+          ],
+          [
+           39.9,
+           -6.3
+          ],
+          [
+           54.3,
+           8.4
+          ],
+          [
+           68.7,
+           26.6
+          ],
+          [
+           83.1,
+           48.4
+          ],
+          [
+           90.0,
+           60.0
+          ]
+         ],
+         "smooth": true,
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 90,
+         "y": 60,
+         "r": 7
+        },
+        {
+         "k": "arrow",
+         "from": [
+          90,
+          60
+         ],
+         "to": [
+          162.0,
+          60
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          162.0,
+          60
+         ],
+         "to": [
+          162.0,
+          186.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          90,
+          60
+         ],
+         "to": [
+          162.0,
+          186.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "angle",
+         "x": 90,
+         "y": 60,
+         "r": 36,
+         "from": -60.3,
+         "to": 0,
+         "label": "60.3°"
+        },
+        {
+         "k": "text",
+         "x": 98,
+         "y": 42,
+         "text": "<i>v</i><sub>x</sub> = 2.40 m/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 170.0,
+         "y": 123.0,
+         "text": "<i>v</i><sub>y</sub> = 4.20 m/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 118.0,
+         "y": 139.0,
+         "text": "<i>v</i> = 4.84 m/s",
+         "anchor": "end",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>v</i> = √(<i>v</i><sub>x</sub><sup>2</sup> + <i>v</i><sub>y</sub><sup>2</sup>) and tan <i>φ</i> = |<i>v</i><sub>y</sub>|/<i>v</i><sub>x</sub> come from",
+     "start": "<p>Start from the two components at one instant and put them tip to tail (topic 1.1).</p>",
+     "steps": [
+      {
+       "text": "<p>Each component at that instant, separately:</p>",
+       "eq": "<i>v</i><sub>x</sub> = <i>v</i><sub>x0</sub>,  <i>v</i><sub>y</sub> = <i>v</i><sub>y0</sub> − <i>gt</i>"
+      },
+      {
+       "text": "<p>They are perpendicular legs of a right triangle whose hypotenuse is the velocity; use <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup> and take the root:</p>",
+       "eq": "<i>v</i> = √(<i>v</i><sub>x</sub><sup>2</sup> + <i>v</i><sub>y</sub><sup>2</sup>)"
+      },
+      {
+       "text": "<p>The angle <i>φ</i> from the horizontal has the vertical leg opposite and the horizontal leg next to it (tan <i>θ</i> = <i>a</i>/<i>b</i>); say in words whether it is above or below:</p>",
+       "eq": "tan <i>φ</i> = |<i>v</i><sub>y</sub>|/<i>v</i><sub>x</sub>"
+      }
+     ],
+     "result": "<i>v</i> = √(<i>v</i><sub>x</sub><sup>2</sup> + <i>v</i><sub>y</sub><sup>2</sup>),  tan <i>φ</i> = |<i>v</i><sub>y</sub>|/<i>v</i><sub>x</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i>",
+       "means": "speed at that instant",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>x</sub>",
+       "means": "horizontal velocity, equal to <i>v</i><sub>x0</sub> throughout",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>y</sub>",
+       "means": "vertical velocity at that instant, <i>v</i><sub>y0</sub> − <i>gt</i>",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>φ</i>",
+       "means": "angle of the velocity above or below the horizontal",
+       "unit": "°"
+      }
+     ],
+     "when": "<p>At any instant, with both components taken at that same instant. Squaring loses the sign of <i>v</i><sub>y</sub>, so state the direction in words. Built from the sheet’s right-triangle rules.</p>",
+     "sense": "<p>The speed is never less than <i>v</i><sub>x</sub>: it is smallest at the top, where <i>v</i><sub>y</sub> = 0. It is never <i>v</i><sub>x</sub> + |<i>v</i><sub>y</sub>| (that adds perpendicular vectors like numbers). With <i>v</i><sub>x</sub> = 0 it gives |<i>v</i><sub>y</sub>|, a vertical throw.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Calculation: how the marble hits the floor",
+     "problem": "<p>The marble of section 4 leaves the 0.900 m table at 2.40 m/s and is in the air 0.429 s. Find its velocity just before landing: components, speed and direction. <i>g</i> = 9.8 m/s<sup>2</sup>.</p>",
+     "steps": [
+      "<p>Horizontal: <i>v</i><sub>x</sub> = <i>v</i><sub>x0</sub> = 2.40 m/s.</p>",
+      "<p>Vertical, up positive: <i>v</i><sub>y</sub> = 0 − (9.8 m/s<sup>2</sup>)(0.4286 s) = −4.20 m/s.</p>",
+      "<p>Speed: <i>v</i> = √((2.40 m/s)<sup>2</sup> + (4.20 m/s)<sup>2</sup>) = √(23.4 m<sup>2</sup>/s<sup>2</sup>) = 4.84 m/s. Direction: tan <i>φ</i> = 4.20/2.40 = 1.75, <i>φ</i> = 60.3° below the horizontal.</p>",
+      "<p>Sense check: 4.84 m/s lies between the larger component (4.20) and the sum (6.60), and the landing is steep because the vertical part is bigger. The figure above is this triangle.</p>"
+     ],
+     "answer": "<p><i>v</i><sub>x</sub> = 2.40 m/s, <i>v</i><sub>y</sub> = 4.20 m/s down; 4.84 m/s at 60.3° below the horizontal.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “the velocity is zero at the top”",
+     "html": "<p>For an angled launch only <i>v</i><sub>y</sub> is zero at the top. <i>v</i><sub>x</sub> is unchanged, so the speed there is <i>v</i><sub>0</sub> cos <i>θ</i>: the smallest of the flight, not zero. Only a ball thrown straight up stops. The acceleration at the top is still <i>g</i> down.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A ball is launched from level ground at 15.0 m/s, 60.0° above the horizontal. At the highest point, what are its speed and its acceleration? (Air resistance negligible.)</p>",
+     "choices": [
+      "0 and 0",
+      "7.50 m/s and 0",
+      "7.50 m/s and 9.8 m/s<sup>2</sup> downward",
+      "13.0 m/s and 9.8 m/s<sup>2</sup> downward"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Correct: 7.50 m/s and 9.8 m/s<sup>2</sup> downward.</b> At the top only <i>v</i><sub>y</sub> is zero, so the speed is <i>v</i><sub>x</sub> = (15.0 m/s) cos 60.0° = 7.50 m/s, as at every instant. Gravity still acts, so <i>a</i> = <i>g</i> down: <i>v</i><sub>y</sub> is passing through zero from + to −.</p><ul><li>“0 and 0” forgets the horizontal motion and confuses “<i>v</i><sub>y</sub> is zero for an instant” with “not changing”.</li><li>“7.50 m/s and 0” has the speed right, but gravity does not switch off at the top.</li><li>13.0 m/s = (15.0 m/s) sin 60.0° is the vertical part, the very part that is now zero.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Launched at an angle: up, over and down",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>The lesson ball is kicked from level ground with <i>v</i><sub>x0</sub> = 8.0 m/s and <i>v</i><sub>y0</sub> = 14.7 m/s (16.7 m/s at 61.4°); it returns in section 9. Here it is every 0.75 s. What happens to each set of arrows?</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "The path of a ball kicked from level ground, with the ball shown every 0.75 s. At each position a horizontal green arrow of the same length (vx = 8.0 m/s) and a vertical green arrow: 14.7 m/s up at launch, 7.35 m/s up, none at the top, 7.35 m/s down, 14.7 m/s down at landing. An orange arrow shows the acceleration g pointing down.",
+       "caption": "Every 0.75 s: <i>v</i><sub>x</sub> = 8.0 m/s never changes; <i>v</i><sub>y</sub> goes 14.7, 7.35, 0, −7.35, −14.7 m/s. The acceleration is <i>g</i> down the whole time.",
+       "items": [
+        {
+         "k": "line",
+         "from": [
+          10,
+          170
+         ],
+         "to": [
+          345,
+          170
+         ],
+         "muted": true
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           30.0,
+           170.0
+          ],
+          [
+           41.0,
+           150.6
+          ],
+          [
+           52.0,
+           132.9
+          ],
+          [
+           63.0,
+           116.9
+          ],
+          [
+           74.0,
+           102.6
+          ],
+          [
+           85.0,
+           90.0
+          ],
+          [
+           96.0,
+           79.0
+          ],
+          [
+           107.0,
+           69.8
+          ],
+          [
+           118.0,
+           62.2
+          ],
+          [
+           129.0,
+           56.3
+          ],
+          [
+           140.0,
+           52.1
+          ],
+          [
+           151.0,
+           49.6
+          ],
+          [
+           162.0,
+           48.7
+          ],
+          [
+           173.0,
+           49.6
+          ],
+          [
+           184.0,
+           52.1
+          ],
+          [
+           195.0,
+           56.3
+          ],
+          [
+           206.0,
+           62.2
+          ],
+          [
+           217.0,
+           69.8
+          ],
+          [
+           228.0,
+           79.0
+          ],
+          [
+           239.0,
+           90.0
+          ],
+          [
+           250.0,
+           102.6
+          ],
+          [
+           261.0,
+           116.9
+          ],
+          [
+           272.0,
+           132.9
+          ],
+          [
+           283.0,
+           150.6
+          ],
+          [
+           294.0,
+           170.0
+          ]
+         ],
+         "smooth": true,
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 30.0,
+         "y": 170.0,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          30.0,
+          170.0
+         ],
+         "to": [
+          62.0,
+          170.0
+         ],
+         "kind": "vel",
+         "label": "<i>v</i><sub>x</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          30.0,
+          170.0
+         ],
+         "to": [
+          30.0,
+          111.2
+         ],
+         "kind": "vel",
+         "label": "<i>v</i><sub>y</sub>"
+        },
+        {
+         "k": "ball",
+         "x": 96.0,
+         "y": 79.0,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          96.0,
+          79.0
+         ],
+         "to": [
+          128.0,
+          79.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          96.0,
+          79.0
+         ],
+         "to": [
+          96.0,
+          49.6
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 162.0,
+         "y": 48.7,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          162.0,
+          48.7
+         ],
+         "to": [
+          194.0,
+          48.7
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 228.0,
+         "y": 79.0,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228.0,
+          79.0
+         ],
+         "to": [
+          260.0,
+          79.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228.0,
+          79.0
+         ],
+         "to": [
+          228.0,
+          108.4
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 294.0,
+         "y": 170.0,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          294.0,
+          170.0
+         ],
+         "to": [
+          326.0,
+          170.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          294.0,
+          170.0
+         ],
+         "to": [
+          294.0,
+          228.8
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 162,
+         "y": 32.7,
+         "text": "top: <i>v</i><sub>y</sub> = 0",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          335,
+          60
+         ],
+         "dir": 270,
+         "len": 40,
+         "kind": "acc",
+         "label": "<i>g</i>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The horizontal arrows never change, so the ball covers 6.0 m in every 0.75 s. The vertical arrows shrink by 7.35 m/s per step, vanish at the top at 1.50 s, then grow downward: vertically it is a ball thrown straight up at 14.7 m/s (topic 1.2).</p><p>On level ground the path is <b>symmetric</b> about the top. The time up equals the time down; at any height the speed is the same going up and coming down; and it lands at its launch speed, 61.4° below the horizontal.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>t</i><sub>top</sub> = <i>v</i><sub>y0</sub>/<i>g</i> and <i>H</i> = <i>v</i><sub>y0</sub><sup>2</sup>/(2<i>g</i>) come from",
+     "start": "<p>Start from what defines the top: the ball stops rising, so for an instant <i>v</i><sub>y</sub> = 0 (while <i>v</i><sub>x</sub> = <i>v</i><sub>x0</sub>).</p>",
+     "steps": [
+      {
+       "text": "<p>Put <i>v</i><sub>y</sub> = 0 into <i>v</i><sub>y</sub> = <i>v</i><sub>y0</sub> − <i>gt</i> and solve:</p>",
+       "eq": "0 = <i>v</i><sub>y0</sub> − <i>gt</i><sub>top</sub>  →  <i>t</i><sub>top</sub> = <i>v</i><sub>y0</sub>/<i>g</i>"
+      },
+      {
+       "text": "<p>For the height use the equation without time, with <i>v</i><sub>y</sub> = 0 and <i>y</i> − <i>y</i><sub>0</sub> = <i>H</i>:</p>",
+       "eq": "0 = <i>v</i><sub>y0</sub><sup>2</sup> − 2<i>gH</i>  →  <i>H</i> = <i>v</i><sub>y0</sub><sup>2</sup>/(2<i>g</i>)"
+      },
+      {
+       "text": "<p>Check with the graph (topic 1.3): the rise is the triangle under the <i>v</i><sub>y</sub>–<i>t</i> line up to <i>t</i><sub>top</sub>:</p>",
+       "eq": "<i>H</i> = ½<i>t</i><sub>top</sub><i>v</i><sub>y0</sub> = ½(<i>v</i><sub>y0</sub>/<i>g</i>)<i>v</i><sub>y0</sub> = <i>v</i><sub>y0</sub><sup>2</sup>/(2<i>g</i>)",
+       "figures": [
+        {
+         "type": "xy",
+         "alt": "Vertical velocity against time for the lesson ball: a straight line from 14.7 m/s at t = 0 down through zero at 1.50 s to −14.7 m/s at 3.00 s. The triangle between the line and the time axis from 0 to 1.50 s has area 11.0 m.",
+         "caption": "The area between the line and the time axis up to <i>t</i><sub>top</sub> is the rise: ½(1.50 s)(14.7 m/s) = 11.0 m.",
+         "xLabel": "Time (s)",
+         "yLabel": "<i>v</i><sub>y</sub> (m/s)",
+         "x": {
+          "min": 0,
+          "max": 3.2
+         },
+         "y": {
+          "min": -16,
+          "max": 16
+         },
+         "series": [
+          {
+           "name": "<i>v</i><sub>y</sub>",
+           "pts": [
+            [
+             0,
+             14.7
+            ],
+            [
+             3.0,
+             -14.7
+            ]
+           ],
+           "mode": "line"
+          },
+          {
+           "name": "triangle under the line until <i>t</i><sub>top</sub>: area = <i>H</i>",
+           "pts": [
+            [
+             1.5,
+             0
+            ],
+            [
+             0,
+             0
+            ],
+            [
+             0,
+             14.7
+            ]
+           ],
+           "mode": "line",
+           "dash": true
+          }
+         ],
+         "marks": [
+          {
+           "x": 0,
+           "y": 14.7,
+           "text": "<i>v</i><sub>y0</sub>"
+          },
+          {
+           "x": 1.5,
+           "y": 0,
+           "text": "<i>t</i><sub>top</sub>"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "result": "<i>t</i><sub>top</sub> = <i>v</i><sub>y0</sub>/<i>g</i>,  <i>H</i> = <i>v</i><sub>y0</sub><sup>2</sup>/(2<i>g</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>t</i><sub>top</sub>",
+       "means": "time from launch to the highest point",
+       "unit": "s"
+      },
+      {
+       "sym": "<i>H</i>",
+       "means": "maximum height above the launch point",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>v</i><sub>y0</sub>",
+       "means": "vertical launch component, <i>v</i><sub>0</sub> sin <i>θ</i>",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>Any upward launch, level ground or not; <i>H</i> is measured from the launch height. Only <i>v</i><sub>y0</sub> counts: <i>v</i><sub>x</sub> has nothing to do with how high it goes. Not on the sheet.</p>",
+     "sense": "<p>Units: s and m. These are topic 1.2’s straight-up results with <i>v</i><sub>y0</sub> for <i>v</i><sub>0</sub>; doubling <i>v</i><sub>y0</sub> doubles <i>t</i><sub>top</sub> and quadruples <i>H</i>. Lesson ball: 1.50 s and 11.0 m.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>t</i><sub>flight</sub> = 2<i>v</i><sub>y0</sub>/<i>g</i> and <i>R</i> = 2<i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>/<i>g</i> come from",
+     "start": "<p>Start from the vertical position equation and the meaning of level ground: the ball lands at its launch height, so at landing <i>y</i> − <i>y</i><sub>0</sub> = 0.</p>",
+     "steps": [
+      {
+       "text": "<p>Set the vertical displacement to zero and factor out <i>t</i>:</p>",
+       "eq": "0 = <i>v</i><sub>y0</sub><i>t</i> − ½<i>gt</i><sup>2</sup> = <i>t</i>(<i>v</i><sub>y0</sub> − ½<i>gt</i>)"
+      },
+      {
+       "text": "<p><i>t</i> = 0 is the launch; the other root is the landing, twice <i>t</i><sub>top</sub> (the trip down takes as long as the trip up):</p>",
+       "eq": "<i>t</i><sub>flight</sub> = 2<i>v</i><sub>y0</sub>/<i>g</i>"
+      },
+      {
+       "text": "<p>Horizontally it moves at <i>v</i><sub>x0</sub> the whole time:</p>",
+       "eq": "<i>R</i> = <i>v</i><sub>x0</sub><i>t</i><sub>flight</sub> = 2<i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>/<i>g</i>"
+      },
+      {
+       "text": "<p>With <i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> cos <i>θ</i>, <i>v</i><sub>y0</sub> = <i>v</i><sub>0</sub> sin <i>θ</i> and the identity 2 sin <i>θ</i> cos <i>θ</i> = sin 2<i>θ</i> (try it: 2 sin 30° cos 30° = 0.866 = sin 60°):</p>",
+       "eq": "<i>R</i> = <i>v</i><sub>0</sub><sup>2</sup> sin 2<i>θ</i>/<i>g</i>"
+      }
+     ],
+     "result": "<i>t</i><sub>flight</sub> = 2<i>v</i><sub>y0</sub>/<i>g</i>,  <i>R</i> = 2<i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>/<i>g</i> = <i>v</i><sub>0</sub><sup>2</sup> sin 2<i>θ</i>/<i>g</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>t</i><sub>flight</sub>",
+       "means": "time in the air, launch to landing",
+       "unit": "s"
+      },
+      {
+       "sym": "<i>R</i>",
+       "means": "range: horizontal distance from launch to landing",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>v</i><sub>x0</sub>, <i>v</i><sub>y0</sub>",
+       "means": "launch velocity components",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>0</sub>, <i>θ</i>",
+       "means": "launch speed and angle above the horizontal",
+       "unit": "m/s, °"
+      }
+     ],
+     "when": "<p>Only when it lands at its launch height, air resistance negligible. From a cliff or onto a roof, use the <i>y</i> equation with the real Δ<i>y</i> (section 8). Not on the sheet.</p>",
+     "sense": "<p>Units: (m/s)(m/s)/(m/s<sup>2</sup>) = m. <i>v</i><sub>y0</sub> = 0 gives no flight; <i>v</i><sub>x0</sub> = 0 lands where it started. Lesson ball: 2(14.7)/9.8 = 3.00 s and (8.0 m/s)(3.00 s) = 24.0 m.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Calculation: a kicked soccer ball",
+     "problem": "<p>A soccer ball is kicked from level ground at 18.0 m/s, 35.0° above the horizontal. <i>g</i> = 9.8 m/s<sup>2</sup>, air resistance negligible. Find (a) the time to the top, (b) the maximum height, (c) the time in the air, (d) the range.</p>",
+     "steps": [
+      "<p>Components: <i>v</i><sub>x0</sub> = (18.0 m/s) cos 35.0° = 14.7 m/s, <i>v</i><sub>y0</sub> = (18.0 m/s) sin 35.0° = 10.3 m/s (carry 14.74 and 10.32).</p>",
+      "<p>(a) 0 = 10.32 m/s − (9.8 m/s<sup>2</sup>)<i>t</i><sub>top</sub>, so <i>t</i><sub>top</sub> = 1.05 s. (b) 0 = (10.32 m/s)<sup>2</sup> − 2(9.8 m/s<sup>2</sup>)<i>H</i>, so <i>H</i> = 5.44 m.</p>",
+      "<p>(c) Level ground, Δ<i>y</i> = 0: <i>t</i><sub>flight</sub> = 2(10.32 m/s)/(9.8 m/s<sup>2</sup>) = 2.11 s, twice <i>t</i><sub>top</sub>.</p>",
+      "<p>(d) <i>R</i> = (14.74 m/s)(2.107 s) = 31.1 m. Check: (18.0 m/s)<sup>2</sup> sin 70.0°/(9.8 m/s<sup>2</sup>) = 31.1 m.</p>"
+     ],
+     "answer": "<p>(a) 1.05 s; (b) 5.44 m; (c) 2.11 s; (d) 31.1 m.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up an angled launch on level ground",
+     "intro": "<p>The first four items follow one ball, launched at 22.0 m/s, 50.0° above level ground. Up positive, <i>g</i> = 9.8 m/s<sup>2</sup>; carry four digits to the end.</p>",
+     "items": [
+      {
+       "title": "Components first",
+       "situation": "<p>Find <i>v</i><sub>x0</sub> and <i>v</i><sub>y0</sub>.</p>",
+       "setup": [
+        "<i>v</i><sub>x0</sub> = (22.0 m/s) cos 50.0° = 14.14 m/s",
+        "<i>v</i><sub>y0</sub> = (22.0 m/s) sin 50.0° = 16.85 m/s"
+       ],
+       "note": "<p>Steeper than 45°, so the vertical part is larger.</p>"
+      },
+      {
+       "title": "Time to the top",
+       "situation": "<p>When is it highest?</p>",
+       "setup": [
+        "0 = 16.85 m/s − (9.8 m/s<sup>2</sup>)<i>t</i><sub>top</sub>",
+        "<i>t</i><sub>top</sub> = 1.72 s"
+       ],
+       "note": "<p>The top is where <i>v</i><sub>y</sub> = 0.</p>"
+      },
+      {
+       "title": "Maximum height",
+       "situation": "<p>How high does it rise?</p>",
+       "setup": [
+        "0 = (16.85 m/s)<sup>2</sup> − 2(9.8 m/s<sup>2</sup>)<i>H</i>",
+        "<i>H</i> = 14.5 m"
+       ],
+       "note": "<p>The time-free equation avoids a rounded <i>t</i><sub>top</sub>.</p>"
+      },
+      {
+       "title": "Time in the air and range",
+       "situation": "<p>How long is it in the air, and how far does it go?</p>",
+       "setup": [
+        "0 = (16.85 m/s)<i>t</i> − ½(9.8 m/s<sup>2</sup>)<i>t</i><sup>2</sup> → <i>t</i><sub>flight</sub> = 3.439 s",
+        "<i>R</i> = (14.14 m/s)(3.439 s) = 48.6 m"
+       ],
+       "note": "<p>Δ<i>y</i> = 0 on level ground. Check: (22.0)<sup>2</sup> sin 100°/9.8 = 48.6 m.</p>"
+      },
+      {
+       "title": "Working backward from a measured flight",
+       "situation": "<p>A kicked ball is in the air 2.60 s and lands 35.0 m away on level ground. Find its launch speed and angle.</p>",
+       "setup": [
+        "<i>v</i><sub>x0</sub> = 35.0 m / 2.60 s = 13.46 m/s",
+        "<i>v</i><sub>y0</sub> = <i>gt</i><sub>flight</sub>/2 = (9.8 m/s<sup>2</sup>)(2.60 s)/2 = 12.74 m/s",
+        "<i>v</i><sub>0</sub> = √(13.46<sup>2</sup> + 12.74<sup>2</sup>) m/s = 18.5 m/s,  <i>θ</i> = tan<sup>−1</sup>(12.74/13.46) = 43.4°"
+       ],
+       "note": "<p>Each measurement belongs to one direction; then rebuild the vector.</p>"
+      },
+      {
+       "title": "Symbolic: height at half the rise time",
+       "situation": "<p>A ball reaches its maximum height <i>H</i> at time <i>T</i>. How high is it at <i>T</i>/2?</p>",
+       "setup": [
+        "<i>v</i><sub>y0</sub> = <i>gT</i>: <i>y</i> = <i>gT</i>(<i>T</i>/2) − ½<i>g</i>(<i>T</i>/2)<sup>2</sup> = ⅜<i>gT</i><sup>2</sup>",
+        "<i>H</i> = <i>v</i><sub>y0</sub><sup>2</sup>/(2<i>g</i>) = ½<i>gT</i><sup>2</sup>, so <i>y</i> = ¾<i>H</i>"
+       ],
+       "note": "<p>It is fastest early, so it covers three quarters of the rise in the first half of the time.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A ball is kicked from level ground at 15 m/s, 40° above the horizontal. Just before it lands, its velocity is (air resistance negligible)</p>",
+     "choices": [
+      "15 m/s at 40° below the horizontal",
+      "15 m/s straight down",
+      "11.5 m/s horizontally, since only <i>v</i><sub>x</sub> is left",
+      "more than 15 m/s, because it accelerated the whole flight"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Correct.</b> By symmetry <i>v</i><sub>x</sub> is unchanged and <i>v</i><sub>y</sub> has its launch size, pointing down: launch speed and angle, mirrored.</p><ul><li>Straight down would need <i>v</i><sub>x</sub> to vanish.</li><li>11.5 m/s = (15 m/s) cos 40° is the speed at the top.</li><li>It gains on the way down only what it lost on the way up.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Launch angle and launch speed",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>Keep the launch speed at 20.0 m/s and change only the angle. Look for pairs of launches that land in the same place, and for the angle that goes farthest.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Paths of five balls launched at 20.0 m/s from level ground at 15, 30, 45, 60 and 75 degrees. 15 and 75 degrees both land 20.4 m away; 30 and 60 degrees both land 35.3 m away; 45 degrees lands farthest, 40.8 m. The steeper path of each pair rises much higher.",
+       "caption": "Same launch speed, 20.0 m/s: the pairs 15°/75° and 30°/60° land together; 45° goes farthest. (Steeper partner dashed.)",
+       "xLabel": "Horizontal distance (m)",
+       "yLabel": "Height (m)",
+       "x": {
+        "min": 0,
+        "max": 45
+       },
+       "y": {
+        "min": 0,
+        "max": 24
+       },
+       "series": [
+        {
+         "name": "15°",
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           1.02,
+           0.26
+          ],
+          [
+           2.041,
+           0.492
+          ],
+          [
+           3.061,
+           0.697
+          ],
+          [
+           4.082,
+           0.875
+          ],
+          [
+           5.102,
+           1.025
+          ],
+          [
+           6.122,
+           1.148
+          ],
+          [
+           7.143,
+           1.244
+          ],
+          [
+           8.163,
+           1.312
+          ],
+          [
+           9.184,
+           1.353
+          ],
+          [
+           10.204,
+           1.367
+          ],
+          [
+           11.224,
+           1.353
+          ],
+          [
+           12.245,
+           1.312
+          ],
+          [
+           13.265,
+           1.244
+          ],
+          [
+           14.286,
+           1.148
+          ],
+          [
+           15.306,
+           1.025
+          ],
+          [
+           16.327,
+           0.875
+          ],
+          [
+           17.347,
+           0.697
+          ],
+          [
+           18.367,
+           0.492
+          ],
+          [
+           19.388,
+           0.26
+          ],
+          [
+           20.408,
+           -0.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "30°",
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           1.767,
+           0.969
+          ],
+          [
+           3.535,
+           1.837
+          ],
+          [
+           5.302,
+           2.602
+          ],
+          [
+           7.07,
+           3.265
+          ],
+          [
+           8.837,
+           3.827
+          ],
+          [
+           10.604,
+           4.286
+          ],
+          [
+           12.372,
+           4.643
+          ],
+          [
+           14.139,
+           4.898
+          ],
+          [
+           15.907,
+           5.051
+          ],
+          [
+           17.674,
+           5.102
+          ],
+          [
+           19.441,
+           5.051
+          ],
+          [
+           21.209,
+           4.898
+          ],
+          [
+           22.976,
+           4.643
+          ],
+          [
+           24.744,
+           4.286
+          ],
+          [
+           26.511,
+           3.827
+          ],
+          [
+           28.278,
+           3.265
+          ],
+          [
+           30.046,
+           2.602
+          ],
+          [
+           31.813,
+           1.837
+          ],
+          [
+           33.581,
+           0.969
+          ],
+          [
+           35.348,
+           0.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "45°",
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           2.041,
+           1.939
+          ],
+          [
+           4.082,
+           3.673
+          ],
+          [
+           6.122,
+           5.204
+          ],
+          [
+           8.163,
+           6.531
+          ],
+          [
+           10.204,
+           7.653
+          ],
+          [
+           12.245,
+           8.571
+          ],
+          [
+           14.286,
+           9.286
+          ],
+          [
+           16.327,
+           9.796
+          ],
+          [
+           18.367,
+           10.102
+          ],
+          [
+           20.408,
+           10.204
+          ],
+          [
+           22.449,
+           10.102
+          ],
+          [
+           24.49,
+           9.796
+          ],
+          [
+           26.531,
+           9.286
+          ],
+          [
+           28.571,
+           8.571
+          ],
+          [
+           30.612,
+           7.653
+          ],
+          [
+           32.653,
+           6.531
+          ],
+          [
+           34.694,
+           5.204
+          ],
+          [
+           36.735,
+           3.673
+          ],
+          [
+           38.776,
+           1.939
+          ],
+          [
+           40.816,
+           -0.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "60°",
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           1.767,
+           2.908
+          ],
+          [
+           3.535,
+           5.51
+          ],
+          [
+           5.302,
+           7.806
+          ],
+          [
+           7.07,
+           9.796
+          ],
+          [
+           8.837,
+           11.48
+          ],
+          [
+           10.604,
+           12.857
+          ],
+          [
+           12.372,
+           13.929
+          ],
+          [
+           14.139,
+           14.694
+          ],
+          [
+           15.907,
+           15.153
+          ],
+          [
+           17.674,
+           15.306
+          ],
+          [
+           19.441,
+           15.153
+          ],
+          [
+           21.209,
+           14.694
+          ],
+          [
+           22.976,
+           13.929
+          ],
+          [
+           24.744,
+           12.857
+          ],
+          [
+           26.511,
+           11.48
+          ],
+          [
+           28.278,
+           9.796
+          ],
+          [
+           30.046,
+           7.806
+          ],
+          [
+           31.813,
+           5.51
+          ],
+          [
+           33.581,
+           2.908
+          ],
+          [
+           35.348,
+           -0.0
+          ]
+         ],
+         "mode": "curve",
+         "dash": true
+        },
+        {
+         "name": "75°",
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           1.02,
+           3.618
+          ],
+          [
+           2.041,
+           6.855
+          ],
+          [
+           3.061,
+           9.711
+          ],
+          [
+           4.082,
+           12.186
+          ],
+          [
+           5.102,
+           14.281
+          ],
+          [
+           6.122,
+           15.995
+          ],
+          [
+           7.143,
+           17.327
+          ],
+          [
+           8.163,
+           18.279
+          ],
+          [
+           9.184,
+           18.851
+          ],
+          [
+           10.204,
+           19.041
+          ],
+          [
+           11.224,
+           18.851
+          ],
+          [
+           12.245,
+           18.279
+          ],
+          [
+           13.265,
+           17.327
+          ],
+          [
+           14.286,
+           15.995
+          ],
+          [
+           15.306,
+           14.281
+          ],
+          [
+           16.327,
+           12.186
+          ],
+          [
+           17.347,
+           9.711
+          ],
+          [
+           18.367,
+           6.855
+          ],
+          [
+           19.388,
+           3.618
+          ],
+          [
+           20.408,
+           0.0
+          ]
+         ],
+         "mode": "curve",
+         "dash": true
+        }
+       ]
+      },
+      {
+       "type": "table",
+       "alt": "Table for a launch speed of 20.0 m/s at 15, 30, 45, 60 and 75 degrees: the two components, the time in the air, the maximum height and the range. Complementary angles share a range; the steeper angle has the longer time and greater height.",
+       "caption": "Launch speed 20.0 m/s, level ground, <i>g</i> = 9.8 m/s<sup>2</sup>. Complementary angles swap <i>v</i><sub>x0</sub> and <i>v</i><sub>y0</sub>.",
+       "headers": [
+        "<i>θ</i>",
+        "<i>v</i><sub>x0</sub> (m/s)",
+        "<i>v</i><sub>y0</sub> (m/s)",
+        "<i>t</i><sub>flight</sub> (s)",
+        "<i>H</i> (m)",
+        "<i>R</i> (m)"
+       ],
+       "rows": [
+        [
+         "15°",
+         "19.3",
+         "5.18",
+         "1.06",
+         "1.37",
+         "20.4"
+        ],
+        [
+         "30°",
+         "17.3",
+         "10.0",
+         "2.04",
+         "5.10",
+         "35.3"
+        ],
+        [
+         "45°",
+         "14.1",
+         "14.1",
+         "2.89",
+         "10.2",
+         "40.8"
+        ],
+        [
+         "60°",
+         "10.0",
+         "17.3",
+         "3.53",
+         "15.3",
+         "35.3"
+        ],
+        [
+         "75°",
+         "5.18",
+         "19.3",
+         "3.94",
+         "19.0",
+         "20.4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>15° and 75° land together, and so do 30° and 60°: each pair adds up to 90°, which makes them <b>complementary angles</b>. 45° lands farthest. But the partners are not twins: the steeper one rises much higher and stays up much longer.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Why complementary angles land at the same spot, and why 45° goes farthest",
+     "start": "<p>Start from the level-ground range in component form, <i>R</i> = 2<i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>/<i>g</i>, with the launch speed <i>v</i><sub>0</sub> fixed.</p>",
+     "steps": [
+      {
+       "text": "<p>The two angles of the launch triangle other than the right angle add to 90°. Launching at 90° − <i>θ</i> stands the same triangle on its other leg, so the components trade places:</p>",
+       "eq": "<i>v</i><sub>x0</sub>′ = <i>v</i><sub>0</sub> cos(90° − <i>θ</i>) = <i>v</i><sub>0</sub> sin <i>θ</i> = <i>v</i><sub>y0</sub>,  <i>v</i><sub>y0</sub>′ = <i>v</i><sub>x0</sub>"
+      },
+      {
+       "text": "<p>The range uses the product <i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>, and swapping the factors of a product does not change it:</p>",
+       "eq": "<i>R</i>′ = 2<i>v</i><sub>y0</sub><i>v</i><sub>x0</sub>/<i>g</i> = <i>R</i>"
+      },
+      {
+       "text": "<p>But time and height use <i>v</i><sub>y0</sub> alone, and the steeper launch has the larger <i>v</i><sub>y0</sub>: it stays up longer, rises higher, and covers the same ground more slowly.</p>",
+       "eq": "<i>t</i><sub>flight</sub> ∝ <i>v</i><sub>y0</sub>,  <i>H</i> ∝ <i>v</i><sub>y0</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Which angle maximizes the product? At 20.0 m/s: 30° gives 17.3 × 10.0 = 173 m<sup>2</sup>/s<sup>2</sup>, 40° gives 197, 45° gives 14.1 × 14.1 = 200, 50° gives 197 again. It peaks when the components are equal, at 45°, where <i>v</i><sub>x0</sub><i>v</i><sub>y0</sub> = ½<i>v</i><sub>0</sub><sup>2</sup>. (Or: sin 2<i>θ</i> is largest, 1, at 2<i>θ</i> = 90°.)</p>",
+       "eq": "<i>R</i><sub>max</sub> = <i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>  at <i>θ</i> = 45°"
+      }
+     ],
+     "result": "<i>R</i>(90° − <i>θ</i>) = <i>R</i>(<i>θ</i>);  <i>R</i><sub>max</sub> = <i>v</i><sub>0</sub><sup>2</sup>/<i>g</i> at <i>θ</i> = 45°",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>θ</i>, 90° − <i>θ</i>",
+       "means": "a launch angle and its complement (they add to 90°)",
+       "unit": "°"
+      },
+      {
+       "sym": "<i>R</i>",
+       "means": "range on level ground",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>R</i><sub>max</sub>",
+       "means": "largest possible range at launch speed <i>v</i><sub>0</sub>",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>v</i><sub>0</sub>",
+       "means": "launch speed, the same for both angles",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>Only on level ground, at equal launch speeds, air resistance negligible. Launched from above the landing point, or with air resistance, the best angle is below 45°. Complementary angles share only the range.</p>",
+     "sense": "<p>At 0° and 90° the range is zero, so the best angle lies between, and by the swap symmetry in the middle. Units: (m<sup>2</sup>/s<sup>2</sup>)/(m/s<sup>2</sup>) = m. At 20.0 m/s, 20.0<sup>2</sup>/9.8 = 40.8 m, as in the table.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Proportional reasoning: what scales with what",
+     "html": "<p>At a fixed angle both components are proportional to <i>v</i><sub>0</sub>: the times go as <i>v</i><sub>0</sub>, <i>H</i> and <i>R</i> as <i>v</i><sub>0</sub><sup>2</sup>. Every result has <i>g</i> below the line: on the Moon (<i>g</i> one sixth of Earth’s) a kick stays up 6 times longer and goes 6 times higher and farther.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Table of how the time in the air, the maximum height and the range change when the launch speed or angle changes.",
+       "caption": "Proportional reasoning for projectiles (air resistance negligible).",
+       "headers": [
+        "Change",
+        "<i>t</i><sub>flight</sub>",
+        "<i>H</i>",
+        "Range"
+       ],
+       "rows": [
+        [
+         "Double <i>v</i><sub>0</sub>, same angle",
+         "× 2",
+         "× 4",
+         "× 4"
+        ],
+        [
+         "Triple <i>v</i><sub>0</sub>, same angle",
+         "× 3",
+         "× 9",
+         "× 9"
+        ],
+        [
+         "<i>θ</i> to 90° − <i>θ</i>, same <i>v</i><sub>0</sub>",
+         "longer if steeper",
+         "higher if steeper",
+         "same"
+        ],
+        [
+         "Horizontal launch: double <i>v</i><sub>0</sub>",
+         "same",
+         "none (launched level)",
+         "× 2"
+        ],
+        [
+         "Horizontal launch: 4 × the height",
+         "× 2",
+         "none (launched level)",
+         "× 2"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Reasoning: three kicks compared",
+     "problem": "<p>Three balls are kicked from level ground with launch components A: (<i>v</i><sub>x0</sub>, <i>v</i><sub>y0</sub>) = (<i>u</i>, <i>u</i>); B: (2<i>u</i>, <i>u</i>/2); C: (<i>u</i>/2, 2<i>u</i>). Without numbers, rank them by time in the air, maximum height and range.</p>",
+     "steps": [
+      "<p>Time and height depend only on <i>v</i><sub>y0</sub> (<i>t</i><sub>flight</sub> = 2<i>v</i><sub>y0</sub>/<i>g</i>, <i>H</i> = <i>v</i><sub>y0</sub><sup>2</sup>/(2<i>g</i>)). <i>v</i><sub>y0</sub> is 2<i>u</i>, <i>u</i>, <i>u</i>/2 for C, A, B, so both rank C &gt; A &gt; B (times 4 : 2 : 1, heights 16 : 4 : 1).</p>",
+      "<p>The range needs the product: <i>R</i> = 2<i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>/<i>g</i>. The products are <i>u</i> × <i>u</i>, 2<i>u</i> × <i>u</i>/2 and <i>u</i>/2 × 2<i>u</i>: all <i>u</i><sup>2</sup>. All three land together.</p>",
+      "<p>Check: B and C are complementary launches; A is the 45° launch, reaching that range with the least speed.</p>"
+     ],
+     "answer": "<p>Time: C &gt; A &gt; B. Height: C &gt; A &gt; B. Range: A = B = C.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A ball launched from level ground at 25° above the horizontal lands 40.0 m away. At what other angle, at the same speed, would it also land 40.0 m away?</p>",
+     "choices": [
+      "50°",
+      "65°",
+      "115°",
+      "None: each range has only one launch angle."
+     ],
+     "answer": 1,
+     "explain": "<p><b>Correct: 65°</b> = 90° − 25°. The two launches swap <i>v</i><sub>x0</sub> and <i>v</i><sub>y0</sub>, and the range depends on their product. The 65° ball rises higher and stays up longer.</p><ul><li>50° doubles the angle; sin 100° is not sin 50°.</li><li>115° launches backward.</li><li>Every range below the maximum is reached by two angles, one each side of 45°.</li></ul>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: complementary angles give the same time and height",
+     "html": "<p>They share the <em>range</em> on level ground and nothing else. At 20.0 m/s, 60° stays up 3.53 s and rises 15.3 m; 30° takes 2.04 s and rises 5.10 m; both land 35.3 m away.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Launch angle: range, height and time",
+     "intro": "<p>Three balls leave level ground at the same speed: one at your angle, one at its complement (90° − your angle, dashed), and one at 45°. Move the sliders, or press Play to sweep the angle.</p>",
+     "params": [
+      {
+       "id": "v0",
+       "label": "Launch speed",
+       "sym": "<i>v</i><sub>0</sub>",
+       "min": 10,
+       "max": 25,
+       "step": 0.5,
+       "value": 20,
+       "unit": "m/s"
+      },
+      {
+       "id": "th",
+       "label": "Launch angle",
+       "sym": "<i>θ</i>",
+       "min": 5,
+       "max": 85,
+       "step": 1,
+       "value": 30,
+       "unit": "°"
+      }
+     ],
+     "values": [
+      {
+       "id": "vx",
+       "label": "Horizontal component",
+       "sym": "<i>v</i><sub>x0</sub>",
+       "expr": "v0*cosd(th)",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "vy",
+       "label": "Vertical component",
+       "sym": "<i>v</i><sub>y0</sub>",
+       "expr": "v0*sind(th)",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "T",
+       "label": "Time in the air",
+       "sym": "<i>t</i><sub>flight</sub>",
+       "expr": "2*vy/9.8",
+       "unit": "s",
+       "digits": 2
+      },
+      {
+       "id": "H",
+       "label": "Maximum height",
+       "sym": "<i>H</i>",
+       "expr": "vy^2/(2*9.8)",
+       "unit": "m",
+       "digits": 2
+      },
+      {
+       "id": "R",
+       "label": "Range",
+       "sym": "<i>R</i>",
+       "expr": "vx*T",
+       "unit": "m",
+       "digits": 1
+      },
+      {
+       "id": "thc",
+       "label": "c",
+       "expr": "90 - th",
+       "hide": true
+      },
+      {
+       "id": "vxc",
+       "label": "c",
+       "expr": "v0*cosd(thc)",
+       "hide": true
+      },
+      {
+       "id": "vyc",
+       "label": "c",
+       "expr": "v0*sind(thc)",
+       "hide": true
+      },
+      {
+       "id": "Tc",
+       "label": "c",
+       "expr": "2*vyc/9.8",
+       "hide": true
+      },
+      {
+       "id": "Hc",
+       "label": "c",
+       "expr": "vyc^2/(2*9.8)",
+       "hide": true
+      },
+      {
+       "id": "Rc",
+       "label": "c",
+       "expr": "vxc*Tc",
+       "hide": true
+      },
+      {
+       "id": "v45",
+       "label": "c",
+       "expr": "v0*cosd(45)",
+       "hide": true
+      },
+      {
+       "id": "T45",
+       "label": "c",
+       "expr": "2*v45/9.8",
+       "hide": true
+      },
+      {
+       "id": "H45",
+       "label": "c",
+       "expr": "v45^2/(2*9.8)",
+       "hide": true
+      },
+      {
+       "id": "R45",
+       "label": "c",
+       "expr": "v45*T45",
+       "hide": true
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Paths at {v0|1} m/s: {th|0}° lands {R|1} m away and rises {H|1} m; {thc|0}° lands {Rc|1} m away and rises {Hc|1} m; 45° lands {R45|1} m away.",
+       "xLabel": "Horizontal distance (m)",
+       "yLabel": "Height (m)",
+       "x": {
+        "min": 0,
+        "max": "=1.08*v0^2/9.8"
+       },
+       "y": {
+        "min": 0,
+        "max": "=1.1*v0^2/(2*9.8)"
+       },
+       "curves": [
+        {
+         "name": "your angle",
+         "var": "s",
+         "from": "0",
+         "to": "T",
+         "x": "vx*s",
+         "y": "vy*s - 4.9*s^2"
+        },
+        {
+         "name": "90° − your angle",
+         "var": "s",
+         "from": "0",
+         "to": "Tc",
+         "x": "vxc*s",
+         "y": "vyc*s - 4.9*s^2",
+         "dash": true
+        },
+        {
+         "name": "45°",
+         "var": "s",
+         "from": "0",
+         "to": "T45",
+         "x": "v45*s",
+         "y": "v45*s - 4.9*s^2"
+        }
+       ],
+       "points": [
+        {
+         "x": "R",
+         "y": "0",
+         "text": ""
+        },
+        {
+         "x": "vx*T/2",
+         "y": "H",
+         "text": ""
+        },
+        {
+         "x": "vxc*Tc/2",
+         "y": "Hc",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Table of the time in the air, maximum height and range for your angle, its complement and 45 degrees at the launch speed shown.",
+       "headers": [
+        "Angle",
+        "<i>t</i><sub>flight</sub> (s)",
+        "<i>H</i> (m)",
+        "<i>R</i> (m)"
+       ],
+       "rows": [
+        [
+         "{th|0}° (yours)",
+         "{T|2}",
+         "{H|2}",
+         "{R|1}"
+        ],
+        [
+         "{thc|0}° (complement)",
+         "{Tc|2}",
+         "{Hc|2}",
+         "{Rc|1}"
+        ],
+        [
+         "45°",
+         "{T45|2}",
+         "{H45|2}",
+         "{R45|1}"
+        ]
+       ]
+      }
+     ],
+     "play": {
+      "param": "th",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>Your path and the dashed one always land at the same spot: complementary angles give the same range. The steeper one rises higher and stays up longer (see the table).</p>",
+      "<p>Sweep the angle: the range grows until 45°, then shrinks. No path lands farther than the 45° path, <i>R</i> = <i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>.</p>",
+      "<p>Speed from 10 to 20 m/s: same shapes, but times double and heights and ranges grow 4 times (see the axes).</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Launch and landing at different heights",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>A stone thrown from a cliff, a shot at a raised rim, a ball thrown from a roof: Δ<i>y</i> ≠ 0, so the level-ground results fail. The method stays: split the launch velocity, get the time from the <i>y</i> equation with the real Δ<i>y</i>, use it horizontally.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A stone thrown from the top of a 20.0 m cliff at 15.0 m/s, 30.0 degrees above the horizontal. Its path rises a little, passes the launch height again 19.9 m out, and lands on the ground below 38.0 m from the base of the cliff.",
+       "caption": "Launched 20.0 m above the ground: the stone passes its launch height 19.9 m out but lands 38.0 m out.",
+       "items": [
+        {
+         "k": "poly",
+         "pts": [
+          [
+           -20,
+           60
+          ],
+          [
+           70,
+           60
+          ],
+          [
+           70,
+           200
+          ],
+          [
+           -20,
+           200
+          ]
+         ]
+        },
+        {
+         "k": "ground",
+         "x1": 70,
+         "x2": 360,
+         "y": 200
+        },
+        {
+         "k": "line",
+         "from": [
+          70,
+          53
+         ],
+         "to": [
+          220,
+          53
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           66.0,
+           53.0
+          ],
+          [
+           77.1,
+           47.1
+          ],
+          [
+           88.2,
+           42.2
+          ],
+          [
+           99.3,
+           38.4
+          ],
+          [
+           110.3,
+           35.6
+          ],
+          [
+           121.4,
+           33.7
+          ],
+          [
+           132.5,
+           33.0
+          ],
+          [
+           143.6,
+           33.2
+          ],
+          [
+           154.7,
+           34.4
+          ],
+          [
+           165.8,
+           36.7
+          ],
+          [
+           176.9,
+           40.0
+          ],
+          [
+           187.9,
+           44.3
+          ],
+          [
+           199.0,
+           49.6
+          ],
+          [
+           210.1,
+           55.9
+          ],
+          [
+           221.2,
+           63.3
+          ],
+          [
+           232.3,
+           71.7
+          ],
+          [
+           243.4,
+           81.1
+          ],
+          [
+           254.4,
+           91.5
+          ],
+          [
+           265.5,
+           103.0
+          ],
+          [
+           276.6,
+           115.4
+          ],
+          [
+           287.7,
+           128.9
+          ],
+          [
+           298.8,
+           143.4
+          ],
+          [
+           309.9,
+           158.9
+          ],
+          [
+           321.0,
+           175.4
+          ],
+          [
+           332.0,
+           193.0
+          ]
+         ],
+         "smooth": true,
+         "dash": true
+        },
+        {
+         "k": "ball",
+         "x": 66,
+         "y": 53,
+         "r": 7
+        },
+        {
+         "k": "ball",
+         "x": 332.0,
+         "y": 193,
+         "r": 7
+        },
+        {
+         "k": "dot",
+         "x": 205.2,
+         "y": 53
+        },
+        {
+         "k": "arrow",
+         "from": [
+          66,
+          53
+         ],
+         "dir": 30,
+         "len": 46,
+         "kind": "vel",
+         "label": "15.0 m/s"
+        },
+        {
+         "k": "angle",
+         "x": 66,
+         "y": 53,
+         "r": 24,
+         "from": 0,
+         "to": 30,
+         "label": "30.0°"
+        },
+        {
+         "k": "measure",
+         "from": [
+          -30,
+          60
+         ],
+         "to": [
+          -30,
+          200
+         ],
+         "label": "20.0 m"
+        },
+        {
+         "k": "measure",
+         "from": [
+          66,
+          218
+         ],
+         "to": [
+          332.0,
+          218
+         ],
+         "label": "38.0 m"
+        },
+        {
+         "k": "measure",
+         "from": [
+          66,
+          80
+         ],
+         "to": [
+          205.2,
+          80
+         ],
+         "label": "19.9 m"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Where the time to any landing height comes from",
+     "start": "<p>Start from the vertical position equation, up positive, with the real vertical displacement Δ<i>y</i> = <i>y</i> − <i>y</i><sub>0</sub> (negative when it lands lower): Δ<i>y</i> = <i>v</i><sub>y0</sub><i>t</i> − ½<i>gt</i><sup>2</sup>.</p>",
+     "steps": [
+      {
+       "text": "<p>Move every term to one side: a quadratic in <i>t</i> with <i>a</i> = ½<i>g</i>, <i>b</i> = −<i>v</i><sub>y0</sub>, <i>c</i> = Δ<i>y</i>:</p>",
+       "eq": "½<i>gt</i><sup>2</sup> − <i>v</i><sub>y0</sub><i>t</i> + Δ<i>y</i> = 0"
+      },
+      {
+       "text": "<p>Apply the quadratic formula <i>t</i> = [−<i>b</i> ± √(<i>b</i><sup>2</sup> − 4<i>ac</i>)]/(2<i>a</i>) and simplify:</p>",
+       "eq": "<i>t</i> = [<i>v</i><sub>y0</sub> ± √(<i>v</i><sub>y0</sub><sup>2</sup> − 2<i>g</i>Δ<i>y</i>)]/<i>g</i>"
+      },
+      {
+       "text": "<p>Choose the root. The + root is the landing, on the way down. The − root is negative (before the launch: discard it) or, for a height above the launch, the earlier pass on the way up.</p>"
+      }
+     ],
+     "result": "<i>t</i> = [<i>v</i><sub>y0</sub> + √(<i>v</i><sub>y0</sub><sup>2</sup> − 2<i>g</i>Δ<i>y</i>)]/<i>g</i>, then Δ<i>x</i> = <i>v</i><sub>x0</sub><i>t</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "Δ<i>y</i>",
+       "means": "landing height minus launch height (negative if lower)",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>v</i><sub>y0</sub>",
+       "means": "vertical launch component (negative if thrown downward)",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>t</i>",
+       "means": "time from launch to that height, on the way down",
+       "unit": "s"
+      }
+     ],
+     "when": "<p>Any launch (up, level or down) to any landing height, air resistance negligible. If <i>v</i><sub>y0</sub><sup>2</sup> − 2<i>g</i>Δ<i>y</i> is negative, the ball never gets that high. Not on the sheet: on the exam, write the sheet’s position equation with your numbers and solve it.</p>",
+     "sense": "<p>Δ<i>y</i> = 0 gives 2<i>v</i><sub>y0</sub>/<i>g</i> (level ground); <i>v</i><sub>y0</sub> = 0 with Δ<i>y</i> = −<i>h</i> gives √(2<i>h</i>/<i>g</i>) (horizontal launch). Splitting at the top gives the same time: see the example below.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Calculation: a stone thrown from a cliff",
+     "problem": "<p>A stone is thrown from the top of a 20.0 m cliff at 15.0 m/s, 30.0° above the horizontal, and lands on level ground below. <i>g</i> = 9.8 m/s<sup>2</sup>, air resistance negligible. How long is it in the air, and how far from the base of the cliff does it land?</p>",
+     "steps": [
+      "<p>Components: <i>v</i><sub>x0</sub> = (15.0 m/s) cos 30.0° = 13.0 m/s, <i>v</i><sub>y0</sub> = (15.0 m/s) sin 30.0° = 7.50 m/s. Origin at the launch point, up positive: the ground is at Δ<i>y</i> = −20.0 m.</p>",
+      "<p>Vertical: −20.0 m = (7.50 m/s)<i>t</i> − ½(9.8 m/s<sup>2</sup>)<i>t</i><sup>2</sup>, or 4.9<i>t</i><sup>2</sup> − 7.50<i>t</i> − 20.0 = 0 (<i>t</i> in s). Then <i>t</i> = (7.50 ± √(7.50<sup>2</sup> + 4(4.9)(20.0)))/9.8 = (7.50 ± 21.2)/9.8: 2.93 s or −1.40 s. Keep 2.93 s.</p>",
+      "<p>Check by splitting: it rises for 7.50/9.8 = 0.765 s, climbing 2.87 m, then falls 22.87 m from rest in √(2 × 22.87/9.8) = 2.16 s. Total 2.93 s.</p>",
+      "<p>Horizontal: Δ<i>x</i> = (12.99 m/s)(2.926 s) = 38.0 m.</p>",
+      "<p>Sense check: the level-ground formula would give 19.9 m, where the stone passes the cliff-top height (the dot in the figure); it then falls 20 m more.</p>"
+     ],
+     "answer": "<p>2.93 s; it lands 38.0 m from the base of the cliff.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up launches that start or end at another height",
+     "intro": "<p>Vertical equation with the real Δ<i>y</i> (up positive), solve for <i>t</i>, then go horizontal. <i>g</i> = 9.8 m/s<sup>2</sup>.</p>",
+     "items": [
+      {
+       "title": "Thrown up from a building: the quadratic",
+       "situation": "<p>A ball is thrown from a 30.0 m roof at 12.0 m/s, 40.0° above the horizontal. How long is it in the air?</p>",
+       "setup": [
+        "<i>v</i><sub>y0</sub> = (12.0 m/s) sin 40.0° = 7.71 m/s",
+        "−30.0 m = (7.71 m/s)<i>t</i> − ½(9.8 m/s<sup>2</sup>)<i>t</i><sup>2</sup>",
+        "4.9<i>t</i><sup>2</sup> − 7.71<i>t</i> − 30.0 = 0 → <i>t</i> = 3.38 s (not −1.81 s)"
+       ],
+       "note": "<p>It lands below the launch, so Δ<i>y</i> is negative; the other root is before the launch.</p>"
+      },
+      {
+       "title": "Thrown downward at an angle",
+       "situation": "<p>A ball is thrown from a bridge at 10.0 m/s, 25.0° <em>below</em> the horizontal. Write its launch components (up positive).</p>",
+       "setup": [
+        "<i>v</i><sub>x0</sub> = (10.0 m/s) cos 25.0° = 9.06 m/s",
+        "<i>v</i><sub>y0</sub> = −(10.0 m/s) sin 25.0° = −4.23 m/s"
+       ],
+       "note": "<p>Below the horizontal means a negative <i>v</i><sub>y0</sub>; it lands sooner than a horizontal throw.</p>"
+      },
+      {
+       "title": "Landing higher than the launch: two answers",
+       "situation": "<p>A basketball leaves a player’s hands 2.00 m above the floor with <i>v</i><sub>y0</sub> = 7.00 m/s. When is it level with the 3.05 m rim?</p>",
+       "setup": [
+        "1.05 m = (7.00 m/s)<i>t</i> − ½(9.8 m/s<sup>2</sup>)<i>t</i><sup>2</sup>",
+        "4.9<i>t</i><sup>2</sup> − 7.00<i>t</i> + 1.05 = 0 → <i>t</i> = 0.170 s or 1.26 s"
+       ],
+       "note": "<p>Rim height going up, then coming down. A shot that drops in uses the later time.</p>"
+      },
+      {
+       "title": "Speed at a given height, without the time",
+       "situation": "<p>A stone is thrown from a 20.0 m cliff with <i>v</i><sub>x0</sub> = 6.00 m/s and <i>v</i><sub>y0</sub> = 8.00 m/s. How fast is it moving as it reaches the ground?</p>",
+       "setup": [
+        "<i>v</i><sub>y</sub><sup>2</sup> = (8.00 m/s)<sup>2</sup> − 2(9.8 m/s<sup>2</sup>)(−20.0 m) = 456 m<sup>2</sup>/s<sup>2</sup>",
+        "<i>v</i><sub>y</sub> = −21.4 m/s (moving down: negative root)",
+        "<i>v</i> = √(6.00<sup>2</sup> + 21.4<sup>2</sup>) m/s = 22.2 m/s"
+       ],
+       "note": "<p>The time-free equation is the fastest route to a velocity at a known height.</p>"
+      },
+      {
+       "title": "When the level-ground range does not apply",
+       "situation": "<p>A golf ball is hit at 30.0 m/s, 20.0° above the horizontal, from a tee 6.00 m above the fairway where it lands. A classmate writes <i>R</i> = <i>v</i><sub>0</sub><sup>2</sup> sin 2<i>θ</i>/<i>g</i> = 59.0 m. Is that right?</p>",
+       "setup": [
+        "No: that formula needs Δ<i>y</i> = 0, and here Δ<i>y</i> = −6.00 m",
+        "<i>v</i><sub>x0</sub> = (30.0 m/s) cos 20.0° = 28.19 m/s,  <i>v</i><sub>y0</sub> = (30.0 m/s) sin 20.0° = 10.26 m/s",
+        "−6.00 m = (10.26 m/s)<i>t</i> − ½(9.8 m/s<sup>2</sup>)<i>t</i><sup>2</sup> → <i>t</i> = 2.570 s",
+        "Δ<i>x</i> = (28.19 m/s)(2.570 s) = 72.5 m"
+       ],
+       "note": "<p>Landing below the tee, it flies longer and 13 m farther. Check Δ<i>y</i> before using a level-ground result.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: level-ground shortcuts off a cliff",
+     "html": "<p><i>t</i><sub>flight</sub> = 2<i>v</i><sub>y0</sub>/<i>g</i> and <i>R</i> = <i>v</i><sub>0</sub><sup>2</sup> sin 2<i>θ</i>/<i>g</i> assume Δ<i>y</i> = 0; off a cliff they stop the ball in midair at launch height. Go back to <i>y</i> − <i>y</i><sub>0</sub> = <i>v</i><sub>y0</sub><i>t</i> − ½<i>gt</i><sup>2</sup>. <i>t</i><sub>top</sub> and <i>H</i> stay safe: they only use the top.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>From the top of a cliff, ball 1 is thrown horizontally and ball 2 at the same speed 30° above the horizontal. Which reaches the ground first? (Air resistance negligible.)</p>",
+     "choices": [
+      "Ball 1",
+      "Ball 2",
+      "They land at the same time.",
+      "It depends on the launch speed."
+     ],
+     "answer": 0,
+     "explain": "<p><b>Correct: ball 1.</b> Time depends only on the vertical motion. Ball 2 starts upward, so it rises, stops and then falls from above the cliff top: it is in the air longer.</p><ul><li>Ball 2 would land first only if thrown <em>downward</em>.</li><li>“Same time” needs the same <i>v</i><sub>y0</sub>, like a dropped ball and a horizontal throw.</li><li>At any speed, ball 2 has an upward <i>v</i><sub>y0</sub> and ball 1 does not.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Graphs of projectile motion",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>The lesson ball again (<i>v</i><sub>x0</sub> = 8.0 m/s, <i>v</i><sub>y0</sub> = 14.7 m/s, 3.00 s, 24.0 m, 11.0 m peak). Each direction has its own graphs, read with the slope and area rules of topic 1.3.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Horizontal position against time: a straight line from 0 at t = 0 to 24.0 m at 3.00 s.",
+       "caption": "<i>x</i>–<i>t</i>: a straight line; its slope is <i>v</i><sub>x</sub> = 8.0 m/s.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>x</i> (m)",
+       "x": {
+        "min": 0,
+        "max": 3.2
+       },
+       "y": {
+        "min": 0,
+        "max": 26
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           3.0,
+           24.0
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      },
+      {
+       "type": "xy",
+       "alt": "Height against time: a parabola opening downward, from 0 up to 11.0 m at 1.50 s and back to 0 at 3.00 s.",
+       "caption": "<i>y</i>–<i>t</i>: a downward parabola; its slope (<i>v</i><sub>y</sub>) is zero at the top.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>y</i> (m)",
+       "x": {
+        "min": 0,
+        "max": 3.2
+       },
+       "y": {
+        "min": 0,
+        "max": 13
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           0.05,
+           0.723
+          ],
+          [
+           0.1,
+           1.421
+          ],
+          [
+           0.15,
+           2.095
+          ],
+          [
+           0.2,
+           2.744
+          ],
+          [
+           0.25,
+           3.369
+          ],
+          [
+           0.3,
+           3.969
+          ],
+          [
+           0.35,
+           4.545
+          ],
+          [
+           0.4,
+           5.096
+          ],
+          [
+           0.45,
+           5.623
+          ],
+          [
+           0.5,
+           6.125
+          ],
+          [
+           0.55,
+           6.603
+          ],
+          [
+           0.6,
+           7.056
+          ],
+          [
+           0.65,
+           7.485
+          ],
+          [
+           0.7,
+           7.889
+          ],
+          [
+           0.75,
+           8.269
+          ],
+          [
+           0.8,
+           8.624
+          ],
+          [
+           0.85,
+           8.955
+          ],
+          [
+           0.9,
+           9.261
+          ],
+          [
+           0.95,
+           9.543
+          ],
+          [
+           1.0,
+           9.8
+          ],
+          [
+           1.05,
+           10.033
+          ],
+          [
+           1.1,
+           10.241
+          ],
+          [
+           1.15,
+           10.425
+          ],
+          [
+           1.2,
+           10.584
+          ],
+          [
+           1.25,
+           10.719
+          ],
+          [
+           1.3,
+           10.829
+          ],
+          [
+           1.35,
+           10.915
+          ],
+          [
+           1.4,
+           10.976
+          ],
+          [
+           1.45,
+           11.013
+          ],
+          [
+           1.5,
+           11.025
+          ],
+          [
+           1.55,
+           11.013
+          ],
+          [
+           1.6,
+           10.976
+          ],
+          [
+           1.65,
+           10.915
+          ],
+          [
+           1.7,
+           10.829
+          ],
+          [
+           1.75,
+           10.719
+          ],
+          [
+           1.8,
+           10.584
+          ],
+          [
+           1.85,
+           10.425
+          ],
+          [
+           1.9,
+           10.241
+          ],
+          [
+           1.95,
+           10.033
+          ],
+          [
+           2.0,
+           9.8
+          ],
+          [
+           2.05,
+           9.543
+          ],
+          [
+           2.1,
+           9.261
+          ],
+          [
+           2.15,
+           8.955
+          ],
+          [
+           2.2,
+           8.624
+          ],
+          [
+           2.25,
+           8.269
+          ],
+          [
+           2.3,
+           7.889
+          ],
+          [
+           2.35,
+           7.485
+          ],
+          [
+           2.4,
+           7.056
+          ],
+          [
+           2.45,
+           6.603
+          ],
+          [
+           2.5,
+           6.125
+          ],
+          [
+           2.55,
+           5.623
+          ],
+          [
+           2.6,
+           5.096
+          ],
+          [
+           2.65,
+           4.545
+          ],
+          [
+           2.7,
+           3.969
+          ],
+          [
+           2.75,
+           3.369
+          ],
+          [
+           2.8,
+           2.744
+          ],
+          [
+           2.85,
+           2.095
+          ],
+          [
+           2.9,
+           1.421
+          ],
+          [
+           2.95,
+           0.723
+          ],
+          [
+           3.0,
+           -0.0
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 1.5,
+         "y": 11.025,
+         "text": "top"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Horizontal velocity against time: a flat line at 8.0 m/s from 0 to 3.00 s.",
+       "caption": "<i>v</i><sub>x</sub>–<i>t</i>: flat, because <i>a</i><sub>x</sub> = 0.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>v</i><sub>x</sub> (m/s)",
+       "x": {
+        "min": 0,
+        "max": 3.2
+       },
+       "y": {
+        "min": -16,
+        "max": 16
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           8.0
+          ],
+          [
+           3.0,
+           8.0
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      },
+      {
+       "type": "xy",
+       "alt": "Vertical velocity against time: a straight line from 14.7 m/s down through zero at 1.50 s to −14.7 m/s at 3.00 s.",
+       "caption": "<i>v</i><sub>y</sub>–<i>t</i>: one straight line of slope −9.8 m/s<sup>2</sup>, crossing zero at the top.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>v</i><sub>y</sub> (m/s)",
+       "x": {
+        "min": 0,
+        "max": 3.2
+       },
+       "y": {
+        "min": -16,
+        "max": 16
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           14.7
+          ],
+          [
+           3.0,
+           -14.7
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 1.5,
+         "y": 0,
+         "text": "top"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Horizontal:</b> <i>x</i>–<i>t</i> is a straight line of slope <i>v</i><sub>x</sub> = 24.0 m/3.00 s = 8.0 m/s; <i>v</i><sub>x</sub>–<i>t</i> is flat; <i>a</i><sub>x</sub>–<i>t</i> is zero.</p><p><b>Vertical:</b> <i>y</i>–<i>t</i> is a downward parabola, flat at the top (1.50 s). <i>v</i><sub>y</sub>–<i>t</i> is <em>one</em> straight line of slope −9.8 m/s<sup>2</sup> from +14.7 m/s through zero to −14.7 m/s; its area is +11.0 m up to the top and −11.0 m after. <i>a</i><sub>y</sub>–<i>t</i> is flat at −9.8 m/s<sup>2</sup>, the top included.</p><p><b>Speed</b> falls from 16.7 m/s to 8.0 m/s (not zero) at the top and rises back: a rounded valley. With down positive the vertical graphs flip sign.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Graph problem: reading a <i>v</i><sub>y</sub>–<i>t</i> graph",
+     "problem": "<p>The graph shows the vertical velocity of a ball kicked from level ground (up positive) until it lands. Its horizontal velocity is 6.0 m/s throughout. Find (a) the time in the air, (b) the maximum height, (c) the range, (d) the launch speed and angle.</p>",
+     "steps": [
+      "<p>(a) The line ends at the landing, 2.0 s. Check: slope = (−9.8 − 9.8) m/s ÷ 2.0 s = −9.8 m/s<sup>2</sup> = −<i>g</i>.</p>",
+      "<p>(b) It rises until <i>v</i><sub>y</sub> = 0 at 1.0 s. The rise is the triangle’s area: ½(1.0 s)(9.8 m/s) = 4.9 m.</p>",
+      "<p>(c) <i>R</i> = (6.0 m/s)(2.0 s) = 12 m.</p>",
+      "<p>(d) <i>v</i><sub>y0</sub> = 9.8 m/s from the graph: <i>v</i><sub>0</sub> = √(6.0<sup>2</sup> + 9.8<sup>2</sup>) m/s = 11.5 m/s at tan<sup>−1</sup>(9.8/6.0) = 58.5°. Check: 2(9.8)/9.8 = 2.0 s and 9.8<sup>2</sup>/19.6 = 4.9 m agree.</p>"
+     ],
+     "answer": "<p>(a) 2.0 s; (b) 4.9 m; (c) 12 m; (d) 11.5 m/s at 58.5° above the horizontal.</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Vertical velocity of a kicked ball against time: a straight line from 9.8 m/s at t = 0 through zero at 1.0 s to −9.8 m/s at 2.0 s, when it lands.",
+       "caption": "Up positive. The horizontal component is 6.0 m/s throughout.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>v</i><sub>y</sub> (m/s)",
+       "x": {
+        "min": 0,
+        "max": 2.5,
+        "ticks": [
+         0,
+         0.5,
+         1.0,
+         1.5,
+         2.0,
+         2.5
+        ]
+       },
+       "y": {
+        "min": -12,
+        "max": 12,
+        "ticks": [
+         -9.8,
+         -4.9,
+         0,
+         4.9,
+         9.8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           9.8
+          ],
+          [
+           2.0,
+           -9.8
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A ball is launched upward at an angle from level ground (up positive). Which describes its <i>v</i><sub>x</sub>–<i>t</i> and <i>v</i><sub>y</sub>–<i>t</i> graphs?</p>",
+     "choices": [
+      "<i>v</i><sub>x</sub>: flat; <i>v</i><sub>y</sub>: a straight line sloping down, crossing zero at the top",
+      "<i>v</i><sub>x</sub>: sloping down; <i>v</i><sub>y</sub>: flat",
+      "<i>v</i><sub>x</sub>: flat; <i>v</i><sub>y</sub>: a V that touches zero at the top",
+      "Both: straight lines of slope −<i>g</i>"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Correct.</b> <i>a</i><sub>x</sub> = 0 keeps <i>v</i><sub>x</sub> constant; constant <i>a</i><sub>y</sub> = −<i>g</i> makes <i>v</i><sub>y</sub> fall steadily, straight through zero into negative values.</p><ul><li>The second swaps the directions: gravity changes <i>v</i><sub>y</sub>, not <i>v</i><sub>x</sub>.</li><li>A V is the shape of a <em>speed</em> graph; <i>v</i><sub>y</sub> goes negative.</li><li>Only the vertical component feels <i>g</i>.</li></ul>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: a V-shaped <i>v</i><sub>y</sub> graph, or a speed graph that touches zero",
+     "html": "<p>After the top, <i>v</i><sub>y</sub> keeps decreasing along the same straight line into negative values. The always-positive V-like curve is the <em>speed</em>, and for an angled launch it bottoms out at <i>v</i><sub>x</sub>, never zero.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Follow the ball: velocity components and graphs",
+     "intro": "<p>Choose the launch components and move the clock, or press Play. Graphs: the path, and the velocity components against time. The drawing adds <i>v</i><sub>x</sub> and <i>v</i><sub>y</sub> tip to tail at that instant.</p>",
+     "params": [
+      {
+       "id": "vx0",
+       "label": "Horizontal launch component",
+       "sym": "<i>v</i><sub>x0</sub>",
+       "min": 0,
+       "max": 20,
+       "step": 0.5,
+       "value": 8,
+       "unit": "m/s"
+      },
+      {
+       "id": "vy0",
+       "label": "Vertical launch component",
+       "sym": "<i>v</i><sub>y0</sub>",
+       "min": 2,
+       "max": 20,
+       "step": 0.1,
+       "value": 14.7,
+       "unit": "m/s"
+      },
+      {
+       "id": "t",
+       "label": "Time since launch",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 4.2,
+       "step": 0.05,
+       "value": 0.75,
+       "unit": "s"
+      }
+     ],
+     "values": [
+      {
+       "id": "T",
+       "label": "Time in the air",
+       "sym": "<i>t</i><sub>flight</sub>",
+       "expr": "2*vy0/9.8",
+       "unit": "s",
+       "digits": 2
+      },
+      {
+       "id": "tt",
+       "label": "clock, stopped at landing",
+       "expr": "min(t, T)",
+       "hide": true
+      },
+      {
+       "id": "x",
+       "label": "Horizontal position",
+       "sym": "<i>x</i>",
+       "expr": "vx0*tt",
+       "unit": "m",
+       "digits": 1
+      },
+      {
+       "id": "y",
+       "label": "Height",
+       "sym": "<i>y</i>",
+       "expr": "vy0*tt - 4.9*tt^2",
+       "unit": "m",
+       "digits": 1
+      },
+      {
+       "id": "vx",
+       "label": "Horizontal velocity",
+       "sym": "<i>v</i><sub>x</sub>",
+       "expr": "vx0",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "vy",
+       "label": "Vertical velocity",
+       "sym": "<i>v</i><sub>y</sub>",
+       "expr": "vy0 - 9.8*tt",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "sp",
+       "label": "Speed",
+       "sym": "<i>v</i>",
+       "expr": "hypot(vx, vy)",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "dir",
+       "label": "Direction (+ above, − below the horizontal)",
+       "expr": "atan2d(vy, vx)",
+       "unit": "°",
+       "digits": 0
+      },
+      {
+       "id": "H",
+       "label": "h",
+       "expr": "vy0^2/(2*9.8)",
+       "hide": true
+      },
+      {
+       "id": "xm",
+       "label": "h",
+       "expr": "max(0.5, 1.1*vx0*T, 1.5*H)",
+       "hide": true
+      },
+      {
+       "id": "ym",
+       "label": "h",
+       "expr": "1.2*H",
+       "hide": true
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Path of the ball launched with components {vx0|1} m/s and {vy0|1} m/s; at t = {tt|2} s it is at x = {x|1} m, y = {y|1} m.",
+       "xLabel": "Horizontal position (m)",
+       "yLabel": "Height (m)",
+       "x": {
+        "min": "=-0.04*xm",
+        "max": "=xm"
+       },
+       "y": {
+        "min": 0,
+        "max": "=ym"
+       },
+       "curves": [
+        {
+         "name": "path",
+         "var": "s",
+         "from": "0",
+         "to": "T",
+         "x": "vx0*s",
+         "y": "vy0*s - 4.9*s^2"
+        }
+       ],
+       "points": [
+        {
+         "x": "x",
+         "y": "y",
+         "text": "now"
+        }
+       ]
+      },
+      {
+       "alt": "Velocity components against time: vx flat at {vx0|1} m/s, vy a straight line from {vy0|1} m/s down to −{vy0|1} m/s at {T|2} s; now vy = {vy|1} m/s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Velocity (m/s)",
+       "x": {
+        "min": 0,
+        "max": "=1.05*T"
+       },
+       "y": {
+        "min": "=-1.1*vy0",
+        "max": "=1.1*hypot(vx0, vy0)"
+       },
+       "curves": [
+        {
+         "name": "<i>v</i><sub>x</sub>",
+         "var": "s",
+         "from": "0",
+         "to": "T",
+         "y": "vx0"
+        },
+        {
+         "name": "<i>v</i><sub>y</sub>",
+         "var": "s",
+         "from": "0",
+         "to": "T",
+         "y": "vy0 - 9.8*s"
+        },
+        {
+         "name": "speed",
+         "var": "s",
+         "from": "0",
+         "to": "T",
+         "y": "hypot(vx0, vy0 - 9.8*s)",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "tt",
+         "y": "vx",
+         "text": ""
+        },
+        {
+         "x": "tt",
+         "y": "vy",
+         "text": "now"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "The velocity at t = {tt|2} s drawn from one point: a horizontal component of {vx|1} m/s and a vertical component of {vy|1} m/s added tip to tail, giving {sp|1} m/s. An orange arrow shows the acceleration g, always downward.",
+       "caption": "Now: <i>v</i><sub>x</sub> = {vx|1} m/s, <i>v</i><sub>y</sub> = {vy|1} m/s, speed {sp|1} m/s.",
+       "items": [
+        {
+         "k": "line",
+         "from": [
+          24,
+          130
+         ],
+         "to": [
+          175,
+          130
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          40,
+          2
+         ],
+         "to": [
+          40,
+          258
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 183,
+         "y": 130,
+         "text": "+<i>x</i>",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 40,
+         "y": -8,
+         "text": "+<i>y</i>",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          40,
+          130
+         ],
+         "to": [
+          "=40+6*vx",
+          130
+         ],
+         "kind": "vel",
+         "label": "<i>v</i><sub>x</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=40+6*vx",
+          130
+         ],
+         "to": [
+          "=40+6*vx",
+          "=130-6*vy"
+         ],
+         "kind": "vel",
+         "label": "<i>v</i><sub>y</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          40,
+          130
+         ],
+         "to": [
+          "=40+6*vx",
+          "=130-6*vy"
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          215,
+          90
+         ],
+         "dir": 270,
+         "len": 40,
+         "kind": "acc",
+         "label": "<i>g</i>"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play: the <i>v</i><sub>x</sub> arrow never changes; the <i>v</i><sub>y</sub> arrow shrinks, vanishes at the top and grows downward, changing by 9.8 m/s every second.</p>",
+      "<p>On the second graph the speed (dashed) is smallest at the top, where it equals <i>v</i><sub>x</sub>, not zero; it lands at its launch speed.</p>",
+      "<p>Change <i>v</i><sub>x0</sub> only: the path stretches sideways; time and height stay the same, set by <i>v</i><sub>y0</sub> alone. At <i>v</i><sub>x0</sub> = 0 it is a straight-up throw.</p>",
+      "<p>The resultant <i>v</i> always points along the path.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Air resistance, qualitatively",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>You may be asked in words what air resistance would change. The air pushes on a moving ball opposite its velocity, harder at higher speed. So <i>v</i><sub>x</sub> now <em>decreases</em>; on the way up the push helps gravity stop the rise; on the way down it works against gravity.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Sketch of two paths launched with the same velocity at 45 degrees. Without air resistance: a symmetric parabola. With air resistance (dashed): lower, shorter, and coming down more steeply than it went up.",
+       "caption": "Same launch: with air resistance (dashed) the path is lower and shorter, and the way down is steeper than the way up.",
+       "xLabel": "Horizontal distance",
+       "yLabel": "Height",
+       "x": {
+        "min": 0,
+        "max": 68,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 22,
+        "ticks": "none"
+       },
+       "series": [
+        {
+         "name": "no air resistance",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           2.44,
+           2.34
+          ],
+          [
+           4.88,
+           4.5
+          ],
+          [
+           7.32,
+           6.47
+          ],
+          [
+           9.79,
+           8.28
+          ],
+          [
+           12.23,
+           9.88
+          ],
+          [
+           14.67,
+           11.29
+          ],
+          [
+           17.15,
+           12.53
+          ],
+          [
+           19.59,
+           13.56
+          ],
+          [
+           22.03,
+           14.41
+          ],
+          [
+           24.5,
+           15.07
+          ],
+          [
+           26.94,
+           15.55
+          ],
+          [
+           29.38,
+           15.83
+          ],
+          [
+           31.86,
+           15.93
+          ],
+          [
+           34.29,
+           15.83
+          ],
+          [
+           36.73,
+           15.56
+          ],
+          [
+           39.17,
+           15.09
+          ],
+          [
+           41.65,
+           14.43
+          ],
+          [
+           44.09,
+           13.59
+          ],
+          [
+           46.53,
+           12.56
+          ],
+          [
+           49.0,
+           11.32
+          ],
+          [
+           51.44,
+           9.92
+          ],
+          [
+           53.88,
+           8.33
+          ],
+          [
+           56.36,
+           6.52
+          ],
+          [
+           58.8,
+           4.56
+          ],
+          [
+           61.24,
+           2.4
+          ],
+          [
+           63.71,
+           0.03
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "with air resistance",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           2.12,
+           2.05
+          ],
+          [
+           4.21,
+           3.92
+          ],
+          [
+           6.21,
+           5.56
+          ],
+          [
+           8.18,
+           7.04
+          ],
+          [
+           10.07,
+           8.31
+          ],
+          [
+           11.95,
+           9.42
+          ],
+          [
+           13.76,
+           10.34
+          ],
+          [
+           15.55,
+           11.11
+          ],
+          [
+           17.28,
+           11.71
+          ],
+          [
+           19.01,
+           12.16
+          ],
+          [
+           20.67,
+           12.44
+          ],
+          [
+           22.34,
+           12.58
+          ],
+          [
+           23.94,
+           12.57
+          ],
+          [
+           25.55,
+           12.41
+          ],
+          [
+           27.1,
+           12.1
+          ],
+          [
+           28.65,
+           11.65
+          ],
+          [
+           30.14,
+           11.07
+          ],
+          [
+           31.64,
+           10.35
+          ],
+          [
+           33.08,
+           9.5
+          ],
+          [
+           34.53,
+           8.5
+          ],
+          [
+           35.92,
+           7.4
+          ],
+          [
+           37.3,
+           6.15
+          ],
+          [
+           38.64,
+           4.8
+          ],
+          [
+           39.97,
+           3.31
+          ],
+          [
+           41.25,
+           1.72
+          ],
+          [
+           42.52,
+           0.01
+          ]
+         ],
+         "mode": "curve",
+         "dash": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Compared with the same launch without air: the peak is <b>lower</b> and the range <b>shorter</b>; it comes down <b>more steeply</b> than it went up, and takes longer doing so; it <b>lands slower</b> than launched; and the best angle drops <b>below 45°</b> (about 42° for a ball at 25 m/s that loses a third of its range). The two motions are no longer independent, because the push depends on the whole speed.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A ball is launched at 45° above level ground. Compared with no air resistance, air resistance makes the ball</p>",
+     "choices": [
+      "land at the same spot, but later",
+      "peak lower and land closer, coming down more steeply than it rose",
+      "peak lower but land farther, because it falls more slowly",
+      "follow the same path, only more slowly"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Correct.</b> The backward push lowers <i>v</i><sub>x</sub> throughout and helps stop the rise: a lower peak and a shorter range. Having lost horizontal speed, it descends more steeply.</p><ul><li>The landing spot must move: <i>v</i><sub>x</sub> keeps shrinking.</li><li>It falls a little more slowly near the end, but has lost so much <i>v</i><sub>x</sub> that it lands closer.</li><li>The path itself changes shape.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "In the lab",
+   "blocks": [
+    {
+     "kind": "lab",
+     "title": "Projectile experiments: what to measure and what to graph",
+     "html": "<p><b>Launch speed with a meter stick.</b> Roll a ball down a short ramp and off a level table. Measure the height <i>h</i> from the floor to the bottom of the ball at the edge, and the distance <i>D</i> from the point below the edge (use a plumb line) to the landing mark (carbon paper or a sand tray). Then <i>t</i> = √(2<i>h</i>/<i>g</i>) and <i>v</i><sub>0</sub> = <i>D</i>/<i>t</i>. Release from the same marked point each time (that controls <i>v</i><sub>0</sub>) and average five trials.</p><p><b>Linearize.</b> Keep the release point and change the table height. Since <i>D</i> = <i>v</i><sub>0</sub>√(2<i>h</i>/<i>g</i>) is not linear in <i>h</i>, square it: <i>D</i><sup>2</sup> = (2<i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>)<i>h</i>. Plot <i>D</i><sup>2</sup> (dependent) against <i>h</i> (independent). A straight line through the origin supports the model; its slope is 2<i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>, so <i>v</i><sub>0</sub> = √(<i>g</i> × slope/2). Controlled: ball, ramp, release point.</p><p><b>Video analysis.</b> Film a toss beside a meter stick and track it frame by frame: <i>x</i>–<i>t</i> comes out straight and <i>v</i><sub>y</sub>–<i>t</i> a line of slope close to −9.8 m/s<sup>2</sup>, evidence that the motions are independent. <b>Launch angle:</b> with a spring launcher at one setting, landing at its launch height, complementary angles land together and 45° farthest; <i>R</i> against sin 2<i>θ</i> is a line through the origin of slope <i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>.</p><p><b>Errors.</b> <i>h</i> measured from the wrong point; a ramp end that is not level (<i>v</i><sub>y0</sub> ≠ 0); air resistance (large for a ping-pong ball). Never stopwatch a half-second fall: reaction time (about 0.2 s) swamps it.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Lab data: five table heights from 0.400 m to 1.200 m, the landing distance for each (0.606 to 1.046 m), and the landing distance squared.",
+       "caption": "Same ball, same release point on the ramp; each distance is the mean of five trials.",
+       "headers": [
+        "<i>h</i> (m)",
+        "<i>D</i> (m)",
+        "<i>D</i><sup>2</sup> (m<sup>2</sup>)"
+       ],
+       "rows": [
+        [
+         "0.400",
+         "0.606",
+         "0.367"
+        ],
+        [
+         "0.600",
+         "0.727",
+         "0.529"
+        ],
+        [
+         "0.800",
+         "0.854",
+         "0.729"
+        ],
+        [
+         "1.000",
+         "0.940",
+         "0.884"
+        ],
+        [
+         "1.200",
+         "1.046",
+         "1.094"
+        ]
+       ]
+      },
+      {
+       "type": "xy",
+       "alt": "Graph of landing distance squared against table height: five points close to a straight line through the origin; the best-fit line has slope 0.904 m.",
+       "caption": "<i>D</i><sup>2</sup> against <i>h</i> is a straight line through the origin; slope = 2<i>v</i><sub>0</sub><sup>2</sup>/<i>g</i> = 0.904 m.",
+       "xLabel": "Table height <i>h</i> (m)",
+       "yLabel": "<i>D</i><sup>2</sup> (m<sup>2</sup>)",
+       "x": {
+        "min": 0,
+        "max": 1.4
+       },
+       "y": {
+        "min": 0,
+        "max": 1.3
+       },
+       "series": [
+        {
+         "name": "measured",
+         "pts": [
+          [
+           0.4,
+           0.367
+          ],
+          [
+           0.6,
+           0.529
+          ],
+          [
+           0.8,
+           0.729
+          ],
+          [
+           1.0,
+           0.884
+          ],
+          [
+           1.2,
+           1.094
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best fit",
+         "pts": [
+          [
+           0.0,
+           -0.003
+          ],
+          [
+           1.35,
+           1.218
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Lab analysis: launch speed from the slope",
+     "problem": "<p>The best-fit line of <i>D</i><sup>2</sup> against <i>h</i> above passes through (0.300 m, 0.268 m<sup>2</sup>) and (1.200 m, 1.082 m<sup>2</sup>). Find the launch speed. <i>g</i> = 9.8 m/s<sup>2</sup>.</p>",
+     "steps": [
+      "<p>Model: <i>D</i><sup>2</sup> = (2<i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>)<i>h</i>, a line through the origin with slope 2<i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>.</p>",
+      "<p>Slope from two far-apart points on the line (not data points): (1.082 − 0.268) m<sup>2</sup> ÷ (1.200 − 0.300) m = 0.904 m. Units check: (m<sup>2</sup>/s<sup>2</sup>)/(m/s<sup>2</sup>) = m.</p>",
+      "<p><i>v</i><sub>0</sub><sup>2</sup> = <i>g</i> × slope/2 = (9.8 m/s<sup>2</sup>)(0.904 m)/2 = 4.43 m<sup>2</sup>/s<sup>2</sup>, so <i>v</i><sub>0</sub> = 2.10 m/s.</p>",
+      "<p>Sense check: the intercept is near zero, as the model predicts; one trial (0.854 m from 0.800 m) gives 2.11 m/s.</p>"
+     ],
+     "answer": "<p><i>v</i><sub>0</sub> = 2.10 m/s.</p>"
+    }
+   ]
+  },
+  {
+   "title": "On the AP exam",
+   "blocks": [
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks about projectiles",
+     "html": "<p><b>Multiple choice</b> favors reasoning: which ball lands first; ranking times, heights or ranges; speed or acceleration at the top; doubling the speed; the right <i>v</i><sub>x</sub>–<i>t</i> and <i>v</i><sub>y</sub>–<i>t</i> graphs; where the plane is when its crate lands.</p><p><b>Free response</b> asks you to <b>derive</b> (start from a sheet equation: the sheet prints <i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>x0</sub><i>t</i> + ½<i>a</i><sub>x</sub><i>t</i><sup>2</sup>; write it for <i>y</i>, substitute <i>a</i><sub>y</sub> = −<i>g</i> and the given <i>v</i><sub>y0</sub>, solve, and use only the given symbols), to <b>sketch</b> graphs (labeled axes, <i>v</i><sub>y</sub> crossing zero at the top, <i>v</i><sub>x</sub> flat), and to <b>justify</b>.</p><p>A full-credit justification names each direction and its reason: “Both balls start with zero vertical velocity and fall the same height with the same acceleration <i>g</i>, so by <i>h</i> = ½<i>gt</i><sup>2</sup> they take the same time. Ball A’s larger horizontal velocity, constant during the fall, carries it farther in that time.” Make the claim match the equation: from <i>D</i> = <i>v</i><sub>0</sub>√(2<i>h</i>/<i>g</i>), doubling <i>v</i><sub>0</sub> doubles <i>D</i>.</p><p>Habits that earn points: state which way is positive; split the launch velocity first; keep the directions in separate equations; substitute with units.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Symbolic: maximum height compared with range",
+     "problem": "<p>A ball is launched from level ground at speed <i>v</i><sub>0</sub> and angle <i>θ</i>. Derive the ratio <i>H</i>/<i>R</i> of its maximum height to its range in terms of <i>θ</i>, and find the angle at which <i>H</i> = <i>R</i>.</p>",
+     "steps": [
+      "<p>From the kinematics results: <i>H</i> = <i>v</i><sub>y0</sub><sup>2</sup>/(2<i>g</i>) (<i>v</i><sub>y</sub> = 0 at the top) and <i>R</i> = 2<i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>/<i>g</i> (Δ<i>y</i> = 0 at landing).</p>",
+      "<p>Divide: <i>H</i>/<i>R</i> = [<i>v</i><sub>y0</sub><sup>2</sup>/(2<i>g</i>)] × [<i>g</i>/(2<i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>)] = <i>v</i><sub>y0</sub>/(4<i>v</i><sub>x0</sub>) = ¼ tan <i>θ</i>, since <i>v</i><sub>y0</sub>/<i>v</i><sub>x0</sub> = tan <i>θ</i>. <i>g</i> and <i>v</i><sub>0</sub> cancel.</p>",
+      "<p><i>H</i> = <i>R</i> when tan <i>θ</i> = 4: <i>θ</i> = 76.0°.</p>",
+      "<p>Checks: at 45°, <i>H</i> = ¼<i>R</i> (section 7’s table: 10.2 m and 40.8 m); near 90° the ratio grows without limit, as <i>R</i> goes to zero.</p>"
+     ],
+     "answer": "<p><i>H</i>/<i>R</i> = ¼ tan <i>θ</i>; <i>H</i> = <i>R</i> at <i>θ</i> = 76.0°.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A free-response part says: “A ball is launched horizontally with speed <i>v</i><sub>0</sub> from height <i>h</i>. Derive an expression for the horizontal distance it travels before landing.” Which work earns the derivation point?</p>",
+     "choices": [
+      "<i>D</i> = <i>v</i><sub>0</sub><sup>2</sup> sin 2<i>θ</i>/<i>g</i> with <i>θ</i> = 0",
+      "<i>D</i> = <i>v</i><sub>0</sub><i>t</i> with <i>t</i> = <i>h</i>/<i>v</i><sub>0</sub>",
+      "−<i>h</i> = 0 − ½<i>gt</i><sup>2</sup>, so <i>t</i> = √(2<i>h</i>/<i>g</i>); <i>D</i> = <i>v</i><sub>0</sub><i>t</i> = <i>v</i><sub>0</sub>√(2<i>h</i>/<i>g</i>)",
+      "<i>D</i> = <i>h</i>, since it moves as far sideways as it falls"
+     ],
+     "answer": 2,
+     "explain": "<p>It starts from the sheet’s position equation, written vertically with <i>v</i><sub>y0</sub> = 0 and <i>a</i><sub>y</sub> = −<i>g</i>, finds the time and uses it horizontally.</p><ul><li>The range formula needs Δ<i>y</i> = 0, and at <i>θ</i> = 0 it gives <i>D</i> = 0.</li><li><i>h</i>/<i>v</i><sub>0</sub> divides a vertical distance by a horizontal speed.</li><li>Nothing ties <i>D</i> to <i>h</i> alone; <i>D</i> depends on <i>v</i><sub>0</sub>.</li></ul>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "A projectile: constant velocity horizontally (<i>a</i><sub>x</sub> = 0), free fall vertically (<i>a</i><sub>y</sub> = −<i>g</i>, up positive); the two share only the time.",
+  "Split the launch velocity first: <i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> cos <i>θ</i>, <i>v</i><sub>y0</sub> = <i>v</i><sub>0</sub> sin <i>θ</i>; each equation gets only its own direction’s component.",
+  "Working equations: <i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>x0</sub><i>t</i>; <i>v</i><sub>y</sub> = <i>v</i><sub>y0</sub> − <i>gt</i>; <i>y</i> = <i>y</i><sub>0</sub> + <i>v</i><sub>y0</sub><i>t</i> − ½<i>gt</i><sup>2</sup>; <i>v</i><sub>y</sub><sup>2</sup> = <i>v</i><sub>y0</sub><sup>2</sup> − 2<i>g</i>(<i>y</i> − <i>y</i><sub>0</sub>).",
+  "Horizontal launch from height <i>h</i>: <i>t</i> = √(2<i>h</i>/<i>g</i>) whatever the speed, <i>D</i> = <i>v</i><sub>0</sub><i>t</i>.",
+  "At any instant the speed is √(<i>v</i><sub>x</sub><sup>2</sup> + <i>v</i><sub>y</sub><sup>2</sup>) and tan <i>φ</i> = |<i>v</i><sub>y</sub>|/<i>v</i><sub>x</sub>; the velocity is tangent to the path.",
+  "At the top <i>v</i><sub>y</sub> = 0 but <i>v</i><sub>x</sub> is unchanged (speed <i>v</i><sub>0</sub> cos <i>θ</i>, not zero) and <i>a</i> is still <i>g</i> down. <i>t</i><sub>top</sub> = <i>v</i><sub>y0</sub>/<i>g</i>, <i>H</i> = <i>v</i><sub>y0</sub><sup>2</sup>/(2<i>g</i>).",
+  "Level ground only: <i>t</i><sub>flight</sub> = 2<i>v</i><sub>y0</sub>/<i>g</i>, <i>R</i> = 2<i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>/<i>g</i> = <i>v</i><sub>0</sub><sup>2</sup> sin 2<i>θ</i>/<i>g</i>; the path is symmetric and it lands at its launch speed.",
+  "Complementary angles (30° and 60°) share a range because they swap <i>v</i><sub>x0</sub> and <i>v</i><sub>y0</sub>; the steeper goes higher and stays up longer. 45° goes farthest: <i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>.",
+  "Doubling <i>v</i><sub>0</sub> doubles the time and quadruples <i>H</i> and <i>R</i>; 4 times the height of a horizontal launch doubles its time and distance.",
+  "Launch and landing heights differ: solve Δ<i>y</i> = <i>v</i><sub>y0</sub><i>t</i> − ½<i>gt</i><sup>2</sup> with the real Δ<i>y</i> (quadratic formula, + root; or split at the top).",
+  "Graphs: <i>x</i>–<i>t</i> straight, <i>y</i>–<i>t</i> a downward parabola, <i>v</i><sub>x</sub>–<i>t</i> flat, <i>v</i><sub>y</sub>–<i>t</i> one line of slope −<i>g</i>. Air resistance lowers the peak and shortens the range.",
+  "Lab: <i>v</i><sub>0</sub> = <i>D</i>/√(2<i>h</i>/<i>g</i>); linearize with <i>D</i><sup>2</sup> against <i>h</i>, slope 2<i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>."
+ ],
+ "vocab": [
+  {
+   "term": "projectile",
+   "def": "An object moving under gravity alone after it is launched, with air resistance negligible."
+  },
+  {
+   "term": "trajectory",
+   "def": "The path of a projectile; a parabola when air resistance is negligible."
+  },
+  {
+   "term": "launch speed, <i>v</i><sub>0</sub>",
+   "def": "The size of the velocity at the instant of launch."
+  },
+  {
+   "term": "launch angle, <i>θ</i>",
+   "def": "The angle of the launch velocity above (or below) the horizontal."
+  },
+  {
+   "term": "horizontal component, <i>v</i><sub>x</sub>",
+   "def": "The horizontal part of the velocity; constant for a projectile."
+  },
+  {
+   "term": "vertical component, <i>v</i><sub>y</sub>",
+   "def": "The vertical part of the velocity; it changes by 9.8 m/s each second."
+  },
+  {
+   "term": "independence of motion",
+   "def": "A projectile’s horizontal and vertical motions do not affect each other; they share only the time."
+  },
+  {
+   "term": "free fall",
+   "def": "Motion with gravity as the only influence: acceleration <i>g</i> = 9.8 m/s<sup>2</sup> downward."
+  },
+  {
+   "term": "horizontal launch",
+   "def": "A launch with a horizontal velocity (<i>θ</i> = 0), so <i>v</i><sub>y0</sub> = 0."
+  },
+  {
+   "term": "time of flight, <i>t</i><sub>flight</sub>",
+   "def": "The time a projectile spends in the air, launch to landing."
+  },
+  {
+   "term": "range, <i>R</i>",
+   "def": "The horizontal distance from the launch point to the landing point."
+  },
+  {
+   "term": "maximum height, <i>H</i>",
+   "def": "The greatest height above the launch point, reached where <i>v</i><sub>y</sub> = 0."
+  },
+  {
+   "term": "complementary angles",
+   "def": "Two angles adding to 90° (30° and 60°); at one launch speed they share a range on level ground."
+  },
+  {
+   "term": "air resistance",
+   "def": "The push of the air on a moving object, opposite its velocity; neglected unless stated."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>Why is a projectile’s horizontal velocity constant?</p>",
+   "a": "<p>Only gravity acts (air resistance negligible), and it acts straight down. Nothing acts sideways, so <i>a</i><sub>x</sub> = 0.</p>"
+  },
+  {
+   "q": "<p>How do you get <i>v</i><sub>x0</sub> and <i>v</i><sub>y0</sub> from the launch speed <i>v</i><sub>0</sub> and the angle <i>θ</i> above the horizontal?</p>",
+   "a": "<p>From the right triangle with <i>v</i><sub>0</sub> as hypotenuse: <i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> cos <i>θ</i> (side next to <i>θ</i>), <i>v</i><sub>y0</sub> = <i>v</i><sub>0</sub> sin <i>θ</i> (side opposite).</p>"
+  },
+  {
+   "q": "<p>A ball is launched horizontally from height <i>h</i>. How long does it fall, and where does that come from?</p>",
+   "a": "<p><i>t</i> = √(2<i>h</i>/<i>g</i>), from −<i>h</i> = −½<i>gt</i><sup>2</sup> with <i>v</i><sub>y0</sub> = 0. No launch speed in it: a dropped ball lands at the same time.</p>"
+  },
+  {
+   "q": "<p>At the highest point of an angled launch, what are the velocity and the acceleration?</p>",
+   "a": "<p><i>v</i><sub>y</sub> = 0 but <i>v</i><sub>x</sub> = <i>v</i><sub>0</sub> cos <i>θ</i>: the velocity is horizontal and the speed smallest, not zero. The acceleration is still <i>g</i> downward.</p>"
+  },
+  {
+   "q": "<p>Up positive, a ball is thrown from a bridge 25° <em>below</em> the horizontal and lands 12 m below its launch point. What are the signs of <i>a</i><sub>y</sub>, <i>v</i><sub>y0</sub> and Δ<i>y</i>?</p>",
+   "a": "<p>All three are negative: <i>a</i><sub>y</sub> = −9.8 m/s<sup>2</sup> (gravity points down the whole flight), <i>v</i><sub>y0</sub> = −<i>v</i><sub>0</sub> sin 25° (launched downward), Δ<i>y</i> = −12 m (it ends below its start).</p>"
+  },
+  {
+   "q": "<p>Give <i>t</i><sub>top</sub> and the maximum height <i>H</i> in terms of <i>v</i><sub>y0</sub>, and say where they come from.</p>",
+   "a": "<p><i>t</i><sub>top</sub> = <i>v</i><sub>y0</sub>/<i>g</i> from <i>v</i><sub>y</sub> = <i>v</i><sub>y0</sub> − <i>gt</i> = 0; <i>H</i> = <i>v</i><sub>y0</sub><sup>2</sup>/(2<i>g</i>) from <i>v</i><sub>y</sub><sup>2</sup> = <i>v</i><sub>y0</sub><sup>2</sup> − 2<i>g</i>Δ<i>y</i> with <i>v</i><sub>y</sub> = 0.</p>"
+  },
+  {
+   "q": "<p>On level ground, what are the time of flight and the range, and when do these formulas fail?</p>",
+   "a": "<p><i>t</i><sub>flight</sub> = 2<i>v</i><sub>y0</sub>/<i>g</i> and <i>R</i> = 2<i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>/<i>g</i> = <i>v</i><sub>0</sub><sup>2</sup> sin 2<i>θ</i>/<i>g</i>. They fail when the landing height differs from the launch height (cliffs, roofs, rims): then solve Δ<i>y</i> = <i>v</i><sub>y0</sub><i>t</i> − ½<i>gt</i><sup>2</sup> for <i>t</i> with the real Δ<i>y</i>.</p>"
+  },
+  {
+   "q": "<p>Why do 30° and 60° launches at the same speed land at the same spot on level ground?</p>",
+   "a": "<p>Complementary angles swap <i>v</i><sub>x0</sub> and <i>v</i><sub>y0</sub>, and the range depends on their product, 2<i>v</i><sub>x0</sub><i>v</i><sub>y0</sub>/<i>g</i>. The 60° ball still goes higher and stays up longer.</p>"
+  },
+  {
+   "q": "<p>Which launch angle gives the greatest range on level ground, and what is that range?</p>",
+   "a": "<p>45°, where the components are equal: <i>R</i><sub>max</sub> = <i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>. With air resistance, or launched from a height, the best angle is below 45°.</p>"
+  },
+  {
+   "q": "<p>At the same angle the launch speed doubles. What happens to the time in the air, the maximum height and the range?</p>",
+   "a": "<p>Time × 2, height × 4, range × 4: both components double, and <i>H</i> and <i>R</i> go as <i>v</i><sub>0</sub><sup>2</sup>.</p>"
+  },
+  {
+   "q": "<p>Describe the <i>v</i><sub>x</sub>–<i>t</i> and <i>v</i><sub>y</sub>–<i>t</i> graphs of a projectile (up positive).</p>",
+   "a": "<p><i>v</i><sub>x</sub>–<i>t</i> is flat. <i>v</i><sub>y</sub>–<i>t</i> is one straight line of slope −9.8 m/s<sup>2</sup> that crosses zero at the top and keeps going negative; it is not a V. Its area from launch to any time is the vertical displacement.</p>"
+  },
+  {
+   "q": "<p>A plane flying level drops a crate (air resistance negligible). Where is the plane when the crate lands?</p>",
+   "a": "<p>Directly above it: the crate keeps the plane’s horizontal velocity, so both cover the same horizontal distance during the fall.</p>"
+  },
+  {
+   "q": "<p>Qualitatively, what does air resistance do to a projectile’s path?</p>",
+   "a": "<p>Lower peak, shorter range, a steeper descent than rise, a slower landing, a best angle below 45°.</p>"
+  },
+  {
+   "q": "<p>In the lab, how do you find a ball’s launch speed off a table with a meter stick, and which graph tests the model?</p>",
+   "a": "<p>Measure <i>h</i> and <i>D</i>: <i>t</i> = √(2<i>h</i>/<i>g</i>), <i>v</i><sub>0</sub> = <i>D</i>/<i>t</i>. Varying <i>h</i>, plot <i>D</i><sup>2</sup> against <i>h</i>: a line through the origin of slope 2<i>v</i><sub>0</sub><sup>2</sup>/<i>g</i>.</p>"
+  }
+ ]
+}

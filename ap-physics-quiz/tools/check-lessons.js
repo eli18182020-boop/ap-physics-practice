@@ -34,7 +34,7 @@ const KINDS = ['text', 'figures', 'key', 'equation', 'example', 'check', 'trap',
 const FIGTYPES = ['fbd', 'scene', 'bars', 'xy', 'table']
 const MIN = { sections: 5, maxSections: 10, examples: 3, checks: 4, figures: 4, traps: 2, details: 2, exams: 1, words: 2500, maxWords: 7000, vocab: 5, maxVocab: 18, summary: 6, maxSummary: 14, goals: 3 }
 // version 2 lessons teach from the ground up: where each equation comes from, how it gets set up, a demonstration to play with
-const MIN2 = { maxSections: 12, maxWords: 10000, derives: 1, setups: 1, setupItems: 3, demos: 1, recall: 8, maxRecall: 16 }
+const MIN2 = { maxSections: 12, maxWords: 11000, derives: 1, setups: 1, setupItems: 3, demos: 1, recall: 8, maxRecall: 16 }
 let Expr = null
 for (const p of [path.join(__dirname, '../expr.js'), path.join(__dirname, '../../phys/expr.js')]) { if (fs.existsSync(p)) { Expr = require(p); break } }
 const RESERVED = new Set(['pi', 'e', 'if'].concat(Expr ? Expr.functions : []))

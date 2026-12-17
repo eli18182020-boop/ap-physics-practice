@@ -12,15 +12,16 @@
    passes (the gap grows), 50–74% holds (the same gap, halved), under 50% starts over from one day.
    The record is state.learn[topic].r = { b: reviews passed in a row (0–7), due: day number, last: day number,
    n: reviews done, lapse: reviews failed, h: [[day, percent], ...] (the latest 10) }. Day numbers are days since
-   1970 (UTC), like the rest of the saved progress. */
+   1970 counted in the student's own time zone, so a "day" here ends at their midnight, not in the afternoon or
+   evening (as UTC days would for students in the Americas). */
 (function (g) {
   'use strict'
   var UI = g.UI, h = UI.h, App = g.App
   var DAY = 86400000, INT = [1, 3, 7, 14, 30, 60, 120, 180], MASTER_BOX = 3, PER_SESSION = 6
   function S() { return App.S }
   function B() { return S().B }
-  function today() { return Math.floor(Date.now() / DAY) }
-  function dayOf(ms) { return Math.floor(ms / DAY) }
+  function dayOf(ms) { return Math.floor((ms - new Date(ms).getTimezoneOffset() * 60000) / DAY) }
+  function today() { return dayOf(Date.now()) }
   function allTopics() { return B().allTopics || B().topics }
   function allUnits() { return B().allUnits || B().units }
   function hasPractice(id) { return B().topics.some(function (t) { return t.id === id }) }
@@ -86,9 +87,11 @@
 
   /** Saves one review of a topic. score: 0–1. Returns what happened. */
   function record(id, score) {
-    var st = S().state, L = st.learn[id] || (st.learn[id] = { o: Date.now(), d: 0, c: {} }), td = today()
-    var r = L.r && typeof L.r === 'object' ? L.r : { b: 0, due: td, last: 0, n: 0, lapse: 0, h: [] }
-    var onTime = !r.n || td >= r.due, before = r.b, result
+    // a review alone does not count as opening the lesson (o stays 0 until it is opened)
+    var info = topic(id), st = S().state, L = st.learn[id] || (st.learn[id] = { o: 0, d: 0, c: {} }), td = today()
+    // a first review is due when the topic's schedule says (the day after it was learned), so an early one keeps it
+    var r = L.r && typeof L.r === 'object' ? L.r : { b: 0, due: info.due !== null ? info.due : td, last: 0, n: 0, lapse: 0, h: [] }
+    var onTime = td >= r.due, before = r.b, result
     if (score >= 0.75) {
       result = 'pass'
       if (onTime) { r.b = Math.min(r.b + 1, INT.length - 1); r.due = td + INT[r.b] }
@@ -252,7 +255,8 @@
     App.focusHead(h1)
   }
 
-  function startSession(ids, one) { R = { topics: ids, ti: 0, items: null, ii: 0, graded: [], done: [], one: one, finished: false, seq: (R ? R.seq || 0 : 0) + 1 } }
+  var sessionSeq = 0 // never restarts, so a lesson still loading for an earlier session can never fill this one
+  function startSession(ids, one) { R = { topics: ids, ti: 0, items: null, ii: 0, graded: [], done: [], one: one, finished: false, seq: ++sessionSeq } }
   function pickBank(id, k) {
     var seen = S().state.seen, qs = (B().byTopic[id] || []).filter(function (q) { return !q.set && q.choices && q.choices.length })
     // missed last time first, then never seen, then the ones seen longest ago
@@ -278,9 +282,13 @@
   function loadTopic(done) {
     var id = R.topics[R.ti], seq = R.seq
     R.loading = true
-    var finish = function (L) { if (!R || R.seq !== seq) return; R.loading = false; R.items = buildItems(id, L); R.ii = 0; R.graded = []; done() }
-    if (ready(id) && App.Learn) App.Learn.loadLesson(id).then(finish, function () { finish(null) })
-    else finish(null)
+    var finish = function (L) { if (!R || R.seq !== seq || R.topics[R.ti] !== id) return; R.loading = false; R.items = buildItems(id, L); R.ii = 0; R.graded = []; done() }
+    // the lesson list decides whether there is a lesson to draw recall cards and quick checks from
+    var index = App.Learn ? App.Learn.loadIndex().catch(function () { return null }) : Promise.resolve(null)
+    index.then(function () {
+      if (ready(id) && App.Learn) App.Learn.loadLesson(id).then(finish, function () { finish(null) })
+      else finish(null)
+    })
   }
   function drawSession(el) {
     UI.clear(el)
@@ -291,7 +299,10 @@
     }
     var id = R.topics[R.ti], t = B().topic[id]
     var page = h('div', { class: 'page page-narrow fade-in learn reviews' }), h1 = h('h1', { text: id + ' ' + t.name })
-    page.appendChild(h('nav', { class: 'crumbs', 'aria-label': 'Where you are' }, h('a', { href: '#reviews', onclick: function () { R = null }, text: 'Review' }), h('span', { 'aria-hidden': 'true', text: ' › ' }),
+    page.appendChild(h('nav', { class: 'crumbs', 'aria-label': 'Where you are' }, h('a', { href: '#reviews', onclick: function (e) {
+      R = null
+      if (/^#?reviews$/.test(location.hash)) { e.preventDefault(); App.rerender() } // already on #reviews: no hashchange to redraw it
+    }, text: 'Review' }), h('span', { 'aria-hidden': 'true', text: ' › ' }),
       h('span', { text: R.topics.length > 1 ? 'Topic ' + (R.ti + 1) + ' of ' + R.topics.length : 'One topic' })))
     page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Review · Unit ' + t.unit }), h1))
     if (!R.items.length) {
@@ -307,6 +318,7 @@
     App.focusHead(h1)
   }
   function nextItem(score) {
+    if (!R || !R.items) return // the session was left (an old page's button)
     if (score !== null && score !== undefined) R.graded.push(score)
     R.ii++
     App.rerender()
@@ -350,11 +362,11 @@
       box.appendChild(list); box.appendChild(fb)
     } else if (item.type === 'bank') {
       var it = item.it
-      var draw = function () {
+      var draw = function (focusPos) {
         UI.clear(box)
         box.appendChild(h('p', { class: 'lx-call-h' }, UI.icon('target'), h('span', { class: 'lx-call-k', text: 'Practice question' })))
         box.appendChild(App.renderQuestion({ item: it, index: 0, answer: item.pick === undefined ? undefined : item.pick, reveal: !!item.checked, elim: {}, showMeta: false,
-          onPick: item.checked ? null : function (pos) { item.pick = App.togglePick(it, item.pick, pos); draw() } }))
+          onPick: item.checked ? null : function (pos) { item.pick = App.togglePick(it, item.pick, pos); draw(pos) } }))
         if (item.checked) {
           box.appendChild(App.renderExplain({ item: it, answer: item.pick }))
           box.appendChild(h('div', { class: 'row row-end' }, UI.btn('Next', { kind: 'primary', iconEnd: 'right', onclick: function () { nextItem(item.ok ? 1 : 0) } })))
@@ -363,8 +375,10 @@
           if (App.recordOne) App.recordOne(item.q, item.ok)
           App.saveState()
           draw()
-          var vd = box.querySelector('.verdict'); if (vd && vd.scrollIntoView) vd.scrollIntoView({ block: 'center' })
+          var vd = box.querySelector('.verdict'); if (vd) { if (vd.scrollIntoView) vd.scrollIntoView({ block: 'center' }); App.focusHead(vd) }
         } })))
+        // the redraw replaced the button that had focus: put it back on the same choice
+        if (focusPos !== undefined) { var fc = box.querySelector('.choice[data-pos="' + focusPos + '"]'); if (fc && !fc.disabled) fc.focus() }
       }
       draw()
     }
@@ -389,6 +403,7 @@
         UI.btn(R.ti + 1 < R.topics.length ? 'Next topic' : 'Finish', { kind: 'primary', iconEnd: 'right', onclick: function () { nextTopic() } })))
   }
   function nextTopic() {
+    if (!R) return
     R.ti++; R.items = null; R.recorded = null
     if (R.ti >= R.topics.length) { R.finished = true; if (R.one) App.go('reviews'); else App.rerender(); return }
     App.rerender()
