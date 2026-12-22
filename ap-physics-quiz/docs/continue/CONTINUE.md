@@ -30,3 +30,9 @@ Symbols used before they are explained; a rule repeated in a text, a caption and
 that are not true in order; "steady speed" where constant velocity is meant; answer drawings beside the question (use
 `answerFigures`); Go deeper items without a title of their own; `sheet: true` on something the exam does not print; cores that
 fill the word limit (aim for 1,800–2,300, small topics nearer 1,500); British spelling.
+
+## Practice questions for Units 3–8 (after the lessons)
+Use `docs/continue/scripts/practice-workflow.js` (it replaces the older plan), one unit per run, in course order:
+`{"units": [3]}`. It writes 12 multiple-choice questions per topic and 2 free-response questions per unit, with
+g = 10 m/s², solves them without the answers, settles what differs and solves those again. Read `still` in its result:
+questions the second solver still disagrees with need a decision before they are merged with `merge.js`.
