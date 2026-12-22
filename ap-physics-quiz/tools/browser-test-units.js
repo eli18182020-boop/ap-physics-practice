@@ -48,6 +48,17 @@ const J = JSON.stringify
     ok(await p.evaluate(u => App.S.session && App.S.session.title === 'Unit ' + u + ' test', last), 'Start opens the unit’s test')
     await p.evaluate(() => { App.S.session = null; Store.save('session', null) })
 
+    // the topic label above a question wraps: no topic's name makes the page scroll sideways
+    await p.setViewportSize({ width: 360, height: 800 })
+    const over = []
+    for (const [t, id] of await p.evaluate(() => { const B = Engine.bank(), o = {}; Object.values(B.q).forEach(q => { o[q.topic] = o[q.topic] || q.id }); return Object.entries(o) })) {
+      await p.evaluate(id => { App.S.session = null; App.start({ kind: 'retry', title: 'Preview', ids: [id], mode: 'study', timed: false }) }, id); await p.waitForSelector('.choice, button:has-text("Begin")')
+      const bg = p.locator('button:has-text("Begin")'); if (await bg.count()) await bg.first().click()
+      await p.waitForSelector('.choice'); const w = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (w > 0) over.push([t, w])
+    }
+    ok(!over.length, 'a question of every topic fits a 360 px phone', over)
+    await p.setViewportSize({ width: 390, height: 800 }); await p.evaluate(() => { App.S.session = null; Store.save('session', null) }); await p.goto(base + '#mcq'); await p.waitForSelector('#h-start')
+
     // follow-up quizzes stay on the final until a later lesson is finished
     const rec = await p.evaluate(t => {
       const st = JSON.parse(JSON.stringify(App.S.state)); st.learn = {}; st.topics['1.1'] = { a: 1, c: 1, recent: [1] }

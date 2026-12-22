@@ -39,7 +39,7 @@ const tmp = path.join(outDir, '_page.html'); fs.writeFileSync(tmp, html)
         const box = el => { const b = el.getBBox(), m = inv.multiply(el.getScreenCTM())
           const xs = [], ys = []; [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].forEach(([x, y]) => { xs.push(m.a * x + m.c * y + m.e); ys.push(m.b * x + m.d * y + m.f) })
           const x0 = Math.min(...xs), y0 = Math.min(...ys); return { x: x0, y: y0, width: Math.max(...xs) - x0, height: Math.max(...ys) - y0 } }
-        const vb = svg.viewBox.baseVal, texts = [...svg.querySelectorAll('text')].map(t => ({ t: t.textContent, b: box(t), inShape: !!t.closest('g[transform]') }))
+        const vb = svg.viewBox.baseVal, texts = [...svg.querySelectorAll('text:not(.dg-halo)')].map(t => ({ t: t.textContent, b: box(t), inShape: !!t.closest('g[transform]') }))
         const heads = [...svg.querySelectorAll('polygon.dg-h')].map(box)
         const shafts = [...svg.querySelectorAll('line.dg-l')].map(l => ['x1', 'y1', 'x2', 'y2'].map(k => +l.getAttribute(k)))
         const onShaft = (a, l) => { const n = Math.max(1, Math.ceil(Math.hypot(l[2] - l[0], l[3] - l[1]) / 2)); for (let k = 0; k <= n; k++) { const x = l[0] + (l[2] - l[0]) * k / n, y = l[1] + (l[3] - l[1]) * k / n; if (x > a.x + 2 && x < a.x + a.width - 2 && y > a.y + 2 && y < a.y + a.height - 2) return true } return false }

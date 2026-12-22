@@ -14,7 +14,7 @@ const { chromium } = require('playwright')
       for (const t of await p.$$('.lesson button:has-text("Show every step"), .lesson button:has-text("Show the whole solution"), .lesson button:has-text("Show the setup"), .lesson button:has-text("Show answer")')) await t.click().catch(() => {})
       await p.waitForTimeout(250)
       rows.push(...(await p.$$eval('.lesson svg', (s, id) => s.filter(x => x.viewBox && x.viewBox.baseVal && x.viewBox.baseVal.width > 60 && x.getBoundingClientRect().width > 0).map(x => {
-        const k = x.getBoundingClientRect().width / x.viewBox.baseVal.width, f = [...x.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => parseFloat(t.getAttribute('font-size') || getComputedStyle(t).fontSize) * k)
+        const k = x.getBoundingClientRect().width / x.viewBox.baseVal.width, f = [...x.querySelectorAll('text:not(.dg-halo)')].filter(t => t.textContent.trim()).map(t => parseFloat(t.getAttribute('font-size') || getComputedStyle(t).fontSize) * k)
         const h = x.closest('.demo, .lx-demo') ? 'demo' : (x.closest('figure') || {}).className || ''
         return { id, cls: x.getAttribute('class'), kind: h, vb: Math.round(x.viewBox.baseVal.width), w: Math.round(x.getBoundingClientRect().width), k: +k.toFixed(2), min: f.length ? +Math.min(...f).toFixed(1) : 99 }
       }), id)))

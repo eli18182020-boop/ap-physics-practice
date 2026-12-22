@@ -127,6 +127,8 @@ svg.dg text { font-family: var(--font-ui); }
 .dg-t { fill: var(--fig-ink); paint-order: stroke; stroke: var(--fig-surface); stroke-width: 3px; stroke-linejoin: round; }
 .dg-tm { fill: var(--fig-ink2); } .dg-ta { fill: var(--dg-acc); } .dg-tv { fill: var(--dg-vel); } .dg-tc { fill: var(--dg-force); }
 .dg-tn { fill: var(--fig-ink); stroke: none; }
+.dg-halo { fill: none; stroke: var(--fig-surface); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; user-select: none; }
+.dg-t.dg-over { stroke: none; }
 .dg-l { fill: none; stroke-linecap: round; }
 .dg-l.dg-force, .dg-l.dg-comp { stroke: var(--dg-force); } .dg-h.dg-force, .dg-h.dg-comp { fill: var(--dg-force); }
 .dg-l.dg-acc { stroke: var(--dg-acc); } .dg-h.dg-acc { fill: var(--dg-acc); }
@@ -520,6 +522,8 @@ kbd { font-family: var(--font-ui); font-size: .76rem; border: 1px solid var(--li
 main:focus { outline: none; }
 .rev summary .fine { margin-left: auto; white-space: nowrap; }
 .weak .tid { margin-right: 8px; }
+/* a long topic name goes onto a second line on a phone instead of making the page scroll sideways */
+.chip-wrap { max-width: 100%; white-space: normal; border-radius: 13px; line-height: 1.35; }
 .chip-clip { max-width: 100%; }
 .chip-clip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .rec .row, .branch { min-width: 0; }

@@ -7016,5 +7016,2092 @@
     ]
    }
   ]
+ },
+ {
+  "id": "U5A",
+  "kind": "long",
+  "type": "Translation Between Representations",
+  "points": 12,
+  "title": "Sailors turn a capstan",
+  "topics": [
+   "5.1",
+   "5.3",
+   "5.4",
+   "5.5",
+   "5.6"
+  ],
+  "unit": 5,
+  "intro": "<p>A capstan is an upright drum that sailors turn to pull in a ship’s anchor. The picture shows one from above. The drum is a solid cylinder of mass <i>M</i> and radius <i>R</i>. It turns about a vertical axle through its center, the axis. The axle has no friction. Two bars stick out from the drum. They are so light that you can ignore their mass.</p><p>Two sailors push on the bars, each at a distance 2<i>R</i> from the axis. Each push is horizontal, has size <i>F</i> and stays at a right angle to the bar. The rope is horizontal too. It leaves the edge of the drum at point P and pulls on the drum with a force of size <i>T</i>.</p><p>From <i>t</i> = 0 to <i>t</i><sub>1</sub>, the capstan turns at a constant angular velocity <i>ω</i><sub>0</sub>. At <i>t</i><sub>1</sub>, the rope snaps, and it no longer pulls on the drum. The sailors still push just as hard until <i>t</i><sub>2</sub>. Then they both let go.</p><p>Counterclockwise is +. The system is the capstan: the drum and its bars. About its central axis, a solid cylinder has <i>I</i> = ½<i>M</i><i>R</i><sup>2</sup>.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A capstan seen from above. A round drum of radius R turns about its center, the axis. Two bars stick out from the drum on opposite sides, to the left and to the right. A sailor stands at the end of each bar, a distance 2R from the axis. The rope leaves the edge of the drum at point P, straight above the axis on the page, and runs to the right. A green arrow shows that the capstan turns counterclockwise.",
+    "caption": "Seen from above. The small circle is the axis. The rope runs along the edge of the drum at P.",
+    "items": [
+     {
+      "k": "rope",
+      "pts": [
+       [
+        124,
+        72
+       ],
+       [
+        300,
+        72
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        38,
+        108
+       ],
+       [
+        84.2,
+        108
+       ],
+       [
+        84.2,
+        116
+       ],
+       [
+        38,
+        116
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        163.8,
+        108
+       ],
+       [
+        210,
+        108
+       ],
+       [
+        210,
+        116
+       ],
+       [
+        163.8,
+        116
+       ]
+      ]
+     },
+     {
+      "k": "circle",
+      "x": 124,
+      "y": 112,
+      "r": 40,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "pivot",
+      "x": 124,
+      "y": 112,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        124,
+        107
+       ],
+       [
+        124,
+        72
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 131,
+      "y": 92,
+      "text": "<i>R</i>",
+      "size": 12,
+      "anchor": "start"
+     },
+     {
+      "k": "text",
+      "x": 124,
+      "y": 61,
+      "text": "P",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 262,
+      "y": 61,
+      "text": "rope to the anchor",
+      "size": 11,
+      "anchor": "middle",
+      "muted": true
+     },
+     {
+      "k": "ball",
+      "x": 204,
+      "y": 126,
+      "r": 8
+     },
+     {
+      "k": "ball",
+      "x": 44,
+      "y": 98,
+      "r": 8
+     },
+     {
+      "k": "text",
+      "x": 218,
+      "y": 130,
+      "text": "sailor",
+      "size": 11,
+      "anchor": "start",
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 44,
+      "y": 81,
+      "text": "sailor",
+      "size": 11,
+      "anchor": "middle",
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 124,
+      "y": 136,
+      "text": "drum",
+      "size": 11,
+      "anchor": "middle",
+      "muted": true
+     },
+     {
+      "k": "turn",
+      "x": 124,
+      "y": 112,
+      "r": 54,
+      "from": 198,
+      "to": 258,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 154,
+      "text": "<i>ω</i><sub>0</sub>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        124,
+        156
+       ],
+       [
+        124,
+        190
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        204,
+        138
+       ],
+       [
+        204,
+        190
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       124,
+       184
+      ],
+      "to": [
+       204,
+       184
+      ]
+     },
+     {
+      "k": "text",
+      "x": 164,
+      "y": 197,
+      "text": "2<i>R</i>",
+      "size": 12,
+      "anchor": "middle"
+     }
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 3,
+    "topic": "5.3",
+    "prompt": "<p>Draw a force diagram of the capstan before <i>t</i><sub>1</sub>, while it turns at <i>ω</i><sub>0</sub>. Use the grid below. The dot is the axis. First sketch the drum and its bars, as in the picture.</p><p>Then draw and label all the horizontal forces exerted on the capstan. Start each arrow at the point where that force acts. Make the relative lengths reasonable.</p>",
+    "pads": [
+     {
+      "id": "U5A-a1",
+      "kind": "grid",
+      "cap": "The capstan from above. The dot is the axis"
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "The two pushes <i>F</i>: one at the end of each bar, at a right angle to it, in opposite directions, so that both turn the capstan counterclockwise. The two arrows are the same length"
+     },
+     {
+      "pts": 1,
+      "criterion": "The rope’s pull <i>T</i>: at P, along the rope and away from the drum, and longer than <i>F</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "The axle’s push: at the axis, opposite to the rope’s pull and just as long. All the arrows are labeled, and there are no extra horizontal forces (any name for the axle’s push is fine)"
+     }
+    ],
+    "model": "<p>Three things touch the capstan and push or pull on it sideways: the sailors, the rope and the axle.</p><p>The spin is constant, so the torques must cancel. Both pushes turn the capstan counterclockwise. Only the rope turns it clockwise, and it acts closer to the axis. So <i>T</i> has to be bigger than <i>F</i>.</p><p>The capstan also stays in place, so the forces must cancel. The two pushes point opposite ways and cancel each other. That leaves the rope’s pull. The axle must push back just as hard, the opposite way. This push acts at the axis, so it has no torque.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "Force diagram of the capstan, seen from above. At the end of the right bar, a sailor’s push F points up the page. At the end of the left bar, the other push F points down the page. At P, the rope’s pull T points right. It is 4 times as long as F. At the axis, the axle’s push points left. It is as long as T.",
+      "caption": "To scale, with <i>T</i> = 4<i>F</i> from part (b). The axle’s push starts at the axis, the small circle.",
+      "items": [
+       {
+        "k": "poly",
+        "fill": "obj",
+        "pts": [
+         [
+          38,
+          108
+         ],
+         [
+          84.2,
+          108
+         ],
+         [
+          84.2,
+          116
+         ],
+         [
+          38,
+          116
+         ]
+        ]
+       },
+       {
+        "k": "poly",
+        "fill": "obj",
+        "pts": [
+         [
+          163.8,
+          108
+         ],
+         [
+          210,
+          108
+         ],
+         [
+          210,
+          116
+         ],
+         [
+          163.8,
+          116
+         ]
+        ]
+       },
+       {
+        "k": "circle",
+        "x": 124,
+        "y": 112,
+        "r": 40,
+        "dash": false,
+        "muted": false
+       },
+       {
+        "k": "pivot",
+        "x": 124,
+        "y": 112,
+        "style": "pin"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         204,
+         112
+        ],
+        "to": [
+         204,
+         97
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 212,
+        "y": 100,
+        "text": "<i>F</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         44,
+         112
+        ],
+        "to": [
+         44,
+         127
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 36,
+        "y": 125,
+        "text": "<i>F</i>",
+        "size": 12,
+        "anchor": "end"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         124,
+         72
+        ],
+        "to": [
+         184,
+         72
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 174,
+        "y": 60,
+        "text": "<i>T</i>",
+        "size": 12,
+        "anchor": "middle"
+       },
+       {
+        "k": "text",
+        "x": 124,
+        "y": 60,
+        "text": "P",
+        "size": 12,
+        "anchor": "middle"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         124,
+         112
+        ],
+        "to": [
+         64,
+         112
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 62,
+        "y": 94,
+        "text": "<i>F</i><sub>axle</sub>",
+        "size": 12,
+        "anchor": "middle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "points": 2,
+    "topic": "5.5",
+    "prompt": "<p>Derive an expression for the rope’s pull <i>T</i> before <i>t</i><sub>1</sub>, in terms of <i>F</i>. Begin with Newton’s first law in rotational form.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Sets the net torque about the axis equal to zero, with a lever arm of 2<i>R</i> for each push and <i>R</i> for the rope: 2<i>R</i><i>F</i> + 2<i>R</i><i>F</i> − <i>R</i><i>T</i> = 0 (or counterclockwise torque = clockwise torque)"
+     },
+     {
+      "pts": 1,
+      "criterion": "Correct result: <i>T</i> = 4<i>F</i>"
+     }
+    ],
+    "model": "<p>The angular velocity is constant, so the net torque about the axis is zero: Σ<i>τ</i> = 0.</p><p>Each push has a lever arm of 2<i>R</i> and turns the capstan counterclockwise (+). The rope has a lever arm of <i>R</i> and turns it clockwise (−). The axle’s push acts at the axis, so its torque is zero.</p><p>2<i>R</i><i>F</i> + 2<i>R</i><i>F</i> − <i>R</i><i>T</i> = 0</p><p>So <i>R</i><i>T</i> = 4<i>R</i><i>F</i>. Divide by <i>R</i>: <i>T</i> = 4<i>F</i>.</p><p>This makes sense. The two pushes together are 2<i>F</i>, and they act twice as far out as the rope. Twice the force and twice the distance is 4 times.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The three forces that have a torque about the axis, with their distances from the axis. Each push F acts 2R from the axis and turns the capstan counterclockwise. The rope’s pull T acts R from the axis and turns it clockwise.",
+      "caption": "Each force is at a right angle to the line from the axis to the point where it acts. So these distances are the lever arms: 2<i>R</i>, 2<i>R</i> and <i>R</i>.",
+      "items": [
+       {
+        "k": "poly",
+        "fill": "obj",
+        "pts": [
+         [
+          38,
+          108
+         ],
+         [
+          84.2,
+          108
+         ],
+         [
+          84.2,
+          116
+         ],
+         [
+          38,
+          116
+         ]
+        ]
+       },
+       {
+        "k": "poly",
+        "fill": "obj",
+        "pts": [
+         [
+          163.8,
+          108
+         ],
+         [
+          210,
+          108
+         ],
+         [
+          210,
+          116
+         ],
+         [
+          163.8,
+          116
+         ]
+        ]
+       },
+       {
+        "k": "circle",
+        "x": 124,
+        "y": 112,
+        "r": 40,
+        "dash": false,
+        "muted": false
+       },
+       {
+        "k": "pivot",
+        "x": 124,
+        "y": 112,
+        "style": "pin"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         204,
+         112
+        ],
+        "to": [
+         204,
+         97
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 212,
+        "y": 100,
+        "text": "<i>F</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         44,
+         112
+        ],
+        "to": [
+         44,
+         127
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 36,
+        "y": 125,
+        "text": "<i>F</i>",
+        "size": 12,
+        "anchor": "end"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         124,
+         72
+        ],
+        "to": [
+         184,
+         72
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 174,
+        "y": 60,
+        "text": "<i>T</i>",
+        "size": 12,
+        "anchor": "middle"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          124,
+          107
+         ],
+         [
+          124,
+          72
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 131,
+        "y": 92,
+        "text": "<i>R</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          124,
+          117
+         ],
+         [
+          124,
+          190
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          204,
+          119
+         ],
+         [
+          204,
+          190
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          44,
+          131
+         ],
+         [
+          44,
+          190
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "measure",
+        "from": [
+         44,
+         184
+        ],
+        "to": [
+         124,
+         184
+        ]
+       },
+       {
+        "k": "text",
+        "x": 84,
+        "y": 197,
+        "text": "2<i>R</i>",
+        "size": 12,
+        "anchor": "middle"
+       },
+       {
+        "k": "measure",
+        "from": [
+         124,
+         184
+        ],
+        "to": [
+         204,
+         184
+        ]
+       },
+       {
+        "k": "text",
+        "x": 164,
+        "y": 197,
+        "text": "2<i>R</i>",
+        "size": 12,
+        "anchor": "middle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "points": 2,
+    "topic": "5.6",
+    "prompt": "<p>Derive an expression for the capstan’s angular acceleration <i>α</i> between <i>t</i><sub>1</sub> and <i>t</i><sub>2</sub>, with its sign, in terms of <i>F</i>, <i>M</i> and <i>R</i>. Begin with Newton’s second law in rotational form.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Uses Σ<i>τ</i> = <i>I</i><i>α</i> with the torques of the two pushes only, and <i>I</i> = ½<i>M</i><i>R</i><sup>2</sup>: 4<i>R</i><i>F</i> = ½<i>M</i><i>R</i><sup>2</sup><i>α</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Correct result, with its sign: <i>α</i> = +8<i>F</i>/(<i>M</i><i>R</i>) (accept a positive answer without the plus sign, or the word “counterclockwise”)"
+     }
+    ],
+    "model": "<p>Newton’s second law for turning is <i>α</i> = Σ<i>τ</i>/<i>I</i>.</p><p>The rope is gone, so only the two pushes have a torque. Both are counterclockwise: Σ<i>τ</i> = 2<i>R</i><i>F</i> + 2<i>R</i><i>F</i> = +4<i>R</i><i>F</i>.</p><p>The bars are light, so <i>I</i> is just the drum’s: ½<i>M</i><i>R</i><sup>2</sup>.</p><p><i>α</i> = 4<i>R</i><i>F</i>/(½<i>M</i><i>R</i><sup>2</sup>) = +8<i>F</i>/(<i>M</i><i>R</i>). The plus sign means counterclockwise.</p><p>Check the units: N/(kg·m) = (m/s<sup>2</sup>)/m = 1/s<sup>2</sup>, which is the same as rad/s<sup>2</sup>.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The capstan between t 1 and t 2. The rope no longer pulls. The two pushes F, one up at the right end and one down at the left end, both turn the capstan counterclockwise. A green arrow shows its angular velocity and an orange arrow shows its angular acceleration, both counterclockwise.",
+      "caption": "Between <i>t</i><sub>1</sub> and <i>t</i><sub>2</sub>: no rope, so nothing cancels the torques of the pushes. <i>α</i> (orange) has the same direction as <i>ω</i> (green), so the capstan speeds up.",
+      "items": [
+       {
+        "k": "poly",
+        "fill": "obj",
+        "pts": [
+         [
+          38,
+          108
+         ],
+         [
+          84.2,
+          108
+         ],
+         [
+          84.2,
+          116
+         ],
+         [
+          38,
+          116
+         ]
+        ]
+       },
+       {
+        "k": "poly",
+        "fill": "obj",
+        "pts": [
+         [
+          163.8,
+          108
+         ],
+         [
+          210,
+          108
+         ],
+         [
+          210,
+          116
+         ],
+         [
+          163.8,
+          116
+         ]
+        ]
+       },
+       {
+        "k": "circle",
+        "x": 124,
+        "y": 112,
+        "r": 40,
+        "dash": false,
+        "muted": false
+       },
+       {
+        "k": "pivot",
+        "x": 124,
+        "y": 112,
+        "style": "pin"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         204,
+         112
+        ],
+        "to": [
+         204,
+         97
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 212,
+        "y": 100,
+        "text": "<i>F</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         44,
+         112
+        ],
+        "to": [
+         44,
+         127
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 36,
+        "y": 125,
+        "text": "<i>F</i>",
+        "size": 12,
+        "anchor": "end"
+       },
+       {
+        "k": "turn",
+        "x": 124,
+        "y": 112,
+        "r": 54,
+        "from": 198,
+        "to": 258,
+        "kind": "vel"
+       },
+       {
+        "k": "text",
+        "x": 66,
+        "y": 154,
+        "text": "<i>ω</i>",
+        "size": 12,
+        "anchor": "middle"
+       },
+       {
+        "k": "turn",
+        "x": 124,
+        "y": 112,
+        "r": 54,
+        "from": 40,
+        "to": 140,
+        "kind": "acc"
+       },
+       {
+        "k": "text",
+        "x": 124,
+        "y": 44,
+        "text": "<i>α</i>",
+        "size": 12,
+        "anchor": "middle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "points": 3,
+    "topic": "5.1",
+    "prompt": "<p>On the axes below, sketch the capstan’s angular velocity <i>ω</i> as a function of time, from <i>t</i> = 0 until some time after <i>t</i><sub>2</sub>. Mark <i>t</i><sub>1</sub> and <i>t</i><sub>2</sub> on the time axis, and mark <i>ω</i><sub>0</sub> on the vertical axis.</p><p>Also mark the final angular velocity, <i>ω</i><sub>f</sub>. Write an expression for <i>ω</i><sub>f</sub> in terms of <i>ω</i><sub>0</sub>, <i>F</i>, <i>M</i>, <i>R</i>, <i>t</i><sub>1</sub> and <i>t</i><sub>2</sub>.</p>",
+    "pads": [
+     {
+      "id": "U5A-d1",
+      "kind": "axes",
+      "xl": "t",
+      "yl": "ω",
+      "cap": "Mark <i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>, <i>ω</i><sub>0</sub> and <i>ω</i><sub>f</sub>"
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "From 0 to <i>t</i><sub>1</sub>: a flat line at <i>ω</i><sub>0</sub>, above zero"
+     },
+     {
+      "pts": 1,
+      "criterion": "From <i>t</i><sub>1</sub> to <i>t</i><sub>2</sub>: a straight line that slopes up. It starts at <i>ω</i><sub>0</sub>, with no jump"
+     },
+     {
+      "pts": 1,
+      "criterion": "After <i>t</i><sub>2</sub>: a flat line at the value reached at <i>t</i><sub>2</sub>, marked <i>ω</i><sub>f</sub>, with <i>ω</i><sub>f</sub> = <i>ω</i><sub>0</sub> + 8<i>F</i>(<i>t</i><sub>2</sub> − <i>t</i><sub>1</sub>)/(<i>M</i><i>R</i>) (if the answer to part (c) is wrong, accept <i>ω</i><sub>0</sub> + <i>α</i>(<i>t</i><sub>2</sub> − <i>t</i><sub>1</sub>) with that <i>α</i> put in)"
+     }
+    ],
+    "model": "<p>The slope of this graph is <i>α</i>.</p><p>Before <i>t</i><sub>1</sub>, the torques cancel. So <i>α</i> = 0, and the line is flat at <i>ω</i><sub>0</sub>. It isn’t at zero, because the capstan is turning.</p><p>Between <i>t</i><sub>1</sub> and <i>t</i><sub>2</sub>, the net torque is constant, so <i>α</i> is constant. The line is straight and slopes up. It starts at <i>ω</i><sub>0</sub>, because the angular velocity can’t jump.</p><p>After <i>t</i><sub>2</sub>, nobody pushes, and the axle has no friction. The net torque is zero again, so <i>ω</i> stays at its new value. The capstan doesn’t slow down.</p><p>For the final value, use <i>ω</i> = <i>ω</i><sub>0</sub> + <i>α</i><i>t</i>. The capstan speeds up for a time <i>t</i><sub>2</sub> − <i>t</i><sub>1</sub>: <i>ω</i><sub>f</sub> = <i>ω</i><sub>0</sub> + 8<i>F</i>(<i>t</i><sub>2</sub> − <i>t</i><sub>1</sub>)/(<i>M</i><i>R</i>).</p>",
+    "modelFigures": [
+     {
+      "type": "xy",
+      "xLabel": "Time <i>t</i>",
+      "yLabel": "Angular velocity <i>ω</i>",
+      "x": {
+       "min": 0,
+       "max": 9.5,
+       "ticks": "none"
+      },
+      "y": {
+       "min": 0,
+       "max": 4,
+       "ticks": "none"
+      },
+      "series": [
+       {
+        "pts": [
+         [
+          0,
+          1
+         ],
+         [
+          4,
+          1
+         ],
+         [
+          6,
+          3
+         ],
+         [
+          9,
+          3
+         ]
+        ],
+        "mode": "line"
+       }
+      ],
+      "marks": [
+       {
+        "x": 0,
+        "y": 1,
+        "text": "<i>ω</i><sub>0</sub>",
+        "at": [
+         8,
+         -9,
+         "start"
+        ]
+       },
+       {
+        "x": 4,
+        "y": 0,
+        "text": "<i>t</i><sub>1</sub>",
+        "at": [
+         0,
+         -10,
+         "middle"
+        ]
+       },
+       {
+        "x": 6,
+        "y": 0,
+        "text": "<i>t</i><sub>2</sub>",
+        "at": [
+         0,
+         -10,
+         "middle"
+        ]
+       },
+       {
+        "x": 6,
+        "y": 3,
+        "text": "<i>ω</i><sub>f</sub>",
+        "at": [
+         0,
+         -11,
+         "middle"
+        ]
+       }
+      ],
+      "alt": "Angular velocity against time. The line is flat at omega 0 until t 1. Then it is straight and slopes up until t 2. After t 2 it is flat again, at omega f.",
+      "caption": "Flat, up, flat. The slope between <i>t</i><sub>1</sub> and <i>t</i><sub>2</sub> is <i>α</i> = 8<i>F</i>/(<i>M</i><i>R</i>)."
+     }
+    ]
+   },
+   {
+    "label": "(e)",
+    "points": 2,
+    "topic": "5.4",
+    "prompt": "<p>The crew swaps the light bars for heavy iron bars of the same size. Everything else is the same as before: <i>M</i>, <i>R</i>, <i>F</i>, <i>T</i>, <i>t</i><sub>1</sub>, <i>t</i><sub>2</sub> and the angular velocity <i>ω</i><sub>0</sub> at <i>t</i> = 0.</p><p>Look at the three sections of your graph in part (d): before <i>t</i><sub>1</sub>, from <i>t</i><sub>1</sub> to <i>t</i><sub>2</sub>, and after <i>t</i><sub>2</sub>. How is each section different with the heavy bars, or is it the same? Justify your answer using torque and rotational inertia.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Before <i>t</i><sub>1</sub>: the same flat line at <i>ω</i><sub>0</sub>, because the torques still cancel. The net torque is zero, so <i>α</i> = 0, and the extra rotational inertia makes no difference"
+     },
+     {
+      "pts": 1,
+      "criterion": "From <i>t</i><sub>1</sub> to <i>t</i><sub>2</sub>: less steep (the line is still straight). After <i>t</i><sub>2</sub>: a lower value (the line is still flat). The reason: the heavy bars add rotational inertia and the net torque is the same, so <i>α</i> = Σ<i>τ</i>/<i>I</i> is smaller"
+     }
+    ],
+    "model": "<p>Before <i>t</i><sub>1</sub>: the same. The pushes, the rope and their lever arms haven’t changed, so the torques still cancel. With no net torque, <i>ω</i> stays at <i>ω</i><sub>0</sub>, no matter how big <i>I</i> is.</p><p>From <i>t</i><sub>1</sub> to <i>t</i><sub>2</sub>: still straight, but less steep. The bars have mass now, and much of it is far from the axis. So the capstan’s rotational inertia is bigger. The net torque is still 4<i>R</i><i>F</i>. The same torque with a bigger <i>I</i> gives a smaller <i>α</i>, and <i>α</i> is the slope.</p><p>After <i>t</i><sub>2</sub>: still flat, but lower. The capstan sped up at a smaller rate for the same time, so it gained less angular velocity.</p>",
+    "modelFigures": [
+     {
+      "type": "xy",
+      "xLabel": "Time <i>t</i>",
+      "yLabel": "Angular velocity <i>ω</i>",
+      "x": {
+       "min": 0,
+       "max": 9.5,
+       "ticks": "none"
+      },
+      "y": {
+       "min": 0,
+       "max": 4,
+       "ticks": "none"
+      },
+      "series": [
+       {
+        "name": "light bars",
+        "pts": [
+         [
+          0,
+          1
+         ],
+         [
+          4,
+          1
+         ],
+         [
+          6,
+          3
+         ],
+         [
+          9,
+          3
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "heavy bars",
+        "pts": [
+         [
+          0,
+          1
+         ],
+         [
+          4,
+          1
+         ],
+         [
+          6,
+          2
+         ],
+         [
+          9,
+          2
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 0,
+        "y": 1,
+        "text": "<i>ω</i><sub>0</sub>",
+        "at": [
+         8,
+         -9,
+         "start"
+        ]
+       },
+       {
+        "x": 4,
+        "y": 0,
+        "text": "<i>t</i><sub>1</sub>",
+        "at": [
+         0,
+         -10,
+         "middle"
+        ]
+       },
+       {
+        "x": 6,
+        "y": 0,
+        "text": "<i>t</i><sub>2</sub>",
+        "at": [
+         0,
+         -10,
+         "middle"
+        ]
+       }
+      ],
+      "alt": "Angular velocity against time for light bars (solid) and heavy bars (dashed). Both are flat at omega 0 until t 1. Between t 1 and t 2, both slope up, but the dashed line is less steep. After t 2, both are flat, and the dashed line is lower.",
+      "caption": "Heavy bars: the same start, a smaller slope and a lower finish. (This sketch is for bars that double <i>I</i>.)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "U5B",
+  "kind": "long",
+  "type": "Mathematical Routines",
+  "points": 10,
+  "title": "A model catapult",
+  "topics": [
+   "5.2",
+   "5.4",
+   "5.5",
+   "5.6"
+  ],
+  "unit": 5,
+  "intro": "<p>A student builds a small catapult. Its arm is a uniform, rigid rod of mass 3<i>m</i> and length 4<i>d</i>. The arm turns about a level axle, the axis, that goes through it at a right angle, a distance <i>d</i> from its right end. The axle has no friction.</p><p>A block of mass 15<i>m</i> is fixed to the arm’s right end. A ball of mass 2<i>m</i> sits in a cup on its left end. The cup is so light that you can ignore its mass. Treat the ball and the block as small objects, right at the ends of the arm.</p><p>A light string runs from the left end of the arm down to the base, at an angle of 30° to the arm. It holds the arm level and at rest.</p><p>Counterclockwise is +. The system is the arm, the ball and the block. A uniform rod of mass <i>M</i> and length <i>L</i> has <i>I</i> = (1/12)<i>M</i><i>L</i><sup>2</sup> about an axis through its center, at a right angle to the rod.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A level catapult arm on a stand. The axle, a small circle, goes through the arm at the top of the stand. A block is on the arm’s right end, a distance d from the axle. A ball sits in a cup on the arm’s left end. The whole arm is 4d long. A string runs from the left end down and to the right, to the base. The angle between the string and the arm is 30 degrees.",
+    "caption": "The arm is held level. The small circle is the axle, the axis.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        220,
+        64
+       ],
+       [
+        237,
+        150
+       ],
+       [
+        203,
+        150
+       ]
+      ]
+     },
+     {
+      "k": "ground",
+      "x1": 10,
+      "x2": 310,
+      "y": 150
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        40,
+        64
+       ],
+       [
+        189,
+        150
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        40,
+        60
+       ],
+       [
+        280,
+        60
+       ],
+       [
+        280,
+        68
+       ],
+       [
+        40,
+        68
+       ]
+      ]
+     },
+     {
+      "k": "block",
+      "x": 280,
+      "y": 64,
+      "w": 26,
+      "h": 26
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        30,
+        52
+       ],
+       [
+        32,
+        60
+       ],
+       [
+        48,
+        60
+       ],
+       [
+        50,
+        52
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 40,
+      "y": 52.5,
+      "r": 7
+     },
+     {
+      "k": "pivot",
+      "x": 220,
+      "y": 64,
+      "style": "pin"
+     },
+     {
+      "k": "angle",
+      "x": 40,
+      "y": 64,
+      "r": 40,
+      "from": 330,
+      "to": 360,
+      "label": "30°"
+     },
+     {
+      "k": "text",
+      "x": 40,
+      "y": 35,
+      "text": "ball, 2<i>m</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 146,
+      "y": 49,
+      "text": "arm, 3<i>m</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 298,
+      "y": 86,
+      "text": "15<i>m</i>",
+      "size": 12,
+      "anchor": "start"
+     },
+     {
+      "k": "text",
+      "x": 128,
+      "y": 130,
+      "text": "string",
+      "size": 11,
+      "anchor": "end",
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        26
+       ],
+       [
+        40,
+        6
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        220,
+        56
+       ],
+       [
+        220,
+        28
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        280,
+        48
+       ],
+       [
+        280,
+        6
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       220,
+       34
+      ],
+      "to": [
+       280,
+       34
+      ]
+     },
+     {
+      "k": "text",
+      "x": 250,
+      "y": 23,
+      "text": "<i>d</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "measure",
+      "from": [
+       40,
+       11
+      ],
+      "to": [
+       280,
+       11
+      ]
+     },
+     {
+      "k": "text",
+      "x": 160,
+      "y": -1,
+      "text": "4<i>d</i>",
+      "size": 12,
+      "anchor": "middle"
+     }
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 3,
+    "topic": "5.5",
+    "prompt": "<p>Derive an expression for the tension <i>T</i> in the string, in terms of <i>m</i> and physical constants. Begin with the torques about the axis, and show the torque of each force. (sin 30° = 0.50)</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Finds the string’s torque with only the part of <i>T</i> at a right angle to the arm, or with the lever arm 3<i>d</i> sin 30°: 3<i>d</i><i>T</i> sin 30° = 1.5<i>d</i><i>T</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Sets the sum of the torques equal to zero, with the correct sign for each torque (or counterclockwise torques = clockwise torques). The weights are at the correct distances: the ball’s at 3<i>d</i> and the arm’s at <i>d</i> on the left, and the block’s at <i>d</i> on the right. The string’s torque has the same sign as the ball’s"
+     },
+     {
+      "pts": 1,
+      "criterion": "Correct result: <i>T</i> = 4<i>m</i><i>g</i>"
+     }
+    ],
+    "model": "<p>The arm is at rest, so the torques about the axis add to zero. The axle’s push acts at the axis, so it has no torque.</p><p>Find the distances first. The left end is 4<i>d</i> − <i>d</i> = 3<i>d</i> from the axis. The arm is uniform, so its weight acts at its center. That is 2<i>d</i> from the right end, so it is <i>d</i> to the left of the axis.</p><p>Everything on the left pulls down, which is counterclockwise (+):</p><p>string: (3<i>d</i>)<i>T</i> sin 30° = +1.5<i>d</i><i>T</i></p><p>ball: (3<i>d</i>)(2<i>m</i><i>g</i>) = +6<i>m</i><i>g</i><i>d</i></p><p>arm: (<i>d</i>)(3<i>m</i><i>g</i>) = +3<i>m</i><i>g</i><i>d</i></p><p>The block, on the right, pulls down too, which is clockwise: −(<i>d</i>)(15<i>m</i><i>g</i>) = −15<i>m</i><i>g</i><i>d</i>.</p><p>1.5<i>d</i><i>T</i> + 6<i>m</i><i>g</i><i>d</i> + 3<i>m</i><i>g</i><i>d</i> − 15<i>m</i><i>g</i><i>d</i> = 0, so 1.5<i>d</i><i>T</i> = 6<i>m</i><i>g</i><i>d</i> and <i>T</i> = 4<i>m</i><i>g</i>.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "Force diagram of the arm, the ball and the block. At the left end, the ball’s weight 2 m g points down, and the string’s pull T points down and to the right, at 30 degrees to the arm. The arm’s weight 3 m g points down at the arm’s center, a distance d to the left of the axis. The block’s weight 15 m g points down at the right end, a distance d to the right of the axis. A dashed line from the axis meets the line of the string at a right angle. It is the string’s lever arm, 1.5 d.",
+      "caption": "To scale, with <i>T</i> = 4<i>m</i><i>g</i>. The axle’s push isn’t drawn. It acts at the axis, so it has no torque.",
+      "items": [
+       {
+        "k": "poly",
+        "fill": "obj",
+        "pts": [
+         [
+          40,
+          60
+         ],
+         [
+          280,
+          60
+         ],
+         [
+          280,
+          68
+         ],
+         [
+          40,
+          68
+         ]
+        ]
+       },
+       {
+        "k": "block",
+        "x": 280,
+        "y": 64,
+        "w": 26,
+        "h": 26
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          30,
+          52
+         ],
+         [
+          32,
+          60
+         ],
+         [
+          48,
+          60
+         ],
+         [
+          50,
+          52
+         ]
+        ]
+       },
+       {
+        "k": "ball",
+        "x": 40,
+        "y": 52.5,
+        "r": 7
+       },
+       {
+        "k": "pivot",
+        "x": 220,
+        "y": 64,
+        "style": "pin"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          40,
+          64
+         ],
+         [
+          188.95636945092346,
+          150
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          220,
+          64
+         ],
+         [
+          175.00000000000003,
+          141.94228634059948
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          168.1,
+          137.9
+         ],
+         [
+          172.1,
+          131
+         ],
+         [
+          179,
+          135
+         ]
+        ],
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 210,
+        "y": 111,
+        "text": "1.5<i>d</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         40,
+         64
+        ],
+        "to": [
+         40,
+         76
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 33,
+        "y": 78,
+        "text": "2<i>m</i><i>g</i>",
+        "size": 12,
+        "anchor": "end"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         40,
+         64
+        ],
+        "to": [
+         60.8,
+         76
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 55,
+        "y": 89,
+        "text": "<i>T</i>",
+        "size": 12,
+        "anchor": "middle"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         160,
+         64
+        ],
+        "to": [
+         160,
+         82
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 167,
+        "y": 79,
+        "text": "3<i>m</i><i>g</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         280,
+         64
+        ],
+        "to": [
+         280,
+         154
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 288,
+        "y": 124,
+        "text": "15<i>m</i><i>g</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          40,
+          41
+         ],
+         [
+          40,
+          10
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          160,
+          56
+         ],
+         [
+          160,
+          34
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          220,
+          56
+         ],
+         [
+          220,
+          10
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          280,
+          48
+         ],
+         [
+          280,
+          34
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "measure",
+        "from": [
+         160,
+         39
+        ],
+        "to": [
+         220,
+         39
+        ]
+       },
+       {
+        "k": "text",
+        "x": 190,
+        "y": 28,
+        "text": "<i>d</i>",
+        "size": 12,
+        "anchor": "middle"
+       },
+       {
+        "k": "measure",
+        "from": [
+         220,
+         39
+        ],
+        "to": [
+         280,
+         39
+        ]
+       },
+       {
+        "k": "text",
+        "x": 250,
+        "y": 28,
+        "text": "<i>d</i>",
+        "size": 12,
+        "anchor": "middle"
+       },
+       {
+        "k": "measure",
+        "from": [
+         40,
+         15
+        ],
+        "to": [
+         220,
+         15
+        ]
+       },
+       {
+        "k": "text",
+        "x": 130,
+        "y": 4,
+        "text": "3<i>d</i>",
+        "size": 12,
+        "anchor": "middle"
+       }
+      ]
+     },
+     {
+      "type": "bars",
+      "values": true,
+      "alt": "Bar chart of the torques about the axis while the string holds the arm, in units of m g d. String: plus 6. Ball: plus 6. Arm: plus 3. Block: minus 15. They add to zero.",
+      "caption": "Torques in units of <i>m</i><i>g</i><i>d</i>, with counterclockwise as +. 6 + 6 + 3 − 15 = 0.",
+      "groups": [
+       {
+        "title": "Torques about the axis",
+        "bars": [
+         {
+          "label": "string",
+          "value": 6
+         },
+         {
+          "label": "ball",
+          "value": 6
+         },
+         {
+          "label": "arm",
+          "value": 3
+         },
+         {
+          "label": "block",
+          "value": -15
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "points": 2,
+    "topic": "5.4",
+    "prompt": "<p>(i) Derive an expression for the rotational inertia of the arm alone about the axis, in terms of <i>m</i> and <i>d</i>.</p><p>(ii) Then derive an expression for the total rotational inertia of the arm, the ball and the block about the axis, in terms of <i>m</i> and <i>d</i>.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Uses the parallel-axis theorem from the arm’s center, with a distance <i>d</i>: (1/12)(3<i>m</i>)(4<i>d</i>)<sup>2</sup> + 3<i>m</i><i>d</i><sup>2</sup> = 7<i>m</i><i>d</i><sup>2</sup> (accept another correct method that gets 7<i>m</i><i>d</i><sup>2</sup>, such as two rods, 3<i>d</i> and <i>d</i> long, that each turn about one end)"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Adds <i>m</i><i>r</i><sup>2</sup> for the ball, at 3<i>d</i>, and for the block, at <i>d</i>, to get 7<i>m</i><i>d</i><sup>2</sup> + 18<i>m</i><i>d</i><sup>2</sup> + 15<i>m</i><i>d</i><sup>2</sup> = 40<i>m</i><i>d</i><sup>2</sup> (accept a total that is consistent with the answer to (i))"
+     }
+    ],
+    "model": "<p>(i) The formula in the question is for an axis through the rod’s center. This axis is a distance <i>d</i> away from the center, so use the parallel-axis theorem. The arm’s mass is 3<i>m</i> and its length is 4<i>d</i>.</p><p><i>I</i> = <i>I</i><sub>cm</sub> + <i>M</i><i>d</i><sup>2</sup> = (1/12)(3<i>m</i>)(4<i>d</i>)<sup>2</sup> + (3<i>m</i>)<i>d</i><sup>2</sup> = 4<i>m</i><i>d</i><sup>2</sup> + 3<i>m</i><i>d</i><sup>2</sup> = 7<i>m</i><i>d</i><sup>2</sup></p><p>(ii) The ball and the block are small, so each one has <i>I</i> = <i>m</i><i>r</i><sup>2</sup>. All three parts turn about the same axis, so add them.</p><p><i>I</i> = 7<i>m</i><i>d</i><sup>2</sup> + (2<i>m</i>)(3<i>d</i>)<sup>2</sup> + (15<i>m</i>)<i>d</i><sup>2</sup> = (7 + 18 + 15)<i>m</i><i>d</i><sup>2</sup> = 40<i>m</i><i>d</i><sup>2</sup></p>",
+    "modelFigures": [
+     {
+      "type": "table",
+      "alt": "Table of the rotational inertia of each part about the axis. Arm: mass 3m, center d from the axis, 4 m d squared plus 3 m d squared is 7 m d squared. Ball: mass 2m at 3d, 18 m d squared. Block: mass 15m at d, 15 m d squared. Total: 40 m d squared.",
+      "headers": [
+       "Part",
+       "Distance",
+       "<i>I</i>, in <i>m</i><i>d</i><sup>2</sup>"
+      ],
+      "rows": [
+       [
+        "arm, 3<i>m</i>",
+        "<i>d</i>, to its center",
+        "4 + 3 = 7"
+       ],
+       [
+        "ball, 2<i>m</i>",
+        "3<i>d</i>",
+        "2 × 3<sup>2</sup> = 18"
+       ],
+       [
+        "block, 15<i>m</i>",
+        "<i>d</i>",
+        "15"
+       ],
+       [
+        "<b>total</b>",
+        "",
+        "<b>40</b>"
+       ]
+      ],
+      "caption": "Distances are from the axis. The light ball adds more than the heavy block, because it is 3 times as far out."
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "points": 2,
+    "topic": "5.6",
+    "prompt": "<p>The string is cut. Derive an expression for the size of the arm’s angular acceleration just after the cut, while the arm is still level. Give your answer in terms of <i>d</i> and physical constants. Also state its direction. Begin with Newton’s second law in rotational form.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Uses Σ<i>τ</i> = <i>I</i><i>α</i> with the torques of the three weights and without the string, and the total rotational inertia from part (b): 6<i>m</i><i>g</i><i>d</i> + 3<i>m</i><i>g</i><i>d</i> − 15<i>m</i><i>g</i><i>d</i> = (40<i>m</i><i>d</i><sup>2</sup>)<i>α</i> (accept the opposite signs all the way through, or a net torque of 6<i>m</i><i>g</i><i>d</i> found from the string: its torque was balancing the weights’ net torque)"
+     },
+     {
+      "pts": 1,
+      "criterion": "Correct result, with its direction: 3<i>g</i>/(20<i>d</i>), clockwise (accept a minus sign as the direction, and a size that is consistent with the answer to part (b))"
+     }
+    ],
+    "model": "<p><i>α</i> = Σ<i>τ</i>/<i>I</i>. The string is gone, but the three weights haven’t changed, and neither have their lever arms.</p><p>Σ<i>τ</i> = 6<i>m</i><i>g</i><i>d</i> + 3<i>m</i><i>g</i><i>d</i> − 15<i>m</i><i>g</i><i>d</i> = −6<i>m</i><i>g</i><i>d</i></p><p><i>α</i> = (−6<i>m</i><i>g</i><i>d</i>)/(40<i>m</i><i>d</i><sup>2</sup>) = −3<i>g</i>/(20<i>d</i>)</p><p>The size is 3<i>g</i>/(20<i>d</i>). The minus sign means clockwise: the block goes down, and the ball goes up.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "Force diagram of the arm just after the string is cut. The ball’s weight 2 m g at the left end and the arm’s weight 3 m g at its center turn it counterclockwise. The block’s weight 15 m g at the right end turns it clockwise. An orange arrow shows a clockwise angular acceleration.",
+      "caption": "No string now. The block’s clockwise torque wins, so <i>α</i> (orange) is clockwise.",
+      "items": [
+       {
+        "k": "poly",
+        "fill": "obj",
+        "pts": [
+         [
+          40,
+          60
+         ],
+         [
+          280,
+          60
+         ],
+         [
+          280,
+          68
+         ],
+         [
+          40,
+          68
+         ]
+        ]
+       },
+       {
+        "k": "block",
+        "x": 280,
+        "y": 64,
+        "w": 26,
+        "h": 26
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          30,
+          52
+         ],
+         [
+          32,
+          60
+         ],
+         [
+          48,
+          60
+         ],
+         [
+          50,
+          52
+         ]
+        ]
+       },
+       {
+        "k": "ball",
+        "x": 40,
+        "y": 52.5,
+        "r": 7
+       },
+       {
+        "k": "pivot",
+        "x": 220,
+        "y": 64,
+        "style": "pin"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         40,
+         64
+        ],
+        "to": [
+         40,
+         76
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 33,
+        "y": 78,
+        "text": "2<i>m</i><i>g</i>",
+        "size": 12,
+        "anchor": "end"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         160,
+         64
+        ],
+        "to": [
+         160,
+         82
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 167,
+        "y": 79,
+        "text": "3<i>m</i><i>g</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         280,
+         64
+        ],
+        "to": [
+         280,
+         154
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 288,
+        "y": 124,
+        "text": "15<i>m</i><i>g</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "turn",
+        "x": 220,
+        "y": 64,
+        "r": 34,
+        "from": 150,
+        "to": 30,
+        "kind": "acc"
+       },
+       {
+        "k": "text",
+        "x": 220,
+        "y": 17,
+        "text": "<i>α</i>",
+        "size": 12,
+        "anchor": "middle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "points": 2,
+    "topic": "5.2",
+    "prompt": "<p>In this catapult, <i>d</i> = 0.15 m and <i>m</i> = 0.050 kg. So the ball’s mass is 0.10 kg. Look again at the moment just after the string is cut. Use <i>g</i> = 10 m/s<sup>2</sup>.</p><p>(i) Calculate the size of the ball’s acceleration.</p><p>(ii) Calculate the size of the force that the cup exerts on the ball.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Uses <i>a</i> = <i>r</i><i>α</i> with <i>r</i> = 3<i>d</i> = 0.45 m to get 4.5 m/s<sup>2</sup> (accept a value that is consistent with the answer to part (c))"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Uses Newton’s second law for the ball, with an upward acceleration, to get <i>F</i><sub>N</sub> = <i>m</i><sub>ball</sub>(<i>g</i> + <i>a</i>) = 1.45 N, or about 1.5 N (accept a value that is consistent with (i))"
+     }
+    ],
+    "model": "<p>(i) <i>α</i> = 3<i>g</i>/(20<i>d</i>) = 3(10 m/s<sup>2</sup>)/(20 × 0.15 m) = 10 rad/s<sup>2</sup>. The ball is 3<i>d</i> = 0.45 m from the axis.</p><p><i>a</i> = <i>r</i><i>α</i> = (0.45 m)(10 rad/s<sup>2</sup>) = 4.5 m/s<sup>2</sup>, up. The arm isn’t turning yet, so the ball has no centripetal acceleration.</p><p>(ii) Two forces act on the ball: the cup’s push <i>F</i><sub>N</sub> up, and gravity, (0.10 kg)(10 m/s<sup>2</sup>) = 1.0 N, down. The ball accelerates up.</p><p><i>F</i><sub>N</sub> − 1.0 N = (0.10 kg)(4.5 m/s<sup>2</sup>) = 0.45 N, so <i>F</i><sub>N</sub> = 1.45 N.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "ball",
+      "name": "ball",
+      "accel": {
+       "dir": 90,
+       "label": "<i>a</i> = 4.5 m/s<sup>2</sup>"
+      },
+      "alt": "Free-body diagram of the ball: the cup’s push, 1.45 N up, is longer than gravity, 1.0 N down. The acceleration points up.",
+      "caption": "The cup pushes up harder than gravity pulls down, so the ball accelerates upward.",
+      "forces": [
+       {
+        "label": "<i>F</i><sub>N</sub> = 1.45 N",
+        "dir": 90,
+        "size": 1.45
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = 1.0 N",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(e)",
+    "points": 1,
+    "topic": "5.6",
+    "prompt": "<p>The arm keeps turning, with the ball still in the cup. A student wants the arm’s angular speed when it has turned 60° from level. She uses <i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>Δ<i>θ</i>, with <i>ω</i><sub>0</sub> = 0 and your <i>α</i> from part (c). Is her answer greater than, less than or equal to the real angular speed? Justify your answer.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States that her answer is greater, with a correct reason: as the arm tilts, the lever arms of the weights get shorter, so the net torque and the size of <i>α</i> get smaller. Her equation keeps <i>α</i> at its largest, starting value the whole way (accept “the equation works only for constant <i>α</i>, and here <i>α</i> gets smaller,” if the answer says why it gets smaller). Also accept a correct energy argument: the real <i>ω</i><sup>2</sup> is about 0.26<i>g</i>/<i>d</i>, and hers is about 0.31<i>g</i>/<i>d</i>"
+     }
+    ],
+    "model": "<p>Her answer is greater than the real value.</p><p>Her equation works only when <i>α</i> is constant. Here it isn’t. The weights always pull straight down. As the arm tilts, each weight gets closer, sideways, to the axis. So every lever arm gets shorter. The net torque gets smaller, and so does <i>α</i>.</p><p>At 60°, each lever arm is cos 60° = half of what it was, so <i>α</i> is half as big too. She uses the biggest <i>α</i>, the one at the start, for the whole turn. That gives too much angular speed.</p>",
+    "modelFigures": [
+     {
+      "type": "xy",
+      "grid": true,
+      "alt": "Size of the net torque, in units of m g d, against the angle of the arm from level. A curve starts at 6 at 0 degrees, falls slowly at first and then faster, and reaches 3 at 60 degrees. A dashed flat line at 6 shows what the student’s equation assumes.",
+      "caption": "The real net torque falls to half by 60°. The student’s equation needs it to stay at 6<i>m</i><i>g</i><i>d</i>.",
+      "xLabel": "Angle from level (degrees)",
+      "yLabel": "Net torque (<i>m</i><i>g</i><i>d</i>, clockwise)",
+      "x": {
+       "min": 0,
+       "max": 60,
+       "ticks": [
+        0,
+        15,
+        30,
+        45,
+        60
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 7,
+       "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      "series": [
+       {
+        "name": "real",
+        "pts": [
+         [
+          0,
+          6
+         ],
+         [
+          4,
+          5.985
+         ],
+         [
+          8,
+          5.942
+         ],
+         [
+          12,
+          5.869
+         ],
+         [
+          16,
+          5.768
+         ],
+         [
+          20,
+          5.638
+         ],
+         [
+          24,
+          5.481
+         ],
+         [
+          28,
+          5.298
+         ],
+         [
+          32,
+          5.088
+         ],
+         [
+          36,
+          4.854
+         ],
+         [
+          40,
+          4.596
+         ],
+         [
+          44,
+          4.316
+         ],
+         [
+          48,
+          4.015
+         ],
+         [
+          52,
+          3.694
+         ],
+         [
+          56,
+          3.355
+         ],
+         [
+          60,
+          3
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "constant (student)",
+        "pts": [
+         [
+          0,
+          6
+         ],
+         [
+          60,
+          6
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]

@@ -39,7 +39,7 @@
     var topic = B.topic[it.topic]
     wrap.appendChild(h('div', { class: 'q-head' },
       h('h2', { class: 'q-num', text: 'Question ' + (o.index + 1) + (o.total ? ' of ' + o.total : '') }),
-      o.showMeta && topic ? h('span', { class: 'chip', text: topic.id + ' ' + topic.name }) : null,
+      o.showMeta && topic ? h('span', { class: 'chip chip-wrap', text: topic.id + ' ' + topic.name }) : null,
       o.showMeta && it.gen ? h('span', { class: 'chip chip-accent', title: 'This question is generated with new numbers each time', text: 'new numbers' }) : null,
       o.showMeta && q.trap ? h('span', { class: 'chip chip-warn', title: 'This question tests a common misconception', text: 'trick question' }) : null,
       h('span', { class: 'spacer' }),

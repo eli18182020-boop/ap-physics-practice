@@ -82,7 +82,7 @@ const { chromium } = require('playwright')
     q.on('pageerror', e => errs.push(e.message))
     const small = () => q.$$eval('.lesson svg.fg:not(.dg)', a => a.filter(x => x.getBoundingClientRect().width > 0).map(x => {
       const k = x.getBoundingClientRect().width / x.viewBox.baseVal.width
-      return Math.min(...[...x.querySelectorAll('text')].map(t => parseFloat(t.getAttribute('font-size')) * k))
+      return Math.min(...[...x.querySelectorAll('text:not(.dg-halo)')].map(t => parseFloat(t.getAttribute('font-size')) * k))
     }))
     await q.goto(base + '#learn-7.3'); await q.waitForSelector('.lesson .lx-demo', { timeout: 15000 })
     await q.$$eval('.lesson details', d => d.forEach(n => { n.open = true })); await q.waitForTimeout(400)

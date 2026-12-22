@@ -16,7 +16,7 @@ const { chromium } = require('playwright')
       for (const t of await p.$$('.lesson button:has-text("Show every step"), .lesson button:has-text("Show the whole solution"), .lesson button:has-text("Show the setup"), .lesson button:has-text("Show answer")')) await t.click().catch(() => {})
       await p.waitForTimeout(200)
       const r = await p.$$eval('.lesson svg.fg:not(.dg)', s => s.filter(x => x.getBoundingClientRect().width > 0).map(x => {
-        const R = x.getBoundingClientRect(), T = [...x.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => ({ t: t.textContent, r: t.getBoundingClientRect() })), out = []
+        const R = x.getBoundingClientRect(), T = [...x.querySelectorAll('text:not(.dg-halo)')].filter(t => t.textContent.trim()).map(t => ({ t: t.textContent, r: t.getBoundingClientRect() })), out = []
         T.forEach((a, i) => {
           if (a.r.left < R.left - 4 || a.r.right > R.right + 6 || a.r.top < R.top - 4 || a.r.bottom > R.bottom + 4) out.push('sticks out: ' + a.t)
           T.slice(i + 1).forEach(c => { const ox = Math.min(a.r.right, c.r.right) - Math.max(a.r.left, c.r.left), oy = Math.min(a.r.bottom, c.r.bottom) - Math.max(a.r.top, c.r.top); if (ox > 1.5 && oy > 4) out.push('overlap: ' + a.t + ' / ' + c.t) })

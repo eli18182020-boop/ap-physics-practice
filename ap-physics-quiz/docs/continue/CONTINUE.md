@@ -4,13 +4,12 @@
 - Quick lessons (version 3) for all 43 topics; the study guide, review cards and formula entries for all eight units; the
   equation sheet matched to the official printed one; graphs that are drawn at phone size. The repository holds exactly
   what is live, plus this folder.
-- Multiple-choice and free-response practice: Units 1 and 2 (261 questions), and Units 3 and 4 (12 per topic and 2
+- Multiple-choice and free-response practice: Units 1 and 2 (261 questions), and Units 3, 4 and 5 (12 per topic and 2
   free-response questions per unit). The tests page has a Unit test card, and the full tests stay on Units 1 and 2 unless switched.
 
 ## Next, in this order
-1. Practice questions for Units 5–8, in course order, starting with Unit 5 (see the last section here).
-   Topics 5.1–5.3 are written, solved blind and read: they wait in `drafts/mcq-5.1.json` to `mcq-5.3.json` (copy each to
-   `S/t6/TOPIC/mcq.json`, then merge). They are not on the site yet.
+1. Practice questions for Units 6–8, in course order: 6.1–6.3, then 6.4–6.6 with the two free-response questions
+   (see the last section here).
 2. Optional: about 25 wide diagrams still have small words on a phone (most of all the force pairs in 2.3);
    `tools/browser-phone-text-size.js` lists them.
 Publish in small batches as reviews finish. The owner pays in usage: run one workflow at a time.

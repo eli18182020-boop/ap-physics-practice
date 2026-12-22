@@ -34,6 +34,13 @@
       if (k.i) ts.setAttribute('font-style', 'italic')
       if (k.b) ts.setAttribute('font-weight', 600)
     })
+    // The white outline of each part would cover the part before it: the raised 2 of d² hid the top of the d. So a label
+    // with several parts gets one outline under all of them.
+    if (t.childNodes.length > 1 && o.cls !== 'dg-tn') {
+      var halo = t.cloneNode(true)
+      halo.setAttribute('class', 'dg-halo'); halo.setAttribute('aria-hidden', 'true')
+      parent.insertBefore(halo, t); t.setAttribute('class', t.getAttribute('class') + ' dg-over')
+    }
     return t
   }
 
