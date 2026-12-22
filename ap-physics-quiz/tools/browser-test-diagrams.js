@@ -27,7 +27,7 @@ const ok = (cond, what) => { console.log((cond ? 'PASS ' : 'FAIL ') + what); if 
         if (!block) out.bad.push(id + ': no Picture it block')
         else if (figs.length !== q.explainFigures.length) out.bad.push(id + ': ' + figs.length + ' of ' + q.explainFigures.length + ' figures')
         else if (block.querySelector('.fig-fallback')) out.bad.push(id + ': a figure did not draw')
-        else if ([...figs].some(f => !f.querySelector('svg') || f.querySelector('svg').getBoundingClientRect().width < 40)) out.bad.push(id + ': a figure is empty')
+        else if ([...figs].some(f => { const x = f.querySelector('svg') || f.querySelector('table'); return !x || x.getBoundingClientRect().width < 40 })) out.bad.push(id + ': a figure is empty')
       })
       // generated questions: the figures are left out of saved tests and drawn again from the generator and seed
       Gen.list().forEach(def => {

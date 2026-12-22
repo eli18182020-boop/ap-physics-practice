@@ -294,6 +294,23 @@
     var u = S.B.units.filter(function (x) { return x.unit === unit })[0]
     return { kind: 'unit', title: 'Unit ' + unit + ' quiz', units: [unit], nMcq: 15, short: 0, long: 0, mode: App.pref('mode') || 'exam', timed: (App.pref('mode') || 'exam') === 'exam', difficulty: 'standard', order: 'mixed', unitName: u.name }
   }
+  /** The unit the "Unit test" card starts on: the one picked last, else the unit of the lesson finished (or opened)
+      most recently, else the first unit after the final. Only units with practice questions count. */
+  App.testUnit = function () {
+    var have = S.B.units.map(function (u) { return u.unit }), pick = App.pref('testUnit'), best = null, L = S.state.learn || {}
+    if (have.indexOf(pick) >= 0) return pick
+    Object.keys(L).forEach(function (id) {
+      var t = S.B.topic[id], at = L[id].d || L[id].o || 0
+      if (t && at && have.indexOf(t.unit) >= 0 && (!best || at > best.at)) best = { unit: t.unit, at: at }
+    })
+    return best ? best.unit : have.filter(function (u) { return Engine.UNITS.indexOf(u) < 0 })[0] || have[0]
+  }
+  /** A test on one unit: the unit quiz plus a free-response question when the unit has one. */
+  App.unitTestConfig = function (unit) {
+    var c = App.unitConfig(unit)
+    c.title = 'Unit ' + unit + ' test'; c.long = Engine.frqPool({ units: [unit] }).length ? 1 : 0
+    return c
+  }
   App.describe = function (nMcq, nLong, nShort) {
     var parts = []
     if (nMcq) parts.push(nMcq + ' multiple-choice')
@@ -433,6 +450,18 @@
         h('p', { text: scope === 'all' ? BLURB_ALL[key] : p.blurb }),
         UI.btn('Start', { kind: key === 'full' ? 'primary' : 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig(key, mode)) } })))
     })
+    // a test on one unit, for whichever unit the student is learning
+    if (many) {
+      var tu = App.testUnit(), tc = App.unitTestConfig(tu), tuName = B.units.filter(function (u) { return u.unit === tu })[0].name
+      cards.appendChild(h('article', { class: 'card preset', id: 'unit-test' },
+        h('h3', { text: 'Unit test' }),
+        h('div', { class: 'meta' }, h('span', { class: 'chip', text: tc.nMcq + ' multiple-choice' }), tc.long ? h('span', { class: 'chip', text: tc.long + ' free-response' }) : null, h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(App.minutes(tc.nMcq, tc.long, 0)) : 'untimed' })),
+        h('p', { text: 'Unit ' + tu + ', ' + tuName + '. Take it when you finish a unit’s lessons, and again a few weeks later. The results show which topics to go back to.' }),
+        h('div', { class: 'field' }, h('span', { class: 'label', text: 'Unit' }), h('div', { class: 'seg seg-tight', role: 'radiogroup', 'aria-label': 'Unit for the unit test' }, B.units.map(function (u) {
+          return h('button', { type: 'button', class: 'seg-b', role: 'radio', 'aria-checked': u.unit === tu ? 'true' : 'false', 'aria-label': 'Unit ' + u.unit + ', ' + u.name, text: String(u.unit), title: 'Unit ' + u.unit + ', ' + u.name, onclick: function () { App.pref('testUnit', u.unit); App.rerender(true) } })
+        }))),
+        UI.btn('Start', { kind: 'plain', iconEnd: 'right', onclick: function () { App.start(App.unitTestConfig(tu)) } })))
+    }
     // a test written the way the student's teacher writes them
     var cp = Engine.PRESETS['class'], cu = App.pref('classUnit') || 0
     var unitSeg = h('div', { class: 'seg seg-tight', role: 'radiogroup', 'aria-label': 'Unit for the class-style test' }, [0, 1, 2].map(function (u) {

@@ -23,6 +23,7 @@ The tab bar is fixed: **Multiple choice, Adaptive practice, Free-body diagrams (
    - **Full practice final**: 40 multiple-choice and 4 free-response questions (one of each AP type), timed like the real exam
    - **Half-length exam**: 20 multiple-choice and 2 free-response questions
    - **Quick check**: 10 multiple-choice questions
+   - **Unit test** (shown once units after 2 have questions): 15 multiple-choice questions spread over every topic of one unit, plus one free-response question on it
    - **Class-style test**: 10 multiple-choice questions in the class quiz formats plus one class-style written question, for both units, Unit 1 or Unit 2
    - **Build your own**: choose units, topics, the number of multiple-choice questions (0 to 40) and free-response questions (0 to 4), timing, and question style (mixed, like my class quizzes, AP exam style only, trick questions only)
    - **Your next quizzes**, built from results: a fix-it quiz on the weakest topics, unit deep dives, a second chance at missed questions, topics not seen yet, and a trap-question drill. They change as the student improves.

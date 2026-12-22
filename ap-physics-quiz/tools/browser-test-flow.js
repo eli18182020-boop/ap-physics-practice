@@ -12,12 +12,13 @@ const SH = (process.env.SHOTS || require('os').tmpdir()) + '/'
   // study mode class-style test on unit 1
   await p.click('.seg-b:has-text("Study mode")'); await p.waitForTimeout(200)
   await p.click('.seg-b:has-text("Unit 1")'); await p.waitForTimeout(200)
-  const cards = await p.$$('article.preset')
-  await (await cards[3].$('button:has-text("Start")')).click(); await p.waitForTimeout(400)
+  // CARD=unit takes a whole Unit test; without it, the Class-style test. The card is found by its name, so new cards don't matter.
+  const unit = process.env.CARD === 'unit', N = unit ? 15 : 10
+  await p.locator('article.preset', { has: p.locator('h2,h3', { hasText: unit ? 'Unit test' : 'Class-style test' }) }).locator('button:has-text("Start")').click(); await p.waitForTimeout(400)
   console.log('intro h1:', await p.$eval('h1', e => e.textContent))
   await p.click('button:has-text("Begin")'); await p.waitForTimeout(400)
   let multiSeen = false, colsSeen = false, threeSeen = false, figSeen = false
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < N; i++) {
     const info = await p.evaluate(() => ({ multi: !!document.querySelector('.choices.multi'), cols: !!document.querySelector('.with-cells'), n: document.querySelectorAll('.choice').length, figs: document.querySelectorAll('.choice .fig-svg, .q-stem ~ .figs .fig-svg').length }))
     if (info.multi) { multiSeen = true; await p.click('.choice[data-pos="0"]'); await p.click('.choice[data-pos="1"]'); await p.screenshot({ path: SH + 'multi-pick.png' }) }
     else await p.click('.choice[data-pos="0"]')
@@ -27,7 +28,7 @@ const SH = (process.env.SHOTS || require('os').tmpdir()) + '/'
     await p.click('button:has-text("Check answer")'); await p.waitForTimeout(250)
     if (info.multi && !p._m) { p._m = 1; await p.screenshot({ path: SH + 'multi-explain.png', fullPage: true }) }
     if (info.cols && !p._c) { p._c = 1; await p.screenshot({ path: SH + 'cols-explain.png', fullPage: true }) }
-    const nextLabel = i < 9 ? 'Next' : 'Review'
+    const nextLabel = i < N - 1 ? 'Next' : 'Review'
     await p.click('.exam-foot-in button:has-text("' + nextLabel + '")'); await p.waitForTimeout(250)
   }
   console.log({ multiSeen, colsSeen, threeSeen, figSeen })

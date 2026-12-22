@@ -4098,5 +4098,1622 @@
    }
   ],
   "style": "class"
+ },
+ {
+  "id": "U3A",
+  "kind": "long",
+  "type": "Mathematical Routines",
+  "points": 10,
+  "title": "A launched roller coaster car",
+  "topics": [
+   "3.1",
+   "3.2",
+   "3.4",
+   "3.5"
+  ],
+  "unit": 3,
+  "intro": "<p>A roller coaster car and its riders have total mass <i>m</i>. Treat them as one object, called “the car”. The car starts from rest at point A. From A to B, a level distance <i>L</i>, a launcher pushes it forward with a constant horizontal force of magnitude <i>F</i>. The car then coasts over a hill. The top of the hill, point C, is a height <i>h</i> above the level track. At point D the car is back on the level track, and brakes start to push back on it with a constant friction force of magnitude <i>f</i><sub>b</sub>. The car stops a distance <i>d</i> past D.</p><p>Ignore air resistance and all friction except the brakes.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A roller coaster track. A car at rest at point A is pushed to the right by a force F along a level distance L to point B. The track then goes over a hill whose top, point C, is a height h above the level track, and comes back down to the level at point D. The car stops a distance d past D.",
+    "caption": "The track, not to scale. The launcher pushes only from A to B. The brakes act only after D.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 4,
+      "x2": 336,
+      "y": 110
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        118,
+        110
+       ],
+       [
+        123,
+        108.53
+       ],
+       [
+        128,
+        104.27
+       ],
+       [
+        133,
+        97.63
+       ],
+       [
+        138,
+        89.27
+       ],
+       [
+        143,
+        80
+       ],
+       [
+        148,
+        70.73
+       ],
+       [
+        153,
+        62.37
+       ],
+       [
+        158,
+        55.73
+       ],
+       [
+        163,
+        51.47
+       ],
+       [
+        168,
+        50
+       ],
+       [
+        173,
+        51.47
+       ],
+       [
+        178,
+        55.73
+       ],
+       [
+        183,
+        62.37
+       ],
+       [
+        188,
+        70.73
+       ],
+       [
+        193,
+        80
+       ],
+       [
+        198,
+        89.27
+       ],
+       [
+        203,
+        97.63
+       ],
+       [
+        208,
+        104.27
+       ],
+       [
+        213,
+        108.53
+       ],
+       [
+        218,
+        110
+       ]
+      ],
+      "fill": "ramp"
+     },
+     {
+      "k": "cart",
+      "id": "car",
+      "x": 30,
+      "ground": 110,
+      "w": 34,
+      "h": 15
+     },
+     {
+      "k": "arrow",
+      "from": [
+       48,
+       96
+      ],
+      "dir": 0,
+      "len": 34,
+      "kind": "force",
+      "label": "<i>F</i>"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        30,
+        112
+       ],
+       [
+        30,
+        152
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        100,
+        112
+       ],
+       [
+        100,
+        152
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        226,
+        112
+       ],
+       [
+        226,
+        152
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        314,
+        112
+       ],
+       [
+        314,
+        152
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 21,
+      "y": 130,
+      "text": "A",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 109,
+      "y": 130,
+      "text": "B",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 168,
+      "y": 40,
+      "text": "C",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 217,
+      "y": 130,
+      "text": "D",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 314,
+      "y": 98,
+      "text": "stop",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "measure",
+      "from": [
+       30,
+       146
+      ],
+      "to": [
+       100,
+       146
+      ]
+     },
+     {
+      "k": "text",
+      "x": 65,
+      "y": 162,
+      "text": "<i>L</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "measure",
+      "from": [
+       226,
+       146
+      ],
+      "to": [
+       314,
+       146
+      ]
+     },
+     {
+      "k": "text",
+      "x": 270,
+      "y": 162,
+      "text": "<i>d</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "measure",
+      "from": [
+       168,
+       110
+      ],
+      "to": [
+       168,
+       50
+      ]
+     },
+     {
+      "k": "text",
+      "x": 177,
+      "y": 84,
+      "text": "<i>h</i>",
+      "size": 12,
+      "anchor": "start"
+     }
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "prompt": "<p>On the dot below, draw and label the forces (not components) exerted on the car while it is between A and B. Each force is a distinct arrow that starts on the dot and points away from it. Make the relative lengths reasonable.</p><p>Then state which of these forces do work on the car between A and B, and explain how you know.</p>",
+    "points": 2,
+    "topic": "3.2",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Diagram: the launcher’s force <i>F</i> forward, gravity straight down and the normal force straight up. The up and down arrows are the same length, and there are no extra forces"
+     },
+     {
+      "pts": 1,
+      "criterion": "States that only <i>F</i> does work, because it points along the motion, while gravity and the normal force are at 90° to it"
+     }
+    ],
+    "model": "<p>Three forces act: <i>F</i> forward, gravity <i>m</i><i>g</i> down and the normal force up. The car stays level, so the up and down forces balance.</p><p>Only <i>F</i> does work. It points the same way the car moves, so its work is +<i>F</i><i>L</i>. Gravity and the normal force are at 90° to the motion. No part of them points along it, so each does zero work.</p>",
+    "pads": [
+     {
+      "id": "U3A-a1",
+      "kind": "dot",
+      "cap": "Car between A and B"
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "dot",
+      "alt": "Free-body diagram of the car during the launch: the launcher’s force F to the right, the normal force up and gravity down. The up and down arrows are the same length. The acceleration points right.",
+      "caption": "The car between A and B. <i>F</i> is the only horizontal force, so the car speeds up.",
+      "accel": {
+       "dir": 0
+      },
+      "forces": [
+       {
+        "label": "<i>F</i>",
+        "dir": 0,
+        "size": 0.8
+       },
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>m</i><i>g</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The car on the level track with a force F to the right, the normal force up and gravity down. Below the track, an arrow shows that the car moves right a distance L.",
+      "caption": "<i>F</i> points along the motion: work +<i>F</i><i>L</i>. <i>F</i><sub>N</sub> and <i>F</i><sub>g</sub> are at 90° to it: zero work.",
+      "items": [
+       {
+        "k": "ground",
+        "x1": 0,
+        "x2": 250,
+        "y": 100
+       },
+       {
+        "k": "cart",
+        "id": "c",
+        "x": 80,
+        "ground": 100,
+        "w": 60,
+        "h": 24
+       },
+       {
+        "k": "forces",
+        "on": "c",
+        "accel": {
+         "dir": 0
+        },
+        "long": 52,
+        "list": [
+         {
+          "label": "<i>F</i>",
+          "dir": 0,
+          "size": 0.8
+         },
+         {
+          "label": "<i>F</i><sub>N</sub>",
+          "dir": 90,
+          "size": 1
+         },
+         {
+          "label": "<i>F</i><sub>g</sub>",
+          "dir": 270,
+          "size": 1
+         }
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         126,
+         130
+        ],
+        "to": [
+         226,
+         130
+        ],
+        "kind": "mute"
+       },
+       {
+        "k": "text",
+        "x": 176,
+        "y": 146,
+        "text": "moves <i>L</i>",
+        "size": 12,
+        "anchor": "middle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "prompt": "<p>Derive an expression for the car’s speed <i>v</i><sub>B</sub> at point B in terms of <i>F</i>, <i>L</i>, <i>m</i> and physical constants, as appropriate. Begin with the work–energy theorem.</p>",
+    "points": 2,
+    "topic": "3.1",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Sets the work done on the car equal to its change in kinetic energy, starting from rest: <i>F</i><i>L</i> = ½<i>m</i><i>v</i><sub>B</sub>²"
+     },
+     {
+      "pts": 1,
+      "criterion": "Correct result: <i>v</i><sub>B</sub> = √(2<i>F</i><i>L</i>/<i>m</i>)"
+     }
+    ],
+    "model": "<p>The work–energy theorem says that the net work on an object equals its change in kinetic energy: Δ<i>K</i> = Σ<i>W</i>.</p><p>From part (a), the net work is <i>F</i><i>L</i>. The car starts from rest, so its kinetic energy goes from 0 to ½<i>m</i><i>v</i><sub>B</sub>².</p><p><i>F</i><i>L</i> = ½<i>m</i><i>v</i><sub>B</sub>² − 0</p><p>Multiply by 2, divide by <i>m</i> and take the square root: <i>v</i><sub>B</sub> = √(2<i>F</i><i>L</i>/<i>m</i>).</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar chart for the car alone. At A, the kinetic energy is 0. The launcher’s work puts in 4 blocks. At B, the kinetic energy is 4 blocks.",
+      "caption": "The car alone. All of the launcher’s work, <i>F</i><i>L</i>, becomes kinetic energy.",
+      "groups": [
+       {
+        "title": "At A",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "Work",
+        "flow": true,
+        "bars": [
+         {
+          "label": "launcher",
+          "value": 4
+         }
+        ]
+       },
+       {
+        "title": "At B",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 4
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "prompt": "<p>Derive an expression for <i>F</i><sub>min</sub>, the smallest launch force that gets the car to the top of the hill. Give your answer in terms of <i>m</i>, <i>h</i>, <i>L</i> and physical constants, as appropriate.</p>",
+    "points": 2,
+    "topic": "3.4",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Uses energy from A to C, with no kinetic energy left at C, to set the launcher’s work equal to the gain in gravitational potential energy: <i>F</i><sub>min</sub><i>L</i> = <i>m</i><i>g</i><i>h</i> (or the same step from B to C, with ½<i>m</i><i>v</i><sub>B</sub>² from part (b) equal to <i>m</i><i>g</i><i>h</i>)"
+     },
+     {
+      "pts": 1,
+      "criterion": "Correct result: <i>F</i><sub>min</sub> = <i>m</i><i>g</i><i>h</i>/<i>L</i>"
+     }
+    ],
+    "model": "<p>The system is the car and Earth, with zero height at the level track. At A, the car is at rest at zero height, so <i>K</i> and <i>U</i><sub>g</sub> are both 0. The launcher is outside the system, so its work adds energy.</p><p><i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> + <i>W</i> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub></p><p>With the smallest force, the car only just reaches C. It has almost no speed there, so <i>K</i><sub>2</sub> = 0.</p><p>0 + 0 + <i>F</i><sub>min</sub><i>L</i> = 0 + <i>m</i><i>g</i><i>h</i>, so <i>F</i><sub>min</sub> = <i>m</i><i>g</i><i>h</i>/<i>L</i>.</p><p>Check: a 500 kg car, a 15 m hill and a 25 m launch need (500 kg)(10 m/s²)(15 m)/(25 m) = 3,000 N. A higher hill or a shorter launch needs a bigger force, which makes sense.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar chart for the car and Earth with the smallest launch force. At A, K and U g are 0. The launcher’s work puts in 3 blocks. At C, K is 0 and U g is 3 blocks.",
+      "caption": "The car and Earth, with the smallest launch force. All of the work is stored at the top, and no kinetic energy is left.",
+      "groups": [
+       {
+        "title": "At A",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "Work",
+        "flow": true,
+        "bars": [
+         {
+          "label": "launcher",
+          "value": 3
+         }
+        ]
+       },
+       {
+        "title": "At C",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 3
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "prompt": "<p>On one run, <i>m</i> = 500 kg, <i>F</i> = 4,000 N and <i>L</i> = 25 m.</p><p>(i) Calculate the power of the launcher’s force just before the car reaches B.</p><p>(ii) Is the average power of the launcher’s force from A to B greater than, less than or equal to your answer to (i)? Justify your answer.</p>",
+    "points": 2,
+    "topic": "3.5",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Finds <i>v</i><sub>B</sub> = 20 m/s and multiplies it by the force to get 80,000 W (80 kW), with units (accept a power that is consistent with the speed from part (b))"
+     },
+     {
+      "pts": 1,
+      "criterion": "States that the average power is less, with a correct reason. Either: <i>F</i> is constant but the car is slower at every earlier moment, so <i>F</i><i>v</i> is smaller. Or: a calculated average of 40,000 W"
+     }
+    ],
+    "model": "<p>(i) <i>v</i><sub>B</sub> = √(2(4,000 N)(25 m)/(500 kg)) = √(400 m²/s²) = 20 m/s. The force points along the velocity, so <i>P</i> = <i>F</i><i>v</i><sub>B</sub> = (4,000 N)(20 m/s) = 80,000 W.</p><p>(ii) The average power is less. The power at any moment is <i>F</i><i>v</i>. <i>F</i> never changes, but the car starts from rest and speeds up. So at every moment before B, <i>v</i> is less than 20 m/s and the power is less than 80,000 W.</p><p>Check: the acceleration is <i>F</i>/<i>m</i> = 8 m/s², so the launch takes (20 m/s)/(8 m/s²) = 2.5 s. The average power is <i>W</i>/Δ<i>t</i> = (100,000 J)/(2.5 s) = 40,000 W, half of the final power.</p>",
+    "modelFigures": [
+     {
+      "type": "xy",
+      "alt": "Power of the launcher’s force against time: a straight line from 0 at 0 s up to 80 kW at 2.5 s, when the car reaches B. A dashed flat line shows the average power, 40 kW.",
+      "caption": "The speed grows steadily, so the power does too. The average is half of the power at B. (1 kW = 1,000 W)",
+      "xLabel": "Time (s)",
+      "yLabel": "Power (kW)",
+      "x": {
+       "min": 0,
+       "max": 2.5,
+       "ticks": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 100,
+       "ticks": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100
+       ]
+      },
+      "series": [
+       {
+        "name": "power at each moment",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          2.5,
+          80
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "average power",
+        "pts": [
+         [
+          0,
+          40
+         ],
+         [
+          2.5,
+          40
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 2.5,
+        "y": 80,
+        "text": "at B"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(e)",
+    "prompt": "<p>Derive an expression for the stopping distance <i>d</i> in terms of <i>F</i>, <i>L</i> and <i>f</i><sub>b</sub>.</p><p>For the next run, more riders get on, so <i>m</i> is larger. <i>F</i>, <i>L</i>, <i>h</i> and <i>f</i><sub>b</sub> are the same, and the car still makes it over the hill. Does <i>d</i> increase, decrease or stay the same? Justify your answer using energy.</p>",
+    "points": 2,
+    "topic": "3.4",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "A correct derivation of <i>d</i> = <i>F</i><i>L</i>/<i>f</i><sub>b</sub>: the brakes dissipate all the energy that the launcher put in, so <i>F</i><i>L</i> = <i>f</i><sub>b</sub><i>d</i> (accept energy from D to the stop, with <i>K</i> = <i>F</i><i>L</i> at D, or Newton’s second law with the speed from part (b))"
+     },
+     {
+      "pts": 1,
+      "criterion": "States that <i>d</i> stays the same, with an energy reason: the launcher still puts in <i>F</i><i>L</i> (or the car still has <i>K</i> = <i>F</i><i>L</i> at D), so the same brake force must dissipate the same energy. Saying only that <i>m</i> is not in the expression does not earn this point. The answer does not have to mention the hill"
+     }
+    ],
+    "model": "<p>The system is the car, the track with its brakes, and Earth. The car is at rest at A and at rest when it stops, both at zero height. So <i>K</i> and <i>U</i><sub>g</sub> are 0 at the start and at the end. The launcher is outside the system, and its work is the only energy that comes in. The brakes dissipate <i>f</i><sub>b</sub><i>d</i>: they turn it into thermal energy and sound.</p><p><i>F</i><i>L</i> = <i>f</i><sub>b</sub><i>d</i>, so <i>d</i> = <i>F</i><i>L</i>/<i>f</i><sub>b</sub>.</p><p><i>d</i> stays the same. The mass is not in the expression. The launcher pushes with the same force over the same distance, so it puts in the same energy. The car gives some of it to <i>U</i><sub>g</sub> on the way up the hill and gets it all back on the way down. At D, the heavier car is slower, but it has the same kinetic energy, <i>F</i><i>L</i>. The same brake force needs the same distance to take it out.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar chart for the car, the track and Earth. At A, everything is 0. The launcher’s work puts in 4 blocks. At D, K is 4 blocks and U g is 0. When the car stops, K and U g are 0 and 4 blocks have been dissipated.",
+      "caption": "The car, the track and Earth. For any mass, <i>F</i><i>L</i> goes in and the brakes dissipate <i>F</i><i>L</i>.",
+      "groups": [
+       {
+        "title": "At A",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "Work",
+        "flow": true,
+        "bars": [
+         {
+          "label": "launcher",
+          "value": 4
+         }
+        ]
+       },
+       {
+        "title": "At D",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 4
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "Stopped",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 0
+         },
+         {
+          "label": "dissipated",
+          "value": 4
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "U3B",
+  "kind": "long",
+  "type": "Translation Between Representations",
+  "points": 12,
+  "title": "A block released on a hanging spring",
+  "topics": [
+   "3.2",
+   "3.3",
+   "3.4"
+  ],
+  "unit": 3,
+  "intro": "<p>An ideal spring with spring constant <i>k</i> hangs from a ceiling. A block of mass <i>m</i> is attached to its lower end and held at rest at point A, where the spring is at its relaxed length. The block is released. It falls straight down, passes point B, and stops for an instant at point C, its lowest point. C is a distance <i>D</i> below A, and B is halfway between them. Ignore air resistance.</p><p>The system is the block, the spring and Earth. Its gravitational potential energy <i>U</i><sub>g</sub> is zero when the block is at C.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The same block and spring drawn three times, hanging from a ceiling. At A, the spring is at its relaxed length and the block is held at rest. At B, the block is moving down and the spring is stretched D/2. At C, the block has stopped for an instant and the spring is stretched D.",
+    "caption": "The same block at three moments, side by side so you can compare them. The dashed lines mark the end of the spring at A, B and C.",
+    "items": [
+     {
+      "k": "ceiling",
+      "x1": 14,
+      "x2": 290,
+      "y": 10
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        14,
+        66
+       ],
+       [
+        318,
+        66
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        14,
+        114
+       ],
+       [
+        318,
+        114
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        14,
+        162
+       ],
+       [
+        318,
+        162
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "spring",
+      "from": [
+       56,
+       10
+      ],
+      "to": [
+       56,
+       66
+      ],
+      "coils": 8,
+      "width": 8
+     },
+     {
+      "k": "block",
+      "id": "a",
+      "x": 56,
+      "y": 80,
+      "w": 40,
+      "h": 28,
+      "label": "<i>m</i>"
+     },
+     {
+      "k": "spring",
+      "from": [
+       142,
+       10
+      ],
+      "to": [
+       142,
+       114
+      ],
+      "coils": 8,
+      "width": 8
+     },
+     {
+      "k": "block",
+      "id": "b",
+      "x": 142,
+      "y": 128,
+      "w": 40,
+      "h": 28,
+      "label": "<i>m</i>"
+     },
+     {
+      "k": "spring",
+      "from": [
+       228,
+       10
+      ],
+      "to": [
+       228,
+       162
+      ],
+      "coils": 8,
+      "width": 8
+     },
+     {
+      "k": "block",
+      "id": "c",
+      "x": 228,
+      "y": 176,
+      "w": 40,
+      "h": 28,
+      "label": "<i>m</i>"
+     },
+     {
+      "k": "text",
+      "x": 56,
+      "y": 212,
+      "text": "A",
+      "size": 13,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 142,
+      "y": 212,
+      "text": "B",
+      "size": 13,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 228,
+      "y": 212,
+      "text": "C",
+      "size": 13,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 56,
+      "y": 228,
+      "text": "released",
+      "size": 12,
+      "anchor": "middle",
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 142,
+      "y": 228,
+      "text": "halfway down",
+      "size": 12,
+      "anchor": "middle",
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 228,
+      "y": 228,
+      "text": "lowest point",
+      "size": 12,
+      "anchor": "middle",
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       278,
+       66
+      ],
+      "to": [
+       278,
+       162
+      ]
+     },
+     {
+      "k": "text",
+      "x": 287,
+      "y": 100,
+      "text": "<i>D</i>",
+      "size": 12,
+      "anchor": "start"
+     }
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "prompt": "<p>The energy bar chart for point A is shown below. On the grids, draw the energy bar charts for points B and C to the same scale. Use the heavier horizontal line as zero, and make each block one grid square tall. In each chart, include the kinetic energy <i>K</i>, the gravitational potential energy <i>U</i><sub>g</sub> and the spring’s elastic potential energy <i>U</i><sub>s</sub>. Every bar is a whole number of blocks. Write 0 where there is no energy.</p>",
+    "points": 4,
+    "topic": "3.4",
+    "figures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar chart for point A: K is 0, U g is 4 blocks and U s is 0.",
+      "caption": "Energy of the block, the spring and Earth when the block is at A.",
+      "groups": [
+       {
+        "title": "At A",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 4
+         },
+         {
+          "label": "<i>U</i><sub>s</sub>",
+          "value": 0
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "C: <i>U</i><sub>s</sub> is 4 blocks, and <i>K</i> and <i>U</i><sub>g</sub> are 0 (marked 0 or left empty)"
+     },
+     {
+      "pts": 1,
+      "criterion": "B: <i>U</i><sub>g</sub> is 2 blocks. (B is half as high above C as A is. The answer does not have to explain this)"
+     },
+     {
+      "pts": 1,
+      "criterion": "B: <i>U</i><sub>s</sub> is 1 block. (Half the stretch stores one quarter as much energy as at C. The answer does not have to explain this)"
+     },
+     {
+      "pts": 1,
+      "criterion": "B: <i>K</i> is 1 block (or another number above 0 that makes the bars for B add up to 4 blocks). <i>K</i> = 0 does not earn this point, because the block is moving at B"
+     }
+    ],
+    "model": "<p>No outside force does work on the system, and there is no friction. So every chart has a total of 4 blocks.</p><p>At C, the block has stopped for an instant, so <i>K</i> = 0. Its height is zero, so <i>U</i><sub>g</sub> = 0. All 4 blocks are in <i>U</i><sub>s</sub>.</p><p>At B, the block is half as high as at A. <i>U</i><sub>g</sub> = <i>m</i><i>g</i><i>y</i> has no square, so half the height means half the energy: 2 blocks. The stretch is half as much as at C. <i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)² has a square, so half the stretch stores (½)² = ¼ as much: 1 block. That leaves 4 − 2 − 1 = 1 block for <i>K</i>.</p>",
+    "pads": [
+     {
+      "id": "U3B-a1",
+      "kind": "grid",
+      "cap": "Point B"
+     },
+     {
+      "id": "U3B-a2",
+      "kind": "grid",
+      "cap": "Point C"
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar charts for the block, the spring and Earth. At A: K 0, U g 4 blocks, U s 0. At B: K 1 block, U g 2 blocks, U s 1 block. At C: K 0, U g 0, U s 4 blocks.",
+      "caption": "Every chart adds up to 4 blocks.",
+      "groups": [
+       {
+        "title": "At A",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 4
+         },
+         {
+          "label": "<i>U</i><sub>s</sub>",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "At B",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 1
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 2
+         },
+         {
+          "label": "<i>U</i><sub>s</sub>",
+          "value": 1
+         }
+        ]
+       },
+       {
+        "title": "At C",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i><sub>s</sub>",
+          "value": 4
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "prompt": "<p>Begin with conservation of energy.</p><p>(i) Derive an expression for <i>D</i> in terms of <i>m</i>, <i>k</i> and physical constants, as appropriate.</p><p>(ii) Derive an expression for the block’s speed <i>v</i><sub>B</sub> at point B in terms of <i>m</i>, <i>k</i> and physical constants, as appropriate.</p>",
+    "points": 3,
+    "topic": "3.4",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Writes conservation of energy from A to C, with the block at rest at both: <i>m</i><i>g</i><i>D</i> = ½<i>k</i><i>D</i>²"
+     },
+     {
+      "pts": 1,
+      "criterion": "Correct result: <i>D</i> = 2<i>m</i><i>g</i>/<i>k</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses conservation of energy with a height of <i>D</i>/2 and a stretch of <i>D</i>/2 at B, or <i>K</i> = <i>m</i><i>g</i><i>D</i>/4 from the bar chart, to get <i>v</i><sub>B</sub> = <i>g</i>√(<i>m</i>/<i>k</i>), or an equivalent form such as √(<i>m</i><i>g</i>²/<i>k</i>)"
+     }
+    ],
+    "model": "<p>(i) The block is at rest at A and at C, so <i>K</i> = 0 at both. <i>m</i><i>g</i><i>D</i> = ½<i>k</i><i>D</i>². Divide both sides by <i>D</i> and solve: <i>D</i> = 2<i>m</i><i>g</i>/<i>k</i>.</p><p>(ii) From A to B: <i>m</i><i>g</i><i>D</i> = <i>m</i><i>g</i>(<i>D</i>/2) + ½<i>k</i>(<i>D</i>/2)² + ½<i>m</i><i>v</i><sub>B</sub>².</p><p>From (i), <i>D</i>/2 = <i>m</i><i>g</i>/<i>k</i>. Put that in: 2<i>m</i>²<i>g</i>²/<i>k</i> = <i>m</i>²<i>g</i>²/<i>k</i> + <i>m</i>²<i>g</i>²/(2<i>k</i>) + ½<i>m</i><i>v</i><sub>B</sub>².</p><p>That leaves ½<i>m</i><i>v</i><sub>B</sub>² = <i>m</i>²<i>g</i>²/(2<i>k</i>). Multiply by 2 and divide by <i>m</i>: <i>v</i><sub>B</sub>² = <i>m</i><i>g</i>²/<i>k</i>, so <i>v</i><sub>B</sub> = <i>g</i>√(<i>m</i>/<i>k</i>).</p><p>Check: <i>m</i>²<i>g</i>²/(2<i>k</i>) is one quarter of <i>m</i><i>g</i><i>D</i>. In part (a), <i>K</i> at B was 1 block out of 4. They agree.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "alt": "The block at A, B and C. Heights are measured up from C. At A, the height is D and the stretch is 0. At B, the block moves down with speed v B, its height is D/2 and the stretch is D/2. At C, the height is 0 and the stretch is D.",
+      "caption": "Heights are measured up from C, and the stretch is measured down from A. At B, both are <i>D</i>/2.",
+      "items": [
+       {
+        "k": "ceiling",
+        "x1": 14,
+        "x2": 300,
+        "y": 10
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          14,
+          66
+         ],
+         [
+          300,
+          66
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          14,
+          114
+         ],
+         [
+          300,
+          114
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          14,
+          162
+         ],
+         [
+          300,
+          162
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "spring",
+        "from": [
+         56,
+         10
+        ],
+        "to": [
+         56,
+         66
+        ],
+        "coils": 8,
+        "width": 8
+       },
+       {
+        "k": "block",
+        "id": "a",
+        "x": 56,
+        "y": 80,
+        "w": 40,
+        "h": 28,
+        "label": "<i>m</i>"
+       },
+       {
+        "k": "spring",
+        "from": [
+         142,
+         10
+        ],
+        "to": [
+         142,
+         114
+        ],
+        "coils": 8,
+        "width": 8
+       },
+       {
+        "k": "block",
+        "id": "b",
+        "x": 142,
+        "y": 128,
+        "w": 40,
+        "h": 28,
+        "label": "<i>m</i>"
+       },
+       {
+        "k": "spring",
+        "from": [
+         228,
+         10
+        ],
+        "to": [
+         228,
+         162
+        ],
+        "coils": 8,
+        "width": 8
+       },
+       {
+        "k": "block",
+        "id": "c",
+        "x": 228,
+        "y": 176,
+        "w": 40,
+        "h": 28,
+        "label": "<i>m</i>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         174,
+         118
+        ],
+        "dir": 270,
+        "len": 30,
+        "kind": "vel",
+        "label": "<i>v</i><sub>B</sub>"
+       },
+       {
+        "k": "text",
+        "x": 56,
+        "y": 212,
+        "text": "A",
+        "size": 13,
+        "anchor": "middle"
+       },
+       {
+        "k": "text",
+        "x": 142,
+        "y": 212,
+        "text": "B",
+        "size": 13,
+        "anchor": "middle"
+       },
+       {
+        "k": "text",
+        "x": 228,
+        "y": 212,
+        "text": "C",
+        "size": 13,
+        "anchor": "middle"
+       },
+       {
+        "k": "text",
+        "x": 56,
+        "y": 229,
+        "text": "height <i>D</i>",
+        "size": 12,
+        "anchor": "middle",
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 142,
+        "y": 229,
+        "text": "height <i>D</i>/2",
+        "size": 12,
+        "anchor": "middle",
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 228,
+        "y": 229,
+        "text": "height 0",
+        "size": 12,
+        "anchor": "middle",
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 56,
+        "y": 245,
+        "text": "stretch 0",
+        "size": 12,
+        "anchor": "middle",
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 142,
+        "y": 245,
+        "text": "stretch <i>D</i>/2",
+        "size": 12,
+        "anchor": "middle",
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 228,
+        "y": 245,
+        "text": "stretch <i>D</i>",
+        "size": 12,
+        "anchor": "middle",
+        "muted": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "prompt": "<p>On the axes below, sketch <i>U</i><sub>g</sub>, <i>U</i><sub>s</sub> and <i>K</i> as functions of the spring’s stretch, from 0 (point A) to <i>D</i> (point C). Label each curve. Mark <i>m</i><i>g</i><i>D</i> on the energy axis and <i>D</i> on the stretch axis. Also mark the largest value of <i>K</i>, in terms of <i>m</i><i>g</i><i>D</i>, and the stretch where it happens, in terms of <i>D</i>.</p>",
+    "points": 3,
+    "topic": "3.3",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "<i>U</i><sub>g</sub>: a straight line that falls from <i>m</i><i>g</i><i>D</i> at zero stretch to 0 at <i>D</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "<i>U</i><sub>s</sub>: a curve that starts flat at 0, gets steeper and reaches <i>m</i><i>g</i><i>D</i> at <i>D</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "<i>K</i>: 0 at both ends, with one smooth, rounded peak at a stretch of <i>D</i>/2, marked <i>m</i><i>g</i><i>D</i>/4"
+     }
+    ],
+    "model": "<p><i>U</i><sub>g</sub> depends on height with no square, so it is a straight line down from <i>m</i><i>g</i><i>D</i> to 0. <i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)² has a square, so it is a curve: flat at first, then steeper, up to <i>m</i><i>g</i><i>D</i>.</p><p><i>K</i> is whatever is left of the total, <i>m</i><i>g</i><i>D</i>. It is 0 at A and at C, where the block is at rest. In between it makes one smooth hump. The peak is at <i>D</i>/2, where the spring’s pull has grown to <i>k</i>(<i>D</i>/2) = <i>m</i><i>g</i>. Before that, gravity is stronger and the block speeds up. After that, the spring is stronger and the block slows down. The peak is <i>m</i><i>g</i><i>D</i>/4: the 1 block from part (a).</p>",
+    "pads": [
+     {
+      "id": "U3B-c1",
+      "kind": "axes",
+      "xl": "stretch",
+      "yl": "energy",
+      "cap": "Label each curve"
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "xy",
+      "alt": "Energy against stretch, from 0 to D, in blocks. U g is a straight line from 4 blocks at zero stretch down to 0 at D. U s is a curve that starts flat at 0 and gets steeper, up to 4 blocks at D. K starts at 0, rises to a smooth peak of 1 block at half of D, marked m g D over 4, and falls back to 0 at D. The total is flat at 4 blocks.",
+      "caption": "Read the graph halfway along, at B: <i>U</i><sub>g</sub> is 2 blocks, and <i>U</i><sub>s</sub> and <i>K</i> are 1 block each. That matches the bar chart. (4 blocks = <i>m</i><i>g</i><i>D</i>)",
+      "xLabel": "Stretch (as a fraction of <i>D</i>)",
+      "yLabel": "Energy (blocks)",
+      "x": {
+       "min": 0,
+       "max": 1,
+       "ticks": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 5,
+       "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "series": [
+       {
+        "name": "<i>U</i><sub>g</sub>",
+        "pts": [
+         [
+          0,
+          4
+         ],
+         [
+          1,
+          0
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "<i>U</i><sub>s</sub>",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          0.0625,
+          0.0156
+         ],
+         [
+          0.125,
+          0.0625
+         ],
+         [
+          0.1875,
+          0.1406
+         ],
+         [
+          0.25,
+          0.25
+         ],
+         [
+          0.3125,
+          0.3906
+         ],
+         [
+          0.375,
+          0.5625
+         ],
+         [
+          0.4375,
+          0.7656
+         ],
+         [
+          0.5,
+          1
+         ],
+         [
+          0.5625,
+          1.2656
+         ],
+         [
+          0.625,
+          1.5625
+         ],
+         [
+          0.6875,
+          1.8906
+         ],
+         [
+          0.75,
+          2.25
+         ],
+         [
+          0.8125,
+          2.6406
+         ],
+         [
+          0.875,
+          3.0625
+         ],
+         [
+          0.9375,
+          3.5156
+         ],
+         [
+          1,
+          4
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "<i>K</i>",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          0.0625,
+          0.2344
+         ],
+         [
+          0.125,
+          0.4375
+         ],
+         [
+          0.1875,
+          0.6094
+         ],
+         [
+          0.25,
+          0.75
+         ],
+         [
+          0.3125,
+          0.8594
+         ],
+         [
+          0.375,
+          0.9375
+         ],
+         [
+          0.4375,
+          0.9844
+         ],
+         [
+          0.5,
+          1
+         ],
+         [
+          0.5625,
+          0.9844
+         ],
+         [
+          0.625,
+          0.9375
+         ],
+         [
+          0.6875,
+          0.8594
+         ],
+         [
+          0.75,
+          0.75
+         ],
+         [
+          0.8125,
+          0.6094
+         ],
+         [
+          0.875,
+          0.4375
+         ],
+         [
+          0.9375,
+          0.2344
+         ],
+         [
+          1,
+          0
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "total",
+        "pts": [
+         [
+          0,
+          4
+         ],
+         [
+          1,
+          4
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 0.5,
+        "y": 1,
+        "text": "largest <i>K</i>: <i>m</i><i>g</i><i>D</i>/4"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "prompt": "<p>The block is held at A again. This time a student keeps a hand under it and lowers it very slowly, until it hangs at rest without help. That happens at point B.</p><p>Find the work done by the hand on the block–spring–Earth system as the block goes from A to B, in terms of <i>m</i>, <i>g</i> and <i>D</i>. Then explain how your answer fits the bar chart that you drew for B in part (a).</p>",
+    "points": 2,
+    "topic": "3.2",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Finds <i>W</i> = −<i>m</i><i>g</i><i>D</i>/4, with the negative sign, by a correct method: the total energy goes from <i>m</i><i>g</i><i>D</i> at the start to 3<i>m</i><i>g</i><i>D</i>/4 at the end (<i>U</i><sub>g</sub> = <i>m</i><i>g</i><i>D</i>/2, <i>U</i><sub>s</sub> = <i>m</i><i>g</i><i>D</i>/4, <i>K</i> = 0), or the hand’s upward force falls steadily from <i>m</i><i>g</i> to 0 over a distance of <i>D</i>/2"
+     },
+     {
+      "pts": 1,
+      "criterion": "Explains the fit: the falling block has 1 block of <i>K</i> at B and the lowered block has none, and 1 block (<i>m</i><i>g</i><i>D</i>/4) is the amount of energy that the hand took out. The answer does not have to explain why the work is negative"
+     }
+    ],
+    "model": "<p>At B, the lowered block is in the same place as the falling block, so the potential energies are the same as in part (a): <i>U</i><sub>g</sub> = 2 blocks and <i>U</i><sub>s</sub> = 1 block. But the lowered block is at rest, so <i>K</i> = 0. The system ends with 3 blocks. It started with 4.</p><p>The hand is outside the system, so its work is the change in the total: <i>W</i> = 3 blocks − 4 blocks = −1 block. Each block is <i>m</i><i>g</i><i>D</i>/4, so <i>W</i> = −<i>m</i><i>g</i><i>D</i>/4.</p><p>This fits the chart for B. The falling block has 1 block of <i>K</i> there. The lowered block has none. The hand pushed up while the block moved down, so it did negative work and took out exactly that 1 block.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar chart for lowering the block slowly. At A: K 0, U g 4 blocks, U s 0. The hand’s work takes out 1 block. At rest at B: K 0, U g 2 blocks, U s 1 block.",
+      "caption": "The block, the spring and Earth. Start with 4 blocks, take out 1, and 3 are left.",
+      "groups": [
+       {
+        "title": "At A",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 4
+         },
+         {
+          "label": "<i>U</i><sub>s</sub>",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "Work",
+        "flow": true,
+        "bars": [
+         {
+          "label": "hand",
+          "value": -1
+         }
+        ]
+       },
+       {
+        "title": "At rest at B",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 2
+         },
+         {
+          "label": "<i>U</i><sub>s</sub>",
+          "value": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "<i>m</i>",
+      "alt": "Free-body diagram of the block hanging at rest at B with no hand: the spring’s pull up and gravity down, the same length. The acceleration is zero.",
+      "caption": "Why it can hang at B: the spring pulls up with <i>k</i>(<i>D</i>/2) = <i>m</i><i>g</i>, which balances gravity.",
+      "accel": 0,
+      "forces": [
+       {
+        "label": "<i>F</i><sub>s</sub> = <i>m</i><i>g</i>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>m</i><i>g</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]
