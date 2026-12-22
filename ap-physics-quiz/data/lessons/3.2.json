@@ -1,0 +1,3037 @@
+{
+ "topic": "3.2",
+ "unit": 3,
+ "title": "Work",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>Push a stalled car until it rolls. Your push gave it energy. Push just as hard on a brick wall, and it gets nothing.</p><p>The difference is that the car <b>moved</b>.</p>",
+ "goals": [
+  "Find the work a force does at any angle, with its sign.",
+  "Add up the work of every force to find a change in kinetic energy.",
+  "Read work from a force graph.",
+  "Tell which forces’ work depends on the path.",
+  "Pick the right distance when something changes shape."
+ ],
+ "before": [
+  "1.2",
+  "2.2",
+  "2.5",
+  "2.7",
+  "2.8",
+  "3.1"
+ ],
+ "sections": [
+  {
+   "title": "Work: energy that a force moves",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A box slides to the right in three rows. Row 1: a force to the right, positive work, gives it energy. Row 2: a force to the left, negative work, takes energy out. Row 3: a force straight up, zero work, no energy moved.",
+       "items": [
+        {
+         "k": "arrow",
+         "from": [
+          62,
+          14
+         ],
+         "to": [
+          128,
+          14
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 136,
+         "y": 14,
+         "text": "every box slides this way",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 40,
+         "x2": 150,
+         "y": 66
+        },
+        {
+         "k": "block",
+         "x": 95,
+         "ground": 66,
+         "w": 44,
+         "h": 30
+        },
+        {
+         "k": "arrow",
+         "from": [
+          117,
+          51
+         ],
+         "to": [
+          165,
+          51
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 44,
+         "text": "<b>positive work</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 60,
+         "text": "gives it energy",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 40,
+         "x2": 150,
+         "y": 120
+        },
+        {
+         "k": "block",
+         "x": 95,
+         "ground": 120,
+         "w": 44,
+         "h": 30
+        },
+        {
+         "k": "arrow",
+         "from": [
+          73,
+          105
+         ],
+         "to": [
+          25,
+          105
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 98,
+         "text": "<b>negative work</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 114,
+         "text": "takes energy out",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 40,
+         "x2": 150,
+         "y": 214
+        },
+        {
+         "k": "block",
+         "x": 95,
+         "ground": 214,
+         "w": 44,
+         "h": 30
+        },
+        {
+         "k": "arrow",
+         "from": [
+          95,
+          184
+         ],
+         "to": [
+          95,
+          146
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 192,
+         "text": "<b>zero work</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 208,
+         "text": "no energy moved",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "Blue: one force on a sliding box. Which way it points decides the sign."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>In topic 3.1, your push gave a cart energy: force × distance. Energy that a force moves into or out of a system is called <b>work</b>, <i>W</i>. (The system is whatever you study: here, the box.)</p><p>Work is a <b>scalar</b>: a number with no direction. Its sign says whether energy goes in (+) or out (−).</p>"
+    },
+    {
+     "kind": "key",
+     "title": "A constant force <i>F</i> over a distance <i>d</i>",
+     "html": "<ul><li><b>Along</b> the motion: <i>W</i> = +<i>Fd</i></li><li><b>Against</b> the motion: <i>W</i> = −<i>Fd</i></li><li><b>At 90°</b> to it (perpendicular): <i>W</i> = 0</li></ul>"
+    },
+    {
+     "kind": "detail",
+     "title": "Units, signs and sizes",
+     "html": "<ul><li>Work is in <b>joules</b>: 1 N × 1 m = 1 J.</li><li>Name the force and the object: “friction’s work on the box.”</li><li>Typical size: lifting an apple 1 m takes about 1 J.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>You carry a 60 N backpack 10 m across a level room at constant velocity. How much work does your upward push do on it?</p>",
+     "choices": [
+      "600 J",
+      "−600 J",
+      "0",
+      "It depends on how long you take"
+     ],
+     "answer": 2,
+     "explain": "<p><b>You push up, but it moves sideways. So the work is 0.</b> You get tired, but the backpack gains no energy.</p><ul><li>600 J ignores the direction.</li><li>−600 J would need a push against the motion.</li><li>Time isn’t part of <i>W</i> = <i>Fd</i>.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "At an angle, use the part along the motion",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A box on the ground is pulled by a force F that slants up to the right at angle theta. Dashed lines drop from the tip of F to the ground. The part along the ground is F parallel. The part straight up does no work.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 250,
+         "y": 124
+        },
+        {
+         "k": "block",
+         "x": 48,
+         "ground": 124,
+         "w": 44,
+         "h": 40
+        },
+        {
+         "k": "arrow",
+         "from": [
+          70,
+          104
+         ],
+         "to": [
+          161.84,
+          34.79
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 105.92,
+         "y": 59.4,
+         "text": "<i>F</i>",
+         "anchor": "end",
+         "size": 13
+        },
+        {
+         "k": "arrow",
+         "from": [
+          70,
+          104
+         ],
+         "to": [
+          161.84,
+          104
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           161.84,
+           104
+          ],
+          [
+           161.84,
+           34.79
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           153.84,
+           104
+          ],
+          [
+           153.84,
+           96
+          ],
+          [
+           161.84,
+           96
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "angle",
+         "x": 70,
+         "y": 104,
+         "r": 30,
+         "from": 0,
+         "to": 37,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "text",
+         "x": 170.84,
+         "y": 103,
+         "text": "<i>F</i><sub>∥</sub> (along the motion)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 170.84,
+         "y": 61.4,
+         "text": "the part at 90°: no work",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          90,
+          146
+         ],
+         "to": [
+          150,
+          146
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 158,
+         "y": 146,
+         "text": "motion",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "Picture a light straight overhead. <i>F</i><sub>∥</sub> is the shadow that <i>F</i> makes on the ground."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>What if your pull is slanted? Split it in two, as in topic 2.2. The part along the motion is <i>F</i><sub>∥</sub>. (∥ means “parallel.”) The other part is at 90° to the motion, so it does no work.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>W</i> = <i>Fd</i> cos <i>θ</i> comes from",
+     "start": "<p>You pull with a force <i>F</i>, at an angle <i>θ</i> (“theta”) to the motion.</p>",
+     "steps": [
+      {
+       "text": "<p>Only <i>F</i><sub>∥</sub> moves energy. So use it in <i>W</i> = <i>Fd</i>.</p>",
+       "eq": "<i>W</i> = <i>F</i><sub>∥</sub><i>d</i>"
+      },
+      {
+       "text": "<p><i>F</i><sub>∥</sub> is the side next to <i>θ</i>, so it takes the cosine.</p>",
+       "eq": "<i>F</i><sub>∥</sub> = <i>F</i> cos <i>θ</i>"
+      },
+      {
+       "text": "<p>Put that in.</p>",
+       "eq": "<i>W</i> = <i>Fd</i> cos <i>θ</i>"
+      }
+     ],
+     "result": "<i>W</i> = <i>F</i><sub>∥</sub><i>d</i> = <i>Fd</i> cos <i>θ</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>W</i>",
+       "means": "work done by the force",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>F</i><sub>∥</sub>",
+       "means": "part of the force along the motion (− if backward)",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>F</i>",
+       "means": "size of the force",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>d</i>",
+       "means": "distance moved (size of the displacement)",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "angle between the force and the motion",
+       "unit": "degrees"
+      }
+     ],
+     "when": "<p>The force is constant, and the motion is in a straight line.</p>",
+     "sense": "<p>cos 0° = 1, cos 90° = 0, cos 180° = −1. So <i>W</i> is +<i>Fd</i> forward, 0 at 90° and −<i>Fd</i> backward.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Turn the force",
+     "intro": "<p>A box slides 10 m to the right while you pull on it. Turn your pull.</p>",
+     "params": [
+      {
+       "id": "th",
+       "label": "Angle from the motion",
+       "sym": "<i>θ</i>",
+       "min": 0,
+       "max": 180,
+       "step": 10,
+       "value": 0,
+       "unit": "°"
+      },
+      {
+       "id": "F",
+       "label": "Your pull",
+       "sym": "<i>F</i>",
+       "min": 10,
+       "max": 20,
+       "step": 5,
+       "value": 20,
+       "unit": "N"
+      }
+     ],
+     "values": [
+      {
+       "id": "Fp",
+       "label": "Part along the motion",
+       "sym": "<i>F</i> cos <i>θ</i>",
+       "expr": "F*cosd(th)",
+       "unit": "N",
+       "digits": 1
+      },
+      {
+       "id": "W",
+       "label": "Work",
+       "sym": "<i>Fd</i> cos <i>θ</i>",
+       "expr": "10*F*cosd(th)",
+       "unit": "J",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A box sliding to the right. A pull of {F|0} N points {th|0} degrees from its motion, marked by an arc. Below the box, an arrow shows the part of the pull along the motion, {Fp|1} N; it points right when positive and left when negative.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 60,
+         "x2": 260,
+         "y": 96
+        },
+        {
+         "k": "block",
+         "x": 160,
+         "ground": 96,
+         "w": 44,
+         "h": 30
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=160+3.6*F*cosd(th)",
+           "=81-3.6*F*sind(th)"
+          ],
+          [
+           "=160+3.6*F*cosd(th)",
+           120
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           160,
+           81
+          ],
+          [
+           226,
+           81
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "angle",
+         "x": 160,
+         "y": 81,
+         "r": 30,
+         "from": 0,
+         "to": "=max(th,1)"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          160,
+          81
+         ],
+         "to": [
+          "=160+3.6*F*cosd(th)",
+          "=81-3.6*F*sind(th)"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          160,
+          120
+         ],
+         "to": [
+          "=160+3.6*F*cosd(th)",
+          120
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": 136,
+         "text": "the part along the motion: {Fp|1} N",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          130,
+          -6
+         ],
+         "to": [
+          190,
+          -6
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 198,
+         "y": -6,
+         "text": "motion",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Work against angle for a pull of {F|0} N over 10 m: a smooth curve that starts at its highest at 0 degrees, crosses zero at 90 degrees and is lowest at 180 degrees. At {th|0} degrees the work is {W|0} J.",
+       "xLabel": "Angle <i>θ</i> (degrees)",
+       "yLabel": "Work (J)",
+       "x": {
+        "min": 0,
+        "max": 180,
+        "ticks": [
+         0,
+         30,
+         60,
+         90,
+         120,
+         150,
+         180
+        ]
+       },
+       "y": {
+        "min": -200,
+        "max": 200,
+        "ticks": [
+         -200,
+         -100,
+         0,
+         100,
+         200
+        ]
+       },
+       "curves": [
+        {
+         "name": "work",
+         "y": "10*F*cosd(x)"
+        }
+       ],
+       "points": [
+        {
+         "x": "th",
+         "y": "W",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "th",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The work falls to 0 at 90°. Past that, the pull drags backward, so the work is negative.</p>",
+      "<p>Set the angle to 60°. The work is half of what it was at 0°, because cos 60° = ½.</p>"
+     ]
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>W</i> = <i>Fd</i> cos <i>θ</i>",
+     "intro": "<p>First find the angle between the <b>force</b> and the <b>motion</b>.</p>",
+     "items": [
+      {
+       "title": "Pull a suitcase",
+       "situation": "<p>You pull with 20 N at 37° above the floor. It rolls 10 m. Find your work. (cos 37° = 0.80)</p>",
+       "setup": [
+        "<i>W</i> = (20 N)(10 m)(0.80) = 160 J"
+       ]
+      },
+      {
+       "title": "Slide down a ramp",
+       "situation": "<p>A 20 N box slides 3 m down a 30° ramp. Find gravity’s work.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A box slides down a ramp tilted at 30 degrees. From the box, one arrow points along its motion, down the ramp, and gravity, 20 N, points straight down. The angle between the two arrows is labeled theta.",
+         "items": [
+          {
+           "k": "incline",
+           "id": "r",
+           "x": 16,
+           "y": 136,
+           "w": 200,
+           "angle": 30,
+           "label": "30°"
+          },
+          {
+           "k": "block",
+           "id": "b",
+           "on": "r",
+           "at": 0.5888972745734183,
+           "w": 36,
+           "h": 24
+          },
+          {
+           "k": "arrow",
+           "from": [
+            127.78,
+            57.61
+           ],
+           "to": [
+            127.78,
+            129.61
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            127.78,
+            57.61
+           ],
+           "to": [
+            55.03,
+            99.61
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "angle",
+           "x": 127.78,
+           "y": 57.61,
+           "r": 40,
+           "from": 210,
+           "to": 270
+          },
+          {
+           "k": "text",
+           "x": 115.57,
+           "y": 83.22,
+           "text": "<i>θ</i>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 135.78,
+           "y": 117.61,
+           "text": "20 N",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 53.03,
+           "y": 87.61,
+           "text": "motion",
+           "anchor": "end",
+           "size": 12,
+           "muted": true
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "<i>θ</i> = 90° − 30° = 60°",
+        "<i>W</i> = (20 N)(3 m)(½) = 30 J"
+       ],
+       "note": "<p>Gravity points 90° below level, and the motion 30° below. <i>θ</i> is between them: 60°, not 30°.</p>"
+      },
+      {
+       "title": "Lower a box",
+       "situation": "<p>You lower a 50 N box 2 m at constant speed. Find your work on it.</p>",
+       "setup": [
+        "push up, motion down: <i>θ</i> = 180°",
+        "<i>W</i> = (50 N)(2 m)(−1) = −100 J"
+       ],
+       "note": "<p>You take energy out.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Seen from above: a ball on a string moves around a dashed circle at constant speed. At two places the string’s pull on the ball points to the center and the velocity arrow points along the circle, at a right angle to the pull.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 110,
+         "y": 80,
+         "r": 56,
+         "center": true
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           110,
+           80
+          ],
+          [
+           166,
+           80
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 166,
+         "y": 80,
+         "r": 9
+        },
+        {
+         "k": "arrow",
+         "from": [
+          157,
+          80
+         ],
+         "to": [
+          124,
+          80
+         ],
+         "kind": "force",
+         "label": "<i>T</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          166,
+          71
+         ],
+         "to": [
+          166,
+          28
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           110,
+           80
+          ],
+          [
+           110,
+           136
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 110,
+         "y": 136,
+         "r": 9
+        },
+        {
+         "k": "arrow",
+         "from": [
+          110,
+          127
+         ],
+         "to": [
+          110,
+          94
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          119,
+          136
+         ],
+         "to": [
+          162,
+          136
+         ],
+         "kind": "vel"
+        }
+       ],
+       "caption": "A ball on a string at two moments, seen from above. The pull <i>T</i> is always at 90° to the motion."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A force at 90° to the motion does no work, but it can still <b>turn</b> things. The string turns the ball, but its speed and kinetic energy stay the same (topic 2.9).</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A box slides 5 m to the right. Which force on it does the <b>most</b> work?</p>",
+     "choices": [
+      "12 N, straight ahead",
+      "20 N, at 60° to the motion",
+      "30 N, straight up",
+      "40 N, straight back"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Compare the parts along the motion:</b> 12 N, 10 N, 0 and −40 N.</p><ul><li>20 N: only half of it points along the motion.</li><li>30 N: none of it does.</li><li>40 N: the biggest force, but its work is negative.</li></ul>",
+     "title": "Quick check: which force does the most work?",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Add up the work of every force",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "fbd",
+       "body": "box",
+       "name": "10 kg",
+       "surface": true,
+       "accel": {
+        "dir": 0
+       },
+       "alt": "A 10 kg box on a level floor with four forces: a push of 50 N to the right, friction of 30 N to the left, the normal force of 100 N up and gravity, 100 N, down. It accelerates to the right.",
+       "caption": "The 10 kg box from topic 2.5. It starts at rest, and you push it 4 m.",
+       "forces": [
+        {
+         "label": "push = 50 N",
+         "dir": 0,
+         "size": 50
+        },
+        {
+         "label": "<i>f</i><sub>k</sub> = 30 N",
+         "dir": 180,
+         "size": 30
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> = 100 N",
+         "dir": 90,
+         "size": 100
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 100 N",
+         "dir": 270,
+         "size": 100
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Each force does its own work.</p><ul><li>Your push: (50 N)(4 m) = +200 J</li><li>Friction: −(30 N)(4 m) = −120 J</li><li>Gravity and the normal force: 0, at 90° to the motion</li></ul><p>The total, +80 J, is the <b>net work</b>, Σ<i>W</i>.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Bar chart where each block is 40 J. Start: kinetic energy 0. Work: the push puts in 5 blocks, friction takes out 3 blocks. End: kinetic energy 2 blocks.",
+       "caption": "Each block is 40 J. Five in, three out: two are left as kinetic energy.",
+       "groups": [
+        {
+         "title": "Start",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "title": "Work",
+         "flow": true,
+         "bars": [
+          {
+           "label": "push",
+           "value": 5
+          },
+          {
+           "label": "friction",
+           "value": -3
+          }
+         ]
+        },
+        {
+         "title": "End",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "The work–energy theorem: where Δ<i>K</i> = Σ<i>W</i> comes from",
+     "start": "<p>Constant forces act on one object of mass <i>m</i> as it moves a distance <i>d</i> in a straight line.</p>",
+     "steps": [
+      {
+       "text": "<p>Add up the works. Every term has the same <i>d</i>, so pull it out. That leaves the net force along the motion.</p>",
+       "eq": "Σ<i>W</i> = (Σ<i>F</i><sub>∥</sub>)<i>d</i>"
+      },
+      {
+       "text": "<p>That net force is <i>ma</i> (topic 2.5).</p>",
+       "eq": "Σ<i>W</i> = <i>mad</i>"
+      },
+      {
+       "text": "<p>The equation without time (topic 1.2) has <i>ad</i> in it: <i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>ad</i>. Multiply every term by ½<i>m</i>.</p>",
+       "eq": "½<i>mv</i><sup>2</sup> = ½<i>mv</i><sub>0</sub><sup>2</sup> + <i>mad</i>"
+      },
+      {
+       "text": "<p>Subtract ½<i>mv</i><sub>0</sub><sup>2</sup> from both sides. Final <i>K</i> minus starting <i>K</i> is Δ<i>K</i>.</p>",
+       "eq": "Δ<i>K</i> = <i>mad</i>"
+      },
+      {
+       "text": "<p>Σ<i>W</i> and Δ<i>K</i> both equal <i>mad</i>, so they are equal.</p>",
+       "eq": "Δ<i>K</i> = Σ<i>W</i>"
+      }
+     ],
+     "result": "Δ<i>K</i> = Σ<i>W</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "Δ<i>K</i>",
+       "means": "final <i>K</i> − starting <i>K</i>",
+       "unit": "J"
+      },
+      {
+       "sym": "Σ<i>W</i>",
+       "means": "net work, from every force on the object",
+       "unit": "J"
+      }
+     ],
+     "when": "<p>Any object that moves as a whole. If the forces change or the path curves, add up small pieces.</p>",
+     "sense": "<p>80 J of net work on a 10 kg box at rest: ½(10 kg)<i>v</i><sup>2</sup> = 80 J, so <i>v</i> = 4 m/s.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "How far does it slide?",
+     "problem": "<p>A box of mass <i>m</i> slides across a level floor at speed <i>v</i><sub>0</sub> until friction stops it. The coefficient of kinetic friction is <i>μ</i><sub>k</sub> (topic 2.7).</p><p>(a) Derive the distance <i>d</i> it slides.<br>(b) At the same speed, does a heavier box slide farther?</p>",
+     "steps": [
+      "<p><b>Which forces do work?</b> Only friction. Gravity and the normal force are at 90° to the motion.</p>",
+      "<p><b>Its work:</b> <i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>F</i><sub>N</sub> = <i>μ</i><sub>k</sub><i>mg</i>. It points backward, so <i>W</i> = −<i>μ</i><sub>k</sub><i>mgd</i>.</p>",
+      "<p><b>Δ<i>K</i> = Σ<i>W</i>,</b> and it ends at rest:<br>0 − ½<i>mv</i><sub>0</sub><sup>2</sup> = −<i>μ</i><sub>k</sub><i>mgd</i></p>",
+      "<p><b>Divide</b> both sides by −<i>μ</i><sub>k</sub><i>mg</i>. The mass cancels.</p>"
+     ],
+     "answer": "<p>(a) <i>d</i> = <i>v</i><sub>0</sub><sup>2</sup>/(2<i>μ</i><sub>k</sub><i>g</i>)</p><p>(b) No. A heavier box has more <i>K</i>, but more friction too.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "long": 60,
+       "alt": "Free-body diagram of the box sliding to the right: friction to the left, the normal force up and gravity down, equally long. The acceleration points left.",
+       "caption": "The forces while it slides to the right.",
+       "accel": {
+        "dir": 180
+       },
+       "forces": [
+        {
+         "label": "<i>f</i><sub>k</sub>",
+         "dir": 180,
+         "size": 0.5
+        },
+        {
+         "label": "<i>F</i><sub>N</sub>",
+         "dir": 90,
+         "size": 1
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = <i>mg</i>",
+         "dir": 270,
+         "size": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: using one force’s work as Δ<i>K</i>",
+     "html": "<p>Your push did +200 J, but the box gained only 80 J. <i>Fd</i> cos <i>θ</i> is <b>one</b> force’s work. Δ<i>K</i> needs all of them.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A crane lifts a 100 kg crate 5 m at <b>constant speed</b>. What is the net work on the crate?</p>",
+     "choices": [
+      "0",
+      "5,000 J",
+      "10,000 J",
+      "−5,000 J"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Constant speed means Δ<i>K</i> = 0, so the net work is 0.</b></p><ul><li>5,000 J is only the crane’s work.</li><li>−5,000 J is only gravity’s work.</li><li>10,000 J forgets that gravity’s work is negative.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Full problem: pull a sled at an angle, with friction",
+     "problem": "<p>You pull an 8.0 kg sled from rest with a 50 N rope at 37° above level ground. <i>μ</i><sub>k</sub> = 0.40. How fast is it going after 5.0 m? (sin 37° = 0.60, cos 37° = 0.80)</p>",
+     "steps": [
+      "<p><b>Up and down, the forces balance.</b> The rope lifts a little: (50 N)(0.60) = 30 N. So <i>F</i><sub>N</sub> = 80 N − 30 N = 50 N, not 80 N.</p>",
+      "<p><b>Friction:</b> <i>f</i><sub>k</sub> = (0.40)(50 N) = 20 N.</p>",
+      "<p><b>Works:</b> the rope does (50 N)(5.0 m)(0.80) = 200 J. Friction does −(20 N)(5.0 m) = −100 J. Gravity and the normal force do 0.</p>",
+      "<p><b>Δ<i>K</i> = Σ<i>W</i>:</b> ½(8.0 kg)<i>v</i><sup>2</sup> = 200 J − 100 J = 100 J, so <i>v</i><sup>2</sup> = 25 m<sup>2</sup>/s<sup>2</sup>.</p>"
+     ],
+     "answer": "<p><i>v</i> = 5.0 m/s</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "long": 70,
+       "alt": "Free-body diagram of the sled: the rope’s pull of 50 N up and to the right at 37 degrees, friction of 20 N to the left, the normal force of 50 N up and gravity of 80 N down. The acceleration points right.",
+       "caption": "Draw the rope’s pull whole, not in parts.",
+       "accel": {
+        "dir": 0
+       },
+       "forces": [
+        {
+         "label": "rope = 50 N",
+         "dir": 37,
+         "size": 50
+        },
+        {
+         "label": "<i>f</i><sub>k</sub> = 20 N",
+         "dir": 180,
+         "size": 20
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> = 50 N",
+         "dir": 90,
+         "size": 50
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 80 N",
+         "dir": 270,
+         "size": 80
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups for Δ<i>K</i> = Σ<i>W</i>",
+     "intro": "<p>In each one, ask: how much <i>K</i> before, how much after, and which forces do work?</p>",
+     "items": [
+      {
+       "title": "Catch a ball",
+       "situation": "<p>A 0.15 kg ball moving at 20 m/s pushes your glove back 0.10 m as it stops. What average force does the glove put on it?</p>",
+       "setup": [
+        "0 − ½(0.15 kg)(20 m/s)<sup>2</sup> = −30 J",
+        "−<i>F</i>(0.10 m) = −30 J",
+        "<i>F</i> = 300 N"
+       ],
+       "note": "<p>Let your hand move back farther, and the force is smaller.</p>"
+      },
+      {
+       "title": "Drop a ball",
+       "situation": "<p>A ball is dropped from rest at height <i>h</i>. Ignore the air. How fast is it moving just before it lands?</p>",
+       "setup": [
+        "<i>mgh</i> = ½<i>mv</i><sup>2</sup> − 0",
+        "<i>v</i> = √(2<i>gh</i>)"
+       ],
+       "note": "<p>Only gravity does work, and the mass cancels. It matches topic 1.2.</p>"
+      },
+      {
+       "title": "Slide down a slope with friction",
+       "situation": "<p>A 2.0 kg block slides 5.0 m down a 37° ramp from rest. Friction is 4.0 N. How fast is it going at the bottom? (sin 37° = 0.60)</p>",
+       "setup": [
+        "gravity: (20 N)(0.60)(5.0 m) = 60 J",
+        "friction: −(4.0 N)(5.0 m) = −20 J",
+        "½(2.0 kg)<i>v</i><sup>2</sup> = 60 J − 20 J = 40 J",
+        "<i>v</i><sup>2</sup> = 40 m<sup>2</sup>/s<sup>2</sup>, so <i>v</i> = 6.3 m/s"
+       ],
+       "note": "<p>The normal force is at 90° to the motion, so it does no work.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "When the force changes, use the area",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "One spring fixed to a wall at its left end, in three rows. Relaxed: no pull. Stretched 0.10 m: a pull of 10 N to the right. Stretched 0.20 m: a pull of 20 N. A dashed line marks where the relaxed spring ends.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 6,
+         "y2": 42,
+         "side": "left"
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          24
+         ],
+         "to": [
+          110,
+          24
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 56,
+         "y2": 92,
+         "side": "left"
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          74
+         ],
+         "to": [
+          150,
+          74
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 106,
+         "y2": 142,
+         "side": "left"
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          124
+         ],
+         "to": [
+          190,
+          124
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           110,
+           2
+          ],
+          [
+           110,
+           154
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 122,
+         "y": 24,
+         "text": "relaxed: no pull",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          74
+         ],
+         "to": [
+          180,
+          74
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 188,
+         "y": 74,
+         "text": "10 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          110,
+          96
+         ],
+         "to": [
+          150,
+          96
+         ]
+        },
+        {
+         "k": "text",
+         "x": 158,
+         "y": 96,
+         "text": "0.10 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          190,
+          124
+         ],
+         "to": [
+          250,
+          124
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 258,
+         "y": 124,
+         "text": "20 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          110,
+          146
+         ],
+         "to": [
+          190,
+          146
+         ]
+        },
+        {
+         "k": "text",
+         "x": 198,
+         "y": 146,
+         "text": "0.20 m",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "The farther you stretch this spring, the harder you must pull (topic 2.8)."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Your pull grows from 0 to 20 N. So which number is <i>F</i>? Draw a graph, and you won’t have to choose.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Why the area is the work",
+     "start": "<p>Graph the force along the motion, <i>F</i><sub>∥</sub>, against the displacement.</p>",
+     "steps": [
+      {
+       "text": "<p>For a constant force, the space under the line is a rectangle. Height × width is force × distance.</p>",
+       "eq": "area = <i>F</i><sub>∥</sub><i>d</i> = <i>W</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Graph of force along the motion against displacement: a flat line. The rectangle under it is shaded. Its height is F parallel and its width is d.",
+         "items": [
+          {
+           "k": "poly",
+           "pts": [
+            [
+             50,
+             110
+            ],
+            [
+             190,
+             110
+            ],
+            [
+             190,
+             50
+            ],
+            [
+             50,
+             50
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "line",
+           "from": [
+            50,
+            110
+           ],
+           "to": [
+            50,
+            14
+           ],
+           "arrow": true
+          },
+          {
+           "k": "line",
+           "from": [
+            50,
+            110
+           ],
+           "to": [
+            230,
+            110
+           ],
+           "arrow": true
+          },
+          {
+           "k": "text",
+           "x": 236,
+           "y": 110,
+           "text": "displacement",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 50,
+           "y": 4,
+           "text": "<i>F</i><sub>∥</sub>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             50,
+             50
+            ],
+            [
+             190,
+             50
+            ]
+           ]
+          },
+          {
+           "k": "measure",
+           "from": [
+            50,
+            124
+           ],
+           "to": [
+            190,
+            124
+           ],
+           "label": "<i>d</i>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            204,
+            110
+           ],
+           "to": [
+            204,
+            50
+           ],
+           "label": "<i>F</i><sub>∥</sub>"
+          },
+          {
+           "k": "text",
+           "x": 120,
+           "y": 80,
+           "text": "area = <i>F</i><sub>∥</sub><i>d</i>",
+           "anchor": "middle",
+           "size": 12
+          }
+         ],
+         "caption": "A constant force."
+        }
+       ]
+      },
+      {
+       "text": "<p>For a changing force, cut the motion into thin slices, as in topic 1.3. In each slice the force barely changes, so its area is its work. Add up the slices.</p>",
+       "eq": "<i>W</i> = area under the line",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Graph of your pull on the spring against its stretch: a straight line from zero up to 20 N at 0.20 m, with eight thin rectangles side by side under it. Together they fill the triangle under the line.",
+         "items": [
+          {
+           "k": "poly",
+           "pts": [
+            [
+             50.0,
+             130
+            ],
+            [
+             70.0,
+             130
+            ],
+            [
+             70.0,
+             123.75
+            ],
+            [
+             50.0,
+             123.75
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             70.0,
+             130
+            ],
+            [
+             90.0,
+             130
+            ],
+            [
+             90.0,
+             111.25
+            ],
+            [
+             70.0,
+             111.25
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             90.0,
+             130
+            ],
+            [
+             110.0,
+             130
+            ],
+            [
+             110.0,
+             98.75
+            ],
+            [
+             90.0,
+             98.75
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             110.0,
+             130
+            ],
+            [
+             130.0,
+             130
+            ],
+            [
+             130.0,
+             86.25
+            ],
+            [
+             110.0,
+             86.25
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             130.0,
+             130
+            ],
+            [
+             150.0,
+             130
+            ],
+            [
+             150.0,
+             73.75
+            ],
+            [
+             130.0,
+             73.75
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             150.0,
+             130
+            ],
+            [
+             170.0,
+             130
+            ],
+            [
+             170.0,
+             61.25
+            ],
+            [
+             150.0,
+             61.25
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             170.0,
+             130
+            ],
+            [
+             190.0,
+             130
+            ],
+            [
+             190.0,
+             48.75
+            ],
+            [
+             170.0,
+             48.75
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             190.0,
+             130
+            ],
+            [
+             210.0,
+             130
+            ],
+            [
+             210.0,
+             36.25
+            ],
+            [
+             190.0,
+             36.25
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "line",
+           "from": [
+            50,
+            130
+           ],
+           "to": [
+            50,
+            12
+           ],
+           "arrow": true
+          },
+          {
+           "k": "line",
+           "from": [
+            50,
+            130
+           ],
+           "to": [
+            250,
+            130
+           ],
+           "arrow": true
+          },
+          {
+           "k": "text",
+           "x": 256,
+           "y": 130,
+           "text": "stretch",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 50,
+           "y": 2,
+           "text": "your pull",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             50,
+             130
+            ],
+            [
+             210,
+             30
+            ]
+           ]
+          },
+          {
+           "k": "measure",
+           "from": [
+            50,
+            144
+           ],
+           "to": [
+            210,
+            144
+           ],
+           "label": "0.20 m"
+          },
+          {
+           "k": "measure",
+           "from": [
+            224,
+            130
+           ],
+           "to": [
+            224,
+            30
+           ],
+           "label": "20 N"
+          }
+         ],
+         "caption": "The spring. Each thin slice is almost a rectangle."
+        }
+       ]
+      },
+      {
+       "text": "<p>The spring makes a triangle: ½ × base × height.</p>",
+       "eq": "<i>W</i> = ½(0.20 m)(20 N) = 2.0 J"
+      }
+     ],
+     "result": "<i>W</i> = area under a graph of <i>F</i><sub>∥</sub> against displacement",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>W</i>",
+       "means": "work done by that force",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>F</i><sub>∥</sub>",
+       "means": "part of the force along the motion",
+       "unit": "N"
+      }
+     ],
+     "when": "<p>Any force, constant or changing. Area below the axis is negative work.</p>",
+     "sense": "<p>Its unit is N × m, which is J.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Speed from a force graph",
+     "problem": "<p>A 4 kg cart is moving at 4 m/s. The graph shows the net force on it, along its motion, for the next 4 m. How fast is it going then?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Net force along the motion against displacement: flat at 6 N from 0 to 2 m, then a straight line down to 0 at 4 m.",
+       "xLabel": "Displacement (m)",
+       "yLabel": "Net force along the motion (N)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 8,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           6
+          ],
+          [
+           2,
+           6
+          ],
+          [
+           4,
+           0
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Area = net work.</b> Rectangle: (6 N)(2 m) = 12 J. Triangle: ½(2 m)(6 N) = 6 J. Total: 18 J.</p>",
+      "<p><b>Starting <i>K</i>:</b> ½(4 kg)(4 m/s)<sup>2</sup> = 32 J. <b>Ending <i>K</i>:</b> 32 J + 18 J = 50 J.</p>",
+      "<p><b>Solve for <i>v</i>:</b> ½(4 kg)<i>v</i><sup>2</sup> = 50 J, so <i>v</i><sup>2</sup> = 25 m<sup>2</sup>/s<sup>2</sup>.</p>"
+     ],
+     "answer": "<p><i>v</i> = 5 m/s. The area is only the <b>change</b> in <i>K</i>.</p>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "Fill in the area as the cart moves",
+     "intro": "<p>A 2 kg cart starts at rest on a frictionless track. One force acts along the track. It fades, then points backward.</p>",
+     "params": [
+      {
+       "id": "x",
+       "label": "Distance moved",
+       "sym": "<i>d</i>",
+       "min": 0,
+       "max": 6,
+       "step": 1,
+       "value": 0,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "F",
+       "label": "Force now",
+       "expr": "8-2*x",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "up",
+       "label": "Blue area (energy in)",
+       "expr": "8*min(x,4)-min(x,4)^2",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "dn",
+       "label": "Gray area (energy out)",
+       "expr": "0-max(x-4,0)^2",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "K",
+       "label": "Kinetic energy",
+       "sym": "<i>K</i>",
+       "expr": "up+dn",
+       "unit": "J",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Graph of the force on a cart against distance: a line that falls from 8 N at 0 to zero at 4 m and −4 N at 6 m, shaded up to {x|0} m: {up|0} J above the axis and {dn|0} J below. Under it, the cart on its track at {x|0} m, with kinetic energy {K|0} J.",
+       "items": [
+        {
+         "k": "poly",
+         "pts": [
+          [
+           46,
+           90
+          ],
+          [
+           46,
+           18
+          ],
+          [
+           "=46+40*(min(x,4))",
+           "=90-9*(8-2*min(x,4))"
+          ],
+          [
+           "=46+40*(min(x,4))",
+           90
+          ]
+         ],
+         "fill": "fluid"
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           206,
+           90
+          ],
+          [
+           "=46+40*(max(x,4))",
+           90
+          ],
+          [
+           "=46+40*(max(x,4))",
+           "=90-9*(8-2*max(x,4))"
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          132
+         ],
+         "to": [
+          46,
+          2
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          90
+         ],
+         "to": [
+          306,
+          90
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 312,
+         "y": 90,
+         "text": "<i>d</i> (m)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 46,
+         "y": -8,
+         "text": "force (N)",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 18,
+         "text": "8",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 126,
+         "text": "−4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 90,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           18
+          ],
+          [
+           50,
+           18
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           126
+          ],
+          [
+           50,
+           126
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           86,
+           87
+          ],
+          [
+           86,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 102,
+         "text": "1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           126,
+           87
+          ],
+          [
+           126,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 126,
+         "y": 102,
+         "text": "2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           166,
+           87
+          ],
+          [
+           166,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 166,
+         "y": 102,
+         "text": "3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           206,
+           87
+          ],
+          [
+           206,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 206,
+         "y": 102,
+         "text": "4",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           246,
+           87
+          ],
+          [
+           246,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 246,
+         "y": 79,
+         "text": "5",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           286,
+           87
+          ],
+          [
+           286,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 286,
+         "y": 79,
+         "text": "6",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           46,
+           18
+          ],
+          [
+           286,
+           126
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=46+40*x",
+           "=90-9*F"
+          ],
+          [
+           "=46+40*x",
+           168
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 340,
+         "y": 200
+        },
+        {
+         "k": "cart",
+         "x": "=46+40*x",
+         "ground": 200,
+         "w": 52,
+         "label": "2 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=76+40*x",
+          182
+         ],
+         "to": [
+          "=76+40*x+9*sqrt(K)",
+          182
+         ],
+         "kind": "vel"
+        }
+       ],
+       "caption": "Green: the cart’s velocity."
+      }
+     ],
+     "play": {
+      "param": "x",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The cart gains energy all the way to 4 m, even though the force is fading. Then the force points backward, and energy comes out.</p>",
+      "<p>Go back to 4 m. <i>K</i> is largest here, where the force is <b>zero</b>, not where the force is largest.</p>"
+     ]
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: test Δ<i>K</i> = Σ<i>W</i> with a cart",
+     "html": "<p><b>Set up:</b> a cart on a level, low-friction track, pulled by a string. A force sensor reads the string’s pull on the cart. A motion sensor records position and velocity. Measure the cart’s total mass, <i>m</i>, with a balance.</p><ul><li><b>Work:</b> graph force against position. The area is the string’s work.</li><li><b>Kinetic energy:</b> use ½<i>mv</i><sup>2</sup> at several positions.</li><li><b>Graph:</b> plot Δ<i>K</i> (vertical) against the area so far. If friction is tiny, the points make a straight line with a slope near 1.</li><li><b>If the slope is less than 1:</b> friction took some energy out.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Does the route matter?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A right triangle seen from the side. A shelf spot A is 3 m above a corner on the floor, and B is on the floor 4 m from the corner. Route 1 goes straight down 3 m, then 4 m along the floor to B. Route 2 goes straight down a 5 m ramp from A to B.",
+       "items": [
+        {
+         "k": "poly",
+         "pts": [
+          [
+           60,
+           30
+          ],
+          [
+           60,
+           150
+          ],
+          [
+           220,
+           150
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           50,
+           32
+          ],
+          [
+           50,
+           160
+          ],
+          [
+           218,
+           160
+          ]
+         ],
+         "dash": true,
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           66,
+           25
+          ],
+          [
+           224,
+           143.5
+          ]
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 58,
+         "y": 14,
+         "text": "<b>A</b>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 154,
+         "text": "<b>B</b>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 42,
+         "y": 92,
+         "text": "3 m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 174,
+         "text": "4 m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 152,
+         "y": 76,
+         "text": "5 m ramp",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 40,
+         "y": 110,
+         "text": "route 1",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 152,
+         "y": 60,
+         "text": "route 2",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "Seen from the side. A 20 N box goes from A down to B by two routes."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>How much work does <b>gravity</b> do on the box?</p><ul><li><b>Route 1:</b> (20 N)(3 m) = 60 J going down. Along the floor, 0.</li><li><b>Route 2:</b> only part of gravity points along the ramp: 20 N times the sine of the ramp’s angle. That sine is height ÷ length (topic 2.2). So (20 N)(3/5) = 12 N, and (12 N)(5 m) = 60 J.</li></ul><p>Weaker pull, longer trip, same work.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Conservative forces: only the start and end count",
+     "html": "<p>Gravity and ideal springs are <b>conservative</b> forces. Their work depends only on the starting and ending arrangement (AP says <b>configuration</b>), not on the path.</p><p>Back at the start, the total is 0: they return all the energy they took. The energy they store is <b>potential energy</b>, <i>U</i> (topic 3.3), so Δ<i>U</i> = 0 too. Only conservative forces have it.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same triangle, now flat on the floor and seen from above. Route 1 goes 3 m, turns a corner, then goes 4 m to B. Route 2 goes 5 m straight from A to B.",
+       "items": [
+        {
+         "k": "rect",
+         "x": 0,
+         "y": 0,
+         "w": 270,
+         "h": 176,
+         "fill": "none"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           30
+          ],
+          [
+           60,
+           150
+          ],
+          [
+           214,
+           150
+          ]
+         ],
+         "dash": true,
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           30
+          ],
+          [
+           215,
+           146.25
+          ]
+         ],
+         "arrow": true
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           60,
+           30
+          ],
+          [
+           220,
+           150
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 14,
+         "text": "<b>A</b>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 234,
+         "y": 150,
+         "text": "<b>B</b>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 92,
+         "text": "3 m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 136,
+         "y": 163,
+         "text": "4 m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 146,
+         "y": 84,
+         "text": "5 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 50,
+         "y": 108,
+         "text": "route 1",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 146,
+         "y": 68,
+         "text": "route 2",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "The same two routes, flat on the floor, seen from above. Friction on the sliding box is 10 N."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Sliding friction</b> points backward the whole way. Every meter costs energy.</p><ul><li><b>Route 1:</b> −(10 N)(3 m + 4 m) = −70 J</li><li><b>Route 2:</b> −(10 N)(5 m) = −50 J</li></ul><p>Friction and air resistance are <b>nonconservative</b>: the path matters. They <b>dissipate</b> energy: it spreads out as thermal energy (things get warmer) and sound.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "energy dissipated by friction = <i>f</i><sub>k</sub> × path length",
+       "sheet": false,
+       "say": "<p>Use the whole length <i>d</i> of the path, straight or curved. Friction changes the <b>mechanical energy</b> (kinetic plus potential) by <i>f</i><sub>k</sub><i>d</i> cos 180° = −<i>f</i><sub>k</sub><i>d</i>.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>You throw a ball up, and it falls back to your hand through the air. What work does each force do over the whole trip?</p>",
+     "choices": [
+      "gravity 0, air resistance 0",
+      "gravity 0, air resistance negative",
+      "gravity negative, air resistance 0",
+      "both negative"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Gravity takes energy going up and gives it back coming down. Air resistance points against the motion, so it takes energy both ways.</b></p><ul><li>Air resistance 0 treats it as conservative.</li><li>Gravity negative counts only the way up.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "A longer ramp: weaker pull, same work",
+     "intro": "<p>A 20 N box slides down from a shelf 3 m high. Make the ramp longer. The graph shows the part of gravity along the ramp.</p>",
+     "params": [
+      {
+       "id": "L",
+       "label": "Length of the ramp",
+       "sym": "<i>d</i>",
+       "min": 3,
+       "max": 6,
+       "step": 1,
+       "value": 3,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "Fp",
+       "label": "Gravity’s part along the ramp",
+       "sym": "<i>F</i><sub>∥</sub>",
+       "expr": "20*3/L",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "W",
+       "label": "Gravity’s work",
+       "sym": "<i>F</i><sub>∥</sub><i>d</i>",
+       "expr": "Fp*L",
+       "unit": "J",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A ramp {L|0} m long from a spot 3 m high down to the floor.",
+       "items": [
+        {
+         "k": "poly",
+         "pts": [
+          [
+           50,
+           20
+          ],
+          [
+           50,
+           125
+          ],
+          [
+           "=50.5+35*sqrt(L^2-9)",
+           125
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 270,
+         "y": 125
+        },
+        {
+         "k": "measure",
+         "from": [
+          34,
+          125
+         ],
+         "to": [
+          34,
+          20
+         ],
+         "label": "3 m"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           57,
+           16
+          ],
+          [
+           "=57+35*sqrt(L^2-9)",
+           118
+          ]
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": "=70+17.5*sqrt(L^2-9)",
+         "y": 60,
+         "text": "{L|0} m",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "The ramp, from the side."
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Graph of the part of gravity along the ramp against distance: flat at {Fp|0} N for {L|0} m. The shaded rectangle has area {W|0} J.",
+       "items": [
+        {
+         "k": "poly",
+         "pts": [
+          [
+           50,
+           125
+          ],
+          [
+           "=50+32*L",
+           125
+          ],
+          [
+           "=50+32*L",
+           "=125-5*Fp"
+          ],
+          [
+           50,
+           "=125-5*Fp"
+          ]
+         ],
+         "fill": "fluid"
+        },
+        {
+         "k": "line",
+         "from": [
+          50,
+          125
+         ],
+         "to": [
+          50,
+          8
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          50,
+          125
+         ],
+         "to": [
+          264,
+          125
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 270,
+         "y": 125,
+         "text": "distance",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 50,
+         "y": -2,
+         "text": "<i>F</i><sub>∥</sub>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": "=50+16*L",
+         "y": 138,
+         "text": "{L|0} m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 44,
+         "y": "=125-5*Fp",
+         "text": "{Fp|0} N",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": "=50+16*L",
+         "y": "=125-2.5*Fp",
+         "text": "{W|0} J",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "The area is gravity’s work."
+      }
+     ],
+     "play": {
+      "param": "L",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. The rectangle gets wider and shorter, but its area stays 60 J.</p>",
+      "<p>Go back to 3 m. That “ramp” is a straight drop, with all 20 N along the motion.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Which distance is <i>d</i>?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Top: a block before and after a push. It moves 0.10 m to the right: the spot where the hand pushes and the center of the block both move 0.10 m. Bottom: a spring against a wall at its right end, before and after a push. The spot where the hand pushes moves 0.10 m, but the center of the spring moves only 0.05 m.",
+       "items": [
+        {
+         "k": "text",
+         "x": 78,
+         "y": 30,
+         "text": "before",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 84,
+         "x2": 290,
+         "y": 46
+        },
+        {
+         "k": "block",
+         "x": 120,
+         "ground": 46,
+         "w": 60,
+         "h": 32
+        },
+        {
+         "k": "text",
+         "x": 78,
+         "y": 84,
+         "text": "after",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 84,
+         "x2": 290,
+         "y": 100
+        },
+        {
+         "k": "block",
+         "x": 180,
+         "ground": 100,
+         "w": 60,
+         "h": 32
+        },
+        {
+         "k": "arrow",
+         "from": [
+          106,
+          84
+         ],
+         "to": [
+          150,
+          84
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           120,
+           30
+          ],
+          [
+           180,
+           84
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "measure",
+         "from": [
+          90,
+          120
+         ],
+         "to": [
+          150,
+          120
+         ]
+        },
+        {
+         "k": "text",
+         "x": 196,
+         "y": 120,
+         "text": "hand’s spot: 0.10 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          120,
+          136
+         ],
+         "to": [
+          180,
+          136
+         ]
+        },
+        {
+         "k": "text",
+         "x": 196,
+         "y": 136,
+         "text": "center: 0.10 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "wall",
+         "x": 290,
+         "y1": 164,
+         "y2": 236,
+         "side": "right"
+        },
+        {
+         "k": "text",
+         "x": 78,
+         "y": 182,
+         "text": "before",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          90,
+          182
+         ],
+         "to": [
+          290,
+          182
+         ],
+         "coils": 9,
+         "width": 8
+        },
+        {
+         "k": "text",
+         "x": 78,
+         "y": 220,
+         "text": "after",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          150,
+          220
+         ],
+         "to": [
+          290,
+          220
+         ],
+         "coils": 9,
+         "width": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          106,
+          220
+         ],
+         "to": [
+          150,
+          220
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           190,
+           182
+          ],
+          [
+           220,
+           220
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "measure",
+         "from": [
+          90,
+          248
+         ],
+         "to": [
+          150,
+          248
+         ]
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 248,
+         "text": "hand’s spot: 0.10 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          190,
+          264
+         ],
+         "to": [
+          220,
+          264
+         ]
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 264,
+         "text": "center: 0.05 m",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "Push a block, then a spring against a wall. Blue: your push. Dots: the centers."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Measure <i>d</i> at <b>the spot where the force acts</b>.</p><p><b>Block:</b> your hand’s spot and the center move the same distance, so treat it as one object. Your work can change only its kinetic energy.</p><p><b>Spring:</b> it changes shape. Use your hand’s spot, 0.10 m, not the center’s 0.05 m. The energy you put in gets stored. Your work all becomes <i>K</i> only when none is stored or dissipated.</p>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Calculate”:</b> write <i>W</i> = <i>Fd</i> cos <i>θ</i>, then the numbers. Keep the sign and the unit.</li><li><b>“Derive”:</b> start with Δ<i>K</i> = Σ<i>W</i>. Say which forces do no work, and why.</li><li><b>A force graph:</b> write “work = area,” then show your shapes.</li><li><b>“Justify”:</b> give each link. “The net work is negative, so <i>K</i> decreases, so it slows down.”</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>You do 2 J of work squeezing a spring against a wall. Then you hold it still. Where is the energy?</p>",
+     "choices": [
+      "It became the spring’s kinetic energy",
+      "The wall took it out",
+      "There is none: the spring didn’t go anywhere",
+      "It is stored in the squeezed spring"
+     ],
+     "answer": 3,
+     "explain": "<p><b>The spring is at rest (<i>K</i> = 0), so all 2 J is stored.</b></p><ul><li>The wall’s spot didn’t move, so it did no work.</li><li>The spring stayed put, but your hand’s spot moved.</li></ul>",
+     "title": "Quick check: energy in a squeezed spring",
+     "more": true
+    },
+    {
+     "kind": "check",
+     "q": "<p>You stand on skates and push off from a wall. You roll away. How much work did the <b>wall</b> do on you?</p>",
+     "choices": [
+      "Positive: it pushed you, and you sped up",
+      "Zero: the spot where it pushes never moves",
+      "Negative: it pushed against you",
+      "It equals your kinetic energy"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The wall pushes on your hands, and your hands stay put while it pushes. So <i>d</i> = 0.</b> Your kinetic energy came from inside you, from your muscles.</p><ul><li>You did speed up, but the wall only pushed. It gave no energy.</li><li>It pushed you the way you went, not against you.</li><li><i>W</i> = Δ<i>K</i> needs an object that moves as a whole. Your arms stretched out.</li></ul>",
+     "title": "Quick check: pushing off a wall",
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<b>Work</b> is energy a force moves into (+) or out of (−) a system. It’s a scalar.",
+  "<i>W</i> = <i>F</i><sub>∥</sub><i>d</i> = <i>Fd</i> cos <i>θ</i>. <i>θ</i> is the angle between the force and the motion.",
+  "A force at 90° to the motion does zero work, though it can turn things.",
+  "<b>Work–energy theorem:</b> Δ<i>K</i> = Σ<i>W</i>, counting every force.",
+  "Work is the <b>area</b> under <i>F</i><sub>∥</sub> against displacement.",
+  "Gravity and ideal springs are <b>conservative</b>: the path doesn’t matter, and a round trip gives 0. Only conservative forces have potential energy.",
+  "Friction and air resistance are <b>nonconservative</b>. Friction dissipates <i>f</i><sub>k</sub> × path length.",
+  "Measure <i>d</i> at the spot where the force acts, not at the center."
+ ],
+ "vocab": [
+  {
+   "term": "work",
+   "def": "Energy that a force moves into or out of a system."
+  },
+  {
+   "term": "net work",
+   "def": "The work of every force on an object, added with signs."
+  },
+  {
+   "term": "conservative force",
+   "def": "A force whose work doesn’t depend on the path."
+  },
+  {
+   "term": "nonconservative force",
+   "def": "A force whose work depends on the path."
+  },
+  {
+   "term": "configuration",
+   "def": "How the parts of a system are arranged."
+  },
+  {
+   "term": "dissipate",
+   "def": "To spread energy out as thermal energy or sound."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What is work? When is it positive, negative or zero?</p>",
+   "a": "<p>Energy a force moves into or out of a system. Positive if the force points along the motion, negative if against, zero if at 90°.</p>"
+  },
+  {
+   "q": "<p>What is the equation for a constant force’s work? Which angle goes in?</p>",
+   "a": "<p><i>W</i> = <i>Fd</i> cos <i>θ</i>. The angle is between the force and the motion, so <i>F</i> cos <i>θ</i> is the part along the motion.</p>"
+  },
+  {
+   "q": "<p>A ball circles on a string at constant speed. How much work does the string do?</p>",
+   "a": "<p>None. Its pull is always at 90° to the motion.</p>"
+  },
+  {
+   "q": "<p>What is the work–energy theorem?</p>",
+   "a": "<p>Δ<i>K</i> = Σ<i>W</i>: the works of all the forces on an object add up to its change in kinetic energy.</p>"
+  },
+  {
+   "q": "<p>Where does Δ<i>K</i> = Σ<i>W</i> come from?</p>",
+   "a": "<p>Multiply <i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>ad</i> by ½<i>m</i> to get Δ<i>K</i> = <i>mad</i>: net force × distance.</p>"
+  },
+  {
+   "q": "<p>A force changes as an object moves. How do you find its work?</p>",
+   "a": "<p>Graph the force along the motion against displacement. The work is the area.</p>"
+  },
+  {
+   "q": "<p>What makes a force conservative? Name two.</p>",
+   "a": "<p>Its work doesn’t depend on the path. Gravity and an ideal spring’s force. Only conservative forces have potential energy.</p>"
+  },
+  {
+   "q": "<p>A box slides along a curved path on a level floor. How much energy does friction dissipate?</p>",
+   "a": "<p>The friction force times the whole length of the path.</p>"
+  },
+  {
+   "q": "<p>You squeeze a spring against a wall. Which distance gives your work?</p>",
+   "a": "<p>How far your hand’s spot moves, not the spring’s center.</p>"
+  }
+ ]
+}

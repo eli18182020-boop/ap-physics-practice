@@ -1,0 +1,2044 @@
+{
+ "topic": "3.1",
+ "unit": 3,
+ "title": "Translational Kinetic Energy",
+ "v": 3,
+ "minutes": 16,
+ "intro": "<p>A car at 10 m/s (about 22 miles per hour) hits the brakes and stops in 10 m. At 20 m/s, braking just as hard, it needs 40 m. Twice as fast, four times as far.</p><p>You met this in topic 1.2. Now you’ll see why in a new way: energy.</p>",
+ "goals": [
+  "Find an object’s kinetic energy with <i>K</i> = ½<i>mv</i><sup>2</sup>, and see where that comes from.",
+  "Predict what happens to <i>K</i> when the speed or mass changes.",
+  "Explain why <i>K</i> has no direction and is never negative.",
+  "Find <i>K</i> as different observers would measure it."
+ ],
+ "before": [
+  "1.2",
+  "1.4",
+  "2.5"
+ ],
+ "sections": [
+  {
+   "title": "The energy of motion",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A person pushes a cart that starts at rest, with a blue force arrow F to the right. A distance d farther along, the same cart moves right with a green velocity arrow v.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 340,
+         "y": 100
+        },
+        {
+         "k": "person",
+         "x": 22,
+         "ground": 100,
+         "h": 66,
+         "arms": "right"
+        },
+        {
+         "k": "cart",
+         "x": 76,
+         "ground": 100,
+         "w": 60,
+         "h": 36,
+         "label": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          106,
+          72
+         ],
+         "to": [
+          152,
+          72
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 58,
+         "text": "<i>F</i>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "cart",
+         "x": 246,
+         "ground": 100,
+         "w": 60,
+         "h": 36,
+         "label": "end"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          276,
+          72
+         ],
+         "to": [
+          330,
+          72
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 304,
+         "y": 58,
+         "text": "<i>v</i>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "measure",
+         "from": [
+          76,
+          130
+         ],
+         "to": [
+          246,
+          130
+         ],
+         "label": "<i>d</i>"
+        }
+       ],
+       "caption": "You push a cart that starts at rest. There is no friction. <i>F</i> is your push, <i>d</i> is how far you push it, and <i>v</i> is its speed at the end."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Push harder, or push it farther, and the cart ends up faster. Your push gives it <b>energy</b>: what it takes to get things moving, bend them or warm them up.</p><p>The energy an object has because it moves from place to place is its <b>translational kinetic energy</b>, <i>K</i>. (<b>Translational</b> means moving along, not spinning.) How much does this cart get?</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>K</i> = ½<i>mv</i><sup>2</sup> comes from",
+     "start": "<p>Push twice as hard, or twice as far, and you put in twice the energy. So we measure it as force × distance, <i>Fd</i>. (Topic 3.2 calls this work.) What speed does it give the cart?</p>",
+     "steps": [
+      {
+       "text": "<p>With no friction, your push is the net force, so <i>F</i> = <i>ma</i> (topic 2.5). Multiply both sides by <i>d</i>.</p>",
+       "eq": "<i>Fd</i> = <i>mad</i>"
+      },
+      {
+       "text": "<p>Topic 1.2 has an equation without time: <i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>a</i>Δ<i>x</i>. The cart starts at rest (<i>v</i><sub>0</sub> = 0) and moves Δ<i>x</i> = <i>d</i>.</p>",
+       "eq": "<i>v</i><sup>2</sup> = 2<i>ad</i>"
+      },
+      {
+       "text": "<p>Divide both sides by 2.</p>",
+       "eq": "<i>ad</i> = ½<i>v</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>In the first line, put ½<i>v</i><sup>2</sup> in place of <i>ad</i>.</p>",
+       "eq": "<i>Fd</i> = <i>m</i>(½<i>v</i><sup>2</sup>) = ½<i>mv</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Now the cart carries that energy. This is its <i>K</i>. <i>F</i>, <i>a</i> and <i>d</i> are gone, so only its mass and speed matter.</p>",
+       "eq": "<i>K</i> = ½<i>mv</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>K</i> = ½<i>mv</i><sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>K</i>",
+       "means": "translational kinetic energy",
+       "unit": "joules, J"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "speed",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>Any object moving at speed <i>v</i>, no matter how it got that speed.</p>",
+     "sense": "<p>At rest, <i>v</i> = 0 and <i>K</i> = 0. A 2 kg cart at 3 m/s has ½(2 kg)(3 m/s)<sup>2</sup> = 9 J. A 3 N push over 3 m puts in the same: 3 N × 3 m = 9 J.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Units: the joule",
+     "html": "<ul><li>Energy is in <b>joules</b> (J). Push with 1 N for 1 m, and you put in 1 J. So 1 J = 1 N·m = 1 kg·m<sup>2</sup>/s<sup>2</sup>.</li><li>Use kilograms and m/s. Square <i>v</i> first, then multiply.</li><li>You, walking: about 70 J. A fast baseball pitch: about 120 J. A small car at 20 m/s: about 200,000 J.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>K</i> = ½<i>mv</i><sup>2</sup>",
+     "items": [
+      {
+       "title": "Grams first",
+       "situation": "<p>A 150 g ball moves at 20 m/s. Find its kinetic energy.</p>",
+       "setup": [
+        "150 g = 0.150 kg",
+        "<i>K</i> = ½(0.150 kg)(20 m/s)<sup>2</sup> = 30 J"
+       ]
+      },
+      {
+       "title": "Work backward to the speed",
+       "situation": "<p>A 4 kg cart has 50 J of kinetic energy. How fast is it moving?</p>",
+       "setup": [
+        "50 J = ½(4 kg)<i>v</i><sup>2</sup>",
+        "<i>v</i><sup>2</sup> = 50 J/(2 kg) = 25 m<sup>2</sup>/s<sup>2</sup>",
+        "<i>v</i> = √(25 m<sup>2</sup>/s<sup>2</sup>) = 5 m/s"
+       ]
+      },
+      {
+       "title": "A dropped ball",
+       "situation": "<p>You drop a 2 kg ball from 5 m above the floor. Find its <i>K</i> just before it lands. (<i>g</i> = 10 m/s<sup>2</sup>)</p>",
+       "setup": [
+        "<i>v</i><sup>2</sup> = 0 + 2(10 m/s<sup>2</sup>)(5 m) = 100 m<sup>2</sup>/s<sup>2</sup>",
+        "<i>K</i> = ½(2 kg)(100 m<sup>2</sup>/s<sup>2</sup>) = 100 J"
+       ],
+       "note": "<p><i>K</i> needs <i>v</i><sup>2</sup>, so you can skip the square root.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A 1 kg cart and a 4 kg cart start at rest on a frictionless floor. You push each with the same force over the same distance. Which ends up with more kinetic energy?</p>",
+     "choices": [
+      "The 1 kg cart, because it ends up faster",
+      "The 4 kg cart, because it has more mass",
+      "They end up with the same amount",
+      "The 4 kg cart, because you push it for a longer time"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Same <i>F</i> and same <i>d</i>, so the same <i>Fd</i> and the same <i>K</i>.</b></p><ul><li>The 1 kg cart ends up twice as fast. Squared, that is 4 times. But it has a quarter of the mass, so the two cancel.</li><li>The 4 kg cart has more mass, but it ends up slower.</li><li>You do push it for longer. But energy comes from force × <em>distance</em>, not time.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "Another way to get the ½: the area of a triangle",
+     "start": "<p>The same cart speeds up steadily from rest to <i>v</i> in a time <i>t</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Its velocity rises along a straight line from 0 to <i>v</i>. The area under the line is the distance: a triangle.</p>",
+       "eq": "<i>d</i> = ½<i>vt</i>",
+       "figures": [
+        {
+         "type": "xy",
+         "alt": "Velocity against time: a straight line from zero up to v at time t. The area under it is a triangle.",
+         "xLabel": "Time",
+         "yLabel": "Velocity",
+         "x": {
+          "min": 0,
+          "max": 5,
+          "ticks": "none"
+         },
+         "y": {
+          "min": 0,
+          "max": 5,
+          "ticks": "none"
+         },
+         "series": [
+          {
+           "pts": [
+            [
+             0,
+             0
+            ],
+            [
+             4,
+             4
+            ]
+           ],
+           "mode": "line"
+          },
+          {
+           "pts": [
+            [
+             4,
+             0
+            ],
+            [
+             4,
+             4
+            ]
+           ],
+           "mode": "line",
+           "dash": true
+          }
+         ],
+         "caption": "The ½ is the ½ of a triangle’s area.",
+         "marks": [
+          {
+           "x": 4,
+           "y": 4,
+           "text": "<i>v</i> at time <i>t</i>"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Its acceleration is <i>v</i>/<i>t</i>. Use <i>F</i> = <i>ma</i>.</p>",
+       "eq": "<i>F</i> = <i>mv</i>/<i>t</i>"
+      },
+      {
+       "text": "<p>Multiply <i>F</i> by <i>d</i>. The time cancels, and you get the same <i>K</i>.</p>",
+       "eq": "<i>Fd</i> = (<i>mv</i>/<i>t</i>)(½<i>vt</i>) = ½<i>mv</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>K</i> = ½<i>mv</i><sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>K</i>",
+       "means": "translational kinetic energy",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "speed",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>These steps use a constant net force from rest. The result works for any moving object.</p>",
+     "sense": "<p>Without the ½, you would be using the final speed for the whole trip. The cart was slower than that until the end.</p>",
+     "more": true
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: square first",
+     "q": "<p>What is the kinetic energy of a 4 kg cart moving at 3 m/s?</p>",
+     "choices": [
+      "6 J",
+      "18 J",
+      "36 J",
+      "72 J"
+     ],
+     "answer": 1,
+     "explain": "<p><b>½(4 kg)(3 m/s)<sup>2</sup> = ½ × 4 × 9 = 18 J.</b></p><ul><li>6 J forgets to square the speed.</li><li>36 J forgets the ½.</li><li>72 J squares the mass too: ½(4 × 3)<sup>2</sup>.</li></ul>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Twice the speed, four times the energy",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three rows of the same car braking equally hard. From 10 m/s it stops in 10 m, from 20 m/s in 40 m, and from 30 m/s in 90 m.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 340,
+         "y": 54
+        },
+        {
+         "k": "cart",
+         "x": 32,
+         "ground": 54,
+         "w": 40,
+         "h": 16
+        },
+        {
+         "k": "arrow",
+         "from": [
+          12,
+          14
+         ],
+         "to": [
+          32,
+          14
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 40,
+         "y": 14,
+         "text": "10 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "measure",
+         "from": [
+          52,
+          72
+         ],
+         "to": [
+          82,
+          72
+         ],
+         "label": "10 m"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           82,
+           40
+          ],
+          [
+           82,
+           66
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           52,
+           54
+          ],
+          [
+           52,
+           66
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 87,
+         "y": 45,
+         "text": "stops here",
+         "size": 11,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 340,
+         "y": 146
+        },
+        {
+         "k": "cart",
+         "x": 32,
+         "ground": 146,
+         "w": 40,
+         "h": 16
+        },
+        {
+         "k": "arrow",
+         "from": [
+          12,
+          106
+         ],
+         "to": [
+          52,
+          106
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 106,
+         "text": "20 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "measure",
+         "from": [
+          52,
+          164
+         ],
+         "to": [
+          172,
+          164
+         ],
+         "label": "40 m"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           172,
+           132
+          ],
+          [
+           172,
+           158
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           52,
+           146
+          ],
+          [
+           52,
+           158
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 177,
+         "y": 137,
+         "text": "stops here",
+         "size": 11,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 340,
+         "y": 238
+        },
+        {
+         "k": "cart",
+         "x": 32,
+         "ground": 238,
+         "w": 40,
+         "h": 16
+        },
+        {
+         "k": "arrow",
+         "from": [
+          12,
+          198
+         ],
+         "to": [
+          72,
+          198
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 80,
+         "y": 198,
+         "text": "30 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "measure",
+         "from": [
+          52,
+          256
+         ],
+         "to": [
+          322,
+          256
+         ],
+         "label": "90 m"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           322,
+           224
+          ],
+          [
+           322,
+           250
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           52,
+           238
+          ],
+          [
+           52,
+           250
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 318,
+         "y": 229,
+         "text": "stops here",
+         "size": 11,
+         "anchor": "end",
+         "muted": true
+        }
+       ],
+       "caption": "The same car, braking equally hard each time."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>In ½<i>mv</i><sup>2</sup> the speed is squared: <i>v</i> × <i>v</i>. Go twice as fast, and <i>K</i> is 2 × 2 = <b>4 times</b> as big. Go 3 times as fast, and it is 3 × 3 = 9 times as big. The mass isn’t squared: twice the mass is only twice the <i>K</i>.</p><p>Braking takes all of that <i>K</i> back out, again as force × distance. The braking force is the same each time, so 4 times the energy takes 4 times the distance.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Speed it up, or load it up",
+     "intro": "<p>Move the sliders. The blue square below the graph shows <i>v</i><sup>2</sup>.</p>",
+     "params": [
+      {
+       "id": "v",
+       "label": "Speed",
+       "sym": "<i>v</i>",
+       "min": 0,
+       "max": 6,
+       "step": 1,
+       "value": 3,
+       "unit": "m/s"
+      },
+      {
+       "id": "m",
+       "label": "Mass",
+       "sym": "<i>m</i>",
+       "min": 1,
+       "max": 4,
+       "step": 1,
+       "value": 2,
+       "unit": "kg"
+      }
+     ],
+     "values": [
+      {
+       "id": "Kin",
+       "label": "Kinetic energy",
+       "sym": "½<i>mv</i><sup>2</sup>",
+       "expr": "0.5*m*v^2",
+       "unit": "J",
+       "digits": 1
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A square on a grid. It is {v|0} squares wide and {v|0} squares tall, so its area is {v*v|0} squares.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           20,
+           148
+          ],
+          [
+           "=20 + 22*max(v, 0.05)",
+           148
+          ],
+          [
+           "=20 + 22*max(v, 0.05)",
+           "=148 - 22*max(v, 0.05)"
+          ],
+          [
+           20,
+           "=148 - 22*max(v, 0.05)"
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           16
+          ],
+          [
+           20,
+           148
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           16
+          ],
+          [
+           152,
+           16
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           16
+          ],
+          [
+           42,
+           148
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           38
+          ],
+          [
+           152,
+           38
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           64,
+           16
+          ],
+          [
+           64,
+           148
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           60
+          ],
+          [
+           152,
+           60
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           86,
+           16
+          ],
+          [
+           86,
+           148
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           82
+          ],
+          [
+           152,
+           82
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           108,
+           16
+          ],
+          [
+           108,
+           148
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           104
+          ],
+          [
+           152,
+           104
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           130,
+           16
+          ],
+          [
+           130,
+           148
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           126
+          ],
+          [
+           152,
+           126
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           152,
+           16
+          ],
+          [
+           152,
+           148
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           148
+          ],
+          [
+           152,
+           148
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 60,
+         "text": "<i>v</i> = {v|0} m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 84,
+         "text": "<i>v</i><sup>2</sup> = {v*v|0} m<sup>2</sup>/s<sup>2</sup>",
+         "size": 12,
+         "anchor": "start"
+        }
+       ],
+       "caption": "{v|0} wide × {v|0} tall = {v*v|0} tiles. That is <i>v</i><sup>2</sup>. With this mass, each tile is worth {0.5*m|1} J."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Kinetic energy against speed for a {m|0} kg object: a curve from zero that gets steeper. At {v|0} m/s it is {Kin|1} J.",
+       "xLabel": "Speed (m/s)",
+       "yLabel": "Kinetic energy (J)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 80,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80
+        ]
+       },
+       "curves": [
+        {
+         "name": "K",
+         "y": "0.5*m*x^2"
+        }
+       ],
+       "points": [
+        {
+         "x": "v",
+         "y": "Kin",
+         "text": "now"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "v",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Double the speed, from 3 to 6 m/s. The tiles go from 9 to 36, and <i>K</i> from 9 J to 36 J: 4 times.</p>",
+      "<p>Press Reset. Double the mass, from 2 to 4 kg. Same tiles, each worth twice as much, so <i>K</i> goes from 9 J to 18 J.</p>",
+      "<p>Set the speed to 0 and press Play. Each extra 1 m/s adds more energy than the last.</p>"
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Sketch both graphs",
+     "problem": "<p>(a) A 2 kg cart speeds up from rest to 4 m/s. Sketch <i>K</i> against <i>v</i> (<i>v</i> goes on the horizontal axis).</p><p>(b) Now take carts of different masses, all moving at 2 m/s. Sketch <i>K</i> against <i>m</i>.</p>",
+     "steps": [
+      "<p>(a) Try a few speeds in <i>K</i> = ½(2 kg)<i>v</i><sup>2</sup>. At 0, 1, 2 and 4 m/s, you get 0, 1, 4 and 16 J.</p>",
+      "<p>Join the points with a smooth curve. It starts flat at zero and gets steeper.</p>",
+      "<p>(b) Now <i>v</i> stays the same. <i>K</i> = ½<i>m</i>(2 m/s)<sup>2</sup>, or 2 J for each kilogram. That is a straight line.</p>"
+     ],
+     "answer": "<p>(a) A curve that gets steeper. (b) A straight line through zero.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Kinetic energy against speed for a 2 kg cart: a curve through (0, 0), (1, 1), (2, 4), (3, 9) and (4, 16) that gets steeper.",
+       "xLabel": "Speed (m/s)",
+       "yLabel": "<i>K</i> (J)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 16,
+        "ticks": [
+         0,
+         4,
+         8,
+         12,
+         16
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           0.25,
+           0.0625
+          ],
+          [
+           0.5,
+           0.25
+          ],
+          [
+           0.75,
+           0.5625
+          ],
+          [
+           1.0,
+           1.0
+          ],
+          [
+           1.25,
+           1.5625
+          ],
+          [
+           1.5,
+           2.25
+          ],
+          [
+           1.75,
+           3.0625
+          ],
+          [
+           2.0,
+           4.0
+          ],
+          [
+           2.25,
+           5.0625
+          ],
+          [
+           2.5,
+           6.25
+          ],
+          [
+           2.75,
+           7.5625
+          ],
+          [
+           3.0,
+           9.0
+          ],
+          [
+           3.25,
+           10.5625
+          ],
+          [
+           3.5,
+           12.25
+          ],
+          [
+           3.75,
+           14.0625
+          ],
+          [
+           4.0,
+           16.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           1
+          ],
+          [
+           2,
+           4
+          ],
+          [
+           4,
+           16
+          ]
+         ],
+         "mode": "points"
+        }
+       ],
+       "caption": "<b>(a)</b>"
+      },
+      {
+       "type": "xy",
+       "alt": "Kinetic energy against mass at a speed of 2 m/s: a straight line from (0, 0) to (4, 8).",
+       "xLabel": "Mass (kg)",
+       "yLabel": "<i>K</i> (J)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 16,
+        "ticks": [
+         0,
+         4,
+         8,
+         12,
+         16
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           8
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "caption": "<b>(b)</b>"
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: squaring the change in speed",
+     "html": "<p>A 1,000 kg car goes from 20 m/s to 30 m/s. Squaring the 10 m/s change gives 50,000 J, which is wrong.</p><p>Find each <i>K</i>, then subtract: Δ<i>K</i> = 450,000 J − 200,000 J = 250,000 J.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A truck has twice the mass of a car. The car moves twice as fast as the truck. How do their kinetic energies compare?</p>",
+     "choices": [
+      "They are equal",
+      "The car has twice as much",
+      "The truck has twice as much",
+      "The car has four times as much"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Twice the speed gives the car 4 times. Half the mass cuts that in half: 4 × ½ = 2.</b></p><ul><li>“Equal” forgets to square the speed.</li><li>“The truck” looks only at mass.</li><li>“Four times” forgets the car has less mass.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "More setups: a little faster, twice the energy, a ramp in letters",
+     "items": [
+      {
+       "title": "10% faster",
+       "situation": "<p>A car speeds up by 10%. How much does its <i>K</i> grow?</p>",
+       "setup": [
+        "new <i>v</i> = 1.10 × old <i>v</i>",
+        "new <i>K</i> = 1.10<sup>2</sup> × old <i>K</i> = 1.21 × old <i>K</i>"
+       ],
+       "note": "<p>It grows by 21%, about twice the 10%.</p>"
+      },
+      {
+       "title": "Twice the <i>K</i>",
+       "situation": "<p>A cart moves at 10 m/s. What speed gives it twice the <i>K</i>?</p>",
+       "setup": [
+        "<i>v</i><sup>2</sup> must double: <i>v</i><sup>2</sup> = 2(10 m/s)<sup>2</sup> = 200 m<sup>2</sup>/s<sup>2</sup>",
+        "<i>v</i> = √(200 m<sup>2</sup>/s<sup>2</sup>) = 14 m/s"
+       ],
+       "note": "<p>Not 20 m/s: that would be 4 times.</p>"
+      },
+      {
+       "title": "Down a ramp, in letters",
+       "situation": "<p>A block of mass <i>m</i> starts at rest and slides a distance <i>d</i> down a frictionless ramp tilted at <i>θ</i>. Find its <i>K</i>.</p>",
+       "setup": [
+        "<i>a</i> = <i>g</i> sin <i>θ</i>  (topic 2.5)",
+        "<i>v</i><sup>2</sup> = 2<i>ad</i> = 2<i>gd</i> sin <i>θ</i>",
+        "<i>K</i> = ½<i>m</i>(2<i>gd</i> sin <i>θ</i>) = <i>mgd</i> sin <i>θ</i>"
+       ],
+       "note": "<p>That is <i>F</i> × <i>d</i> again. The net force is <i>mg</i> sin <i>θ</i>, gravity’s pull along the ramp.</p>"
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "lab",
+     "title": "In the lab: how far does it slide?",
+     "html": "<p><b>Do:</b> slide a block across a level floor. Film it to get its speed <i>v</i> as it leaves your hand. Measure how far it slides, <i>d</i>. Use at least five speeds, three tries each, with the same block and floor.</p><p><b>Why it works:</b> friction pushes back with the same force each time, so 4 times the <i>K</i> slides 4 times as far. <i>d</i> is proportional to <i>v</i><sup>2</sup>.</p><p><b>Graph:</b> <i>d</i> against <i>v</i> is a curve. Put <i>v</i><sup>2</sup> on the horizontal axis instead, and the points make a straight line through zero (topic 1.3).</p>",
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Sliding distance against speed squared: five points close to a straight line through zero with slope 0.20.",
+       "xLabel": "Speed squared, <i>v</i><sup>2</sup> (m<sup>2</sup>/s<sup>2</sup>)",
+       "yLabel": "Distance, <i>d</i> (m)",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 2,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           1.0,
+           0.21
+          ],
+          [
+           2.25,
+           0.44
+          ],
+          [
+           4.0,
+           0.81
+          ],
+          [
+           6.25,
+           1.24
+          ],
+          [
+           9.0,
+           1.8
+          ]
+         ],
+         "mode": "points",
+         "name": "data"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           10,
+           2
+          ]
+         ],
+         "mode": "line",
+         "name": "best fit",
+         "dash": true
+        }
+       ],
+       "caption": "The slope is 0.20 m for each 1 m<sup>2</sup>/s<sup>2</sup>. Friction slows the block at <i>a</i> = <i>μ</i><sub>k</sub><i>g</i> (topic 2.7), so <i>v</i><sup>2</sup> = 2<i>μ</i><sub>k</sub><i>gd</i> and the slope is 1/(2<i>μ</i><sub>k</sub><i>g</i>). That makes <i>μ</i><sub>k</sub> = 0.25."
+      }
+     ],
+     "title": "Data from the sliding lab",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "No direction, and never negative",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same 2 kg ball at 3 m/s in three directions: right at +3 m/s, left at −3 m/s, and straight up at +3 m/s. Each has a kinetic energy of 9 J.",
+       "items": [
+        {
+         "k": "ball",
+         "x": 30,
+         "y": 80,
+         "r": 13
+        },
+        {
+         "k": "arrow",
+         "from": [
+          46,
+          80
+         ],
+         "to": [
+          91,
+          80
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 70,
+         "y": 56,
+         "text": "+3 m/s",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 45,
+         "y": 116,
+         "text": "<i>K</i> = 9 J",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "ball",
+         "x": 205,
+         "y": 80,
+         "r": 13
+        },
+        {
+         "k": "arrow",
+         "from": [
+          189,
+          80
+         ],
+         "to": [
+          144,
+          80
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 165,
+         "y": 56,
+         "text": "−3 m/s",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 116,
+         "text": "<i>K</i> = 9 J",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "ball",
+         "x": 290,
+         "y": 80,
+         "r": 13
+        },
+        {
+         "k": "arrow",
+         "from": [
+          290,
+          64
+         ],
+         "to": [
+          290,
+          19
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 300,
+         "y": 38,
+         "text": "+3 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 290,
+         "y": 116,
+         "text": "<i>K</i> = 9 J",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ],
+       "caption": "The same 2 kg ball at the same speed, three ways. Right is +, and up is +."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Velocity has a direction. Kinetic energy doesn’t: it is a <b>scalar</b> (topic 1.1), only an amount. Right, left or up, this ball has 9 J.</p><p>A negative number times itself is positive: ½(2 kg)(−3 m/s)<sup>2</sup> = +9 J. So <i>K</i> is zero at rest, positive for anything that moves, and <b>never negative</b>.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Is it zero at the top?",
+     "problem": "<p>You throw a 0.20 kg ball. As it leaves your hand, it moves 3.0 m/s sideways and 4.0 m/s up. Ignore air resistance. Find its <i>K</i> (a) as it leaves your hand and (b) at the top of its path.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A ball thrown up and to the right follows an arch. At the start, one green arrow points right, 3.0 m/s, and one points up, 4.0 m/s. The highest point is marked top.",
+       "items": [
+        {
+         "k": "path",
+         "pts": [
+          [
+           66.0,
+           118.0
+          ],
+          [
+           80.2,
+           100.2
+          ],
+          [
+           94.5,
+           84.8
+          ],
+          [
+           108.8,
+           71.7
+          ],
+          [
+           123.0,
+           61.0
+          ],
+          [
+           137.2,
+           52.7
+          ],
+          [
+           151.5,
+           46.8
+          ],
+          [
+           165.8,
+           43.2
+          ],
+          [
+           180.0,
+           42.0
+          ],
+          [
+           194.2,
+           43.2
+          ],
+          [
+           208.5,
+           46.8
+          ],
+          [
+           222.8,
+           52.7
+          ],
+          [
+           237.0,
+           61.0
+          ],
+          [
+           251.2,
+           71.7
+          ],
+          [
+           265.5,
+           84.8
+          ],
+          [
+           279.8,
+           100.2
+          ],
+          [
+           294.0,
+           118.0
+          ]
+         ],
+         "smooth": true,
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 66,
+         "y": 118,
+         "r": 6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          73,
+          118
+         ],
+         "to": [
+          118,
+          118
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 124,
+         "y": 118,
+         "text": "3.0 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          66,
+          111
+         ],
+         "to": [
+          66,
+          51
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 58,
+         "y": 78,
+         "text": "4.0 m/s",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "ball",
+         "x": 180.0,
+         "y": 42,
+         "r": 6
+        },
+        {
+         "k": "text",
+         "x": 180.0,
+         "y": 24,
+         "text": "top",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>(a) <i>K</i> needs the whole speed. The two parts make a right triangle, so use the Pythagorean theorem (topic 1.5).<br><i>v</i><sup>2</sup> = (3.0 m/s)<sup>2</sup> + (4.0 m/s)<sup>2</sup> = 25 m<sup>2</sup>/s<sup>2</sup></p>",
+      "<p><i>K</i> = ½(0.20 kg)(25 m<sup>2</sup>/s<sup>2</sup>) = 2.5 J</p>",
+      "<p>(b) At the top it stops rising, but it still moves sideways at 3.0 m/s.<br><i>K</i> = ½(0.20 kg)(3.0 m/s)<sup>2</sup> = 0.90 J</p>"
+     ],
+     "answer": "<p>(a) 2.5 J. (b) 0.90 J, not zero.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A 1 kg puck slides right at 4 m/s. It hits a wall and slides straight back at 4 m/s. What happened to its <i>K</i>?</p>",
+     "choices": [
+      "It went from +8 J to −8 J",
+      "It changed by 32 J, because the velocity changed by 8 m/s",
+      "It is zero now, because the two velocities cancel",
+      "It is the same: 8 J before and 8 J after"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Same mass, same speed, same <i>K</i>. Only the direction changed.</b></p><ul><li>−8 J is impossible: <i>K</i> is never negative.</li><li>32 J squares the change in velocity.</li><li>The puck is still moving, so it still has energy.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "Two carts head for each other",
+     "problem": "<p>A 1 kg cart moves right at 4 m/s. A 2 kg cart moves left at 2 m/s. Find the total kinetic energy of the two carts.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A 1 kg cart on the left moves right at 4 m/s. A 2 kg cart on the right moves left at 2 m/s.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 330,
+         "y": 90
+        },
+        {
+         "k": "cart",
+         "x": 60,
+         "ground": 90,
+         "w": 50,
+         "h": 22,
+         "label": "1 kg"
+        },
+        {
+         "k": "cart",
+         "x": 268,
+         "ground": 90,
+         "w": 62,
+         "h": 28,
+         "label": "2 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          35,
+          40
+         ],
+         "to": [
+          115,
+          40
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 75,
+         "y": 24,
+         "text": "4 m/s",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          290,
+          40
+         ],
+         "to": [
+          250,
+          40
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 270,
+         "y": 24,
+         "text": "2 m/s",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Find each one. Right: ½(1 kg)(4 m/s)<sup>2</sup> = 8 J.</p>",
+      "<p>Left: ½(2 kg)(−2 m/s)<sup>2</sup> = 4 J. The minus sign drops out.</p>",
+      "<p>Add them like any two amounts: 8 J + 4 J = 12 J.</p>"
+     ],
+     "answer": "<p>12 J. Not 8 J − 4 J: energy has no direction, so it can’t cancel.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "It depends on who is watching",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Seen from the ground: a train car carries a 50 kg passenger to the right at 20 m/s. The tree is at rest.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 330,
+         "y": 120
+        },
+        {
+         "k": "rect",
+         "x": 20,
+         "y": 50,
+         "w": 170,
+         "h": 56,
+         "fill": "none"
+        },
+        {
+         "k": "ball",
+         "x": 50,
+         "y": 113,
+         "r": 7
+        },
+        {
+         "k": "ball",
+         "x": 160,
+         "y": 113,
+         "r": 7
+        },
+        {
+         "k": "person",
+         "x": 105,
+         "ground": 106,
+         "h": 44
+        },
+        {
+         "k": "rect",
+         "x": 276,
+         "y": 86,
+         "w": 8,
+         "h": 34
+        },
+        {
+         "k": "ball",
+         "x": 280,
+         "y": 72,
+         "r": 20
+        },
+        {
+         "k": "arrow",
+         "from": [
+          65,
+          30
+         ],
+         "to": [
+          145,
+          30
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 105,
+         "y": 14,
+         "text": "20 m/s",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 280,
+         "y": 30,
+         "text": "0 m/s",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ],
+       "caption": "<b>Seen from the ground:</b> she moves at 20 m/s, so <i>K</i> = ½(50 kg)(20 m/s)<sup>2</sup> = 10,000 J."
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Seen from the train: the 50 kg passenger is at rest. The tree moves left at 20 m/s.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 330,
+         "y": 120
+        },
+        {
+         "k": "rect",
+         "x": 20,
+         "y": 50,
+         "w": 170,
+         "h": 56,
+         "fill": "none"
+        },
+        {
+         "k": "ball",
+         "x": 50,
+         "y": 113,
+         "r": 7
+        },
+        {
+         "k": "ball",
+         "x": 160,
+         "y": 113,
+         "r": 7
+        },
+        {
+         "k": "person",
+         "x": 105,
+         "ground": 106,
+         "h": 44
+        },
+        {
+         "k": "rect",
+         "x": 276,
+         "y": 86,
+         "w": 8,
+         "h": 34
+        },
+        {
+         "k": "ball",
+         "x": 280,
+         "y": 72,
+         "r": 20
+        },
+        {
+         "k": "text",
+         "x": 105,
+         "y": 30,
+         "text": "0 m/s",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          320,
+          30
+         ],
+         "to": [
+          240,
+          30
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 280,
+         "y": 14,
+         "text": "20 m/s",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ],
+       "caption": "<b>Seen from the train:</b> she isn’t moving, so her <i>K</i> = 0."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Same 50 kg passenger, same moment, two answers. Both are right.</p><p>Speed depends on your <b>reference frame</b>: what you measure from (topic 1.4). So <i>K</i> does too. Use one frame for the whole problem. If none is named, use the ground.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A train moves at 10 m/s. On it, you throw a ball forward at 10 m/s, measured from the train. How big is the ball’s <i>K</i> from the ground, compared with its <i>K</i> from the train?</p>",
+     "choices": [
+      "4 times as big",
+      "The same",
+      "2 times as big",
+      "Zero"
+     ],
+     "answer": 0,
+     "explain": "<p><b>From the ground, the velocities add: 10 m/s + 10 m/s = 20 m/s. Twice the speed is 4 times the <i>K</i>.</b></p><ul><li>“The same” is true of the mass, not the speed.</li><li>“2 times” forgets to square the speed.</li><li>“Zero” would be right if you threw it backward at 10 m/s.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Justify”:</b> say what stays the same and what is squared. “The mass is the same and the speed doubled. In ½<i>mv</i><sup>2</sup> the speed is squared, so <i>K</i> is 4 times as large.”</li><li><b>“Sketch”:</b> <i>K</i> against <i>v</i> starts at zero and curves up, steeper and steeper. <i>K</i> against <i>m</i> is a straight line through zero.</li><li><b>“According to an observer on …”:</b> find the speed in that frame first. Then find <i>K</i>.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "title": "Move along with the ball",
+     "intro": "<p>A 2 kg ball moves right at 4 m/s, measured from the ground. You are the observer. Choose your own velocity.</p>",
+     "params": [
+      {
+       "id": "u",
+       "label": "Your velocity (+ right)",
+       "min": -2,
+       "max": 8,
+       "step": 1,
+       "value": 0,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "w",
+       "label": "Ball’s velocity, as you see it",
+       "expr": "4 - u",
+       "unit": "m/s",
+       "digits": 0
+      },
+      {
+       "id": "Ko",
+       "label": "Ball’s kinetic energy, as you see it",
+       "sym": "<i>K</i>",
+       "expr": "0.5*2*w^2",
+       "unit": "J",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Seen from the ground: a ball moves right at 4 m/s. The observer moves at {u|0} m/s.",
+       "items": [
+        {
+         "k": "text",
+         "x": 62,
+         "y": 22,
+         "text": "ball",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "ball",
+         "x": 120,
+         "y": 22,
+         "r": 9
+        },
+        {
+         "k": "arrow",
+         "from": [
+          132,
+          22
+         ],
+         "to": [
+          204,
+          22
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 62,
+         "y": 62,
+         "text": "you",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "person",
+         "x": 120,
+         "ground": 82,
+         "h": 36
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=if(u < 0, 107, 133)",
+          62
+         ],
+         "to": [
+          "=if(u < 0, 107, 133) + 18*u",
+          62
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           82
+          ],
+          [
+           290,
+           82
+          ]
+         ],
+         "muted": true
+        }
+       ],
+       "caption": "Seen from the ground: ball 4 m/s, you {u|0} m/s. Left is −."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Ball’s kinetic energy against the observer’s velocity: a U-shaped curve that touches zero at 4 m/s. At {u|0} m/s it is {Ko|0} J.",
+       "xLabel": "Your velocity (m/s)",
+       "yLabel": "Ball’s <i>K</i> (J)",
+       "x": {
+        "min": -2,
+        "max": 8,
+        "ticks": [
+         -2,
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 40,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40
+        ]
+       },
+       "curves": [
+        {
+         "name": "K",
+         "y": "(4 - x)^2"
+        }
+       ],
+       "points": [
+        {
+         "x": "u",
+         "y": "Ko",
+         "text": "now"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "u",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Match the ball at 4 m/s. To you it stands still, so its <i>K</i> is zero.</p>",
+      "<p>Go faster, to 6 m/s. Now the ball drifts backward at −2 m/s, but its <i>K</i> is +4 J.</p>"
+     ],
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "A moving object has kinetic energy <i>K</i> = ½<i>mv</i><sup>2</sup>, in joules. Use kg and m/s.",
+  "It comes from pushing something from rest: <i>F</i> = <i>ma</i> and <i>v</i><sup>2</sup> = 2<i>ad</i> give <i>Fd</i> = ½<i>mv</i><sup>2</sup>.",
+  "Twice the mass, twice the <i>K</i>. Twice the speed, <b>4 times</b> the <i>K</i>.",
+  "For a change in <i>K</i>, find each <i>K</i> first, then subtract.",
+  "<i>K</i> is a scalar: no direction, never negative. Use the whole speed, not one part of it.",
+  "Observers in different frames can measure different speeds, so different <i>K</i>. Both are right."
+ ],
+ "vocab": [
+  {
+   "term": "energy",
+   "def": "What it takes to get things moving, bend them or warm them up. Measured in joules."
+  },
+  {
+   "term": "translational kinetic energy (<i>K</i>)",
+   "def": "The energy an object has because it moves from place to place: ½<i>mv</i><sup>2</sup>."
+  },
+  {
+   "term": "joule (J)",
+   "def": "The unit of energy: 1 J = 1 N·m = 1 kg·m<sup>2</sup>/s<sup>2</sup>."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>How do you find an object’s translational kinetic energy? Which units go in, and which come out?</p>",
+   "a": "<p><i>K</i> = ½<i>mv</i><sup>2</sup>. Mass in kilograms and speed in m/s give joules (J).</p>"
+  },
+  {
+   "q": "<p>Where does <i>K</i> = ½<i>mv</i><sup>2</sup> come from?</p>",
+   "a": "<p>Push something from rest with a net force <i>F</i> over a distance <i>d</i>. That puts in energy <i>Fd</i>. With <i>F</i> = <i>ma</i> and <i>v</i><sup>2</sup> = 2<i>ad</i>, <i>Fd</i> = ½<i>mv</i><sup>2</sup>.</p>"
+  },
+  {
+   "q": "<p>What happens to a car’s kinetic energy if its speed doubles? If its mass doubles instead?</p>",
+   "a": "<p>Twice the speed: 4 times the energy, because the speed is squared. Twice the mass: only 2 times.</p>"
+  },
+  {
+   "q": "<p>What does a graph of kinetic energy against speed look like? Against mass?</p>",
+   "a": "<p>Against speed: a curve from zero that gets steeper. Against mass, at one speed: a straight line through zero.</p>"
+  },
+  {
+   "q": "<p>A car speeds up from 10 m/s to 20 m/s. How do you find the change in its kinetic energy?</p>",
+   "a": "<p>Find ½<i>mv</i><sup>2</sup> at each speed, then subtract. Don’t square the 10 m/s change.</p>"
+  },
+  {
+   "q": "<p>Can kinetic energy be negative? Does it have a direction?</p>",
+   "a": "<p>No and no. It is a scalar, and a squared speed is never negative. At rest it is zero.</p>"
+  },
+  {
+   "q": "<p>You throw a ball at an angle. Is its kinetic energy zero at the top of its path?</p>",
+   "a": "<p>No. It has stopped rising, but it still moves sideways.</p>"
+  },
+  {
+   "q": "<p>You ride a moving bus with a bag on your lap. You say the bag’s kinetic energy is zero. Someone on the sidewalk disagrees. Who is right?</p>",
+   "a": "<p>Both. Speed depends on the reference frame, so kinetic energy does too.</p>"
+  }
+ ]
+}

@@ -1,0 +1,3191 @@
+{
+ "topic": "3.3",
+ "unit": 3,
+ "title": "Potential Energy",
+ "v": 3,
+ "minutes": 20,
+ "intro": "<p>Hold a heavy book high above your foot. It isn’t moving, so it has no kinetic energy. But let go, and a moment later it has plenty.</p><p>Where was that energy? Stored. This lesson shows where and how much, for books, springs and even planets.</p>",
+ "goals": [
+  "Decide whether a system can store potential energy.",
+  "Choose a zero, then find the change when something moves up or down near the ground.",
+  "Find the energy stored in a stretched or squeezed spring.",
+  "Explain why the potential energy of two planets is negative, and what makes it go up.",
+  "Sketch potential energy graphs, and add up the energy of three or more objects."
+ ],
+ "before": [
+  "2.6",
+  "2.8",
+  "3.1",
+  "3.2"
+ ],
+ "sections": [
+  {
+   "title": "Energy stored between objects",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two systems, each shown twice, with a dashed outline around each system. Top: a book and Earth. On the left the book is on the ground; on the right it is held high above the ground. Bottom: two blocks with a spring between them. On the left the spring is relaxed; on the right the blocks are held closer together and the spring is squeezed.",
+       "items": [
+        {
+         "k": "text",
+         "x": 80,
+         "y": 8,
+         "text": "less stored",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 248,
+         "y": 8,
+         "text": "more stored",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 22,
+         "x2": 138,
+         "y": 122
+        },
+        {
+         "k": "text",
+         "x": 80,
+         "y": 142,
+         "text": "Earth",
+         "size": 12
+        },
+        {
+         "k": "ground",
+         "x1": 190,
+         "x2": 306,
+         "y": 122
+        },
+        {
+         "k": "text",
+         "x": 248,
+         "y": 142,
+         "text": "Earth",
+         "size": 12
+        },
+        {
+         "k": "block",
+         "x": 80,
+         "ground": 122,
+         "w": 46,
+         "h": 20,
+         "label": "book"
+        },
+        {
+         "k": "block",
+         "x": 248,
+         "y": 48,
+         "w": 46,
+         "h": 20,
+         "label": "book"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           24
+          ],
+          [
+           152,
+           24
+          ],
+          [
+           152,
+           156
+          ],
+          [
+           8,
+           156
+          ],
+          [
+           8,
+           24
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           176,
+           24
+          ],
+          [
+           320,
+           24
+          ],
+          [
+           320,
+           156
+          ],
+          [
+           176,
+           156
+          ],
+          [
+           176,
+           24
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          54,
+          210
+         ],
+         "to": [
+          106,
+          210
+         ],
+         "coils": 6,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "x": 37,
+         "y": 210,
+         "w": 34,
+         "h": 30
+        },
+        {
+         "k": "block",
+         "x": 123,
+         "y": 210,
+         "w": 34,
+         "h": 30
+        },
+        {
+         "k": "spring",
+         "from": [
+          237,
+          210
+         ],
+         "to": [
+          259,
+          210
+         ],
+         "coils": 6,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "x": 220,
+         "y": 210,
+         "w": 34,
+         "h": 30
+        },
+        {
+         "k": "block",
+         "x": 276,
+         "y": 210,
+         "w": 34,
+         "h": 30
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           184
+          ],
+          [
+           152,
+           184
+          ],
+          [
+           152,
+           236
+          ],
+          [
+           8,
+           236
+          ],
+          [
+           8,
+           184
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           176,
+           184
+          ],
+          [
+           320,
+           184
+          ],
+          [
+           320,
+           236
+          ],
+          [
+           176,
+           236
+          ],
+          [
+           176,
+           184
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        }
+       ],
+       "caption": "Each dashed outline is one system. Top: a book and Earth. Bottom: two blocks with a spring between them, relaxed and then squeezed."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>You lift the book. That takes work, and work moves energy into a system (topic 3.2). But the book ends at rest, so the energy isn’t kinetic.</p><p>It’s <b>stored</b> in how the book and Earth are arranged. That’s <b>potential energy</b>, <i>U</i>. Let go, and gravity turns it into kinetic energy. A squeezed spring stores energy too.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "What it takes to have potential energy",
+     "html": "<ul><li><b>Two or more objects.</b> The book alone can’t store it. The book <em>and</em> Earth share it.</li><li>They pull or push on each other <b>only with conservative forces</b>: forces whose work doesn’t depend on the path (topic 3.2). Gravity and ideal springs count. Friction doesn’t.</li></ul><p><i>U</i> depends only on where the objects are. It’s a <b>scalar</b>: a number with no direction.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Your system is the <b>book alone</b>. You lift it 2 m. What happens to the system’s potential energy?</p>",
+     "choices": [
+      "It goes up, because the book is higher",
+      "It goes up, because you did work",
+      "It goes down, because gravity did negative work",
+      "Nothing: one object alone has none"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Potential energy takes two objects. Here, Earth is outside the system.</b></p><ul><li>Being higher counts only for the book–Earth system.</li><li>You and gravity both did work, but one object can’t store it.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Near the ground: weight times height",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A book is lifted straight up from the ground to a dashed line at height delta y. Halfway up, two equally long arrows act on the book: your push up and its weight m g down.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 40,
+         "x2": 250,
+         "y": 200
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           70
+          ],
+          [
+           238,
+           70
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "rect",
+         "x": 96,
+         "y": 180,
+         "w": 48,
+         "h": 20,
+         "fill": "none"
+        },
+        {
+         "k": "rect",
+         "x": 96,
+         "y": 50,
+         "w": 48,
+         "h": 20,
+         "fill": "none"
+        },
+        {
+         "k": "block",
+         "id": "b",
+         "x": 120,
+         "y": 125.0,
+         "w": 48,
+         "h": 20,
+         "label": "book"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          120,
+          115.0
+         ],
+         "to": [
+          120,
+          81.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          120,
+          135.0
+         ],
+         "to": [
+          120,
+          169.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 112,
+         "y": 97.0,
+         "text": "your push",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 153.0,
+         "text": "<i>mg</i>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "measure",
+         "from": [
+          212,
+          200
+         ],
+         "to": [
+          212,
+          70
+         ]
+        },
+        {
+         "k": "text",
+         "x": 222,
+         "y": 135.0,
+         "text": "Δ<i>y</i>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 190,
+         "text": "start",
+         "size": 12,
+         "anchor": "end",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 60,
+         "text": "end",
+         "size": 12,
+         "anchor": "end",
+         "muted": true
+        }
+       ],
+       "caption": "You lift the book a height Δ<i>y</i> at a steady speed. The arrows are the two forces on it."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>How much energy does lifting store? As much as the work you do.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i> comes from",
+     "start": "<p>Lift a book of mass <i>m</i> at a steady speed. The system is the book and Earth.</p>",
+     "steps": [
+      {
+       "text": "<p>At a steady speed, the forces balance (topic 2.4).</p>",
+       "eq": "your push = <i>mg</i>"
+      },
+      {
+       "text": "<p>You push the way the book moves, so your work is force times distance (topic 3.2).</p>",
+       "eq": "<i>W</i><sub>you</sub> = <i>mg</i>Δ<i>y</i>"
+      },
+      {
+       "text": "<p>The book didn’t speed up, so none of that became kinetic energy. It’s all stored.</p>",
+       "eq": "Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i>"
+      }
+     ],
+     "result": "Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "Δ<i>U</i><sub>g</sub>",
+       "means": "change in gravitational potential energy",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of the object",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "gravitational field strength: 10 N/kg on Earth (or 10 m/s<sup>2</sup>)",
+       "unit": "N/kg"
+      },
+      {
+       "sym": "Δ<i>y</i>",
+       "means": "change in height: + going up, − going down",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Near a planet’s surface, where <i>g</i> hardly changes.</p>",
+     "sense": "<p>Twice the mass, or twice the height, stores twice as much.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "Δ<i>U</i> = −<i>W</i>",
+       "sheet": false,
+       "say": "<p>You lifted against gravity, so gravity did −<i>mg</i>Δ<i>y</i> of work. <i>U</i><sub>g</sub> grew by +<i>mg</i>Δ<i>y</i>.</p><p>Δ<i>U</i> is always the opposite of <i>W</i>, the work done <b>by the conservative force</b>. When the book falls, gravity does + work, so <i>U</i><sub>g</sub> drops.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i>",
+     "intro": "<p>Find Δ<i>U</i><sub>g</sub> for the object–Earth system.</p>",
+     "items": [
+      {
+       "title": "Down the stairs",
+       "situation": "<p>A 50 kg student walks down to a floor 3 m lower.</p>",
+       "setup": [
+        "Δ<i>U</i><sub>g</sub> = (50 kg)(10 N/kg)(−3 m) = −1,500 J"
+       ],
+       "note": "<p>Down makes Δ<i>y</i> negative, so <i>U</i><sub>g</sub> drops.</p>"
+      },
+      {
+       "title": "Up a ramp",
+       "situation": "<p>You push a 20 kg box 4 m up a 30° ramp. (sin 30° = 0.5)</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A 20 kg box is pushed up a ramp that rises to the right at 30 degrees. The slope is 4 m long. Its height at the top is marked delta y.",
+         "items": [
+          {
+           "k": "incline",
+           "id": "r",
+           "x": 10,
+           "y": 132,
+           "w": 200,
+           "angle": 30,
+           "label": "30°"
+          },
+          {
+           "k": "block",
+           "on": "r",
+           "at": 0.42,
+           "w": 46,
+           "h": 28,
+           "label": "20 kg"
+          },
+          {
+           "k": "measure",
+           "from": [
+            -11.999999999999996,
+            93.8948822334847
+           ],
+           "to": [
+            188.0,
+            -21.575171604440442
+           ],
+           "label": "4 m"
+          },
+          {
+           "k": "measure",
+           "from": [
+            228,
+            132
+           ],
+           "to": [
+            228,
+            16.52994616207485
+           ]
+          },
+          {
+           "k": "text",
+           "x": 238,
+           "y": 74.3,
+           "text": "Δ<i>y</i>",
+           "size": 12,
+           "anchor": "start"
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "Δ<i>y</i> = (4 m) sin 30° = 2 m",
+        "Δ<i>U</i><sub>g</sub> = (20 kg)(10 N/kg)(2 m) = 400 J"
+       ],
+       "note": "<p>The height is across from the angle, so it takes the sine. Only the 2 m <em>up</em> counts, not the 4 m path.</p>"
+      },
+      {
+       "title": "Work backward",
+       "situation": "<p>Lifting a 5 kg bag stored 200 J. How high did it go?</p>",
+       "setup": [
+        "<i>mg</i> = (5 kg)(10 N/kg) = 50 N",
+        "Δ<i>y</i> = Δ<i>U</i><sub>g</sub>/(<i>mg</i>) = (200 J)/(50 N) = 4 m"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "A swing: find the height from the angle",
+     "problem": "<p>A 30 kg child sits on a swing with ropes 2.0 m long. You pull the swing back until the ropes make a 60° angle with straight down. By how much does the potential energy of the child–Earth system rise? (cos 60° = 0.50)</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A swing hangs from a bar on ropes 2.0 m long. It is shown hanging straight down and pulled out to 60 degrees. A right triangle shows that the seat is 2.0 m times cosine 60 degrees below the bar when pulled out. The rise h is the height between the two seat positions.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 20,
+         "x2": 150,
+         "y": 14
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           70,
+           14
+          ],
+          [
+           70,
+           134
+          ]
+         ]
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           70,
+           14
+          ],
+          [
+           173.92304845413264,
+           74.00000000000001
+          ]
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           70,
+           134
+          ]
+         ],
+         "labels": [
+          ""
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           173.92304845413264,
+           74.00000000000001
+          ]
+         ],
+         "labels": [
+          ""
+         ]
+        },
+        {
+         "k": "angle",
+         "x": 70,
+         "y": 14,
+         "r": 26,
+         "from": 270,
+         "to": 330,
+         "label": "60°"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           70,
+           74.00000000000001
+          ],
+          [
+           207.92304845413264,
+           74.00000000000001
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           70,
+           134
+          ],
+          [
+           207.92304845413264,
+           134
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          199.92304845413264,
+          74.00000000000001
+         ],
+         "to": [
+          199.92304845413264,
+          134
+         ]
+        },
+        {
+         "k": "text",
+         "x": 209.9,
+         "y": 104.0,
+         "text": "<i>h</i>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 134.0,
+         "y": 32.0,
+         "text": "2.0 m",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "measure",
+         "from": [
+          52,
+          14
+         ],
+         "to": [
+          52,
+          74.00000000000001
+         ]
+        },
+        {
+         "k": "text",
+         "x": 44,
+         "y": 44.0,
+         "text": "2.0 m cos 60°",
+         "size": 12,
+         "anchor": "end"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>You need the rise, <i>h</i>. Hanging straight down, the seat is 2.0 m below the bar.</p>",
+      "<p>Pulled back, it’s below the bar by the side <em>next to</em> the angle, so use the cosine: (2.0 m)(0.50) = 1.0 m.</p>",
+      "<p>So the rise is <i>h</i> = 2.0 m − 1.0 m = 1.0 m.</p>",
+      "<p>Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i> = (30 kg)(10 N/kg)(1.0 m) = 300 J.</p>"
+     ],
+     "answer": "<p>300 J. In letters, the rise is <i>L</i> − <i>L</i> cos <i>θ</i>, where <i>L</i> is the rope’s length.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "You pick where zero is",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A 2 kg ball falls from a shelf, 2 m above the floor, to a table, 1 m above the floor. Two energy scales stand beside it. On the left scale, zero is at the floor: 40 J at the shelf, 20 J at the table, 0 at the floor. On the right scale, zero is at the table: 20 J at the shelf, 0 at the table, −20 J at the floor.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           66,
+           50
+          ],
+          [
+           284,
+           50
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           66,
+           138
+          ],
+          [
+           284,
+           138
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 86,
+         "x2": 264,
+         "y": 226
+        },
+        {
+         "k": "rect",
+         "x": 122,
+         "y": 50,
+         "w": 44,
+         "h": 5
+        },
+        {
+         "k": "rect",
+         "x": 122,
+         "y": 55,
+         "w": 5,
+         "h": 14
+        },
+        {
+         "k": "table",
+         "x": 176,
+         "y": 138,
+         "w": 70,
+         "h": 88
+        },
+        {
+         "k": "ball",
+         "x": 152,
+         "y": 39,
+         "r": 10,
+         "label": ""
+        },
+        {
+         "k": "ball",
+         "x": 208,
+         "y": 127,
+         "r": 10,
+         "label": ""
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           166,
+           40
+          ],
+          [
+           188,
+           46
+          ],
+          [
+           203,
+           72
+          ],
+          [
+           207,
+           110
+          ]
+         ],
+         "smooth": true,
+         "dash": true,
+         "muted": true,
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 144,
+         "y": 78,
+         "text": "shelf",
+         "size": 12,
+         "muted": true,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 211,
+         "y": 160,
+         "text": "table",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           66,
+           36
+          ],
+          [
+           66,
+           234
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           284,
+           36
+          ],
+          [
+           284,
+           234
+          ]
+         ]
+        },
+        {
+         "k": "measure",
+         "from": [
+          104,
+          138
+         ],
+         "to": [
+          104,
+          50
+         ]
+        },
+        {
+         "k": "text",
+         "x": 96,
+         "y": 94.0,
+         "text": "1 m",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "measure",
+         "from": [
+          104,
+          226
+         ],
+         "to": [
+          104,
+          138
+         ]
+        },
+        {
+         "k": "text",
+         "x": 96,
+         "y": 182.0,
+         "text": "1 m",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           62,
+           50
+          ],
+          [
+           70,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           280,
+           50
+          ],
+          [
+           288,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 57,
+         "y": 50,
+         "text": "40 J",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 293,
+         "y": 50,
+         "text": "20 J",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           62,
+           138
+          ],
+          [
+           70,
+           138
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           280,
+           138
+          ],
+          [
+           288,
+           138
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 57,
+         "y": 138,
+         "text": "20 J",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 293,
+         "y": 138,
+         "text": "<b>0</b>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           62,
+           226
+          ],
+          [
+           70,
+           226
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           280,
+           226
+          ],
+          [
+           288,
+           226
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 57,
+         "y": 226,
+         "text": "<b>0</b>",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 293,
+         "y": 226,
+         "text": "−20 J",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 18,
+         "text": "zero: the floor",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 288,
+         "y": 18,
+         "text": "zero: the table",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ],
+       "caption": "One 2 kg ball falls from the shelf to the table. Each scale shows the potential energy of the ball–Earth system."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><i>mg</i>Δ<i>y</i> only gives a <em>change</em>. To give each spot its own <i>U</i><sub>g</sub>, pick a height and call it zero. Then <i>U</i><sub>g</sub> = <i>mg</i><i>y</i>, with <i>y</i> measured from your zero.</p><p>The scales disagree at every spot, but both say the fall took away 20 J. Only changes matter, so pick an easy zero, such as the lowest point.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “energy can’t be negative”",
+     "html": "<p>Potential energy can. −20 J means the ball is below your zero. (Kinetic energy can’t.)</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Ana calls the floor zero. Ben calls the table zero. Now the ball falls from the shelf to the floor. What do they agree on?</p>",
+     "choices": [
+      "<i>U</i><sub>g</sub> at the start",
+      "The change in <i>U</i><sub>g</sub>: −40 J",
+      "<i>U</i><sub>g</sub> at the end",
+      "Nothing: their zeros are different"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Ana: 0 − 40 J = −40 J. Ben: −20 J − 20 J = −40 J.</b></p><ul><li>At the start: 40 J for Ana, 20 J for Ben.</li><li>At the end: 0 for Ana, −20 J for Ben.</li><li>Different zeros still give the same change.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "title": "Move the zero and watch what stays the same",
+     "intro": "<p>A 2 kg ball falls from a 3 m shelf to the floor. Slide the height that you call zero.</p>",
+     "params": [
+      {
+       "id": "z",
+       "label": "Height of your zero",
+       "min": 0,
+       "max": 3,
+       "step": 0.5,
+       "value": 0,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "Ua",
+       "label": "On the shelf",
+       "sym": "<i>U</i><sub>g</sub>",
+       "expr": "20*(3-z)",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "Ub",
+       "label": "On the floor",
+       "sym": "<i>U</i><sub>g</sub>",
+       "expr": "20*(0-z)",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "dU",
+       "label": "Change",
+       "sym": "Δ<i>U</i><sub>g</sub>",
+       "expr": "Ub-Ua",
+       "unit": "J",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Potential energy against height above the floor: a straight line. With zero at {z|1} m, it runs from {Ub|0} J at the floor to {Ua|0} J at 3 m.",
+       "xLabel": "Height above the floor (m)",
+       "yLabel": "Potential energy (J)",
+       "x": {
+        "min": 0,
+        "max": 3,
+        "ticks": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "y": {
+        "min": -60,
+        "max": 60,
+        "ticks": [
+         -60,
+         -40,
+         -20,
+         0,
+         20,
+         40,
+         60
+        ]
+       },
+       "curves": [
+        {
+         "name": "energy",
+         "y": "20*(x-z)"
+        }
+       ],
+       "points": [
+        {
+         "x": "3",
+         "y": "Ua",
+         "text": "shelf"
+        },
+        {
+         "x": "0",
+         "y": "Ub",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "z",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. Both energies drop by the same amount, so the change stays −60 J.</p>",
+      "<p>The line slides down, but it never gets steeper. Its slope is the weight, 20 N.</p>"
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Springs: half <i>k</i> times stretch squared",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A block on a level floor is attached to a spring on a wall at its left. Three rows. Top: the spring is relaxed. Middle: the block has been pulled 0.05 m to the right with a pull of 10 N. Bottom: it has been pulled 0.10 m to the right with a pull of 20 N, and the arrow is twice as long.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 12,
+         "y2": 56,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 310,
+         "y": 56
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          38
+         ],
+         "to": [
+          124,
+          38
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 146,
+         "ground": 56,
+         "w": 44,
+         "h": 36
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 86,
+         "y2": 130,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 310,
+         "y": 130
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          112
+         ],
+         "to": [
+          154.0,
+          112
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 176.0,
+         "ground": 130,
+         "w": 44,
+         "h": 36
+        },
+        {
+         "k": "arrow",
+         "from": [
+          198.0,
+          112
+         ],
+         "to": [
+          228.0,
+          112
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 236.0,
+         "y": 112,
+         "text": "10 N",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "measure",
+         "from": [
+          124,
+          150
+         ],
+         "to": [
+          154.0,
+          150
+         ]
+        },
+        {
+         "k": "text",
+         "x": 162.0,
+         "y": 151,
+         "text": "0.05 m",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 160,
+         "y2": 204,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 310,
+         "y": 204
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          186
+         ],
+         "to": [
+          184.0,
+          186
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 206.0,
+         "ground": 204,
+         "w": 44,
+         "h": 36
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228.0,
+          186
+         ],
+         "to": [
+          288.0,
+          186
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 296.0,
+         "y": 186,
+         "text": "20 N",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "measure",
+         "from": [
+          124,
+          224
+         ],
+         "to": [
+          184.0,
+          224
+         ]
+        },
+        {
+         "k": "text",
+         "x": 192.0,
+         "y": 225,
+         "text": "0.10 m",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           124,
+           2
+          ],
+          [
+           124,
+           232
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 132,
+         "y": 8,
+         "text": "relaxed",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        }
+       ],
+       "caption": "You pull a block slowly, with no friction. The arrows are your pull. This spring has <i>k</i> = 200 N/m."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The farther you stretch a spring, the harder you must pull. So you can’t just multiply one force by the distance. Use a graph instead.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup> comes from",
+     "start": "<p>Pull slowly from the relaxed length, so your pull just matches the spring’s.</p>",
+     "steps": [
+      {
+       "text": "<p>Your pull grows in a straight line, from 0 to <i>k</i>Δ<i>x</i> (topic 2.8).</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Your pull against the stretch: a straight line that starts at zero and rises to k delta x at a stretch of delta x. The triangle under the line is shaded. Its base is delta x and its height is k delta x.",
+         "items": [
+          {
+           "k": "poly",
+           "pts": [
+            [
+             60,
+             150
+            ],
+            [
+             230,
+             150
+            ],
+            [
+             230,
+             40
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             60,
+             150
+            ],
+            [
+             60,
+             14
+            ]
+           ],
+           "arrow": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             60,
+             150
+            ],
+            [
+             280,
+             150
+            ]
+           ],
+           "arrow": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             60,
+             150
+            ],
+            [
+             230,
+             40
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 60,
+           "y": 4,
+           "text": "your pull",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 286,
+           "y": 150,
+           "text": "stretch",
+           "size": 12,
+           "anchor": "start"
+          },
+          {
+           "k": "measure",
+           "from": [
+            60,
+            166
+           ],
+           "to": [
+            230,
+            166
+           ]
+          },
+          {
+           "k": "text",
+           "x": 145,
+           "y": 180,
+           "text": "Δ<i>x</i>",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            246,
+            150
+           ],
+           "to": [
+            246,
+            40
+           ]
+          },
+          {
+           "k": "text",
+           "x": 256,
+           "y": 95,
+           "text": "<i>k</i>Δ<i>x</i>",
+           "size": 12,
+           "anchor": "start"
+          },
+          {
+           "k": "text",
+           "x": 176,
+           "y": 122,
+           "text": "work",
+           "size": 12
+          }
+         ],
+         "caption": "The shaded triangle is your work."
+        }
+       ]
+      },
+      {
+       "text": "<p>Work is the area under this graph (topic 3.2): a triangle, ½ × base × height.</p>",
+       "eq": "<i>W</i> = ½(Δ<i>x</i>)(<i>k</i>Δ<i>x</i>)"
+      },
+      {
+       "text": "<p>The block ends at rest, so the block–spring system stores it all.</p>",
+       "eq": "<i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>"
+      }
+     ],
+     "result": "<i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>U</i><sub>s</sub>",
+       "means": "elastic potential energy (stored by stretching or squeezing)",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>k</i>",
+       "means": "spring constant (stiffness)",
+       "unit": "N/m"
+      },
+      {
+       "sym": "Δ<i>x</i>",
+       "means": "stretch or squeeze from the relaxed (equilibrium) length",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>An ideal spring, with zero at its relaxed length.</p>",
+     "sense": "<p>The spring above, pulled 0.10 m: ½(200 N/m)(0.10 m)<sup>2</sup> = 1 J.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Squeeze it, relax it, stretch it",
+     "params": [
+      {
+       "id": "d",
+       "label": "Squeeze (−) or stretch (+)",
+       "sym": "Δ<i>x</i>",
+       "min": -10,
+       "max": 10,
+       "step": 2,
+       "value": -10,
+       "unit": "cm"
+      },
+      {
+       "id": "k",
+       "label": "Spring constant",
+       "sym": "<i>k</i>",
+       "min": 100,
+       "max": 400,
+       "step": 100,
+       "value": 200,
+       "unit": "N/m"
+      }
+     ],
+     "values": [
+      {
+       "id": "Es",
+       "label": "Energy stored",
+       "sym": "<i>U</i><sub>s</sub>",
+       "expr": "0.5*k*(d/100)^2",
+       "unit": "J",
+       "digits": 2
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Energy stored against stretch: a U-shaped curve that touches zero at the relaxed length. At {d|0} cm the spring stores {Es|2} J.",
+       "xLabel": "Stretch Δ<i>x</i> (cm)",
+       "yLabel": "Energy stored (J)",
+       "x": {
+        "min": -10,
+        "max": 10,
+        "ticks": [
+         -10,
+         -5,
+         0,
+         5,
+         10
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 2,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2
+        ]
+       },
+       "curves": [
+        {
+         "name": "energy",
+         "y": "0.5*k*(x/100)^2"
+        }
+       ],
+       "points": [
+        {
+         "x": "d",
+         "y": "Es",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A block attached to a spring on a wall at its left. The end of the spring is {d|0} cm from its relaxed spot, which is marked by a dashed line.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 10,
+         "y2": 70,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 290,
+         "y": 70
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           130,
+           0
+          ],
+          [
+           130,
+           86
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          50
+         ],
+         "to": [
+          "=130+6*d",
+          50
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "x": "=153+6*d",
+         "ground": 70,
+         "w": 46,
+         "h": 40
+        }
+       ],
+       "caption": "The dashed line marks the relaxed spot."
+      }
+     ],
+     "play": {
+      "param": "d",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. The energy falls to 0 at the relaxed spot, then grows. Equal squeezes and stretches store the same amount.</p>",
+      "<p>Set Δ<i>x</i> to 4 cm, then 8 cm. Twice the stretch, <b>four</b> times the energy: 0.16 J, then 0.64 J.</p>",
+      "<p>Raise <i>k</i> to 400 N/m. Twice as stiff, twice the energy: 1.28 J.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A toy’s spring stores 2 J when you squeeze it 3 cm. How much does it store at 9 cm?</p>",
+     "choices": [
+      "18 J",
+      "6 J",
+      "162 J",
+      "2 J"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Three times the squeeze stores 3<sup>2</sup> = 9 times the energy: 9 × 2 J = 18 J.</b></p><ul><li>6 J forgets the square.</li><li>162 J multiplies by 9<sup>2</sup>, not 3<sup>2</sup>.</li><li>2 J: <i>k</i> is the same, but Δ<i>x</i> isn’t.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "The second 10 cm costs more",
+     "problem": "<p>A relaxed spring has <i>k</i> = 200 N/m. You slowly stretch it 0.10 m, then 0.10 m more. How much work does each part take?</p>",
+     "steps": [
+      "<p>Stored at 0.10 m: ½(200 N/m)(0.10 m)<sup>2</sup> = 1 J.</p>",
+      "<p>Stored at 0.20 m, measured from relaxed: ½(200 N/m)(0.20 m)<sup>2</sup> = 4 J.</p>",
+      "<p>The second part is the <em>change</em>: 4 J − 1 J = 3 J.</p>"
+     ],
+     "answer": "<p>1 J, then 3 J. The spring pulls harder in the second part.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Far from a planet: why the energy is negative",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Top: a planet with a rock shown at four distances from the planet’s center: R (on the surface), 2R, 3R and 4R. Below, lined up with the rocks, a graph of the potential energy: −12 MJ at R, −6 MJ at 2R, −4 MJ at 3R and −3 MJ at 4R. The curve rises steeply at first, then flattens out below the zero line.",
+       "items": [
+        {
+         "k": "ball",
+         "x": 36,
+         "y": 66,
+         "r": 55.5
+        },
+        {
+         "k": "text",
+         "x": 36,
+         "y": 66,
+         "text": "planet",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           96,
+           72
+          ],
+          [
+           96,
+           298.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           156,
+           74
+          ],
+          [
+           156,
+           238.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           74
+          ],
+          [
+           216,
+           218.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           276,
+           74
+          ],
+          [
+           276,
+           208.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           96,
+           66
+          ],
+          [
+           156,
+           66
+          ],
+          [
+           216,
+           66
+          ],
+          [
+           276,
+           66
+          ]
+         ],
+         "labels": [
+          "",
+          "",
+          "",
+          ""
+         ],
+         "r": 4
+        },
+        {
+         "k": "text",
+         "x": 102,
+         "y": 50,
+         "text": "<i>R</i>",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 156,
+         "y": 50,
+         "text": "2<i>R</i>",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 216,
+         "y": 50,
+         "text": "3<i>R</i>",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 276,
+         "y": 50,
+         "text": "4<i>R</i>",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           36,
+           178
+          ],
+          [
+           339.0,
+           178
+          ]
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           36,
+           162
+          ],
+          [
+           36,
+           308
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 345.0,
+         "y": 178,
+         "text": "<i>r</i>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 28,
+         "y": 178,
+         "text": "0",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 28,
+         "y": 238,
+         "text": "−6",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 28,
+         "y": 298,
+         "text": "−12",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           33,
+           238
+          ],
+          [
+           39,
+           238
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           33,
+           298
+          ],
+          [
+           39,
+           298
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 28,
+         "y": 156,
+         "text": "<i>U</i><sub>G</sub> (MJ)",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           96.0,
+           298.0
+          ],
+          [
+           102.0,
+           287.1
+          ],
+          [
+           108.0,
+           278.0
+          ],
+          [
+           114.0,
+           270.3
+          ],
+          [
+           120.0,
+           263.7
+          ],
+          [
+           126.0,
+           258.0
+          ],
+          [
+           132.0,
+           253.0
+          ],
+          [
+           138.0,
+           248.6
+          ],
+          [
+           144.0,
+           244.7
+          ],
+          [
+           150.0,
+           241.2
+          ],
+          [
+           156.0,
+           238.0
+          ],
+          [
+           162.0,
+           235.1
+          ],
+          [
+           168.0,
+           232.5
+          ],
+          [
+           174.0,
+           230.2
+          ],
+          [
+           180.0,
+           228.0
+          ],
+          [
+           186.0,
+           226.0
+          ],
+          [
+           192.0,
+           224.2
+          ],
+          [
+           198.0,
+           222.4
+          ],
+          [
+           204.0,
+           220.9
+          ],
+          [
+           210.0,
+           219.4
+          ],
+          [
+           216.0,
+           218.0
+          ],
+          [
+           222.0,
+           216.7
+          ],
+          [
+           228.0,
+           215.5
+          ],
+          [
+           234.0,
+           214.4
+          ],
+          [
+           240.0,
+           213.3
+          ],
+          [
+           246.0,
+           212.3
+          ],
+          [
+           252.0,
+           211.3
+          ],
+          [
+           258.0,
+           210.4
+          ],
+          [
+           264.0,
+           209.6
+          ],
+          [
+           270.0,
+           208.8
+          ],
+          [
+           276.0,
+           208.0
+          ],
+          [
+           282.0,
+           207.3
+          ],
+          [
+           288.0,
+           206.6
+          ],
+          [
+           294.0,
+           205.9
+          ],
+          [
+           300.0,
+           205.3
+          ],
+          [
+           306.0,
+           204.7
+          ],
+          [
+           312.0,
+           204.1
+          ],
+          [
+           318.0,
+           203.5
+          ],
+          [
+           324.0,
+           203.0
+          ],
+          [
+           330.0,
+           202.5
+          ]
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           96,
+           298.0
+          ],
+          [
+           156,
+           238.0
+          ],
+          [
+           216,
+           218.0
+          ],
+          [
+           276,
+           208.0
+          ]
+         ],
+         "labels": [
+          "",
+          "",
+          "",
+          ""
+         ],
+         "r": 3.5
+        },
+        {
+         "k": "text",
+         "x": 105,
+         "y": 311.0,
+         "text": "−12 MJ",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 165,
+         "y": 251.0,
+         "text": "−6 MJ",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 225,
+         "y": 231.0,
+         "text": "−4 MJ",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 285,
+         "y": 221.0,
+         "text": "−3 MJ",
+         "size": 12,
+         "anchor": "start"
+        }
+       ],
+       "caption": "A rock at four distances from a planet’s center. <i>R</i> is the planet’s radius. The graph shows <i>U</i><sub>G</sub>, the potential energy of the rock–planet system, at each one. (1 MJ is a million joules.)"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Far from a planet, <i>g</i> fades (topic 2.6), so <i>mg</i>Δ<i>y</i> stops working. And space has no floor. So we set zero <b>infinitely far away</b>, where the pull has faded to nothing.</p><p>Picture a deep hole: a planet’s surface is the bottom, and far away is the top. Call the top zero, and every spot inside is negative.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>U</i><sub>G</sub> = −<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i> comes from",
+     "start": "<p>Two masses, <i>m</i><sub>1</sub> and <i>m</i><sub>2</sub>, start infinitely far apart, where <i>U</i><sub>G</sub> = 0. One moves in until their centers are <i>r</i> apart.</p>",
+     "steps": [
+      {
+       "text": "<p>Gravity pulls the way the mass moves: inward. So it does positive work.</p>",
+       "eq": "<i>W</i><sub>gravity</sub> is +"
+      },
+      {
+       "text": "<p>Use Δ<i>U</i> = −<i>W</i>. The energy started at 0, so now it’s below 0.</p>",
+       "eq": "<i>U</i><sub>G</sub> = 0 − <i>W</i><sub>gravity</sub>"
+      },
+      {
+       "text": "<p>The pull grows on the way in, so you can’t use just one force. But the total is simple: the pull at <i>r</i>, times <i>r</i>. (Go deeper shows why.)</p>",
+       "eq": "<i>W</i><sub>gravity</sub> = (<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup>) × <i>r</i> = <i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i>"
+      },
+      {
+       "text": "<p>Put it in, with its minus sign.</p>",
+       "eq": "<i>U</i><sub>G</sub> = −<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i>"
+      }
+     ],
+     "result": "<i>U</i><sub>G</sub> = −<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>U</i><sub>G</sub>",
+       "means": "gravitational potential energy of the two masses",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>G</i>",
+       "means": "gravitational constant, 6.67 × 10<sup>−11</sup>",
+       "unit": "N·m<sup>2</sup>/kg<sup>2</sup>"
+      },
+      {
+       "sym": "<i>m</i><sub>1</sub>, <i>m</i><sub>2</sub>",
+       "means": "the two masses",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance between their centers",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Two round objects, such as planets, moons or stars, with zero infinitely far apart.</p>",
+     "sense": "<p>As <i>r</i> grows, <i>U</i><sub>G</sub> climbs toward 0.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “−12 is more than −6”",
+     "html": "<p>It’s less, just as −12° is colder than −6°. Moving apart <em>raises</em> <i>U</i><sub>G</sub>, toward 0.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Carry a rock away from a planet",
+     "intro": "<p>The rock starts on the surface, at <i>R</i>. The dashed line is what <i>mg</i>Δ<i>y</i> would say.</p>",
+     "params": [
+      {
+       "id": "q",
+       "label": "Distance from the planet’s center",
+       "sym": "<i>r</i>",
+       "min": 1,
+       "max": 6,
+       "step": 0.1,
+       "value": 1,
+       "unit": "R"
+      }
+     ],
+     "values": [
+      {
+       "id": "Uq",
+       "label": "Potential energy",
+       "sym": "<i>U</i><sub>G</sub>",
+       "expr": "0-12/q",
+       "unit": "MJ",
+       "digits": 1
+      },
+      {
+       "id": "up",
+       "label": "Real rise from the surface",
+       "sym": "Δ<i>U</i><sub>G</sub>",
+       "expr": "12-round(120/q)/10",
+       "unit": "MJ",
+       "digits": 1
+      },
+      {
+       "id": "fl",
+       "label": "Rise if <i>g</i> never faded",
+       "sym": "<i>mg</i>Δ<i>y</i>",
+       "expr": "12*(q-1)",
+       "unit": "MJ",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Potential energy against distance from the planet’s center, from 1 to 6 radii. The curve rises from −12 MJ, steeply at first, then flattens out just below zero. A dashed straight line for m g delta y touches the curve at the surface and reaches zero at 2 radii. At {q|1} radii the energy is {Uq|1} MJ.",
+       "xLabel": "Distance from the planet’s center (in <i>R</i>)",
+       "yLabel": "Potential energy (MJ)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": -12,
+        "max": 0,
+        "ticks": [
+         -12,
+         -9,
+         -6,
+         -3,
+         0
+        ]
+       },
+       "curves": [
+        {
+         "name": "<i>U</i><sub>G</sub>",
+         "var": "s",
+         "y": "0-12/s",
+         "from": "1",
+         "to": "6"
+        },
+        {
+         "name": "<i>mg</i>Δ<i>y</i>",
+         "var": "s",
+         "y": "-12+12*(s-1)",
+         "from": "1",
+         "to": "2",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "q",
+         "y": "Uq",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A planet at the left and a rock {q|1} planet radii from its center.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           94,
+           50
+          ],
+          [
+           334,
+           50
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 50,
+         "y": 50,
+         "r": 44
+        },
+        {
+         "k": "text",
+         "x": 46,
+         "y": 34,
+         "text": "planet",
+         "size": 12
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=50+44*q+4",
+           50
+          ]
+         ],
+         "labels": [
+          ""
+         ],
+         "r": 4
+        },
+        {
+         "k": "text",
+         "x": "=54+44*q",
+         "y": 34,
+         "text": "rock",
+         "size": 12,
+         "muted": true,
+         "anchor": "start"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           50,
+           50
+          ],
+          [
+           50,
+           116
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=54+44*q",
+           58
+          ],
+          [
+           "=54+44*q",
+           116
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          50,
+          110
+         ],
+         "to": [
+          "=54+44*q",
+          110
+         ]
+        },
+        {
+         "k": "text",
+         "x": "=50+22*q",
+         "y": 124,
+         "text": "{q|1} <i>R</i>",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "q",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>Go to 2<i>R</i>, then 4<i>R</i>. Twice as far, half as far below zero: −12, −6, −3 MJ. It never quite reaches 0.</p>",
+      "<p>Go back to 1.1<i>R</i>. The real rise is 1.1 MJ, and <i>mg</i>Δ<i>y</i> says 1.2: close. Now try 2<i>R</i>. The rise is 6, but <i>mg</i>Δ<i>y</i> says 12, because <i>g</i> has faded.</p>"
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "A probe leaves a planet",
+     "problem": "<p>A probe is <i>r</i> from a planet’s center, and <i>U</i><sub>G</sub> = −600 MJ. It moves out to 3<i>r</i>.</p><p>(a) What is <i>U</i><sub>G</sub> now?<br>(b) What is Δ<i>U</i><sub>G</sub>?<br>(c) How much work did gravity do?</p>",
+     "steps": [
+      "<p><i>r</i> is on the bottom, so 3 times the distance divides <i>U</i><sub>G</sub> by 3: (−600 MJ)/3 = −200 MJ.</p>",
+      "<p>Δ<i>U</i><sub>G</sub> = end − start = −200 MJ − (−600 MJ) = +400 MJ.</p>",
+      "<p><i>W</i> = −Δ<i>U</i> = −400 MJ. Negative makes sense: gravity pulled in while the probe moved out.</p>"
+     ],
+     "answer": "<p>(a) −200 MJ. (b) +400 MJ. (c) −400 MJ.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>The distance between two stars’ centers doubles. What happens to <i>U</i><sub>G</sub>?</p>",
+     "choices": [
+      "It goes down to half",
+      "It goes up: it’s half as negative",
+      "It goes up: it’s a quarter as negative",
+      "It stays the same"
+     ],
+     "answer": 1,
+     "explain": "<p><b><i>r</i> is on the bottom, so −12 J would become −6 J. That’s higher.</b></p><ul><li>Half of a <em>negative</em> number is higher, not lower.</li><li>A quarter is for the force: it has <i>r</i><sup>2</sup>.</li><li>Gravity did work, so <i>U</i><sub>G</sub> had to change.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "The work gravity does on the way in, with algebra only",
+     "beyond": true,
+     "start": "<p>The exam won’t ask for this, but it fills the gap in the derivation above. Move one mass inward in tiny steps. In one step, the distance shrinks from <i>r</i><sub>a</sub> to <i>r</i><sub>b</sub>.</p>",
+     "steps": [
+      {
+       "text": "<p>In a tiny step the pull hardly changes. So any value between its size at <i>r</i><sub>a</sub> and at <i>r</i><sub>b</sub> will do. This one keeps the algebra easy.</p>",
+       "eq": "pull = <i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/(<i>r</i><sub>a</sub><i>r</i><sub>b</sub>)"
+      },
+      {
+       "text": "<p>Work is pull times distance. Split the fraction in two and cancel.</p>",
+       "eq": "<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>(<i>r</i><sub>a</sub> − <i>r</i><sub>b</sub>)/(<i>r</i><sub>a</sub><i>r</i><sub>b</sub>) = <i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>(1/<i>r</i><sub>b</sub> − 1/<i>r</i><sub>a</sub>)"
+      },
+      {
+       "text": "<p>Add the next step, from <i>r</i><sub>b</sub> to <i>r</i><sub>c</sub>. The 1/<i>r</i><sub>b</sub> parts cancel. This happens at every step, so only the two ends are left.</p>",
+       "eq": "(1/<i>r</i><sub>b</sub> − 1/<i>r</i><sub>a</sub>) + (1/<i>r</i><sub>c</sub> − 1/<i>r</i><sub>b</sub>) = 1/<i>r</i><sub>c</sub> − 1/<i>r</i><sub>a</sub>"
+      },
+      {
+       "text": "<p>Start infinitely far away, where 1/<i>r</i> is 0, and stop at <i>r</i>.</p>",
+       "eq": "<i>W</i> = <i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>(1/<i>r</i> − 0)"
+      }
+     ],
+     "result": "<i>W</i> = <i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>W</i>",
+       "means": "work gravity does, from infinitely far away to <i>r</i>",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance between the centers at the end",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Two round objects that start infinitely far apart.</p>",
+     "sense": "<p><i>U</i><sub>G</sub> is this work with a minus sign.</p>",
+     "more": true
+    },
+    {
+     "kind": "derive",
+     "title": "Up close, <i>U</i><sub>G</sub> turns into <i>mg</i>Δ<i>y</i>",
+     "start": "<p>Lift an object of mass <i>m</i> from a planet’s surface to a height <i>h</i>. The planet has mass <i>M</i> and radius <i>R</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Take the end minus the start.</p>",
+       "eq": "Δ<i>U</i> = −<i>G</i><i>M</i><i>m</i>/(<i>R</i> + <i>h</i>) + <i>G</i><i>M</i><i>m</i>/<i>R</i>"
+      },
+      {
+       "text": "<p>Put both over the same bottom, <i>R</i>(<i>R</i> + <i>h</i>). On top, <i>R</i> + <i>h</i> − <i>R</i> leaves only <i>h</i>.</p>",
+       "eq": "Δ<i>U</i> = <i>G</i><i>M</i><i>m</i><i>h</i>/[<i>R</i>(<i>R</i> + <i>h</i>)]"
+      },
+      {
+       "text": "<p>Near the surface, <i>h</i> is tiny next to <i>R</i>. So <i>R</i> + <i>h</i> is almost the same as <i>R</i>.</p>",
+       "eq": "Δ<i>U</i> ≈ (<i>G</i><i>M</i>/<i>R</i><sup>2</sup>)<i>m</i><i>h</i>"
+      },
+      {
+       "text": "<p><i>G</i><i>M</i>/<i>R</i><sup>2</sup> is <i>g</i> at the surface (topic 2.6), and <i>h</i> is Δ<i>y</i>.</p>",
+       "eq": "Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i>"
+      }
+     ],
+     "result": "Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "Δ<i>U</i><sub>g</sub>",
+       "means": "change in gravitational potential energy",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>mg</i>",
+       "means": "weight at the surface",
+       "unit": "N"
+      },
+      {
+       "sym": "Δ<i>y</i>",
+       "means": "change in height (<i>h</i> here)",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Δ<i>y</i> is tiny next to the planet’s radius.</p>",
+     "sense": "<p>Earth’s radius is 6,400 km. Climb 10 km, and <i>mg</i>Δ<i>y</i> is off by less than 0.2%.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Put it together: pairs and graphs",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three equal stars at the corners of a triangle with equal sides. A dashed line joins each pair, and each line is labeled d.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           30
+          ],
+          [
+           66,
+           166
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           66,
+           166
+          ],
+          [
+           234,
+           166
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           30
+          ],
+          [
+           234,
+           166
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 150,
+         "y": 30,
+         "r": 17,
+         "label": "<i>m</i>"
+        },
+        {
+         "k": "ball",
+         "x": 66,
+         "y": 166,
+         "r": 17,
+         "label": "<i>m</i>"
+        },
+        {
+         "k": "ball",
+         "x": 234,
+         "y": 166,
+         "r": 17,
+         "label": "<i>m</i>"
+        },
+        {
+         "k": "text",
+         "x": 93,
+         "y": 92,
+         "text": "<i>d</i>",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 207,
+         "y": 92,
+         "text": "<i>d</i>",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 180,
+         "text": "<i>d</i>",
+         "size": 12
+        }
+       ],
+       "caption": "Three stars, each of mass <i>m</i>, make three pairs: one for each dashed line."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>With three or more objects, find <i>U</i> for <b>every pair</b>, then add. Here, each pair has −<i>Gmm</i>/<i>d</i> = −<i>Gm</i><sup>2</sup>/<i>d</i>, so the total is −3<i>Gm</i><sup>2</sup>/<i>d</i>. <i>U</i> is a scalar, so just add numbers.</p><p>Pairs can be different kinds. For a block on a hanging spring, add <i>U</i><sub>g</sub> (block and Earth) and <i>U</i><sub>s</sub> (block and spring).</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Sketch the three graphs",
+     "problem": "<p>Sketch potential energy against position.</p><p>(a) A ball and Earth, as you lift the ball from the floor (zero).<br>(b) A block and a spring, from squeezed to stretched.<br>(c) A probe and a planet, as the probe flies away.</p>",
+     "steps": [
+      "<p>(a) <i>U</i><sub>g</sub> = <i>mg</i><i>y</i>. No square, so it’s a straight line, with slope <i>mg</i>.</p>",
+      "<p>(b) <i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>. The square makes a bowl. It touches 0 at the relaxed length.</p>",
+      "<p>(c) <i>U</i><sub>G</sub> = −<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i>. It starts negative, rises fast, then levels off below 0.</p>"
+     ],
+     "answer": "<p>A line, a bowl and a climbing curve.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Sketch of potential energy against height: a straight line up from zero.",
+       "caption": "(a) Gravity near the ground.",
+       "xLabel": "Height <i>y</i>",
+       "yLabel": "Potential energy",
+       "x": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+         0
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+         0
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.95,
+           0.9
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      },
+      {
+       "type": "xy",
+       "alt": "Sketch of spring energy against stretch: a U-shaped curve that touches zero in the middle, at the relaxed length.",
+       "caption": "(b) A spring.",
+       "xLabel": "Stretch Δ<i>x</i>",
+       "yLabel": "Potential energy",
+       "x": {
+        "min": -1,
+        "max": 1,
+        "ticks": [
+         0
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+         0
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           -1.0,
+           0.9
+          ],
+          [
+           -0.875,
+           0.6891
+          ],
+          [
+           -0.75,
+           0.5063
+          ],
+          [
+           -0.625,
+           0.3516
+          ],
+          [
+           -0.5,
+           0.225
+          ],
+          [
+           -0.375,
+           0.1266
+          ],
+          [
+           -0.25,
+           0.0563
+          ],
+          [
+           -0.125,
+           0.0141
+          ],
+          [
+           0.0,
+           0.0
+          ],
+          [
+           0.125,
+           0.0141
+          ],
+          [
+           0.25,
+           0.0563
+          ],
+          [
+           0.375,
+           0.1266
+          ],
+          [
+           0.5,
+           0.225
+          ],
+          [
+           0.625,
+           0.3516
+          ],
+          [
+           0.75,
+           0.5063
+          ],
+          [
+           0.875,
+           0.6891
+          ],
+          [
+           1.0,
+           0.9
+          ]
+         ],
+         "mode": "curve"
+        }
+       ]
+      },
+      {
+       "type": "xy",
+       "alt": "Sketch of gravitational potential energy against distance: a curve that starts well below zero at the surface, rises steeply, then flattens out just below the zero line.",
+       "caption": "(c) Far from a planet. The curve starts at the planet’s surface.",
+       "xLabel": "Distance <i>r</i>",
+       "yLabel": "Potential energy",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0
+        ]
+       },
+       "y": {
+        "min": -1,
+        "max": 0.15,
+        "ticks": [
+         0
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           1.0,
+           -0.9
+          ],
+          [
+           1.25,
+           -0.72
+          ],
+          [
+           1.5,
+           -0.6
+          ],
+          [
+           1.75,
+           -0.5143
+          ],
+          [
+           2.0,
+           -0.45
+          ],
+          [
+           2.25,
+           -0.4
+          ],
+          [
+           2.5,
+           -0.36
+          ],
+          [
+           2.75,
+           -0.3273
+          ],
+          [
+           3.0,
+           -0.3
+          ],
+          [
+           3.25,
+           -0.2769
+          ],
+          [
+           3.5,
+           -0.2571
+          ],
+          [
+           3.75,
+           -0.24
+          ],
+          [
+           4.0,
+           -0.225
+          ],
+          [
+           4.25,
+           -0.2118
+          ],
+          [
+           4.5,
+           -0.2
+          ],
+          [
+           4.75,
+           -0.1895
+          ],
+          [
+           5.0,
+           -0.18
+          ],
+          [
+           5.25,
+           -0.1714
+          ],
+          [
+           5.5,
+           -0.1636
+          ],
+          [
+           5.75,
+           -0.1565
+          ]
+         ],
+         "mode": "curve",
+         "name": "energy"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           6,
+           0
+          ]
+         ],
+         "mode": "line",
+         "dash": true,
+         "name": "zero"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Names and units",
+     "html": "<ul><li>Energy is in joules: 1 J = 1 N·m. Change centimeters to meters.</li><li>The equation sheet uses Δ<i>U</i><sub>g</sub> near the ground and <i>U</i><sub>G</sub> at any distance.</li><li>Name the system: “the ball–Earth system has 40 J,” not “the ball has 40 J.”</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Compare”:</b> look at the exponent. Twice Δ<i>x</i> means 4 times <i>U</i><sub>s</sub>. Twice <i>r</i> means <i>U</i><sub>G</sub> is half as negative.</li><li><b>“Sketch”:</b> show the shape, and where it’s zero or negative.</li><li><b>“Justify”:</b> go from force to work to energy. “The ball moves the way gravity pulls, so gravity does positive work. That lowers the potential energy of the ball–Earth system.”</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "More systems with several pairs",
+     "items": [
+      {
+       "title": "Three stars in a row",
+       "situation": "<p>Three equal stars, each of mass <i>m</i>, sit in a line.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Three equal stars in a row. Neighbors are a distance d apart, center to center.",
+         "items": [
+          {
+           "k": "ball",
+           "x": 30,
+           "y": 24,
+           "r": 15,
+           "label": "<i>m</i>"
+          },
+          {
+           "k": "ball",
+           "x": 130,
+           "y": 24,
+           "r": 15,
+           "label": "<i>m</i>"
+          },
+          {
+           "k": "ball",
+           "x": 230,
+           "y": 24,
+           "r": 15,
+           "label": "<i>m</i>"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             30,
+             40
+            ],
+            [
+             30,
+             64
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             130,
+             40
+            ],
+            [
+             130,
+             64
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             230,
+             40
+            ],
+            [
+             230,
+             64
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            30,
+            60
+           ],
+           "to": [
+            130,
+            60
+           ]
+          },
+          {
+           "k": "measure",
+           "from": [
+            130,
+            60
+           ],
+           "to": [
+            230,
+            60
+           ]
+          },
+          {
+           "k": "text",
+           "x": 80,
+           "y": 74,
+           "text": "<i>d</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 180,
+           "y": 74,
+           "text": "<i>d</i>",
+           "size": 12
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "two neighbor pairs: 2 × (−<i>Gm</i><sup>2</sup>/<i>d</i>)",
+        "outer pair: −<i>Gm</i><sup>2</sup>/(2<i>d</i>)",
+        "<i>U</i> = −2.5<i>Gm</i><sup>2</sup>/<i>d</i>"
+       ],
+       "note": "<p>Don’t forget the outer pair.</p>"
+      },
+      {
+       "title": "A block on a hanging spring",
+       "situation": "<p>The system is a 2 kg block, a spring (<i>k</i> = 100 N/m) and Earth. The block starts with the spring relaxed and ends 0.20 m lower.</p>",
+       "setup": [
+        "Δ<i>U</i><sub>g</sub> = (2 kg)(10 N/kg)(−0.20 m) = −4 J",
+        "Δ<i>U</i><sub>s</sub> = ½(100 N/m)(0.20 m)<sup>2</sup> = +2 J",
+        "total Δ<i>U</i> = −4 J + 2 J = −2 J"
+       ],
+       "note": "<p>Block–Earth is one pair. Block–spring is the other.</p>"
+      },
+      {
+       "title": "Four stars in a square",
+       "situation": "<p>Four equal stars sit at the corners of a square with sides <i>d</i>. How many pairs?</p>",
+       "setup": [
+        "4 sides + 2 diagonals = 6 pairs",
+        "<i>U</i> = −4<i>Gm</i><sup>2</sup>/<i>d</i> − 2<i>Gm</i><sup>2</sup>/(√2 <i>d</i>)"
+       ],
+       "note": "<p>A diagonal is √2 <i>d</i> long (Pythagorean theorem).</p>"
+      }
+     ],
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Potential energy belongs to a <b>system</b>: two or more objects that interact only through conservative forces.",
+  "Δ<i>U</i> = −<i>W</i>: when gravity or a spring does + work, <i>U</i> drops.",
+  "Near the ground, Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i>. The height counts, not the path.",
+  "You choose where zero is. Only changes matter.",
+  "A spring stores <i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>. Twice the stretch, four times the energy.",
+  "At any distance, <i>U</i><sub>G</sub> = −<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i>: zero infinitely far apart, negative anywhere closer. Moving apart raises it.",
+  "Three or more objects: add <i>U</i> for every pair."
+ ],
+ "vocab": [
+  {
+   "term": "potential energy (<i>U</i>)",
+   "def": "Energy stored in how a system’s objects are arranged."
+  },
+  {
+   "term": "conservative force",
+   "def": "A force whose work depends only on the start and the end, not the path."
+  },
+  {
+   "term": "gravitational potential energy (<i>U</i><sub>g</sub> or <i>U</i><sub>G</sub>)",
+   "def": "Energy stored by objects that pull on each other with gravity."
+  },
+  {
+   "term": "elastic potential energy (<i>U</i><sub>s</sub>)",
+   "def": "Energy stored by stretching or squeezing, as in a spring."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What does a system need before it can have potential energy?</p>",
+   "a": "<p>Two or more objects that interact only through conservative forces, such as gravity or an ideal spring.</p>"
+  },
+  {
+   "q": "<p>Where does Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i> come from? Where can you use it?</p>",
+   "a": "<p>It’s your work lifting at a steady speed: a push of <i>mg</i> times the rise. Use it near a planet’s surface.</p>"
+  },
+  {
+   "q": "<p>Gravity does +30 J of work on a falling ball. What happens to the ball–Earth system’s potential energy?</p>",
+   "a": "<p>It drops by 30 J: Δ<i>U</i> = −<i>W</i>.</p>"
+  },
+  {
+   "q": "<p>Two students measure height from different zeros. What will they agree on?</p>",
+   "a": "<p>Every <em>change</em> in potential energy, but not its value at each spot.</p>"
+  },
+  {
+   "q": "<p>How much energy does a stretched spring store? Where does the ½ come from?</p>",
+   "a": "<p>½<i>k</i>(Δ<i>x</i>)<sup>2</sup>. Your pull grows from 0 to <i>k</i>Δ<i>x</i>, so your work is a triangle’s area.</p>"
+  },
+  {
+   "q": "<p>Two planets have <i>U</i><sub>G</sub> = −<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i>. Why is it negative? What happens to it when they move apart?</p>",
+   "a": "<p>Zero is set infinitely far apart, and coming together lowers it. Moving apart raises it, toward 0.</p>"
+  },
+  {
+   "q": "<p>How do you find the total potential energy of three stars?</p>",
+   "a": "<p>Find it for each of the three pairs, then add.</p>"
+  },
+  {
+   "q": "<p>What shape is each graph of potential energy: against height near the ground, against a spring’s stretch, and against distance from a planet?</p>",
+   "a": "<p>Height: a straight line. Stretch: a bowl, lowest at the relaxed length. Distance: a curve that climbs, then levels off below zero.</p>"
+  }
+ ]
+}

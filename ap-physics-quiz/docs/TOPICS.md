@@ -114,34 +114,57 @@ or are sums of point masses); drag formulas; viscosity in calculations; surface 
 
 ## Unit 3 — Work, Energy, and Power (18–23%)
 
-**3.1 Translational Kinetic Energy.** Assessed: K = ½mv²; kinetic energy is a scalar and never negative; it depends
-on speed only, not direction; scaling (double the speed, four times the kinetic energy); kinetic energy depends on the
-reference frame. Not assessed: relativistic energy.
+**3.1 Translational Kinetic Energy.** Assessed: K = ½mv² for an object of mass m and speed v (so it is never negative,
+and doubling the speed gives four times the kinetic energy); it is a scalar, with no direction; observers in different
+reference frames can measure different values for the same object. Not assessed here: rotational kinetic energy (Unit
+6).
 
-**3.2 Work.** Assessed: work done by a constant force, W = F∥d = Fd cos θ, using only the force component along the
-displacement of its point of application; positive, negative and zero work (a force at right angles to the motion,
-such as the normal force on level ground or the tension in a circular orbit, does no work); work as the area under a
-force–position graph, including a spring force; the work–energy theorem, net work = ΔK; work done on a system by
-forces from outside it changes the system's energy. Not assessed: work done by forces that vary in direction along a
-curved path except as zero or by energy; calculus.
+**3.2 Work.** Assessed: work is energy moved into or out of a system by a force exerted on it over a distance; it is a
+scalar and can be positive, negative or zero; W = F∥d = Fd cos θ for a constant force, with d the displacement of the
+point where the force is exerted; only the force component parallel to that displacement changes the system's total
+energy, while a component perpendicular to the center of mass's displacement can turn the motion without changing the
+kinetic energy (tension in uniform circular motion); work is the area under a graph of F∥ against displacement;
+conservative forces (gravity, ideal springs): the work depends only on the starting and ending configurations, not the
+path, it is zero (and so is ΔU) when the system returns to its starting configuration, and only these forces have a
+potential energy; nonconservative forces (friction, air resistance): the work depends on the path; the work–energy
+theorem for an object, ΔK = ΣW = ΣF∥d over all the forces on it; an outside force can also change a system's
+configuration (stretch it, squash it), and its work still uses the displacement of its point of application; when that
+point and the center of mass move the same distance, the system can be treated as one object and only its kinetic
+energy can change; energy dissipated by sliding friction is the friction force times the length of the path, straight
+or curved: ΔE_mech = F_f d cos θ = −F_f d, because θ = 180°. Caution: College Board says the work of a
+configuration-changing force gives the system's ΔK; that is true only if none of the system's other energies change,
+so say so in any question. Limits: analyze transfers of mechanical energy only; know that some can be dissipated as
+thermal energy or sound. Not assessed: thermal energy transferred by heating or cooling (AP Physics 2); calculus.
 
-**3.3 Potential Energy.** Assessed: potential energy belongs to a system of two or more interacting objects, not to one
-object; gravitational potential energy near Earth ΔU_g = mgΔy, with a zero chosen freely; elastic potential energy of
-a spring U_s = ½kx² (x from the natural length); gravitational potential energy at any distance U_G = −Gm₁m₂/r (zero
-at infinite separation, so it is negative); conservative forces (gravity, springs) and the work they do, W = −ΔU;
-reading potential energy graphs (energy versus position) qualitatively, including turning points. Not assessed:
-electric potential energy; deriving force from the slope of a U graph except qualitatively.
+**3.3 Potential Energy.** Assessed: potential energy belongs to a system of two or more objects, not to one object,
+when they interact with each other only through conservative forces; it is a scalar that depends on the objects'
+positions; the zero is the observer's choice, made to simplify the analysis; an ideal spring has U_s = ½k(Δx)², with
+Δx the stretch or compression from its equilibrium (relaxed) length; two roughly spherical masses (planets, moons,
+stars) have U_G = −Gm₁m₂/r, with r between their centers (negative, and zero when they are infinitely far apart); near
+a planet's surface, where g is nearly constant, ΔU_g = mgΔy; with more than two objects, the total is the sum over
+every pair; qualitative sketches of potential energy graphs. A consequence worth teaching, though not printed by
+College Board: the work done by a conservative force is −ΔU. Not on the exam's list (at most a simple optional extra):
+finding force from the slope of a U graph; turning points and stable or unstable equilibrium. Not assessed here:
+orbits and escape speed (Unit 6); electric potential energy.
 
-**3.4 Conservation of Energy.** Assessed: choosing a system and deciding whether it is closed (no work from outside
-forces) or open; for a closed system with no nonconservative internal forces, mechanical energy K + U is constant;
-ΔE_system = W_external; friction turns mechanical energy into internal (thermal) energy, ΔE_internal = f_k d; energy
-bar charts (pie charts) before and after; solving for speeds, heights and spring compressions; comparing paths
-(energy does not depend on the path for conservative forces). Not assessed: heat and temperature beyond "internal
-energy increases".
+**3.4 Conservation of Energy.** Assessed: a system of one object can have only kinetic energy; a system whose objects
+interact through conservative forces, or that can change shape reversibly, can have kinetic and potential energy;
+mechanical energy is the sum K + U; energy is conserved in every interaction, so a change in one type is balanced by
+equal changes in other types inside the system or by a transfer to or from the surroundings; the choice of system
+decides whether its energy changes, and it can be chosen so that its total energy is constant; if the work done on the
+system is not zero, energy passes between it and the environment, and its total energy changes by exactly the amount
+transferred (ΔE_system = W here); if that work is zero **and** there are no nonconservative interactions inside,
+mechanical energy is constant, K₁ + U₁ = K₂ + U₂; with sliding friction inside the system, mechanical energy drops by
+F_f d (3.2); using these to find speeds, heights and spring compressions; energy bar charts, and graphs of K, U and
+their total. Limits: know only that nonconservative forces can dissipate mechanical energy as thermal energy or sound.
+Not assessed: heat, temperature and thermal energy transfer (AP Physics 2).
 
-**3.5 Power.** Assessed: average power P = W/Δt = ΔE/Δt; instantaneous power of a force P = F∥v = Fv cos θ; units
-(1 W = 1 J/s; kilowatt-hours as energy); motors lifting loads at constant speed. Not assessed: efficiency beyond a
-simple ratio.
+**3.5 Power.** Assessed: power is the rate at which energy changes, by transfer into or out of a system or by
+conversion from one type to another inside it; average power P_avg = ΔE/Δt, the energy transferred or converted
+divided by the time taken; because work is the energy change due to a force, also P_avg = W/Δt, the total work divided
+by the time; instantaneous power from the component of a constant force parallel to the velocity, P_inst = F∥v = Fv
+cos θ (for example mgv for a motor lifting a load at constant speed); the watt, 1 W = 1 J/s. Not on the exam's list
+(at most a simple optional extra): efficiency; kilowatt-hours.
 
 ## Unit 4 — Linear Momentum (10–15%)
 
