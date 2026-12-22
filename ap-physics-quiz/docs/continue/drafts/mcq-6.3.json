@@ -1,0 +1,4242 @@
+[
+ {
+  "id": "p63a",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "concept",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>A cyclist rides in a straight line at a constant speed across a big, empty parking lot. The picture shows it from above. Her path goes right over a painted spot, point P. It passes 4 m from a lamppost, point Q.</p><p>Treat the cyclist and her bike as one small object. What can you say about the size of her angular momentum about each point?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A parking lot seen from above. A cyclist moves to the right along a dashed straight path. Point P is on the path, ahead of her. Farther ahead, a lamppost at point Q stands 4 m to the side of the path.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        6,
+        40
+       ],
+       [
+        330,
+        40
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       172,
+       40
+      ],
+      "to": [
+       172,
+       106
+      ]
+     },
+     {
+      "k": "text",
+      "x": 180,
+      "y": 76,
+      "text": "4 m",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 34,
+      "y": 60,
+      "text": "cyclist",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "ball",
+      "x": 34,
+      "y": 40,
+      "r": 8
+     },
+     {
+      "k": "arrow",
+      "from": [
+       43,
+       40
+      ],
+      "to": [
+       79,
+       40
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 60,
+      "y": 26,
+      "text": "<i>v</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 104,
+      "y": 40,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 104,
+      "y": 25,
+      "text": "<b>P</b>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 172,
+      "y": 112,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 172,
+      "y": 129,
+      "text": "<b>Q</b> (lamppost)",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "It is zero about both points, because she doesn’t turn.",
+   "It is the same about both points, and not zero, because she has one mass and one speed.",
+   "It is zero about P. About Q, it grows as she comes closer and shrinks as she rides away.",
+   "It is zero about P. About Q, it isn’t zero, and it stays the same the whole way."
+  ],
+  "answer": 3,
+  "rationales": [
+   "Thinks that only turning objects have angular momentum. An object on a straight path has it too, about any point that isn’t on its path.",
+   "Looks only at <i>m</i><i>v</i>. Angular momentum also depends on how far the point is from her path. That is 0 for P and 4 m for Q.",
+   "Right about P. About Q, it looks only at how <i>r</i> changes. As she comes closer, <i>r</i> gets shorter, but sin <i>θ</i> gets bigger. The two changes cancel.",
+   "Correct. <i>L</i> = <i>m</i><i>v</i><i>r</i><sub>⊥</sub>, where <i>r</i><sub>⊥</sub> is the shortest distance from the point to her path. It is 0 for P. For Q it is 4 m the whole way, and <i>m</i> and <i>v</i> don’t change."
+  ],
+  "why": "An object’s angular momentum about a point is <i>m</i><i>v</i> times the shortest distance from the point to its path. That distance doesn’t change on a straight path. A different point means a different distance.",
+  "solution": "<ol><li>Look at the sketch in Picture it. It shows the cyclist twice. The line <i>r</i> from the lamppost to her changes, but the shortest distance to her path, <i>r</i><sub>⊥</sub>, is 4 m both times.</li><li>For a small object, <i>L</i> = <i>r</i><i>m</i><i>v</i> sin <i>θ</i>. The part <i>r</i> sin <i>θ</i> is <i>r</i><sub>⊥</sub>. So <i>L</i> = <i>m</i><i>v</i><i>r</i><sub>⊥</sub>. This form isn’t on the equation sheet, so learn it.</li><li><b>About P.</b> Her path goes right through P, so <i>r</i><sub>⊥</sub> = 0 and <i>L</i> = 0.</li><li><b>About Q.</b> <i>r</i><sub>⊥</sub> is 4 m, wherever she is on the path. Her mass and speed don’t change. So <i>L</i> is one constant number, and it isn’t zero.</li><li>For example, 80 kg at 5 m/s gives (80 kg)(5 m/s)(4 m) = 1,600 kg·m<sup>2</sup>/s about Q, before, beside and after the lamppost.</li><li>Check: at constant velocity, the net force on her is zero. So there is no net torque about Q, and her angular momentum can’t change.</li></ol>",
+  "takeaway": "On a straight path at constant speed, <i>L</i> = <i>m</i><i>v</i><i>r</i><sub>⊥</sub> stays the same. It is zero only about points on the path.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The cyclist from above at two places on her straight path, one before and one after the lamppost Q. A slanted line r runs from Q to her each time. The shortest line from Q to the path, r perpendicular, is 4 m and meets the path at a right angle. Point P is on the path.",
+    "caption": "<i>r</i><sub>⊥</sub> = 4 m for Q the whole way. P is on the path, so its <i>r</i><sub>⊥</sub> is 0. Green: velocity.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        6,
+        40
+       ],
+       [
+        330,
+        40
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        172,
+        112
+       ],
+       [
+        34,
+        40
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        172,
+        112
+       ],
+       [
+        278,
+        40
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        172,
+        40
+       ],
+       [
+        172,
+        112
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        160,
+        40
+       ],
+       [
+        160,
+        52
+       ],
+       [
+        172,
+        52
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 278,
+      "y": 40,
+      "r": 8
+     },
+     {
+      "k": "arrow",
+      "from": [
+       287,
+       40
+      ],
+      "to": [
+       323,
+       40
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 304,
+      "y": 26,
+      "text": "<i>v</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 94,
+      "y": 88,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 236,
+      "y": 88,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 180,
+      "y": 58,
+      "text": "<i>r</i><sub>⊥</sub> = 4 m",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "ball",
+      "x": 34,
+      "y": 40,
+      "r": 8
+     },
+     {
+      "k": "arrow",
+      "from": [
+       43,
+       40
+      ],
+      "to": [
+       79,
+       40
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 60,
+      "y": 26,
+      "text": "<i>v</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 104,
+      "y": 40,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 104,
+      "y": 25,
+      "text": "<b>P</b>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 172,
+      "y": 112,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 172,
+      "y": 129,
+      "text": "<b>Q</b> (lamppost)",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p63b",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "vector",
+  "difficulty": 2,
+  "trap": true,
+  "stem": "<p>Three identical toy boats move across a calm pond at the same speed. A flagpole stands in the pond at point P. The picture shows the boats from above at one moment. The green arrows are their velocities.</p><p>Boat 1 is 2 m from P and moves at a right angle to the line from P. Boat 2 is 3 m from P and moves at 30° to the line from P. Boat 3 is 4 m from P and moves straight away from P. At this moment, which ranking of the size of their angular momentum about P is correct?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A pond seen from above, with a flagpole at point P. Boat 1 is 2 m to the left of P and moves at a right angle to the line from P. Boat 2 is 3 m below P in the picture, and its velocity makes a 30 degree angle with the line from P. Boat 3 is 4 m to the right of P and moves straight away from P. The three velocity arrows are equally long.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        130,
+        96
+       ],
+       [
+        62,
+        96
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        130,
+        96
+       ],
+       [
+        130,
+        198
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        130,
+        96
+       ],
+       [
+        266,
+        96
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        130,
+        198
+       ],
+       [
+        130,
+        248
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        62,
+        82
+       ],
+       [
+        76,
+        82
+       ],
+       [
+        76,
+        96
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 102,
+      "y": 84,
+      "text": "2 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 138,
+      "y": 150,
+      "text": "3 m",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 198.0,
+      "y": 84,
+      "text": "4 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "angle",
+      "x": 130,
+      "y": 198,
+      "r": 40,
+      "from": 270,
+      "to": 300,
+      "label": ""
+     },
+     {
+      "k": "text",
+      "x": 144,
+      "y": 256,
+      "text": "30°",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       62,
+       87
+      ],
+      "to": [
+       62,
+       47
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       134.5,
+       205.8
+      ],
+      "to": [
+       154.5,
+       240.4
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       275,
+       96
+      ],
+      "to": [
+       315,
+       96
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "ball",
+      "x": 62,
+      "y": 96,
+      "r": 9,
+      "label": "1"
+     },
+     {
+      "k": "ball",
+      "x": 130,
+      "y": 198,
+      "r": 9,
+      "label": "2"
+     },
+     {
+      "k": "ball",
+      "x": 266,
+      "y": 96,
+      "r": 9,
+      "label": "3"
+     },
+     {
+      "k": "pivot",
+      "x": 130,
+      "y": 96,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 132,
+      "y": 79,
+      "text": "<b>P</b>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "boat 3 &gt; boat 2 &gt; boat 1",
+   "boat 1 &gt; boat 2 &gt; boat 3",
+   "boat 1 = boat 2 = boat 3",
+   "boat 2 &gt; boat 1 &gt; boat 3"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Ranks by the distance <i>r</i> alone. The direction of the velocity matters too. Boat 3 is the farthest away, but it moves straight away from P, so its sin <i>θ</i> is 0.",
+   "Correct. Compare <i>r</i> sin <i>θ</i>. Boat 1: (2 m)(sin 90°) = 2 m. Boat 2: (3 m)(sin 30°) = 1.5 m. Boat 3: (4 m)(sin 0°) = 0.",
+   "Looks only at <i>m</i><i>v</i>, which is the same for all three. Angular momentum also depends on the distance and the direction, through <i>r</i> sin <i>θ</i>.",
+   "Knows that boat 3 has none, but forgets the sin 30° for boat 2. Only half of boat 2’s velocity carries it around P. (3 m)(½) = 1.5 m, less than boat 1’s 2 m."
+  ],
+  "why": "An object’s angular momentum about a point is <i>r</i><i>m</i><i>v</i> sin <i>θ</i>. The boats have the same <i>m</i> and <i>v</i>, so only <i>r</i> sin <i>θ</i> can make a difference. That is the shortest distance from P to the boat’s path.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The dashed lines show the boats’ paths. The solid lines show the shortest distance from P to each path, <i>r</i><sub>⊥</sub>.</li><li>Each boat is a small object, so its angular momentum about P has the size <i>L</i> = <i>r</i><i>m</i><i>v</i> sin <i>θ</i>. Here <i>θ</i> is the angle between the line from P and the velocity.</li><li>All three have the same <i>m</i> and the same <i>v</i>. So just compare <i>r</i> sin <i>θ</i>, which is <i>r</i><sub>⊥</sub>.</li><li>Boat 1: <i>θ</i> = 90°, so (2 m)(1) = 2 m.</li><li>Boat 2: <i>θ</i> = 30°, so (3 m)(½) = 1.5 m.</li><li>Boat 3: <i>θ</i> = 0, so (4 m)(0) = 0. Its path goes right through P.</li><li>So boat 1 has the most, then boat 2, and boat 3 has none. The bars show the same order.</li></ol>",
+  "takeaway": "To compare angular momentum about a point, use both the distance and the angle. Moving straight toward or away from the point gives zero.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The three boats from above with their paths as dashed lines. The shortest distance from P to boat 1’s path is 2 m. To boat 2’s path it is 1.5 m, and that line meets the path at a right angle. Boat 3’s path goes through P, so the distance is 0.",
+    "caption": "Solid lines: the shortest distance from P to each path. Green: velocities, all the same size.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        62,
+        140
+       ],
+       [
+        62,
+        96
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        81.8,
+        114.6
+       ],
+       [
+        130,
+        198
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        130,
+        96
+       ],
+       [
+        266,
+        96
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        130,
+        96
+       ],
+       [
+        62,
+        96
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        130,
+        96
+       ],
+       [
+        85.8,
+        121.5
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        90.3,
+        129.3
+       ],
+       [
+        98.1,
+        124.8
+       ],
+       [
+        93.6,
+        117.0
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 96,
+      "y": 84,
+      "text": "2 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 118,
+      "y": 130,
+      "text": "1.5 m",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 198.0,
+      "y": 84,
+      "text": "0",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        62,
+        82
+       ],
+       [
+        76,
+        82
+       ],
+       [
+        76,
+        96
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       62,
+       87
+      ],
+      "to": [
+       62,
+       47
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       134.5,
+       205.8
+      ],
+      "to": [
+       154.5,
+       240.4
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       275,
+       96
+      ],
+      "to": [
+       315,
+       96
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "ball",
+      "x": 62,
+      "y": 96,
+      "r": 9,
+      "label": "1"
+     },
+     {
+      "k": "ball",
+      "x": 130,
+      "y": 198,
+      "r": 9,
+      "label": "2"
+     },
+     {
+      "k": "ball",
+      "x": 266,
+      "y": 96,
+      "r": 9,
+      "label": "3"
+     },
+     {
+      "k": "pivot",
+      "x": 130,
+      "y": 96,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 132,
+      "y": 79,
+      "text": "<b>P</b>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "values": true,
+    "alt": "Bar chart of r perpendicular in meters. Boat 1: 2. Boat 2: 1.5. Boat 3: 0.",
+    "caption": "The shortest distance <i>r</i><sub>⊥</sub>, in meters. <i>L</i> is <i>m</i><i>v</i> times this.",
+    "groups": [
+     {
+      "title": "Boat 1",
+      "bars": [
+       {
+        "label": "<i>r</i><sub>⊥</sub>",
+        "value": 2,
+        "text": "2"
+       }
+      ]
+     },
+     {
+      "title": "Boat 2",
+      "bars": [
+       {
+        "label": "<i>r</i><sub>⊥</sub>",
+        "value": 1.5,
+        "text": "1.5"
+       }
+      ]
+     },
+     {
+      "title": "Boat 3",
+      "bars": [
+       {
+        "label": "<i>r</i><sub>⊥</sub>",
+        "value": 0,
+        "text": "0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p63c",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "scale",
+  "difficulty": 2,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>A record player turns a record about its center, the axis. Seen from above, records turn clockwise. For this question, clockwise is +.</p><p>A small record has mass <i>M</i> and radius <i>R</i>. It turns at angular velocity <i>ω</i>, and its angular momentum is <i>L</i>. A large record has mass 2<i>M</i> and radius 2<i>R</i>. It turns at ¾<i>ω</i>. Both are uniform solid disks. (For a solid disk, <i>I</i> = ½<i>M</i><i>R</i><sup>2</sup> about its center.)</p><p>What is the angular momentum of the large record?</p>",
+  "choices": [
+   "3<i>L</i>",
+   "4.5<i>L</i>",
+   "6<i>L</i>",
+   "8<i>L</i>"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Forgets the square on the radius: (2)(2)(¾) = 3. In <i>I</i> = ½<i>M</i><i>R</i><sup>2</sup>, twice the radius counts 2<sup>2</sup> = 4 times.",
+   "Squares the angular velocity: (8)(¾)<sup>2</sup> = 4.5. That belongs to kinetic energy, ½<i>I</i><i>ω</i><sup>2</sup>. Angular momentum has just one <i>ω</i>.",
+   "Correct. The rotational inertia is (2)(2<sup>2</sup>) = 8 times as big. The angular velocity is ¾ as big. Together: (8)(¾) = 6.",
+   "Stops after the rotational inertia, which is 8 times as big. But the large record also turns more slowly, so multiply by ¾."
+  ],
+  "why": "Angular momentum is rotational inertia times angular velocity. Find how each one changes, and multiply the two factors.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The large record is twice as wide and has twice the mass, but it turns more slowly. The bars show how each quantity changes.</li><li>Each record is rigid and turns about a fixed axis, so <i>L</i> = <i>I</i><i>ω</i>.</li><li><b>Rotational inertia.</b> In ½<i>M</i><i>R</i><sup>2</sup>, the mass gives a factor of 2. The radius gives 2<sup>2</sup> = 4. Together, <i>I</i> is 8 times as big.</li><li><b>Angular velocity.</b> It is ¾ as big.</li><li><b>Together.</b> (8)(¾) = 6. The large record has 6<i>L</i>.</li></ol>",
+  "takeaway": "In <i>L</i> = <i>I</i><i>ω</i>, first find the factor for <i>I</i>, and remember that the radius is squared there. Then multiply by the factor for <i>ω</i>.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two records seen from above, each turning clockwise about its center. The small one has mass M and radius R and turns at omega. The large one has mass 2M and radius 2R, is drawn twice as wide, and turns at three fourths of omega.",
+    "caption": "Seen from above. Green: angular velocity.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 52,
+      "y": 90,
+      "r": 40,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 52,
+      "y": 90,
+      "r": 24,
+      "from": 150.0,
+      "to": 30.0,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 52,
+      "y": 107,
+      "text": "<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 52,
+      "y": 90,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 52,
+      "y": 146,
+      "text": "small: <i>M</i>, <i>R</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "circle",
+      "x": 222,
+      "y": 90,
+      "r": 80,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 222,
+      "y": 90,
+      "r": 24,
+      "from": 135.0,
+      "to": 45.0,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 222,
+      "y": 107,
+      "text": "¾<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 222,
+      "y": 90,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 222,
+      "y": 186,
+      "text": "large: 2<i>M</i>, 2<i>R</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "values": true,
+    "alt": "Bar chart. Small record: rotational inertia 1, angular velocity 1, angular momentum 1. Large record: rotational inertia 8, angular velocity three fourths, angular momentum 6.",
+    "caption": "Each bar compares with the small record. 8 × ¾ = 6.",
+    "groups": [
+     {
+      "title": "Small",
+      "bars": [
+       {
+        "label": "<i>I</i>",
+        "value": 1,
+        "text": "1"
+       },
+       {
+        "label": "<i>ω</i>",
+        "value": 1,
+        "text": "1"
+       },
+       {
+        "label": "<i>L</i>",
+        "value": 1,
+        "text": "1"
+       }
+      ]
+     },
+     {
+      "title": "Large",
+      "bars": [
+       {
+        "label": "<i>I</i>",
+        "value": 8,
+        "text": "8"
+       },
+       {
+        "label": "<i>ω</i>",
+        "value": 0.75,
+        "text": "¾"
+       },
+       {
+        "label": "<i>L</i>",
+        "value": 6,
+        "text": "6"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p63d",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "concept",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>At a science museum, two wheels turn on stands. Each wheel turns about its own axle, the axis. Wheel A has a large rotational inertia and turns slowly. Wheel B has a small rotational inertia and turns fast. Both turn counterclockwise, which is +, and both have the <em>same</em> angular momentum.</p><p>At the same moment, a brake starts to press on each wheel. Each brake makes the same constant clockwise torque. That is the only torque on each wheel. Which wheel stops first?</p>",
+  "choices": [
+   "Wheel A, because it turns more slowly to begin with.",
+   "Neither. They stop at the same time.",
+   "Wheel B, because its rotational inertia is smaller.",
+   "Wheel A, because it has less kinetic energy to lose."
+  ],
+  "answer": 1,
+  "rationales": [
+   "Looks only at <i>ω</i>. Wheel A does have less angular velocity to lose. But its large rotational inertia means that it loses it more slowly.",
+   "Correct. Both wheels must lose the same angular momentum, and Δ<i>L</i> = <i>τ</i>Δ<i>t</i>. With the same torque, that takes the same time.",
+   "Looks only at <i>I</i>. A small <i>I</i> does make a wheel easier to slow down. But wheel B also starts much faster, so it has more angular velocity to lose.",
+   "It does have less kinetic energy. But energy goes with the <em>angle</em> turned, <i>W</i> = <i>τ</i>Δ<i>θ</i> (topic 6.2), not with the time. Wheel B just turns through a bigger angle as it stops."
+  ],
+  "why": "Torque times time gives the change in angular momentum. The two wheels need the same change and get the same torque, so they need the same time. You don’t need <i>I</i> or <i>ω</i>.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The wheels turn at different rates (green), but the brake torque (blue) is the same on both.</li><li>The question is about time, so use the rule with time in it: Δ<i>L</i> = <i>τ</i>Δ<i>t</i>. Here <i>τ</i> is the net torque on the wheel.</li><li>Both wheels start with the same <i>L</i> and end at 0. So Δ<i>L</i> is the same for both.</li><li>The torque is the same too. So Δ<i>t</i> = Δ<i>L</i>/<i>τ</i> is the same.</li><li>The numbers in the sketch show it. Wheel A starts with (6 kg·m<sup>2</sup>)(2 rad/s) = 12 kg·m<sup>2</sup>/s. Wheel B starts with (2 kg·m<sup>2</sup>)(6 rad/s) = 12 kg·m<sup>2</sup>/s. A torque of −3 N·m takes away 3 kg·m<sup>2</sup>/s every second, so each wheel stops after 4 s.</li></ol>",
+  "takeaway": "How long something takes to stop depends on its angular momentum and the torque: Δ<i>t</i> = Δ<i>L</i>/<i>τ</i>. Same <i>L</i> and same torque means same time.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two wheels turning counterclockwise. Wheel A has rotational inertia 6 kilogram meters squared and turns at 2 radians per second. Wheel B has rotational inertia 2 and turns at 6 radians per second, so its arrow is three times as long. The same clockwise brake torque acts on each.",
+    "caption": "Made-up numbers. Green: <i>ω</i>. Blue: the brake’s torque, the same on both.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 84,
+      "y": 88,
+      "r": 50,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 84,
+      "y": 88,
+      "r": 62,
+      "from": 72.5,
+      "to": 107.5,
+      "kind": "vel"
+     },
+     {
+      "k": "turn",
+      "x": 84,
+      "y": 88,
+      "r": 20,
+      "from": 320,
+      "to": 220,
+      "kind": "force"
+     },
+     {
+      "k": "pivot",
+      "x": 84,
+      "y": 88,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 84,
+      "y": 166,
+      "text": "wheel A",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 84,
+      "y": 184,
+      "text": "<i>I</i> = 6 kg·m<sup>2</sup>",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 84,
+      "y": 201,
+      "text": "<i>ω</i> = 2 rad/s",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 248,
+      "y": 88,
+      "r": 32,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 248,
+      "y": 88,
+      "r": 62,
+      "from": 37.5,
+      "to": 142.5,
+      "kind": "vel"
+     },
+     {
+      "k": "turn",
+      "x": 248,
+      "y": 88,
+      "r": 20,
+      "from": 320,
+      "to": 220,
+      "kind": "force"
+     },
+     {
+      "k": "pivot",
+      "x": 248,
+      "y": 88,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 248,
+      "y": 166,
+      "text": "wheel B",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 248,
+      "y": 184,
+      "text": "<i>I</i> = 2 kg·m<sup>2</sup>",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 248,
+      "y": 201,
+      "text": "<i>ω</i> = 6 rad/s",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of angular velocity against time for both wheels. Wheel A goes in a straight line from 2 radians per second to 0 at 4 seconds. Wheel B goes in a steeper straight line from 6 radians per second to 0 at 4 seconds.",
+    "xLabel": "Time (s)",
+    "yLabel": "Angular velocity (rad/s)",
+    "x": {
+     "min": 0,
+     "max": 5,
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 8,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ]
+    },
+    "series": [
+     {
+      "name": "wheel A",
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        2
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     },
+     {
+      "name": "wheel B",
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        6
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "Wheel B starts faster, but it also slows down faster. Both reach 0 at 4 s."
+   }
+  ]
+ },
+ {
+  "id": "p63e",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "graph",
+  "difficulty": 1,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>The empty drum of a cement mixer is rigid. It turns about the line through its center, the axis. Counterclockwise is +. The motor turns it one way, and then the other way.</p><p>The graph shows the drum’s angular momentum. What is the angular impulse of the net torque on the drum from 2 s to 8 s?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph of the drum’s angular momentum against time. It is level and positive until 2 seconds. Then it goes down in a straight line and crosses zero. From 8 seconds on, it is level and negative.",
+    "xLabel": "Time (s)",
+    "yLabel": "Angular momentum (kg·m²/s)",
+    "x": {
+     "min": 0,
+     "max": 10,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "y": {
+     "min": -12,
+     "max": 18,
+     "ticks": [
+      -12,
+      -6,
+      0,
+      6,
+      12,
+      18
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        12
+       ],
+       [
+        2,
+        12
+       ],
+       [
+        8,
+        -6
+       ],
+       [
+        10,
+        -6
+       ]
+      ]
+     }
+    ],
+    "grid": true
+   }
+  ],
+  "choices": [
+   "−18 N·m·s",
+   "−6 N·m·s",
+   "−3 N·m·s",
+   "+18 N·m·s"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The angular impulse of the net torque is the change in angular momentum, final minus initial: −6 − 12 = −18 N·m·s.",
+   "Subtracts the sizes, 12 − 6, or just reads the final value. The drum goes from + to −. It must lose all 12 and then gain 6 the other way.",
+   "Finds the slope, −18/6. The slope of this graph is the net <em>torque</em>, −3 N·m. The angular impulse is that torque times the 6 s.",
+   "Subtracts in the wrong order, 12 − (−6). A change is always final minus initial. The graph goes down, so the change is negative."
+  ],
+  "why": "The angular impulse of the net torque equals the change in angular momentum, Δ<i>L</i> = <i>L</i> − <i>L</i><sub>0</sub>. Read both values from the graph with their signs.",
+  "solution": "<ol><li>Look at the sketch in Picture it. At 2 s the drum turns counterclockwise (+). At 8 s it turns clockwise (−), half as fast. In between, the net torque on it is clockwise.</li><li>The angular impulse of the net torque is the change in angular momentum. So you only need <i>L</i> at the start and at the end.</li><li>Read the graph: <i>L</i><sub>0</sub> = +12 kg·m<sup>2</sup>/s at 2 s, and <i>L</i> = −6 kg·m<sup>2</sup>/s at 8 s.</li><li>Final minus initial: Δ<i>L</i> = −6 − (+12) = −18 kg·m<sup>2</sup>/s.</li><li>So the angular impulse is −18 N·m·s. (1 N·m·s is the same unit as 1 kg·m<sup>2</sup>/s.) The minus sign means clockwise.</li></ol>",
+  "takeaway": "Δ<i>L</i> is final minus initial, with signs. When the turning flips direction, the two sizes add.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The drum at three moments. At 2 seconds it turns counterclockwise with angular momentum plus 12. From 2 to 8 seconds the net torque on it is clockwise. At 8 seconds it turns clockwise with angular momentum minus 6, and its arrow is half as long.",
+    "caption": "Green: which way the drum turns, and how fast. Blue: the net torque, clockwise.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 50,
+      "y": 92,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "pivot",
+      "x": 50,
+      "y": 92,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 50,
+      "y": 14,
+      "text": "2 s",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 50,
+      "y": 30,
+      "text": "<i>L</i> = +12",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 50,
+      "y": 92,
+      "r": 46,
+      "from": 30,
+      "to": 150,
+      "kind": "vel"
+     },
+     {
+      "k": "circle",
+      "x": 160,
+      "y": 92,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "pivot",
+      "x": 160,
+      "y": 92,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 160,
+      "y": 14,
+      "text": "in between",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 160,
+      "y": 30,
+      "text": "net torque",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 160,
+      "y": 92,
+      "r": 46,
+      "from": 140,
+      "to": 40,
+      "kind": "force"
+     },
+     {
+      "k": "circle",
+      "x": 270,
+      "y": 92,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "pivot",
+      "x": 270,
+      "y": 92,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 270,
+      "y": 14,
+      "text": "8 s",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 270,
+      "y": 30,
+      "text": "<i>L</i> = −6",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 270,
+      "y": 92,
+      "r": 46,
+      "from": 120,
+      "to": 60,
+      "kind": "vel"
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "values": true,
+    "alt": "Bar chart of angular momentum in kilogram meters squared per second. At 2 seconds: plus 12. Angular impulse: minus 18. At 8 seconds: minus 6.",
+    "caption": "In kg·m<sup>2</sup>/s. +12 − 18 = −6.",
+    "groups": [
+     {
+      "title": "At 2 s",
+      "bars": [
+       {
+        "label": "<i>L</i><sub>0</sub>",
+        "value": 12,
+        "text": "+12"
+       }
+      ]
+     },
+     {
+      "title": "Angular impulse",
+      "flow": true,
+      "bars": [
+       {
+        "label": "<i>τ</i>Δ<i>t</i>",
+        "value": -18,
+        "text": "−18"
+       }
+      ]
+     },
+     {
+      "title": "At 8 s",
+      "bars": [
+       {
+        "label": "<i>L</i>",
+        "value": -6,
+        "text": "−6"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p63f",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "graph",
+  "difficulty": 3,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>The heavy flywheel of an exercise bike turns about an axle through its center, the axis. Its rotational inertia is 2.0 kg·m<sup>2</sup>. Counterclockwise is +. At 0 s, the flywheel is at rest and a rider starts to pedal.</p><p>The graph shows the torque that <em>the rider’s pedaling</em> puts on the flywheel. From 0 s on, friction also puts a constant clockwise torque of 2.0 N·m on it. There are no other torques. What is the flywheel’s angular velocity at 5 s?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph of the torque from the rider against time. It is level and positive for the first 3 seconds. Then it goes down in a straight line and reaches zero at 5 seconds. After that it stays at zero.",
+    "xLabel": "Time (s)",
+    "yLabel": "Torque from the rider (N·m)",
+    "x": {
+     "min": 0,
+     "max": 6,
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 10,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        8
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        0
+       ]
+      ]
+     }
+    ],
+    "grid": true
+   }
+  ],
+  "choices": [
+   "11 rad/s",
+   "15 rad/s",
+   "16 rad/s",
+   "22 rad/s"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The rider gives 24 + 8 = 32 N·m·s. Friction gives −10 N·m·s. So Δ<i>L</i> = 22 kg·m<sup>2</sup>/s, and <i>ω</i> = 22/2.0 = 11 rad/s.",
+   "Counts the area from 3 s to 5 s as a full rectangle, 16. The torque falls in a straight line there, so that part is a triangle with half the area, 8.",
+   "Leaves out friction: 32/2.0 = 16. The graph shows only the rider’s torque. The change in angular momentum comes from the <em>net</em> torque.",
+   "Stops at the angular momentum, 22 kg·m<sup>2</sup>/s. To get the angular velocity, divide by the rotational inertia, 2.0 kg·m<sup>2</sup>."
+  ],
+  "why": "The area under a torque–time graph is the angular impulse of <em>that</em> torque. The change in angular momentum comes from all the torques, so add friction’s angular impulse too.",
+  "solution": "<ol><li>Look at the drawings in Picture it. Two torques act on the flywheel: the rider’s (+) and friction’s (−). The shaded areas are their angular impulses.</li><li><b>Rider.</b> From 0 to 3 s, the area is a rectangle: (8 N·m)(3 s) = 24 N·m·s. From 3 s to 5 s, it is a triangle: ½(8 N·m)(2 s) = 8 N·m·s. Together: +32 N·m·s.</li><li><b>Friction.</b> It acts for all 5 s, clockwise: (−2.0 N·m)(5 s) = −10 N·m·s.</li><li><b>Change.</b> The total angular impulse is Δ<i>L</i>: 32 − 10 = 22 kg·m<sup>2</sup>/s. The flywheel starts at rest, so <i>L</i><sub>0</sub> = 0 and <i>L</i> = 22 kg·m<sup>2</sup>/s.</li><li><b>Angular velocity.</b> The flywheel is rigid, so <i>L</i> = <i>I</i><i>ω</i>. Then <i>ω</i> = (22 kg·m<sup>2</sup>/s)/(2.0 kg·m<sup>2</sup>) = 11 rad/s.</li></ol>",
+  "takeaway": "Read the label of a torque–time graph. If it shows just one torque, find the angular impulses of the others too before you use Δ<i>L</i>.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The flywheel turns counterclockwise. The rider’s torque of plus 8 newton-meters is a long counterclockwise arrow. Friction’s torque of minus 2 newton-meters is a short clockwise arrow, one fourth as long.",
+    "caption": "The torques during the first 3 s. Green: the flywheel turns counterclockwise.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 130,
+      "y": 84,
+      "r": 48,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 130,
+      "y": 84,
+      "r": 60,
+      "from": 20,
+      "to": 160,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 130,
+      "y": 10,
+      "text": "rider: +8 N·m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 130,
+      "y": 84,
+      "r": 60,
+      "from": 287.5,
+      "to": 252.5,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 130,
+      "y": 160,
+      "text": "friction: −2 N·m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 130,
+      "y": 84,
+      "r": 26,
+      "from": 40,
+      "to": 140,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 130,
+      "y": 100,
+      "text": "<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 130,
+      "y": 84,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Graph of both torques against time with their areas shaded. Above the axis, the rider’s torque: a rectangle of plus 24 from 0 to 3 seconds and a triangle of plus 8 from 3 to 5 seconds. Below the axis, friction’s torque of minus 2 newton-meters: a thin rectangle of minus 10 from 0 to 5 seconds.",
+    "caption": "Areas in N·m·s. Above: the rider. Below: friction. The total is 24 + 8 − 10 = 22.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "fluid",
+      "pts": [
+       [
+        48,
+        112
+       ],
+       [
+        48,
+        32
+       ],
+       [
+        177,
+        32
+       ],
+       [
+        177,
+        112
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "fluid",
+      "pts": [
+       [
+        177,
+        112
+       ],
+       [
+        177,
+        32
+       ],
+       [
+        263,
+        112
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        48,
+        112
+       ],
+       [
+        263,
+        112
+       ],
+       [
+        263,
+        132
+       ],
+       [
+        48,
+        132
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "from": [
+       48,
+       132
+      ],
+      "to": [
+       48,
+       16.0
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "from": [
+       48,
+       112
+      ],
+      "to": [
+       293.1,
+       112
+      ],
+      "arrow": true
+     },
+     {
+      "k": "text",
+      "x": 14,
+      "y": 4.0,
+      "text": "torque (N·m)",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 298.1,
+      "y": 112,
+      "text": "<i>t</i> (s)",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 112.5,
+      "y": 72,
+      "text": "+24",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 203,
+      "y": 88.0,
+      "text": "+8",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 155.5,
+      "y": 122,
+      "text": "−10",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 40,
+      "y": 32,
+      "text": "8",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 40,
+      "y": 112,
+      "text": "0",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 40,
+      "y": 132,
+      "text": "−2",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 91,
+      "y": 144,
+      "text": "1",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 134,
+      "y": 144,
+      "text": "2",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 177,
+      "y": 144,
+      "text": "3",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 220,
+      "y": 144,
+      "text": "4",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 263,
+      "y": 144,
+      "text": "5",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p63g",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "graph",
+  "difficulty": 2,
+  "trap": true,
+  "stem": "<p>A motor turns a dish antenna so that it points at a different satellite. The antenna is rigid and turns about a vertical post, the axis. Seen from above, counterclockwise is +. The antenna is at rest at 0 s.</p><p>The graph shows the <em>net</em> torque on the antenna. What is the antenna doing just after 8 s?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph of the net torque on the antenna against time. It starts positive at 0 seconds and goes down in one straight line. It crosses zero at 4 seconds and is just as far below zero at 8 seconds. After 8 seconds it is zero.",
+    "xLabel": "Time (s)",
+    "yLabel": "Net torque (N·m)",
+    "x": {
+     "min": 0,
+     "max": 10,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "y": {
+     "min": -400,
+     "max": 400,
+     "ticks": [
+      -400,
+      -200,
+      0,
+      200,
+      400
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        400
+       ],
+       [
+        8,
+        -400
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     }
+    ],
+    "grid": true
+   }
+  ],
+  "choices": [
+   "It is turning clockwise.",
+   "It is turning counterclockwise, faster than at 4 s.",
+   "It is at rest.",
+   "It is turning counterclockwise, but more slowly than at 4 s."
+  ],
+  "answer": 2,
+  "rationales": [
+   "Thinks that a clockwise net torque means clockwise turning. Here, from 4 s to 8 s, it only slows down the counterclockwise turning that is already there.",
+   "Adds the two areas as if both were positive. The area below the axis is a clockwise angular impulse, so it is negative.",
+   "Correct. The area above the axis is +800 N·m·s, and the area below it is −800 N·m·s. They cancel, so the antenna is back at zero angular momentum.",
+   "Knows that the second part slows the antenna down, but doesn’t compare the areas. They are the same size. So the second one takes away <em>all</em> the angular momentum that the first one gave."
+  ],
+  "why": "The area under a graph of net torque against time is the change in angular momentum. Area above the axis is positive, and area below it is negative. Here the two areas cancel.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. The net torque speeds the antenna up at first. Then it acts against the turning and slows the antenna down. The other two drawings show the areas and the angular momentum.</li><li>The graph shows the net torque, so the area under it is Δ<i>L</i>.</li><li>From 0 to 4 s, the area is a triangle above the axis: ½(4 s)(400 N·m) = +800 N·m·s. The antenna starts at rest, so at 4 s <i>L</i> = +800 kg·m<sup>2</sup>/s.</li><li>From 4 s to 8 s, the triangle is just as big, but below the axis: −800 N·m·s.</li><li>Add them: 800 − 800 = 0. At 8 s, <i>L</i> = 0, so <i>ω</i> = 0. After that there is no net torque, so the antenna stays at rest. It turned to a new direction and stopped there.</li></ol>",
+  "takeaway": "A net torque’s direction tells how the turning changes, not which way the object turns. Add the areas, with signs, to find <i>L</i>.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The antenna from above at 2, 4 and 6 seconds. It turns counterclockwise all three times, fastest at 4 seconds. The net torque is counterclockwise at 2 seconds, zero at 4 seconds and clockwise at 6 seconds.",
+    "caption": "Green: <i>ω</i>. Blue: the net torque. It turns the antenna faster at 2 s and slower at 6 s.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        52,
+        86
+       ],
+       [
+        70.9,
+        71.2
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        81.1,
+        93.3
+       ],
+       [
+        82.0,
+        86.5
+       ],
+       [
+        81.3,
+        79.8
+       ],
+       [
+        79.2,
+        73.3
+       ],
+       [
+        75.6,
+        67.5
+       ],
+       [
+        70.9,
+        62.7
+       ],
+       [
+        65.2,
+        59.0
+       ],
+       [
+        58.7,
+        56.8
+       ],
+       [
+        52.0,
+        56.0
+       ],
+       [
+        52.0,
+        62.0
+       ],
+       [
+        57.4,
+        62.6
+       ],
+       [
+        62.5,
+        64.4
+       ],
+       [
+        67.1,
+        67.3
+       ],
+       [
+        70.9,
+        71.2
+       ],
+       [
+        73.8,
+        75.9
+       ],
+       [
+        75.5,
+        81.0
+       ],
+       [
+        76.0,
+        86.4
+       ],
+       [
+        75.3,
+        91.8
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 52,
+      "y": 86,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 52,
+      "y": 12,
+      "text": "2 s",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 52,
+      "y": 86,
+      "r": 46,
+      "from": 45.0,
+      "to": 135.0,
+      "kind": "vel"
+     },
+     {
+      "k": "turn",
+      "x": 52,
+      "y": 86,
+      "r": 46,
+      "from": 240,
+      "to": 300,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 52,
+      "y": 148,
+      "text": "net torque",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        162,
+        86
+       ],
+       [
+        149.3,
+        65.6
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        172.3,
+        57.8
+       ],
+       [
+        165.7,
+        56.2
+       ],
+       [
+        158.9,
+        56.2
+       ],
+       [
+        152.2,
+        57.6
+       ],
+       [
+        146.1,
+        60.6
+       ],
+       [
+        140.8,
+        64.8
+       ],
+       [
+        136.6,
+        70.1
+       ],
+       [
+        133.6,
+        76.2
+       ],
+       [
+        132.2,
+        82.9
+       ],
+       [
+        138.1,
+        83.5
+       ],
+       [
+        139.3,
+        78.2
+       ],
+       [
+        141.6,
+        73.3
+       ],
+       [
+        145.0,
+        69.0
+       ],
+       [
+        149.3,
+        65.6
+       ],
+       [
+        154.2,
+        63.3
+       ],
+       [
+        159.5,
+        62.1
+       ],
+       [
+        164.9,
+        62.2
+       ],
+       [
+        170.2,
+        63.4
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 162,
+      "y": 86,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 162,
+      "y": 12,
+      "text": "4 s",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 162,
+      "y": 86,
+      "r": 46,
+      "from": 30.0,
+      "to": 150.0,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 162,
+      "y": 148,
+      "text": "no net torque",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        272,
+        86
+       ],
+       [
+        250.4,
+        96.5
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        245.0,
+        72.8
+       ],
+       [
+        242.8,
+        79.3
+       ],
+       [
+        242.0,
+        86.0
+       ],
+       [
+        242.8,
+        92.7
+       ],
+       [
+        245.0,
+        99.2
+       ],
+       [
+        248.7,
+        104.9
+       ],
+       [
+        253.5,
+        109.6
+       ],
+       [
+        259.3,
+        113.2
+       ],
+       [
+        265.8,
+        115.3
+       ],
+       [
+        267.0,
+        109.5
+       ],
+       [
+        261.9,
+        107.8
+       ],
+       [
+        257.2,
+        104.9
+       ],
+       [
+        253.3,
+        101.1
+       ],
+       [
+        250.4,
+        96.5
+       ],
+       [
+        248.6,
+        91.4
+       ],
+       [
+        248.0,
+        86.0
+       ],
+       [
+        248.6,
+        80.6
+       ],
+       [
+        250.4,
+        75.5
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 272,
+      "y": 86,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 272,
+      "y": 12,
+      "text": "6 s",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 272,
+      "y": 86,
+      "r": 46,
+      "from": 45.0,
+      "to": 135.0,
+      "kind": "vel"
+     },
+     {
+      "k": "turn",
+      "x": 272,
+      "y": 86,
+      "r": 46,
+      "from": 300,
+      "to": 240,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 272,
+      "y": 148,
+      "text": "net torque",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The net torque graph with its two areas shaded. The triangle above the axis, from 0 to 4 seconds, is plus 800. The triangle below the axis, from 4 to 8 seconds, is minus 800.",
+    "caption": "Areas in N·m·s. They have the same size and opposite signs.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "fluid",
+      "pts": [
+       [
+        48,
+        84.0
+       ],
+       [
+        48,
+        28.0
+       ],
+       [
+        148,
+        84.0
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        148,
+        84.0
+       ],
+       [
+        248,
+        84.0
+       ],
+       [
+        248,
+        140.0
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "from": [
+       48,
+       142.8
+      ],
+      "to": [
+       48,
+       16.8
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "from": [
+       48,
+       84
+      ],
+      "to": [
+       283.0,
+       84
+      ],
+      "arrow": true
+     },
+     {
+      "k": "text",
+      "x": 10,
+      "y": 4.8,
+      "text": "net torque (N·m)",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 288.0,
+      "y": 84,
+      "text": "<i>t</i> (s)",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 81.8,
+      "y": 65.8,
+      "text": "+800",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 215.5,
+      "y": 102.2,
+      "text": "−800",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 41,
+      "y": 28.0,
+      "text": "400",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 41,
+      "y": 84.0,
+      "text": "0",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 41,
+      "y": 140.0,
+      "text": "−400",
+      "anchor": "end",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 148,
+      "y": 74.0,
+      "text": "4",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 248,
+      "y": 74.0,
+      "text": "8",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        45,
+        140.0
+       ],
+       [
+        51,
+        140.0
+       ]
+      ],
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of the antenna’s angular momentum against time. It rises from 0, is level at its highest point, 800, at 4 seconds, and comes back down to 0 at 8 seconds. Then it stays at 0.",
+    "xLabel": "Time (s)",
+    "yLabel": "Angular momentum (kg·m²/s)",
+    "x": {
+     "min": 0,
+     "max": 10,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 1000,
+     "ticks": [
+      0,
+      200,
+      400,
+      600,
+      800,
+      1000
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.25,
+        96.88
+       ],
+       [
+        0.5,
+        187.5
+       ],
+       [
+        0.75,
+        271.88
+       ],
+       [
+        1.0,
+        350.0
+       ],
+       [
+        1.25,
+        421.88
+       ],
+       [
+        1.5,
+        487.5
+       ],
+       [
+        1.75,
+        546.88
+       ],
+       [
+        2.0,
+        600.0
+       ],
+       [
+        2.25,
+        646.88
+       ],
+       [
+        2.5,
+        687.5
+       ],
+       [
+        2.75,
+        721.88
+       ],
+       [
+        3.0,
+        750.0
+       ],
+       [
+        3.25,
+        771.88
+       ],
+       [
+        3.5,
+        787.5
+       ],
+       [
+        3.75,
+        796.88
+       ],
+       [
+        4.0,
+        800.0
+       ],
+       [
+        4.25,
+        796.88
+       ],
+       [
+        4.5,
+        787.5
+       ],
+       [
+        4.75,
+        771.88
+       ],
+       [
+        5.0,
+        750.0
+       ],
+       [
+        5.25,
+        721.88
+       ],
+       [
+        5.5,
+        687.5
+       ],
+       [
+        5.75,
+        646.88
+       ],
+       [
+        6.0,
+        600.0
+       ],
+       [
+        6.25,
+        546.88
+       ],
+       [
+        6.5,
+        487.5
+       ],
+       [
+        6.75,
+        421.88
+       ],
+       [
+        7.0,
+        350.0
+       ],
+       [
+        7.25,
+        271.88
+       ],
+       [
+        7.5,
+        187.5
+       ],
+       [
+        7.75,
+        96.88
+       ],
+       [
+        8.0,
+        0.0
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "<i>L</i> is biggest when the net torque is zero, at 4 s.",
+    "marks": [
+     {
+      "x": 4,
+      "y": 800,
+      "text": "fastest"
+     },
+     {
+      "x": 8,
+      "y": 0,
+      "text": "at rest"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p63h",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "setup",
+  "difficulty": 2,
+  "stem": "<p>The round seat of a stool turns about a vertical post through its center, the axis. Counterclockwise is +. The seat’s rotational inertia <i>I</i> about the axis is known. After you spin the empty seat and let go, the only torque on it is a constant friction torque.</p><p>Students want to find the size of this friction torque. They spin the seat counterclockwise and let go. They measure its angular velocity <i>ω</i><sub>0</sub> just after they let go, and the time <i>t</i> until it stops. They do this for many different values of <i>ω</i><sub>0</sub>.</p><p>Which graph should be a straight line whose slope <em>equals</em> the size of the friction torque?</p>",
+  "choices": [
+   "<i>I</i><i>ω</i><sub>0</sub> on the vertical axis and <i>t</i> on the horizontal axis",
+   "<i>t</i> on the vertical axis and <i>I</i><i>ω</i><sub>0</sub> on the horizontal axis",
+   "<i>ω</i><sub>0</sub> on the vertical axis and <i>t</i> on the horizontal axis",
+   "½<i>I</i><i>ω</i><sub>0</sub><sup>2</sup> on the vertical axis and <i>t</i> on the horizontal axis"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. Friction takes away all of the starting angular momentum: <i>I</i><i>ω</i><sub>0</sub> = <i>τ</i><sub>f</sub><i>t</i>. So <i>I</i><i>ω</i><sub>0</sub> against <i>t</i> is a straight line through zero with slope <i>τ</i><sub>f</sub>.",
+   "Has the right two quantities, but swaps the axes. This is a straight line too, but its slope is time ÷ angular momentum, which is 1/<i>τ</i><sub>f</sub>.",
+   "This is a straight line, but its slope is <i>ω</i><sub>0</sub>/<i>t</i> = <i>τ</i><sub>f</sub>/<i>I</i>. That is the size of the angular acceleration. You would still have to multiply it by <i>I</i>.",
+   "Uses kinetic energy. The energy that friction takes away is torque × <em>angle</em>, not torque × time. Against time, this graph is a curve."
+  ],
+  "why": "Torque × time equals the change in angular momentum. So put angular momentum on the vertical axis and time on the horizontal axis. Then rise ÷ run is a torque.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The seat turns counterclockwise (+), and friction’s torque is clockwise (−). Call the size of the torque <i>τ</i><sub>f</sub>.</li><li>The students measure a time, so use Δ<i>L</i> = <i>τ</i>Δ<i>t</i>. Friction is the only torque, so it is the net torque.</li><li>The seat starts with <i>I</i><i>ω</i><sub>0</sub> and ends with 0. So 0 − <i>I</i><i>ω</i><sub>0</sub> = −<i>τ</i><sub>f</sub><i>t</i>, or <i>I</i><i>ω</i><sub>0</sub> = <i>τ</i><sub>f</sub><i>t</i>.</li><li>Compare this with a straight line through zero, <i>y</i> = (slope)<i>x</i>. Here <i>y</i> is <i>I</i><i>ω</i><sub>0</sub>, <i>x</i> is <i>t</i>, and the slope is <i>τ</i><sub>f</sub>.</li><li>The graph in Picture it shows an example. The line rises 3.0 kg·m<sup>2</sup>/s in 12 s. The slope is 3.0/12 = 0.25 N·m, the size of the friction torque.</li><li>Check the units: (kg·m<sup>2</sup>/s)/s = N·m. That is a torque, as it should be.</li></ol>",
+  "takeaway": "To choose a graph, write the equation first and match it to <i>y</i> = (slope)<i>x</i>. Angular momentum up and time across gives a slope that is a torque.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The stool’s seat seen from above. It turns counterclockwise with angular velocity omega zero at the start. The friction torque on it is clockwise.",
+    "caption": "Seen from above. Green: angular velocity. Blue: friction’s torque.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 130,
+      "y": 84,
+      "r": 50,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 130,
+      "y": 84,
+      "r": 62,
+      "from": 35,
+      "to": 145,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 130,
+      "y": 8,
+      "text": "<i>ω</i><sub>0</sub> at the start",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 130,
+      "y": 84,
+      "r": 28,
+      "from": 140,
+      "to": 40,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 130,
+      "y": 102,
+      "text": "friction",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 130,
+      "y": 84,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of I omega zero against stopping time with made-up data. Four data points lie close to a best-fit line through zero. A marked point on the line is at 12 seconds and 3.0 kilogram meters squared per second. Dashed lines show the run of 12 seconds and the rise of 3.0.",
+    "xLabel": "Stopping time (s)",
+    "yLabel": "Iω₀ (kg·m²/s)",
+    "x": {
+     "min": 0,
+     "max": 20,
+     "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 5,
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "series": [
+     {
+      "name": "best-fit line",
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        18,
+        4.5
+       ]
+      ]
+     },
+     {
+      "name": "data",
+      "mode": "points",
+      "pts": [
+       [
+        4.3,
+        1
+       ],
+       [
+        7.7,
+        2
+       ],
+       [
+        14.2,
+        3.5
+       ],
+       [
+        15.8,
+        4
+       ]
+      ]
+     },
+     {
+      "name": "rise and run",
+      "mode": "line",
+      "dash": true,
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        12,
+        0
+       ],
+       [
+        12,
+        3
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "Made-up data for <i>I</i> = 0.50 kg·m<sup>2</sup>. Slope = 3.0/12 = 0.25 N·m.",
+    "marks": [
+     {
+      "x": 12,
+      "y": 3,
+      "text": "(12, 3.0)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p63i",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "setup",
+  "difficulty": 2,
+  "trap": true,
+  "stem": "<p>A globe with radius <i>R</i> and rotational inertia <i>I</i> turns about a line through its poles, the axis. Ignore friction in its axle. Seen from above its north pole, the globe turns <em>clockwise</em>, and its angular speed is <i>ω</i>.</p><p>You touch the globe’s equator with a finger and drag it <em>counterclockwise</em>, which is +. Your finger pulls along the equator with a constant force <i>F</i>, at a right angle to the radius. When you let go, the globe turns counterclockwise with angular speed <i>ω</i>/2. For how long did your finger pull?</p>",
+  "choices": [
+   "<i>I</i><i>ω</i>/(2<i>R</i><i>F</i>)",
+   "3<i>I</i><i>ω</i>/(2<i>F</i>)",
+   "3<i>I</i><i>ω</i>/(2<i>R</i><i>F</i>)",
+   "<i>I</i><i>ω</i>/(<i>R</i><i>F</i>)"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Subtracts the sizes: <i>ω</i> − <i>ω</i>/2 = <i>ω</i>/2. The globe turns around, so its angular velocity goes from −<i>ω</i> to +<i>ω</i>/2. That is a change of 3<i>ω</i>/2.",
+   "Uses the force in place of the torque. Angular momentum changes by torque × time, and the torque of the pull is <i>R</i><i>F</i>.",
+   "Correct. The angular momentum goes from −<i>I</i><i>ω</i> to +½<i>I</i><i>ω</i>, a change of 3<i>I</i><i>ω</i>/2. The torque is <i>R</i><i>F</i>, so the time is (3<i>I</i><i>ω</i>/2)/(<i>R</i><i>F</i>).",
+   "Finds only the time to stop the globe. After that, your finger still has to get it turning the other way, up to <i>ω</i>/2."
+  ],
+  "why": "Torque × time equals the change in angular momentum, final minus initial. The globe turns around, so the change is bigger than either value alone.",
+  "solution": "<ol><li>Look at the drawings in Picture it. The globe turns clockwise before the pull and counterclockwise after it. In the bar chart, each block is ½<i>I</i><i>ω</i>.</li><li><b>Start.</b> Clockwise is −, so <i>L</i><sub>0</sub> = −<i>I</i><i>ω</i>.</li><li><b>End.</b> Counterclockwise is +, so <i>L</i> = +<i>I</i>(<i>ω</i>/2) = ½<i>I</i><i>ω</i>.</li><li><b>Change.</b> Δ<i>L</i> = ½<i>I</i><i>ω</i> − (−<i>I</i><i>ω</i>) = 3<i>I</i><i>ω</i>/2.</li><li><b>Torque.</b> Your finger pulls at the distance <i>R</i> from the axis, at a right angle to the radius. So <i>τ</i> = <i>R</i><i>F</i>, counterclockwise (+). It is the only torque about the axis.</li><li><b>Time.</b> Δ<i>L</i> = <i>τ</i>Δ<i>t</i>, so Δ<i>t</i> = Δ<i>L</i>/<i>τ</i> = 3<i>I</i><i>ω</i>/(2<i>R</i><i>F</i>).</li></ol>",
+  "takeaway": "When the turning flips direction, give each <i>L</i> its sign before you subtract. Then divide by the torque, not by the force.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The globe seen from above its north pole, three times. Before: it turns clockwise with angular speed omega. During the pull: the force F acts at the right edge, a distance R from the axis, along the equator, counterclockwise. After: it turns counterclockwise with angular speed omega over 2, and its arrow is half as long.",
+    "caption": "Seen from above the north pole. Green: angular velocity. Blue: your finger’s pull.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 50,
+      "y": 100,
+      "r": 32,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "text",
+      "x": 50,
+      "y": 14,
+      "text": "before",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 50,
+      "y": 31,
+      "text": "−<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 50,
+      "y": 100,
+      "r": 44,
+      "from": 150,
+      "to": 30,
+      "kind": "vel"
+     },
+     {
+      "k": "pivot",
+      "x": 50,
+      "y": 100,
+      "style": "pin"
+     },
+     {
+      "k": "circle",
+      "x": 156,
+      "y": 100,
+      "r": 32,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "text",
+      "x": 156,
+      "y": 14,
+      "text": "pull",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 156,
+      "y": 31,
+      "text": "torque +<i>R</i><i>F</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        156,
+        100
+       ],
+       [
+        188,
+        100
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 170,
+      "y": 112,
+      "text": "<i>R</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       188,
+       100
+      ],
+      "to": [
+       188,
+       54
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 196,
+      "y": 66,
+      "text": "<i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 156,
+      "y": 100,
+      "style": "pin"
+     },
+     {
+      "k": "circle",
+      "x": 272,
+      "y": 100,
+      "r": 32,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "text",
+      "x": 272,
+      "y": 14,
+      "text": "after",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 272,
+      "y": 31,
+      "text": "+<i>ω</i>/2",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 272,
+      "y": 100,
+      "r": 44,
+      "from": 60,
+      "to": 120,
+      "kind": "vel"
+     },
+     {
+      "k": "pivot",
+      "x": 272,
+      "y": 100,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "blocks": true,
+    "alt": "Bar chart in blocks of one half I omega. Before: minus 2 blocks. Angular impulse: plus 3 blocks. After: plus 1 block.",
+    "caption": "Each block is ½<i>I</i><i>ω</i>. −2 + 3 = +1, so the pull adds 3 blocks.",
+    "groups": [
+     {
+      "title": "Before",
+      "bars": [
+       {
+        "label": "<i>L</i><sub>0</sub>",
+        "value": -2
+       }
+      ]
+     },
+     {
+      "title": "Angular impulse",
+      "flow": true,
+      "bars": [
+       {
+        "label": "<i>τ</i>Δ<i>t</i>",
+        "value": 3
+       }
+      ]
+     },
+     {
+      "title": "After",
+      "bars": [
+       {
+        "label": "<i>L</i>",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p63j",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "scale",
+  "difficulty": 3,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>You start a toy gyroscope by pulling a cord that is wound around its axle. Gyroscopes A and B have axles of the same radius, and equal lengths of cord are wound around them. Each one turns about its axle, the axis. The picture shows them from above. The cords don’t slip, friction is too small to matter, and counterclockwise is +.</p><p>Both start at rest. You pull each cord with the same constant force <i>F</i> until all of the cord has come off. Gyroscope A has rotational inertia <i>I</i>, and it ends with angular momentum <i>L</i>. Gyroscope B has rotational inertia <i>I</i>/4. With what angular momentum does gyroscope B end?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two gyroscopes seen from above. Each is a wheel on a small axle. A cord around each axle is pulled to the right with the same force F. Gyroscope A has rotational inertia I. Gyroscope B has rotational inertia I over 4.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 66,
+      "y": 88,
+      "r": 42,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 66,
+      "y": 88,
+      "r": 13,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "arrow",
+      "from": [
+       66,
+       101
+      ],
+      "to": [
+       132,
+       101
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 138,
+      "y": 101,
+      "text": "<i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 66,
+      "y": 88,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 150,
+      "text": "gyroscope A",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 167,
+      "text": "<i>I</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "circle",
+      "x": 228,
+      "y": 88,
+      "r": 42,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 228,
+      "y": 88,
+      "r": 13,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "arrow",
+      "from": [
+       228,
+       101
+      ],
+      "to": [
+       294,
+       101
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 300,
+      "y": 101,
+      "text": "<i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 228,
+      "y": 88,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 228,
+      "y": 150,
+      "text": "gyroscope B",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 228,
+      "y": 167,
+      "text": "<i>I</i>/4",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "<i>L</i>/4",
+   "<i>L</i>/2",
+   "<i>L</i>",
+   "2<i>L</i>"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Uses only the rotational inertia, as if both ended at the same <i>ω</i>. But gyroscope B is easier to speed up, so it ends up turning faster.",
+   "Correct. The torque and the angle are the same, but gyroscope B turns through that angle in half the time. The same torque for half the time gives half the angular momentum.",
+   "Thinks that the same torque always gives the same angular momentum. That needs the same <em>time</em>. Here the cords have the same length, so the <em>angle</em> is the same, and the times are different.",
+   "This is how the angular <em>velocities</em> compare. Gyroscope B ends up turning twice as fast. But it has only ¼ of the rotational inertia: (¼)(2) = ½."
+  ],
+  "why": "The change in angular momentum is torque × time, not torque × angle. The gyroscope with less rotational inertia uses up its cord sooner, so the torque acts on it for less time.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. Each cord pulls at the edge of its axle. The force and the axle radius are the same, so the torque <i>τ</i> is the same. The cords are equally long, so both gyroscopes turn through the same angle Δ<i>θ</i>.</li><li>From rest, <i>L</i> = <i>τ</i>Δ<i>t</i>. The torque is the same, so compare the <em>times</em>.</li><li>The torque is constant, so <i>α</i> = <i>τ</i>/<i>I</i> is constant. With ¼ of the rotational inertia, gyroscope B has 4 times the angular acceleration.</li><li>From rest, Δ<i>θ</i> = ½<i>α</i><i>t</i><sup>2</sup> (topic 5.1), so <i>t</i><sup>2</sup> = 2Δ<i>θ</i>/<i>α</i>. With 4 times the <i>α</i>, <i>t</i><sup>2</sup> is ¼ as big. So the time is ½ as long.</li><li>The same torque for half the time gives half the angular momentum: <i>L</i>/2. In the second sketch, gyroscope B’s area is half as wide.</li><li>Check with <i>ω</i> = <i>α</i><i>t</i>: 4 times the <i>α</i> for half the time gives 2<i>ω</i>. Then (¼<i>I</i>)(2<i>ω</i>) = ½<i>I</i><i>ω</i>. It matches.</li></ol>",
+  "takeaway": "The same torque for the same <em>time</em> gives the same angular momentum. Through the same <em>angle</em>, the object with less <i>I</i> finishes sooner and gains less.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Both gyroscopes from above just as their cords come off. The same force F pulls on each axle. Gyroscope A turns at omega. Gyroscope B, with one fourth of the rotational inertia, turns at 2 omega, and its arrow is twice as long.",
+    "caption": "Just as the cord comes off. Blue: the pull. Green: angular velocity.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 66,
+      "y": 88,
+      "r": 42,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 66,
+      "y": 88,
+      "r": 13,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "arrow",
+      "from": [
+       66,
+       101
+      ],
+      "to": [
+       132,
+       101
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 138,
+      "y": 101,
+      "text": "<i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 66,
+      "y": 88,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 150,
+      "text": "gyroscope A",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 167,
+      "text": "<i>I</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 66,
+      "y": 88,
+      "r": 54,
+      "from": 62.5,
+      "to": 117.5,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 18,
+      "text": "<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "circle",
+      "x": 228,
+      "y": 88,
+      "r": 42,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 228,
+      "y": 88,
+      "r": 13,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "arrow",
+      "from": [
+       228,
+       101
+      ],
+      "to": [
+       294,
+       101
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 300,
+      "y": 101,
+      "text": "<i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 228,
+      "y": 88,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 228,
+      "y": 150,
+      "text": "gyroscope B",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 228,
+      "y": 167,
+      "text": "<i>I</i>/4",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 228,
+      "y": 88,
+      "r": 54,
+      "from": 35.0,
+      "to": 145.0,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 228,
+      "y": 18,
+      "text": "2<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two shaded rectangles on graphs of torque against time, with the same height tau. Gyroscope A’s is as wide as the time t, and its area is L. Gyroscope B’s is half as wide, and its area is L over 2.",
+    "caption": "Torque up, time across. The area is the angular momentum gained.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "fluid",
+      "pts": [
+       [
+        36,
+        110
+       ],
+       [
+        36,
+        50
+       ],
+       [
+        128,
+        50
+       ],
+       [
+        128,
+        110
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "from": [
+       36,
+       110
+      ],
+      "to": [
+       36,
+       22
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "from": [
+       36,
+       110
+      ],
+      "to": [
+       148,
+       110
+      ],
+      "arrow": true
+     },
+     {
+      "k": "text",
+      "x": 82.0,
+      "y": 80.0,
+      "text": "<i>L</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 28,
+      "y": 50,
+      "text": "<i>τ</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 128,
+      "y": 124,
+      "text": "<i>t</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 82,
+      "y": 144,
+      "text": "gyroscope A",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "fluid",
+      "pts": [
+       [
+        212,
+        110
+       ],
+       [
+        212,
+        50
+       ],
+       [
+        258,
+        50
+       ],
+       [
+        258,
+        110
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "from": [
+       212,
+       110
+      ],
+      "to": [
+       212,
+       22
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "from": [
+       212,
+       110
+      ],
+      "to": [
+       324,
+       110
+      ],
+      "arrow": true
+     },
+     {
+      "k": "text",
+      "x": 235.0,
+      "y": 80.0,
+      "text": "<i>L</i>/2",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 204,
+      "y": 50,
+      "text": "<i>τ</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 258,
+      "y": 124,
+      "text": "<i>t</i>/2",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 258,
+      "y": 144,
+      "text": "gyroscope B",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "alt": "Table comparing the gyroscopes. Rotational inertia: I and I over 4. Angular acceleration: alpha and 4 alpha. Time: t and t over 2. Final angular velocity: omega and 2 omega. Final angular momentum: L and L over 2.",
+    "headers": [
+     "",
+     "A",
+     "B"
+    ],
+    "rows": [
+     [
+      "rotational inertia",
+      "<i>I</i>",
+      "<i>I</i>/4"
+     ],
+     [
+      "angular acceleration",
+      "<i>α</i>",
+      "4<i>α</i>"
+     ],
+     [
+      "time",
+      "<i>t</i>",
+      "<i>t</i>/2"
+     ],
+     [
+      "final angular velocity",
+      "<i>ω</i>",
+      "2<i>ω</i>"
+     ],
+     [
+      "final angular momentum",
+      "<i>L</i>",
+      "<i>L</i>/2"
+     ]
+    ],
+    "caption": "Same torque, same angle."
+   }
+  ]
+ },
+ {
+  "id": "p63k",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "calc",
+  "difficulty": 1,
+  "ordered": true,
+  "stem": "<p>A batter swings a bat. Treat the bat as a rigid object that turns about a fixed axis at the end of its handle. About this axis, its rotational inertia is 0.30 kg·m<sup>2</sup>. Seen from above, it turns counterclockwise, which is +.</p><p>The bat starts at rest. After 0.15 s, its angular velocity is 30 rad/s. What is the average net torque on the bat during the swing?</p>",
+  "choices": [
+   "1.4 N·m",
+   "9.0 N·m",
+   "30 N·m",
+   "60 N·m"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Multiplies by the time: (9.0)(0.15) is about 1.4. Angular momentum is already torque × time. To get back to the torque, <em>divide</em> by the time.",
+   "Stops at the change in angular momentum, 9.0 kg·m<sup>2</sup>/s. That is an angular impulse, not a torque. Divide it by the time, 0.15 s.",
+   "Finds ½(9.0)/0.15 = 30. The ½ belongs to kinetic energy, ½<i>I</i><i>ω</i><sup>2</sup>. Angular momentum is just <i>I</i><i>ω</i>, with no ½.",
+   "Correct. The angular momentum goes from 0 to (0.30 kg·m<sup>2</sup>)(30 rad/s) = 9.0 kg·m<sup>2</sup>/s. Then <i>τ</i><sub>avg</sub> = 9.0/0.15 = 60 N·m."
+  ],
+  "why": "The average net torque times the time equals the change in angular momentum. So the average net torque is that change divided by the time.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The bat starts at rest and ends at 30 rad/s, counterclockwise. The graph shows a net torque that grows and then fades. The dashed line is its average.</li><li><b>Start.</b> The bat is at rest, so <i>L</i><sub>0</sub> = 0.</li><li><b>End.</b> The bat is rigid, so <i>L</i> = <i>I</i><i>ω</i> = (0.30 kg·m<sup>2</sup>)(30 rad/s) = 9.0 kg·m<sup>2</sup>/s.</li><li><b>Change.</b> Δ<i>L</i> = 9.0 − 0 = 9.0 kg·m<sup>2</sup>/s.</li><li><b>Average torque.</b> <i>τ</i><sub>avg</sub> = Δ<i>L</i>/Δ<i>t</i> = (9.0 kg·m<sup>2</sup>/s)/(0.15 s) = 60 N·m. It is positive, so it is counterclockwise.</li></ol>",
+  "takeaway": "Average net torque = change in angular momentum ÷ time. The shorter the swing, the bigger the torque you need for the same final angular velocity.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A bat seen from above at the start and at the end of a swing. It turns counterclockwise about an axis at the end of its handle. At the start it is at rest. At the end it turns at 30 radians per second.",
+    "caption": "Seen from above. Dashed: the bat at the start. Green: which way it turns.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        92.9,
+        125.6
+       ],
+       [
+        111.7,
+        161.0
+       ],
+       [
+        123.7,
+        193.1
+       ],
+       [
+        137.8,
+        221.8
+       ],
+       [
+        144.2,
+        225.2
+       ],
+       [
+        153.0,
+        220.5
+       ],
+       [
+        153.7,
+        213.4
+       ],
+       [
+        137.8,
+        185.6
+       ],
+       [
+        117.9,
+        157.7
+       ],
+       [
+        99.1,
+        122.4
+       ],
+       [
+        92.9,
+        125.6
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        99.2,
+        125.4
+       ],
+       [
+        115.5,
+        88.9
+       ],
+       [
+        133.4,
+        59.7
+       ],
+       [
+        147.3,
+        30.8
+       ],
+       [
+        146.1,
+        23.7
+       ],
+       [
+        137.0,
+        19.6
+       ],
+       [
+        130.9,
+        23.5
+       ],
+       [
+        118.8,
+        53.1
+       ],
+       [
+        109.1,
+        86.0
+       ],
+       [
+        92.8,
+        122.6
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 96,
+      "y": 124,
+      "r": 84,
+      "from": -40,
+      "to": 44,
+      "kind": "vel"
+     },
+     {
+      "k": "pivot",
+      "x": 96,
+      "y": 124,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 86,
+      "y": 124,
+      "text": "axis",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 166.3,
+      "y": 222.0,
+      "text": "start: at rest",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 158.8,
+      "y": 20.4,
+      "text": "end: 30 rad/s",
+      "anchor": "start",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of net torque against time for the swing. The net torque rises from 0 to a highest point in the middle and falls back to 0 at 0.15 seconds. A dashed level line shows the average, 60 newton-meters.",
+    "xLabel": "Time (s)",
+    "yLabel": "Net torque (N·m)",
+    "x": {
+     "min": 0,
+     "max": 0.15,
+     "ticks": [
+      0,
+      0.05,
+      0.1,
+      0.15
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 100,
+     "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+     ]
+    },
+    "series": [
+     {
+      "name": "net torque (an example)",
+      "mode": "curve",
+      "pts": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.00937,
+        18.39
+       ],
+       [
+        0.01875,
+        36.07
+       ],
+       [
+        0.02812,
+        52.36
+       ],
+       [
+        0.0375,
+        66.64
+       ],
+       [
+        0.04688,
+        78.36
+       ],
+       [
+        0.05625,
+        87.07
+       ],
+       [
+        0.06563,
+        92.44
+       ],
+       [
+        0.075,
+        94.25
+       ],
+       [
+        0.08437,
+        92.44
+       ],
+       [
+        0.09375,
+        87.07
+       ],
+       [
+        0.10312,
+        78.36
+       ],
+       [
+        0.1125,
+        66.64
+       ],
+       [
+        0.12187,
+        52.36
+       ],
+       [
+        0.13125,
+        36.07
+       ],
+       [
+        0.14062,
+        18.39
+       ],
+       [
+        0.15,
+        0.0
+       ]
+      ]
+     },
+     {
+      "name": "average",
+      "mode": "line",
+      "dash": true,
+      "pts": [
+       [
+        0,
+        60
+       ],
+       [
+        0.15,
+        60
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "The areas under the curve and under the dashed line are the same: 60 N·m × 0.15 s = 9.0 N·m·s."
+   }
+  ]
+ },
+ {
+  "id": "p63l",
+  "topic": "6.3",
+  "unit": 6,
+  "skill": "concept",
+  "difficulty": 3,
+  "trap": true,
+  "stem": "<p>You stand at the edge of a high cliff and throw a stone straight out, level, to the right. The stone leaves your hand at point P. Ignore the air. The system is the stone, and all angular momentum is about point P.</p><p>What happens to the size of the stone’s angular momentum about P while the stone falls?</p>",
+  "choices": [
+   "It stays zero, because the stone doesn’t go around P in a circle.",
+   "It isn’t zero, but it stays the same, because nothing pushes the stone sideways.",
+   "It grows at a steady rate, because the force of gravity on the stone is constant.",
+   "It grows faster and faster, because gravity’s torque about P gets bigger and bigger."
+  ],
+  "answer": 3,
+  "rationales": [
+   "An object doesn’t have to move in a circle. It has angular momentum about any point that isn’t on the line of its motion. As soon as the stone starts to fall, that line no longer goes through P.",
+   "Mixes this up with the stone’s level velocity, which does stay the same. Angular momentum changes when there is a <em>torque</em>, and gravity pulls down at a place to the right of P. That is a torque about P.",
+   "Uses the force in place of the torque. Gravity’s force is constant, but its lever arm about P grows as the stone moves out. So the torque grows, and <i>L</i> changes faster and faster.",
+   "Correct. Gravity’s lever arm is the level distance from P to the stone, and it keeps growing. So the torque keeps growing, and <i>L</i> changes more every second."
+  ],
+  "why": "The net torque tells how fast angular momentum changes. Gravity’s force on the stone is constant, but its lever arm about P keeps growing. So its torque grows too.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The gravity arrow is the same each time. But the level distance from P to the stone, gravity’s lever arm, gets longer and longer.</li><li>At first the stone is right at P, so <i>r</i> = 0 and its angular momentum about P is zero.</li><li>Gravity is the only force on the stone. Its torque about P is lever arm × <i>m</i><i>g</i>, clockwise. The lever arm grows, so the torque grows.</li><li>Δ<i>L</i> = <i>τ</i>Δ<i>t</i>. A bigger torque gives a bigger change each second. The torque is always clockwise, so <i>L</i> keeps growing in that direction, faster and faster.</li><li>The sketch uses a 0.2 kg stone thrown at 10 m/s, with <i>g</i> = 10 m/s<sup>2</sup>. Its weight is 2 N. The torque is 20 N·m at 1 s, 40 N·m at 2 s and 60 N·m at 3 s.</li><li>So a graph of torque against time is a straight line from zero. Its area up to 1 s is ½(1 s)(20 N·m) = 10 N·m·s. Up to 2 s it is 40, and up to 3 s it is 90. These are the values in the <i>L</i> graph.</li></ol>",
+  "takeaway": "A constant force can make a changing torque. Check the lever arm about your point: if it grows, <i>L</i> changes faster and faster.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A stone flies off a cliff from point P along a curved path. It is shown at 1, 2 and 3 seconds. The force of gravity on it is the same each time. Its level distance from P is 10 m, then 20 m, then 30 m.",
+    "caption": "Blue: gravity’s pull, always the same. The lines at the top show its lever arm about P.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        6,
+        78
+       ],
+       [
+        50,
+        78
+       ],
+       [
+        50,
+        306.8
+       ],
+       [
+        6,
+        306.8
+       ]
+      ]
+     },
+     {
+      "k": "path",
+      "pts": [
+       [
+        56.0,
+        70.0
+       ],
+       [
+        67.5,
+        71.4
+       ],
+       [
+        79.0,
+        75.8
+       ],
+       [
+        90.5,
+        82.9
+       ],
+       [
+        102.0,
+        93.0
+       ],
+       [
+        113.5,
+        105.9
+       ],
+       [
+        125.0,
+        121.8
+       ],
+       [
+        136.5,
+        140.4
+       ],
+       [
+        148.0,
+        162.0
+       ],
+       [
+        159.5,
+        186.4
+       ],
+       [
+        171.0,
+        213.8
+       ],
+       [
+        182.5,
+        243.9
+       ],
+       [
+        194.0,
+        277.0
+       ]
+      ],
+      "smooth": true,
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "pivot",
+      "x": 56,
+      "y": 70,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 44,
+      "y": 64,
+      "text": "<b>P</b>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        102.0,
+        84.0
+       ],
+       [
+        102.0,
+        43
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       56,
+       47
+      ],
+      "to": [
+       102.0,
+       47
+      ]
+     },
+     {
+      "k": "text",
+      "x": 108.0,
+      "y": 47,
+      "text": "10 m",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "ball",
+      "x": 102.0,
+      "y": 93.0,
+      "r": 7
+     },
+     {
+      "k": "arrow",
+      "from": [
+       102.0,
+       100.0
+      ],
+      "to": [
+       102.0,
+       134.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 114.0,
+      "y": 95.0,
+      "text": "1 s",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        148.0,
+        153.0
+       ],
+       [
+        148.0,
+        24
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       56,
+       28
+      ],
+      "to": [
+       148.0,
+       28
+      ]
+     },
+     {
+      "k": "text",
+      "x": 154.0,
+      "y": 28,
+      "text": "20 m",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "ball",
+      "x": 148.0,
+      "y": 162.0,
+      "r": 7
+     },
+     {
+      "k": "arrow",
+      "from": [
+       148.0,
+       169.0
+      ],
+      "to": [
+       148.0,
+       203.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 160.0,
+      "y": 164.0,
+      "text": "2 s",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        194.0,
+        268.0
+       ],
+       [
+        194.0,
+        5
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       56,
+       9
+      ],
+      "to": [
+       194.0,
+       9
+      ]
+     },
+     {
+      "k": "text",
+      "x": 200.0,
+      "y": 9,
+      "text": "30 m",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "ball",
+      "x": 194.0,
+      "y": 277.0,
+      "r": 7
+     },
+     {
+      "k": "arrow",
+      "from": [
+       194.0,
+       284.0
+      ],
+      "to": [
+       194.0,
+       318.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 206.0,
+      "y": 279.0,
+      "text": "3 s",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        56,
+        62
+       ],
+       [
+        56,
+        5
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 110.0,
+      "y": 126.0,
+      "text": "<i>m</i><i>g</i>",
+      "anchor": "start",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of the size of the stone’s angular momentum about P against time. It curves upward from 0 and gets steeper: 10 at 1 second, 40 at 2 seconds and 90 at 3 seconds.",
+    "xLabel": "Time (s)",
+    "yLabel": "Size of L (kg·m²/s)",
+    "x": {
+     "min": 0,
+     "max": 3,
+     "ticks": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 100,
+     "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+     ]
+    },
+    "series": [
+     {
+      "mode": "curve",
+      "pts": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.25,
+        0.625
+       ],
+       [
+        0.5,
+        2.5
+       ],
+       [
+        0.75,
+        5.625
+       ],
+       [
+        1.0,
+        10.0
+       ],
+       [
+        1.25,
+        15.625
+       ],
+       [
+        1.5,
+        22.5
+       ],
+       [
+        1.75,
+        30.625
+       ],
+       [
+        2.0,
+        40.0
+       ],
+       [
+        2.25,
+        50.625
+       ],
+       [
+        2.5,
+        62.5
+       ],
+       [
+        2.75,
+        75.625
+       ],
+       [
+        3.0,
+        90.0
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "The slope is the size of gravity’s torque about P. It gets steeper and steeper.",
+    "marks": [
+     {
+      "x": 1,
+      "y": 10,
+      "text": "10"
+     },
+     {
+      "x": 2,
+      "y": 40,
+      "text": "40"
+     },
+     {
+      "x": 3,
+      "y": 90,
+      "text": "90",
+      "at": [
+       -9,
+       -5,
+       "end"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

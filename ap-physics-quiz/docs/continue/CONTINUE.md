@@ -8,8 +8,9 @@
   free-response questions per unit). The tests page has a Unit test card, and the full tests stay on Units 1 and 2 unless switched.
 
 ## Next, in this order
-1. Practice questions for Units 6–8, in course order: 6.1–6.3, then 6.4–6.6 with the two free-response questions
-   (see the last section here).
+1. Practice questions for Units 6–8, in course order. 6.1–6.3 are written, solved blind and read (36 questions in
+   `drafts/mcq-6.N.json`; put them back at `S/t6/6.N/mcq.json` and merge them). Then 6.4–6.6 with the two free-response
+   questions, Unit 7 and Unit 8 (see the last section here).
 2. Optional: about 25 wide diagrams still have small words on a phone (most of all the force pairs in 2.3);
    `tools/browser-phone-text-size.js` lists them.
 Publish in small batches as reviews finish. The owner pays in usage: run one workflow at a time.

@@ -1,0 +1,5173 @@
+[
+ {
+  "id": "p61a",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "concept",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>A toy top spins at a steady rate. It stands straight up and stays on one spot, so its center of mass is at rest. The axis goes straight up through its center. Seen from above, the top turns counterclockwise, which is +.</p><p>Does the top have kinetic energy? Which answer gives a correct reason?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Side view of a toy top standing upright on its tip on the floor. A dashed vertical line through its center is the axis. A curved arrow shows that it spins.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 40,
+      "x2": 180,
+      "y": 134
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        100,
+        8
+       ],
+       [
+        100,
+        134
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        97,
+        34
+       ],
+       [
+        103,
+        34
+       ],
+       [
+        103,
+        56
+       ],
+       [
+        150,
+        66
+       ],
+       [
+        150,
+        76
+       ],
+       [
+        105,
+        129
+       ],
+       [
+        100,
+        134
+       ],
+       [
+        95,
+        129
+       ],
+       [
+        50,
+        76
+       ],
+       [
+        50,
+        66
+       ],
+       [
+        97,
+        56
+       ]
+      ]
+     },
+     {
+      "k": "path",
+      "pts": [
+       [
+        60,
+        36
+       ],
+       [
+        68,
+        43
+       ],
+       [
+        84,
+        48
+       ],
+       [
+        100,
+        49
+       ],
+       [
+        116,
+        48
+       ],
+       [
+        134,
+        42
+       ]
+      ],
+      "smooth": true,
+      "arrow": true
+     },
+     {
+      "k": "text",
+      "x": 144,
+      "y": 38,
+      "text": "spins",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 92,
+      "y": 14,
+      "text": "axis",
+      "anchor": "end",
+      "size": 12,
+      "muted": true
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "No, because its center of mass isn’t moving.",
+   "No, because the two sides move in opposite directions, so their energies cancel.",
+   "Yes, because anything that has rotational inertia has kinetic energy.",
+   "Yes, because its bits are moving, and each moving bit has kinetic energy."
+  ],
+  "answer": 3,
+  "rationales": [
+   "Treats the top like a single dot at its center of mass. The center is at rest, but every other bit goes around it, and those bits have kinetic energy.",
+   "Treats energy like velocity. Opposite velocities can cancel, but kinetic energy has no direction and is never negative. So the energies of the two sides add.",
+   "Right answer, wrong reason. The top has the same rotational inertia when it isn’t spinning, and then it has no kinetic energy. It has to turn.",
+   "Correct. Only the center is at rest. Every other bit moves in a circle, so it has its own ½<i>m</i><i>v</i><sup>2</sup>. Together, that is the top’s rotational kinetic energy."
+  ],
+  "why": "Rotational kinetic energy is the kinetic energy of all the moving bits, added up. The center of mass can be at rest while the other bits move.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. It shows the top from above. Each green arrow is the velocity of one bit. Bits farther from the axis move faster. Only the center is at rest.</li><li>A moving bit of mass <i>m</i> has kinetic energy ½<i>m</i><i>v</i><sup>2</sup>. The <i>v</i> is squared, so this is never negative. It doesn’t matter which way the bit moves.</li><li>So nothing cancels. Add up all the bits, and you get more than zero.</li><li>That sum is the rotational kinetic energy, <i>K</i><sub>rot</sub> = ½<i>I</i><i>ω</i><sup>2</sup>. The top is turning, so <i>ω</i> isn’t zero, and <i>K</i><sub>rot</sub> isn’t zero.</li><li>The bar chart shows the two parts. The moving-along part, ½<i>M</i><i>v</i><sub>cm</sub><sup>2</sup>, is zero, because the center of mass is at rest. The spinning part isn’t.</li></ol>",
+  "takeaway": "Something that spins in place has kinetic energy, because its bits are moving. Kinetic energy has no direction, so it can’t cancel.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The top seen from above. Green velocity arrows on eight bits all point counterclockwise around the center. The four bits at the edge have arrows twice as long as the four bits halfway out. The center has no arrow.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 112,
+      "y": 104,
+      "r": 74,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "dots",
+      "r": 3.5,
+      "pts": [
+       [
+        186.0,
+        104.0
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       186.0,
+       104.0
+      ],
+      "to": [
+       186.0,
+       60.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "dots",
+      "r": 3.5,
+      "pts": [
+       [
+        149.0,
+        104.0
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       149.0,
+       104.0
+      ],
+      "to": [
+       149.0,
+       82.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "dots",
+      "r": 3.5,
+      "pts": [
+       [
+        112.0,
+        30.0
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       112.0,
+       30.0
+      ],
+      "to": [
+       68.0,
+       30.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "dots",
+      "r": 3.5,
+      "pts": [
+       [
+        112.0,
+        67.0
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       112.0,
+       67.0
+      ],
+      "to": [
+       90.0,
+       67.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "dots",
+      "r": 3.5,
+      "pts": [
+       [
+        38.0,
+        104.0
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       38.0,
+       104.0
+      ],
+      "to": [
+       38.0,
+       148.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "dots",
+      "r": 3.5,
+      "pts": [
+       [
+        75.0,
+        104.0
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       75.0,
+       104.0
+      ],
+      "to": [
+       75.0,
+       126.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "dots",
+      "r": 3.5,
+      "pts": [
+       [
+        112.0,
+        178.0
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       112.0,
+       178.0
+      ],
+      "to": [
+       156.0,
+       178.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "dots",
+      "r": 3.5,
+      "pts": [
+       [
+        112.0,
+        141.0
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       112.0,
+       141.0
+      ],
+      "to": [
+       134.0,
+       141.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "pivot",
+      "x": 112,
+      "y": 104,
+      "style": "pin"
+     }
+    ],
+    "caption": "The top from above. Green: each bit’s velocity. The center is at rest."
+   },
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Bar chart of the top’s kinetic energy in blocks. Moving along: 0. Spinning: 4 blocks.",
+    "groups": [
+     {
+      "title": "Moving along",
+      "bars": [
+       {
+        "label": "½<i>M</i><i>v</i><sub>cm</sub><sup>2</sup>",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "title": "Spinning",
+      "bars": [
+       {
+        "label": "½<i>I</i><i>ω</i><sup>2</sup>",
+        "value": 4
+       }
+      ]
+     }
+    ],
+    "blocks": true,
+    "barWidth": 34,
+    "caption": "The top’s kinetic energy. All of it comes from spinning."
+   }
+  ]
+ },
+ {
+  "id": "p61b",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "scale",
+  "difficulty": 1,
+  "trap": true,
+  "ordered": true,
+  "stem": "<p>A hamster jumps out of its exercise wheel, and the empty wheel keeps turning. The wheel is rigid. It turns about an axle through its center, the axis. Seen from this side, it turns counterclockwise, which is +.</p><p>Right after the jump, the wheel’s angular velocity is <i>ω</i>. Friction slows it down. A little later, its angular velocity is <i>ω</i>/2. What part of its kinetic energy has the wheel <em>lost</em> by then?</p>",
+  "choices": [
+   "None of it",
+   "¼ of it",
+   "½ of it",
+   "¾ of it"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Looks only at the rotational inertia, <i>I</i>, which stays the same. But <i>ω</i> went down, and kinetic energy depends on <i>ω</i> too.",
+   "Finds how much is <em>left</em>. Half the angular velocity leaves ¼ of the energy. The question asks how much is gone.",
+   "Forgets that <i>ω</i> is squared. The wheel lost half of its angular velocity, but more than half of its energy.",
+   "Correct. <i>K</i><sub>rot</sub> = ½<i>I</i><i>ω</i><sup>2</sup>, and <i>I</i> stays the same. Half the <i>ω</i> leaves (½)<sup>2</sup> = ¼ of the energy, so ¾ of it is gone."
+  ],
+  "why": "In <i>K</i><sub>rot</sub> = ½<i>I</i><i>ω</i><sup>2</sup>, the angular velocity is squared. So when <i>ω</i> drops to half, the energy drops to a quarter.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The green arrow for <i>ω</i> is half as long later. The wheel itself is the same.</li><li>The wheel turns about a fixed axle, so all its kinetic energy is <i>K</i><sub>rot</sub> = ½<i>I</i><i>ω</i><sup>2</sup>.</li><li>The wheel is rigid, so its mass stays at the same distances from the axis. That means <i>I</i> doesn’t change.</li><li>Put in the new angular velocity: ½<i>I</i>(<i>ω</i>/2)<sup>2</sup> = ¼(½<i>I</i><i>ω</i><sup>2</sup>). The wheel has ¼ of its energy left.</li><li>It lost the rest: 1 − ¼ = ¾. In the bar chart, 4 blocks go down to 1 block, so 3 are gone. Friction turned them into thermal energy.</li></ol>",
+  "takeaway": "Rotational kinetic energy goes with <i>ω</i><sup>2</sup>. Half the angular velocity leaves only ¼ of the energy, so ¾ is lost.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A hamster wheel on its stand, twice. Right after the jump, a long green arrow shows the counterclockwise angular velocity omega. Later, the arrow is half as long, for omega over 2.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 20,
+      "x2": 136,
+      "y": 148
+     },
+     {
+      "k": "ground",
+      "x1": 184,
+      "x2": 300,
+      "y": 148
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        78,
+        82
+       ],
+       [
+        44,
+        148
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        78,
+        82
+       ],
+       [
+        112,
+        148
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 78,
+      "y": 82,
+      "r": 48,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 78,
+      "y": 82,
+      "r": 43,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "dots",
+      "r": 1.8,
+      "pts": [
+       [
+        123.5,
+        82.0
+       ],
+       [
+        117.4,
+        104.8
+       ],
+       [
+        100.8,
+        121.4
+       ],
+       [
+        78.0,
+        127.5
+       ],
+       [
+        55.3,
+        121.4
+       ],
+       [
+        38.6,
+        104.8
+       ],
+       [
+        32.5,
+        82.0
+       ],
+       [
+        38.6,
+        59.2
+       ],
+       [
+        55.2,
+        42.6
+       ],
+       [
+        78.0,
+        36.5
+       ],
+       [
+        100.8,
+        42.6
+       ],
+       [
+        117.4,
+        59.2
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 78,
+      "y": 82,
+      "style": "pin"
+     },
+     {
+      "k": "turn",
+      "x": 78,
+      "y": 82,
+      "r": 59,
+      "from": 50,
+      "to": 140,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 78,
+      "y": 8,
+      "text": "<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 78,
+      "y": 166,
+      "text": "right after",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        242,
+        82
+       ],
+       [
+        208,
+        148
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        242,
+        82
+       ],
+       [
+        276,
+        148
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 242,
+      "y": 82,
+      "r": 48,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 242,
+      "y": 82,
+      "r": 43,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "dots",
+      "r": 1.8,
+      "pts": [
+       [
+        287.5,
+        82.0
+       ],
+       [
+        281.4,
+        104.8
+       ],
+       [
+        264.8,
+        121.4
+       ],
+       [
+        242.0,
+        127.5
+       ],
+       [
+        219.2,
+        121.4
+       ],
+       [
+        202.6,
+        104.8
+       ],
+       [
+        196.5,
+        82.0
+       ],
+       [
+        202.6,
+        59.2
+       ],
+       [
+        219.2,
+        42.6
+       ],
+       [
+        242.0,
+        36.5
+       ],
+       [
+        264.8,
+        42.6
+       ],
+       [
+        281.4,
+        59.2
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 242,
+      "y": 82,
+      "style": "pin"
+     },
+     {
+      "k": "turn",
+      "x": 242,
+      "y": 82,
+      "r": 59,
+      "from": 50,
+      "to": 95,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 242,
+      "y": 8,
+      "text": "<i>ω</i>/2",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 242,
+      "y": 166,
+      "text": "later",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ],
+    "caption": "Green: angular velocity. It drops to half."
+   },
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Bar chart of the wheel’s kinetic energy in blocks. Right after: 4 blocks. Friction takes out 3 blocks. Later: 1 block.",
+    "groups": [
+     {
+      "title": "Right after",
+      "bars": [
+       {
+        "label": "<i>K</i><sub>rot</sub>",
+        "value": 4
+       }
+      ]
+     },
+     {
+      "title": "Lost",
+      "flow": true,
+      "bars": [
+       {
+        "label": "friction",
+        "value": -3
+       }
+      ]
+     },
+     {
+      "title": "Later",
+      "bars": [
+       {
+        "label": "<i>K</i><sub>rot</sub>",
+        "value": 1
+       }
+      ]
+     }
+    ],
+    "blocks": true,
+    "barWidth": 30,
+    "caption": "The wheel’s kinetic energy."
+   }
+  ]
+ },
+ {
+  "id": "p61c",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "concept",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>A toy plane of mass <i>m</i> flies in a level circle at speed <i>v</i>. A light string of length <i>r</i> joins it to a post, the axis. Seen from above, it flies counterclockwise, which is +, with angular velocity <i>ω</i>.</p><p>The plane is small compared with the circle, so treat it as one object. Its rotational inertia about the post is <i>I</i> = <i>m</i><i>r</i><sup>2</sup>. Three students write down its total kinetic energy:</p><ul><li>Ana: ½<i>m</i><i>v</i><sup>2</sup></li><li>Ben: ½<i>I</i><i>ω</i><sup>2</sup></li><li>Cora: ½<i>m</i><i>v</i><sup>2</sup> + ½<i>I</i><i>ω</i><sup>2</sup></li></ul><p>Who is right?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A small toy plane seen from above, on a string tied to a post. It flies counterclockwise in a circle of radius r around the post. An arrow shows its velocity v, at a right angle to the string.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 100,
+      "y": 104,
+      "r": 74,
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        100,
+        104
+       ],
+       [
+        158,
+        104
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        174,
+        89
+       ],
+       [
+        177,
+        98
+       ],
+       [
+        191,
+        105
+       ],
+       [
+        191,
+        109
+       ],
+       [
+        177,
+        108
+       ],
+       [
+        176,
+        115
+       ],
+       [
+        182,
+        118
+       ],
+       [
+        182,
+        121
+       ],
+       [
+        166,
+        121
+       ],
+       [
+        166,
+        118
+       ],
+       [
+        172,
+        115
+       ],
+       [
+        171,
+        108
+       ],
+       [
+        157,
+        109
+       ],
+       [
+        157,
+        105
+       ],
+       [
+        171,
+        98
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 100,
+      "y": 104,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 131.0,
+      "y": 94,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       174,
+       89
+      ],
+      "to": [
+       174.0,
+       41.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 183,
+      "y": 60,
+      "text": "<i>v</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 100,
+      "y": 104,
+      "r": 30,
+      "from": 110,
+      "to": 250,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 62,
+      "y": 104,
+      "text": "<i>ω</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 108,
+      "y": 121,
+      "text": "post",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 198,
+      "y": 107,
+      "text": "<i>m</i>",
+      "anchor": "start",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "Both Ana and Ben, because their answers are equal.",
+   "Only Ana, because ½<i>I</i><i>ω</i><sup>2</sup> works only for objects such as wheels.",
+   "Only Ben, because the plane moves in a circle, not in a line.",
+   "Only Cora, because the plane moves along and also turns."
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. Put <i>v</i> = <i>r</i><i>ω</i> into Ana’s ½<i>m</i><i>v</i><sup>2</sup>, and you get ½<i>m</i><i>r</i><sup>2</sup><i>ω</i><sup>2</sup>, which is Ben’s ½<i>I</i><i>ω</i><sup>2</sup>. It is one energy, written two ways.",
+   "Thinks one object can’t have a rotational inertia. It can: <i>I</i> = <i>m</i><i>r</i><sup>2</sup> about the post. So ½<i>I</i><i>ω</i><sup>2</sup> works for the plane too.",
+   "Thinks ½<i>m</i><i>v</i><sup>2</sup> is only for straight lines. It works for any small moving object, whatever the shape of its path.",
+   "Counts the same motion twice. Moving along the circle <em>is</em> the plane’s turning about the post. Adding the two gives double the real energy."
+  ],
+  "why": "For one small object on a circle, ½<i>m</i><i>v</i><sup>2</sup> and ½<i>I</i><i>ω</i><sup>2</sup> describe the same motion. Each one is all of its kinetic energy, so use one or the other.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The plane has only one motion: around the circle. You can describe it with <i>v</i> or with <i>ω</i>.</li><li>Ana treats the plane as one moving object: <i>K</i> = ½<i>m</i><i>v</i><sup>2</sup>. That is always true for a small object.</li><li>Link her <i>v</i> to <i>ω</i>. The plane is a distance <i>r</i> from the axis, so <i>v</i> = <i>r</i><i>ω</i>.</li><li>Put that in: <i>K</i> = ½<i>m</i>(<i>r</i><i>ω</i>)<sup>2</sup> = ½(<i>m</i><i>r</i><sup>2</sup>)<i>ω</i><sup>2</sup>. The part in parentheses is <i>I</i>, so <i>K</i> = ½<i>I</i><i>ω</i><sup>2</sup>. That is Ben’s answer.</li><li>Check with made-up numbers: <i>m</i> = 0.50 kg, <i>r</i> = 2.0 m and <i>ω</i> = 3.0 rad/s, so <i>v</i> = 6.0 m/s. Ana gets ½(0.50 kg)(6.0 m/s)<sup>2</sup> = 9.0 J. <i>I</i> is 2.0 kg·m<sup>2</sup>, so Ben gets ½(2.0 kg·m<sup>2</sup>)(3.0 rad/s)<sup>2</sup> = 9.0 J.</li></ol>",
+  "takeaway": "For a small object on a circle, ½<i>m</i><i>v</i><sup>2</sup> and ½<i>I</i><i>ω</i><sup>2</sup> are the same energy. Use one of them. Never add them.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The toy plane from above. It is a distance r from the post. Its velocity v is at a right angle to the string, and its angular velocity omega is counterclockwise.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 100,
+      "y": 104,
+      "r": 74,
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        100,
+        104
+       ],
+       [
+        158,
+        104
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        174,
+        89
+       ],
+       [
+        177,
+        98
+       ],
+       [
+        191,
+        105
+       ],
+       [
+        191,
+        109
+       ],
+       [
+        177,
+        108
+       ],
+       [
+        176,
+        115
+       ],
+       [
+        182,
+        118
+       ],
+       [
+        182,
+        121
+       ],
+       [
+        166,
+        121
+       ],
+       [
+        166,
+        118
+       ],
+       [
+        172,
+        115
+       ],
+       [
+        171,
+        108
+       ],
+       [
+        157,
+        109
+       ],
+       [
+        157,
+        105
+       ],
+       [
+        171,
+        98
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 100,
+      "y": 104,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 131.0,
+      "y": 94,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       174,
+       89
+      ],
+      "to": [
+       174.0,
+       41.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 183,
+      "y": 60,
+      "text": "<i>v</i> = <i>r</i><i>ω</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 100,
+      "y": 104,
+      "r": 30,
+      "from": 110,
+      "to": 250,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 62,
+      "y": 104,
+      "text": "<i>ω</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 108,
+      "y": 121,
+      "text": "post",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 198,
+      "y": 107,
+      "text": "<i>m</i>",
+      "anchor": "start",
+      "size": 12
+     }
+    ],
+    "caption": "One motion, described two ways: <i>v</i> = <i>r</i><i>ω</i>."
+   },
+   {
+    "type": "bars",
+    "values": true,
+    "alt": "Bar chart with example numbers. One half m v squared: 9.0 joules. One half I omega squared: 9.0 joules.",
+    "groups": [
+     {
+      "title": "Ana",
+      "bars": [
+       {
+        "label": "½<i>m</i><i>v</i><sup>2</sup>",
+        "value": 9,
+        "text": "9.0"
+       }
+      ]
+     },
+     {
+      "title": "Ben",
+      "bars": [
+       {
+        "label": "½<i>I</i><i>ω</i><sup>2</sup>",
+        "value": 9,
+        "text": "9.0"
+       }
+      ]
+     }
+    ],
+    "barWidth": 34,
+    "caption": "In joules, for the made-up numbers in step 5. It’s one energy, so don’t add the bars."
+   }
+  ]
+ },
+ {
+  "id": "p61d",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "calc",
+  "difficulty": 1,
+  "trap": true,
+  "ordered": true,
+  "stem": "<p>A baseball bat slips out of a player’s hands. It flies through the air and spins. The bat is rigid. Its mass is 0.90 kg. Its rotational inertia is 0.050 kg·m<sup>2</sup> about the axis it spins around, which goes through its center of mass.</p><p>At one moment, the center of mass moves at 10 m/s, and the bat turns counterclockwise (+) at 20 rad/s. What is the bat’s total kinetic energy at that moment?</p>",
+  "choices": [
+   "45 J",
+   "55 J",
+   "65 J",
+   "110 J"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Counts only the motion of the center of mass: ½(0.90 kg)(10 m/s)<sup>2</sup>. The bat also spins, and that adds 10 J.",
+   "Correct. Moving along: ½(0.90 kg)(10 m/s)<sup>2</sup> = 45 J. Spinning: ½(0.050 kg·m<sup>2</sup>)(20 rad/s)<sup>2</sup> = 10 J. Together that is 55 J.",
+   "Forgets the ½ in the spinning part: (0.050)(20)<sup>2</sup> = 20 J. Both parts have a ½.",
+   "Forgets the ½ in both parts: 90 J + 20 J. Check that each formula starts with ½."
+  ],
+  "why": "Nothing holds the bat in place, so it moves along <em>and</em> spins. Its total kinetic energy has one part for each: <i>K</i><sub>total</sub> = ½<i>M</i><i>v</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The straight green arrow is the motion of the center of mass. The curved one is the spin around it.</li><li>The bat is free to move along, so you need two parts: <i>K</i><sub>total</sub> = ½<i>M</i><i>v</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>. The exam’s equation sheet gives each part but not this sum, so know it.</li><li>Moving along: ½(0.90 kg)(10 m/s)<sup>2</sup> = ½(0.90)(100) J = 45 J.</li><li>Spinning: ½(0.050 kg·m<sup>2</sup>)(20 rad/s)<sup>2</sup> = ½(0.050)(400) J = 10 J.</li><li>Energy has no direction, so just add: 45 J + 10 J = 55 J.</li></ol>",
+  "takeaway": "If an object moves along and spins, add both parts: ½<i>M</i><i>v</i><sub>cm</sub><sup>2</sup> for the center of mass, and ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup> for the spin around it.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A baseball bat in the air, tilted. A straight green arrow from its center of mass points right, 10 meters per second. A curved green arrow around the center of mass points counterclockwise, 20 radians per second.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        83.1,
+        192.0
+       ],
+       [
+        85.0,
+        188.5
+       ],
+       [
+        83.3,
+        186.5
+       ],
+       [
+        103.7,
+        148.6
+       ],
+       [
+        124.9,
+        114.6
+       ],
+       [
+        136.0,
+        97.9
+       ],
+       [
+        148.2,
+        74.9
+       ],
+       [
+        148.4,
+        69.3
+       ],
+       [
+        144.4,
+        66.1
+       ],
+       [
+        139.5,
+        64.6
+       ],
+       [
+        135.0,
+        67.9
+       ],
+       [
+        122.8,
+        90.8
+       ],
+       [
+        115.1,
+        109.4
+       ],
+       [
+        98.7,
+        146.0
+       ],
+       [
+        78.7,
+        184.1
+       ],
+       [
+        76.1,
+        183.8
+       ],
+       [
+        74.3,
+        187.4
+       ]
+      ]
+     },
+     {
+      "k": "dots",
+      "r": 4,
+      "pts": [
+       [
+        120,
+        112
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       120,
+       112
+      ],
+      "to": [
+       190.0,
+       112.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 198,
+      "y": 112,
+      "text": "<i>v</i><sub>cm</sub> = 10 m/s",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 120,
+      "y": 112,
+      "r": 42,
+      "from": 95,
+      "to": 205,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 76,
+      "y": 82,
+      "text": "<i>ω</i> = 20 rad/s",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 138,
+      "y": 130,
+      "text": "center of mass",
+      "anchor": "start",
+      "size": 12,
+      "muted": true
+     }
+    ],
+    "caption": "Two motions at once: moving along and spinning."
+   },
+   {
+    "type": "bars",
+    "values": true,
+    "alt": "Bar chart in joules. Moving along: 45. Spinning: 10. Total: 55.",
+    "groups": [
+     {
+      "title": "Two parts",
+      "bars": [
+       {
+        "label": "½<i>M</i><i>v</i><sub>cm</sub><sup>2</sup>",
+        "value": 45
+       },
+       {
+        "label": "½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>",
+        "value": 10
+       }
+      ]
+     },
+     {
+      "title": "Total",
+      "bars": [
+       {
+        "label": "<i>K</i><sub>total</sub>",
+        "value": 55
+       }
+      ]
+     }
+    ],
+    "barWidth": 50,
+    "caption": "The bat’s kinetic energy, in joules."
+   }
+  ]
+ },
+ {
+  "id": "p61e",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "graph",
+  "difficulty": 2,
+  "trap": true,
+  "ordered": true,
+  "stem": "<p>The shaft of a cordless screwdriver is rigid. It turns about the line down its center, the axis. Seen from the front, counterclockwise is +.</p><p>The shaft is turning clockwise when you switch the motor to reverse. From 0 to 0.4 s, its angular velocity changes at a constant rate, from −20 rad/s to +20 rad/s. The graph has four curves. Which one shows the shaft’s rotational kinetic energy?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph with four curves against time from 0 to 0.4 seconds. Curve 1 is a straight line that starts below zero and ends above zero. Curve 2 is U-shaped and smooth, and it touches zero at its lowest point. Curve 3 is V-shaped, made of two straight lines that meet at zero. Curve 4 is level, above zero.",
+    "xLabel": "Time (s)",
+    "yLabel": "Rotational kinetic energy",
+    "x": {
+     "min": 0,
+     "max": 0.4,
+     "ticks": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+     ]
+    },
+    "y": {
+     "min": -1.2,
+     "max": 1.4,
+     "ticks": [
+      0
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        -0.7
+       ],
+       [
+        0.4,
+        0.7
+       ]
+      ]
+     },
+     {
+      "mode": "curve",
+      "pts": [
+       [
+        0.0,
+        1.0
+       ],
+       [
+        0.02,
+        0.81
+       ],
+       [
+        0.04,
+        0.64
+       ],
+       [
+        0.06,
+        0.49
+       ],
+       [
+        0.08,
+        0.36
+       ],
+       [
+        0.1,
+        0.25
+       ],
+       [
+        0.12,
+        0.16
+       ],
+       [
+        0.14,
+        0.09
+       ],
+       [
+        0.16,
+        0.04
+       ],
+       [
+        0.18,
+        0.01
+       ],
+       [
+        0.2,
+        0.0
+       ],
+       [
+        0.22,
+        0.01
+       ],
+       [
+        0.24,
+        0.04
+       ],
+       [
+        0.26,
+        0.09
+       ],
+       [
+        0.28,
+        0.16
+       ],
+       [
+        0.3,
+        0.25
+       ],
+       [
+        0.32,
+        0.36
+       ],
+       [
+        0.34,
+        0.49
+       ],
+       [
+        0.36,
+        0.64
+       ],
+       [
+        0.38,
+        0.81
+       ],
+       [
+        0.4,
+        1.0
+       ]
+      ]
+     },
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        1
+       ],
+       [
+        0.2,
+        0
+       ],
+       [
+        0.4,
+        1
+       ]
+      ]
+     },
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        1
+       ],
+       [
+        0.4,
+        1
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "marks": [
+     {
+      "x": 0.05,
+      "y": -0.525,
+      "text": "1"
+     },
+     {
+      "x": 0.05,
+      "y": 0.75,
+      "text": "3",
+      "at": [
+       8,
+       -6,
+       "start"
+      ]
+     },
+     {
+      "x": 0.12,
+      "y": 0.16,
+      "text": "2",
+      "at": [
+       -8,
+       14,
+       "end"
+      ]
+     },
+     {
+      "x": 0.2,
+      "y": 1,
+      "text": "4"
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "Curve 1",
+   "Curve 2",
+   "Curve 3",
+   "Curve 4"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Gives the energy the same sign as <i>ω</i>. This is the shape of the <i>ω</i> graph. Kinetic energy is never negative, because <i>ω</i> is squared.",
+   "Correct. The energy depends on <i>ω</i><sup>2</sup>. It is never negative, it is zero when <i>ω</i> is zero, and it curves because <i>ω</i> is squared.",
+   "Uses the size of <i>ω</i> but forgets to square it. At 0.1 s the shaft turns half as fast, so it has ¼ of its energy, not ½.",
+   "Compares only the start and the end, where the energies are equal. In between, the shaft slows down and stops for an instant, so its energy drops to zero."
+  ],
+  "why": "<i>K</i><sub>rot</sub> = ½<i>I</i><i>ω</i><sup>2</sup> has <i>ω</i> squared. So the minus sign goes away, and a straight <i>ω</i> graph gives a curved energy graph.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The shaft turns clockwise, stops for an instant at 0.2 s, and then turns counterclockwise just as fast as before.</li><li>The shaft is rigid, so <i>I</i> is constant. <i>K</i><sub>rot</sub> = ½<i>I</i><i>ω</i><sup>2</sup>, so the energy goes with <i>ω</i><sup>2</sup>.</li><li>At the start, <i>ω</i> is −20 rad/s. Squared, that is positive. So the energy starts <em>above</em> zero.</li><li>At 0.2 s, <i>ω</i> is 0, so the energy is 0. At 0.4 s, <i>ω</i> is +20 rad/s, so the energy is the same as at the start.</li><li>Now check the shape. At 0.1 s, <i>ω</i> is −10 rad/s, half of its starting size. Then the energy is (½)<sup>2</sup> = ¼ of its starting value. A V shape would give ½ there.</li><li>So the graph is a smooth U that touches zero at 0.2 s. That is curve 2.</li></ol>",
+  "takeaway": "Kinetic energy is never negative, whichever way something turns. If <i>ω</i> changes along a straight line, <i>K</i><sub>rot</sub> follows a curve, because <i>ω</i> is squared.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The front end of the screwdriver’s shaft at three times. At 0 seconds it turns clockwise at 20 radians per second. At 0.2 seconds it is at rest. At 0.4 seconds it turns counterclockwise at 20 radians per second.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 52,
+      "y": 66,
+      "r": 26,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        62.6,
+        55.4
+       ],
+       [
+        41.4,
+        55.4
+       ],
+       [
+        41.4,
+        76.6
+       ],
+       [
+        62.6,
+        76.6
+       ],
+       [
+        62.6,
+        55.4
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 52,
+      "y": 66,
+      "r": 37,
+      "from": 130,
+      "to": 50,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 52,
+      "y": 14,
+      "text": "−20 rad/s",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 52,
+      "y": 110,
+      "text": "0 s",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 160,
+      "y": 66,
+      "r": 26,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        170.6,
+        55.4
+       ],
+       [
+        149.4,
+        55.4
+       ],
+       [
+        149.4,
+        76.6
+       ],
+       [
+        170.6,
+        76.6
+       ],
+       [
+        170.6,
+        55.4
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 160,
+      "y": 14,
+      "text": "0",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 160,
+      "y": 110,
+      "text": "0.2 s",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 268,
+      "y": 66,
+      "r": 26,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        278.6,
+        55.4
+       ],
+       [
+        257.4,
+        55.4
+       ],
+       [
+        257.4,
+        76.6
+       ],
+       [
+        278.6,
+        76.6
+       ],
+       [
+        278.6,
+        55.4
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 268,
+      "y": 66,
+      "r": 37,
+      "from": 50,
+      "to": 130,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 268,
+      "y": 14,
+      "text": "+20 rad/s",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 268,
+      "y": 110,
+      "text": "0.4 s",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ],
+    "caption": "The front of the shaft. Green: angular velocity."
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of angular velocity against time: a straight line from −20 radians per second at 0 seconds, through 0 at 0.2 seconds, to +20 at 0.4 seconds.",
+    "xLabel": "Time (s)",
+    "yLabel": "Angular velocity (rad/s)",
+    "x": {
+     "min": 0,
+     "max": 0.4,
+     "ticks": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+     ]
+    },
+    "y": {
+     "min": -20,
+     "max": 20,
+     "ticks": [
+      -20,
+      -10,
+      0,
+      10,
+      20
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        -20
+       ],
+       [
+        0.4,
+        20
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "low": true,
+    "caption": "The angular velocity changes at a constant rate.",
+    "marks": [
+     {
+      "x": 0.1,
+      "y": -10,
+      "text": "half speed"
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of rotational kinetic energy against time, as a fraction of its starting value. A smooth U: 1 at 0 seconds, one quarter at 0.1 seconds, 0 at 0.2 seconds, and 1 again at 0.4 seconds.",
+    "xLabel": "Time (s)",
+    "yLabel": "Energy (fraction of start)",
+    "x": {
+     "min": 0,
+     "max": 0.4,
+     "ticks": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 1,
+     "ticks": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+     ]
+    },
+    "series": [
+     {
+      "mode": "curve",
+      "pts": [
+       [
+        0.0,
+        1.0
+       ],
+       [
+        0.02,
+        0.81
+       ],
+       [
+        0.04,
+        0.64
+       ],
+       [
+        0.06,
+        0.49
+       ],
+       [
+        0.08,
+        0.36
+       ],
+       [
+        0.1,
+        0.25
+       ],
+       [
+        0.12,
+        0.16
+       ],
+       [
+        0.14,
+        0.09
+       ],
+       [
+        0.16,
+        0.04
+       ],
+       [
+        0.18,
+        0.01
+       ],
+       [
+        0.2,
+        0.0
+       ],
+       [
+        0.22,
+        0.01
+       ],
+       [
+        0.24,
+        0.04
+       ],
+       [
+        0.26,
+        0.09
+       ],
+       [
+        0.28,
+        0.16
+       ],
+       [
+        0.3,
+        0.25
+       ],
+       [
+        0.32,
+        0.36
+       ],
+       [
+        0.34,
+        0.49
+       ],
+       [
+        0.36,
+        0.64
+       ],
+       [
+        0.38,
+        0.81
+       ],
+       [
+        0.4,
+        1.0
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "Half the speed, a quarter of the energy.",
+    "marks": [
+     {
+      "x": 0.1,
+      "y": 0.25,
+      "text": "¼"
+     },
+     {
+      "x": 0.2,
+      "y": 0,
+      "text": "stops"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p61f",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "setup",
+  "difficulty": 2,
+  "trap": true,
+  "ordered": true,
+  "stem": "<p>A gymnast swings around a high bar with her body held straight, so treat her as a rigid object. The bar is the axis, and it doesn’t move. Counterclockwise is +.</p><p>Her mass is <i>M</i>. Her center of mass is a distance <i>d</i> from the bar. Her rotational inertia is <i>I</i><sub>cm</sub> about an axis through her center of mass, parallel to the bar.</p><p>At one moment, her angular velocity is <i>ω</i>. Which expression gives her total kinetic energy?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A gymnast with a straight body hangs from a high bar by her hands and swings out to the right. The bar is the axis. Her center of mass is a distance d from the bar.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        98.9,
+        26.7
+       ],
+       [
+        117.4,
+        59.9
+       ],
+       [
+        112.1,
+        62.7
+       ],
+       [
+        95.0,
+        28.8
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        140.8,
+        99.6
+       ],
+       [
+        169.1,
+        157.0
+       ],
+       [
+        163.8,
+        159.9
+       ],
+       [
+        132.0,
+        104.3
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        120.0,
+        56.3
+       ],
+       [
+        143.6,
+        102.6
+       ],
+       [
+        133.0,
+        108.3
+       ],
+       [
+        107.7,
+        62.8
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 112.9,
+      "y": 57.8,
+      "r": 9
+     },
+     {
+      "k": "pivot",
+      "x": 96,
+      "y": 26,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 84,
+      "y": 26,
+      "text": "bar (axis)",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "dots",
+      "r": 4,
+      "pts": [
+       [
+        133.6,
+        96.6
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        90.5,
+        32.3
+       ],
+       [
+        70.0,
+        43.2
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        124.7,
+        101.3
+       ],
+       [
+        106.2,
+        111.2
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       74.5,
+       40.9
+      ],
+      "to": [
+       110.6,
+       108.8
+      ]
+     },
+     {
+      "k": "text",
+      "x": 80.8,
+      "y": 83.3,
+      "text": "<i>d</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 145.9,
+      "y": 92.1,
+      "text": "center of mass",
+      "anchor": "start",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>",
+   "½<i>M</i><i>d</i><sup>2</sup><i>ω</i><sup>2</sup>",
+   "½(<i>I</i><sub>cm</sub> + <i>M</i><i>d</i><sup>2</sup>)<i>ω</i><sup>2</sup>",
+   "½(<i>I</i><sub>cm</sub> + 2<i>M</i><i>d</i><sup>2</sup>)<i>ω</i><sup>2</sup>"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Uses the rotational inertia about the wrong axis. ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup> is only the turning around her center of mass. Her center of mass also moves in a circle around the bar.",
+   "Treats her as one dot at her center of mass. That leaves out the turning of her body around her center of mass.",
+   "Correct. About the bar, <i>I</i> = <i>I</i><sub>cm</sub> + <i>M</i><i>d</i><sup>2</sup>. The bar is a fixed axis, so ½<i>I</i><i>ω</i><sup>2</sup> with this <i>I</i> is her total kinetic energy.",
+   "Counts the center of mass twice. ½(<i>I</i><sub>cm</sub> + <i>M</i><i>d</i><sup>2</sup>)<i>ω</i><sup>2</sup> already has its motion in it. Adding another ½<i>M</i><i>v</i><sub>cm</sub><sup>2</sup>, which is ½<i>M</i><i>d</i><sup>2</sup><i>ω</i><sup>2</sup>, is too much."
+  ],
+  "why": "About a fixed axis, ½<i>I</i><i>ω</i><sup>2</sup> is the whole kinetic energy, if <i>I</i> is about <em>that</em> axis. You are given <i>I</i><sub>cm</sub>, so first find <i>I</i> about the bar.",
+  "solution": "<ol><li>Look at the sketch in Picture it. Every part of her body moves in a circle around the bar, even her center of mass. The bar is a fixed axis.</li><li>So one term is enough: <i>K</i> = ½<i>I</i><i>ω</i><sup>2</sup>, with <i>I</i> about the bar.</li><li>You know <i>I</i><sub>cm</sub>, so move the axis with the parallel-axis theorem (topic 5.4). The bar is a distance <i>d</i> from her center of mass: <i>I</i> = <i>I</i><sub>cm</sub> + <i>M</i><i>d</i><sup>2</sup>.</li><li>Put it in: <i>K</i> = ½(<i>I</i><sub>cm</sub> + <i>M</i><i>d</i><sup>2</sup>)<i>ω</i><sup>2</sup>.</li><li>Check it another way, with two parts. Her center of mass moves at <i>v</i><sub>cm</sub> = <i>d</i><i>ω</i>, so the moving part is ½<i>M</i>(<i>d</i><i>ω</i>)<sup>2</sup> = ½<i>M</i><i>d</i><sup>2</sup><i>ω</i><sup>2</sup>. The turning part is ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>. They add up to the same answer.</li></ol>",
+  "takeaway": "About a fixed axis, ½<i>I</i><i>ω</i><sup>2</sup> with <i>I</i> about that axis is already the total. Don’t add ½<i>M</i><i>v</i><sub>cm</sub><sup>2</sup> on top of it.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The gymnast swinging counterclockwise around the bar at angular velocity omega. A green arrow at her center of mass shows its velocity, d times omega, at a right angle to her body. The arrow at her feet is longer.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        98.9,
+        26.7
+       ],
+       [
+        117.4,
+        59.9
+       ],
+       [
+        112.1,
+        62.7
+       ],
+       [
+        95.0,
+        28.8
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        140.8,
+        99.6
+       ],
+       [
+        169.1,
+        157.0
+       ],
+       [
+        163.8,
+        159.9
+       ],
+       [
+        132.0,
+        104.3
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        120.0,
+        56.3
+       ],
+       [
+        143.6,
+        102.6
+       ],
+       [
+        133.0,
+        108.3
+       ],
+       [
+        107.7,
+        62.8
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 112.9,
+      "y": 57.8,
+      "r": 9
+     },
+     {
+      "k": "pivot",
+      "x": 96,
+      "y": 26,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 84,
+      "y": 26,
+      "text": "bar (axis)",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "dots",
+      "r": 4,
+      "pts": [
+       [
+        133.6,
+        96.6
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        90.5,
+        32.3
+       ],
+       [
+        70.0,
+        43.2
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        124.7,
+        101.3
+       ],
+       [
+        106.2,
+        111.2
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       74.5,
+       40.9
+      ],
+      "to": [
+       110.6,
+       108.8
+      ]
+     },
+     {
+      "k": "text",
+      "x": 80.8,
+      "y": 83.3,
+      "text": "<i>d</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       138.9,
+       93.8
+      ],
+      "to": [
+       174.2,
+       75.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       170.0,
+       156.6
+      ],
+      "to": [
+       236.2,
+       121.4
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 181.2,
+      "y": 71.3,
+      "text": "<i>v</i><sub>cm</sub> = <i>d</i><i>ω</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 96,
+      "y": 26,
+      "r": 24,
+      "from": -45,
+      "to": 40,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 126,
+      "y": 18,
+      "text": "<i>ω</i>",
+      "anchor": "start",
+      "size": 12
+     }
+    ],
+    "caption": "Green: velocities. Her center of mass moves too."
+   },
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Bar chart in blocks for a gymnast with M d squared equal to 4 times I cm. The center of mass’s motion: 4 blocks. Turning around the center of mass: 1 block. Total, one half I omega squared about the bar: 5 blocks.",
+    "groups": [
+     {
+      "title": "Two parts",
+      "bars": [
+       {
+        "label": "½<i>M</i><i>d</i><sup>2</sup><i>ω</i><sup>2</sup>",
+        "value": 4
+       },
+       {
+        "label": "½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "title": "Total",
+      "bars": [
+       {
+        "label": "½<i>I</i><sub>bar</sub><i>ω</i><sup>2</sup>",
+        "value": 5
+       }
+      ]
+     }
+    ],
+    "blocks": true,
+    "barWidth": 48,
+    "caption": "Drawn for <i>M</i><i>d</i><sup>2</sup> = 4<i>I</i><sub>cm</sub>. The total already has both parts in it."
+   }
+  ]
+ },
+ {
+  "id": "p61g",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "graph",
+  "difficulty": 2,
+  "trap": true,
+  "ordered": true,
+  "stem": "<p>In a parade, a drum major tosses her baton straight up. The baton is rigid. It spins about a level axis through its center of mass. As you see it, it turns counterclockwise, which is +. Ignore the air.</p><p>The system is the baton and Earth. <i>K</i><sub>trans</sub> = ½<i>M</i><i>v</i><sub>cm</sub><sup>2</sup> is for the motion of the center of mass, and <i>K</i><sub>rot</sub> = ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup> is for the spin. <i>U</i><sub>g</sub> is zero at the height where the baton leaves her hand.</p><p>The first bar chart shows the energies just after the toss. Which chart shows them when the center of mass is at its <em>highest</em> point?</p>",
+  "figures": [
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Energy bar chart in blocks, just after the toss. There is a tall bar for the translational kinetic energy, a short bar for the rotational kinetic energy, and no gravitational potential energy.",
+    "groups": [
+     {
+      "title": "Just after the toss",
+      "bars": [
+       {
+        "label": "<i>K</i><sub>trans</sub>",
+        "value": 3
+       },
+       {
+        "label": "<i>K</i><sub>rot</sub>",
+        "value": 1
+       },
+       {
+        "label": "<i>U</i><sub>g</sub>",
+        "value": 0
+       }
+      ]
+     }
+    ],
+    "blocks": true,
+    "barWidth": 34
+   },
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Two bar charts. Chart 1 has only gravitational potential energy, and nothing else. Chart 2 has only gravitational potential energy too, but one block less than chart 1.",
+    "groups": [
+     {
+      "title": "Chart 1",
+      "bars": [
+       {
+        "label": "<i>K</i><sub>trans</sub>",
+        "value": 0
+       },
+       {
+        "label": "<i>K</i><sub>rot</sub>",
+        "value": 0
+       },
+       {
+        "label": "<i>U</i><sub>g</sub>",
+        "value": 4
+       }
+      ]
+     },
+     {
+      "title": "Chart 2",
+      "bars": [
+       {
+        "label": "<i>K</i><sub>trans</sub>",
+        "value": 0
+       },
+       {
+        "label": "<i>K</i><sub>rot</sub>",
+        "value": 0
+       },
+       {
+        "label": "<i>U</i><sub>g</sub>",
+        "value": 3
+       }
+      ]
+     }
+    ],
+    "blocks": true,
+    "barWidth": 34
+   },
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Two more bar charts. Both have a short bar for rotational kinetic energy and a tall bar for gravitational potential energy. The tall bar in chart 3 is one block higher than the one in chart 4.",
+    "groups": [
+     {
+      "title": "Chart 3",
+      "bars": [
+       {
+        "label": "<i>K</i><sub>trans</sub>",
+        "value": 0
+       },
+       {
+        "label": "<i>K</i><sub>rot</sub>",
+        "value": 1
+       },
+       {
+        "label": "<i>U</i><sub>g</sub>",
+        "value": 4
+       }
+      ]
+     },
+     {
+      "title": "Chart 4",
+      "bars": [
+       {
+        "label": "<i>K</i><sub>trans</sub>",
+        "value": 0
+       },
+       {
+        "label": "<i>K</i><sub>rot</sub>",
+        "value": 1
+       },
+       {
+        "label": "<i>U</i><sub>g</sub>",
+        "value": 3
+       }
+      ]
+     }
+    ],
+    "blocks": true,
+    "barWidth": 34
+   }
+  ],
+  "choices": [
+   "Chart 1",
+   "Chart 2",
+   "Chart 3",
+   "Chart 4"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Thinks the baton has no kinetic energy at the top. Its center of mass stops for an instant, but it keeps spinning. So the spin energy never turns into <i>U</i><sub>g</sub>.",
+   "Makes the spin energy disappear: 4 blocks at the start, but only 3 at the top. With no air, no energy leaves the system, and the baton still spins at the top.",
+   "Keeps the spin, but turns all 4 blocks into <i>U</i><sub>g</sub> as well. That makes 5 blocks at the top. The system started with only 4.",
+   "Correct. At the top, <i>v</i><sub>cm</sub> = 0, so the 3 blocks of <i>K</i><sub>trans</sub> are now <i>U</i><sub>g</sub>. Nothing changes the spin, so <i>K</i><sub>rot</sub> is still 1 block. The total is still 4."
+  ],
+  "why": "The spin and the motion of the center of mass are two separate parts of the kinetic energy. Gravity changes the motion of the center of mass, but not the spin.",
+  "solution": "<ol><li>Look at the sketch in Picture it. At the highest point, the center of mass is at rest for an instant. But the baton still turns, and just as fast as before.</li><li>Why just as fast? Gravity acts at the center of mass, right on the axis. So it has no torque about that axis, and <i>ω</i> stays the same (topic 5.5). <i>K</i><sub>rot</sub> = ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup> stays at 1 block.</li><li>At the top, <i>v</i><sub>cm</sub> = 0. So <i>K</i><sub>trans</sub> = ½<i>M</i><i>v</i><sub>cm</sub><sup>2</sup> is 0.</li><li>With no air, only gravity acts, so the total energy of the baton and Earth stays the same. It starts with 3 + 1 + 0 = 4 blocks.</li><li>At the top, 1 block is still <i>K</i><sub>rot</sub>. The other 3 blocks must be <i>U</i><sub>g</sub>. That is chart 4.</li></ol>",
+  "takeaway": "At the top of a toss, the center of mass stops for an instant, but the spin goes on. Only the <i>K</i><sub>trans</sub> part turns into <i>U</i><sub>g</sub>.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A baton twice. Just after the toss, a green arrow at its center of mass points up, and a curved green arrow shows a counterclockwise spin. At its highest point, a height h above the start, its center of mass has no velocity, and the curved arrow is just as long as before.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        42.7,
+        189.3
+       ],
+       [
+        106.6,
+        166.1
+       ],
+       [
+        105.3,
+        162.7
+       ],
+       [
+        41.4,
+        185.9
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 105.9,
+      "y": 164.4,
+      "r": 5
+     },
+     {
+      "k": "ball",
+      "x": 42.1,
+      "y": 187.6,
+      "r": 5
+     },
+     {
+      "k": "dots",
+      "r": 3.5,
+      "pts": [
+       [
+        74,
+        176
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        186.7,
+        69.3
+       ],
+       [
+        250.6,
+        46.1
+       ],
+       [
+        249.3,
+        42.7
+       ],
+       [
+        185.4,
+        65.9
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 249.9,
+      "y": 44.4,
+      "r": 5
+     },
+     {
+      "k": "ball",
+      "x": 186.1,
+      "y": 67.6,
+      "r": 5
+     },
+     {
+      "k": "dots",
+      "r": 3.5,
+      "pts": [
+       [
+        218,
+        56
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       74,
+       176
+      ],
+      "to": [
+       74.0,
+       122.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 83,
+      "y": 130,
+      "text": "<i>v</i><sub>cm</sub>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 74,
+      "y": 176,
+      "r": 46,
+      "from": 195,
+      "to": 255,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 40,
+      "y": 218,
+      "text": "<i>ω</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 218,
+      "y": 56,
+      "r": 46,
+      "from": 195,
+      "to": 255,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 184,
+      "y": 98,
+      "text": "<i>ω</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 218,
+      "y": 22,
+      "text": "<i>v</i><sub>cm</sub> = 0",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        120,
+        176
+       ],
+       [
+        280,
+        176
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        262,
+        56
+       ],
+       [
+        280,
+        56
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       272,
+       176
+      ],
+      "to": [
+       272,
+       56
+      ]
+     },
+     {
+      "k": "text",
+      "x": 280,
+      "y": 116.0,
+      "text": "<i>h</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 74,
+      "y": 238,
+      "text": "just after the toss",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 218,
+      "y": 8,
+      "text": "highest point",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ],
+    "caption": "Green: velocity and angular velocity. The spin doesn’t change."
+   },
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Energy bar charts in blocks for the baton and Earth. Just after the toss: translational 3, rotational 1, potential 0. Highest point: translational 0, rotational 1, potential 3.",
+    "groups": [
+     {
+      "title": "After the toss",
+      "bars": [
+       {
+        "label": "<i>K</i><sub>trans</sub>",
+        "value": 3
+       },
+       {
+        "label": "<i>K</i><sub>rot</sub>",
+        "value": 1
+       },
+       {
+        "label": "<i>U</i><sub>g</sub>",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "title": "Highest point",
+      "bars": [
+       {
+        "label": "<i>K</i><sub>trans</sub>",
+        "value": 0
+       },
+       {
+        "label": "<i>K</i><sub>rot</sub>",
+        "value": 1
+       },
+       {
+        "label": "<i>U</i><sub>g</sub>",
+        "value": 3
+       }
+      ]
+     }
+    ],
+    "blocks": true,
+    "barWidth": 34,
+    "caption": "The baton and Earth: 4 blocks each time."
+   }
+  ]
+ },
+ {
+  "id": "p61h",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "scale",
+  "difficulty": 2,
+  "trap": true,
+  "ordered": true,
+  "stem": "<p>A flywheel is a heavy wheel that stores energy by spinning. One flywheel is a uniform solid disk of mass <i>M</i> and radius <i>R</i>. It turns on a fixed axle through its center, the axis, with angular velocity <i>ω</i>. Counterclockwise is +. Its kinetic energy is <i>K</i>.</p><p>An engineer replaces it with another uniform solid disk. The new disk has the same mass <i>M</i>, but its radius is 2<i>R</i>. It turns at only <i>ω</i>/2. About its center, a solid disk has <i>I</i> = ½(mass)(radius)<sup>2</sup>. What is the new flywheel’s kinetic energy?</p>",
+  "choices": [
+   "<i>K</i>/2",
+   "<i>K</i>",
+   "2<i>K</i>",
+   "4<i>K</i>"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Doubles <i>I</i> when the radius doubles: 2 × ¼. But the radius is squared in <i>I</i>, so twice the radius makes <i>I</i> 4 times as big.",
+   "Correct. Twice the radius makes <i>I</i> 4 times as big. Half the angular velocity makes <i>ω</i><sup>2</sup> ¼ as big. In ½<i>I</i><i>ω</i><sup>2</sup>, 4 × ¼ = 1, so the energy is the same.",
+   "Forgets to square the change in <i>ω</i>: 4 × ½. In ½<i>I</i><i>ω</i><sup>2</sup>, the angular velocity is squared, so half the <i>ω</i> gives ¼.",
+   "Looks only at the size. <i>I</i> is 4 times as big, but the new disk also turns more slowly, and that lowers the energy."
+  ],
+  "why": "Two things change here, and both are squared: the radius inside <i>I</i>, and the angular velocity in ½<i>I</i><i>ω</i><sup>2</sup>. Find each factor, then multiply.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The new disk is twice as wide, but it turns only half as fast.</li><li>Each flywheel turns about a fixed axle, so all its kinetic energy is ½<i>I</i><i>ω</i><sup>2</sup>.</li><li><b>Rotational inertia.</b> <i>I</i> = ½<i>M</i><i>R</i><sup>2</sup>. The mass is the same and the radius doubles, so <i>I</i> becomes 2<sup>2</sup> = 4 times as big.</li><li><b>Angular velocity.</b> It is half as big, and it’s squared, so <i>ω</i><sup>2</sup> becomes (½)<sup>2</sup> = ¼ as big.</li><li><b>Together.</b> 4 × ¼ = 1. The new flywheel’s kinetic energy is <i>K</i>, the same as before.</li><li>Does that make sense? A point on the rim has <i>v</i> = (radius)<i>ω</i>. Twice the radius times half the <i>ω</i> gives the same rim speed. So both disks have the same mass moving at the same speeds.</li></ol>",
+  "takeaway": "To compare <i>K</i><sub>rot</sub>, find the factor for <i>I</i> and the factor for <i>ω</i><sup>2</sup>, then multiply. Remember the squares in both.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two solid disks of mass M. The old one has radius R and turns counterclockwise at omega. The new one has radius 2R and turns counterclockwise at omega over 2. The velocity arrows at the two rims have the same length, v.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        98.0,
+        112.0
+       ],
+       [
+        97.6,
+        117.6
+       ],
+       [
+        96.2,
+        123.1
+       ],
+       [
+        94.1,
+        128.3
+       ],
+       [
+        91.1,
+        133.2
+       ],
+       [
+        87.5,
+        137.5
+       ],
+       [
+        83.2,
+        141.1
+       ],
+       [
+        78.3,
+        144.1
+       ],
+       [
+        73.1,
+        146.2
+       ],
+       [
+        67.6,
+        147.6
+       ],
+       [
+        62.0,
+        148.0
+       ],
+       [
+        56.4,
+        147.6
+       ],
+       [
+        50.9,
+        146.2
+       ],
+       [
+        45.7,
+        144.1
+       ],
+       [
+        40.8,
+        141.1
+       ],
+       [
+        36.5,
+        137.5
+       ],
+       [
+        32.9,
+        133.2
+       ],
+       [
+        29.9,
+        128.3
+       ],
+       [
+        27.8,
+        123.1
+       ],
+       [
+        26.4,
+        117.6
+       ],
+       [
+        26.0,
+        112.0
+       ],
+       [
+        26.4,
+        106.4
+       ],
+       [
+        27.8,
+        100.9
+       ],
+       [
+        29.9,
+        95.7
+       ],
+       [
+        32.9,
+        90.8
+       ],
+       [
+        36.5,
+        86.5
+       ],
+       [
+        40.8,
+        82.9
+       ],
+       [
+        45.7,
+        79.9
+       ],
+       [
+        50.9,
+        77.8
+       ],
+       [
+        56.4,
+        76.4
+       ],
+       [
+        62.0,
+        76.0
+       ],
+       [
+        67.6,
+        76.4
+       ],
+       [
+        73.1,
+        77.8
+       ],
+       [
+        78.3,
+        79.9
+       ],
+       [
+        83.2,
+        82.9
+       ],
+       [
+        87.5,
+        86.5
+       ],
+       [
+        91.1,
+        90.8
+       ],
+       [
+        94.1,
+        95.7
+       ],
+       [
+        96.2,
+        100.9
+       ],
+       [
+        97.6,
+        106.4
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        288.0,
+        112.0
+       ],
+       [
+        287.6,
+        119.5
+       ],
+       [
+        286.4,
+        127.0
+       ],
+       [
+        284.5,
+        134.2
+       ],
+       [
+        281.8,
+        141.3
+       ],
+       [
+        278.4,
+        148.0
+       ],
+       [
+        274.2,
+        154.3
+       ],
+       [
+        269.5,
+        160.2
+       ],
+       [
+        264.2,
+        165.5
+       ],
+       [
+        258.3,
+        170.2
+       ],
+       [
+        252.0,
+        174.4
+       ],
+       [
+        245.3,
+        177.8
+       ],
+       [
+        238.2,
+        180.5
+       ],
+       [
+        231.0,
+        182.4
+       ],
+       [
+        223.5,
+        183.6
+       ],
+       [
+        216.0,
+        184.0
+       ],
+       [
+        208.5,
+        183.6
+       ],
+       [
+        201.0,
+        182.4
+       ],
+       [
+        193.8,
+        180.5
+       ],
+       [
+        186.7,
+        177.8
+       ],
+       [
+        180.0,
+        174.4
+       ],
+       [
+        173.7,
+        170.2
+       ],
+       [
+        167.8,
+        165.5
+       ],
+       [
+        162.5,
+        160.2
+       ],
+       [
+        157.8,
+        154.3
+       ],
+       [
+        153.6,
+        148.0
+       ],
+       [
+        150.2,
+        141.3
+       ],
+       [
+        147.5,
+        134.2
+       ],
+       [
+        145.6,
+        127.0
+       ],
+       [
+        144.4,
+        119.5
+       ],
+       [
+        144.0,
+        112.0
+       ],
+       [
+        144.4,
+        104.5
+       ],
+       [
+        145.6,
+        97.0
+       ],
+       [
+        147.5,
+        89.8
+       ],
+       [
+        150.2,
+        82.7
+       ],
+       [
+        153.6,
+        76.0
+       ],
+       [
+        157.8,
+        69.7
+       ],
+       [
+        162.5,
+        63.8
+       ],
+       [
+        167.8,
+        58.5
+       ],
+       [
+        173.7,
+        53.8
+       ],
+       [
+        180.0,
+        49.6
+       ],
+       [
+        186.7,
+        46.2
+       ],
+       [
+        193.8,
+        43.5
+       ],
+       [
+        201.0,
+        41.6
+       ],
+       [
+        208.5,
+        40.4
+       ],
+       [
+        216.0,
+        40.0
+       ],
+       [
+        223.5,
+        40.4
+       ],
+       [
+        231.0,
+        41.6
+       ],
+       [
+        238.2,
+        43.5
+       ],
+       [
+        245.3,
+        46.2
+       ],
+       [
+        252.0,
+        49.6
+       ],
+       [
+        258.3,
+        53.8
+       ],
+       [
+        264.2,
+        58.5
+       ],
+       [
+        269.5,
+        63.8
+       ],
+       [
+        274.2,
+        69.7
+       ],
+       [
+        278.4,
+        76.0
+       ],
+       [
+        281.8,
+        82.7
+       ],
+       [
+        284.5,
+        89.8
+       ],
+       [
+        286.4,
+        97.0
+       ],
+       [
+        287.6,
+        104.5
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 62,
+      "y": 112,
+      "style": "pin"
+     },
+     {
+      "k": "pivot",
+      "x": 216,
+      "y": 112,
+      "style": "pin"
+     },
+     {
+      "k": "turn",
+      "x": 62,
+      "y": 112,
+      "r": 24,
+      "from": 20,
+      "to": 160,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 62,
+      "y": 62,
+      "text": "<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 216,
+      "y": 112,
+      "r": 24,
+      "from": 55,
+      "to": 125,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 216,
+      "y": 26,
+      "text": "<i>ω</i>/2",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       98,
+       112
+      ],
+      "to": [
+       98.0,
+       66.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       288,
+       112
+      ],
+      "to": [
+       288.0,
+       66.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 104,
+      "y": 60,
+      "text": "<i>v</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 294,
+      "y": 60,
+      "text": "<i>v</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        62,
+        120
+       ],
+       [
+        62,
+        204
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        26,
+        116
+       ],
+       [
+        26,
+        204
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       26,
+       198
+      ],
+      "to": [
+       62,
+       198
+      ]
+     },
+     {
+      "k": "text",
+      "x": 44.0,
+      "y": 211,
+      "text": "<i>R</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        216,
+        120
+       ],
+       [
+        216,
+        204
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        144,
+        116
+       ],
+       [
+        144,
+        204
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       144,
+       198
+      ],
+      "to": [
+       216,
+       198
+      ]
+     },
+     {
+      "k": "text",
+      "x": 180.0,
+      "y": 211,
+      "text": "2<i>R</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 228,
+      "text": "old: mass <i>M</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 216,
+      "y": 228,
+      "text": "new: mass <i>M</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ],
+    "caption": "Green: <i>ω</i> is half as big, but the rim speed <i>v</i> is the same."
+   },
+   {
+    "type": "table",
+    "alt": "Table of factors for the new flywheel. Rotational inertia: 4 times. Angular velocity squared: one quarter. Kinetic energy: 4 times one quarter, which is 1.",
+    "caption": "The new flywheel compared with the old one.",
+    "headers": [
+     "Quantity",
+     "Formula",
+     "Factor"
+    ],
+    "rows": [
+     [
+      "<i>I</i>",
+      "½<i>M</i><i>R</i><sup>2</sup>",
+      "2<sup>2</sup> = 4"
+     ],
+     [
+      "<i>ω</i><sup>2</sup>",
+      "(<i>ω</i>/2)<sup>2</sup>",
+      "(½)<sup>2</sup> = ¼"
+     ],
+     [
+      "<i>K</i>",
+      "½<i>I</i><i>ω</i><sup>2</sup>",
+      "4 × ¼ = 1"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p61i",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "calc",
+  "difficulty": 2,
+  "trap": true,
+  "ordered": true,
+  "stem": "<p>A rowing machine has a heavy wheel. It turns about a fixed axle through its center, the axis. Its rotational inertia about the axle is 0.20 kg·m<sup>2</sup>.</p><p>While you row, the wheel turns counterclockwise (+) at a steady 5.0 turns each second. About how much rotational kinetic energy does it have? Use π<sup>2</sup> ≈ 10.</p>",
+  "choices": [
+   "2.5 J",
+   "3.1 J",
+   "100 J",
+   "200 J"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Uses 5.0 turns each second as <i>ω</i>. To get joules, <i>ω</i> must be in rad/s. Each turn is 2π rad, so 5.0 turns each second is 10π rad/s.",
+   "Changes to rad/s but forgets to square <i>ω</i>: ½(0.20)(10π) ≈ 3.1. In ½<i>I</i><i>ω</i><sup>2</sup>, the <i>ω</i> is squared.",
+   "Correct. 5.0 turns each second is 10π rad/s. Then ½(0.20 kg·m<sup>2</sup>)(10π rad/s)<sup>2</sup> = 0.10 × 100π<sup>2</sup> J ≈ 100 J.",
+   "Forgets the ½: (0.20)(10π)<sup>2</sup> ≈ 200. The formula is ½<i>I</i><i>ω</i><sup>2</sup>."
+  ],
+  "why": "½<i>I</i><i>ω</i><sup>2</sup> gives joules only when <i>ω</i> is in radians per second. So change the units first, then use the formula.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The wheel’s center stays in place, and the wheel turns. So all its kinetic energy is <i>K</i><sub>rot</sub> = ½<i>I</i><i>ω</i><sup>2</sup>.</li><li>Change the units. One turn is 2π rad, so <i>ω</i> = 5.0 × 2π rad each second = 10π rad/s. That is about 31 rad/s.</li><li>Square it: (10π rad/s)<sup>2</sup> = 100π<sup>2</sup> rad<sup>2</sup>/s<sup>2</sup> ≈ 1,000 rad<sup>2</sup>/s<sup>2</sup>.</li><li>Put in the numbers: <i>K</i><sub>rot</sub> = ½(0.20 kg·m<sup>2</sup>)(1,000 rad<sup>2</sup>/s<sup>2</sup>) = 100 J.</li><li>The graph shows how much the units matter. At 5 rad/s the wheel has only 2.5 J. At 31 rad/s it has about 100 J.</li></ol>",
+  "takeaway": "Before you use ½<i>I</i><i>ω</i><sup>2</sup>, put <i>ω</i> in rad/s. One turn is 2π rad, so multiply turns each second by 2π.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The wheel of a rowing machine with a green counterclockwise arrow. Beside it: 5.0 turns each second, 1 turn equals 2 pi radians, omega equals 10 pi radians per second.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 88,
+      "y": 92,
+      "r": 60,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 88,
+      "y": 92,
+      "r": 46,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        94.9,
+        96.0
+       ],
+       [
+        127.8,
+        115.0
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        88.0,
+        100.0
+       ],
+       [
+        88.0,
+        138.0
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        81.1,
+        96.0
+       ],
+       [
+        48.2,
+        115.0
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        81.1,
+        88.0
+       ],
+       [
+        48.2,
+        69.0
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        88.0,
+        84.0
+       ],
+       [
+        88.0,
+        46.0
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        94.9,
+        88.0
+       ],
+       [
+        127.8,
+        69.0
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "pivot",
+      "x": 88,
+      "y": 92,
+      "style": "pin"
+     },
+     {
+      "k": "turn",
+      "x": 88,
+      "y": 92,
+      "r": 72,
+      "from": 50,
+      "to": 130,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 170,
+      "y": 68,
+      "text": "5.0 turns each second",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 170,
+      "y": 88,
+      "text": "1 turn = 2π rad",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 170,
+      "y": 108,
+      "text": "<i>ω</i> = 10π rad/s",
+      "anchor": "start",
+      "size": 12
+     }
+    ],
+    "caption": "Change turns to radians first."
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of the wheel’s kinetic energy against its angular velocity. A curve that starts at zero and gets steeper. At 5 radians per second it is 2.5 joules. At 31 radians per second it is about 100 joules.",
+    "xLabel": "Angular velocity (rad/s)",
+    "yLabel": "Kinetic energy (J)",
+    "x": {
+     "min": 0,
+     "max": 40,
+     "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 160,
+     "ticks": [
+      0,
+      40,
+      80,
+      120,
+      160
+     ]
+    },
+    "series": [
+     {
+      "mode": "curve",
+      "pts": [
+       [
+        0,
+        0.0
+       ],
+       [
+        2,
+        0.4
+       ],
+       [
+        4,
+        1.6
+       ],
+       [
+        6,
+        3.6
+       ],
+       [
+        8,
+        6.4
+       ],
+       [
+        10,
+        10.0
+       ],
+       [
+        12,
+        14.4
+       ],
+       [
+        14,
+        19.6
+       ],
+       [
+        16,
+        25.6
+       ],
+       [
+        18,
+        32.4
+       ],
+       [
+        20,
+        40.0
+       ],
+       [
+        22,
+        48.4
+       ],
+       [
+        24,
+        57.6
+       ],
+       [
+        26,
+        67.6
+       ],
+       [
+        28,
+        78.4
+       ],
+       [
+        30,
+        90.0
+       ],
+       [
+        32,
+        102.4
+       ],
+       [
+        34,
+        115.6
+       ],
+       [
+        36,
+        129.6
+       ],
+       [
+        38,
+        144.4
+       ],
+       [
+        40,
+        160.0
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "This wheel’s kinetic energy.",
+    "marks": [
+     {
+      "x": 31.4,
+      "y": 98.6,
+      "text": "about 100 J",
+      "at": [
+       -9,
+       -4,
+       "end"
+      ]
+     },
+     {
+      "x": 5,
+      "y": 2.5,
+      "text": "2.5 J",
+      "at": [
+       0,
+       -11,
+       "middle"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p61j",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "scale",
+  "difficulty": 3,
+  "trap": true,
+  "ordered": true,
+  "stem": "<p>You hold a fishing rod still. A lead sinker of mass <i>m</i> hangs on a light line. The line is wound around the spool of the reel. The spool is a uniform solid cylinder of mass 4<i>m</i> and radius <i>R</i>. It turns about its center, the axis, where a solid cylinder has <i>I</i> = ½(mass)(radius)<sup>2</sup>.</p><p>You let the sinker fall from rest. The line pulls on the edge of the spool and doesn’t slip, so the spool turns counterclockwise, which is +. There is no friction. Ignore the air.</p><p>As the sinker falls, gravitational potential energy turns into kinetic energy. What fraction of that energy goes to the <em>spool</em>?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A fishing reel’s spool, mass 4m and radius R, on the end of a level rod. A sinker of mass m hangs on a line from the left edge of the spool.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        70,
+        48.5
+       ],
+       [
+        132,
+        48.5
+       ],
+       [
+        132,
+        55.5
+       ],
+       [
+        70,
+        55.5
+       ]
+      ]
+     },
+     {
+      "k": "circle",
+      "x": 70,
+      "y": 52,
+      "r": 30,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 70,
+      "y": 52,
+      "r": 24,
+      "dash": false,
+      "muted": true
+     },
+     {
+      "k": "pivot",
+      "x": 70,
+      "y": 52,
+      "style": "pin"
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        40,
+        52
+       ],
+       [
+        40,
+        115
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        37,
+        115
+       ],
+       [
+        43,
+        115
+       ],
+       [
+        49,
+        134
+       ],
+       [
+        46,
+        141
+       ],
+       [
+        34,
+        141
+       ],
+       [
+        31,
+        134
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 56,
+      "y": 130,
+      "text": "<i>m</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 76,
+      "y": 9,
+      "text": "4<i>m</i>, <i>R</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 136,
+      "y": 52,
+      "text": "rod",
+      "anchor": "start",
+      "size": 12,
+      "muted": true
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "1/3",
+   "1/2",
+   "2/3",
+   "4/5"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Finds the sinker’s share. For every ½<i>m</i><i>v</i><sup>2</sup> that the sinker has, the spool has <i>m</i><i>v</i><sup>2</sup>, which is twice as much.",
+   "Thinks two moving things must share the energy equally. The shares depend on <i>m</i> for the sinker and on <i>I</i> for the spool, so work them out.",
+   "Correct. The sinker has ½<i>m</i><i>v</i><sup>2</sup>. The spool has ½(2<i>m</i><i>R</i><sup>2</sup>)(<i>v</i>/<i>R</i>)<sup>2</sup> = <i>m</i><i>v</i><sup>2</sup>, twice as much. So the spool gets 2 of every 3 parts.",
+   "Shares the energy by mass: 4<i>m</i> out of 5<i>m</i>. That would be right if all of the spool moved at speed <i>v</i>. Only its edge does. The rest is closer to the axis and slower."
+  ],
+  "why": "The line gives the sinker and the edge of the spool the same speed, <i>v</i>. So you can write both kinetic energies with <i>m</i> and <i>v</i>, and then compare them.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The sinker moves down at speed <i>v</i>. The spool stays in place and turns. The line doesn’t slip, so the edge of the spool also moves at <i>v</i>.</li><li><b>Sinker.</b> It only moves along, so it has ½<i>m</i><i>v</i><sup>2</sup>.</li><li><b>Spool.</b> It turns about a fixed axis, so it has ½<i>I</i><i>ω</i><sup>2</sup>. Its rotational inertia is <i>I</i> = ½(4<i>m</i>)<i>R</i><sup>2</sup> = 2<i>m</i><i>R</i><sup>2</sup>.</li><li><b>Link.</b> At the edge, <i>v</i> = <i>R</i><i>ω</i>, so <i>ω</i> = <i>v</i>/<i>R</i>. Then the spool has ½(2<i>m</i><i>R</i><sup>2</sup>)(<i>v</i>/<i>R</i>)<sup>2</sup> = <i>m</i><i>v</i><sup>2</sup>. The <i>R</i> cancels.</li><li><b>Compare.</b> The spool has <i>m</i><i>v</i><sup>2</sup>, and the sinker has ½<i>m</i><i>v</i><sup>2</sup>. That is 2 parts to 1 part, 3 parts in all.</li><li>There is no friction, so all of the lost potential energy is in these two. The spool’s fraction is 2/3. It is the same at every moment, because <i>v</i> cancels.</li></ol>",
+  "takeaway": "When a line links a falling object to a spool, use <i>ω</i> = <i>v</i>/<i>R</i> to write both energies with <i>v</i>. Then you can compare them.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two moments. At the start, the sinker hangs at rest below the left edge of the spool. Later, it is a height h lower and moves down at speed v, and the spool turns counterclockwise with angular velocity omega.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        58,
+        48.5
+       ],
+       [
+        120,
+        48.5
+       ],
+       [
+        120,
+        55.5
+       ],
+       [
+        58,
+        55.5
+       ]
+      ]
+     },
+     {
+      "k": "circle",
+      "x": 58,
+      "y": 52,
+      "r": 30,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 58,
+      "y": 52,
+      "r": 24,
+      "dash": false,
+      "muted": true
+     },
+     {
+      "k": "pivot",
+      "x": 58,
+      "y": 52,
+      "style": "pin"
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        28,
+        52
+       ],
+       [
+        28,
+        99
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        25,
+        99
+       ],
+       [
+        31,
+        99
+       ],
+       [
+        37,
+        118
+       ],
+       [
+        34,
+        125
+       ],
+       [
+        22,
+        125
+       ],
+       [
+        19,
+        118
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 44,
+      "y": 114,
+      "text": "<i>m</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 64,
+      "y": 9,
+      "text": "4<i>m</i>, <i>R</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        236,
+        48.5
+       ],
+       [
+        298,
+        48.5
+       ],
+       [
+        298,
+        55.5
+       ],
+       [
+        236,
+        55.5
+       ]
+      ]
+     },
+     {
+      "k": "circle",
+      "x": 236,
+      "y": 52,
+      "r": 30,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 236,
+      "y": 52,
+      "r": 24,
+      "dash": false,
+      "muted": true
+     },
+     {
+      "k": "pivot",
+      "x": 236,
+      "y": 52,
+      "style": "pin"
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        206,
+        52
+       ],
+       [
+        206,
+        187
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        203,
+        187
+       ],
+       [
+        209,
+        187
+       ],
+       [
+        215,
+        206
+       ],
+       [
+        212,
+        213
+       ],
+       [
+        200,
+        213
+       ],
+       [
+        197,
+        206
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 222,
+      "y": 202,
+      "text": "<i>m</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 242,
+      "y": 9,
+      "text": "4<i>m</i>, <i>R</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       189,
+       186
+      ],
+      "to": [
+       189.0,
+       226.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 182,
+      "y": 184,
+      "text": "<i>v</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 236,
+      "y": 52,
+      "r": 19,
+      "from": 130,
+      "to": 230,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 198,
+      "y": 30,
+      "text": "<i>ω</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        66,
+        112
+       ],
+       [
+        162,
+        112
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        146,
+        200
+       ],
+       [
+        190,
+        200
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       154,
+       112
+      ],
+      "to": [
+       154,
+       200
+      ]
+     },
+     {
+      "k": "text",
+      "x": 146,
+      "y": 156.0,
+      "text": "<i>h</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 146,
+      "text": "start, at rest",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 254,
+      "y": 202,
+      "text": "later",
+      "anchor": "start",
+      "size": 12,
+      "muted": true
+     }
+    ],
+    "caption": "Green: velocities. The edge of the spool also moves at <i>v</i>."
+   },
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Energy bar charts in blocks for the sinker, the reel and Earth. Start: potential energy 3 blocks, both kinetic energies 0. Later: potential energy 0, the sinker 1 block, the spool 2 blocks.",
+    "groups": [
+     {
+      "title": "Start",
+      "bars": [
+       {
+        "label": "<i>U</i><sub>g</sub>",
+        "value": 3
+       },
+       {
+        "label": "<i>K</i><sub>sinker</sub>",
+        "value": 0
+       },
+       {
+        "label": "<i>K</i><sub>spool</sub>",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "title": "Later",
+      "bars": [
+       {
+        "label": "<i>U</i><sub>g</sub>",
+        "value": 0
+       },
+       {
+        "label": "<i>K</i><sub>sinker</sub>",
+        "value": 1
+       },
+       {
+        "label": "<i>K</i><sub>spool</sub>",
+        "value": 2
+       }
+      ]
+     }
+    ],
+    "blocks": true,
+    "barWidth": 34,
+    "caption": "The sinker, the reel and Earth. Only the potential energy that is lost by “later” is drawn."
+   }
+  ]
+ },
+ {
+  "id": "p61k",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "graph",
+  "difficulty": 3,
+  "trap": true,
+  "stem": "<p>Students want to find the rotational inertia <i>I</i> of a wheel. It turns about its center, the axis, and its axle has no friction. A light string is wound around the wheel. It joins the wheel to a light, ideal spring with a known spring constant <i>k</i>.</p><p>They turn the wheel until the spring is stretched a distance <i>x</i>. They hold it at rest, then let go. The spring makes the wheel turn counterclockwise, which is +. A sensor measures the wheel’s angular velocity <i>ω</i> at the moment when the spring is back at its relaxed length. They do this for several values of <i>x</i>.</p><p>Which graph should be a straight line, and what is its slope?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A light spring is fixed to a wall at the left. A string runs from the spring’s free end to the top of a wheel and is wound around it. The spring is stretched a distance x past its relaxed end, and the wheel is held at rest.",
+    "items": [
+     {
+      "k": "wall",
+      "x": 22,
+      "y1": 22,
+      "y2": 58,
+      "side": "left"
+     },
+     {
+      "k": "spring",
+      "from": [
+       22,
+       40
+      ],
+      "to": [
+       152,
+       40
+      ],
+      "coils": 8,
+      "width": 9
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        152,
+        40
+       ],
+       [
+        238,
+        40
+       ]
+      ]
+     },
+     {
+      "k": "circle",
+      "x": 238,
+      "y": 74,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "pivot",
+      "x": 238,
+      "y": 74,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        104,
+        24
+       ],
+       [
+        104,
+        74
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        152,
+        50
+       ],
+       [
+        152,
+        74
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       104,
+       67
+      ],
+      "to": [
+       152,
+       67
+      ]
+     },
+     {
+      "k": "text",
+      "x": 128,
+      "y": 80,
+      "text": "<i>x</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 56,
+      "y": 22,
+      "text": "<i>k</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 238,
+      "y": 124,
+      "text": "held at rest",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 196,
+      "y": 28,
+      "text": "string",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 112,
+      "y": 16,
+      "text": "relaxed end",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "<i>ω</i><sup>2</sup> against <i>x</i><sup>2</sup>; the slope is <i>k</i>/<i>I</i>",
+   "<i>ω</i><sup>2</sup> against <i>x</i><sup>2</sup>; the slope is <i>I</i>/<i>k</i>",
+   "<i>ω</i><sup>2</sup> against <i>x</i>; the slope is <i>k</i>/<i>I</i>",
+   "<i>ω</i> against <i>x</i><sup>2</sup>; the slope is <i>k</i>/<i>I</i>"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The spring’s ½<i>k</i><i>x</i><sup>2</sup> all becomes the wheel’s ½<i>I</i><i>ω</i><sup>2</sup>. Solve for <i>ω</i><sup>2</sup>, and you get <i>ω</i><sup>2</sup> = (<i>k</i>/<i>I</i>)<i>x</i><sup>2</sup>. That is a straight line through zero with slope <i>k</i>/<i>I</i>.",
+   "Picks the right graph but turns the slope upside down. A wheel with a bigger <i>I</i> ends up slower, so a bigger <i>I</i> must make the line <em>less</em> steep.",
+   "Forgets that <i>x</i> is squared in the spring’s energy, ½<i>k</i><i>x</i><sup>2</sup>. Twice the stretch gives 4 times the <i>ω</i><sup>2</sup>, so this graph curves up.",
+   "Forgets that <i>ω</i> is squared in ½<i>I</i><i>ω</i><sup>2</sup>. Twice the stretch gives 4 times the <i>x</i><sup>2</sup> but only twice the <i>ω</i>, so this graph bends over."
+  ],
+  "why": "Start from energy: ½<i>k</i><i>x</i><sup>2</sup> = ½<i>I</i><i>ω</i><sup>2</sup>. Both <i>x</i> and <i>ω</i> are squared, so graph their squares to get a straight line.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. At the start, nothing moves, and the spring stores energy. At the end, the spring is relaxed, and the wheel turns.</li><li>Choose the system: the spring, the string and the wheel. The wall’s push acts where nothing moves, so it does no work. There is no friction. So the mechanical energy stays the same.</li><li>At the start, it is all in the spring: ½<i>k</i><i>x</i><sup>2</sup>. At the end, it is all in the wheel. The wheel turns about a fixed axle, so that is ½<i>I</i><i>ω</i><sup>2</sup>. The string and the spring are light, so they have almost no kinetic energy.</li><li>Set them equal: ½<i>k</i><i>x</i><sup>2</sup> = ½<i>I</i><i>ω</i><sup>2</sup>. Cancel the ½ and divide by <i>I</i>: <i>ω</i><sup>2</sup> = (<i>k</i>/<i>I</i>)<i>x</i><sup>2</sup>.</li><li>Compare that with a straight line, <i>y</i> = (slope)(<i>x</i>-value). <i>ω</i><sup>2</sup> goes up, <i>x</i><sup>2</sup> goes across, and the slope is <i>k</i>/<i>I</i>.</li><li>Then the students can find <i>I</i> = <i>k</i>/slope. For the example data in the graph, with <i>k</i> = 50 N/m, the slope is 250, so <i>I</i> = 50/250 = 0.20 kg·m<sup>2</sup>.</li></ol>",
+  "takeaway": "To find a straight-line graph, solve the equation first. Here <i>ω</i><sup>2</sup> = (<i>k</i>/<i>I</i>)<i>x</i><sup>2</sup>, so graph <i>ω</i><sup>2</sup> against <i>x</i><sup>2</sup>. The slope is <i>k</i>/<i>I</i>.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two moments, one above the other. At the start, the spring is stretched a distance x and the wheel is held at rest. At the end, the spring is just relaxed and the wheel turns counterclockwise with angular velocity omega.",
+    "items": [
+     {
+      "k": "wall",
+      "x": 22,
+      "y1": 22,
+      "y2": 58,
+      "side": "left"
+     },
+     {
+      "k": "spring",
+      "from": [
+       22,
+       40
+      ],
+      "to": [
+       152,
+       40
+      ],
+      "coils": 8,
+      "width": 9
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        152,
+        40
+       ],
+       [
+        238,
+        40
+       ]
+      ]
+     },
+     {
+      "k": "circle",
+      "x": 238,
+      "y": 74,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "pivot",
+      "x": 238,
+      "y": 74,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        104,
+        24
+       ],
+       [
+        104,
+        74
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        152,
+        50
+       ],
+       [
+        152,
+        74
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       104,
+       67
+      ],
+      "to": [
+       152,
+       67
+      ]
+     },
+     {
+      "k": "text",
+      "x": 128,
+      "y": 80,
+      "text": "<i>x</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 56,
+      "y": 22,
+      "text": "<i>k</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 238,
+      "y": 124,
+      "text": "held at rest",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "wall",
+      "x": 22,
+      "y1": 154,
+      "y2": 190,
+      "side": "left"
+     },
+     {
+      "k": "spring",
+      "from": [
+       22,
+       172
+      ],
+      "to": [
+       104,
+       172
+      ],
+      "coils": 8,
+      "width": 9
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        104,
+        172
+       ],
+       [
+        238,
+        172
+       ]
+      ]
+     },
+     {
+      "k": "circle",
+      "x": 238,
+      "y": 206,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "pivot",
+      "x": 238,
+      "y": 206,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        104,
+        156
+       ],
+       [
+        104,
+        190
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "turn",
+      "x": 238,
+      "y": 206,
+      "r": 20,
+      "from": 120,
+      "to": 240,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 280,
+      "y": 206,
+      "text": "<i>ω</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 104,
+      "y": 202,
+      "text": "relaxed",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 238,
+      "y": 256,
+      "text": "spring just relaxed",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ],
+    "caption": "The spring’s energy goes into the wheel."
+   },
+   {
+    "type": "xy",
+    "alt": "Example graph of omega squared against x squared. Four points lie on a straight line through zero. One point is marked at 0.16 square meters and 40 radians squared per second squared.",
+    "xLabel": "<i>x</i>² (m²)",
+    "yLabel": "<i>ω</i>² (rad²/s²)",
+    "x": {
+     "min": 0,
+     "max": 0.2,
+     "ticks": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 50,
+     "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        50
+       ]
+      ]
+     },
+     {
+      "mode": "points",
+      "pts": [
+       [
+        0.01,
+        2.5
+       ],
+       [
+        0.04,
+        10
+       ],
+       [
+        0.09,
+        22.5
+       ],
+       [
+        0.16,
+        40
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "Example data with <i>k</i> = 50 N/m. The slope is 40/0.16 = 250, which is <i>k</i>/<i>I</i>.",
+    "marks": [
+     {
+      "x": 0.16,
+      "y": 40,
+      "text": "(0.16, 40)",
+      "at": [
+       -9,
+       -5,
+       "end"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p61l",
+  "topic": "6.1",
+  "unit": 6,
+  "skill": "setup",
+  "difficulty": 3,
+  "trap": true,
+  "ordered": true,
+  "stem": "<p>A light, rigid stick turns freely on a nail through its middle, the axis. There is no friction. An apple of mass 2<i>m</i> is fixed to the left end, and a plum of mass <i>m</i> is fixed to the right end. Each one is a distance <i>L</i> from the nail. Treat them as small objects, and ignore the air.</p><p>You hold the stick level and let go. The apple swings down, so the stick turns counterclockwise, which is +. What is the stick’s angular velocity when the apple is straight below the nail?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A light stick held level on a nail through its middle. An apple of mass 2m is on the left end and a plum of mass m is on the right end. Each is a distance L from the nail.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        206.0,
+        40.0
+       ],
+       [
+        42.0,
+        40.0
+       ],
+       [
+        42.0,
+        44.0
+       ],
+       [
+        206.0,
+        44.0
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 42.0,
+      "y": 42.0,
+      "r": 15,
+      "label": "2<i>m</i>"
+     },
+     {
+      "k": "ball",
+      "x": 206.0,
+      "y": 42.0,
+      "r": 11,
+      "label": "<i>m</i>"
+     },
+     {
+      "k": "pivot",
+      "x": 124,
+      "y": 42,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 42,
+      "y": 17,
+      "text": "apple",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 206,
+      "y": 21,
+      "text": "plum",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 124,
+      "y": 26,
+      "text": "nail (axis)",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        42,
+        60
+       ],
+       [
+        42,
+        80
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        124,
+        50
+       ],
+       [
+        124,
+        80
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        206,
+        56
+       ],
+       [
+        206,
+        80
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       42,
+       74
+      ],
+      "to": [
+       124,
+       74
+      ]
+     },
+     {
+      "k": "measure",
+      "from": [
+       124,
+       74
+      ],
+      "to": [
+       206,
+       74
+      ]
+     },
+     {
+      "k": "text",
+      "x": 83.0,
+      "y": 87,
+      "text": "<i>L</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 165.0,
+      "y": 87,
+      "text": "<i>L</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "√[2<i>g</i>/(3<i>L</i>)]",
+   "√(<i>g</i>/<i>L</i>)",
+   "√[4<i>g</i>/(3<i>L</i>)]",
+   "√(2<i>g</i>/<i>L</i>)"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The apple loses 2<i>m</i><i>g</i><i>L</i> and the plum gains <i>m</i><i>g</i><i>L</i>, so <i>m</i><i>g</i><i>L</i> becomes kinetic energy. With <i>I</i> = 3<i>m</i><i>L</i><sup>2</sup>, <i>m</i><i>g</i><i>L</i> = ½(3<i>m</i><i>L</i><sup>2</sup>)<i>ω</i><sup>2</sup>.",
+   "Leaves the plum out of <i>I</i>: <i>m</i><i>g</i><i>L</i> = ½(2<i>m</i><i>L</i><sup>2</sup>)<i>ω</i><sup>2</sup>. The plum moves too, so it has some of the kinetic energy.",
+   "Forgets that the plum goes up. It uses all of the apple’s 2<i>m</i><i>g</i><i>L</i>. But the plum gains <i>m</i><i>g</i><i>L</i>, so only <i>m</i><i>g</i><i>L</i> is left for kinetic energy.",
+   "Lets both fruits lose potential energy: 3<i>m</i><i>g</i><i>L</i> in all. The apple goes down, but the plum goes <em>up</em>, so the plum’s part has a minus sign."
+  ],
+  "why": "Only the <em>net</em> loss of potential energy becomes kinetic energy. The apple goes down <i>L</i> and the plum goes up <i>L</i>. Then both of them share the kinetic energy.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. The apple goes down a distance <i>L</i>. The plum goes up a distance <i>L</i>. They are on one rigid stick, so they have the same <i>ω</i>.</li><li>Choose the system: the stick, the fruits and Earth. There is no friction, and the nail pushes where nothing moves. So the mechanical energy stays the same.</li><li><b>Potential energy.</b> The apple loses (2<i>m</i>)<i>g</i><i>L</i>. The plum gains <i>m</i><i>g</i><i>L</i>. The net loss is 2<i>m</i><i>g</i><i>L</i> − <i>m</i><i>g</i><i>L</i> = <i>m</i><i>g</i><i>L</i>.</li><li><b>Rotational inertia.</b> For small objects, add <i>m</i><i>r</i><sup>2</sup>: <i>I</i> = (2<i>m</i>)<i>L</i><sup>2</sup> + <i>m</i><i>L</i><sup>2</sup> = 3<i>m</i><i>L</i><sup>2</sup>. The stick is light, so it adds almost nothing.</li><li><b>Energy.</b> The nail is a fixed axis, so the total kinetic energy is ½<i>I</i><i>ω</i><sup>2</sup>. It starts at zero, so <i>m</i><i>g</i><i>L</i> = ½(3<i>m</i><i>L</i><sup>2</sup>)<i>ω</i><sup>2</sup>.</li><li><b>Solve.</b> Cancel <i>m</i> and one <i>L</i>: <i>g</i> = (3/2)<i>L</i><i>ω</i><sup>2</sup>. So <i>ω</i><sup>2</sup> = 2<i>g</i>/(3<i>L</i>), and <i>ω</i> = √[2<i>g</i>/(3<i>L</i>)].</li></ol>",
+  "takeaway": "If some parts go down and others go up, add their changes in <i>U</i><sub>g</sub> with signs. Then use the total <i>I</i> in ½<i>I</i><i>ω</i><sup>2</sup>.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The stick twice. When let go, it is level, with the apple on the left and the plum on the right. Later it is straight up and down, with the apple a distance L below the nail and the plum a distance L above it. The stick turns counterclockwise. The apple moves right and the plum moves left at the same speed v.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        154.0,
+        94.0
+       ],
+       [
+        22.0,
+        94.0
+       ],
+       [
+        22.0,
+        98.0
+       ],
+       [
+        154.0,
+        98.0
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 22.0,
+      "y": 96.0,
+      "r": 15,
+      "label": "2<i>m</i>"
+     },
+     {
+      "k": "ball",
+      "x": 154.0,
+      "y": 96.0,
+      "r": 11,
+      "label": "<i>m</i>"
+     },
+     {
+      "k": "pivot",
+      "x": 88,
+      "y": 96,
+      "style": "pin"
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        238.0,
+        30.0
+       ],
+       [
+        238.0,
+        162.0
+       ],
+       [
+        242.0,
+        162.0
+       ],
+       [
+        242.0,
+        30.0
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 240.0,
+      "y": 162.0,
+      "r": 15,
+      "label": "2<i>m</i>"
+     },
+     {
+      "k": "ball",
+      "x": 240.0,
+      "y": 30.0,
+      "r": 11,
+      "label": "<i>m</i>"
+     },
+     {
+      "k": "pivot",
+      "x": 240,
+      "y": 96,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       255,
+       162
+      ],
+      "to": [
+       297.0,
+       162.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       229,
+       30
+      ],
+      "to": [
+       187.0,
+       30.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 276,
+      "y": 147,
+      "text": "<i>v</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 208,
+      "y": 15,
+      "text": "<i>v</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 240,
+      "y": 96,
+      "r": 26,
+      "from": -45,
+      "to": 45,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 274,
+      "y": 96,
+      "text": "<i>ω</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        170,
+        96
+       ],
+       [
+        232,
+        96
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        178,
+        30
+       ],
+       [
+        196,
+        30
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        178,
+        162
+       ],
+       [
+        222,
+        162
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       186,
+       96
+      ],
+      "to": [
+       186,
+       30
+      ]
+     },
+     {
+      "k": "measure",
+      "from": [
+       186,
+       96
+      ],
+      "to": [
+       186,
+       162
+      ]
+     },
+     {
+      "k": "text",
+      "x": 178,
+      "y": 61.0,
+      "text": "<i>L</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 178,
+      "y": 129.0,
+      "text": "<i>L</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 88,
+      "y": 192,
+      "text": "let go, at rest",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 240,
+      "y": 192,
+      "text": "straight up and down",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ],
+    "caption": "The apple goes down <i>L</i>. The plum goes up <i>L</i>."
+   },
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Energy bar charts in blocks of m g L. Start: apple’s potential energy 2, plum’s potential energy 1, kinetic energy 0. End: apple 0, plum 2, kinetic energy 1.",
+    "groups": [
+     {
+      "title": "Start",
+      "bars": [
+       {
+        "label": "<i>U</i><sub>apple</sub>",
+        "value": 2
+       },
+       {
+        "label": "<i>U</i><sub>plum</sub>",
+        "value": 1
+       },
+       {
+        "label": "<i>K</i>",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "title": "End",
+      "bars": [
+       {
+        "label": "<i>U</i><sub>apple</sub>",
+        "value": 0
+       },
+       {
+        "label": "<i>U</i><sub>plum</sub>",
+        "value": 2
+       },
+       {
+        "label": "<i>K</i>",
+        "value": 1
+       }
+      ]
+     }
+    ],
+    "blocks": true,
+    "barWidth": 36,
+    "caption": "Each block is <i>m</i><i>g</i><i>L</i>. <i>U</i><sub>g</sub> is zero at the apple’s lowest point."
+   }
+  ]
+ }
+]

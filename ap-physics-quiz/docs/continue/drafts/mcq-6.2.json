@@ -1,0 +1,4309 @@
+[
+ {
+  "id": "p62a",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "concept",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>A toy globe turns about a vertical rod through its center, the axis. Seen from above, it turns clockwise. Counterclockwise is +.</p><p>You press a finger lightly against the globe, and the globe slows down. What are the signs of your finger’s torque on the globe, and of the work that this torque does?</p>",
+  "choices": [
+   "The torque is −, and the work is −.",
+   "The torque is −, and the work is +.",
+   "The torque is +, and the work is +.",
+   "The torque is +, and the work is −."
+  ],
+  "answer": 3,
+  "rationales": [
+   "Gives the torque the direction of the turning. The globe turns clockwise, but your finger drags against it. So its torque is counterclockwise, which is +.",
+   "This fits a finger that <em>helps</em> the globe turn, with a clockwise torque. Then the globe would speed up. It slows down.",
+   "Gives the work the same sign as the torque. But the sign of the work depends on two things: the torque <em>and</em> the way the globe turns. Here they are opposite.",
+   "Correct. The finger drags against the clockwise turning, so its torque is counterclockwise, +. A torque against the turning takes energy out, so its work is −."
+  ],
+  "why": "The sign of a torque tells its direction. The sign of its work tells if energy goes in or comes out. A torque that acts against the turning always takes energy out, so its work is −.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The green arrow shows that the globe turns clockwise. The finger rubs against it, so the finger’s torque (blue) is counterclockwise. Counterclockwise is +, so the torque is +.</li><li>The work a constant torque does is <i>W</i> = <i>τ</i>Δ<i>θ</i>. It is + when the torque acts the way the object turns, and − when it acts the opposite way.</li><li>Here the two are opposite. The signs show it too: <i>τ</i> is + and Δ<i>θ</i> is − (clockwise), and + times − is −.</li><li>This makes sense. Negative work takes energy out of the globe, so its kinetic energy goes down and it slows, as in the bar chart.</li></ol>",
+  "takeaway": "Don’t read the sign of the work from the torque alone. Against the turning: energy comes out, and the work is −, whichever way the object turns.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A globe seen from above. A green arrow around it shows that it turns clockwise. A finger touches its right edge. There, a blue friction arrow on the globe points against the motion of the edge, and a blue curved arrow shows that the finger’s torque is counterclockwise.",
+    "caption": "Seen from above. Green: how the globe turns. Blue: friction from the finger, and its torque.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 110,
+      "y": 108,
+      "r": 70,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        182,
+        101
+       ],
+       [
+        232,
+        101
+       ],
+       [
+        232,
+        115
+       ],
+       [
+        182,
+        115
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 128,
+      "text": "finger",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "turn",
+      "x": 110,
+      "y": 108,
+      "r": 84,
+      "from": 135,
+      "to": 45,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 10,
+      "text": "<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       180,
+       108
+      ],
+      "to": [
+       180,
+       62
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 190,
+      "y": 68,
+      "text": "friction",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 110,
+      "y": 108,
+      "r": 34,
+      "from": 20,
+      "to": 160,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 130,
+      "text": "finger’s torque",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 110,
+      "y": 108,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Energy bar chart for the globe in blocks. Start: kinetic energy 4 blocks. Work: the finger minus 3 blocks. End: kinetic energy 1 block.",
+    "caption": "The globe alone, with made-up numbers. The finger’s bar is below zero, because it takes energy out.",
+    "groups": [
+     {
+      "title": "Start",
+      "bars": [
+       {
+        "label": "<i>K</i>",
+        "value": 4
+       }
+      ]
+     },
+     {
+      "title": "Work",
+      "flow": true,
+      "bars": [
+       {
+        "label": "finger",
+        "value": -3
+       }
+      ]
+     },
+     {
+      "title": "End",
+      "bars": [
+       {
+        "label": "<i>K</i>",
+        "value": 1
+       }
+      ]
+     }
+    ],
+    "blocks": true
+   }
+  ]
+ },
+ {
+  "id": "p62b",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "scale",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>You try to open three jars, A, B and C. Each lid turns about its center, the axis. Each time, you twist the lid with a constant counterclockwise torque. Counterclockwise is +.</p><p>The table shows your torque, how long you twist, and the angle the lid turns in that time. Which ranking of the work your torque does on the lids is correct?</p>",
+  "figures": [
+   {
+    "type": "table",
+    "alt": "Table of your torque in newton-meters, the time you twist in seconds, and the angle turned in radians. Lid A: 8.0, 6.0, 0. Lid B: 4.0, 1.0, 1.5. Lid C: 3.0, 2.0, 2.0.",
+    "headers": [
+     "Lid",
+     "Torque (N·m)",
+     "Time (s)",
+     "Angle turned (rad)"
+    ],
+    "rows": [
+     [
+      "A",
+      "8.0",
+      "6.0",
+      "0"
+     ],
+     [
+      "B",
+      "4.0",
+      "1.0",
+      "1.5"
+     ],
+     [
+      "C",
+      "3.0",
+      "2.0",
+      "2.0"
+     ]
+    ]
+   }
+  ],
+  "choices": [
+   "<i>W</i><sub>A</sub> &gt; <i>W</i><sub>C</sub> &gt; <i>W</i><sub>B</sub>",
+   "<i>W</i><sub>A</sub> &gt; <i>W</i><sub>B</sub> &gt; <i>W</i><sub>C</sub>",
+   "<i>W</i><sub>C</sub> &gt; <i>W</i><sub>B</sub> &gt; <i>W</i><sub>A</sub>",
+   "<i>W</i><sub>B</sub> = <i>W</i><sub>C</sub> &gt; <i>W</i><sub>A</sub>"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Multiplies the torque by the time: 48, 6.0 and 4.0. A long, hard twist makes you tired, but work needs an angle, not a time.",
+   "Ranks the torques. Lid A gets the biggest torque, but it never turns. A torque on a lid that doesn’t turn does no work.",
+   "Ranks the angles. Lid C does turn the farthest, but lid B gets a bigger torque. Work is torque <em>times</em> angle, and here the two products are equal.",
+   "Correct. Lid B: (4.0)(1.5) = 6.0 J. Lid C: (3.0)(2.0) = 6.0 J. Lid A doesn’t turn, so the work on it is zero."
+  ],
+  "why": "A torque does work only while something turns. The work is torque times the angle turned. How long you twist doesn’t matter.",
+  "solution": "<ol><li>Look at the sketch in Picture it. A longer blue arrow means a bigger torque. The dashed line shows where the mark on each lid started. Lid A’s mark hasn’t moved.</li><li>Each torque is constant and acts the way the lid turns. So its work is <i>W</i> = +<i>τ</i>Δ<i>θ</i>.</li><li>Lid A: (8.0 N·m)(0) = 0. It gets the biggest torque for the longest time, but no energy.</li><li>Lid B: (4.0 N·m)(1.5 rad) = 6.0 J. Lid C: (3.0 N·m)(2.0 rad) = 6.0 J.</li><li>So <i>W</i><sub>B</sub> = <i>W</i><sub>C</sub> &gt; <i>W</i><sub>A</sub>.</li></ol>",
+  "takeaway": "No turning, no work. For the work a torque does, multiply the torque by the angle, never by the time.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Three jar lids seen from above. The blue torque arrow is longest on lid A, half as long on lid B and a bit shorter on lid C. The mark on lid A has not moved. The mark on lid B has turned 1.5 radians counterclockwise, and the mark on lid C 2.0 radians.",
+    "caption": "Blue: your torque. Dashed: where the mark on the lid started.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 52,
+      "y": 66,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        52,
+        66
+       ],
+       [
+        82,
+        66
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 52,
+      "y": 66,
+      "r": 44,
+      "from": -10.0,
+      "to": 190.0,
+      "kind": "force"
+     },
+     {
+      "k": "pivot",
+      "x": 52,
+      "y": 66,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 52,
+      "y": 116,
+      "text": "lid A",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "circle",
+      "x": 158,
+      "y": 66,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        158,
+        66
+       ],
+       [
+        188.0,
+        66.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        158,
+        66
+       ],
+       [
+        160.1,
+        36.1
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 158,
+      "y": 66,
+      "r": 44,
+      "from": 40.0,
+      "to": 140.0,
+      "kind": "force"
+     },
+     {
+      "k": "pivot",
+      "x": 158,
+      "y": 66,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 158,
+      "y": 116,
+      "text": "lid B",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "circle",
+      "x": 264,
+      "y": 66,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        264,
+        66
+       ],
+       [
+        294.0,
+        66.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        264,
+        66
+       ],
+       [
+        251.5,
+        38.7
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 264,
+      "y": 66,
+      "r": 44,
+      "from": 52.5,
+      "to": 127.5,
+      "kind": "force"
+     },
+     {
+      "k": "pivot",
+      "x": 264,
+      "y": 66,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 264,
+      "y": 116,
+      "text": "lid C",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "values": true,
+    "alt": "Bar chart of the work on each lid. Lid A: 0 joules. Lid B: 6.0 joules. Lid C: 6.0 joules.",
+    "caption": "The work on each lid, in joules.",
+    "groups": [
+     {
+      "title": "Work (J)",
+      "bars": [
+       {
+        "label": "A",
+        "value": 0,
+        "text": "0"
+       },
+       {
+        "label": "B",
+        "value": 6,
+        "text": "6.0"
+       },
+       {
+        "label": "C",
+        "value": 6,
+        "text": "6.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p62c",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "setup",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>A hand coffee grinder has a crank on top. The crank turns about the center of the grinder, the axis, and its handle is a distance <i>r</i> from the axis. Seen from above, you turn it counterclockwise, which is +.</p><p>You push on the handle with a constant force <i>F</i>, always at a right angle to the crank. Which expression gives the work you do in <i>n</i> full turns?</p>",
+  "choices": [
+   "2π<i>n</i><i>r</i><i>F</i>",
+   "<i>n</i><i>r</i><i>F</i>",
+   "2π<i>n</i><i>F</i>",
+   "<i>n</i><i>r</i><i>F</i>/(2π)"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. Your torque is <i>τ</i> = <i>r</i><i>F</i>. The angle is <i>n</i> turns times 2π rad for each turn. So <i>W</i> = <i>τ</i>Δ<i>θ</i> = (<i>r</i><i>F</i>)(2π<i>n</i>).",
+   "Uses the number of turns as the angle. <i>W</i> = <i>τ</i>Δ<i>θ</i> needs radians, and one full turn is 2π rad, or about 6.3 rad.",
+   "Uses the force where the torque should be. The torque also depends on how far from the axis you push: <i>τ</i> = <i>r</i><i>F</i>.",
+   "Changes turns to radians the wrong way. A full turn is <em>more</em> than one radian, so multiply by 2π. Don’t divide."
+  ],
+  "why": "Work is torque times angle, with the angle in radians. So change two things first: the force into a torque (times <i>r</i>) and the turns into radians (times 2π).",
+  "solution": "<ol><li>Look at the sketch in Picture it. The force is at a right angle to the crank, a distance <i>r</i> from the axis. So its torque is <i>τ</i> = <i>r</i><i>F</i>.</li><li>The force always keeps this angle, so the torque is constant. It acts the way the crank turns. That means <i>W</i> = +<i>τ</i>Δ<i>θ</i>.</li><li>Change the turns to radians. One full turn is 2π rad, so <i>n</i> turns are Δ<i>θ</i> = 2π<i>n</i>.</li><li>Put both in: <i>W</i> = (<i>r</i><i>F</i>)(2π<i>n</i>) = 2π<i>n</i><i>r</i><i>F</i>. This is the area of the rectangle in the graph.</li><li>Check with force times distance. In each turn, the handle moves once around a circle, 2π<i>r</i>. In <i>n</i> turns it moves 2π<i>r</i><i>n</i>. Times <i>F</i>, that is the same answer.</li></ol>",
+  "takeaway": "Before you use <i>W</i> = <i>τ</i>Δ<i>θ</i>, change turns to radians: multiply the number of turns by 2π.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The crank seen from above. The handle is a distance r from the axis and moves on a dashed circle. The force F on the handle is at a right angle to the crank and points counterclockwise.",
+    "caption": "Seen from above. Dashed: the path of the handle.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 112,
+      "y": 112,
+      "r": 80,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        114.3,
+        115.3
+       ],
+       [
+        179.8,
+        69.4
+       ],
+       [
+        175.2,
+        62.8
+       ],
+       [
+        109.7,
+        108.7
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 177.5,
+      "y": 66.1,
+      "r": 8
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        169.5,
+        54.6
+       ],
+       [
+        158.0,
+        62.7
+       ],
+       [
+        166.1,
+        74.1
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "arrow",
+      "from": [
+       177.5,
+       66.1
+      ],
+      "to": [
+       147.7,
+       23.5
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 157.7,
+      "y": 19.5,
+      "text": "<i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 156,
+      "y": 100,
+      "text": "<i>r</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 112,
+      "y": 112,
+      "r": 30,
+      "from": 80,
+      "to": 320,
+      "kind": "mute"
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 158,
+      "text": "<i>n</i> full turns",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 112,
+      "y": 112,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Graph of your torque against the angle turned. The torque is a level line at the height r F. The rectangle under it is shaded. Its width is 2 pi n.",
+    "caption": "The torque is constant, so the work is the area of a rectangle.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "fluid",
+      "pts": [
+       [
+        40,
+        130
+       ],
+       [
+        230,
+        130
+       ],
+       [
+        230,
+        60
+       ],
+       [
+        40,
+        60
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        130
+       ],
+       [
+        40,
+        20
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        130
+       ],
+       [
+        262,
+        130
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        60
+       ],
+       [
+        230,
+        60
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 40,
+      "y": 10,
+      "text": "torque",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 268,
+      "y": 130,
+      "text": "<i>θ</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "measure",
+      "from": [
+       40,
+       146
+      ],
+      "to": [
+       230,
+       146
+      ],
+      "label": "2π<i>n</i>"
+     },
+     {
+      "k": "text",
+      "x": 32,
+      "y": 60,
+      "text": "<i>r</i><i>F</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 135,
+      "y": 96,
+      "text": "work = 2π<i>n</i><i>r</i><i>F</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p62d",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "concept",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>The paddle of a bread machine is rigid. It turns about its axle, the axis. Seen from above, it turns counterclockwise, which is +. The motor’s torque on the paddle is counterclockwise. The dough’s torque on the paddle is clockwise. Ignore friction in the axle.</p><p>While the paddle kneads the dough, its angular velocity is constant. Which statement about the work done on the paddle during this time is correct?</p>",
+  "choices": [
+   "Neither torque does work, because the paddle’s kinetic energy doesn’t change.",
+   "The motor does positive work, and the dough does a smaller amount of negative work. What is left keeps the paddle turning.",
+   "The motor does positive work, and the dough does an equal amount of negative work.",
+   "Both torques do positive work, because the paddle turns the whole time."
+  ],
+  "answer": 2,
+  "rationales": [
+   "Mixes up the <em>net</em> work with the work of each torque. The net work is zero, but each torque acts while the paddle turns, so each one does work.",
+   "Thinks that turning uses up energy. If the motor put in more than the dough took out, the paddle’s kinetic energy would grow, and it would speed up. Its angular velocity is constant.",
+   "Correct. The kinetic energy stays the same, so the net work is zero. The motor puts energy in, and the dough takes the same amount out.",
+   "Forgets the direction of the torque. The dough’s torque acts against the turning, so its work is negative."
+  ],
+  "why": "Constant angular velocity means constant kinetic energy, so the <em>net</em> work is zero. Each torque still does work. The energy goes from the motor, through the paddle, into the dough.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The paddle turns counterclockwise (green). The motor’s torque is in the same direction, and the dough’s torque is opposite.</li><li>A torque that acts the way the object turns does positive work. So the motor puts energy into the paddle. The dough’s torque acts against the turning, so it does negative work and takes energy out.</li><li>Now compare the amounts. The paddle is rigid and turns about a fixed axis, so Σ<i>W</i> = Δ<i>K</i>, the change in ½<i>I</i><i>ω</i><sup>2</sup>.</li><li>Its angular velocity <i>ω</i> is constant, so Δ<i>K</i> = 0 and the net work is 0. The motor’s + work and the dough’s − work must be the same size. The bar chart shows it.</li><li>Where does the energy go? It goes into the dough, which gets a little warmer.</li></ol>",
+  "takeaway": "Constant angular velocity means zero <em>net</em> work. It doesn’t mean that each torque does zero work.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The paddle in its round pan, seen from above. A green arrow shows that it turns counterclockwise. Two blue torque arrows are equally long. The motor’s arrow is counterclockwise, and the dough’s arrow is clockwise.",
+    "caption": "Seen from above. Green: <i>ω</i>. Blue: the two torques on the paddle. They are equal in size.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 120,
+      "y": 112,
+      "r": 64,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        74.0,
+        118.0
+       ],
+       [
+        166.0,
+        118.0
+       ],
+       [
+        166.0,
+        106.0
+       ],
+       [
+        74.0,
+        106.0
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 120,
+      "y": 112,
+      "r": 28,
+      "from": 25,
+      "to": 155,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 120,
+      "y": 72,
+      "text": "<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 120,
+      "y": 112,
+      "r": 78,
+      "from": 40,
+      "to": 140,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 120,
+      "y": 20,
+      "text": "motor",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 120,
+      "y": 112,
+      "r": 78,
+      "from": 320,
+      "to": 220,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 120,
+      "y": 204,
+      "text": "dough",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 120,
+      "y": 112,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "values": false,
+    "alt": "Energy bar chart for the paddle in blocks. Start: kinetic energy 2 blocks. Work: the motor plus 4 blocks, the dough minus 4 blocks. End: kinetic energy 2 blocks.",
+    "caption": "The paddle alone, with made-up numbers. Four blocks go in, and four come out.",
+    "groups": [
+     {
+      "title": "Start",
+      "bars": [
+       {
+        "label": "<i>K</i>",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "title": "Work",
+      "flow": true,
+      "bars": [
+       {
+        "label": "motor",
+        "value": 4
+       },
+       {
+        "label": "dough",
+        "value": -4
+       }
+      ]
+     },
+     {
+      "title": "End",
+      "bars": [
+       {
+        "label": "<i>K</i>",
+        "value": 2
+       }
+      ]
+     }
+    ],
+    "blocks": true
+   }
+  ]
+ },
+ {
+  "id": "p62e",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "scale",
+  "difficulty": 2,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>A heavy wheel turns about its center, the axis, on a fixed axle with no friction. A light string is wound around a drum that is fixed to the wheel. You can use a thin drum of radius <i>r</i> or a thick drum of radius 3<i>r</i>. Both drums are so light that they don’t change the wheel’s rotational inertia.</p><p>From rest, you pull the string straight off the thin drum with a constant force <i>F</i>. The string doesn’t slip, and the wheel turns counterclockwise (+). When a length <i>d</i> of string has come off, the wheel’s kinetic energy is <i>K</i>.</p><p>You start again from rest with the thick drum. You pull off the same length <i>d</i> with the same force <i>F</i>. What is the wheel’s kinetic energy then?</p>",
+  "choices": [
+   "<i>K</i>/3",
+   "<i>K</i>",
+   "3<i>K</i>",
+   "9<i>K</i>"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Uses only the angle. The thick drum turns through ⅓ of the angle for the same string. But the same pull also makes 3 times the torque on it.",
+   "Correct. The thick drum gets 3 times the torque but turns through ⅓ of the angle. (3)(⅓) = 1, so the work is the same. It is <i>F</i><i>d</i> both times.",
+   "Uses only the torque, which is 3 times as big. But one turn of the thick drum uses 3 times as much string. So the same <i>d</i> turns it through only ⅓ of the angle.",
+   "Multiplies by 3 twice, once for the torque and once for the angle. The torque is 3 times as big, but the angle is only ⅓ as big."
+  ],
+  "why": "You do work <i>F</i><i>d</i> on the string, and all of it goes into the wheel. A thicker drum gives a bigger torque but a smaller angle, and the two changes cancel.",
+  "solution": "<ol><li>Look at the two sketches in Picture it. The same length <i>d</i> of string has come off. The wheel with the thick drum has turned through a smaller angle.</li><li><b>Torque.</b> The string leaves the drum at a right angle to its radius, so <i>τ</i> = (radius)(<i>F</i>). The thick drum has 3 times the radius, so it gets 3 times the torque.</li><li><b>Angle.</b> The string that comes off is as long as the arc it covered: <i>d</i> = (radius)Δ<i>θ</i>. So Δ<i>θ</i> = <i>d</i>/(radius). The thick drum turns through ⅓ of the angle.</li><li><b>Work.</b> <i>W</i> = <i>τ</i>Δ<i>θ</i>. For the thin drum it is (<i>r</i><i>F</i>)(<i>d</i>/<i>r</i>) = <i>F</i><i>d</i>. For the thick drum it is (3<i>r</i><i>F</i>)(<i>d</i>/(3<i>r</i>)) = <i>F</i><i>d</i>. The radius cancels.</li><li>The wheel starts from rest, and no other torque does work. So Σ<i>W</i> = Δ<i>K</i> says that its kinetic energy at the end is <i>F</i><i>d</i> both times. That is <i>K</i>.</li></ol>",
+  "takeaway": "Pull a string off a drum: the work is <i>F</i><i>d</i> for any radius. A bigger radius means more torque, but less angle.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The wheel with the thin drum of radius r. A length d of string has come off the bottom of the drum, pulled to the right by the force F. The wheel has turned through a large angle, d over r, almost half a turn.",
+    "caption": "Thin drum: small torque, <i>r</i><i>F</i>, but a big angle.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 128,
+      "y": 72,
+      "r": 60,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "pulley",
+      "x": 128,
+      "y": 72,
+      "r": 16
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        128,
+        72
+       ],
+       [
+        128.0,
+        14.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        128,
+        72
+       ],
+       [
+        99.4,
+        122.4
+       ]
+      ]
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        128,
+        88
+       ],
+       [
+        212,
+        88
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       212,
+       88
+      ],
+      "to": [
+       250,
+       88
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 256,
+      "y": 88,
+      "text": "<i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        128,
+        91
+       ],
+       [
+        128,
+        154
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        170,
+        92
+       ],
+       [
+        170,
+        154
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "dot",
+      "x": 170,
+      "y": 88
+     },
+     {
+      "k": "measure",
+      "from": [
+       128,
+       148
+      ],
+      "to": [
+       170,
+       148
+      ]
+     },
+     {
+      "k": "text",
+      "x": 149.0,
+      "y": 162,
+      "text": "<i>d</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 128,
+      "y": 72,
+      "r": 70,
+      "from": 95,
+      "to": 240.4014212218411,
+      "kind": "mute"
+     },
+     {
+      "k": "text",
+      "x": 48,
+      "y": 72,
+      "text": "Δ<i>θ</i> = <i>d</i>/<i>r</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        128,
+        72
+       ],
+       [
+        144,
+        72
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 154,
+      "y": 62,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 128,
+      "y": 72,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The wheel with the thick drum of radius 3 r. The same length d of string has come off, pulled by the same force F. The wheel has turned through only one third of that angle.",
+    "caption": "Thick drum: big torque, 3<i>r</i><i>F</i>, but a small angle.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 128,
+      "y": 72,
+      "r": 60,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "pulley",
+      "x": 128,
+      "y": 72,
+      "r": 48
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        128,
+        72
+       ],
+       [
+        128.0,
+        14.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        128,
+        72
+       ],
+       [
+        83.5,
+        34.8
+       ]
+      ]
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        128,
+        120
+       ],
+       [
+        212,
+        120
+       ]
+      ]
+     },
+     {
+      "k": "arrow",
+      "from": [
+       212,
+       120
+      ],
+      "to": [
+       250,
+       120
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 256,
+      "y": 120,
+      "text": "<i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        128,
+        123
+       ],
+       [
+        128,
+        154
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        170,
+        124
+       ],
+       [
+        170,
+        154
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "dot",
+      "x": 170,
+      "y": 120
+     },
+     {
+      "k": "measure",
+      "from": [
+       128,
+       148
+      ],
+      "to": [
+       170,
+       148
+      ]
+     },
+     {
+      "k": "text",
+      "x": 149.0,
+      "y": 162,
+      "text": "<i>d</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 128,
+      "y": 72,
+      "r": 70,
+      "from": 95,
+      "to": 140.13380707394703,
+      "kind": "mute"
+     },
+     {
+      "k": "text",
+      "x": 70,
+      "y": 16,
+      "text": "Δ<i>θ</i> = <i>d</i>/(3<i>r</i>)",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        128,
+        72
+       ],
+       [
+        176,
+        72
+       ]
+      ],
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 154,
+      "y": 62,
+      "text": "3<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 128,
+      "y": 72,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "alt": "Table comparing the drums. Thin drum: torque r F, angle d over r, work F d. Thick drum: torque 3 r F, angle d over 3 r, work F d.",
+    "headers": [
+     "",
+     "Thin drum",
+     "Thick drum"
+    ],
+    "rows": [
+     [
+      "torque",
+      "<i>r</i><i>F</i>",
+      "3<i>r</i><i>F</i>"
+     ],
+     [
+      "angle",
+      "<i>d</i>/<i>r</i>",
+      "<i>d</i>/(3<i>r</i>)"
+     ],
+     [
+      "work",
+      "<i>F</i><i>d</i>",
+      "<i>F</i><i>d</i>"
+     ]
+    ],
+    "caption": "Three times the torque, one third of the angle, the same work."
+   }
+  ]
+ },
+ {
+  "id": "p62f",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "graph",
+  "difficulty": 2,
+  "trap": true,
+  "stem": "<p>The round stage of a theater turns about its center, the axis. It is rigid. Seen from above, it turns counterclockwise the whole time, and counterclockwise is +.</p><p>The graph shows the stage’s kinetic energy against the angle it has turned. The graph has three straight parts. What is the net torque on the stage in each part, from left to right?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph of the stage’s kinetic energy in joules against the angle it has turned in radians. It has three straight parts: first it goes up from zero, then it is level, and then it goes down, but not all the way to zero.",
+    "xLabel": "Angle turned (rad)",
+    "yLabel": "Kinetic energy (J)",
+    "x": {
+     "min": 0,
+     "max": 15,
+     "ticks": [
+      0,
+      5,
+      10,
+      15
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 500,
+     "ticks": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        5,
+        400
+       ],
+       [
+        10,
+        400
+       ],
+       [
+        15,
+        200
+       ]
+      ]
+     }
+    ],
+    "grid": true
+   }
+  ],
+  "choices": [
+   "+80 N·m, then 0, then −40 N·m",
+   "+400 N·m, then 0, then −200 N·m",
+   "+80 N·m, then +80 N·m, then −40 N·m",
+   "+80 N·m, then 0, then +40 N·m"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The net torque is the slope of this graph: 400/5 = +80, then 0, then −200/5 = −40. The unit is J/rad, which is the same as N·m.",
+   "Reads only how much the kinetic energy <em>changes</em>: +400 J and −200 J. That is the net work. To get the net torque, divide it by the angle, 5 rad.",
+   "Thinks that the stage needs a net torque to keep turning. In the level part its kinetic energy stays the same. So the net work is zero, and so is the net torque.",
+   "Gives the net torque the direction of the turning. In the last part the stage loses energy. So the net torque acts against the turning, and it is −."
+  ],
+  "why": "Net torque times angle is the net work, and that is the change in kinetic energy. So on a graph of kinetic energy against angle, the slope is the net torque.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The stage always turns counterclockwise (green), but the net torque (blue) is different in each part.</li><li>The stage is rigid and turns about a fixed axis. So the net work is the change in kinetic energy: (Σ<i>τ</i>)Δ<i>θ</i> = Δ<i>K</i>.</li><li>Divide by Δ<i>θ</i>: Σ<i>τ</i> = Δ<i>K</i>/Δ<i>θ</i>. This is rise over run, the slope of the graph. In a straight part, the slope is constant, so the net torque is too.</li><li>Part 1: the energy goes from 0 to 400 J in 5 rad. The slope is (400 J)/(5 rad) = +80 N·m.</li><li>Part 2: the line is level. The slope is 0, so the net torque is 0. The stage keeps turning at a constant rate.</li><li>Part 3: the energy goes from 400 J to 200 J in 5 rad. The slope is (−200 J)/(5 rad) = −40 N·m.</li></ol>",
+  "takeaway": "Two graphs, two rules: area under net torque against angle is Δ<i>K</i>. Slope of kinetic energy against angle is the net torque.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The stage in the three parts, seen from above. It turns counterclockwise each time. In part 1 the net torque is counterclockwise. In part 2 there is no net torque. In part 3 the net torque is clockwise and half as big as in part 1.",
+    "caption": "Green: <i>ω</i>. Blue: the net torque, with its value above.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 54,
+      "y": 68,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 54,
+      "y": 68,
+      "r": 20,
+      "from": 30,
+      "to": 150,
+      "kind": "vel"
+     },
+     {
+      "k": "pivot",
+      "x": 54,
+      "y": 68,
+      "style": "pin"
+     },
+     {
+      "k": "turn",
+      "x": 54,
+      "y": 68,
+      "r": 45,
+      "from": 35.0,
+      "to": 145.0,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 54,
+      "y": 8,
+      "text": "+80 N·m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 54,
+      "y": 118,
+      "text": "part 1",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 54,
+      "y": 134,
+      "text": "speeds up",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 160,
+      "y": 68,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 160,
+      "y": 68,
+      "r": 20,
+      "from": 30,
+      "to": 150,
+      "kind": "vel"
+     },
+     {
+      "k": "pivot",
+      "x": 160,
+      "y": 68,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 160,
+      "y": 8,
+      "text": "0",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 160,
+      "y": 118,
+      "text": "part 2",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 160,
+      "y": 134,
+      "text": "constant <i>ω</i>",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 266,
+      "y": 68,
+      "r": 34,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 266,
+      "y": 68,
+      "r": 20,
+      "from": 30,
+      "to": 150,
+      "kind": "vel"
+     },
+     {
+      "k": "pivot",
+      "x": 266,
+      "y": 68,
+      "style": "pin"
+     },
+     {
+      "k": "turn",
+      "x": 266,
+      "y": 68,
+      "r": 45,
+      "from": 117.5,
+      "to": 62.5,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 266,
+      "y": 8,
+      "text": "−40 N·m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 266,
+      "y": 118,
+      "text": "part 3",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 266,
+      "y": 134,
+      "text": "slows down",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of the net torque against the angle. It is plus 80 newton-meters from 0 to 5 radians, 0 from 5 to 10 radians, and minus 40 newton-meters from 10 to 15 radians.",
+    "xLabel": "Angle turned (rad)",
+    "yLabel": "Net torque (N·m)",
+    "x": {
+     "min": 0,
+     "max": 15,
+     "ticks": [
+      0,
+      5,
+      10,
+      15
+     ]
+    },
+    "y": {
+     "min": -80,
+     "max": 120,
+     "ticks": [
+      -80,
+      -40,
+      0,
+      40,
+      80,
+      120
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        80
+       ],
+       [
+        5,
+        80
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        -40
+       ],
+       [
+        15,
+        -40
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "The slope of each part, drawn as its own graph. Each area gives back a change in <i>K</i>: (+80)(5) = +400 J and (−40)(5) = −200 J."
+   }
+  ]
+ },
+ {
+  "id": "p62g",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "graph",
+  "difficulty": 2,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>A big garden pinwheel is rigid and turns about its center, the axis. It is turning slowly counterclockwise, which is +, when a gust of wind hits it.</p><p>The graph shows the net torque on the pinwheel, from the wind and friction together, against the angle it turns after that. It keeps turning counterclockwise the whole time. At which labeled point does it turn fastest?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph of the net torque on the pinwheel against the angle turned. The net torque is positive at point P. It goes up in a straight line to its highest value at point Q. Then it goes down in a straight line, reaches zero at point R, and is negative at point S.",
+    "xLabel": "Angle turned (rad)",
+    "yLabel": "Net torque (N·m)",
+    "x": {
+     "min": 0,
+     "max": 20,
+     "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+     ]
+    },
+    "y": {
+     "min": -0.6,
+     "max": 1.0,
+     "ticks": [
+      -0.6,
+      -0.4,
+      -0.2,
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0.2
+       ],
+       [
+        4,
+        0.8
+       ],
+       [
+        12,
+        0
+       ],
+       [
+        18,
+        -0.4
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "marks": [
+     {
+      "x": 0,
+      "y": 0.2,
+      "text": "P",
+      "at": [
+       8,
+       14,
+       "start"
+      ]
+     },
+     {
+      "x": 4,
+      "y": 0.8,
+      "text": "Q",
+      "at": [
+       9,
+       -7,
+       "start"
+      ]
+     },
+     {
+      "x": 12,
+      "y": 0,
+      "text": "R",
+      "at": [
+       8,
+       -8,
+       "start"
+      ]
+     },
+     {
+      "x": 18,
+      "y": -0.4,
+      "text": "S",
+      "at": [
+       8,
+       -8,
+       "start"
+      ]
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "P",
+   "Q",
+   "R",
+   "S"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Thinks that the pinwheel only slows down after the start. But the net torque at P is + and acts the way it turns, so the pinwheel speeds up from there.",
+   "Picks the biggest net torque. At Q the pinwheel <em>gains</em> energy the fastest for each radian. But it still gains energy all the way from Q to R.",
+   "Correct. Up to R the net torque acts the way the pinwheel turns, so it gains energy. After R the net torque acts against the turning, so it loses energy. It has the most at R.",
+   "Thinks that it speeds up as long as it turns. After R the net torque is −, against the turning. So the pinwheel loses energy and is slower at S than at R."
+  ],
+  "why": "The net torque tells if the pinwheel is gaining or losing energy, not how much it has. It gains energy as long as the net torque is +, so it is fastest where the net torque gets to zero.",
+  "solution": "<ol><li>Look at the first graph in Picture it. The pinwheel turns counterclockwise, +. The area under a graph of net torque against angle is the net work, and Σ<i>W</i> = Δ<i>K</i>.</li><li>From P to R the graph is above zero. All of that area is positive work, so the kinetic energy grows the whole way. From Q to R it grows more slowly, but it still grows.</li><li>From R to S the graph is below zero. The net torque acts against the turning. That area is negative work, so the kinetic energy goes down.</li><li>So the kinetic energy is greatest at R. It is ½<i>I</i><i>ω</i><sup>2</sup>, and <i>I</i> stays the same. So the pinwheel also turns fastest at R.</li><li>The areas agree. In joules: +2.0 from P to Q, +3.2 from Q to R, and −1.2 from R to S. The bars add these to a made-up 1.0 J at the start.</li></ol>",
+  "takeaway": "An object turns fastest where the net torque changes from + to −, not where the net torque is biggest.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The graph with its areas shaded. From P to Q the area is plus 2.0 joules. From Q to R it is plus 3.2 joules. From R to S it is below the axis, minus 1.2 joules.",
+    "caption": "The areas, in joules. Above the axis, energy goes in. Below it, energy comes out.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "fluid",
+      "pts": [
+       [
+        46,
+        86
+       ],
+       [
+        46,
+        69.6
+       ],
+       [
+        98,
+        20.4
+       ],
+       [
+        202,
+        86
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        202,
+        86
+       ],
+       [
+        280,
+        118.8
+       ],
+       [
+        280,
+        86
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        46,
+        127.0
+       ],
+       [
+        46,
+        4.0
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        46,
+        86
+       ],
+       [
+        306,
+        86
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        46,
+        69.6
+       ],
+       [
+        98,
+        20.4
+       ],
+       [
+        202,
+        86
+       ],
+       [
+        280,
+        118.8
+       ]
+      ]
+     },
+     {
+      "k": "dots",
+      "pts": [
+       [
+        46,
+        69.6
+       ],
+       [
+        98,
+        20.4
+       ],
+       [
+        202,
+        86
+       ],
+       [
+        280,
+        118.8
+       ]
+      ],
+      "r": 3.5
+     },
+     {
+      "k": "text",
+      "x": 50,
+      "y": -8.0,
+      "text": "net torque",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 312,
+      "y": 86,
+      "text": "<i>θ</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        98,
+        86
+       ],
+       [
+        98,
+        16.4
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 38,
+      "y": 69.6,
+      "text": "P",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 108,
+      "y": 14.4,
+      "text": "Q",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 206,
+      "y": 74,
+      "text": "R",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 288,
+      "y": 114.8,
+      "text": "S",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 74,
+      "y": 68,
+      "text": "+2.0",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 131.8,
+      "y": 68,
+      "text": "+3.2",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 255.4,
+      "y": 97,
+      "text": "−1.2",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "values": true,
+    "alt": "Bar chart of the pinwheel’s kinetic energy. At P: 1.0 joules. At Q: 3.0. At R: 6.2. At S: 5.0.",
+    "caption": "The kinetic energy at each point, in joules, if it is 1.0 J at P.",
+    "groups": [
+     {
+      "title": "Kinetic energy (J)",
+      "bars": [
+       {
+        "label": "P",
+        "value": 1.0,
+        "text": "1.0"
+       },
+       {
+        "label": "Q",
+        "value": 3.0,
+        "text": "3.0"
+       },
+       {
+        "label": "R",
+        "value": 6.2,
+        "text": "6.2"
+       },
+       {
+        "label": "S",
+        "value": 5.0,
+        "text": "5.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The pinwheel at two moments. Before R, it turns counterclockwise and the net torque is counterclockwise, so it speeds up. After R, it still turns counterclockwise but the net torque is clockwise, so it slows down.",
+    "caption": "Green: <i>ω</i>. Blue: the net torque.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        70,
+        76
+       ],
+       [
+        106.0,
+        76.0
+       ],
+       [
+        92.0,
+        62.3
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        70,
+        76
+       ],
+       [
+        88.0,
+        44.8
+       ],
+       [
+        69.1,
+        50.1
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        70,
+        76
+       ],
+       [
+        52.0,
+        44.8
+       ],
+       [
+        47.1,
+        63.8
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        70,
+        76
+       ],
+       [
+        34.0,
+        76.0
+       ],
+       [
+        48.0,
+        89.7
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        70,
+        76
+       ],
+       [
+        52.0,
+        107.2
+       ],
+       [
+        70.9,
+        101.9
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        70,
+        76
+       ],
+       [
+        88.0,
+        107.2
+       ],
+       [
+        92.9,
+        88.2
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 70,
+      "y": 76,
+      "r": 45,
+      "from": 50,
+      "to": 130,
+      "kind": "force"
+     },
+     {
+      "k": "turn",
+      "x": 70,
+      "y": 76,
+      "r": 58,
+      "from": 50,
+      "to": 130,
+      "kind": "vel"
+     },
+     {
+      "k": "pivot",
+      "x": 70,
+      "y": 76,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 70,
+      "y": 134,
+      "text": "from P to R",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 70,
+      "y": 150,
+      "text": "speeds up",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        210,
+        76
+       ],
+       [
+        246.0,
+        76.0
+       ],
+       [
+        232.0,
+        62.3
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        210,
+        76
+       ],
+       [
+        228.0,
+        44.8
+       ],
+       [
+        209.1,
+        50.1
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        210,
+        76
+       ],
+       [
+        192.0,
+        44.8
+       ],
+       [
+        187.1,
+        63.8
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        210,
+        76
+       ],
+       [
+        174.0,
+        76.0
+       ],
+       [
+        188.0,
+        89.7
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        210,
+        76
+       ],
+       [
+        192.0,
+        107.2
+       ],
+       [
+        210.9,
+        101.9
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        210,
+        76
+       ],
+       [
+        228.0,
+        107.2
+       ],
+       [
+        232.9,
+        88.2
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 210,
+      "y": 76,
+      "r": 45,
+      "from": 130,
+      "to": 50,
+      "kind": "force"
+     },
+     {
+      "k": "turn",
+      "x": 210,
+      "y": 76,
+      "r": 58,
+      "from": 50,
+      "to": 130,
+      "kind": "vel"
+     },
+     {
+      "k": "pivot",
+      "x": 210,
+      "y": 76,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 134,
+      "text": "after R",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 150,
+      "text": "slows down",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p62h",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "setup",
+  "difficulty": 2,
+  "stem": "<p>Students want to know the rotational inertia <i>I</i> of the empty drum of a small cement mixer. The drum is rigid and turns about its axle, the axis. It is balanced, so gravity makes no torque about the axle. Friction is small enough to ignore.</p><p>A motor gives the drum a constant torque of known size <i>τ</i>, counterclockwise, which is +. In each trial the drum starts from rest. The students measure its angular velocity <i>ω</i> after it has turned through an angle Δ<i>θ</i>, in radians. They use a different Δ<i>θ</i> each time.</p><p>What should they graph to get a straight line, and how do they find <i>I</i> from its slope? (The first quantity goes on the vertical axis.)</p>",
+  "choices": [
+   "<i>ω</i><sup>2</sup> against Δ<i>θ</i>; <i>I</i> = 2<i>τ</i>/slope",
+   "<i>ω</i><sup>2</sup> against Δ<i>θ</i>; <i>I</i> = slope/(2<i>τ</i>)",
+   "<i>ω</i> against Δ<i>θ</i>; <i>I</i> = 2<i>τ</i>/slope",
+   "<i>ω</i><sup>2</sup> against Δ<i>θ</i>; <i>I</i> = <i>τ</i>/slope"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. <i>τ</i>Δ<i>θ</i> = ½<i>I</i><i>ω</i><sup>2</sup> gives <i>ω</i><sup>2</sup> = (2<i>τ</i>/<i>I</i>)Δ<i>θ</i>. So the slope is 2<i>τ</i>/<i>I</i>, and <i>I</i> = 2<i>τ</i>/slope.",
+   "Has the right graph but turns the slope upside down. The slope is 2<i>τ</i>/<i>I</i>, with <i>I</i> on the bottom. A drum that is harder to turn gives a <em>smaller</em> slope.",
+   "Forgets that <i>ω</i> is squared in ½<i>I</i><i>ω</i><sup>2</sup>. Four times the angle gives only twice the <i>ω</i>. So <i>ω</i> against Δ<i>θ</i> is a curve, and it has no single slope.",
+   "Loses the ½ in ½<i>I</i><i>ω</i><sup>2</sup>. Without it, <i>I</i> comes out half as big as it should."
+  ],
+  "why": "The motor’s work becomes the drum’s kinetic energy, and that depends on <i>ω</i><sup>2</sup>. So <i>ω</i><sup>2</sup> goes up in a straight line with the angle, and <i>ω</i> doesn’t.",
+  "solution": "<ol><li>Look at the sketch in Picture it. Only the motor’s torque does work on the drum, and it acts the way the drum turns. So the net work is +<i>τ</i>Δ<i>θ</i>.</li><li>The drum is rigid and starts from rest, so Σ<i>W</i> = Δ<i>K</i> becomes <i>τ</i>Δ<i>θ</i> = ½<i>I</i><i>ω</i><sup>2</sup>.</li><li>Solve for <i>ω</i><sup>2</sup>: multiply by 2 and divide by <i>I</i>. That gives <i>ω</i><sup>2</sup> = (2<i>τ</i>/<i>I</i>)Δ<i>θ</i>.</li><li>Compare this with a straight line through zero, <i>y</i> = (slope)<i>x</i>. Here <i>y</i> is <i>ω</i><sup>2</sup>, <i>x</i> is Δ<i>θ</i>, and the slope is 2<i>τ</i>/<i>I</i>.</li><li>Solve for <i>I</i>: <i>I</i> = 2<i>τ</i>/slope.</li><li>Try it with the made-up data. The slope is 80/8 = 10 rad/s<sup>2</sup>. If <i>τ</i> = 20 N·m, then <i>I</i> = 2(20)/10 = 4.0 kg·m<sup>2</sup>.</li></ol>",
+  "takeaway": "For a straight line, first write the equation for the experiment. Then graph the quantities that make it look like <i>y</i> = (slope)<i>x</i>.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The drum seen from the front. The motor’s torque is counterclockwise. The drum has turned counterclockwise through the angle delta theta from a dashed starting line.",
+    "caption": "Blue: the motor’s torque. Green: <i>ω</i> after the drum has turned through Δ<i>θ</i>.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 110,
+      "y": 104,
+      "r": 60,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        110,
+        104
+       ],
+       [
+        168.0,
+        104.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        110,
+        104
+       ],
+       [
+        125.0,
+        48.0
+       ]
+      ]
+     },
+     {
+      "k": "angle",
+      "x": 110,
+      "y": 104,
+      "r": 24,
+      "from": 0,
+      "to": 75,
+      "label": "Δ<i>θ</i>"
+     },
+     {
+      "k": "turn",
+      "x": 110,
+      "y": 104,
+      "r": 74,
+      "from": 130,
+      "to": 230,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 24,
+      "y": 104,
+      "text": "<i>τ</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 110,
+      "y": 104,
+      "r": 74,
+      "from": 40,
+      "to": 120,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 122,
+      "y": 16,
+      "text": "<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 110,
+      "y": 104,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of angular velocity squared against angle turned. Four data points lie close to a straight line through zero that reaches 80 radians squared per second squared at 8 radians.",
+    "xLabel": "Angle turned (rad)",
+    "yLabel": "<i>ω</i>² (rad²/s²)",
+    "x": {
+     "min": 0,
+     "max": 10,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 100,
+     "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+     ]
+    },
+    "series": [
+     {
+      "name": "best-fit line",
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        100
+       ]
+      ]
+     },
+     {
+      "name": "data",
+      "mode": "points",
+      "pts": [
+       [
+        2,
+        21
+       ],
+       [
+        4,
+        38
+       ],
+       [
+        6,
+        62
+       ],
+       [
+        8,
+        79
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "Made-up data. The line goes through zero, and its slope is 80/8 = 10 rad/s<sup>2</sup>."
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of angular velocity against angle turned for the same drum. It is a curve that starts steep and gets less steep.",
+    "xLabel": "Angle turned (rad)",
+    "yLabel": "<i>ω</i> (rad/s)",
+    "x": {
+     "min": 0,
+     "max": 10,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 10,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "series": [
+     {
+      "mode": "curve",
+      "pts": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.25,
+        1.581
+       ],
+       [
+        0.5,
+        2.236
+       ],
+       [
+        0.75,
+        2.739
+       ],
+       [
+        1.0,
+        3.162
+       ],
+       [
+        1.25,
+        3.536
+       ],
+       [
+        1.5,
+        3.873
+       ],
+       [
+        1.75,
+        4.183
+       ],
+       [
+        2.0,
+        4.472
+       ],
+       [
+        2.25,
+        4.743
+       ],
+       [
+        2.5,
+        5.0
+       ],
+       [
+        2.75,
+        5.244
+       ],
+       [
+        3.0,
+        5.477
+       ],
+       [
+        3.25,
+        5.701
+       ],
+       [
+        3.5,
+        5.916
+       ],
+       [
+        3.75,
+        6.124
+       ],
+       [
+        4.0,
+        6.325
+       ],
+       [
+        4.25,
+        6.519
+       ],
+       [
+        4.5,
+        6.708
+       ],
+       [
+        4.75,
+        6.892
+       ],
+       [
+        5.0,
+        7.071
+       ],
+       [
+        5.25,
+        7.246
+       ],
+       [
+        5.5,
+        7.416
+       ],
+       [
+        5.75,
+        7.583
+       ],
+       [
+        6.0,
+        7.746
+       ],
+       [
+        6.25,
+        7.906
+       ],
+       [
+        6.5,
+        8.062
+       ],
+       [
+        6.75,
+        8.216
+       ],
+       [
+        7.0,
+        8.367
+       ],
+       [
+        7.25,
+        8.515
+       ],
+       [
+        7.5,
+        8.66
+       ],
+       [
+        7.75,
+        8.803
+       ],
+       [
+        8.0,
+        8.944
+       ],
+       [
+        8.25,
+        9.083
+       ],
+       [
+        8.5,
+        9.22
+       ],
+       [
+        8.75,
+        9.354
+       ],
+       [
+        9.0,
+        9.487
+       ],
+       [
+        9.25,
+        9.618
+       ],
+       [
+        9.5,
+        9.747
+       ],
+       [
+        9.75,
+        9.874
+       ],
+       [
+        10.0,
+        10.0
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "The same drum with <i>ω</i> on the vertical axis: a curve. It has no single slope to use."
+   }
+  ]
+ },
+ {
+  "id": "p62i",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "scale",
+  "difficulty": 2,
+  "ordered": true,
+  "stem": "<p>A flywheel is a heavy wheel that stores energy by turning. Two flywheels turn counterclockwise, which is +. Each one turns about its center, the axis. Then a brake exerts a constant clockwise torque on each one until it stops. Ignore all other friction.</p><p>Flywheel 1 has rotational inertia <i>I</i> and starts with angular velocity <i>ω</i><sub>0</sub>. A brake torque of size <i>τ</i> stops it in <i>n</i> full turns. Flywheel 2 has rotational inertia 2<i>I</i> and starts with 3<i>ω</i><sub>0</sub>. Its brake torque has size 3<i>τ</i>.</p><p>In how many full turns does flywheel 2 stop?</p>",
+  "choices": [
+   "2<i>n</i>",
+   "6<i>n</i>",
+   "18<i>n</i>",
+   "54<i>n</i>"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Forgets to square the angular velocity: (2)(3)/3 = 2. Kinetic energy depends on <i>ω</i><sup>2</sup>, so 3 times as fast means 9 times the energy.",
+   "Correct. Flywheel 2 has (2)(3<sup>2</sup>) = 18 times the kinetic energy. Its brake takes out 3 times as much in each turn. So it needs 18/3 = 6 times as many turns.",
+   "Stops after the kinetic energy, which is 18 times as big. But the brake on flywheel 2 is stronger too. It takes out 3 times as much energy in each turn.",
+   "Multiplies by the 3 for the brake. A stronger brake stops a flywheel in <em>fewer</em> turns, so divide by 3."
+  ],
+  "why": "The brake has to take out all the kinetic energy, and it takes out the same amount in every turn. So the number of turns is the energy at the start divided by the energy taken out in each turn.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. Flywheel 2 starts with 3 times the angular velocity (green), and it gets 3 times the brake torque (blue).</li><li>Only the brake does work. It acts against the turning, so its work is −<i>τ</i>Δ<i>θ</i>. Each flywheel ends at rest, so Σ<i>W</i> = Δ<i>K</i> becomes −<i>τ</i>Δ<i>θ</i> = 0 − ½<i>I</i><i>ω</i><sub>0</sub><sup>2</sup>.</li><li>Solve for the angle: Δ<i>θ</i> = ½<i>I</i><i>ω</i><sub>0</sub><sup>2</sup>/<i>τ</i>. The angle is proportional to the number of turns, so the turns change by the same factor.</li><li><b>Top.</b> The kinetic energy is (2)(3<sup>2</sup>) = 18 times as big.</li><li><b>Bottom.</b> The brake torque is 3 times as big.</li><li>Together: 18/3 = 6. So flywheel 2 stops in 6<i>n</i> full turns. The second sketch shows it: 18 times the area, but 3 times as tall, so 6 times as wide.</li></ol>",
+  "takeaway": "Stopping angle = starting kinetic energy ÷ brake torque. Square the change in <i>ω</i>, multiply by the change in <i>I</i>, and divide by the change in the torque.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The two flywheels. Flywheel 1 has rotational inertia I, a short green arrow for omega zero and a short blue clockwise arrow for the brake torque tau. Flywheel 2 has rotational inertia 2 I. Both of its arrows are 3 times as long: 3 omega zero and 3 tau.",
+    "caption": "Green: angular velocity at the start. Blue: brake torque.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 66,
+      "y": 78,
+      "r": 38,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 66,
+      "y": 78,
+      "r": 48,
+      "from": 69.0,
+      "to": 111.0,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 16,
+      "text": "<i>ω</i><sub>0</sub>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 66,
+      "y": 78,
+      "r": 48,
+      "from": 291.0,
+      "to": 249.0,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 140,
+      "text": "<i>τ</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 160,
+      "text": "flywheel 1",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 62,
+      "text": "<i>I</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 66,
+      "y": 78,
+      "style": "pin"
+     },
+     {
+      "k": "circle",
+      "x": 210,
+      "y": 78,
+      "r": 38,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 210,
+      "y": 78,
+      "r": 48,
+      "from": 27.0,
+      "to": 153.0,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 16,
+      "text": "3<i>ω</i><sub>0</sub>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 210,
+      "y": 78,
+      "r": 48,
+      "from": 333.0,
+      "to": 207.0,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 140,
+      "text": "3<i>τ</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 160,
+      "text": "flywheel 2",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 62,
+      "text": "2<i>I</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 210,
+      "y": 78,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two graphs of the size of the brake torque against the number of turns. Flywheel 1: a small rectangle, tau high and n wide. Flywheel 2: a rectangle 3 tau high and 6 n wide, with 18 times the area.",
+    "caption": "The shaded area shows the energy that the brake takes out.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "fluid",
+      "pts": [
+       [
+        70,
+        60
+       ],
+       [
+        110,
+        60
+       ],
+       [
+        110,
+        36
+       ],
+       [
+        70,
+        36
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        60
+       ],
+       [
+        70,
+        14
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        60
+       ],
+       [
+        330,
+        60
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        36
+       ],
+       [
+        110,
+        36
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 62,
+      "y": 36,
+      "text": "<i>τ</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 73,
+      "text": "<i>n</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 120,
+      "y": 40,
+      "text": "flywheel 1",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 70,
+      "y": 4,
+      "text": "brake torque",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "poly",
+      "fill": "fluid",
+      "pts": [
+       [
+        70,
+        190
+       ],
+       [
+        310,
+        190
+       ],
+       [
+        310,
+        118
+       ],
+       [
+        70,
+        118
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        190
+       ],
+       [
+        70,
+        98
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        190
+       ],
+       [
+        330,
+        190
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        118
+       ],
+       [
+        310,
+        118
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 62,
+      "y": 118,
+      "text": "3<i>τ</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 310,
+      "y": 203,
+      "text": "6<i>n</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 190,
+      "y": 148,
+      "text": "flywheel 2:",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 190,
+      "y": 164,
+      "text": "18 times the area",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 150,
+      "y": 203,
+      "text": "turns",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "alt": "Table of factors for flywheel 2. Kinetic energy at the start: 2 times 3 squared equals 18. Brake torque: 3. Angle to stop: 18 over 3 equals 6.",
+    "headers": [
+     "Quantity",
+     "Formula",
+     "Factor"
+    ],
+    "rows": [
+     [
+      "starting <i>K</i>",
+      "½<i>I</i><i>ω</i><sub>0</sub><sup>2</sup>",
+      "2 × 3<sup>2</sup> = 18"
+     ],
+     [
+      "brake torque",
+      "<i>τ</i>",
+      "3"
+     ],
+     [
+      "angle to stop",
+      "<i>K</i>/<i>τ</i>",
+      "18/3 = 6"
+     ]
+    ],
+    "caption": "Flywheel 2 compared with flywheel 1."
+   }
+  ]
+ },
+ {
+  "id": "p62j",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "concept",
+  "difficulty": 3,
+  "trap": true,
+  "stem": "<p>A tire shop has a machine that spins a wheel to check its balance. The wheel is off the floor, so it only turns about its center, the axis. The machine spins a car wheel with rotational inertia <i>I</i>. Then it spins a truck wheel with rotational inertia 2<i>I</i>. Both wheels are rigid.</p><p>Each wheel starts from rest. The machine gives each one the same constant net torque, counterclockwise (+), for the same <em>time</em>. How do their kinetic energies compare at the end of that time?</p>",
+  "choices": [
+   "They are equal, because the same net torque acts for the same time.",
+   "The truck wheel has twice as much, because it has twice the rotational inertia.",
+   "The car wheel has four times as much, because it ends up twice as fast and <i>ω</i> is squared.",
+   "The car wheel has twice as much, because it turns through twice the angle."
+  ],
+  "answer": 3,
+  "rationales": [
+   "Uses time where the angle should be. The work is torque times <em>angle</em>. In the same time, the two wheels don’t turn through the same angle.",
+   "Looks only at <i>I</i> in ½<i>I</i><i>ω</i><sup>2</sup>. The truck wheel has twice the <i>I</i>, but it ends up only half as fast, and <i>ω</i> is squared. That gives (2)(½)<sup>2</sup> = ½ as much.",
+   "Gets <i>ω</i> right but forgets that the car wheel has half the rotational inertia. The two factors together: (½)(2)<sup>2</sup> = 2, not 4.",
+   "Correct. The car wheel is easier to turn. It gets twice the angular acceleration, so it turns twice as far in the same time. The same torque over twice the angle does twice the work."
+  ],
+  "why": "The work a torque does depends on the angle, not on the time. In the same time, the wheel with less rotational inertia turns farther. So the same torque does more work on it.",
+  "solution": "<ol><li>Look at the sketch in Picture it. It shows both wheels a short time after the start. The blue torques are the same, but the car wheel has turned through twice the angle.</li><li><b>Angular acceleration.</b> <i>α</i> = Σ<i>τ</i>/<i>I</i>. The torques are equal, and the car wheel has half the <i>I</i>. So its <i>α</i> is twice as big.</li><li><b>Angle.</b> The net torque is constant, so <i>α</i> is constant. From rest, Δ<i>θ</i> = ½<i>α</i><i>t</i><sup>2</sup>. The time is the same, so the car wheel turns through twice the angle.</li><li><b>Work.</b> The net work is (Σ<i>τ</i>)Δ<i>θ</i>: the same torque times twice the angle, so twice the work. From rest, all of it is kinetic energy, because Σ<i>W</i> = Δ<i>K</i>.</li><li><b>Check</b> with ½<i>I</i><i>ω</i><sup>2</sup>. After the same time, <i>ω</i> = <i>α</i><i>t</i> is twice as big for the car wheel. Its kinetic energy changes by (½)(2)<sup>2</sup> = 2. It agrees. The table shows an example with numbers.</li></ol>",
+  "takeaway": "Same net torque through the same <em>angle</em>: same kinetic energy gained. Same net torque for the same <em>time</em>: more for the wheel that turns farther.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A car wheel and a truck wheel a short time after they start. The blue torque arrows are the same size. The mark on the car wheel has turned through 120 degrees, and the mark on the truck wheel through 60 degrees.",
+    "caption": "A short time after the start. Dashed: where the mark on each wheel started.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 76,
+      "y": 74,
+      "r": 48,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 76,
+      "y": 74,
+      "r": 28.8,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        76,
+        74
+       ],
+       [
+        122.0,
+        74.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        76,
+        74
+       ],
+       [
+        53.0,
+        34.2
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 76,
+      "y": 74,
+      "r": 57,
+      "from": 200.0,
+      "to": 260.0,
+      "kind": "force"
+     },
+     {
+      "k": "turn",
+      "x": 76,
+      "y": 74,
+      "r": 16,
+      "from": 4,
+      "to": 116,
+      "kind": "mute"
+     },
+     {
+      "k": "pivot",
+      "x": 76,
+      "y": 74,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 76,
+      "y": 146,
+      "text": "car wheel",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 76,
+      "y": 162,
+      "text": "rotational inertia <i>I</i>",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 228,
+      "y": 74,
+      "r": 58,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 228,
+      "y": 74,
+      "r": 34.8,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        228,
+        74
+       ],
+       [
+        284.0,
+        74.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        228,
+        74
+       ],
+       [
+        256.0,
+        25.5
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 228,
+      "y": 74,
+      "r": 67,
+      "from": 204.47761194029852,
+      "to": 255.52238805970148,
+      "kind": "force"
+     },
+     {
+      "k": "turn",
+      "x": 228,
+      "y": 74,
+      "r": 16,
+      "from": 4,
+      "to": 56,
+      "kind": "mute"
+     },
+     {
+      "k": "pivot",
+      "x": 228,
+      "y": 74,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 228,
+      "y": 156,
+      "text": "truck wheel",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 228,
+      "y": 172,
+      "text": "rotational inertia 2<i>I</i>",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "alt": "Table with an example. Car wheel: rotational inertia 1.0, angular acceleration 4.0, angle turned 18 radians, work 72 joules. Truck wheel: rotational inertia 2.0, angular acceleration 2.0, angle turned 9.0 radians, work 36 joules.",
+    "headers": [
+     "",
+     "Car",
+     "Truck"
+    ],
+    "rows": [
+     [
+      "<i>I</i> (kg·m<sup>2</sup>)",
+      "1.0",
+      "2.0"
+     ],
+     [
+      "<i>α</i> (rad/s<sup>2</sup>)",
+      "4.0",
+      "2.0"
+     ],
+     [
+      "Δ<i>θ</i> (rad)",
+      "18",
+      "9.0"
+     ],
+     [
+      "net work = <i>K</i> (J)",
+      "72",
+      "36"
+     ]
+    ],
+    "caption": "An example: a net torque of 4.0 N·m for 3.0 s."
+   }
+  ]
+ },
+ {
+  "id": "p62k",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "graph",
+  "difficulty": 3,
+  "trap": true,
+  "stem": "<p>Some tables have a side piece, called a leaf, that folds down. This leaf is a uniform board of mass <i>M</i>. It is a distance <i>L</i> across, from its hinge to its outer edge. The hinge is the axis, and it has no friction.</p><p>You hold the leaf level and let go. It swings clockwise until it hangs straight down. For this question, clockwise is +. The graph shows gravity’s torque on the leaf about the hinge as it turns. What is the area under this curve?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Graph of gravity’s torque on the leaf against the angle it has turned. It starts at one half M g L. It is a curve that goes down slowly at first and then faster, and it reaches zero at pi over 2 radians.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        74,
+        140
+       ],
+       [
+        74,
+        4
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        74,
+        140
+       ],
+       [
+        296.5,
+        140
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        74.0,
+        30.0
+       ],
+       [
+        84.5,
+        30.4
+       ],
+       [
+        94.9,
+        31.7
+       ],
+       [
+        105.4,
+        33.7
+       ],
+       [
+        115.9,
+        36.6
+       ],
+       [
+        126.4,
+        40.3
+       ],
+       [
+        136.8,
+        44.7
+       ],
+       [
+        147.3,
+        49.9
+       ],
+       [
+        157.8,
+        55.7
+       ],
+       [
+        168.2,
+        62.2
+       ],
+       [
+        178.7,
+        69.3
+       ],
+       [
+        189.2,
+        76.9
+       ],
+       [
+        199.7,
+        85.0
+       ],
+       [
+        210.1,
+        93.5
+       ],
+       [
+        220.6,
+        102.4
+       ],
+       [
+        231.1,
+        111.5
+       ],
+       [
+        241.6,
+        120.9
+       ],
+       [
+        252.0,
+        130.4
+       ],
+       [
+        262.5,
+        140.0
+       ]
+      ],
+      "smooth": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        262.5,
+        136
+       ],
+       [
+        262.5,
+        144
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        30
+       ],
+       [
+        78,
+        30
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 64,
+      "y": 30,
+      "text": "½<i>M</i><i>g</i><i>L</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 64,
+      "y": 140,
+      "text": "0",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 262.5,
+      "y": 157,
+      "text": "π/2 rad",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 74,
+      "y": -8,
+      "text": "gravity’s torque",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 168.2,
+      "y": 157,
+      "text": "angle turned",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "<i>M</i><i>g</i><i>L</i>",
+   "¼π<i>M</i><i>g</i><i>L</i>",
+   "½<i>M</i><i>g</i><i>L</i>",
+   "⅛π<i>M</i><i>g</i><i>L</i>"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Lets the whole weight drop a distance <i>L</i>. Only the outer edge drops that far. The center of mass is at the middle, and it drops <i>L</i>/2.",
+   "Multiplies the starting torque by the whole angle, π/2. That is the area of the dashed rectangle. The torque gets smaller as the leaf swings down, so the real area is smaller.",
+   "Correct. The area is the work that gravity does. Gravity’s work is the weight times the drop of the center of mass: <i>M</i><i>g</i>(<i>L</i>/2) = ½<i>M</i><i>g</i><i>L</i>.",
+   "Uses a triangle, as if the graph were a straight line. That gives about 0.39<i>M</i><i>g</i><i>L</i>. The curve bulges above that line, so its area is bigger."
+  ],
+  "why": "The area under a graph of torque against angle is the work, even when the graph is a curve. You can find gravity’s work another way: weight times how far the center of mass drops.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. The leaf is uniform, so its weight acts at its middle, <i>L</i>/2 from the hinge.</li><li>The torque changes, so you can’t just multiply torque by angle. But the area under the curve is still gravity’s work on the leaf.</li><li>Find that work another way. Gravity’s work depends only on the weight and on how far down the center of mass goes (topic 3.2).</li><li>The middle starts level with the hinge and ends <i>L</i>/2 below it. So <i>W</i> = (<i>M</i><i>g</i>)(<i>L</i>/2) = ½<i>M</i><i>g</i><i>L</i>. It is +, because gravity’s torque acts the way the leaf turns.</li><li>Check it on the graph. The triangle under the straight dashed line has the area ½(π/2)(½<i>M</i><i>g</i><i>L</i>) = 0.39<i>M</i><i>g</i><i>L</i>. The whole rectangle has (π/2)(½<i>M</i><i>g</i><i>L</i>) = 0.79<i>M</i><i>g</i><i>L</i>. The answer, 0.50<i>M</i><i>g</i><i>L</i>, is between them. It fits the picture.</li></ol>",
+  "takeaway": "Area under torque against angle is work. For gravity, you can skip the area: the work is the weight times the drop of the center of mass.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Side view of a table with a leaf of length L, level at first and then hanging straight down from its hinge. The weight M g acts at the middle of the leaf both times. The middle ends up a height L over 2 lower than it started.",
+    "caption": "The leaf at the start (level) and at the end (outline). Its middle drops <i>L</i>/2.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        14,
+        43
+       ],
+       [
+        88,
+        43
+       ],
+       [
+        88,
+        53
+       ],
+       [
+        14,
+        53
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 50,
+      "y": 32,
+      "text": "table",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        92.0,
+        53.0
+       ],
+       [
+        222.0,
+        53.0
+       ],
+       [
+        222.0,
+        43.0
+       ],
+       [
+        92.0,
+        43.0
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "none",
+      "pts": [
+       [
+        87,
+        48
+       ],
+       [
+        97,
+        48
+       ],
+       [
+        97,
+        178
+       ],
+       [
+        87,
+        178
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 92,
+      "y": 48,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       157.0,
+       48
+      ],
+      "to": [
+       157.0,
+       88
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 165.0,
+      "y": 82,
+      "text": "<i>M</i><i>g</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       92,
+       113.0
+      ],
+      "to": [
+       92,
+       153.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 82,
+      "y": 147.0,
+      "text": "<i>M</i><i>g</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        221.7,
+        57.1
+       ],
+       [
+        220.0,
+        70.6
+       ],
+       [
+        217.0,
+        83.8
+       ],
+       [
+        212.5,
+        96.7
+       ],
+       [
+        206.8,
+        109.0
+       ],
+       [
+        199.8,
+        120.7
+       ],
+       [
+        191.6,
+        131.6
+       ],
+       [
+        182.3,
+        141.5
+       ],
+       [
+        172.0,
+        150.4
+       ],
+       [
+        160.9,
+        158.2
+       ],
+       [
+        149.0,
+        164.8
+       ],
+       [
+        136.5,
+        170.2
+       ],
+       [
+        123.4,
+        174.1
+       ],
+       [
+        110.1,
+        176.7
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        102,
+        113.0
+       ],
+       [
+        258,
+        113.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        226,
+        48
+       ],
+       [
+        258,
+        48
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       250,
+       48
+      ],
+      "to": [
+       250,
+       113.0
+      ]
+     },
+     {
+      "k": "text",
+      "x": 258,
+      "y": 80.5,
+      "text": "<i>L</i>/2",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        92,
+        39
+       ],
+       [
+        92,
+        16
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        222,
+        39
+       ],
+       [
+        222,
+        16
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       92,
+       22
+      ],
+      "to": [
+       222,
+       22
+      ]
+     },
+     {
+      "k": "text",
+      "x": 157.0,
+      "y": 10,
+      "text": "<i>L</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The torque graph with the area under the curve shaded and labeled one half M g L. A dashed rectangle around the curve is bigger than this area. A dashed straight line from the start to the end cuts off a triangle that is smaller.",
+    "caption": "The curve lies above the dashed straight line and inside the dashed rectangle.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "fluid",
+      "pts": [
+       [
+        74,
+        140
+       ],
+       [
+        74.0,
+        30.0
+       ],
+       [
+        84.5,
+        30.4
+       ],
+       [
+        94.9,
+        31.7
+       ],
+       [
+        105.4,
+        33.7
+       ],
+       [
+        115.9,
+        36.6
+       ],
+       [
+        126.4,
+        40.3
+       ],
+       [
+        136.8,
+        44.7
+       ],
+       [
+        147.3,
+        49.9
+       ],
+       [
+        157.8,
+        55.7
+       ],
+       [
+        168.2,
+        62.2
+       ],
+       [
+        178.7,
+        69.3
+       ],
+       [
+        189.2,
+        76.9
+       ],
+       [
+        199.7,
+        85.0
+       ],
+       [
+        210.1,
+        93.5
+       ],
+       [
+        220.6,
+        102.4
+       ],
+       [
+        231.1,
+        111.5
+       ],
+       [
+        241.6,
+        120.9
+       ],
+       [
+        252.0,
+        130.4
+       ],
+       [
+        262.5,
+        140.0
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        74,
+        30
+       ],
+       [
+        262.5,
+        30
+       ],
+       [
+        262.5,
+        140
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        74,
+        30
+       ],
+       [
+        262.5,
+        140
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        74,
+        140
+       ],
+       [
+        74,
+        4
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        74,
+        140
+       ],
+       [
+        296.5,
+        140
+       ]
+      ],
+      "arrow": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        74.0,
+        30.0
+       ],
+       [
+        84.5,
+        30.4
+       ],
+       [
+        94.9,
+        31.7
+       ],
+       [
+        105.4,
+        33.7
+       ],
+       [
+        115.9,
+        36.6
+       ],
+       [
+        126.4,
+        40.3
+       ],
+       [
+        136.8,
+        44.7
+       ],
+       [
+        147.3,
+        49.9
+       ],
+       [
+        157.8,
+        55.7
+       ],
+       [
+        168.2,
+        62.2
+       ],
+       [
+        178.7,
+        69.3
+       ],
+       [
+        189.2,
+        76.9
+       ],
+       [
+        199.7,
+        85.0
+       ],
+       [
+        210.1,
+        93.5
+       ],
+       [
+        220.6,
+        102.4
+       ],
+       [
+        231.1,
+        111.5
+       ],
+       [
+        241.6,
+        120.9
+       ],
+       [
+        252.0,
+        130.4
+       ],
+       [
+        262.5,
+        140.0
+       ]
+      ],
+      "smooth": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        262.5,
+        136
+       ],
+       [
+        262.5,
+        144
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        30
+       ],
+       [
+        78,
+        30
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 64,
+      "y": 30,
+      "text": "½<i>M</i><i>g</i><i>L</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 64,
+      "y": 140,
+      "text": "0",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 262.5,
+      "y": 157,
+      "text": "π/2 rad",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 74,
+      "y": -8,
+      "text": "gravity’s torque",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 168.2,
+      "y": 157,
+      "text": "angle turned",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 136.4,
+      "y": 104.8,
+      "text": "area = ½<i>M</i><i>g</i><i>L</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p62l",
+  "topic": "6.2",
+  "unit": 6,
+  "skill": "calc",
+  "difficulty": 3,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>The seat of an empty barstool turns about a post through its center, the axis. It starts at rest. Seen from above, you turn it counterclockwise, which is +. Your torque is a constant 3.0 N·m while the seat turns through the first 2.0 rad. Then you let go.</p><p>Friction in the post makes a constant clockwise torque of 0.50 N·m on the seat <em>the whole time it turns</em>, both during your push and after it. What is the total angle that the seat turns, from the start until it stops?</p>",
+  "choices": [
+   "10 rad",
+   "12 rad",
+   "14 rad",
+   "You can’t tell without the seat’s rotational inertia."
+  ],
+  "answer": 1,
+  "rationales": [
+   "This is only the angle after you let go. At that moment the seat has (3.0 − 0.50)(2.0) = 5.0 J, and 5.0/0.50 = 10 rad. Add the first 2.0 rad.",
+   "Correct. You put in (3.0)(2.0) = 6.0 J. Friction takes out 0.50 J for every radian. So the seat has no energy left after 6.0/0.50 = 12 rad.",
+   "Lets friction start only after you let go: 2.0 + 6.0/0.50 = 14. But friction also takes out energy during your push.",
+   "A bigger rotational inertia makes the seat turn more slowly. But the seat starts at rest and ends at rest, so its change in kinetic energy is zero either way. <i>I</i> isn’t needed."
+  ],
+  "why": "The seat starts and ends at rest, so its kinetic energy doesn’t change overall. Friction must take out exactly the energy that you put in. Each torque does work only through the angle where it acts.",
+  "solution": "<ol><li>Look at the sketch in Picture it. Your torque acts for the first 2.0 rad only. The friction torque acts through the whole angle, Δ<i>θ</i>.</li><li><b>Your work.</b> Your torque acts the way the seat turns, so <i>W</i> = +(3.0 N·m)(2.0 rad) = +6.0 J.</li><li><b>Friction’s work.</b> It acts against the turning, so <i>W</i> = −(0.50 N·m)Δ<i>θ</i>.</li><li><b>Add them up.</b> The seat is at rest at the start and at the end. So Σ<i>W</i> = Δ<i>K</i> = 0: 6.0 J − (0.50 N·m)Δ<i>θ</i> = 0.</li><li>Solve: Δ<i>θ</i> = (6.0 J)/(0.50 N·m) = 12 rad. That is almost 2 full turns.</li><li>The graph shows both parts. The seat gains 5.0 J in the first 2.0 rad. Then it loses 0.50 J for every radian, for 10 rad more.</li></ol>",
+  "takeaway": "Each torque does work only through the angle where it acts. If an object starts and ends at rest, all the work adds to zero.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The barstool seat from above, during the push. It turns counterclockwise. Your torque of 3.0 newton-meters is a long counterclockwise arrow. The friction torque of 0.50 newton-meters is a short clockwise arrow.",
+    "caption": "During your push. Green: <i>ω</i>. Blue: the two torques. After you let go, only friction is left.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 110,
+      "y": 106,
+      "r": 58,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "turn",
+      "x": 110,
+      "y": 106,
+      "r": 72,
+      "from": 0,
+      "to": 180,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 20,
+      "text": "you: 3.0 N·m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 110,
+      "y": 106,
+      "r": 72,
+      "from": 285,
+      "to": 255,
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 192,
+      "text": "friction: 0.50 N·m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 110,
+      "y": 106,
+      "r": 30,
+      "from": 25,
+      "to": 155,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 64,
+      "text": "<i>ω</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 110,
+      "y": 106,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of the seat’s kinetic energy against the angle turned. It goes up in a straight line from 0 to 5.0 joules at 2.0 radians. Then it goes down in a straight line to 0 at 12 radians.",
+    "xLabel": "Angle turned (rad)",
+    "yLabel": "Kinetic energy (J)",
+    "x": {
+     "min": 0,
+     "max": 14,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 6,
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        12,
+        0
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "Slope while you push: 3.0 − 0.50 = 2.5 N·m. Slope after that: −0.50 N·m.",
+    "marks": [
+     {
+      "x": 2,
+      "y": 5,
+      "text": "you let go"
+     },
+     {
+      "x": 12,
+      "y": 0,
+      "text": "stops",
+      "at": [
+       2,
+       -10,
+       "start"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "values": true,
+    "alt": "Energy bar chart for the seat. Start: kinetic energy 0. Work: you plus 6.0 joules, friction minus 6.0 joules. End: kinetic energy 0.",
+    "caption": "The seat alone, for the whole 12 rad, in joules.",
+    "groups": [
+     {
+      "title": "Start",
+      "bars": [
+       {
+        "label": "<i>K</i>",
+        "value": 0,
+        "text": "0"
+       }
+      ]
+     },
+     {
+      "title": "Work",
+      "flow": true,
+      "bars": [
+       {
+        "label": "you",
+        "value": 6,
+        "text": "+6.0"
+       },
+       {
+        "label": "friction",
+        "value": -6,
+        "text": "−6.0"
+       }
+      ]
+     },
+     {
+      "title": "End",
+      "bars": [
+       {
+        "label": "<i>K</i>",
+        "value": 0,
+        "text": "0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
