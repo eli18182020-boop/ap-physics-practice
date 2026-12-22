@@ -74,6 +74,8 @@ node tools/test-expr.js              # the demonstrations' formula reader
 node tools/browser-lesson-pictures.js 1.2 OUTDIR [--dark]   # pictures of a lesson's derivations, setups, demonstrations (start, lowest, highest) and recap, for checking a lesson by eye
 node tools/browser-test-diagrams.js  # every explanation diagram draws (light and dark, phone width), generated questions draw theirs again after a reload
 node tools/browser-check-diagrams.js . FILE.json OUTDIR # draws diagrams from a file, reports overlapping labels, saves a picture of each
+node tools/browser-graph-label-overlap.js BASE          # labels that run into each other in the lessons' graphs, at phone and desktop width
+node tools/browser-question-label-overlap.js BASE 316 dg # the same for every practice question's graphs; dg adds the drawings
 ```
 
 Set `BASE` to test another address and `SHOTS` for the screenshot folder.

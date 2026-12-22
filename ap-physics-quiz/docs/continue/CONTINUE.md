@@ -4,12 +4,11 @@
 - Quick lessons (version 3) for all 43 topics; the study guide, review cards and formula entries for all eight units; the
   equation sheet matched to the official printed one; graphs that are drawn at phone size. The repository holds exactly
   what is live, plus this folder.
-- Multiple-choice and free-response practice: Units 1 and 2 (261 questions), and Units 3–6 (12 per topic and 2
+- Multiple-choice and free-response practice: Units 1 and 2 (261 questions), and Units 3–7 (12 per topic and 2
   free-response questions per unit). The tests page has a Unit test card, and the full tests stay on Units 1 and 2 unless switched.
 
 ## Next, in this order
-1. Practice questions for Unit 7 (all four topics and two free-response questions in one run), then Unit 8 the same way
-   (see the last section here).
+1. Practice questions for Unit 8 (all four topics and two free-response questions in one run; see the last section here).
 2. Optional: about 20 wide diagrams still have small words on a phone (sketches in 1.3, 1.4, 1.5; a demonstration in 6.2);
    `tools/browser-phone-text-size.js` lists them.
 Publish in small batches as reviews finish. The owner pays in usage: run one workflow at a time.
@@ -43,4 +42,5 @@ Read `still` in its result: questions the second solver still disagrees with nee
 
 Before merging a unit: read every question (`readq.py 4.1` or `frq-u4` prints them as text) and look at every drawing
 (`contact.py 4.1` makes one picture sheet). Then `merge.js 4.1 4.2 … --frq`, `par.sh`, and `qphone.js BASE 4.1,4.2`, which
-takes every new question at phone size.
+takes every new question at phone size. `tools/browser-question-label-overlap.js BASE 316 dg` finds words that run into
+each other in every question's graphs and drawings.

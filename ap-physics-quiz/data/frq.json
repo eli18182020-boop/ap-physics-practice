@@ -11529,5 +11529,2008 @@
     ]
    }
   ]
+ },
+ {
+  "id": "U7A",
+  "kind": "long",
+  "type": "Experimental Design and Analysis",
+  "points": 10,
+  "title": "How high is the gym ceiling?",
+  "topics": [
+   "7.2",
+   "7.3"
+  ],
+  "unit": 7,
+  "intro": "<p>A small, heavy ball hangs from a long, light cord in a school gym. The cord goes up through a small ring on the ceiling and then down to a hook on the wall, where it is tied. The students can pull in some cord or let some out, and then tie it again. That moves the ball up or down. The cord doesn’t stretch or slip while the ball swings.</p><p>The ring is too high to reach. The students want to find <i>H</i>, the height of the ring above the floor, by timing the ball’s swings. They have a tape measure, a stopwatch and a ladder. From the ladder, they can reach the ball at heights up to about 4 m.</p><p>The ball’s equilibrium position is where it hangs at rest, straight below the ring: <i>x</i> = 0. Right is +. The height of the ball’s center above the floor, when the ball is at rest there, is <i>h</i>.</p><p>All the swings are small, less than 10° from straight down. So you can use the small-angle rule: the ball moves in simple harmonic motion, with a period <i>T</i> = 2π√(<i>ℓ</i>/<i>g</i>). The ring is the pivot, and <i>ℓ</i> is the length from the pivot to the ball’s center. Ignore air resistance in parts (a) to (d).</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A ball hangs at rest on a cord in a gym. The cord goes up to a small ring on the ceiling and then slopes down to a hook on the wall. H is the height of the ring above the floor. h is the height of the ball’s center above the floor.",
+    "caption": "The setup, with the ball at rest at its equilibrium position.",
+    "items": [
+     {
+      "k": "ceiling",
+      "x1": 20,
+      "x2": 250,
+      "y": 9
+     },
+     {
+      "k": "ground",
+      "x1": 20,
+      "x2": 250,
+      "y": 200
+     },
+     {
+      "k": "wall",
+      "x": 250,
+      "y1": 9,
+      "y2": 200,
+      "side": "right"
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        130,
+        14
+       ],
+       [
+        246,
+        150
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 248,
+      "y": 150,
+      "r": 2.5
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        130,
+        14
+       ],
+       [
+        130,
+        127
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 130,
+      "y": 134,
+      "r": 7
+     },
+     {
+      "k": "ball",
+      "x": 130,
+      "y": 14,
+      "r": 3.5
+     },
+     {
+      "k": "text",
+      "x": 122,
+      "y": 27,
+      "text": "ring",
+      "size": 11,
+      "anchor": "end",
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 240,
+      "y": 162,
+      "text": "hook",
+      "size": 11,
+      "anchor": "end",
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 142,
+      "y": 134,
+      "text": "ball",
+      "size": 11,
+      "anchor": "start",
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        46,
+        14
+       ],
+       [
+        124,
+        14
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        82,
+        134
+       ],
+       [
+        122,
+        134
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       50,
+       200
+      ],
+      "to": [
+       50,
+       14
+      ],
+      "label": "<i>H</i>"
+     },
+     {
+      "k": "measure",
+      "from": [
+       88,
+       200
+      ],
+      "to": [
+       88,
+       134
+      ],
+      "label": "<i>h</i>"
+     }
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 2,
+    "topic": "7.2",
+    "prompt": "<p>Describe a procedure the students could use to collect data that will let them find <i>H</i> from a straight-line graph. Your procedure must give:</p><p>(i) what they measure, and with which tool</p><p>(ii) which quantity they change from trial to trial, and how many values of it they use</p><p>(iii) how they reduce the uncertainty in the period</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Describes a procedure that gives the data: the height <i>h</i> of the ball’s center above the floor with the tape measure (or the height of its bottom plus its radius), the time for one or more full swings with the stopwatch, and at least four different heights (accept “different cord lengths” if <i>h</i> is measured each time). Measuring <i>H</i> or <i>ℓ</i> directly does not earn this point, because the ring is too high to reach"
+     },
+     {
+      "pts": 1,
+      "criterion": "Gives one good way to reduce the uncertainty in the period: times many full swings (such as 10) and divides by that number, or times each height several times and averages (accept another step that really helps, such as starting and stopping the watch as the ball passes its lowest point)"
+     }
+    ],
+    "model": "<p>(i) Let the ball hang at rest. Use the tape measure to find <i>h</i>, from the floor to the center of the ball. Then pull the ball a little to the side, less than 10°, and let it go from rest. Use the stopwatch to time 10 full swings, there and back. Divide by 10 to get <i>T</i>.</p><p>(ii) Pull in some cord to raise the ball, tie it again, and do the same. Use at least five different heights, spread out from near the floor to about 4 m. Keep the same ball, and keep the swings small.</p><p>(iii) A thumb on a stopwatch may be 0.2 s late. If you time 10 swings, that error is split over 10 periods. Also, start and stop the watch as the ball passes its lowest point, moving the same way both times. (It passes there twice in each full swing.) Time each height three times and average.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The ball is pulled 8 degrees to the right of straight down. A dashed vertical line and a dashed circle show its lowest position. The height h is measured from the floor to the lowest position of the ball’s center. The watch is started and stopped as the ball passes its lowest point.",
+      "caption": "One trial. The ball is fastest at its lowest point, so it is easiest to see exactly when it passes there.",
+      "items": [
+       {
+        "k": "ceiling",
+        "x1": 20,
+        "x2": 250,
+        "y": 9
+       },
+       {
+        "k": "ground",
+        "x1": 20,
+        "x2": 250,
+        "y": 200
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          130,
+          14
+         ],
+         [
+          130,
+          127
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "circle",
+        "x": 130,
+        "y": 134,
+        "r": 7,
+        "muted": true
+       },
+       {
+        "k": "rope",
+        "pts": [
+         [
+          130,
+          14
+         ],
+         [
+          145.73,
+          125.9
+         ]
+        ]
+       },
+       {
+        "k": "ball",
+        "x": 146.7,
+        "y": 132.83,
+        "r": 7
+       },
+       {
+        "k": "ball",
+        "x": 130,
+        "y": 14,
+        "r": 3.5
+       },
+       {
+        "k": "circle",
+        "x": 130,
+        "y": 14,
+        "r": 62,
+        "from": 270,
+        "to": 278,
+        "dash": false,
+        "muted": false
+       },
+       {
+        "k": "text",
+        "x": 143,
+        "y": 80,
+        "text": "8°",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "text",
+        "x": 122,
+        "y": 27,
+        "text": "ring",
+        "size": 11,
+        "anchor": "end",
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          82,
+          134
+         ],
+         [
+          121,
+          134
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "measure",
+        "from": [
+         88,
+         200
+        ],
+        "to": [
+         88,
+         134
+        ],
+        "label": "<i>h</i>"
+       },
+       {
+        "k": "text",
+        "x": 162,
+        "y": 150,
+        "text": "start and stop the watch",
+        "size": 11,
+        "anchor": "start",
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 162,
+        "y": 163,
+        "text": "at the lowest point",
+        "size": 11,
+        "anchor": "start",
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          158,
+          153
+         ],
+         [
+          135,
+          142
+         ]
+        ],
+        "arrow": true,
+        "muted": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "points": 2,
+    "topic": "7.2",
+    "prompt": "<p>(i) Derive an expression for <i>T</i>² in terms of <i>H</i>, <i>h</i> and physical constants. Begin with the equation for the period of a pendulum.</p><p>(ii) Which two quantities should the students graph to get a straight line? How can they use that line to find <i>H</i>?</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Uses <i>ℓ</i> = <i>H</i> − <i>h</i> and squares the period equation to get <i>T</i>² = 4π²(<i>H</i> − <i>h</i>)/<i>g</i> (accept any equivalent form)"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Chooses <i>T</i>² and <i>h</i>, and gives a correct way to find <i>H</i>: it is the value of <i>h</i> where the line reaches <i>T</i>² = 0. Also accept the intercept on the <i>T</i>² axis divided by the size of the slope, or multiplied by <i>g</i>/(4π²), and any equivalent graph with a way that matches it"
+     }
+    ],
+    "model": "<p>(i) The ball’s center is <i>h</i> above the floor, and the ring is <i>H</i> above the floor. So the length of the pendulum is <i>ℓ</i> = <i>H</i> − <i>h</i>.</p><p><i>T</i> = 2π√((<i>H</i> − <i>h</i>)/<i>g</i>). Square both sides: <i>T</i>² = 4π²(<i>H</i> − <i>h</i>)/<i>g</i>.</p><p>(ii) Graph <i>T</i>² on the vertical axis and <i>h</i> on the horizontal axis. Multiply out the parentheses to see why this is a straight line:</p><p><i>T</i>² = 4π²<i>H</i>/<i>g</i> − (4π²/<i>g</i>)<i>h</i></p><p>The first part is a constant, and the number in front of <i>h</i> is a constant too. It’s the slope, −4π²/<i>g</i>. The line slopes down, because a higher ball means a shorter pendulum.</p><p>To find <i>H</i>, extend the line until <i>T</i>² = 0. There, <i>H</i> − <i>h</i> = 0, so <i>h</i> = <i>H</i>. The ball would be right at the ring, with no cord left to swing on.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The hanging ball with three heights marked. H goes from the floor to the ring. h goes from the floor to the ball’s center. The length ℓ goes from the ball’s center up to the ring. h and ℓ together are as long as H.",
+      "caption": "<i>h</i> and <i>ℓ</i> add up to <i>H</i>, so <i>ℓ</i> = <i>H</i> − <i>h</i>.",
+      "items": [
+       {
+        "k": "ceiling",
+        "x1": 20,
+        "x2": 190,
+        "y": 9
+       },
+       {
+        "k": "ground",
+        "x1": 20,
+        "x2": 190,
+        "y": 200
+       },
+       {
+        "k": "rope",
+        "pts": [
+         [
+          130,
+          14
+         ],
+         [
+          130,
+          127
+         ]
+        ]
+       },
+       {
+        "k": "ball",
+        "x": 130,
+        "y": 134,
+        "r": 7
+       },
+       {
+        "k": "ball",
+        "x": 130,
+        "y": 14,
+        "r": 3.5
+       },
+       {
+        "k": "text",
+        "x": 140,
+        "y": 27,
+        "text": "ring",
+        "size": 11,
+        "anchor": "start",
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          46,
+          14
+         ],
+         [
+          124,
+          14
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          92,
+          134
+         ],
+         [
+          122,
+          134
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "measure",
+        "from": [
+         50,
+         200
+        ],
+        "to": [
+         50,
+         14
+        ],
+        "label": "<i>H</i>"
+       },
+       {
+        "k": "measure",
+        "from": [
+         98,
+         200
+        ],
+        "to": [
+         98,
+         134
+        ],
+        "label": "<i>h</i>"
+       },
+       {
+        "k": "measure",
+        "from": [
+         98,
+         134
+        ],
+        "to": [
+         98,
+         14
+        ],
+        "label": "<i>ℓ</i>"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "points": 3,
+    "topic": "7.2",
+    "prompt": "<p>The table shows the students’ data. Each time is an average of three tries.</p><p>Calculate the values you need for the graph you chose in part (b). Then draw the graph on the axes below, or on graph paper. Start both axes at 0, and let the axis for <i>h</i> go up to 8 m. Label each axis with its quantity and unit, mark an even scale, plot all five points, and draw one straight best-fit line all the way across the graph.</p>",
+    "figures": [
+     {
+      "type": "table",
+      "alt": "Data table. Height h of the ball’s center (m) and time for 10 full swings (s): 0.50 and 47.8; 1.40 and 43.2; 2.20 and 40.0; 3.10 and 34.8; 4.00 and 29.8.",
+      "headers": [
+       "<i>h</i> (m)",
+       "time for 10 full swings (s)"
+      ],
+      "rows": [
+       [
+        "0.50",
+        "47.8"
+       ],
+       [
+        "1.40",
+        "43.2"
+       ],
+       [
+        "2.20",
+        "40.0"
+       ],
+       [
+        "3.10",
+        "34.8"
+       ],
+       [
+        "4.00",
+        "29.8"
+       ]
+      ]
+     }
+    ],
+    "pads": [
+     {
+      "id": "U7A-c1",
+      "kind": "axes",
+      "xl": "",
+      "yl": "",
+      "cap": "Label your own axes, or use graph paper"
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Labels both axes with the quantity and its unit, and marks even scales that start at 0, with <i>h</i> going up to about 8 m"
+     },
+     {
+      "pts": 1,
+      "criterion": "Plots all five points correctly, with correct calculated values: <i>T</i>² = 22.8, 18.7, 16.0, 12.1 and 8.9 s², in the order of the table (accept small rounding differences, and correct values for an equivalent graph). A graph of <i>T</i> or of the time for 10 swings does not earn this point, because it is a curve"
+     },
+     {
+      "pts": 1,
+      "criterion": "Draws one straight best-fit line that follows the trend, with points close to it on both sides. The line does not connect the points one by one"
+     }
+    ],
+    "model": "<p>First divide each time by 10 to get <i>T</i>. Then square it. For example, <i>T</i> = (47.8 s)/10 = 4.78 s, and <i>T</i>² = (4.78 s)² = 22.8 s².</p><p>The biggest <i>T</i>² is about 23 s², so let that axis go up to 25 or 30 s². Plot <i>T</i>² against <i>h</i>, and draw one straight line through the middle of the points.</p>",
+    "modelFigures": [
+     {
+      "type": "table",
+      "alt": "The data table with columns for T and T squared. h (m), T (s) and T² (s²): 0.50, 4.78, 22.8; 1.40, 4.32, 18.7; 2.20, 4.00, 16.0; 3.10, 3.48, 12.1; 4.00, 2.98, 8.9.",
+      "headers": [
+       "<i>h</i> (m)",
+       "<i>T</i> (s)",
+       "<i>T</i>² (s²)"
+      ],
+      "rows": [
+       [
+        "0.50",
+        "4.78",
+        "22.8"
+       ],
+       [
+        "1.40",
+        "4.32",
+        "18.7"
+       ],
+       [
+        "2.20",
+        "4.00",
+        "16.0"
+       ],
+       [
+        "3.10",
+        "3.48",
+        "12.1"
+       ],
+       [
+        "4.00",
+        "2.98",
+        "8.9"
+       ]
+      ]
+     },
+     {
+      "type": "xy",
+      "grid": true,
+      "alt": "T squared against height h. Five points at (0.50, 22.8), (1.40, 18.7), (2.20, 16.0), (3.10, 12.1), (4.00, 8.9) lie close to a straight best-fit line that slopes down.",
+      "caption": "The points lie close to one straight line. Some are a little above it and some are a little below.",
+      "xLabel": "Height <i>h</i> (m)",
+      "yLabel": "<i>T</i>² (s²)",
+      "x": {
+       "min": 0,
+       "max": 8,
+       "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 30,
+       "ticks": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+       ]
+      },
+      "series": [
+       {
+        "name": "data",
+        "pts": [
+         [
+          0.5,
+          22.85
+         ],
+         [
+          1.4,
+          18.66
+         ],
+         [
+          2.2,
+          16
+         ],
+         [
+          3.1,
+          12.11
+         ],
+         [
+          4,
+          8.88
+         ]
+        ],
+        "mode": "points"
+       },
+       {
+        "name": "best-fit line",
+        "pts": [
+         [
+          0,
+          24.6
+         ],
+         [
+          6.2,
+          0
+         ]
+        ],
+        "mode": "line"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "points": 2,
+    "topic": "7.2",
+    "prompt": "<p>(i) Use your best-fit line to find <i>H</i>. Show how you use the line.</p><p>(ii) Suppose the students had measured every height to the bottom of the ball, not to its center. Everything else is the same. Would the value of <i>H</i> from their graph be greater than, less than or equal to the value in (i)? Justify your answer.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Finds <i>H</i> ≈ 6.2 m from the line, by a correct method: the value of <i>h</i> where the line reaches <i>T</i>² = 0, or the <i>T</i>² intercept divided by the size of the slope or multiplied by <i>g</i>/(4π²), or a point on the line put into the equation from part (b) (accept 5.9 to 6.5 m, or a value that matches the student’s own straight line for <i>T</i>² and <i>h</i>, or for an equivalent graph). Putting one row of the table into the equation does not earn this point, because it does not use the line. Neither does extending a line on a graph of <i>T</i> against <i>h</i>, because that graph is really a curve"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) States that <i>H</i> would be less, with a correct reason: every <i>h</i> would be too small by the same amount (the ball’s radius), so the whole line moves toward smaller heights and reaches <i>T</i>² = 0 sooner. Also accept: the slope is the same but the <i>T</i>² intercept is smaller, or <i>H</i> = <i>h</i> + <i>ℓ</i> with the same <i>ℓ</i> (because <i>T</i> is the same) and a smaller <i>h</i>. “Less” with no reason does not earn this point"
+     }
+    ],
+    "model": "<p>(i) Extend the line to <i>T</i>² = 0. It reaches the height axis at about 6.2 m, so <i>H</i> ≈ 6.2 m.</p><p>You didn’t even need a value for <i>g</i>. But you can use it to check the line. Its slope is (0 − 24.6 s²)/(6.2 m − 0) = −4.0 s²/m. The expression from part (b) says −4π²/<i>g</i> = −39.5/(10 m/s²) = −3.95 s²/m. They agree.</p><p>(ii) Less. The bottom of the ball is lower than its center, so every height would be too small by the same amount, the ball’s radius. The swings haven’t changed, so <i>T</i>² is the same for each point. Every point moves left by one radius, and so does the line. It reaches <i>T</i>² = 0 one radius too early.</p><p>The slope stays the same, because all the points move by the same amount.</p>",
+    "modelFigures": [
+     {
+      "type": "xy",
+      "grid": true,
+      "alt": "The same best-fit line, from 24.6 on the T squared axis down to the height axis. It reaches T squared = 0 at a height of 6.2 m.",
+      "caption": "At the height of the ring, the cord would have no length, and <i>T</i>² would be 0. So the line reaches the height axis at <i>H</i>.",
+      "xLabel": "Height <i>h</i> (m)",
+      "yLabel": "<i>T</i>² (s²)",
+      "x": {
+       "min": 0,
+       "max": 8,
+       "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 30,
+       "ticks": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+       ]
+      },
+      "series": [
+       {
+        "name": "best-fit line",
+        "pts": [
+         [
+          0,
+          24.6
+         ],
+         [
+          6.2,
+          0
+         ]
+        ],
+        "mode": "line"
+       }
+      ],
+      "marks": [
+       {
+        "x": 6.2,
+        "y": 0,
+        "text": "<i>H</i> = 6.2 m",
+        "at": [
+         4,
+         -10,
+         "start"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "xy",
+      "alt": "Sketch of two parallel lines that slope down. The solid line uses heights to the ball’s center. The dashed line uses heights to the bottom of the ball. It is shifted toward smaller heights and reaches T squared = 0 at a smaller height.",
+      "caption": "Every point moves left by the same amount, so the whole line does too. (The shift is drawn much too big, so that you can see it.)",
+      "xLabel": "Measured height <i>h</i>",
+      "yLabel": "<i>T</i>²",
+      "x": {
+       "min": 0,
+       "max": 8,
+       "ticks": "none"
+      },
+      "y": {
+       "min": 0,
+       "max": 30,
+       "ticks": "none"
+      },
+      "series": [
+       {
+        "name": "to the center",
+        "pts": [
+         [
+          0,
+          24.6
+         ],
+         [
+          6.2,
+          0
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "to the bottom",
+        "pts": [
+         [
+          0,
+          21.82
+         ],
+         [
+          5.5,
+          0
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 6.2,
+        "y": 0,
+        "text": "true <i>H</i>",
+        "at": [
+         6,
+         -10,
+         "start"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(e)",
+    "points": 1,
+    "topic": "7.3",
+    "prompt": "<p>Air resistance is small, but it isn’t zero. While the students time 10 swings, the largest angle shrinks from about 8° to about 6°.</p><p>One student says, “The last swings are shorter trips, so each one takes less time than the first one. That makes our values of <i>T</i> too small.” Is the student right? Justify your answer.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States that the student is not right about the time (it’s fine to agree that the last swings are shorter trips), with a correct reason: for small swings, the period does not depend on the amplitude. The reason can be that <i>T</i> = 2π√(<i>ℓ</i>/<i>g</i>) has no amplitude or angle in it, or that a smaller swing has a smaller restoring force, so the ball moves more slowly over the shorter trip and takes the same time. Saying only that <i>T</i> stays the same does not earn this point"
+     }
+    ],
+    "model": "<p>The student is not right. For small swings, a pendulum’s period doesn’t depend on its amplitude. <i>T</i> = 2π√(<i>ℓ</i>/<i>g</i>) has only the length and <i>g</i> in it, and neither one changes during the 10 swings.</p><p>Here is why. The last swings really are shorter trips. But the ball doesn’t start as far from equilibrium, so the restoring force on it is smaller too. It moves more slowly, by the same factor. A shorter trip at a lower speed takes the same time.</p><p>That’s also why it’s fine to time 10 swings together and divide by 10.</p>",
+    "modelFigures": [
+     {
+      "type": "xy",
+      "grid": true,
+      "alt": "Position against time for two swings of the same pendulum, one with a larger amplitude, 0.56 m, and one with a smaller amplitude, 0.42 m. Both cross zero at 1 s and 3 s and finish one full swing at 4 s.",
+      "caption": "One swing at 8° and one at 6°, with <i>h</i> = 2.20 m. The smaller wave isn’t as tall, but it takes just as long.",
+      "xLabel": "Time (s)",
+      "yLabel": "Position <i>x</i> (m)",
+      "x": {
+       "min": 0,
+       "max": 4,
+       "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      "y": {
+       "min": -0.6,
+       "max": 0.6,
+       "ticks": [
+        -0.6,
+        -0.4,
+        -0.2,
+        0,
+        0.2,
+        0.4,
+        0.6
+       ]
+      },
+      "series": [
+       {
+        "name": "starts at 8°",
+        "pts": [
+         [
+          0,
+          0.5567
+         ],
+         [
+          0.25,
+          0.5143
+         ],
+         [
+          0.5,
+          0.3936
+         ],
+         [
+          0.75,
+          0.213
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1.25,
+          -0.213
+         ],
+         [
+          1.5,
+          -0.3936
+         ],
+         [
+          1.75,
+          -0.5143
+         ],
+         [
+          2,
+          -0.5567
+         ],
+         [
+          2.25,
+          -0.5143
+         ],
+         [
+          2.5,
+          -0.3936
+         ],
+         [
+          2.75,
+          -0.213
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          3.25,
+          0.213
+         ],
+         [
+          3.5,
+          0.3936
+         ],
+         [
+          3.75,
+          0.5143
+         ],
+         [
+          4,
+          0.5567
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "starts at 6°",
+        "pts": [
+         [
+          0,
+          0.4181
+         ],
+         [
+          0.25,
+          0.3863
+         ],
+         [
+          0.5,
+          0.2957
+         ],
+         [
+          0.75,
+          0.16
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1.25,
+          -0.16
+         ],
+         [
+          1.5,
+          -0.2957
+         ],
+         [
+          1.75,
+          -0.3863
+         ],
+         [
+          2,
+          -0.4181
+         ],
+         [
+          2.25,
+          -0.3863
+         ],
+         [
+          2.5,
+          -0.2957
+         ],
+         [
+          2.75,
+          -0.16
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          3.25,
+          0.16
+         ],
+         [
+          3.5,
+          0.2957
+         ],
+         [
+          3.75,
+          0.3863
+         ],
+         [
+          4,
+          0.4181
+         ]
+        ],
+        "mode": "curve",
+        "dash": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "U7B",
+  "kind": "long",
+  "type": "Translation Between Representations",
+  "points": 12,
+  "title": "A toy frog on a bobbing platform",
+  "topics": [
+   "7.1",
+   "7.3",
+   "7.4"
+  ],
+  "unit": 7,
+  "intro": "<p>In a shop window, a toy frog of mass <i>m</i> sits on a flat platform of mass 3<i>m</i>. The platform is fixed to the top of a vertical spring. The bottom of the spring is fixed to the floor. The spring is ideal: it is light, and it obeys Hooke’s law with spring constant <i>k</i>. The frog isn’t attached to the platform.</p><p>When nothing moves, the platform is at its equilibrium position, <i>y</i> = 0, with the frog on it. The spring is already squeezed there, because it holds them up. Measure the platform’s position <i>y</i> from there. Up is +.</p><p>You push the platform straight down to <i>y</i> = −<i>A</i>, with the frog on it. At <i>t</i> = 0, you let go from rest. The frog and platform then move straight up and down together in simple harmonic motion. Ignore friction and air resistance.</p><p>In parts (a) to (d), <i>A</i> is small enough that the frog stays on the platform the whole time.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two pictures of a toy frog on a flat platform on top of a vertical spring that stands on the floor. On the left, everything is at rest at the equilibrium position, y = 0. On the right, the platform is held a distance A lower, at y = −A, and the spring is squeezed more.",
+    "caption": "Left: at rest at equilibrium. Right: just before you let go. The dashed lines show the top of the platform.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 14,
+      "x2": 250,
+      "y": 210
+     },
+     {
+      "k": "spring",
+      "from": [
+       66,
+       210
+      ],
+      "to": [
+       66,
+       126
+      ],
+      "coils": 7,
+      "width": 13
+     },
+     {
+      "k": "block",
+      "x": 66,
+      "y": 121,
+      "w": 84,
+      "h": 10
+     },
+     {
+      "k": "block",
+      "x": 66,
+      "y": 104,
+      "w": 42,
+      "h": 24,
+      "label": "frog"
+     },
+     {
+      "k": "spring",
+      "from": [
+       192,
+       210
+      ],
+      "to": [
+       192,
+       154
+      ],
+      "coils": 7,
+      "width": 13
+     },
+     {
+      "k": "block",
+      "x": 192,
+      "y": 149,
+      "w": 84,
+      "h": 10
+     },
+     {
+      "k": "block",
+      "x": 192,
+      "y": 132,
+      "w": 42,
+      "h": 24,
+      "label": "frog"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        14,
+        116
+       ],
+       [
+        24,
+        116
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        108,
+        116
+       ],
+       [
+        258,
+        116
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        234,
+        144
+       ],
+       [
+        258,
+        144
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 262,
+      "y": 115,
+      "text": "<i>y</i> = 0",
+      "size": 12,
+      "anchor": "start"
+     },
+     {
+      "k": "text",
+      "x": 262,
+      "y": 145,
+      "text": "<i>y</i> = −<i>A</i>",
+      "size": 12,
+      "anchor": "start"
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 228,
+      "text": "at rest",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 192,
+      "y": 228,
+      "text": "<i>t</i> = 0",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 3,
+    "topic": "7.1",
+    "prompt": "<p>On the dots below, draw and label the forces exerted on the frog (not on the platform) at three moments:</p><p>(i) at the lowest point, just after you let go</p><p>(ii) at <i>y</i> = 0, on the way up</p><p>(iii) at the highest point</p><p>Use the same scale for all three diagrams, so that the lengths of the arrows can be compared.</p>",
+    "pads": [
+     {
+      "id": "U7B-a1",
+      "kind": "dot",
+      "cap": "(i) Lowest point"
+     },
+     {
+      "id": "U7B-a2",
+      "kind": "dot",
+      "cap": "(ii) <i>y</i> = 0, moving up"
+     },
+     {
+      "id": "U7B-a3",
+      "kind": "dot",
+      "cap": "(iii) Highest point"
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "All three diagrams have only two forces, both labeled: gravity down and the platform’s push (the normal force) up. Any clear names are fine. Gravity is the same length in all three. A spring force on the frog does not earn this point, because the spring touches only the platform"
+     },
+     {
+      "pts": 1,
+      "criterion": "At the lowest point, the platform’s push is longer than gravity. At the highest point, it is shorter than gravity"
+     },
+     {
+      "pts": 1,
+      "criterion": "At <i>y</i> = 0, the platform’s push and gravity are the same length"
+     }
+    ],
+    "model": "<p>Only two things exert a force on the frog: Earth and the platform. The spring pushes on the platform, not on the frog. Gravity never changes, so its arrow is the same length every time.</p><p>In simple harmonic motion, the net force always points back toward equilibrium. At the lowest point, that’s up, so the platform’s push must be bigger than gravity. At the highest point, it’s down, so the push must be smaller than gravity.</p><p>At <i>y</i> = 0, the net force is zero, so the two forces are equal. The frog is moving up there, but it doesn’t need an extra force for that. It keeps moving because of its inertia.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "dot",
+      "alt": "Free-body diagram of the frog at the lowest point: the platform’s push up is longer than gravity down. The acceleration points up.",
+      "caption": "Lowest point: the push is longer. The frog accelerates up, toward <i>y</i> = 0.",
+      "long": 84,
+      "accel": {
+       "dir": 90
+      },
+      "forces": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 1.5
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>m</i><i>g</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "type": "fbd",
+      "body": "dot",
+      "alt": "Free-body diagram of the frog at y = 0: the platform’s push up and gravity down are the same length. The acceleration is zero.",
+      "caption": "<i>y</i> = 0, moving up: the forces balance.",
+      "long": 56,
+      "accel": 0,
+      "forces": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>m</i><i>g</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     },
+     {
+      "type": "fbd",
+      "body": "dot",
+      "alt": "Free-body diagram of the frog at the highest point: the platform’s push up is shorter than gravity down. The acceleration points down.",
+      "caption": "Highest point: the push is shorter. The frog accelerates down, toward <i>y</i> = 0.",
+      "long": 56,
+      "accel": {
+       "dir": 270
+      },
+      "forces": [
+       {
+        "label": "<i>F</i><sub>N</sub>",
+        "dir": 90,
+        "size": 0.5
+       },
+       {
+        "label": "<i>F</i><sub>g</sub> = <i>m</i><i>g</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "points": 2,
+    "topic": "7.1",
+    "prompt": "<p>Derive an expression for <i>F</i><sub>N</sub>, the size of the platform’s push on the frog at the lowest point, in terms of <i>m</i>, <i>k</i>, <i>A</i> and physical constants. Begin with Newton’s second law.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Finds the acceleration at the lowest point from the net force on the frog and platform together: <i>k</i><i>A</i> = 4<i>m</i><i>a</i>, so <i>a</i> = <i>k</i><i>A</i>/(4<i>m</i>), up. (Also accept the spring’s push minus the weight, <i>k</i>(<i>A</i> + 4<i>m</i><i>g</i>/<i>k</i>) − 4<i>m</i><i>g</i> = 4<i>m</i><i>a</i>, or another correct way to the same <i>a</i>, such as separate equations for the frog and the platform.) Setting <i>k</i><i>A</i> equal to <i>m</i><i>a</i> or 3<i>m</i><i>a</i> does not earn this point"
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses Newton’s second law for the frog alone, <i>F</i><sub>N</sub> − <i>m</i><i>g</i> = <i>m</i><i>a</i>, to get <i>F</i><sub>N</sub> = <i>m</i><i>g</i> + <i>k</i><i>A</i>/4 (accept any equivalent form. If the acceleration in the first point is wrong, accept <i>m</i><i>g</i> + <i>m</i><i>a</i> with that <i>a</i> put in, as long as it isn’t zero and points up)"
+     }
+    ],
+    "model": "<p>First look at the frog and platform together. Their mass is <i>m</i> + 3<i>m</i> = 4<i>m</i>. Because <i>y</i> is measured from equilibrium, the net force on them is −<i>k</i><i>y</i>. Gravity is already counted in that. At the lowest point, <i>y</i> = −<i>A</i>, so the net force is −<i>k</i>(−<i>A</i>) = +<i>k</i><i>A</i>, up.</p><p><i>k</i><i>A</i> = 4<i>m</i><i>a</i>, so <i>a</i> = <i>k</i><i>A</i>/(4<i>m</i>).</p><p>Now look at the frog alone. It moves with the platform, so it has the same acceleration. Up is +.</p><p><i>F</i><sub>N</sub> − <i>m</i><i>g</i> = <i>m</i><i>a</i> = <i>m</i>(<i>k</i><i>A</i>/(4<i>m</i>)) = <i>k</i><i>A</i>/4</p><p><i>F</i><sub>N</sub> = <i>m</i><i>g</i> + <i>k</i><i>A</i>/4</p><p>This fits part (a): at the lowest point, the push is bigger than <i>m</i><i>g</i>. And if <i>A</i> = 0, nothing moves, and the push is just <i>m</i><i>g</i>.</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "4<i>m</i>",
+      "w": 62,
+      "h": 34,
+      "long": 84,
+      "accel": {
+       "dir": 90
+      },
+      "alt": "Free-body diagram of the frog and platform together at the lowest point: the spring’s push up, 4mg + kA, is longer than gravity down, 4mg. The acceleration points up.",
+      "caption": "Frog and platform together. The spring’s push is <i>k</i><i>A</i> more than the weight, so the net force is <i>k</i><i>A</i>, up.",
+      "forces": [
+       {
+        "label": "4<i>m</i><i>g</i> + <i>k</i><i>A</i> (spring)",
+        "dir": 90,
+        "size": 6
+       },
+       {
+        "label": "4<i>m</i><i>g</i>",
+        "dir": 270,
+        "size": 4
+       }
+      ]
+     },
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "frog",
+      "w": 48,
+      "h": 28,
+      "long": 84,
+      "accel": {
+       "dir": 90
+      },
+      "alt": "Free-body diagram of the frog alone at the lowest point: the platform’s push up, mg + kA/4, is longer than gravity down, mg. The acceleration points up.",
+      "caption": "The frog alone. It has the same acceleration, so it needs only a quarter of that net force: <i>k</i><i>A</i>/4.",
+      "forces": [
+       {
+        "label": "<i>F</i><sub>N</sub> = <i>m</i><i>g</i> + <i>k</i><i>A</i>/4",
+        "dir": 90,
+        "size": 1.5
+       },
+       {
+        "label": "<i>m</i><i>g</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "points": 3,
+    "topic": "7.3",
+    "prompt": "<p>(i) Write an expression for the period <i>T</i> of the motion, in terms of <i>m</i> and <i>k</i>.</p><p>(ii) On the axes below, sketch <i>F</i><sub>N</sub>, the size of the platform’s push on the frog, as a function of time for one full cycle, from <i>t</i> = 0 to <i>t</i> = <i>T</i>. On the time axis, mark <i>T</i>/2 and <i>T</i>. On the vertical axis, mark <i>m</i><i>g</i>, and the largest and smallest values of <i>F</i><sub>N</sub> in terms of <i>m</i>, <i>k</i>, <i>A</i> and physical constants.</p>",
+    "pads": [
+     {
+      "id": "U7B-c1",
+      "kind": "axes",
+      "xl": "t",
+      "yl": "push on the frog",
+      "cap": "Mark <i>T</i>/2, <i>T</i>, <i>m</i><i>g</i>, and the largest and smallest values"
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Uses the total mass, 4<i>m</i>: <i>T</i> = 2π√(4<i>m</i>/<i>k</i>), or 4π√(<i>m</i>/<i>k</i>)"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Shape: one smooth wave that starts at its largest value at <i>t</i> = 0, is smallest at <i>T</i>/2 and is back at its largest value at <i>T</i>. It is rounded, not pointed, at the top and the bottom"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Values: the wave is centered on <i>m</i><i>g</i>, with a largest value of <i>m</i><i>g</i> + <i>k</i><i>A</i>/4 and a smallest value of <i>m</i><i>g</i> − <i>k</i><i>A</i>/4 that is above zero (if the answer to part (b) is wrong, accept it as the largest value, as long as it is above <i>m</i><i>g</i> and the smallest value is the same distance below <i>m</i><i>g</i>)"
+     }
+    ],
+    "model": "<p>(i) The spring moves the frog and the platform, so use their total mass: <i>T</i> = 2π√(4<i>m</i>/<i>k</i>) = 4π√(<i>m</i>/<i>k</i>).</p><p>(ii) The motion starts at the lowest point, and part (b) gives the push there: <i>m</i><i>g</i> + <i>k</i><i>A</i>/4. That’s the largest value. At <i>T</i>/2, the frog is at the highest point. The acceleration has the same size there, but it points down. So <i>F</i><sub>N</sub> − <i>m</i><i>g</i> = −<i>k</i><i>A</i>/4, and <i>F</i><sub>N</sub> = <i>m</i><i>g</i> − <i>k</i><i>A</i>/4. That’s the smallest value.</p><p>The frog passes <i>y</i> = 0 at <i>T</i>/4 and at 3<i>T</i>/4. The push is <i>m</i><i>g</i> both times. Join these points with a smooth wave.</p><p>The position graph is <i>y</i> = −<i>A</i> cos(2π<i>f</i><i>t</i>). It starts at its lowest value. The push does the opposite: it is biggest when the frog is lowest.</p>",
+    "modelFigures": [
+     {
+      "type": "xy",
+      "alt": "The platform’s push on the frog against time for one full cycle. It starts at its largest value, mg + kA/4, falls through mg at a quarter of a period to its smallest value, mg − kA/4, at half a period, and rises through mg at three quarters back to its largest value at T. A dashed flat line marks mg.",
+      "caption": "The wave goes the same distance above <i>m</i><i>g</i> as below it. Its smallest value is still more than zero, so the frog stays on the platform.",
+      "xLabel": "Time <i>t</i>",
+      "yLabel": "Platform’s push <i>F</i><sub>N</sub>",
+      "x": {
+       "min": 0,
+       "max": 1.12,
+       "ticks": "none"
+      },
+      "y": {
+       "min": 0,
+       "max": 1.85,
+       "ticks": "none"
+      },
+      "series": [
+       {
+        "name": "push on the frog",
+        "pts": [
+         [
+          0,
+          1.5
+         ],
+         [
+          0.0625,
+          1.4619
+         ],
+         [
+          0.125,
+          1.3536
+         ],
+         [
+          0.1875,
+          1.1913
+         ],
+         [
+          0.25,
+          1
+         ],
+         [
+          0.3125,
+          0.8087
+         ],
+         [
+          0.375,
+          0.6464
+         ],
+         [
+          0.4375,
+          0.5381
+         ],
+         [
+          0.5,
+          0.5
+         ],
+         [
+          0.5625,
+          0.5381
+         ],
+         [
+          0.625,
+          0.6464
+         ],
+         [
+          0.6875,
+          0.8087
+         ],
+         [
+          0.75,
+          1
+         ],
+         [
+          0.8125,
+          1.1913
+         ],
+         [
+          0.875,
+          1.3536
+         ],
+         [
+          0.9375,
+          1.4619
+         ],
+         [
+          1,
+          1.5
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "<i>m</i><i>g</i>",
+        "pts": [
+         [
+          0,
+          1
+         ],
+         [
+          1.1,
+          1
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 0,
+        "y": 1.5,
+        "text": "<i>m</i><i>g</i> + <i>k</i><i>A</i>/4",
+        "at": [
+         9,
+         -8,
+         "start"
+        ]
+       },
+       {
+        "x": 0.5,
+        "y": 0.5,
+        "text": "<i>m</i><i>g</i> − <i>k</i><i>A</i>/4",
+        "at": [
+         10,
+         15,
+         "start"
+        ]
+       },
+       {
+        "x": 0,
+        "y": 1,
+        "text": "<i>m</i><i>g</i>",
+        "at": [
+         8,
+         17,
+         "start"
+        ]
+       },
+       {
+        "x": 0.5,
+        "y": 0,
+        "text": "<i>T</i>/2",
+        "at": [
+         0,
+         -10,
+         "middle"
+        ]
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "text": "<i>T</i>",
+        "at": [
+         0,
+         -10,
+         "middle"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "points": 2,
+    "topic": "7.4",
+    "prompt": "<p>The system is the frog, the platform, the spring and Earth. Let <i>U</i> be the spring’s and gravity’s potential energies together, counted so that <i>U</i> = 0 at <i>y</i> = 0. Then <i>U</i> = ½<i>k</i><i>y</i>². The energy bar chart shows the system at the lowest point.</p><p>(i) On the grid, draw the bars for <i>K</i> and <i>U</i> at the moment when the platform passes <i>y</i> = −<i>A</i>/2 on its way up. Label them. Use the heavier horizontal line as zero, and make each block one grid square tall. Every bar is a whole number of blocks.</p><p>(ii) Derive an expression for the frog’s speed at that moment, in terms of <i>m</i>, <i>k</i> and <i>A</i>. Begin with conservation of energy.</p>",
+    "figures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar chart at the lowest point: K is 0 and U is 4 blocks.",
+      "caption": "The system’s energy at the lowest point.",
+      "groups": [
+       {
+        "title": "<i>y</i> = −<i>A</i>",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i>",
+          "value": 4
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "pads": [
+     {
+      "id": "U7B-d1",
+      "kind": "grid",
+      "cap": "<i>y</i> = −<i>A</i>/2"
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) <i>U</i> is 1 block and <i>K</i> is 3 blocks. Both bars are labeled and go up from the zero line"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Uses conservation of energy with the total mass, ½<i>k</i><i>A</i>² = ½<i>k</i>(<i>A</i>/2)² + ½(4<i>m</i>)<i>v</i>², or <i>K</i> = ¾ of ½<i>k</i><i>A</i>² from the bar chart, to get <i>v</i> = (<i>A</i>/4)√(3<i>k</i>/<i>m</i>) (accept any equivalent form, such as √(3<i>k</i><i>A</i>²/(16<i>m</i>))). Using only the frog’s mass for <i>K</i> does not earn this point"
+     }
+    ],
+    "model": "<p>(i) <i>U</i> = ½<i>k</i><i>y</i>² has a square in it. At half the distance from <i>y</i> = 0, it is (½)² = ¼ as big: 1 block, not 2. No energy leaves the system, so the total is still 4 blocks. That leaves 3 blocks for <i>K</i>.</p><p>(ii) At the lowest point, the frog and platform are at rest, so all the energy is <i>U</i>.</p><p>½<i>k</i><i>A</i>² = ½<i>k</i>(<i>A</i>/2)² + ½(4<i>m</i>)<i>v</i>²</p><p>½<i>k</i><i>A</i>² − ⅛<i>k</i><i>A</i>² = 2<i>m</i><i>v</i>², so ⅜<i>k</i><i>A</i>² = 2<i>m</i><i>v</i>² and <i>v</i>² = 3<i>k</i><i>A</i>²/(16<i>m</i>).</p><p><i>v</i> = (<i>A</i>/4)√(3<i>k</i>/<i>m</i>)</p><p>This fits the chart: ⅜<i>k</i><i>A</i>² is ¾ of the total, ½<i>k</i><i>A</i>². That’s 3 of the 4 blocks.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar charts. At y = −A: K is 0 and U is 4 blocks. At y = −A/2: K is 3 blocks and U is 1 block. At y = 0: K is 4 blocks and U is 0.",
+      "caption": "Every chart adds up to 4 blocks. The chart for <i>y</i> = 0 is extra: it shows where the frog is fastest.",
+      "groups": [
+       {
+        "title": "<i>y</i> = −<i>A</i>",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0
+         },
+         {
+          "label": "<i>U</i>",
+          "value": 4
+         }
+        ]
+       },
+       {
+        "title": "<i>y</i> = −<i>A</i>/2",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 3
+         },
+         {
+          "label": "<i>U</i>",
+          "value": 1
+         }
+        ]
+       },
+       {
+        "title": "<i>y</i> = 0",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 4
+         },
+         {
+          "label": "<i>U</i>",
+          "value": 0
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(e)",
+    "points": 2,
+    "topic": "7.1",
+    "prompt": "<p>Now you push the platform down farther before you let go. If <i>A</i> is too big, the frog doesn’t stay on the platform the whole time.</p><p>(i) Think of an amplitude where the frog only just stays on. At which point of the motion does it come closest to losing contact with the platform? Explain how your graph in part (c) shows this.</p><p>(ii) Derive an expression for the largest <i>A</i> for which the frog stays on the platform the whole time, in terms of <i>m</i>, <i>k</i> and physical constants.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) States that it is the highest point, because the graph is lowest there: the platform’s push is smallest, and closest to zero, at <i>T</i>/2, when the frog is at the top. “The highest point” with no link to the graph does not earn this point"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Sets the platform’s push at the highest point equal to zero, <i>m</i><i>g</i> − <i>k</i><i>A</i>/4 = 0, to get <i>A</i> = 4<i>m</i><i>g</i>/<i>k</i> (also accept setting the acceleration’s size there, <i>k</i><i>A</i>/(4<i>m</i>), equal to <i>g</i>, or saying that the spring is just relaxed at the highest point, so <i>A</i> equals the squeeze at equilibrium, 4<i>m</i><i>g</i>/<i>k</i>. If the smallest value in part (c) is wrong, accept the <i>A</i> that makes it zero)"
+     }
+    ],
+    "model": "<p>(i) At the highest point. The frog loses contact when the platform’s push gets down to zero. The graph is lowest at <i>T</i>/2, and the frog is at the highest point then.</p><p>(ii) The platform can only push the frog up. It can’t pull it down. So <i>F</i><sub>N</sub> can’t be less than zero. In the limit, it is exactly zero at the highest point:</p><p><i>m</i><i>g</i> − <i>k</i><i>A</i>/4 = 0, so <i>k</i><i>A</i> = 4<i>m</i><i>g</i> and <i>A</i> = 4<i>m</i><i>g</i>/<i>k</i>.</p><p>This makes sense. With no push from the platform, gravity is the only force on the frog, so its acceleration is <i>g</i>, down. That’s the biggest downward acceleration it can have while it sits on the platform. If <i>A</i> were bigger, the platform would have to accelerate down faster than <i>g</i> near the top, and the frog couldn’t keep up.</p><p>Check with the spring: at equilibrium it is squeezed by 4<i>m</i><i>g</i>/<i>k</i>, because it holds up 4<i>m</i><i>g</i>. So if <i>A</i> is that big, the spring is just relaxed at the top. It doesn’t push on the platform at all at that instant.</p>",
+    "modelFigures": [
+     {
+      "type": "xy",
+      "alt": "The platform’s push against time for two amplitudes. With the smaller amplitude, from part (c), the push always stays above zero. With the largest amplitude, A = 4mg/k, the push swings between 2mg and zero, and it just touches zero at half a period.",
+      "caption": "A bigger <i>A</i> makes the wave taller, but it stays centered on <i>m</i><i>g</i>. At <i>A</i> = 4<i>m</i><i>g</i>/<i>k</i>, it just touches zero. The period doesn’t change.",
+      "xLabel": "Time <i>t</i>",
+      "yLabel": "Platform’s push <i>F</i><sub>N</sub>",
+      "x": {
+       "min": 0,
+       "max": 1.12,
+       "ticks": "none"
+      },
+      "y": {
+       "min": 0,
+       "max": 2.3,
+       "ticks": "none"
+      },
+      "series": [
+       {
+        "name": "smaller <i>A</i>",
+        "pts": [
+         [
+          0,
+          1.5
+         ],
+         [
+          0.0625,
+          1.4619
+         ],
+         [
+          0.125,
+          1.3536
+         ],
+         [
+          0.1875,
+          1.1913
+         ],
+         [
+          0.25,
+          1
+         ],
+         [
+          0.3125,
+          0.8087
+         ],
+         [
+          0.375,
+          0.6464
+         ],
+         [
+          0.4375,
+          0.5381
+         ],
+         [
+          0.5,
+          0.5
+         ],
+         [
+          0.5625,
+          0.5381
+         ],
+         [
+          0.625,
+          0.6464
+         ],
+         [
+          0.6875,
+          0.8087
+         ],
+         [
+          0.75,
+          1
+         ],
+         [
+          0.8125,
+          1.1913
+         ],
+         [
+          0.875,
+          1.3536
+         ],
+         [
+          0.9375,
+          1.4619
+         ],
+         [
+          1,
+          1.5
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "largest <i>A</i>",
+        "pts": [
+         [
+          0,
+          2
+         ],
+         [
+          0.0625,
+          1.9239
+         ],
+         [
+          0.125,
+          1.7071
+         ],
+         [
+          0.1875,
+          1.3827
+         ],
+         [
+          0.25,
+          1
+         ],
+         [
+          0.3125,
+          0.6173
+         ],
+         [
+          0.375,
+          0.2929
+         ],
+         [
+          0.4375,
+          0.0761
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5625,
+          0.0761
+         ],
+         [
+          0.625,
+          0.2929
+         ],
+         [
+          0.6875,
+          0.6173
+         ],
+         [
+          0.75,
+          1
+         ],
+         [
+          0.8125,
+          1.3827
+         ],
+         [
+          0.875,
+          1.7071
+         ],
+         [
+          0.9375,
+          1.9239
+         ],
+         [
+          1,
+          2
+         ]
+        ],
+        "mode": "curve",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 0,
+        "y": 2,
+        "text": "2<i>m</i><i>g</i>",
+        "at": [
+         9,
+         -6,
+         "start"
+        ]
+       },
+       {
+        "x": 0.5,
+        "y": 0,
+        "text": "<i>F</i><sub>N</sub> = 0",
+        "at": [
+         0,
+         -14,
+         "middle"
+        ]
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "text": "<i>T</i>",
+        "at": [
+         0,
+         -10,
+         "middle"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "scene",
+      "alt": "The frog and platform with the largest amplitude, at the lowest point, at y = 0 and at the highest point. The spring is squeezed most at the lowest point. At the highest point, it is at its relaxed length, and the only force on the frog is gravity, down.",
+      "caption": "With <i>A</i> = 4<i>m</i><i>g</i>/<i>k</i>, the spring is just relaxed at the highest point. For that instant, gravity is the only force on the frog.",
+      "items": [
+       {
+        "k": "ground",
+        "x1": 4,
+        "x2": 316,
+        "y": 210
+       },
+       {
+        "k": "spring",
+        "from": [
+         56,
+         210
+        ],
+        "to": [
+         56,
+         182
+        ],
+        "coils": 7,
+        "width": 13
+       },
+       {
+        "k": "block",
+        "x": 56,
+        "y": 177,
+        "w": 84,
+        "h": 10
+       },
+       {
+        "k": "block",
+        "x": 56,
+        "y": 160,
+        "w": 42,
+        "h": 24,
+        "label": "frog"
+       },
+       {
+        "k": "spring",
+        "from": [
+         160,
+         210
+        ],
+        "to": [
+         160,
+         126
+        ],
+        "coils": 7,
+        "width": 13
+       },
+       {
+        "k": "block",
+        "x": 160,
+        "y": 121,
+        "w": 84,
+        "h": 10
+       },
+       {
+        "k": "block",
+        "x": 160,
+        "y": 104,
+        "w": 42,
+        "h": 24,
+        "label": "frog"
+       },
+       {
+        "k": "spring",
+        "from": [
+         264,
+         210
+        ],
+        "to": [
+         264,
+         70
+        ],
+        "coils": 7,
+        "width": 13
+       },
+       {
+        "k": "block",
+        "x": 264,
+        "y": 65,
+        "w": 84,
+        "h": 10
+       },
+       {
+        "k": "block",
+        "x": 264,
+        "y": 48,
+        "w": 42,
+        "h": 24,
+        "label": "frog"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          4,
+          116
+         ],
+         [
+          118,
+          116
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          202,
+          116
+         ],
+         [
+          316,
+          116
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 30,
+        "y": 107,
+        "text": "<i>y</i> = 0",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 56,
+        "y": 228,
+        "text": "lowest",
+        "size": 11,
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 160,
+        "y": 228,
+        "text": "middle",
+        "size": 11,
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 264,
+        "y": 228,
+        "text": "highest",
+        "size": 11,
+        "muted": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]
