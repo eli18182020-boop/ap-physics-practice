@@ -76,6 +76,24 @@ const { chromium } = require('playwright')
   // phone
   const ph = await (await b.newContext({ viewport: { width: 375, height: 800 }, deviceScaleFactor: 1 })).newPage()
   ph.on('pageerror', e => errs.push('phone pageerror: ' + e.message))
+  // the label beside each result: printed on the exam's sheet, to know, to work out, or beyond the exam
+  for (const x of ['2.5', '3.4', '4.3', '5.6'].filter(x => map.ready.includes('#learn-' + x))) {
+    await p.goto(base + '#learn-' + x); await p.waitForSelector('.lesson .lx-sec', { timeout: 15000 })
+    await p.$$eval('.lesson details', d => d.forEach(n => { n.open = true })); await p.waitForTimeout(400)
+    const got = await p.$$eval('.lesson .lx-eq-top .chip', c => c.map(n => n.textContent).sort())
+    const want = await p.evaluate(async x => {
+      const L = await (await fetch('data/lessons/' + x + '.json')).json(), out = []
+      const say = (b, special) => out.push(b.beyond ? 'Beyond the exam: just for interest' : b.sheet ? 'On the equation sheet' : special ? 'Not on the sheet: work it out' : 'Not on the sheet: know it')
+      L.sections.forEach(s => s.blocks.forEach(b => { if (b.kind === 'derive') say(b, b.work || b.more); if (b.kind === 'equation') b.items.forEach(it => say(it, it.work)) }))
+      return out.sort()
+    }, x)
+    ok(want.length > 0 && JSON.stringify(got) === JSON.stringify(want), x + ' labels every result the way its lesson file says: ' + want.length)
+  }
+  if (map.ready.includes('#learn-5.6')) {
+    await p.goto(base + '#recap-5.6'); await p.waitForSelector('.recap .rc-eq', { timeout: 15000 })
+    const rc = await p.$$eval('.rc-eq', a => a.map(n => [n.querySelector('.lx-eq-f').textContent, (n.querySelector('.chip') || {}).textContent]))
+    ok(rc.some(r => /mg/.test(r[0]) && /work it out/.test(r[1])) && rc.some(r => /Σ/.test(r[0]) && /On the equation sheet/.test(r[1])), 'the recap page says "work it out" for a special case: ' + JSON.stringify(rc))
+  }
   await ph.goto(base + '#learn-' + id); await ph.waitForSelector('.lesson .lx-sec', { timeout: 15000 })
   ok(await ph.evaluate(() => document.documentElement.scrollWidth <= 376), 'the lesson does not scroll sideways on a phone')
   await ph.goto(base + '#learn'); await ph.waitForSelector('.learn-unit', { timeout: 15000 })

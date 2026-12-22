@@ -261,7 +261,7 @@
       case 'equation':
         return h('div', { class: 'lx-eqs' }, (b.items || []).map(function (it) {
           return h('div', { class: 'lx-eq' }, h('div', { class: 'lx-eq-top' }, h('span', { class: 'lx-eq-f', rich: it.eq }),
-            sheetChip(it.sheet, it.beyond)),
+            sheetChip(it)),
             h('div', { class: 'lx-text lx-eq-say', rich: it.say }))
         }))
       case 'example': return example(b)
@@ -327,9 +327,13 @@
   }
 
   // ---------- where an equation comes from ----------
-  function sheetChip(sheet, beyond) {
-    if (sheet === undefined || sheet === null) return null
-    return h('span', { class: 'chip ' + (beyond ? '' : sheet ? 'chip-accent' : 'chip-warn'), text: beyond ? 'Beyond the exam: just for interest' : sheet ? 'On the equation sheet' : 'Not on the sheet: know it' })
+  /** b: an equation item or a derivation. A special case (work: true, or any derivation under Go deeper) is one to
+      work out from the general rules when needed, so it never says "know it". */
+  function sheetChip(b) {
+    if (b.sheet === undefined || b.sheet === null) return null
+    var work = b.work || (b.more && b.result)
+    return h('span', { class: 'chip ' + (b.beyond || (work && !b.sheet) ? '' : b.sheet ? 'chip-accent' : 'chip-warn'),
+      text: b.beyond ? 'Beyond the exam: just for interest' : b.sheet ? 'On the equation sheet' : work ? 'Not on the sheet: work it out' : 'Not on the sheet: know it' })
   }
   function symTable(list) {
     return h('dl', { class: 'lx-syms' }, list.map(function (x) {
@@ -346,7 +350,7 @@
     var steps = b.steps || [], shown = 0
     var ol = h('ol', { class: 'lx-steps lx-dsteps' })
     var tail = h('div', { class: 'lx-dres', hidden: !open },
-      h('div', { class: 'lx-eq lx-eq-res' }, h('p', { class: 'lx-call-k', text: 'Result' }), h('div', { class: 'lx-eq-top' }, h('span', { class: 'lx-eq-f', rich: b.result }), sheetChip(b.sheet, b.beyond))),
+      h('div', { class: 'lx-eq lx-eq-res' }, h('p', { class: 'lx-call-k', text: 'Result' }), h('div', { class: 'lx-eq-top' }, h('span', { class: 'lx-eq-f', rich: b.result }), sheetChip(b))),
       b.symbols && b.symbols.length ? h('div', { class: 'lx-dnote' }, h('p', { class: 'lx-call-k', text: 'What each symbol means' }), symTable(b.symbols)) : null,
       b.when ? h('div', { class: 'lx-dnote' }, h('p', { class: 'lx-call-k', text: 'When you can use it' }), h('div', { class: 'lx-text', rich: b.when })) : null,
       b.sense ? h('div', { class: 'lx-dnote' }, h('p', { class: 'lx-call-k', text: 'Does it make sense?' }), h('div', { class: 'lx-text', rich: b.sense })) : null)
@@ -540,14 +544,14 @@
     var eqNodes = found.der.map(function (x) {
       var b = x.b
       return h('div', { class: 'card card-flat rc-eq' },
-        h('div', { class: 'lx-eq-top' }, h('span', { class: 'lx-eq-f', rich: b.result }), sheetChip(b.sheet)),
+        h('div', { class: 'lx-eq-top' }, h('span', { class: 'lx-eq-f', rich: b.result }), sheetChip(b)),
         b.title ? h('p', { class: 'fine', rich: b.title }) : null,
         b.symbols && b.symbols.length ? symTable(b.symbols) : null,
         b.when ? h('div', { class: 'lx-dnote' }, h('p', { class: 'lx-call-k', text: 'When you can use it' }), h('div', { class: 'lx-text', rich: b.when })) : null,
         h('details', { class: 'disclose' }, h('summary', { text: 'Where it comes from' }), h('div', { class: 'disclose-body' }, derive(b, true))),
         toLesson(x.si))
     }).concat(found.eq.filter(function (x) { return derived.indexOf(String(x.b.eq || '').replace(/\s+/g, ' ')) < 0 }).map(function (x) {
-      return h('div', { class: 'card card-flat rc-eq' }, h('div', { class: 'lx-eq-top' }, h('span', { class: 'lx-eq-f', rich: x.b.eq }), sheetChip(!!x.b.sheet)), h('div', { class: 'lx-text lx-eq-say', rich: x.b.say }), toLesson(x.si))
+      return h('div', { class: 'card card-flat rc-eq' }, h('div', { class: 'lx-eq-top' }, h('span', { class: 'lx-eq-f', rich: x.b.eq }), sheetChip({ sheet: !!x.b.sheet, beyond: x.b.beyond, work: x.b.work })), h('div', { class: 'lx-text lx-eq-say', rich: x.b.say }), toLesson(x.si))
     }))
     part('eq', 'Equations, where they come from, and when to use them', eqNodes)
     part('set', 'How the equations get set up', found.set.map(function (x) { return setups(x.b, true) }))

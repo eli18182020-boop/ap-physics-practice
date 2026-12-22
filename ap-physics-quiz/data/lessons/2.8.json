@@ -1480,7 +1480,8 @@
       }
      ],
      "when": "<p>The block hangs at rest, and only the spring and gravity act on it.</p>",
-     "sense": "<p>A 0.5 kg block weighs 5 N. With <i>k</i> = 100 N/m, the stretch is (5 N)/(100 N/m) = 0.05 m, or 5 cm.</p>"
+     "sense": "<p>A 0.5 kg block weighs 5 N. With <i>k</i> = 100 N/m, the stretch is (5 N)/(100 N/m) = 0.05 m, or 5 cm.</p>",
+     "work": true
     },
     {
      "kind": "example",

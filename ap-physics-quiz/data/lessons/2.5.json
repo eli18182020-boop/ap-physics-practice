@@ -917,7 +917,8 @@
       }
      ],
      "when": "<p>Only gravity acts along the slope: no friction and no rope.</p>",
-     "sense": "<p>A flat ramp gives <i>a</i> = 0. A vertical one gives <i>a</i> = <i>g</i>, free fall.</p>"
+     "sense": "<p>A flat ramp gives <i>a</i> = 0. A vertical one gives <i>a</i> = <i>g</i>, free fall.</p>",
+     "work": true
     },
     {
      "kind": "setups",
@@ -1331,7 +1332,8 @@
       }
      ],
      "when": "<p>Any level floor moving straight up or down. (Hanging from a rope: <i>T</i> = <i>m</i>(<i>g</i> + <i>a</i>).)</p>",
-     "sense": "<p>Constant velocity: <i>a</i> = 0, so it reads <i>mg</i>. Free fall: <i>a</i> = −<i>g</i>, so it reads 0.</p>"
+     "sense": "<p>Constant velocity: <i>a</i> = 0, so it reads <i>mg</i>. Free fall: <i>a</i> = −<i>g</i>, so it reads 0.</p>",
+     "work": true
     },
     {
      "kind": "demo",
@@ -2236,7 +2238,8 @@
       }
      ],
      "when": "<p>Two hanging blocks, a light string and an ideal pulley.</p>",
-     "sense": "<p>Equal masses give <i>a</i> = 0. <i>T</i> (24 N) is between the two weights.</p>"
+     "sense": "<p>Equal masses give <i>a</i> = 0. <i>T</i> (24 N) is between the two weights.</p>",
+     "work": true
     },
     {
      "kind": "example",

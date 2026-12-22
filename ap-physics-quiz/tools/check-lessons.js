@@ -158,6 +158,7 @@ function lessonCheck(file, topicId) {
             markup(w + ' item ' + (k + 1) + ' eq', it.eq, true, errs); markup(w + ' item ' + (k + 1) + ' say', it.say, false, errs)
             if (typeof it.sheet !== 'boolean') errs.push(w + ' item ' + (k + 1) + ': sheet must be true or false')
             if (it.beyond && (it.sheet || !b.more)) errs.push(w + ' item ' + (k + 1) + ': beyond is for optional results that are not on the sheet')
+            if (it.work && (it.sheet || it.beyond)) errs.push(w + ' item ' + (k + 1) + ': work is for special cases that are not on the sheet')
             wc += words(it.eq || '') + words(it.say || '')
           })
           break
@@ -199,6 +200,7 @@ function lessonCheck(file, topicId) {
           markup(w + ' result', b.result, true, errs); wc += words(b.result || '')
           if (typeof b.sheet !== 'boolean') errs.push(w + ': sheet must be true or false (is the result on the AP equation sheet in this form?)')
           if (b.beyond && (b.sheet || !b.more)) errs.push(w + ': beyond is for optional results that are not on the sheet')
+          if (b.work && (b.sheet || b.beyond)) errs.push(w + ': work is for special cases that are not on the sheet')
           if (!Array.isArray(b.symbols) || !b.symbols.length) errs.push(w + ': symbols must list what each symbol in the result means')
           else b.symbols.forEach((x, k) => { if (!x || !x.sym || !x.means) errs.push(w + ' symbol ' + (k + 1) + ': needs sym and means'); else { markup(w + ' symbol ' + (k + 1) + ' sym', x.sym, true, errs); markup(w + ' symbol ' + (k + 1) + ' means', x.means, true, errs); if (x.unit !== undefined) markup(w + ' symbol ' + (k + 1) + ' unit', x.unit, true, errs); wc += words(x.means) } })
           markup(w + ' when', b.when, false, errs); wc += words(b.when || '')

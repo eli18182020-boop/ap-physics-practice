@@ -1774,7 +1774,8 @@
       }
      ],
      "when": "<p>You stand on a level floor, and no other force pushes or pulls you up or down.</p>",
-     "sense": "<p>If <i>a</i> = 0, the scale reads your real weight, <i>mg</i>.</p>"
+     "sense": "<p>If <i>a</i> = 0, the scale reads your real weight, <i>mg</i>.</p>",
+     "work": true
     },
     {
      "kind": "demo",

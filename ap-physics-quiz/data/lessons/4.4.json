@@ -1095,7 +1095,8 @@
       }
      ],
      "when": "<p>B starts at rest, they stick, and no net external force acts on them.</p>",
-     "sense": "<p>Our clay carts: 2/(2 + 1) = 2/3 of 9 J, which is 6 J. A heavier B leaves less.</p>"
+     "sense": "<p>Our clay carts: 2/(2 + 1) = 2/3 of 9 J, which is 6 J. A heavier B leaves less.</p>",
+     "work": true
     },
     {
      "kind": "example",

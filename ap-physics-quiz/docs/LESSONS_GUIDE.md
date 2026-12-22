@@ -51,6 +51,9 @@ checked blocks (up to 6,000 words).
   K = ½Iω², W = τΔθ, L = Iω, L = rmv sin θ, ΔL = τΔt, Δx_cm = rΔθ, T = 1/f, T_s, T_p, x = A cos(2πft), x = A sin(2πft),
   ρ, P = F/A, P = P₀ + ρgh, P_gauge = ρgh, F_b = ρVg, A₁v₁ = A₂v₂, Bernoulli, and the sines of 0, 30, 37, 45, 53, 60, 90°.
 - `"beyond": true` on an equation item or derivation (only under Go deeper, with `sheet: false`) labels it as beyond the exam.
+- `"work": true` on an equation item or derivation (with `sheet: false`) marks a special case that students should work out
+  from the general rules, not memorize, such as the acceleration of two blocks on a pulley. The label then says "work it
+  out" instead of "know it". Every derivation under Go deeper gets that label by itself.
 - American spelling, as College Board writes it: labeled, gray, meter, center, traveled, modeled.
 - Explanations of checks: one sentence on why the answer is right, then a few words for each wrong choice.
 

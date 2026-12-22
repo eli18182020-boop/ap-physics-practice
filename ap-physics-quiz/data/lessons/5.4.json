@@ -1,0 +1,2994 @@
+{
+ "topic": "5.4",
+ "unit": 5,
+ "title": "Rotational Inertia",
+ "v": 3,
+ "minutes": 15,
+ "intro": "<p>Swing a baseball bat the usual way. Now turn it around, hold the thick end, and swing again. That’s much easier.</p><p>It’s the same bat, with the same mass. So for turning, mass isn’t the whole story. What else counts?</p>",
+ "goals": [
+  "Explain why mass far from the axis makes something harder to start or stop turning.",
+  "Find the rotational inertia of one object, or of several objects together.",
+  "Compare shapes by looking at where their mass is.",
+  "Find which axis gives the smallest rotational inertia, and move to a parallel axis."
+ ],
+ "before": [
+  "2.1",
+  "2.5",
+  "5.2",
+  "5.3"
+ ],
+ "sections": [
+  {
+   "title": "Rotational inertia: the partner of mass",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two equal light rods seen from above, each turning about a pin at its middle and each carrying two equal balls. On rod A the balls sit close to the pin; it has turned 120 degrees counterclockwise from its dashed starting line. On rod B the balls sit at the ends; it has turned only 30 degrees.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           10,
+           84
+          ],
+          [
+           158,
+           84
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 50,
+         "y": 84,
+         "r": 9
+        },
+        {
+         "k": "circle",
+         "x": 118,
+         "y": 84,
+         "r": 9
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           47.0,
+           19.9
+          ],
+          [
+           121.0,
+           148.1
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 67.0,
+         "y": 54.6,
+         "r": 9
+        },
+        {
+         "k": "ball",
+         "x": 101.0,
+         "y": 113.4,
+         "r": 9
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           188,
+           84
+          ],
+          [
+           336,
+           84
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 194,
+         "y": 84,
+         "r": 9
+        },
+        {
+         "k": "circle",
+         "x": 330,
+         "y": 84,
+         "r": 9
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           326.1,
+           47.0
+          ],
+          [
+           197.9,
+           121.0
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 320.9,
+         "y": 50.0,
+         "r": 9
+        },
+        {
+         "k": "ball",
+         "x": 203.1,
+         "y": 118.0,
+         "r": 9
+        },
+        {
+         "k": "turn",
+         "x": 84,
+         "y": 84,
+         "r": 52,
+         "from": 6,
+         "to": 112,
+         "kind": "mute"
+        },
+        {
+         "k": "turn",
+         "x": 262,
+         "y": 84,
+         "r": 48,
+         "from": 0,
+         "to": 30,
+         "kind": "mute"
+        },
+        {
+         "k": "pivot",
+         "x": 84,
+         "y": 84,
+         "style": "pin"
+        },
+        {
+         "k": "pivot",
+         "x": 262,
+         "y": 84,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 84,
+         "y": 172,
+         "text": "<b>A</b>: turned 120°",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 172,
+         "text": "<b>B</b>: turned 30°",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "Seen from above. Same rods, same balls, and the same torque for the same time. Dashed: the start."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Mass tells you how hard it is to get something moving, or to stop it. Its partner for turning is <b>rotational inertia</b>, <i>I</i> (a capital i).</p><p>Rods A and B have the same mass. But B’s balls are farther from the <b>axis</b>, the line it turns around. So B has more rotational inertia, and the same torque (twist) turns it less.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Two things count",
+     "html": "<p>Rotational inertia depends on how much mass there is, and how far it is from the axis. Hold a bat by its thick end, and most of its mass is close to your hands, the axis. So it’s easy to turn.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: why does a tightrope walker carry a long pole?",
+     "q": "<p>A tightrope walker holds a long, heavy pole by its middle. If she tips, she turns about the rope. How does the pole help?</p>",
+     "choices": [
+      "It presses her feet harder onto the rope",
+      "It cancels gravity’s torque on her",
+      "Its ends are far from the rope, so she tips more slowly",
+      "It makes her rotational inertia smaller, so she can turn back quickly"
+     ],
+     "answer": 2,
+     "explain": "<p><b>The ends of the pole are far from the axis, so they add a lot of rotational inertia. She tips slowly and has time to fix it.</b></p><ul><li>Pressing harder doesn’t stop her from tipping.</li><li>Gravity still has a torque on her once she leans.</li><li>“Smaller” is backward. More mass, far away, makes <i>I</i> bigger.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Why the distance gets squared",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two light rods seen from above, each with an equal ball of mass m at its far end. The first ball is a distance r from its axis and is pushed by a force F at a right angle to the rod. The second is a distance 2r from its axis and is pushed by a force 2F, also at a right angle. Both rods have turned counterclockwise through the same angle, so the second ball’s curved path is twice as long.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           16,
+           165
+          ],
+          [
+           91,
+           165
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 91,
+         "y": 165,
+         "r": 9
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           16,
+           165
+          ],
+          [
+           64.2,
+           107.5
+          ]
+         ]
+        },
+        {
+         "k": "turn",
+         "x": 16,
+         "y": 165,
+         "r": 75,
+         "from": 9,
+         "to": 41,
+         "kind": "mute"
+        },
+        {
+         "k": "angle",
+         "x": 16,
+         "y": 165,
+         "r": 20,
+         "from": 0,
+         "to": 50
+        },
+        {
+         "k": "ball",
+         "x": 64.2,
+         "y": 107.5,
+         "r": 9,
+         "label": "<i>m</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          57.3,
+          101.7
+         ],
+         "to": [
+          31.3,
+          79.9
+         ],
+         "kind": "force",
+         "label": "<i>F</i>"
+        },
+        {
+         "k": "pivot",
+         "x": 16,
+         "y": 165,
+         "style": "pin"
+        },
+        {
+         "k": "measure",
+         "from": [
+          16,
+          185
+         ],
+         "to": [
+          91,
+          185
+         ],
+         "label": "<i>r</i>"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           140,
+           165
+          ],
+          [
+           290,
+           165
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 290,
+         "y": 165,
+         "r": 9
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           140,
+           165
+          ],
+          [
+           236.4,
+           50.1
+          ]
+         ]
+        },
+        {
+         "k": "turn",
+         "x": 140,
+         "y": 165,
+         "r": 150,
+         "from": 6,
+         "to": 44,
+         "kind": "mute"
+        },
+        {
+         "k": "angle",
+         "x": 140,
+         "y": 165,
+         "r": 20,
+         "from": 0,
+         "to": 50
+        },
+        {
+         "k": "ball",
+         "x": 236.4,
+         "y": 50.1,
+         "r": 9,
+         "label": "<i>m</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          229.5,
+          44.3
+         ],
+         "to": [
+          177.4,
+          0.6
+         ],
+         "kind": "force",
+         "label": "2<i>F</i>"
+        },
+        {
+         "k": "pivot",
+         "x": 140,
+         "y": 165,
+         "style": "pin"
+        },
+        {
+         "k": "measure",
+         "from": [
+          140,
+          185
+         ],
+         "to": [
+          290,
+          185
+         ],
+         "label": "2<i>r</i>"
+        }
+       ],
+       "caption": "Two equal balls on a smooth table, seen from above. The rods are light, so we ignore their mass. Both start at rest and turn through the same angle in the same time."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The second ball is twice as far from the axis. How much harder is it to turn?</p><ul><li>It goes twice as far in the same time. That takes twice the acceleration, so <b>twice the force</b>.</li><li>That force acts at <b>twice the distance</b>. Torque is distance × force (topic 5.3), so that’s another 2.</li></ul><p>In all, that’s 2 × 2 = 4 times the torque.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>I</i> = <i>mr</i><sup>2</sup> comes from",
+     "start": "<p><i>F</i> pushes the first ball at a right angle to its rod. So its torque about the axis is <i>r</i><i>F</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Use Newton’s second law along the ball’s circle. <i>a</i><sub>T</sub> is its acceleration that way.</p>",
+       "eq": "<i>F</i> = <i>m</i><i>a</i><sub>T</sub>"
+      },
+      {
+       "text": "<p>From topic 5.2, <i>a</i><sub>T</sub> = <i>r</i><i>α</i>. Angular acceleration, <i>α</i> (“alpha”), is how fast the turning rate changes.</p>",
+       "eq": "<i>F</i> = <i>mr</i><i>α</i>"
+      },
+      {
+       "text": "<p>Multiply both sides by <i>r</i>. Now the left side is torque, <i>τ</i> (“tau,” rhymes with “cow”).</p>",
+       "eq": "<i>r</i><i>F</i> = <i>mr</i><sup>2</sup><i>α</i>  →  <i>τ</i> = (<i>mr</i><sup>2</sup>)<i>α</i>"
+      },
+      {
+       "text": "<p>Compare it with <i>F</i> = <i>ma</i>. <i>τ</i> is where <i>F</i> was, and <i>α</i> is where <i>a</i> was. So <i>mr</i><sup>2</sup>, in the mass’s place, is <i>I</i>.</p>",
+       "eq": "<i>I</i> = <i>mr</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>I</i> = <i>mr</i><sup>2</sup>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>I</i>",
+       "means": "rotational inertia about the axis",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "perpendicular (shortest) distance from the axis",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>The object is small compared with <i>r</i>, so all of it is about the same distance from the axis.</p>",
+     "sense": "<p>Right on the axis, <i>r</i> = 0, so <i>I</i> = 0.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Ball Q has <b>half</b> the mass of ball P, and it’s <b>twice</b> as far from the axis. How big is Q’s rotational inertia?</p>",
+     "choices": [
+      "Half of P’s",
+      "The same as P’s",
+      "Twice P’s",
+      "4 times P’s"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Half the mass gives ½. Twice the distance gives 2<sup>2</sup> = 4. And ½ × 4 = 2.</b></p><ul><li>“Half” looks only at the mass.</li><li>“The same” forgets to square.</li><li>“4 times” looks only at the distance.</li></ul>"
+    },
+    {
+     "kind": "detail",
+     "title": "Small things to know",
+     "html": "<ul><li>The unit is kg·m<sup>2</sup>.</li><li>A bike wheel has about 0.1 kg·m<sup>2</sup>. A playground merry-go-round has a few hundred.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "Try it: change one ball’s mass and distance",
+     "intro": "<p>One ball on a light rod. The small circle is the axis.</p>",
+     "params": [
+      {
+       "id": "r",
+       "label": "Distance from the axis",
+       "sym": "<i>r</i>",
+       "min": 0.5,
+       "max": 3,
+       "step": 0.5,
+       "value": 1,
+       "unit": "m"
+      },
+      {
+       "id": "m",
+       "label": "Mass of the ball",
+       "sym": "<i>m</i>",
+       "min": 1,
+       "max": 4,
+       "step": 1,
+       "value": 2,
+       "unit": "kg"
+      }
+     ],
+     "values": [
+      {
+       "id": "J",
+       "label": "Rotational inertia",
+       "sym": "<i>I</i>",
+       "expr": "m*r^2",
+       "unit": "kg·m²",
+       "digits": 2
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A light rod with a {m|0} kg ball at its end, {r|1} m from the axis.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           30,
+           60
+          ],
+          [
+           "=30+90*r",
+           60
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": "=30+90*r",
+         "y": 60,
+         "r": "=6+2*m"
+        },
+        {
+         "k": "pivot",
+         "x": 30,
+         "y": 60,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": "=30+90*r",
+         "y": 34,
+         "text": "{m|0} kg",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          30,
+          86
+         ],
+         "to": [
+          "=30+90*r",
+          86
+         ],
+         "label": "{r|1} m"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           6,
+           104
+          ],
+          [
+           6,
+           104
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           326,
+           104
+          ],
+          [
+           326,
+           104
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Rotational inertia against distance for a {m|0} kg ball: a curve from zero that gets steeper and steeper. At {r|1} m it is {J|2} kg·m².",
+       "xLabel": "Distance from the axis (m)",
+       "yLabel": "Rotational inertia (kg·m²)",
+       "x": {
+        "min": 0,
+        "max": 3,
+        "ticks": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 40,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40
+        ]
+       },
+       "curves": [
+        {
+         "name": "I",
+         "y": "m*x^2"
+        }
+       ],
+       "points": [
+        {
+         "x": "r",
+         "y": "J",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "notice": [
+      "<p>Slide <i>r</i> from 1 m to 2 m. Twice the distance, 4 times the <i>I</i>: 2 to 8 kg·m<sup>2</sup>.</p>",
+      "<p>Now slide <i>m</i> from 2 kg to 4 kg. Twice the mass, only twice the <i>I</i>: 16 kg·m<sup>2</sup>.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Several objects: add them up",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A light rod seen from above with ball m1 at its left end and ball m2 at its right end. It turns counterclockwise about a pin. Ball m1 is a distance r1 from the pin, and ball m2 is a longer distance r2 from it.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           36,
+           60
+          ],
+          [
+           276,
+           60
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 36,
+         "y": 60,
+         "r": 10
+        },
+        {
+         "k": "ball",
+         "x": 276,
+         "y": 60,
+         "r": 13
+        },
+        {
+         "k": "pivot",
+         "x": 116,
+         "y": 60,
+         "style": "pin"
+        },
+        {
+         "k": "turn",
+         "x": 116,
+         "y": 60,
+         "r": 26,
+         "from": 20,
+         "to": 160,
+         "kind": "acc",
+         "label": "<i>α</i>"
+        },
+        {
+         "k": "text",
+         "x": 36,
+         "y": 38,
+         "text": "<i>m</i><sub>1</sub>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 276,
+         "y": 36,
+         "text": "<i>m</i><sub>2</sub>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           116,
+           66
+          ],
+          [
+           116,
+           104
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           36,
+           74
+          ],
+          [
+           36,
+           104
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           276,
+           77
+          ],
+          [
+           276,
+           104
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          36,
+          96
+         ],
+         "to": [
+          116,
+          96
+         ],
+         "label": "<i>r</i><sub>1</sub>"
+        },
+        {
+         "k": "measure",
+         "from": [
+          116,
+          96
+         ],
+         "to": [
+          276,
+          96
+         ],
+         "label": "<i>r</i><sub>2</sub>"
+        }
+       ],
+       "caption": "Two balls on one light rod. The small circle is the axis."
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>I</i> = Σ<i>mr</i><sup>2</sup> comes from",
+     "start": "<p>The rod is rigid (it keeps its shape), so both balls share one <i>α</i>. But each has its own <i>r</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>As before, each ball needs its own torque, <i>mr</i><sup>2</sup><i>α</i>.</p>",
+       "eq": "<i>τ</i><sub>1</sub> = <i>m</i><sub>1</sub><i>r</i><sub>1</sub><sup>2</sup><i>α</i>  and  <i>τ</i><sub>2</sub> = <i>m</i><sub>2</sub><i>r</i><sub>2</sub><sup>2</sup><i>α</i>"
+      },
+      {
+       "text": "<p>Add them. Both terms have <i>α</i>, so factor it out.</p>",
+       "eq": "<i>τ</i> = (<i>m</i><sub>1</sub><i>r</i><sub>1</sub><sup>2</sup> + <i>m</i><sub>2</sub><i>r</i><sub>2</sub><sup>2</sup>)<i>α</i>"
+      },
+      {
+       "text": "<p>The part in parentheses is the system’s <i>I</i>. Σ (“sigma”) means “add them all up.”</p>",
+       "eq": "<i>I</i> = Σ<i>mr</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>I</i> = Σ<i>mr</i><sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>I</i>",
+       "means": "total rotational inertia",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of each object",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "each object’s own distance from the axis",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>A rigid system, with every <i>r</i> from the same axis (at most five objects on the exam).</p>",
+     "sense": "<p>One object gives <i>I</i> = <i>mr</i><sup>2</sup> again.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>I</i> = Σ<i>mr</i><sup>2</sup>",
+     "intro": "<p>Write one <i>mr</i><sup>2</sup> for each object. Then add.</p>",
+     "items": [
+      {
+       "title": "One rod, two axes",
+       "situation": "<p>A light 4.0 m rod holds a 1.0 kg ball and a 3.0 kg ball. Find <i>I</i> about each axis.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A light rod 4.0 m long with a 1.0 kg ball at its left end and a 3.0 kg ball at its right end. Axis (a) goes through the 1.0 kg ball and axis (b) goes through the 3.0 kg ball, both straight out of the page.",
+         "items": [
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             50
+            ],
+            [
+             280,
+             50
+            ]
+           ]
+          },
+          {
+           "k": "ball",
+           "x": 40,
+           "y": 50,
+           "r": 10
+          },
+          {
+           "k": "ball",
+           "x": 280,
+           "y": 50,
+           "r": 14
+          },
+          {
+           "k": "pivot",
+           "x": 40,
+           "y": 50,
+           "style": "pin"
+          },
+          {
+           "k": "pivot",
+           "x": 280,
+           "y": 50,
+           "style": "pin"
+          },
+          {
+           "k": "text",
+           "x": 40,
+           "y": 14,
+           "text": "axis (a)",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 280,
+           "y": 14,
+           "text": "axis (b)",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 40,
+           "y": 74,
+           "text": "1.0 kg",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 280,
+           "y": 78,
+           "text": "3.0 kg",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            40,
+            96
+           ],
+           "to": [
+            280,
+            96
+           ],
+           "label": "4.0 m"
+          }
+         ],
+         "caption": "Both axes point straight out of the page."
+        }
+       ],
+       "setup": [
+        "(a) <i>I</i> = (1.0 kg)(0)<sup>2</sup> + (3.0 kg)(4.0 m)<sup>2</sup> = 48 kg·m<sup>2</sup>",
+        "(b) <i>I</i> = (1.0 kg)(4.0 m)<sup>2</sup> + (3.0 kg)(0)<sup>2</sup> = 16 kg·m<sup>2</sup>"
+       ],
+       "note": "<p>A ball on the axis has <i>r</i> = 0, so it adds nothing.</p>"
+      },
+      {
+       "title": "Four balls in a square",
+       "situation": "<p>Four 5.0 kg balls are on a light square frame, 2.0 m on each side. The axis goes through the center, straight out of the page. Find <i>I</i>.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Four equal balls at the corners of a square frame with sides 2.0 m long. The axis is a pin at the center, straight out of the page. A line r runs from the pin to the top right ball. It is the longest side of a right triangle whose other two sides are 1.0 m each.",
+         "items": [
+          {
+           "k": "line",
+           "pts": [
+            [
+             60,
+             30
+            ],
+            [
+             180,
+             30
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             60,
+             150
+            ],
+            [
+             180,
+             150
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             60,
+             30
+            ],
+            [
+             60,
+             150
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             180,
+             30
+            ],
+            [
+             180,
+             150
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             120,
+             90
+            ],
+            [
+             180,
+             30
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             120,
+             90
+            ],
+            [
+             192,
+             90
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "pivot",
+           "x": 120,
+           "y": 90,
+           "style": "pin"
+          },
+          {
+           "k": "text",
+           "x": 142,
+           "y": 56,
+           "text": "<i>r</i>",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            120,
+            102
+           ],
+           "to": [
+            180,
+            102
+           ]
+          },
+          {
+           "k": "text",
+           "x": 150,
+           "y": 114,
+           "text": "1.0 m",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            198,
+            90
+           ],
+           "to": [
+            198,
+            30
+           ]
+          },
+          {
+           "k": "text",
+           "x": 205,
+           "y": 60,
+           "text": "1.0 m",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            60,
+            176
+           ],
+           "to": [
+            180,
+            176
+           ],
+           "label": "2.0 m"
+          },
+          {
+           "k": "ball",
+           "x": 60,
+           "y": 30,
+           "r": 10
+          },
+          {
+           "k": "ball",
+           "x": 180,
+           "y": 30,
+           "r": 10
+          },
+          {
+           "k": "ball",
+           "x": 60,
+           "y": 150,
+           "r": 10
+          },
+          {
+           "k": "ball",
+           "x": 180,
+           "y": 150,
+           "r": 10
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "Pythagorean theorem: <i>r</i><sup>2</sup> = (1.0 m)<sup>2</sup> + (1.0 m)<sup>2</sup> = 2.0 m<sup>2</sup>",
+        "<i>I</i> = 4(5.0 kg)(2.0 m<sup>2</sup>) = 40 kg·m<sup>2</sup>"
+       ],
+       "note": "<p>You need <i>r</i><sup>2</sup>, so skip the square root.</p>"
+      },
+      {
+       "title": "The same square, a new axis",
+       "situation": "<p>Now the axis lies in the page, down the middle of the square. Find <i>I</i>.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "The same square of four balls. The axis is now a dashed line that lies in the page and runs down the middle of the square. Each ball is 1.0 m from it, measured straight across.",
+         "items": [
+          {
+           "k": "line",
+           "pts": [
+            [
+             60,
+             30
+            ],
+            [
+             180,
+             30
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             60,
+             150
+            ],
+            [
+             180,
+             150
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             60,
+             30
+            ],
+            [
+             60,
+             150
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             180,
+             30
+            ],
+            [
+             180,
+             150
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             120,
+             4
+            ],
+            [
+             120,
+             190
+            ]
+           ],
+           "dash": true
+          },
+          {
+           "k": "text",
+           "x": 126,
+           "y": 196,
+           "text": "axis",
+           "anchor": "start",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            120,
+            60
+           ],
+           "to": [
+            180,
+            60
+           ]
+          },
+          {
+           "k": "text",
+           "x": 150,
+           "y": 72,
+           "text": "1.0 m",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "ball",
+           "x": 60,
+           "y": 30,
+           "r": 10
+          },
+          {
+           "k": "ball",
+           "x": 180,
+           "y": 30,
+           "r": 10
+          },
+          {
+           "k": "ball",
+           "x": 60,
+           "y": 150,
+           "r": 10
+          },
+          {
+           "k": "ball",
+           "x": 180,
+           "y": 150,
+           "r": 10
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "straight across, <i>r</i> = 1.0 m for each ball",
+        "<i>I</i> = 4(5.0 kg)(1.0 m)<sup>2</sup> = 20 kg·m<sup>2</sup>"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: using the rod’s length as <i>r</i>",
+     "html": "<p>The length you see often <em>isn’t</em> <i>r</i>. Use each object’s own <b>perpendicular distance</b>: straight across to the axis, at a right angle.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Big shapes: where is most of the mass?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A hoop and a solid disk with the same radius R, each drawn as 24 equal dots of mass around a pin at the center. All of the hoop’s dots are on its rim. The disk’s dots are spread evenly, so most of them are closer to the pin.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 76,
+         "y": 76,
+         "r": 62,
+         "dash": false
+        },
+        {
+         "k": "circle",
+         "x": 250,
+         "y": 76,
+         "r": 62,
+         "dash": false
+        },
+        {
+         "k": "dot",
+         "x": 138.0,
+         "y": 76.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 135.9,
+         "y": 60.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 129.7,
+         "y": 45.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 119.8,
+         "y": 32.2,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 107.0,
+         "y": 22.3,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 92.0,
+         "y": 16.1,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 76.0,
+         "y": 14.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 60.0,
+         "y": 16.1,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 45.0,
+         "y": 22.3,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 32.2,
+         "y": 32.2,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 22.3,
+         "y": 45.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 16.1,
+         "y": 60.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 14.0,
+         "y": 76.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 16.1,
+         "y": 92.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 22.3,
+         "y": 107.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 32.2,
+         "y": 119.8,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 45.0,
+         "y": 129.7,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 60.0,
+         "y": 135.9,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 76.0,
+         "y": 138.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 92.0,
+         "y": 135.9,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 107.0,
+         "y": 129.7,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 119.8,
+         "y": 119.8,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 129.7,
+         "y": 107.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 135.9,
+         "y": 92.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 250.0,
+         "y": 63.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 238.7,
+         "y": 82.5,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 261.3,
+         "y": 82.5,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 281.0,
+         "y": 76.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 271.9,
+         "y": 54.1,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 250.0,
+         "y": 45.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 228.1,
+         "y": 54.1,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 219.0,
+         "y": 76.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 228.1,
+         "y": 97.9,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 250.0,
+         "y": 107.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 271.9,
+         "y": 97.9,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 301.2,
+         "y": 68.8,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 292.0,
+         "y": 45.9,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 273.1,
+         "y": 29.8,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 249.0,
+         "y": 24.3,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 225.1,
+         "y": 30.7,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 206.9,
+         "y": 47.5,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 198.6,
+         "y": 70.7,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 202.0,
+         "y": 95.2,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 216.5,
+         "y": 115.3,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 238.6,
+         "y": 126.4,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 263.3,
+         "y": 125.9,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 285.0,
+         "y": 114.0,
+         "r": 3.6
+        },
+        {
+         "k": "dot",
+         "x": 298.6,
+         "y": 93.4,
+         "r": 3.6
+        },
+        {
+         "k": "pivot",
+         "x": 76,
+         "y": 76,
+         "style": "pin"
+        },
+        {
+         "k": "pivot",
+         "x": 250,
+         "y": 76,
+         "style": "pin"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           76,
+           76
+          ],
+          [
+           138,
+           76
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 106,
+         "y": 66,
+         "text": "<i>R</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 76,
+         "y": 158,
+         "text": "hoop",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 250,
+         "y": 158,
+         "text": "solid disk",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "Same mass, same radius. Each dot is an equal bit of mass."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A wheel is lots of tiny bits of mass, each with its own <i>mr</i><sup>2</sup>.</p><p>In the <b>hoop</b> (a thin ring), every bit is a full radius <i>R</i> from the axis. In the solid disk, most bits are closer in. So the hoop has more rotational inertia.</p><p>The exam gives you any shape’s formula you need. Just know how to compare shapes.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "A kid on a merry-go-round",
+     "problem": "<p>A merry-go-round is a solid disk: <i>M</i> = 100 kg and <i>R</i> = 2.0 m. About its center, <i>I</i> = ½<i>MR</i><sup>2</sup>. A 30 kg kid sits at the edge.</p><p>(a) Find the total rotational inertia about the center.<br>(b) The kid moves in to 1.0 m from the center. What is it now?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A merry-go-round seen from above: a solid disk, 100 kg, with its axis at the center. A 30 kg kid sits at the edge, 2.0 m from the axis. A dashed circle halfway out, 1.0 m from the axis, shows where the kid sits later.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 100,
+         "y": 100,
+         "r": 84,
+         "dash": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           100,
+           100
+          ],
+          [
+           184,
+           100
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 142,
+         "y": 100,
+         "r": 9
+        },
+        {
+         "k": "ball",
+         "x": 184,
+         "y": 100,
+         "r": 9
+        },
+        {
+         "k": "pivot",
+         "x": 100,
+         "y": 100,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 200,
+         "y": 93,
+         "text": "30 kg kid",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 100,
+         "y": 48,
+         "text": "solid disk, 100 kg",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           100,
+           106
+          ],
+          [
+           100,
+           136
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           142,
+           111
+          ],
+          [
+           142,
+           136
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          100,
+          130
+         ],
+         "to": [
+          142,
+          130
+         ],
+         "label": "1.0 m"
+        },
+        {
+         "k": "text",
+         "x": 142,
+         "y": 82,
+         "text": "later",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          100,
+          200
+         ],
+         "to": [
+          184,
+          200
+         ],
+         "label": "2.0 m"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           100,
+           136
+          ],
+          [
+           100,
+           206
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           184,
+           111
+          ],
+          [
+           184,
+           206
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>The ride:</b> ½(100 kg)(2.0 m)<sup>2</sup> = 200 kg·m<sup>2</sup>.</p>",
+      "<p><b>The kid</b> is small, so use <i>mr</i><sup>2</sup>: (30 kg)(2.0 m)<sup>2</sup> = 120 kg·m<sup>2</sup>.</p>",
+      "<p><b>(a)</b> Same axis, so add: 200 + 120 = 320 kg·m<sup>2</sup>.</p>",
+      "<p><b>(b)</b> Only the kid’s part changes: (30 kg)(1.0 m)<sup>2</sup> = 30 kg·m<sup>2</sup>. Total: 200 + 30 = 230 kg·m<sup>2</sup>.</p>"
+     ],
+     "answer": "<p>(a) 320 kg·m<sup>2</sup><br>(b) 230 kg·m<sup>2</sup></p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Two wheels have the same mass and radius. One is a thin ring with very light spokes, the other a solid disk. From rest, both get the same torque for the same time. Which ends up turning faster?</p>",
+     "choices": [
+      "The disk: more of its mass is close to the axis",
+      "The ring: its mass is out at the rim",
+      "Neither: the masses are the same",
+      "You can’t tell without their formulas"
+     ],
+     "answer": 0,
+     "explain": "<p><b>The disk has less rotational inertia, so it speeds up more.</b></p><ul><li>Mass at the rim makes the ring harder to turn.</li><li>“Same mass” forgets the distance.</li><li>No formula needed. Just ask whose mass is farther out.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "more": true,
+     "title": "Formulas for common shapes (no need to memorize)",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Rotational inertia of common shapes about an axis through the center: hoop M R squared, solid disk one half M R squared, solid ball two fifths M R squared, thin rod about its middle one twelfth M L squared, thin rod about one end one third M L squared.",
+       "caption": "The exam gives you these when you need them. The closer the mass is to the axis, the smaller the fraction in front.",
+       "headers": [
+        "Shape",
+        "Axis",
+        "<i>I</i>"
+       ],
+       "rows": [
+        [
+         "hoop",
+         "its center, like an axle",
+         "<i>MR</i><sup>2</sup>"
+        ],
+        [
+         "solid disk",
+         "its center, like an axle",
+         "½<i>MR</i><sup>2</sup>"
+        ],
+        [
+         "solid ball",
+         "through its center",
+         "(2/5)<i>MR</i><sup>2</sup>"
+        ],
+        [
+         "thin rod",
+         "its middle, at a right angle to the rod",
+         "(1/12)<i>ML</i><sup>2</sup>"
+        ],
+        [
+         "thin rod",
+         "one end, at a right angle to the rod",
+         "(1/3)<i>ML</i><sup>2</sup>"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: move the mass, time the turning",
+     "html": "<ul><li><b>Set up.</b> A light rod turns on a smooth axle. Clip two equal weights on it, one on each side. Wrap a string around the axle and hang a small weight from the string.</li><li><b>Change</b> how far the two clipped weights are from the axis. Use at least five distances.</li><li><b>Keep the same:</b> the clipped weights, the hanging weight, and how far it falls.</li><li><b>Measure</b> the time the hanging weight takes to fall from rest. Time it a few times and use the average.</li><li><b>What you’ll see.</b> Farther out means more rotational inertia, so the rod speeds up more slowly and the time is longer. Topic 5.6 turns those times into a value for <i>I</i>.</li><li><b>Watch out.</b> Keep both weights the same distance out, so the rod stays balanced.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Move the axis",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>The rod with the 1 kg and 3 kg balls had <i>I</i> = 48 kg·m<sup>2</sup> about the light end and 16 kg·m<sup>2</sup> about the heavy end. So unlike mass, <i>I</i> depends on the axis. Which axis makes it smallest?</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Slide the axis along the rod",
+     "intro": "<p>The small circle is the axis, straight out of the page.</p>",
+     "params": [
+      {
+       "id": "a",
+       "label": "Axis, from the 1 kg ball",
+       "min": 0,
+       "max": 4,
+       "step": 0.5,
+       "value": 0,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "J",
+       "label": "Rotational inertia",
+       "sym": "<i>I</i>",
+       "expr": "a^2+3*(4-a)^2",
+       "unit": "kg·m²",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A light rod 4 m long with a 1 kg ball at the left end and a 3 kg ball at the right end. The axis is {a|1} m from the 1 kg ball and {4-a|1} m from the 3 kg ball. The center of mass is marked 3 m from the 1 kg ball.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           58
+          ],
+          [
+           300,
+           58
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 40,
+         "y": 58,
+         "r": 9
+        },
+        {
+         "k": "ball",
+         "x": 300,
+         "y": 58,
+         "r": 14
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           235,
+           24
+          ],
+          [
+           235,
+           58
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 235,
+         "y": 14,
+         "text": "center of mass",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 40,
+         "y": 38,
+         "text": "1 kg",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 306,
+         "y": 34,
+         "text": "3 kg",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=40+65*a",
+           64
+          ],
+          [
+           "=40+65*a",
+           124
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "pivot",
+         "x": "=40+65*a",
+         "y": 58,
+         "style": "pin"
+        },
+        {
+         "k": "turn",
+         "x": "=40+65*a",
+         "y": 58,
+         "r": 18,
+         "from": 200,
+         "to": 340,
+         "kind": "mute"
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          94
+         ],
+         "to": [
+          "=40+65*a",
+          94
+         ]
+        },
+        {
+         "k": "text",
+         "x": "=if(a<1,14,40+32.5*a)",
+         "y": "=if(a<1,94,107)",
+         "text": "{a|1} m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          "=40+65*a",
+          118
+         ],
+         "to": [
+          300,
+          118
+         ]
+        },
+        {
+         "k": "text",
+         "x": "=if(a>3,326,170+32.5*a)",
+         "y": "=if(a>3,118,131)",
+         "text": "{4-a|1} m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           -6,
+           136
+          ],
+          [
+           -6,
+           136
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           346,
+           136
+          ],
+          [
+           346,
+           136
+          ]
+         ]
+        }
+       ],
+       "caption": "<i>I</i> = (1 kg)({a|1} m)<sup>2</sup> + (3 kg)({4-a|1} m)<sup>2</sup> = {J|0} kg·m<sup>2</sup>"
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Rotational inertia against the position of the axis: a U-shaped curve that starts at 48 at 0 m, is lowest at 12 at 3 m, and is 16 at 4 m. The axis is now at {a|1} m, where it is {J|0} kg·m².",
+       "xLabel": "Axis, from the 1 kg ball (m)",
+       "yLabel": "Rotational inertia (kg·m²)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 50,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50
+        ]
+       },
+       "curves": [
+        {
+         "name": "I",
+         "y": "x^2+3*(4-x)^2"
+        }
+       ],
+       "points": [
+        {
+         "x": "a",
+         "y": "J",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "a",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. <i>I</i> drops to 12 kg·m<sup>2</sup> at 3 m, the center of mass. Then it rises.</p>",
+      "<p>Slide to 2 m, then to 4 m. Each is 1 m from the center of mass, and each gives 16 kg·m<sup>2</sup>.</p>"
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "The center of mass wins",
+     "html": "<p>Of all the axes that point the same way, the one through the center of mass (topic 2.1) gives the smallest <i>I</i>.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Each of these axes points straight out of the page. About which one is the hammer’s rotational inertia smallest?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A hammer lying flat, with a light handle and a heavy head at its right end. Axis P is at the far end of the handle, Q is at the middle of the hammer’s length, and R is close to the head.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           20,
+           46
+          ],
+          [
+           236,
+           46
+          ],
+          [
+           236,
+           58
+          ],
+          [
+           20,
+           58
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           236,
+           22
+          ],
+          [
+           272,
+           22
+          ],
+          [
+           272,
+           82
+          ],
+          [
+           236,
+           82
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 28,
+         "y": 52,
+         "style": "pin"
+        },
+        {
+         "k": "pivot",
+         "x": 146,
+         "y": 52,
+         "style": "pin"
+        },
+        {
+         "k": "pivot",
+         "x": 224,
+         "y": 52,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 28,
+         "y": 30,
+         "text": "<b>P</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 146,
+         "y": 30,
+         "text": "<b>Q</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 224,
+         "y": 30,
+         "text": "<b>R</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 110,
+         "y": 76,
+         "text": "light handle",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 254,
+         "y": 98,
+         "text": "heavy head",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "P, the end of the handle",
+      "Q, the middle of its length",
+      "R, close to the head",
+      "It’s the same for all three"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Most of the mass is in the head, so R is the closest to the center of mass.</b></p><ul><li>P is the biggest: the heavy head is far away.</li><li>Q is the middle of the length, not of the mass.</li><li>Same mass, but not the same distances.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "The parallel-axis theorem: where <i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup> comes from",
+     "start": "<p>Why is <i>I</i> bigger away from the center of mass, and by how much? Try two equal balls, each a distance <i>s</i> from the middle.</p>",
+     "steps": [
+      {
+       "text": "<p>Put the axis at the middle, the center of mass.</p>",
+       "eq": "<i>I</i><sub>cm</sub> = <i>ms</i><sup>2</sup> + <i>ms</i><sup>2</sup> = 2<i>ms</i><sup>2</sup>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A light rod with a ball of mass m at each end, each a distance s from the center of mass at the middle. A new axis is a distance d to the right of the middle. From the new axis, the left ball is s plus d away and the right ball is s minus d away.",
+         "items": [
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             64
+            ],
+            [
+             280,
+             64
+            ]
+           ]
+          },
+          {
+           "k": "ball",
+           "x": 40,
+           "y": 64,
+           "r": 10,
+           "label": "<i>m</i>"
+          },
+          {
+           "k": "ball",
+           "x": 280,
+           "y": 64,
+           "r": 10,
+           "label": "<i>m</i>"
+          },
+          {
+           "k": "pivot",
+           "x": 160,
+           "y": 64,
+           "style": "pin"
+          },
+          {
+           "k": "pivot",
+           "x": 210,
+           "y": 64,
+           "style": "pin"
+          },
+          {
+           "k": "text",
+           "x": 160,
+           "y": 0,
+           "text": "center of mass",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 210,
+           "y": 48,
+           "text": "new axis",
+           "anchor": "start",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             26
+            ],
+            [
+             40,
+             52
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             280,
+             26
+            ],
+            [
+             280,
+             52
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             160,
+             10
+            ],
+            [
+             160,
+             92
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            40,
+            30
+           ],
+           "to": [
+            160,
+            30
+           ],
+           "label": "<i>s</i>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            160,
+            30
+           ],
+           "to": [
+            280,
+            30
+           ],
+           "label": "<i>s</i>"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             210,
+             70
+            ],
+            [
+             210,
+             122
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             76
+            ],
+            [
+             40,
+             122
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             280,
+             76
+            ],
+            [
+             280,
+             122
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            160,
+            86
+           ],
+           "to": [
+            210,
+            86
+           ],
+           "label": "<i>d</i>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            40,
+            116
+           ],
+           "to": [
+            210,
+            116
+           ]
+          },
+          {
+           "k": "text",
+           "x": 125,
+           "y": 129,
+           "text": "<i>s</i> + <i>d</i>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            210,
+            116
+           ],
+           "to": [
+            280,
+            116
+           ]
+          },
+          {
+           "k": "text",
+           "x": 245,
+           "y": 129,
+           "text": "<i>s</i> − <i>d</i>",
+           "anchor": "middle",
+           "size": 12
+          }
+         ],
+         "caption": "Both axes point straight out of the page."
+        }
+       ]
+      },
+      {
+       "text": "<p>Move it over by <i>d</i>. One ball is now farther away, and one is closer. The new value is <i>I</i>′ (“I prime”).</p>",
+       "eq": "<i>I</i>′ = <i>m</i>(<i>s</i> + <i>d</i>)<sup>2</sup> + <i>m</i>(<i>s</i> − <i>d</i>)<sup>2</sup>"
+      },
+      {
+       "text": "<p>Multiply out both squares.</p>",
+       "eq": "<i>I</i>′ = <i>m</i>(<i>s</i><sup>2</sup> + 2<i>s</i><i>d</i> + <i>d</i><sup>2</sup>) + <i>m</i>(<i>s</i><sup>2</sup> − 2<i>s</i><i>d</i> + <i>d</i><sup>2</sup>)"
+      },
+      {
+       "text": "<p>The +2<i>s</i><i>d</i> and −2<i>s</i><i>d</i> cancel. Add what’s left.</p>",
+       "eq": "<i>I</i>′ = 2<i>ms</i><sup>2</sup> + 2<i>md</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>2<i>ms</i><sup>2</sup> is <i>I</i><sub>cm</sub>, and 2<i>m</i> is the total mass, <i>M</i>.</p>",
+       "eq": "<i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>I</i>′",
+       "means": "rotational inertia about the new axis",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>I</i><sub>cm</sub>",
+       "means": "rotational inertia about the center of mass",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>M</i>",
+       "means": "total mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>d</i>",
+       "means": "distance between the two axes",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Any rigid object, if the axes are <b>parallel</b> (they point the same way) and one goes through the center of mass.</p>",
+     "sense": "<p>Unequal balls work too. For the 1 kg and 3 kg rod: 12 + (4 kg)(3 m)<sup>2</sup> = 48 kg·m<sup>2</sup> about the light ball. <i>Md</i><sup>2</sup> only ever adds, so the center of mass gives the smallest <i>I</i>.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Turn a rod about its end",
+     "problem": "<p>A thin, uniform rod has mass <i>M</i> and length <i>L</i>. About its middle, <i>I</i><sub>cm</sub> = (1/12)<i>ML</i><sup>2</sup>. Derive its rotational inertia about one end.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A thin uniform rod of length L. One axis goes through its middle and another through its left end, both straight out of the page.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           30,
+           46
+          ],
+          [
+           290,
+           46
+          ],
+          [
+           290,
+           56
+          ],
+          [
+           30,
+           56
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 160,
+         "y": 51,
+         "style": "pin"
+        },
+        {
+         "k": "pivot",
+         "x": 30,
+         "y": 51,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": 28,
+         "text": "middle",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 30,
+         "y": 28,
+         "text": "end",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           30,
+           60
+          ],
+          [
+           30,
+           90
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           290,
+           60
+          ],
+          [
+           290,
+           90
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          30,
+          84
+         ],
+         "to": [
+          290,
+          84
+         ],
+         "label": "<i>L</i>"
+        }
+       ],
+       "caption": "Both axes point straight out of the page."
+      }
+     ],
+     "steps": [
+      "<p>A uniform rod’s center of mass is at its middle. The end is half a length away: <i>d</i> = <i>L</i>/2.</p>",
+      "<p>Use the theorem.<br><i>I</i>′ = (1/12)<i>ML</i><sup>2</sup> + <i>M</i>(<i>L</i>/2)<sup>2</sup></p>",
+      "<p>Square the half.<br><i>I</i>′ = (1/12)<i>ML</i><sup>2</sup> + (1/4)<i>ML</i><sup>2</sup></p>",
+      "<p>Add the fractions: 1/12 + 3/12 = 4/12 = 1/3.</p>"
+     ],
+     "answer": "<p><i>I</i>′ = (1/3)<i>ML</i><sup>2</sup></p><p>It’s bigger than about the middle, as it should be.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: starting from the wrong axis",
+     "html": "<p>The theorem always starts from <i>I</i><sub>cm</sub>. Only know <i>I</i> about an end? Subtract <i>Md</i><sup>2</sup> first to get <i>I</i><sub>cm</sub>.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a disk that hangs from its rim",
+     "q": "<p>About its center, a solid disk has <i>I</i> = ½<i>MR</i><sup>2</sup>. You hang it from a pin through its rim. What is its rotational inertia about the pin?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A solid disk of radius R with one axis through its center and a pin through its rim, a distance R from the center.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 90,
+         "y": 80,
+         "r": 66,
+         "dash": false
+        },
+        {
+         "k": "pivot",
+         "x": 90,
+         "y": 80,
+         "style": "pin"
+        },
+        {
+         "k": "pivot",
+         "x": 24,
+         "y": 80,
+         "style": "pin"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           24,
+           80
+          ],
+          [
+           90,
+           80
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 57,
+         "y": 70,
+         "text": "<i>R</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 98,
+         "y": 80,
+         "text": "center",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 14,
+         "y": 80,
+         "text": "pin",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "Both axes point straight out of the page."
+      }
+     ],
+     "choices": [
+      "½<i>MR</i><sup>2</sup>",
+      "<i>MR</i><sup>2</sup>",
+      "(3/4)<i>MR</i><sup>2</sup>",
+      "(3/2)<i>MR</i><sup>2</sup>"
+     ],
+     "answer": 3,
+     "explain": "<p><b>The rim is a distance <i>d</i> = <i>R</i> from the center. So <i>I</i>′ = ½<i>MR</i><sup>2</sup> + <i>MR</i><sup>2</sup> = (3/2)<i>MR</i><sup>2</sup>.</b></p><ul><li>½<i>MR</i><sup>2</sup> is still about the center.</li><li><i>MR</i><sup>2</sup> is only the <i>Md</i><sup>2</sup> part. Add <i>I</i><sub>cm</sub> too.</li><li>(3/4)<i>MR</i><sup>2</sup> uses <i>d</i> = <i>R</i>/2.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Compare”:</b> name the mass <em>and</em> the distance. “The masses are equal, but the hoop’s is farther from the axis than the disk’s. So the hoop has more rotational inertia.”</li><li><b>“Calculate”:</b> start with <i>I</i> = Σ<i>mr</i><sup>2</sup>, with one term for each object.</li><li><b>“Derive”:</b> if the axis moved, start with <i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>. Both equations are on the exam’s sheet.</li><li><b>Always</b> name the axis: “about the left end.”</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "title": "Why the parallel-axis theorem works for two unequal balls",
+     "start": "<p>Ball <i>m</i><sub>1</sub> is a distance <i>d</i><sub>1</sub> to the left of the center of mass. Ball <i>m</i><sub>2</sub> is <i>d</i><sub>2</sub> to the right of it. From topic 2.1, they balance there: <i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>.</p>",
+     "steps": [
+      {
+       "text": "<p>Move the axis to the right by <i>d</i>.</p>",
+       "eq": "<i>I</i>′ = <i>m</i><sub>1</sub>(<i>d</i><sub>1</sub> + <i>d</i>)<sup>2</sup> + <i>m</i><sub>2</sub>(<i>d</i><sub>2</sub> − <i>d</i>)<sup>2</sup>"
+      },
+      {
+       "text": "<p>Multiply out, then group the matching parts.</p>",
+       "eq": "<i>I</i>′ = (<i>m</i><sub>1</sub><i>d</i><sub>1</sub><sup>2</sup> + <i>m</i><sub>2</sub><i>d</i><sub>2</sub><sup>2</sup>) + 2<i>d</i>(<i>m</i><sub>1</sub><i>d</i><sub>1</sub> − <i>m</i><sub>2</sub><i>d</i><sub>2</sub>) + (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>d</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>The first part is <i>I</i><sub>cm</sub>. The balls balance at the center of mass, so the middle part is zero. The last part is the total mass times <i>d</i><sup>2</sup>.</p>",
+       "eq": "<i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>I</i>′",
+       "means": "rotational inertia about the new axis",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>I</i><sub>cm</sub>",
+       "means": "rotational inertia about the center of mass",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>M</i>",
+       "means": "total mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>d</i>",
+       "means": "distance between the two axes",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Any rigid object. Its bits of mass always balance about the center of mass, so the middle part is always zero.</p>",
+     "sense": "<p>For the 1 kg and 3 kg balls, the middle part has (1 kg)(3 m) − (3 kg)(1 m) = 0.</p>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Find the mass from a graph of <i>I</i> for several axes",
+     "problem": "<p>A board turns about one of five holes in it. The axes are all parallel, and each is a distance <i>d</i> from the center of mass. The table shows the measured rotational inertia.</p><p>(a) What should you graph to get a straight line?<br>(b) Use it to find the board’s mass and its <i>I</i><sub>cm</sub>.</p>",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Measured rotational inertia for axes at distances of 0.10, 0.20, 0.30, 0.40 and 0.50 m from the center of mass: 0.12, 0.18, 0.29, 0.41 and 0.60 kilogram meter squared.",
+       "headers": [
+        "<i>d</i> (m)",
+        "<i>I</i>′ (kg·m<sup>2</sup>)"
+       ],
+       "rows": [
+        [
+         "0.10",
+         "0.12"
+        ],
+        [
+         "0.20",
+         "0.18"
+        ],
+        [
+         "0.30",
+         "0.29"
+        ],
+        [
+         "0.40",
+         "0.41"
+        ],
+        [
+         "0.50",
+         "0.60"
+        ]
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Match <i>I</i>′ = <i>Md</i><sup>2</sup> + <i>I</i><sub>cm</sub> with the equation of a straight line: <i>y</i> = (slope)<i>x</i> + (value at <i>x</i> = 0).</p>",
+      "<p>So square each <i>d</i>: 0.01, 0.04, 0.09, 0.16 and 0.25 m<sup>2</sup>. Put <i>I</i>′ on the vertical axis and <i>d</i><sup>2</sup> on the horizontal axis. The slope is <i>M</i>. The line meets the vertical axis at <i>I</i><sub>cm</sub>.</p>",
+      "<p>Draw the best-fit line. Read two points <em>on the line</em>, not data points: (0, 0.10 kg·m<sup>2</sup>) and (0.15 m<sup>2</sup>, 0.40 kg·m<sup>2</sup>).<br>slope = (0.40 − 0.10)/(0.15 − 0) = 2.0 kg</p>"
+     ],
+     "answer": "<p>(a) <i>I</i>′ against <i>d</i><sup>2</sup>.<br>(b) <i>M</i> = 2.0 kg and <i>I</i><sub>cm</sub> = 0.10 kg·m<sup>2</sup>.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Rotational inertia against distance squared: five data points close to a straight best-fit line that starts at 0.10 on the vertical axis and reaches 0.60 at 0.25 square meters.",
+       "caption": "The slope is the mass. The line starts at <i>I</i><sub>cm</sub>.",
+       "xLabel": "<i>d</i><sup>2</sup> (m<sup>2</sup>)",
+       "yLabel": "<i>I</i>′ (kg·m<sup>2</sup>)",
+       "x": {
+        "min": 0,
+        "max": 0.3,
+        "ticks": [
+         0,
+         0.05,
+         0.1,
+         0.15,
+         0.2,
+         0.25,
+         0.3
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 0.8,
+        "ticks": [
+         0,
+         0.2,
+         0.4,
+         0.6,
+         0.8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.01,
+           0.12
+          ],
+          [
+           0.04,
+           0.18
+          ],
+          [
+           0.09,
+           0.29
+          ],
+          [
+           0.16,
+           0.41
+          ],
+          [
+           0.25,
+           0.6
+          ]
+         ],
+         "mode": "points",
+         "name": "data"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0.1
+          ],
+          [
+           0.3,
+           0.7
+          ]
+         ],
+         "mode": "line",
+         "name": "best fit"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: symbols, a missing distance, and two off-center axes",
+     "intro": "<p>Mark the axis first, then measure each distance from it.</p>",
+     "items": [
+      {
+       "title": "Three balls, in symbols",
+       "situation": "<p>Three balls of mass <i>m</i> are on a light rod, each a distance <i>L</i> from the next. The axis goes through the first ball. Find <i>I</i>.</p>",
+       "setup": [
+        "<i>I</i> = 0 + <i>mL</i><sup>2</sup> + <i>m</i>(2<i>L</i>)<sup>2</sup>",
+        "<i>I</i> = <i>mL</i><sup>2</sup> + 4<i>mL</i><sup>2</sup> = 5<i>mL</i><sup>2</sup>"
+       ],
+       "note": "<p>Square the 2 along with the <i>L</i>.</p>"
+      },
+      {
+       "title": "Find the missing distance",
+       "situation": "<p>A 2.0 kg ball is 1.0 m from an axis. How far from the axis should a 0.50 kg ball be to have the same rotational inertia?</p>",
+       "setup": [
+        "(0.50 kg)<i>r</i><sup>2</sup> = (2.0 kg)(1.0 m)<sup>2</sup>",
+        "<i>r</i><sup>2</sup> = 4.0 m<sup>2</sup>",
+        "<i>r</i> = 2.0 m"
+       ],
+       "note": "<p>With a quarter of the mass, it only has to be twice as far.</p>"
+      },
+      {
+       "title": "From one off-center axis to another",
+       "situation": "<p>A uniform 12 kg beam is 2.0 m long. About one end, <i>I</i> = 16 kg·m<sup>2</sup>. Find <i>I</i> about a parallel axis 0.50 m from its middle.</p>",
+       "setup": [
+        "back to the middle, 1.0 m away: 16 = <i>I</i><sub>cm</sub> + (12 kg)(1.0 m)<sup>2</sup>",
+        "<i>I</i><sub>cm</sub> = 16 − 12 = 4.0 kg·m<sup>2</sup>",
+        "<i>I</i>′ = 4.0 + (12 kg)(0.50 m)<sup>2</sup> = 7.0 kg·m<sup>2</sup>"
+       ],
+       "note": "<p>Two moves: back to the center of mass, then out to the new axis.</p>"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Rotational inertia, <i>I</i>, is the partner of mass. It tells you how hard it is to start or stop something turning.",
+  "One small object: <i>I</i> = <i>mr</i><sup>2</sup>, in kg·m<sup>2</sup>. Twice the distance, 4 times the <i>I</i>.",
+  "Several objects: <i>I</i> = Σ<i>mr</i><sup>2</sup>, with every <i>r</i> from the same axis.",
+  "Mass farther from the axis means a bigger <i>I</i>. So a hoop has more than a solid disk of the same mass and radius.",
+  "The axis through the center of mass gives the smallest <i>I</i> of all the axes that point the same way.",
+  "From the center of mass to a parallel axis a distance <i>d</i> away: <i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>."
+ ],
+ "vocab": [
+  {
+   "term": "rotational inertia, <i>I</i>",
+   "def": "How strongly something resists a change in its turning about an axis."
+  },
+  {
+   "term": "hoop",
+   "def": "A thin ring, with all its mass at the rim."
+  },
+  {
+   "term": "parallel-axis theorem",
+   "def": "The rule for moving the axis away from the center of mass: add <i>Md</i><sup>2</sup>."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What does rotational inertia tell you, and what two things does it depend on?</p>",
+   "a": "<p>How hard it is to start or stop something turning. It depends on the mass, and on how far that mass is from the axis.</p>"
+  },
+  {
+   "q": "<p>Why is the distance squared in <i>I</i> = <i>mr</i><sup>2</sup>?</p>",
+   "a": "<p>To speed up its turning just as fast, a ball twice as far out needs twice the force, at twice the distance. That’s 4 times the torque.</p>"
+  },
+  {
+   "q": "<p>How do you find the rotational inertia of several balls on a light, rigid rod?</p>",
+   "a": "<p>Add up <i>mr</i><sup>2</sup> for each ball. Measure <i>r</i> straight across to the axis, at a right angle. A ball on the axis adds nothing.</p>"
+  },
+  {
+   "q": "<p>A hoop and a solid disk have the same mass and radius. Which has more rotational inertia about its center, and why?</p>",
+   "a": "<p>The hoop. All its mass is at the rim. Most of the disk’s mass is closer in.</p>"
+  },
+  {
+   "q": "<p>Of all the axes that point the same way, which one gives an object the smallest rotational inertia?</p>",
+   "a": "<p>The one through its center of mass.</p>"
+  },
+  {
+   "q": "<p>In <i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>, what is <i>d</i>, and which axis must you start from?</p>",
+   "a": "<p><i>d</i> is the distance between the two parallel axes. Start from the one through the center of mass. Only know <i>I</i> about another axis? Subtract <i>Md</i><sup>2</sup> first.</p>"
+  }
+ ]
+}

@@ -1712,7 +1712,8 @@
       }
      ],
      "when": "<p>Only when that push is the <em>only</em> force along the motion.</p>",
-     "sense": "<p>A: 80 N/(40 kg) = 2.0 m/s<sup>2</sup>. B: 80 N/(80 kg) = 1.0 m/s<sup>2</sup>. Twice the mass, half the acceleration.</p>"
+     "sense": "<p>A: 80 N/(40 kg) = 2.0 m/s<sup>2</sup>. B: 80 N/(80 kg) = 1.0 m/s<sup>2</sup>. Twice the mass, half the acceleration.</p>",
+     "work": true
     },
     {
      "kind": "demo",
@@ -2328,7 +2329,8 @@
       }
      ],
      "when": "<p>A smooth, level floor. If there is friction, count it in steps 1 and 2.</p>",
-     "sense": "<p>It is less than <i>F</i>, because block 1 needs some of the push to speed up.</p>"
+     "sense": "<p>It is less than <i>F</i>, because block 1 needs some of the push to speed up.</p>",
+     "work": true
     },
     {
      "kind": "setups",

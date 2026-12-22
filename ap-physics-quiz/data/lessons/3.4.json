@@ -1720,7 +1720,8 @@
       }
      ],
      "when": "<p>It starts from rest, and only gravity does work.</p>",
-     "sense": "<p>No mass, no slope: all three riders reach the <b>same speed</b>.</p>"
+     "sense": "<p>No mass, no slope: all three riders reach the <b>same speed</b>.</p>",
+     "work": true
     },
     {
      "kind": "setups",

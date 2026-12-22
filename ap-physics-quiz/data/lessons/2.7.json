@@ -5963,7 +5963,8 @@
       }
      ],
      "when": "<p>Just about to slip, with only gravity and the ramp acting.</p>",
-     "sense": "<p><i>mg</i> canceled, so a heavier block slips at the same angle.</p>"
+     "sense": "<p><i>mg</i> canceled, so a heavier block slips at the same angle.</p>",
+     "work": true
     },
     {
      "kind": "demo",

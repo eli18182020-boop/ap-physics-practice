@@ -861,7 +861,8 @@
       }
      ],
      "when": "<p>Only when the launch is exactly horizontal.</p>",
-     "sense": "<p>There’s no <i>v</i><sub>0</sub> in the time: a faster marble lands farther out, not later.</p>"
+     "sense": "<p>There’s no <i>v</i><sub>0</sub> in the time: a faster marble lands farther out, not later.</p>",
+     "work": true
     },
     {
      "kind": "example",
@@ -1758,7 +1759,8 @@
       }
      ],
      "when": "<p><i>t</i><sub>air</sub> and <i>R</i> need a landing at launch height. <i>t</i><sub>top</sub> and <i>H</i> work for any upward launch.</p>",
-     "sense": "<p>Going up takes as long as coming down. It lands at its launch speed, 25 m/s.</p>"
+     "sense": "<p>Going up takes as long as coming down. It lands at its launch speed, 25 m/s.</p>",
+     "work": true
     },
     {
      "kind": "demo",

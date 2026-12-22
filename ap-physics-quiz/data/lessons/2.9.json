@@ -2231,7 +2231,8 @@
       }
      ],
      "when": "<p>Only at the <b>top</b>: a cart inside a loop, a ball on a string, water in a swinging bucket.</p>",
-     "sense": "<p>A bigger loop needs more speed. The mass doesn’t matter.</p>"
+     "sense": "<p>A bigger loop needs more speed. The mass doesn’t matter.</p>",
+     "work": true
     },
     {
      "kind": "demo",

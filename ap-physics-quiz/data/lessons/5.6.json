@@ -1,0 +1,2284 @@
+{
+ "topic": "5.6",
+ "unit": 5,
+ "title": "Newton’s Second Law in Rotational Form",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>Push a playground merry-go-round, and it turns faster and faster. Now load kids around its edge and push just as hard. It barely gets going. Have them move to the middle, and it’s easy again.</p><p>Same kids, same push. So what changed? You already know the rule. It’s Newton’s second law, with a turning partner for each part.</p>",
+ "goals": [
+  "Tell how a net torque changes the way something turns.",
+  "Use <i>α</i> = Σ<i>τ</i>/<i>I</i> to find an unknown.",
+  "Use Σ<i>F</i> = <i>ma</i> and Σ<i>τ</i> = <i>Iα</i> on the same object.",
+  "Solve for a block on a string that turns a wheel or a pulley."
+ ],
+ "before": [
+  "2.5",
+  "5.1",
+  "5.2",
+  "5.3",
+  "5.4",
+  "5.5"
+ ],
+ "sections": [
+  {
+   "title": "A net torque changes <i>ω</i>",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three light bars seen from above, each on a pin at its middle and each with two equal balls. The push is always at the right end, at a right angle to the bar. A: push F, balls halfway out, angular acceleration alpha. B: push 2F, balls halfway out, angular acceleration 2 alpha. C: push F, balls at the ends, twice as far out, angular acceleration one quarter of alpha.",
+       "items": [
+        {
+         "k": "text",
+         "x": 4,
+         "y": 52,
+         "text": "<b>A</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           20,
+           49.0
+          ],
+          [
+           200,
+           49.0
+          ],
+          [
+           200,
+           55.0
+          ],
+          [
+           20,
+           55.0
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 68,
+         "y": 52,
+         "r": 8
+        },
+        {
+         "k": "ball",
+         "x": 152,
+         "y": 52,
+         "r": 8
+        },
+        {
+         "k": "pivot",
+         "x": 110,
+         "y": 52,
+         "style": "pin"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          198,
+          49
+         ],
+         "to": [
+          198,
+          11
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 207,
+         "y": 30.0,
+         "text": "<i>F</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "turn",
+         "x": 110,
+         "y": 52,
+         "r": 25,
+         "from": 30,
+         "to": 150,
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 43,
+         "text": "<i>α</i>",
+         "anchor": "start",
+         "size": 14
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 61,
+         "text": "one push",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 158,
+         "text": "<b>B</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           20,
+           155.0
+          ],
+          [
+           200,
+           155.0
+          ],
+          [
+           200,
+           161.0
+          ],
+          [
+           20,
+           161.0
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 68,
+         "y": 158,
+         "r": 8
+        },
+        {
+         "k": "ball",
+         "x": 152,
+         "y": 158,
+         "r": 8
+        },
+        {
+         "k": "pivot",
+         "x": 110,
+         "y": 158,
+         "style": "pin"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          198,
+          155
+         ],
+         "to": [
+          198,
+          79
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 207,
+         "y": 117.0,
+         "text": "2<i>F</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "turn",
+         "x": 110,
+         "y": 158,
+         "r": 25,
+         "from": -30,
+         "to": 210,
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 149,
+         "text": "2<i>α</i>",
+         "anchor": "start",
+         "size": 14
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 167,
+         "text": "twice the push",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 232,
+         "text": "<b>C</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           20,
+           229.0
+          ],
+          [
+           200,
+           229.0
+          ],
+          [
+           200,
+           235.0
+          ],
+          [
+           20,
+           235.0
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 26,
+         "y": 232,
+         "r": 8
+        },
+        {
+         "k": "ball",
+         "x": 194,
+         "y": 232,
+         "r": 8
+        },
+        {
+         "k": "pivot",
+         "x": 110,
+         "y": 232,
+         "style": "pin"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          198,
+          229
+         ],
+         "to": [
+          198,
+          191
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 207,
+         "y": 210.0,
+         "text": "<i>F</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "turn",
+         "x": 110,
+         "y": 232,
+         "r": 25,
+         "from": 75,
+         "to": 105,
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 223,
+         "text": "¼<i>α</i>",
+         "anchor": "start",
+         "size": 14
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 241,
+         "text": "balls farther out",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "A light bar with two equal balls, seen from above. The pin at its middle is the axis. A longer orange arrow means a bigger angular acceleration."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Angular velocity</b>, <i>ω</i> (“omega”), is how fast something turns. If the torques on a rigid object (one that keeps its shape) cancel, <i>ω</i> stays the same. A <b>net torque</b> changes it. How fast <i>ω</i> changes is the <b>angular acceleration</b>, <i>α</i> (“alpha”).</p><ul><li><b>A and B:</b> twice the push, twice the torque, twice the <i>α</i>.</li><li><b>A and C:</b> same push, but the balls are twice as far out, like kids at the edge. That’s 4 times the rotational inertia, <i>I</i> (topic 5.4), so a quarter of the <i>α</i>.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Partners. Moving: net force changes the motion, mass resists, the result is acceleration, and a equals net force over mass. Turning: net torque changes the turning, rotational inertia resists, the result is angular acceleration, and alpha equals net torque over rotational inertia.",
+       "headers": [
+        "Part",
+        "Moving",
+        "Turning"
+       ],
+       "rows": [
+        [
+         "cause",
+         "net force, Σ<i>F</i>",
+         "net torque, Σ<i>τ</i>"
+        ],
+        [
+         "what resists it",
+         "mass, <i>m</i>",
+         "rotational inertia, <i>I</i>"
+        ],
+        [
+         "result",
+         "acceleration, <i>a</i>",
+         "angular acceleration, <i>α</i>"
+        ],
+        [
+         "law",
+         "<i>a</i> = Σ<i>F</i>/<i>m</i>",
+         "<i>α</i> = Σ<i>τ</i>/<i>I</i>"
+        ]
+       ],
+       "caption": "Newton’s second law and its turning partner. <i>τ</i> (“tau”) is torque. Σ (“sigma”) means “add them all up.”"
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "Which way?",
+     "html": "<p><i>α</i> has the same direction as the net torque, clockwise or counterclockwise. If the object already turns that way, it speeds up. If it turns the other way, it slows down.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A wheel turns counterclockwise. Then a clockwise net torque starts to act on it. What does the wheel do first?</p>",
+     "choices": [
+      "Turns clockwise right away",
+      "Slows down, still turning counterclockwise",
+      "Speeds up, still turning counterclockwise",
+      "Keeps turning at a steady rate"
+     ],
+     "answer": 1,
+     "explain": "<p><b><i>α</i> follows the net torque: clockwise. That’s opposite to <i>ω</i>, so the wheel slows down.</b></p><ul><li>“Right away”: it has to stop first.</li><li>“Speeds up”: that takes a counterclockwise net torque.</li><li>“Steady”: that takes zero net torque.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Why it works: start with one ball",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A small ball on the end of a light rod of length r, seen from above. The other end of the rod is pinned: that is the axis. A push F on the ball is at a right angle to the rod, along the dashed circle the ball moves on. The tangential acceleration a T points the same way.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 40,
+         "y": 128,
+         "r": 160,
+         "from": -6,
+         "to": 34
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           40,
+           125.5
+          ],
+          [
+           200,
+           125.5
+          ],
+          [
+           200,
+           130.5
+          ],
+          [
+           40,
+           130.5
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 200,
+         "y": 128,
+         "r": 10,
+         "label": ""
+        },
+        {
+         "k": "pivot",
+         "x": 40,
+         "y": 128,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 219,
+         "y": 132,
+         "text": "<i>m</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "arrow",
+         "from": [
+          200,
+          118
+         ],
+         "to": [
+          200,
+          62
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 208,
+         "y": 76,
+         "text": "<i>F</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "arrow",
+         "from": [
+          236,
+          118
+         ],
+         "to": [
+          236,
+          76
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 244,
+         "y": 92,
+         "text": "<i>a</i><sub>T</sub>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          152
+         ],
+         "to": [
+          200,
+          152
+         ],
+         "label": "<i>r</i>"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           134
+          ],
+          [
+           40,
+           158
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           200,
+           140
+          ],
+          [
+           200,
+           158
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 30,
+         "y": 128,
+         "text": "axis",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "One small ball on a light rod, seen from above. It can only move along the dashed circle."
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>α</i> = Σ<i>τ</i>/<i>I</i> comes from",
+     "start": "<p>Push the ball along its circle. Newton’s second law says <i>F</i> = <i>ma</i><sub>T</sub>. (<i>a</i><sub>T</sub>, the tangential acceleration, is how fast the ball’s speed grows.)</p>",
+     "steps": [
+      {
+       "text": "<p>The ball turns about the axis, so <i>a</i><sub>T</sub> = <i>rα</i> (topic 5.2). Swap that in.</p>",
+       "eq": "<i>F</i> = <i>mrα</i>"
+      },
+      {
+       "text": "<p>The torque here is <i>rF</i>. So multiply both sides by <i>r</i>.</p>",
+       "eq": "<i>rF</i> = <i>mr</i><sup>2</sup><i>α</i>"
+      },
+      {
+       "text": "<p>On the left is the ball’s torque. On the right, <i>mr</i><sup>2</sup> is its rotational inertia (topic 5.4).</p>",
+       "eq": "<i>τ</i> = <i>Iα</i>"
+      },
+      {
+       "text": "<p>A real object is many small pieces that share one <i>α</i>. Add up their torques. The torques they put on each other cancel in pairs, so only outside torques count.</p>",
+       "eq": "Σ<i>τ</i> = (Σ<i>mr</i><sup>2</sup>)<i>α</i> = <i>Iα</i>"
+      },
+      {
+       "text": "<p>Divide both sides by <i>I</i>.</p>",
+       "eq": "<i>α</i> = Σ<i>τ</i>/<i>I</i>"
+      }
+     ],
+     "result": "<i>α</i><sub>sys</sub> = Σ<i>τ</i>/<i>I</i><sub>sys</sub>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>α</i><sub>sys</sub>",
+       "means": "angular acceleration of the system (your object)",
+       "unit": "rad/s<sup>2</sup>"
+      },
+      {
+       "sym": "Σ<i>τ</i>",
+       "means": "net torque about the axis",
+       "unit": "N·m"
+      },
+      {
+       "sym": "<i>I</i><sub>sys</sub>",
+       "means": "rotational inertia about the same axis",
+       "unit": "kg·m<sup>2</sup>"
+      }
+     ],
+     "when": "<p>A rigid object. Take every torque <b>and</b> <i>I</i> about the same axis: a fixed one, or one through the center of mass.</p>",
+     "sense": "<p>If Σ<i>τ</i> = 0, then <i>α</i> = 0, so <i>ω</i> stays the same. That’s the rotational first law (topic 5.5).</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Push harder, or move the balls out",
+     "intro": "<p>The same light bar, with two 2 kg balls, starts at rest. You push 0.50 m from the axis, at a right angle.</p>",
+     "params": [
+      {
+       "id": "F",
+       "label": "Your push",
+       "sym": "<i>F</i>",
+       "min": 2,
+       "max": 8,
+       "step": 2,
+       "value": 2,
+       "unit": "N"
+      },
+      {
+       "id": "d",
+       "label": "Balls’ distance out",
+       "sym": "<i>d</i>",
+       "min": 0.25,
+       "max": 0.5,
+       "step": 0.05,
+       "value": 0.5,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "q",
+       "label": "Net torque",
+       "sym": "Σ<i>τ</i>",
+       "expr": "0.5*F",
+       "unit": "N·m",
+       "digits": 0
+      },
+      {
+       "id": "J",
+       "label": "Rotational inertia",
+       "sym": "<i>I</i>",
+       "expr": "4*d^2",
+       "unit": "kg·m²",
+       "digits": 2
+      },
+      {
+       "id": "A",
+       "label": "Angular acceleration",
+       "sym": "<i>α</i>",
+       "expr": "q/J",
+       "unit": "rad/s²",
+       "digits": 1
+      },
+      {
+       "id": "g",
+       "label": "Turn in 0.5 s",
+       "expr": "A*0.125*180/pi",
+       "unit": "°",
+       "digits": 0,
+       "hide": true
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Angular acceleration against net torque with the balls {d|2} m out: a straight line through zero. At {q|0} N·m the angular acceleration is {A|1} rad/s².",
+       "xLabel": "Net torque (N·m)",
+       "yLabel": "<i>α</i> (rad/s²)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 16,
+        "ticks": [
+         0,
+         4,
+         8,
+         12,
+         16
+        ]
+       },
+       "curves": [
+        {
+         "name": "alpha",
+         "y": "x/J"
+        }
+       ],
+       "points": [
+        {
+         "x": "q",
+         "y": "A",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The bar from above, with its balls {d|2} m from the axis and a push of {F|0} N at its right end. A dashed line shows that after 0.5 s the pushed half has turned {g|0} degrees counterclockwise.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           14,
+           28
+          ],
+          [
+           14,
+           28
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           256,
+           146
+          ],
+          [
+           256,
+           146
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "dash": true,
+         "muted": true,
+         "pts": [
+          [
+           130,
+           130
+          ],
+          [
+           "=130+100*cosd(g)",
+           "=130-100*sind(g)"
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           30,
+           127.0
+          ],
+          [
+           230,
+           127.0
+          ],
+          [
+           230,
+           133.0
+          ],
+          [
+           30,
+           133.0
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": "=130-200*d",
+         "y": 130,
+         "r": 9
+        },
+        {
+         "k": "ball",
+         "x": "=130+200*d",
+         "y": 130,
+         "r": 9
+        },
+        {
+         "k": "pivot",
+         "x": 130,
+         "y": 130,
+         "style": "pin"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          230,
+          127
+         ],
+         "to": [
+          230,
+          "=127-9*F"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": "=127-4.5*F",
+         "text": "<i>F</i>",
+         "anchor": "start",
+         "size": 13
+        }
+       ],
+       "caption": "Dashed: the pushed half, 0.5 s later. Your push stays at a right angle to it."
+      }
+     ],
+     "play": {
+      "param": "F",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. 4 times the torque gives 4 times the <i>α</i>: they’re directly proportional.</p>",
+      "<p>Press Reset, then slide the balls in to 0.25 m. A quarter of the <i>I</i> gives 4 times the <i>α</i>: inversely proportional. The line gets steeper, because its slope is 1/<i>I</i>.</p>"
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Units and sizes",
+     "html": "<ul><li>Torque in N·m ÷ <i>I</i> in kg·m<sup>2</sup> gives <i>α</i> in rad/s<sup>2</sup>.</li><li>A bike wheel’s <i>I</i> is about 0.1 kg·m<sup>2</sup>. The exam gives you <i>I</i> for shapes like disks.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A hoop and a solid disk have the same mass and radius. Each turns freely on an axle through its center. You pull along each rim with the same force. Which speeds up faster?</p>",
+     "choices": [
+      "The hoop: its mass is out at the rim",
+      "Neither: same mass",
+      "Neither: same torque",
+      "The disk: more of its mass is near the axis"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Same torque, but the disk’s mass is closer to the axis. So its <i>I</i> is smaller and its <i>α</i> is bigger.</b></p><ul><li>“The hoop”: mass far out resists more.</li><li>“Same mass”: where it sits matters too.</li><li>“Same torque”: true, but <i>I</i> is different.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Add the torques, then divide by <i>I</i>",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel on an axle. A rope wound around it pulls straight left at the top of the rim with 20 N, at a right angle to the radius. The radius is 0.30 m. A curved arrow around the axle shows a friction torque of 2.0 N·m, clockwise.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 170,
+         "y": 84,
+         "r": 64,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           20
+          ],
+          [
+           24,
+           20
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          170,
+          20
+         ],
+         "to": [
+          86,
+          20
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 128,
+         "y": 7,
+         "text": "20 N",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "pivot",
+         "x": 170,
+         "y": 84,
+         "style": "pin"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           84
+          ],
+          [
+           170,
+           20
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 163,
+         "y": 46,
+         "text": "0.30 m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "turn",
+         "x": 170,
+         "y": 84,
+         "r": 20,
+         "from": 40,
+         "to": -130,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 171,
+         "y": 119,
+         "text": "friction",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 171,
+         "y": 133,
+         "text": "2.0 N·m",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "This wheel has <i>I</i> = 0.50 kg·m<sup>2</sup>. The rope pulls at a right angle to the radius. Friction at the axle makes a torque against the turning."
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "The same moves every time",
+     "html": "<ol><li>Pick the axis and the + direction.</li><li>Add up the torques, with signs.</li><li>Divide by <i>I</i> to get <i>α</i>.</li><li>If <i>α</i> is constant, use the topic 5.1 equations to find <i>ω</i>, the angle or the time.</li></ol>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up Σ<i>τ</i> = <i>I</i><i>α</i>",
+     "intro": "<p>Counterclockwise is + each time.</p>",
+     "items": [
+      {
+       "title": "Spin it up",
+       "situation": "<p>The rope turns the wheel in the picture counterclockwise. What is <i>α</i>?</p>",
+       "setup": [
+        "Σ<i>τ</i> = +(0.30 m)(20 N) − 2.0 N·m = +4.0 N·m",
+        "<i>α</i> = (4.0 N·m)/(0.50 kg·m<sup>2</sup>) = 8.0 rad/s<sup>2</sup>, counterclockwise"
+       ]
+      },
+      {
+       "title": "Let it coast",
+       "situation": "<p>The wheel is turning counterclockwise at 24 rad/s when the rope comes off. Friction is still 2.0 N·m. How long until it stops?</p>",
+       "setup": [
+        "<i>α</i> = (−2.0 N·m)/(0.50 kg·m<sup>2</sup>) = −4.0 rad/s<sup>2</sup>",
+        "<i>ω</i> = <i>ω</i><sub>0</sub> + <i>αt</i>",
+        "0 = 24 rad/s + (−4.0 rad/s<sup>2</sup>)<i>t</i>",
+        "<i>t</i> = 6.0 s"
+       ]
+      },
+      {
+       "title": "Find <i>I</i> by testing",
+       "situation": "<p>A steady net torque of 3 N·m takes a fan from rest to 10 rad/s in 2 s. What is its rotational inertia?</p>",
+       "setup": [
+        "<i>α</i> = (10 rad/s)/(2 s) = 5 rad/s<sup>2</sup>",
+        "<i>I</i> = Σ<i>τ</i>/<i>α</i> = (3 N·m)/(5 rad/s<sup>2</sup>) = 0.6 kg·m<sup>2</sup>"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Moving <i>and</i> turning: use both laws",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A stick on smooth ice, seen from above, twice. The dashed outline shows where it starts; the solid stick shows it a moment after a quick push. A: a 6.0 N push at its middle slides it a little to the right without turning it. B: the same push at its top end, 0.50 m from the middle, slides its middle just as far, and the stick also turns 60 degrees clockwise.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           61.5,
+           25.0
+          ],
+          [
+           70.5,
+           25.0
+          ],
+          [
+           70.5,
+           135.0
+          ],
+          [
+           61.5,
+           135.0
+          ],
+          [
+           61.5,
+           25.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           80.7,
+           25
+          ],
+          [
+           89.7,
+           25
+          ],
+          [
+           89.7,
+           135
+          ],
+          [
+           80.7,
+           135
+          ]
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           66,
+           80
+          ]
+         ],
+         "r": 2.6
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           85.2,
+           80
+          ]
+         ],
+         "r": 2.6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          16,
+          80
+         ],
+         "to": [
+          61,
+          80
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 36,
+         "y": 68,
+         "text": "6.0 N",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 66,
+         "y": -6,
+         "text": "<b>A</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           229.5,
+           25.0
+          ],
+          [
+           238.5,
+           25.0
+          ],
+          [
+           238.5,
+           135.0
+          ],
+          [
+           229.5,
+           135.0
+          ],
+          [
+           229.5,
+           25.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           298.6,
+           48.6
+          ],
+          [
+           303.1,
+           56.4
+          ],
+          [
+           207.8,
+           111.4
+          ],
+          [
+           203.3,
+           103.6
+          ]
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           234,
+           80
+          ]
+         ],
+         "r": 2.6
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           253.2,
+           80
+          ]
+         ],
+         "r": 2.6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          184,
+          29
+         ],
+         "to": [
+          229,
+          29
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 204,
+         "y": 17,
+         "text": "6.0 N",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 234,
+         "y": -6,
+         "text": "<b>B</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          216,
+          80
+         ],
+         "to": [
+          216,
+          29
+         ]
+        },
+        {
+         "k": "text",
+         "x": 210,
+         "y": 56,
+         "text": "0.50 m",
+         "anchor": "end",
+         "size": 12
+        }
+       ],
+       "caption": "A stick on smooth ice, seen from above, after a quick push at its middle (A) or its end (B). Dashed: the start. The dot, its center of mass, moves just as far both times."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Nothing holds this stick, so it can move <b>and</b> turn. Each has its own law. Work them out separately.</p><ul><li><b>Moving:</b> Σ<i>F</i> = <i>ma</i>, for the center of mass. It doesn’t matter where the forces act.</li><li><b>Turning:</b> Σ<i>τ</i> = <i>Iα</i>. Here it does matter where they act.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "Push a stick on ice",
+     "problem": "<p>The stick in the picture starts at rest. Its mass is 3.0 kg, and <i>I</i> = 0.25 kg·m<sup>2</sup> about its center of mass. Find the starting <i>a</i> and <i>α</i> in A and in B.</p>",
+     "steps": [
+      "<p><b>Moving, A and B:</b> the push is the only sideways force. <i>a</i> = Σ<i>F</i>/<i>m</i> = (6.0 N)/(3.0 kg) = 2.0 m/s<sup>2</sup>.</p>",
+      "<p><b>Axis:</b> nothing holds the stick, so use the axis through its center of mass.</p>",
+      "<p><b>Turning, A:</b> the push points straight at the axis. No lever arm, no torque, so <i>α</i> = 0.</p>",
+      "<p><b>Turning, B:</b> Σ<i>τ</i> = (0.50 m)(6.0 N) = 3.0 N·m, clockwise.<br><i>α</i> = Σ<i>τ</i>/<i>I</i> = (3.0 N·m)/(0.25 kg·m<sup>2</sup>) = 12 rad/s<sup>2</sup>.</p>"
+     ],
+     "answer": "<p>A: 2.0 m/s<sup>2</sup> to the right. No turning.<br>B: also 2.0 m/s<sup>2</sup> to the right, <b>and</b> 12 rad/s<sup>2</sup> clockwise.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “turning uses up some of the push”",
+     "html": "<p>A force doesn’t get used up. The whole push goes into Σ<i>F</i> = <i>ma</i>, and the whole push makes the torque.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: two pushes on a stick",
+     "q": "<p>A stick lies at rest on smooth ice, seen from above. Two equal forces push on it. What does it start to do?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A stick on smooth ice, seen from above. A 5 N push to the right acts at its top end. A 5 N push to the left acts at its bottom end.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           115.5,
+           10.0
+          ],
+          [
+           124.5,
+           10.0
+          ],
+          [
+           124.5,
+           110.0
+          ],
+          [
+           115.5,
+           110.0
+          ]
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           120,
+           60
+          ]
+         ],
+         "r": 2.6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          68,
+          14
+         ],
+         "to": [
+          115,
+          14
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 14,
+         "text": "5 N",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          172,
+          106
+         ],
+         "to": [
+          125,
+          106
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 180,
+         "y": 106,
+         "text": "5 N",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "Nothing: the pushes cancel",
+      "Its center moves, and it turns",
+      "Its center stays put, and it turns",
+      "Its center moves, but it doesn’t turn"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Σ<i>F</i> = 0, so the center of mass stays at rest. But both pushes turn the stick clockwise, so Σ<i>τ</i> isn’t zero.</b></p><ul><li>“Nothing”: the <em>forces</em> cancel, but the <em>torques</em> add.</li><li>“Its center moves”: that takes a net force.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Both laws on one object: let go of a hinged shelf",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A level uniform shelf of length L and mass M, hinged at its left end to a wall. Its weight M g acts at the middle, half of L from the hinge. The hinge pushes up on the left end.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 20,
+         "y2": 150,
+         "side": "left"
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           24,
+           76
+          ],
+          [
+           244,
+           76
+          ],
+          [
+           244,
+           86
+          ],
+          [
+           24,
+           86
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 24,
+         "y": 81,
+         "style": "pin"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          24,
+          81
+         ],
+         "to": [
+          24,
+          63.5
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 34,
+         "y": 62,
+         "text": "<i>F</i><sub>H</sub> (hinge)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          134,
+          81
+         ],
+         "to": [
+          134,
+          151
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 142,
+         "y": 140,
+         "text": "<i>M</i><i>g</i> (Earth)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          24,
+          176
+         ],
+         "to": [
+          134,
+          176
+         ],
+         "label": "<i>L</i>/2"
+        },
+        {
+         "k": "measure",
+         "from": [
+          24,
+          206
+         ],
+         "to": [
+          244,
+          206
+         ],
+         "label": "<i>L</i>"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           24,
+           90
+          ],
+          [
+           24,
+           212
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           244,
+           90
+          ],
+          [
+           244,
+           212
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           134,
+           154
+          ],
+          [
+           134,
+           182
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        }
+       ],
+       "caption": "Right after you let go. Each arrow starts where its force acts."
+      }
+     ],
+     "problem": "<p>A uniform shelf has mass <i>M</i> and length <i>L</i>. It is hinged at its left end and held level. You let go. About the hinge, <i>I</i> = ⅓<i>M</i><i>L</i><sup>2</sup>. Right then, derive (a) <i>α</i>, (b) the acceleration of its center of mass, and (c) the hinge’s push, <i>F</i><sub>H</sub>.</p>",
+     "steps": [
+      "<p><b>Turning, about the hinge.</b> Clockwise is +. Only the weight makes a torque: (<i>L</i>/2)(<i>M</i><i>g</i>) = (⅓<i>M</i><i>L</i><sup>2</sup>)<i>α</i>.</p>",
+      "<p><b>(a)</b> Divide both sides by ⅓<i>M</i><i>L</i><sup>2</sup>: <i>α</i> = 3<i>g</i>/(2<i>L</i>).</p>",
+      "<p><b>(b)</b> The center is a distance <i>L</i>/2 from the axis. <i>a</i> = <i>r</i><i>α</i> = (<i>L</i>/2)(3<i>g</i>/(2<i>L</i>)) = ¾<i>g</i>, down.</p>",
+      "<p><b>(c) Moving.</b> Down is +: <i>M</i><i>g</i> − <i>F</i><sub>H</sub> = <i>M</i>(¾<i>g</i>). So <i>F</i><sub>H</sub> = ¼<i>M</i><i>g</i>, up.</p>"
+     ],
+     "answer": "<p>(a) 3<i>g</i>/(2<i>L</i>), clockwise. (b) ¾<i>g</i>, down. (c) ¼<i>M</i><i>g</i>, up.</p><p>This is only for that first moment. As the shelf swings down, gravity’s lever arm shrinks, so <i>α</i> isn’t constant.</p>"
+    }
+   ]
+  },
+  {
+   "title": "A falling block spins a wheel",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel on a fixed axle, with radius r and rotational inertia I. A string wound around it hangs straight down from its right side and holds a block of mass m. The block accelerates down with a, and the wheel turns clockwise with angular acceleration alpha.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 40,
+         "x2": 156,
+         "y": 2
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           98,
+           2
+          ],
+          [
+           98,
+           66
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 98,
+         "y": 66,
+         "r": 50,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 98,
+         "y": 66,
+         "style": "pin"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           98,
+           66
+          ],
+          [
+           148,
+           66
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 122,
+         "y": 57,
+         "text": "<i>r</i>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 112,
+         "y": 94,
+         "text": "<i>I</i>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           148,
+           66
+          ],
+          [
+           148,
+           140
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 148,
+         "y": 156,
+         "w": 40,
+         "h": 32,
+         "label": "<i>m</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          186,
+          138
+         ],
+         "to": [
+          186,
+          174
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 195,
+         "y": 156,
+         "text": "<i>a</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "turn",
+         "x": 98,
+         "y": 66,
+         "r": 34,
+         "from": 250,
+         "to": 135,
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 80,
+         "y": 74,
+         "text": "<i>α</i>",
+         "anchor": "middle",
+         "size": 14
+        }
+       ],
+       "caption": "A string is wound around a wheel. Let go, and the block falls and spins the wheel."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The block moves in a line, so use Σ<i>F</i> = <i>ma</i>. The wheel turns, so use Σ<i>τ</i> = <i>Iα</i>.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "How fast does the block speed up?",
+     "start": "<p>Let + follow the string: down for the block, clockwise for the wheel. The string is light, so its pull, <i>T</i>, is the same at both ends.</p>",
+     "steps": [
+      {
+       "text": "<p><b>Block:</b> its weight helps, and the string pulls against it.</p>",
+       "eq": "<i>mg</i> − <i>T</i> = <i>ma</i>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "long": 70,
+         "alt": "Free-body diagram of the block: the string’s pull T up is shorter than the weight m g down. The acceleration points down.",
+         "caption": "The block.",
+         "accel": {
+          "dir": 270
+         },
+         "forces": [
+          {
+           "label": "<i>T</i>",
+           "dir": 90,
+           "size": 8
+          },
+          {
+           "label": "<i>m</i><i>g</i>",
+           "dir": 270,
+           "size": 10
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p><b>Wheel, about its axle:</b> with no friction, only the string makes a torque. It’s at a right angle to the radius, so its lever arm is <i>r</i>.</p>",
+       "eq": "<i>rT</i> = <i>Iα</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Force diagram of the wheel. The string’s pull T points down at the right side of the rim, a distance r from the axis. The wheel’s weight points down and the axle’s push points up, both at the axis.",
+         "items": [
+          {
+           "k": "circle",
+           "x": 90,
+           "y": 90,
+           "r": 46,
+           "dash": false,
+           "muted": false
+          },
+          {
+           "k": "pivot",
+           "x": 90,
+           "y": 90,
+           "style": "pin"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             94,
+             90
+            ],
+            [
+             136,
+             90
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 116,
+           "y": 81,
+           "text": "<i>r</i>",
+           "anchor": "middle",
+           "size": 13
+          },
+          {
+           "k": "arrow",
+           "from": [
+            136,
+            90
+           ],
+           "to": [
+            136,
+            124
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 144,
+           "y": 112,
+           "text": "<i>T</i> (string)",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            90,
+            94
+           ],
+           "to": [
+            90,
+            150
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 82,
+           "y": 146,
+           "text": "weight",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            90,
+            86
+           ],
+           "to": [
+            90,
+            -4
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 98,
+           "y": 4,
+           "text": "axle",
+           "anchor": "start",
+           "size": 12
+          }
+         ],
+         "caption": "The wheel. Its weight and the axle’s push act right at the axis, so they make no torque."
+        }
+       ]
+      },
+      {
+       "text": "<p><b>Link:</b> the string doesn’t slip, so <i>a</i> = <i>rα</i> (topic 5.2). Swap <i>α</i> for <i>a</i>/<i>r</i>, then divide both sides by <i>r</i>.</p>",
+       "eq": "<i>rT</i> = <i>I</i>(<i>a</i>/<i>r</i>)  →  <i>T</i> = <i>Ia</i>/<i>r</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Put that <i>T</i> into the block’s equation. Then add <i>Ia</i>/<i>r</i><sup>2</sup> to both sides.</p>",
+       "eq": "<i>mg</i> − <i>Ia</i>/<i>r</i><sup>2</sup> = <i>ma</i>  →  <i>mg</i> = <i>ma</i> + <i>Ia</i>/<i>r</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Pull out the <i>a</i>, then divide by what’s left.</p>",
+       "eq": "<i>mg</i> = (<i>m</i> + <i>I</i>/<i>r</i><sup>2</sup>)<i>a</i>  →  <i>a</i> = <i>mg</i>/(<i>m</i> + <i>I</i>/<i>r</i><sup>2</sup>)"
+      }
+     ],
+     "result": "<i>a</i> = <i>mg</i>/(<i>m</i> + <i>I</i>/<i>r</i><sup>2</sup>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>a</i>",
+       "means": "the block’s acceleration, down",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of the block",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>I</i>",
+       "means": "the wheel’s rotational inertia about its axle",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance from the axis to the string",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>A light string that doesn’t slip, and an axle with no friction. No need to memorize it: build it from the two laws.</p>",
+     "sense": "<p>The wheel acts like extra mass, <i>I</i>/<i>r</i><sup>2</sup>. If that’s 4 kg and <i>m</i> is 1 kg, then <i>a</i> = (10 N)/(5 kg) = 2 m/s<sup>2</sup>.</p>",
+     "work": true
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: <i>T</i> = <i>mg</i>",
+     "html": "<p>If the string pulled as hard as the weight, the block couldn’t speed up. While it speeds up downward, <b><i>T</i> is less than <i>mg</i></b>.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A wheel turns freely. First you pull its string down with a steady 10 N. Then you hang a 10 N block from the string instead. Which gives the wheel the bigger <i>α</i>?</p>",
+     "choices": [
+      "Your 10 N pull",
+      "The block, because gravity helps",
+      "They’re the same: 10 N each time",
+      "The block, because it adds mass"
+     ],
+     "answer": 0,
+     "explain": "<p><b>You pull the string with a full 10 N. The falling block pulls it with less, so its torque is smaller.</b></p><ul><li>“Gravity helps”: gravity pulls the block, not the wheel.</li><li>“The same” is the <i>T</i> = <i>mg</i> mistake.</li><li>“Adds mass”: more mass is harder to speed up.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "title": "Swap in a wheel that’s harder to turn",
+     "more": true,
+     "intro": "<p>A 1 kg block (weight 10 N) hangs from a string on a wheel of radius 0.10 m. There’s no friction.</p>",
+     "params": [
+      {
+       "id": "J",
+       "label": "Wheel’s rotational inertia",
+       "sym": "<i>I</i>",
+       "min": 0,
+       "max": 0.09,
+       "step": 0.01,
+       "value": 0.01,
+       "unit": "kg·m²"
+      }
+     ],
+     "values": [
+      {
+       "id": "a",
+       "label": "Block’s acceleration",
+       "sym": "<i>a</i>",
+       "expr": "10/(1 + J/0.01)",
+       "unit": "m/s²",
+       "digits": 2
+      },
+      {
+       "id": "S",
+       "label": "String’s pull",
+       "sym": "<i>T</i>",
+       "expr": "10 - a",
+       "unit": "N",
+       "digits": 2
+      }
+     ],
+     "plots": [
+      {
+       "alt": "The string’s pull against the wheel’s rotational inertia: it rises from 0 and levels off below a dashed line at 10 N, the block’s weight. At {J|2} kg·m² the pull is {S|2} N.",
+       "xLabel": "Rotational inertia (kg·m²)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": 0,
+        "max": 0.09,
+        "ticks": [
+         0,
+         0.03,
+         0.06,
+         0.09
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 12,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10,
+         12
+        ]
+       },
+       "curves": [
+        {
+         "name": "string’s pull",
+         "y": "10*x/(x + 0.01)"
+        },
+        {
+         "name": "block’s weight",
+         "y": "10",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "J",
+         "y": "S",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "J",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. With a wheel that’s harder to turn, the block speeds up more slowly, and the string pulls harder. But the pull never reaches 10 N.</p>",
+      "<p>Now slide <i>I</i> down to 0. This wheel takes no torque to turn, so the string doesn’t have to pull. The block falls freely, at 10 m/s<sup>2</sup>.</p>"
+     ]
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: find a wheel’s rotational inertia",
+     "html": "<p>Wind a string around a wheel of radius <i>r</i>. Hang a weight on it and let go.</p><ul><li><b>Change:</b> the hanging mass, <i>m</i>. <b>Measure:</b> its acceleration, <i>a</i>, with a motion sensor.</li><li><b>Work out</b> <i>α</i> = <i>a</i>/<i>r</i>, the string’s pull <i>T</i> = <i>m</i>(<i>g</i> − <i>a</i>), and its torque, <i>r</i><i>T</i>.</li><li><b>Graph</b> torque (vertical) against <i>α</i>. Since Σ<i>τ</i> = <i>I</i><i>α</i>, the slope is <i>I</i>. Below, it’s (1.2 N·m)/(30 rad/s<sup>2</sup>) = 0.040 kg·m<sup>2</sup>.</li><li><b>Friction?</b> Then the line starts above zero. That starting torque is what it takes just to beat friction.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Torque from the string against angular acceleration for a wheel. Four points lie close to a straight line from zero that passes through 1.2 N·m at 30 rad/s².",
+       "caption": "Points: four runs. Dashed: the best-fit line, with slope 0.040 kg·m<sup>2</sup>.",
+       "xLabel": "Angular acceleration (rad/s²)",
+       "yLabel": "Torque from the string (N·m)",
+       "x": {
+        "min": 0,
+        "max": 40,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1.6,
+        "ticks": [
+         0,
+         0.4,
+         0.8,
+         1.2,
+         1.6
+        ]
+       },
+       "series": [
+        {
+         "name": "measured",
+         "pts": [
+          [
+           11,
+           0.45
+          ],
+          [
+           20,
+           0.79
+          ],
+          [
+           27,
+           1.1
+          ],
+          [
+           33,
+           1.32
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best fit",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           38,
+           1.52
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ],
+     "more": true,
+     "title": "Data from the wheel lab"
+    }
+   ]
+  },
+  {
+   "title": "When the pulley has mass",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pulley with mass hangs from the ceiling, with radius 0.1 m. A string over it holds a 2 kg block on the left and a 3 kg block on the right. The string’s pull on the pulley’s right side, T 2, is longer than its pull on the left side, T 1. The pulley’s angular acceleration is clockwise.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 90,
+         "x2": 206,
+         "y": 2
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           148,
+           2
+          ],
+          [
+           148,
+           66
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 148,
+         "y": 66,
+         "r": 50,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 148,
+         "y": 66,
+         "style": "pin"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           98,
+           66
+          ],
+          [
+           98,
+           170
+          ]
+         ]
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           198,
+           66
+          ],
+          [
+           198,
+           150
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 98,
+         "y": 186,
+         "w": 42,
+         "h": 32,
+         "label": "2 kg"
+        },
+        {
+         "k": "block",
+         "x": 198,
+         "y": 169,
+         "w": 48,
+         "h": 38,
+         "label": "3 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          98,
+          66
+         ],
+         "to": [
+          98,
+          110
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          198,
+          66
+         ],
+         "to": [
+          198,
+          120
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 90,
+         "y": 96,
+         "text": "<i>T</i><sub>1</sub>",
+         "anchor": "end",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 206,
+         "y": 100,
+         "text": "<i>T</i><sub>2</sub>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           148,
+           66
+          ],
+          [
+           183.4,
+           30.6
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 24,
+         "text": "0.1 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "turn",
+         "x": 148,
+         "y": 66,
+         "r": 34,
+         "from": 250,
+         "to": 135,
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 74,
+         "text": "<i>α</i>",
+         "anchor": "middle",
+         "size": 14
+        }
+       ],
+       "caption": "A pulley with mass: <i>I</i> = 0.05 kg·m<sup>2</sup>. Blue: how hard each side of the string pulls on it."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>In topic 2.5, the pulley was <b>ideal</b>: almost no mass, so the tension (the string’s pull) was the same on both sides. AP pulleys are ideal unless you’re told otherwise.</p><p>This one has mass, so it takes a net torque to spin it up. Its rim grips the string, so each side can pull differently. As it speeds up, the side going down pulls harder.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Two blocks on a pulley with mass",
+     "problem": "<p>Let go of the blocks in the picture. The string is light and doesn’t slip, and the axle has no friction. Find <i>a</i> and both tensions.</p>",
+     "steps": [
+      "<p><b>One law each.</b> The weights are 20 N and 30 N. Let + follow the string.<br>2 kg, up: <i>T</i><sub>1</sub> − 20 N = (2 kg)<i>a</i><br>Pulley, clockwise: <i>rT</i><sub>2</sub> − <i>rT</i><sub>1</sub> = <i>Iα</i><br>3 kg, down: 30 N − <i>T</i><sub>2</sub> = (3 kg)<i>a</i></p>",
+      "<p><b>Link.</b> In the pulley’s equation, swap <i>α</i> for <i>a</i>/<i>r</i> and divide by <i>r</i>: <i>T</i><sub>2</sub> − <i>T</i><sub>1</sub> = (<i>I</i>/<i>r</i><sup>2</sup>)<i>a</i>.<br><i>I</i>/<i>r</i><sup>2</sup> = (0.05 kg·m<sup>2</sup>)/(0.1 m)<sup>2</sup> = 5 kg</p>",
+      "<p><b>Add all three equations.</b> The tensions cancel.<br>30 N − 20 N = (2 kg + 5 kg + 3 kg)<i>a</i>, so <i>a</i> = 1 m/s<sup>2</sup>.</p>",
+      "<p><b>Tensions.</b> Put <i>a</i> back into each block’s equation.<br><i>T</i><sub>1</sub> = 20 N + 2 N = 22 N, and <i>T</i><sub>2</sub> = 30 N − 3 N = 27 N.</p>"
+     ],
+     "answer": "<p><i>a</i> = 1 m/s<sup>2</sup>, <i>T</i><sub>1</sub> = 22 N, <i>T</i><sub>2</sub> = 27 N.</p><p>In topic 2.5, an ideal pulley gave 2 m/s<sup>2</sup>, with 24 N on both sides.</p>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Derive”:</b> write Σ<i>F</i> = <i>ma</i> for what moves and Σ<i>τ</i> = <i>Iα</i> for what turns. Then link them with <i>a</i> = <i>rα</i>.</li><li><b>“Draw the forces”:</b> on something that turns, start each arrow where the force acts.</li><li><b>“Justify”:</b> say what stays the same and what changes. “Same torque, bigger <i>I</i>, so smaller <i>α</i>.”</li><li><b>Graphs:</b> net torque (vertical) against <i>α</i> has slope <i>I</i>.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a heavy pulley at a steady speed",
+     "q": "<p>Two 3 kg blocks hang over a pulley with mass. Its axle has no friction. You give one block a quick push. After that, the blocks move at a steady speed. Compare the tensions on the two sides while they do.</p>",
+     "choices": [
+      "The side going down is tighter",
+      "The side going up is tighter",
+      "They’re equal, but less than 30 N",
+      "They’re equal: 30 N each"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Steady speed means <i>a</i> = 0 and <i>α</i> = 0. No net torque, so the tensions match. No net force on a block, so each one is its weight, 30 N.</b></p><ul><li>“Going down is tighter”: only while the pulley speeds up that way.</li><li>“Going up is tighter”: that would slow the pulley down.</li><li>“Less than 30 N”: then both blocks would accelerate down.</li></ul>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<i>α</i> = Σ<i>τ</i>/<i>I</i>: twice the <b>net torque</b>, twice the <i>α</i>. Twice the <i>I</i>, half the <i>α</i>.",
+  "<i>α</i> has the same direction as the net torque. Same as <i>ω</i>: speeding up. Opposite: slowing down.",
+  "Take torques and <i>I</i> about the same axis: a fixed one, or one through the center of mass.",
+  "Σ<i>F</i> = <i>ma</i> tells how the center of mass moves. Σ<i>τ</i> = <i>Iα</i> tells how the object turns.",
+  "Block on a string: one law for each object, linked by <i>a</i> = <i>rα</i>. If the block speeds up downward, <i>T</i> is less than <i>mg</i>.",
+  "It takes two different tensions to spin up a pulley with mass."
+ ],
+ "vocab": [
+  {
+   "term": "net torque",
+   "def": "All the torques about one axis, added with signs."
+  },
+  {
+   "term": "angular acceleration, <i>α</i>",
+   "def": "How fast <i>ω</i> changes, in rad/s<sup>2</sup>."
+  },
+  {
+   "term": "rotational inertia, <i>I</i>",
+   "def": "How hard it is to change an object’s turning, in kg·m<sup>2</sup>."
+  },
+  {
+   "term": "ideal pulley",
+   "def": "Almost no mass and no friction, so the tension is the same on both sides."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What is Newton’s second law for turning? Name each part’s partner.</p>",
+   "a": "<p><i>α</i> = Σ<i>τ</i>/<i>I</i>. The partners: net torque and net force, <i>I</i> and mass, <i>α</i> and acceleration.</p>"
+  },
+  {
+   "q": "<p>Where does Σ<i>τ</i> = <i>Iα</i> come from?</p>",
+   "a": "<p>One ball on a rod: <i>F</i> = <i>ma</i><sub>T</sub> = <i>mrα</i>. Multiply by <i>r</i>: <i>rF</i> = <i>mr</i><sup>2</sup><i>α</i>. Then add up all the pieces of the object.</p>"
+  },
+  {
+   "q": "<p>A fan turns clockwise. The net torque on it is counterclockwise. What happens?</p>",
+   "a": "<p>It slows down, because <i>α</i> is opposite to <i>ω</i>.</p>"
+  },
+  {
+   "q": "<p>A light bar carries two balls. You move them twice as far from the axis, then push the bar just as before. What happens to <i>α</i>?</p>",
+   "a": "<p>It’s a quarter as big, because <i>I</i> is 4 times as big.</p>"
+  },
+  {
+   "q": "<p>Which axis can you use in Σ<i>τ</i> = <i>Iα</i>?</p>",
+   "a": "<p>A fixed one, or one through the center of mass. Use it for every torque and for <i>I</i>.</p>"
+  },
+  {
+   "q": "<p>You push a stick on smooth ice at its end, not its middle, just as hard. What changes?</p>",
+   "a": "<p>It also turns. Its center of mass still has the same acceleration.</p>"
+  },
+  {
+   "q": "<p>A falling block spins a wheel with its string. What three equations do you need?</p>",
+   "a": "<p>Block: <i>mg</i> − <i>T</i> = <i>ma</i>. Wheel: <i>rT</i> = <i>Iα</i>. Link: <i>a</i> = <i>rα</i>.</p>"
+  },
+  {
+   "q": "<p>A falling block spins a wheel with its string. Is the string’s pull equal to the block’s weight?</p>",
+   "a": "<p>No, it’s less. If it were equal, the block couldn’t speed up.</p>"
+  },
+  {
+   "q": "<p>A string runs over a pulley with a frictionless axle. When are its two tensions different?</p>",
+   "a": "<p>When the pulley has mass and <i>α</i> isn’t zero. It needs a net torque.</p>"
+  }
+ ]
+}

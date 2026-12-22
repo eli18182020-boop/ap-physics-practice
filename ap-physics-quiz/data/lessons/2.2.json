@@ -1646,7 +1646,8 @@
       }
      ],
      "when": "<p>A level surface, with no acceleration and no other forces up or down. If <i>F</i><sub>N</sub> comes out negative, the object has lifted off and <i>F</i><sub>N</sub> is really 0.</p>",
-     "sense": "<p>A level pull (<i>θ</i> = 0) lifts nothing, so <i>F</i><sub>N</sub> = <i>mg</i>.</p>"
+     "sense": "<p>A level pull (<i>θ</i> = 0) lifts nothing, so <i>F</i><sub>N</sub> = <i>mg</i>.</p>",
+     "work": true
     },
     {
      "kind": "demo",

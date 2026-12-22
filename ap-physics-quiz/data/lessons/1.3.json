@@ -6019,7 +6019,8 @@
       }
      ],
      "when": "<p>Only for constant acceleration, starting from rest.</p>",
-     "sense": "<p>The slope is in m ÷ s<sup>2</sup>, the units of acceleration.</p>"
+     "sense": "<p>The slope is in m ÷ s<sup>2</sup>, the units of acceleration.</p>",
+     "work": true
     },
     {
      "kind": "example",

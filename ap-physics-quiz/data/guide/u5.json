@@ -1,0 +1,99 @@
+{
+ "unit": 5,
+ "title": "Torque and Rotational Dynamics",
+ "weight": "10–15%",
+ "overview": "<p>This unit does Units 1 and 2 again for things that turn. Angle, angular velocity and angular acceleration take the place of position, velocity and acceleration; torque takes the place of force, and rotational inertia takes the place of mass. If the torques on a rigid object balance, its turning stays the same; if they do not, <i>α</i> = Σ<i>τ</i>/<i>I</i> tells you how fast the turning changes.</p>",
+ "topics": [
+  {
+   "id": "5.1",
+   "name": "Rotational Kinematics",
+   "points": [
+    "A rigid system keeps its shape. When it turns, its points move different distances in different directions, so one dot cannot stand for it. But every point turns through the same angle, Δ<i>θ</i> = <i>θ</i> − <i>θ</i><sub>0</sub>. If the turning does not matter, as for Earth’s trip around the Sun, treat it as one object at its center of mass.",
+    "Use radians: 1 rev = 2π rad = 360°, so 1 rad is about 57°. To change rpm (revolutions per minute) to rad/s, multiply by 2π and divide by 60: 90 rpm is 9.4 rad/s.",
+    "<i>ω</i><sub>avg</sub> = Δ<i>θ</i>/Δ<i>t</i>, in rad/s, and <i>α</i><sub>avg</sub> = Δ<i>ω</i>/Δ<i>t</i>, in rad/s<sup>2</sup>. Choose clockwise or counterclockwise as +. If <i>ω</i> and <i>α</i> have the same sign, the turning speeds up; opposite signs, it slows down. With <i>ω</i> = −20 rad/s and <i>α</i> = +4 rad/s<sup>2</sup>, it slows down.",
+    "For constant <i>α</i>, use the Unit 1 equations with <i>θ</i>, <i>ω</i> and <i>α</i> in place of <i>x</i>, <i>v</i> and <i>a</i>. A wheel at 12 rad/s with <i>α</i> = −3 rad/s<sup>2</sup> stops in 4 s, after turning 24 rad.",
+    "Graphs work as in Unit 1. Slope of <i>θ</i>–<i>t</i> is <i>ω</i>; slope of <i>ω</i>–<i>t</i> is <i>α</i>. Area under <i>ω</i>–<i>t</i> is Δ<i>θ</i>; area under <i>α</i>–<i>t</i> is Δ<i>ω</i>. Area below the axis is negative. An area is only the change, so add the starting value.",
+    "From rest with constant <i>α</i>, Δ<i>θ</i> = ½<i>αt</i><sup>2</sup>, so twice the time gives 4 times the angle. If <i>α</i> changes, the three equations do not work, but slopes and areas still do. When a wheel turns back, <i>ω</i> = 0 for an instant, but <i>α</i> is not 0."
+   ]
+  },
+  {
+   "id": "5.2",
+   "name": "Connecting Linear and Rotational Motion",
+   "points": [
+    "A point at distance <i>r</i> from the axis travels an arc Δ<i>s</i> = <i>r</i>Δ<i>θ</i>, with the angle in radians. This one is not on the equation sheet. A door handle 0.80 m from the hinges moves 1.3 m when the door swings 90° (1.57 rad).",
+    "<i>v</i> = <i>rω</i>. Every point of a rigid object has the same <i>ω</i> and the same <i>α</i>, but a point twice as far from the axis moves twice as fast. A graph of <i>v</i> against <i>r</i> is a straight line through zero with slope <i>ω</i>.",
+    "A point can have two accelerations. Along its circle, <i>a</i><sub>T</sub> = <i>rα</i> changes its speed. Toward the axis, <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> = <i>rω</i><sup>2</sup> changes its direction. In a steady spin <i>a</i><sub>T</sub> = 0, but <i>a</i><sub>c</sub> is not.",
+    "The two are at a right angle, so the net acceleration is √(<i>a</i><sub>T</sub><sup>2</sup> + <i>a</i><sub>c</sub><sup>2</sup>). At <i>r</i> = 0.50 m with <i>ω</i> = 4.0 rad/s and <i>α</i> = 12 rad/s<sup>2</sup>: <i>a</i><sub>T</sub> = 6.0 m/s<sup>2</sup>, <i>a</i><sub>c</sub> = 8.0 m/s<sup>2</sup>, and the net is 10 m/s<sup>2</sup>.",
+    "A string that does not slip on a pulley moves with the rim. A block on it moves <i>r</i>Δ<i>θ</i>, at speed <i>rω</i>, with acceleration <i>rα</i>, where <i>r</i> is the radius at which the string leaves the pulley. To go from the block to the pulley, divide by <i>r</i>.",
+    "Two pulleys: ask what they share. One belt around both means the same rim speed <i>v</i>, so the smaller one has the bigger <i>ω</i>. Fixed together on one axle, they share <i>ω</i>, so the bigger one has the bigger <i>v</i>."
+   ]
+  },
+  {
+   "id": "5.3",
+   "name": "Torque",
+   "points": [
+    "Torque tells how well a force turns something about an axis: <i>τ</i> = <i>rF</i> sin <i>θ</i>, in N·m (never joules). <i>r</i> goes from the axis to where the force acts, and <i>θ</i> is the angle between <i>r</i> and the force. Only the part at a right angle to <i>r</i>, <i>F</i><sub>⊥</sub> = <i>F</i> sin <i>θ</i>, counts.",
+    "The lever arm, <i>r</i><sub>⊥</sub> = <i>r</i> sin <i>θ</i>, is the shortest distance from the axis to the force’s line of action, and <i>τ</i> = <i>r</i><sub>⊥</sub><i>F</i>. A 100 N pull on the end of a 0.30 m wrench, at 30° to the handle, has a lever arm of 0.15 m and a torque of 15 N·m. At 90° it is 30 N·m.",
+    "If the line of action goes through the axis, the torque is zero, however big the force. Pushing on the hinge or pulling straight along the door does not turn it.",
+    "For the same torque at a quarter of the distance, you need 4 times the force. Torque follows sin <i>θ</i>, not <i>θ</i>: going from 30° to 60° makes it 1.7 times as big, not twice.",
+    "In a force diagram, each arrow starts where its force acts, not at one dot, and bigger forces get longer arrows. Draw the weight at the center of mass, which is the middle of a uniform object. Do not draw components.",
+    "Net torque Σ<i>τ</i>: add the torques about one axis, with a sign for each. A level, uniform 4.0 kg shelf, 1.0 m long, is hinged at its left end, and you pull up on its right end with 30 N. Counterclockwise is +: Σ<i>τ</i> = (1.0 m)(30 N) − (0.50 m)(40 N) = +10 N·m, so it swings up."
+   ]
+  },
+  {
+   "id": "5.4",
+   "name": "Rotational Inertia",
+   "points": [
+    "Rotational inertia <i>I</i>, in kg·m<sup>2</sup>, is the partner of mass: it tells how strongly an object resists a change in its turning. It depends on the mass and on how far that mass is from the axis. A bat is easier to swing when you hold the thick end.",
+    "One small object: <i>I</i> = <i>mr</i><sup>2</sup>, with <i>r</i> the perpendicular distance from the axis. Twice the mass gives 2 times <i>I</i>; twice the distance gives 4 times <i>I</i>. Mass right on the axis adds nothing.",
+    "Several objects about the same axis: <i>I</i> = Σ<i>mr</i><sup>2</sup>, one term each. For a 1.0 kg and a 3.0 kg ball on the ends of a light 4.0 m rod, <i>I</i> = 48 kg·m<sup>2</sup> about the light ball and 16 kg·m<sup>2</sup> about the heavy one.",
+    "For big shapes, ask where most of the mass is. A hoop has more <i>I</i> than a solid disk of the same mass and radius, because all of its mass is at the rim. The exam gives you any formula you need, such as ½<i>MR</i><sup>2</sup> for a disk.",
+    "<i>I</i> depends on the axis. Of all the axes that point the same way, the one through the center of mass gives the smallest <i>I</i>. For that same rod it is 12 kg·m<sup>2</sup>, about a point 3.0 m from the light ball.",
+    "Parallel-axis theorem: <i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>, with <i>d</i> the distance from the center of mass to the new, parallel axis. A uniform rod has (1/12)<i>ML</i><sup>2</sup> about its middle, so about an end, with <i>d</i> = <i>L</i>/2, it has (1/3)<i>ML</i><sup>2</sup>. Always start from <i>I</i><sub>cm</sub>."
+   ]
+  },
+  {
+   "id": "5.5",
+   "name": "Rotational Equilibrium and Newton’s First Law in Rotational Form",
+   "points": [
+    "If the torques on a rigid object add to zero, its <i>ω</i> is constant: zero or a steady spin. That is rotational equilibrium. If Σ<i>τ</i> is not zero, <i>ω</i> must be changing. A fan at a steady speed has zero net torque.",
+    "Check forces and torques separately. A falling ball that does not spin has a net force but no net torque about its center. A wheel that spins up on a fixed axle has a net torque but no net force.",
+    "To stay at rest, an object needs both Σ<i>F</i> = 0 and Σ<i>τ</i> = 0. Two forces that turn opposite ways balance when <i>r</i><sub>1</sub><i>F</i><sub>1</sub> = <i>r</i><sub>2</sub><i>F</i><sub>2</sub>: 600 N at 1 m from the pivot balances 300 N at 2 m.",
+    "At rest, the torques cancel about every axis. Put your axis at an unknown force: its lever arm is zero, so it drops out. For a beam on a hinge, that is the hinge. For a ladder against a smooth wall, it is the foot.",
+    "A uniform 200 N plank, 4.0 m long, rests on supports at its ends. A 600 N person stands 1.0 m from the left end. About the left end: (4.0 m)<i>F</i><sub>R</sub> = (1.0 m)(600 N) + (2.0 m)(200 N), so <i>F</i><sub>R</sub> = 250 N, and <i>F</i><sub>L</sub> = 800 N − 250 N = 550 N. If a plank is about to tip, the support it lifts off pushes with 0 N.",
+    "Only the part <i>T</i> sin <i>θ</i> of a slanted cable’s pull turns a beam. A cable at 37° (sin 37° = 0.60) holds the far end of a level, uniform 120 N beam. The weight acts halfway out, so <i>T</i> sin 37° = 60 N and <i>T</i> = 100 N. A smaller angle needs a bigger pull."
+   ]
+  },
+  {
+   "id": "5.6",
+   "name": "Newton’s Second Law in Rotational Form",
+   "points": [
+    "<i>α</i> = Σ<i>τ</i>/<i>I</i>. Twice the net torque gives twice the <i>α</i>; twice the <i>I</i> gives half the <i>α</i>. <i>α</i> has the same direction as the net torque. If the object already turns that way, it speeds up; if it turns the other way, it slows down.",
+    "Take every torque and <i>I</i> about the same axis: a fixed one, or one through the center of mass. A wheel with <i>I</i> = 0.50 kg·m<sup>2</sup> gets +6.0 N·m from a rope and −2.0 N·m from friction: <i>α</i> = 8.0 rad/s<sup>2</sup>. From rest, it reaches 24 rad/s in 3.0 s.",
+    "An object that moves and turns needs both laws: Σ<i>F</i> = <i>ma</i> for its center of mass and Σ<i>τ</i> = <i>Iα</i> for its turning. Push a stick on smooth ice at its end instead of its middle: its center speeds up just as much, and the stick turns as well.",
+    "Block on a string wound on a wheel: <i>mg</i> − <i>T</i> = <i>ma</i> for the block, <i>rT</i> = <i>Iα</i> for the wheel, and <i>a</i> = <i>rα</i> links them. With <i>m</i> = 2.0 kg, <i>I</i> = 0.030 kg·m<sup>2</sup> and <i>r</i> = 0.10 m, <i>a</i> = 4.0 m/s<sup>2</sup> and <i>T</i> = 12 N, less than the 20 N weight.",
+    "Pulley with mass, on a frictionless axle: while it speeds up or slows down, the tensions on its two sides differ, because it needs a net torque. At a steady speed they are equal. On the exam a pulley is ideal (same tension on both sides) unless the question says otherwise.",
+    "A uniform rod hinged at one end is let go from level. About the hinge, (<i>L</i>/2)<i>Mg</i> = (1/3)<i>ML</i><sup>2</sup><i>α</i>, so <i>α</i> = 3<i>g</i>/(2<i>L</i>) at that moment. As it swings down, gravity’s lever arm shrinks, so <i>α</i> gets smaller and the constant-<i>α</i> equations do not work."
+   ]
+  }
+ ],
+ "examTypes": [
+  "Compare two points or two pulleys: same <i>ω</i> or same <i>v</i>? Rank <i>v</i>, <i>a</i><sub>T</sub> and <i>a</i><sub>c</sub> for points at different distances from the axis.",
+  "Rotational kinematics: change rpm to rad/s, find the number of turns or the time to stop, and use slopes and areas on <i>ω</i>–<i>t</i> graphs.",
+  "Rank the torques of equal forces at different places and angles, or draw a force diagram with each force where it acts and find the net torque.",
+  "Find or compare <i>I</i>: add <i>mr</i><sup>2</sup> for a few objects, say which shape has more and why, or move the axis with <i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>.",
+  "Balance problems: a seesaw or meterstick, a plank on two supports, a beam with a slanted cable, a ladder. Find an unknown force, then say what happens if something moves.",
+  "“Is it in equilibrium?” Check Σ<i>F</i> and Σ<i>τ</i> one at a time, and justify with what <i>v</i> and <i>ω</i> do.",
+  "Derive <i>α</i>, <i>a</i> or a tension in symbols for a block that turns a wheel, two blocks on a pulley with mass, or a rod let go at a hinge. Then explain why <i>T</i> is less than <i>mg</i>, or what a bigger <i>I</i> changes.",
+  "Labs: net torque against <i>α</i> (slope <i>I</i>), <i>I</i>′ against <i>d</i><sup>2</sup> (slope <i>M</i>), Δ<i>θ</i> against <i>t</i><sup>2</sup> from rest (slope ½<i>α</i>), or a balanced meterstick used to find an unknown weight."
+ ],
+ "traps": [
+  "Saying the outer point “turns faster”. Every point of a rigid object has the same <i>ω</i>; the outer one has the greater linear speed. Say which one you mean.",
+  "Putting rpm or degrees into an equation. Change to radians and seconds first: multiply rpm by 2π and divide by 60.",
+  "Using whatever angle is in the picture. In <i>τ</i> = <i>rF</i> sin <i>θ</i>, <i>θ</i> is between the force and the line from the axis to where it acts. If the angle you have is from the ground or the wall, find <i>θ</i> first or use the lever arm.",
+  "Leaving out a beam’s own weight, or putting it at the end. If the beam is uniform, draw its weight at the middle. Skip it only if the beam is “light”.",
+  "Forgetting to square the distance in <i>mr</i><sup>2</sup>, or using the rod’s whole length for every ball. Measure each <i>r</i> from the axis, straight across.",
+  "Thinking a steady spin needs a net torque. Constant <i>ω</i> means Σ<i>τ</i> = 0. A net torque is what changes <i>ω</i>.",
+  "Setting <i>T</i> = <i>mg</i> for a block that turns a wheel. While it speeds up downward, <i>T</i> is less than <i>mg</i>. Write <i>mg</i> − <i>T</i> = <i>ma</i> and solve."
+ ]
+}

@@ -1,0 +1,3424 @@
+{
+ "topic": "5.5",
+ "unit": 5,
+ "title": "Rotational Equilibrium and Newton’s First Law in Rotational Form",
+ "v": 3,
+ "minutes": 17,
+ "intro": "<p>Sit on a seesaw with someone twice as heavy as you. If you both sit at the ends, you’re stuck in the air. But if they slide in, halfway to the middle, the board stays level.</p><p>How do you know where to sit? One short rule tells you. It also tells you how hard the supports under a bridge have to push.</p>",
+ "goals": [
+  "Tell when a spin stays the same, and when it must change.",
+  "Check the forces and the torques separately.",
+  "Balance a seesaw or a beam.",
+  "Choose an axis that makes an unknown force drop out."
+ ],
+ "before": [
+  "2.1",
+  "2.4",
+  "5.1",
+  "5.3"
+ ],
+ "sections": [
+  {
+   "title": "Balanced torques: the spin stays the same",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three pictures of an exercise bike’s wheel. In each, the pedals’ torque is counterclockwise, +20 N·m. At rest: the brake’s torque is −20 N·m and the wheel stays at rest. Spinning: the brake’s torque is −20 N·m and the wheel keeps the same angular velocity. Unbalanced: the brake’s torque is only −10 N·m, and the counterclockwise spin gets faster.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 96,
+         "y": 56,
+         "r": 30,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 96,
+         "y": 56,
+         "style": "pin"
+        },
+        {
+         "k": "turn",
+         "x": 96,
+         "y": 56,
+         "r": 42,
+         "from": 10,
+         "to": 80,
+         "kind": "force"
+        },
+        {
+         "k": "turn",
+         "x": 96,
+         "y": 56,
+         "r": 42,
+         "from": 170,
+         "to": 100,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 140,
+         "y": 28,
+         "text": "+20 N·m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 28,
+         "text": "−20 N·m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 214,
+         "y": 48,
+         "text": "<b>At rest,</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 214,
+         "y": 66,
+         "text": "stays at rest",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 96,
+         "y": 162,
+         "r": 30,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 96,
+         "y": 162,
+         "style": "pin"
+        },
+        {
+         "k": "turn",
+         "x": 96,
+         "y": 162,
+         "r": 42,
+         "from": 10,
+         "to": 80,
+         "kind": "force"
+        },
+        {
+         "k": "turn",
+         "x": 96,
+         "y": 162,
+         "r": 42,
+         "from": 170,
+         "to": 100,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 140,
+         "y": 134,
+         "text": "+20 N·m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 134,
+         "text": "−20 N·m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 214,
+         "y": 154,
+         "text": "<b>Spinning,</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 214,
+         "y": 172,
+         "text": "keeps the same <i>ω</i>",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "turn",
+         "x": 96,
+         "y": 162,
+         "r": 17,
+         "from": 200,
+         "to": 340,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 96,
+         "y": 204,
+         "text": "<i>ω</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "circle",
+         "x": 96,
+         "y": 268,
+         "r": 30,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 96,
+         "y": 268,
+         "style": "pin"
+        },
+        {
+         "k": "turn",
+         "x": 96,
+         "y": 268,
+         "r": 42,
+         "from": 10,
+         "to": 80,
+         "kind": "force"
+        },
+        {
+         "k": "turn",
+         "x": 96,
+         "y": 268,
+         "r": 42,
+         "from": 135,
+         "to": 100,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 140,
+         "y": 240,
+         "text": "+20 N·m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 240,
+         "text": "−10 N·m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 214,
+         "y": 260,
+         "text": "<b>Not balanced,</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 214,
+         "y": 278,
+         "text": "<i>ω</i> grows",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "turn",
+         "x": 96,
+         "y": 268,
+         "r": 17,
+         "from": 200,
+         "to": 340,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 96,
+         "y": 310,
+         "text": "<i>ω</i>",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "Blue: the torques on the wheel. Green: <i>ω</i> (“omega”), how fast it turns."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>This is the wheel of an exercise bike. The pedals turn it counterclockwise (+). The brake drags it clockwise (−).</p><p>Each torque alone would change the spin. When they cancel, nothing is left to change it. So the spin stays the same.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "The first law for motion in a line beside the first law for turning: velocity v matches angular velocity omega, net force matches net torque, zero net force matches zero net torque, and translational equilibrium matches rotational equilibrium.",
+       "headers": [
+        "The first law",
+        "In a line (topic 2.4)",
+        "Turning"
+       ],
+       "rows": [
+        [
+         "What stays the same",
+         "velocity, <i>v</i>",
+         "angular velocity, <i>ω</i>"
+        ],
+        [
+         "What changes it",
+         "net force, Σ<i>F</i>",
+         "net torque, Σ<i>τ</i>"
+        ],
+        [
+         "When it’s balanced",
+         "Σ<i>F</i> = 0",
+         "Σ<i>τ</i> = 0"
+        ],
+        [
+         "Name",
+         "translational equilibrium",
+         "rotational equilibrium"
+        ]
+       ],
+       "caption": "The same law twice. Σ<i>τ</i> (“sigma tau”) means every torque about one axis, added with signs."
+      }
+     ]
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "Σ<i>τ</i> = 0  →  <i>ω</i> is constant",
+       "sheet": false,
+       "say": "<p>This is <b>Newton’s first law in rotational form</b>. A <b>rigid</b> object (one that keeps its shape) has a constant <i>ω</i> only if the net torque on it is zero. Then it’s in <b>rotational equilibrium</b>.</p><p>If the torques don’t cancel, <i>ω</i> must be changing.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “it’s spinning, so there must be a net torque”",
+     "html": "<p>Steady spinning needs no net torque, just as constant velocity needs no net force.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>The graph shows the angular velocity of a ceiling fan. When is the net torque on it zero?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Angular velocity against time for a ceiling fan: up from 0 to 10 rad/s between 0 and 2 s, flat at 10 from 2 to 4 s, down to 0 between 4 and 5 s, and flat at 0 from 5 to 6 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>ω</i> (rad/s)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 12,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10,
+         12
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           10
+          ],
+          [
+           4,
+           10
+          ],
+          [
+           5,
+           0
+          ],
+          [
+           6,
+           0
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "Only from 5 to 6 s",
+      "From 2 to 4 s and from 5 to 6 s",
+      "Only from 2 to 4 s",
+      "From 0 to 2 s and from 4 to 5 s"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The net torque is zero wherever the graph is flat. There, <i>ω</i> isn’t changing.</b></p><ul><li>“Only 5 to 6 s” forgets steady spinning.</li><li>“Only 2 to 4 s” forgets that staying at 0 is constant too.</li><li>From 0 to 2 s and 4 to 5 s, <i>ω</i> is changing.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Force balance and torque balance are separate",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two pictures. Left: a falling ball. Gravity pulls down at its center, and its acceleration points down. The net force is not zero, but the net torque about its center is zero. Right: a merry-go-round seen from above. Equal pushes act up the page on its right edge and down the page on its left edge. The net force is zero, but the net torque is not, so it spins faster counterclockwise.",
+       "items": [
+        {
+         "k": "text",
+         "x": 52,
+         "y": 4,
+         "text": "falling ball",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "ball",
+         "x": 52,
+         "y": 56,
+         "r": 18
+        },
+        {
+         "k": "arrow",
+         "from": [
+          52,
+          56
+         ],
+         "to": [
+          52,
+          112
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>g</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          94,
+          48
+         ],
+         "to": [
+          94,
+          86
+         ],
+         "kind": "acc",
+         "label": "<i>a</i>"
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 154,
+         "text": "Σ<i>F</i> is not 0",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 172,
+         "text": "Σ<i>τ</i> = 0",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 4,
+         "text": "merry-go-round",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "circle",
+         "x": 236,
+         "y": 70,
+         "r": 42,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 236,
+         "y": 70,
+         "style": "pin"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          278,
+          70
+         ],
+         "to": [
+          278,
+          22
+         ],
+         "kind": "force",
+         "label": "50 N"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          194,
+          70
+         ],
+         "to": [
+          194,
+          118
+         ],
+         "kind": "force",
+         "label": "50 N"
+        },
+        {
+         "k": "turn",
+         "x": 236,
+         "y": 70,
+         "r": 24,
+         "from": 30,
+         "to": 150,
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 154,
+         "text": "Σ<i>F</i> = 0",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 172,
+         "text": "Σ<i>τ</i> is not 0",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           146,
+           -2
+          ],
+          [
+           146,
+           180
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        }
+       ],
+       "caption": "Blue: forces. Orange: what speeds up. You see the merry-go-round from above."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Σ<i>F</i> tells you if the velocity of an object’s center changes. Σ<i>τ</i> tells you if its spin changes. One can be zero while the other isn’t.</p><ul><li><b>Ball:</b> gravity makes it speed up. But gravity pulls at its center. About that point, gravity has no lever arm and no torque, so the spin doesn’t change.</li><li><b>Merry-go-round:</b> the pushes cancel, so it goes nowhere. But both turn it counterclockwise about the axle, so it spins faster and faster.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A uniform rod lies at rest on frictionless ice. You push both ends the same way, 10 N each. Which kind of equilibrium is it in while you push?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A uniform rod on ice, seen from above. A 10 N push acts up the page at its left end, and another 10 N push acts up the page at its right end.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           40,
+           65.0
+          ],
+          [
+           260,
+           65.0
+          ],
+          [
+           260,
+           75.0
+          ],
+          [
+           40,
+           75.0
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          46,
+          65
+         ],
+         "to": [
+          46,
+          17
+         ],
+         "kind": "force",
+         "label": "10 N"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          254,
+          65
+         ],
+         "to": [
+          254,
+          17
+         ],
+         "kind": "force",
+         "label": "10 N"
+        },
+        {
+         "k": "dot",
+         "x": 150,
+         "y": 70
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 90,
+         "text": "center",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "Seen from above."
+      }
+     ],
+     "choices": [
+      "Translational, but not rotational",
+      "Rotational, but not translational",
+      "Both kinds",
+      "Neither kind"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The forces add to 20 N, so its center speeds up. But about the center, the torques are equal and opposite, so they cancel.</b> It slides without turning.</p><ul><li>“Translational” and “both” need <em>forces</em> that cancel.</li><li>“Neither” misses that the torques cancel.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "At rest: balance a seesaw",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A level seesaw at rest. An adult who weighs 600 N sits 1 m to the left of the pivot. A child who weighs 300 N sits 2 m to the right of it.",
+       "items": [
+        {
+         "k": "person",
+         "x": 110,
+         "ground": 104,
+         "h": 68
+        },
+        {
+         "k": "person",
+         "x": 290,
+         "ground": 104,
+         "h": 48
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           36,
+           104.0
+          ],
+          [
+           304,
+           104.0
+          ],
+          [
+           304,
+           112.0
+          ],
+          [
+           36,
+           112.0
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 170,
+         "y": 112,
+         "size": 18
+        },
+        {
+         "k": "text",
+         "x": 110,
+         "y": 24,
+         "text": "600 N",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 290,
+         "y": 44,
+         "text": "300 N",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           110,
+           114
+          ],
+          [
+           110,
+           158
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           290,
+           114
+          ],
+          [
+           290,
+           158
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           140
+          ],
+          [
+           170,
+           158
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          110,
+          152
+         ],
+         "to": [
+          170,
+          152
+         ],
+         "label": "1 m"
+        },
+        {
+         "k": "measure",
+         "from": [
+          170,
+          152
+         ],
+         "to": [
+          290,
+          152
+         ],
+         "label": "2 m"
+        }
+       ],
+       "caption": "The board is light, so we ignore its weight."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>To <b>stay at rest</b>, an object needs both: Σ<i>F</i> = 0 <em>and</em> Σ<i>τ</i> = 0.</p><p>The forces tell you the pivot’s push: 600 N + 300 N = 900 N, up. But only the torques tell you where to sit.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Balance a seesaw: where <i>r</i><sub>1</sub><i>F</i><sub>1</sub> = <i>r</i><sub>2</sub><i>F</i><sub>2</sub> comes from",
+     "start": "<p>The board stays at rest, so Σ<i>τ</i> = 0. The axis is the pivot. Counterclockwise is +.</p>",
+     "steps": [
+      {
+       "text": "<p><i>F</i><sub>1</sub> pushes the left side down. That’s counterclockwise, so +. <i>F</i><sub>2</sub> pushes the right side down. That’s clockwise, so −.</p>",
+       "eq": "+<i>r</i><sub>1</sub><i>F</i><sub>1</sub>  and  −<i>r</i><sub>2</sub><i>F</i><sub>2</sub>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Force diagram of the seesaw board. F 1 points down at a distance r 1 to the left of the pivot. F 2, half as long, points down at a distance r 2 to the right. The pivot’s push points up at the pivot and is as long as both together.",
+         "items": [
+          {
+           "k": "poly",
+           "fill": "obj",
+           "pts": [
+            [
+             36,
+             86.0
+            ],
+            [
+             304,
+             86.0
+            ],
+            [
+             304,
+             94.0
+            ],
+            [
+             36,
+             94.0
+            ]
+           ]
+          },
+          {
+           "k": "pivot",
+           "x": 170,
+           "y": 90,
+           "style": "pin"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            110,
+            90
+           ],
+           "to": [
+            110,
+            138
+           ],
+           "kind": "force",
+           "label": "<i>F</i><sub>1</sub>"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            290,
+            90
+           ],
+           "to": [
+            290,
+            114
+           ],
+           "kind": "force",
+           "label": "<i>F</i><sub>2</sub>"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            170,
+            90
+           ],
+           "to": [
+            170,
+            18
+           ],
+           "kind": "force",
+           "label": "<i>F</i><sub>pivot</sub>"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             140
+            ],
+            [
+             110,
+             168
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             290,
+             118
+            ],
+            [
+             290,
+             168
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             170,
+             96
+            ],
+            [
+             170,
+             168
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            110,
+            162
+           ],
+           "to": [
+            170,
+            162
+           ],
+           "label": "<i>r</i><sub>1</sub>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            170,
+            162
+           ],
+           "to": [
+            290,
+            162
+           ],
+           "label": "<i>r</i><sub>2</sub>"
+          }
+         ],
+         "caption": "A force diagram: each arrow starts where its force acts. The small circle is the axis."
+        }
+       ]
+      },
+      {
+       "text": "<p>The pivot’s push acts at the axis. Its lever arm is 0, so it has no torque. The other two must add to zero.</p>",
+       "eq": "<i>r</i><sub>1</sub><i>F</i><sub>1</sub> − <i>r</i><sub>2</sub><i>F</i><sub>2</sub> = 0"
+      },
+      {
+       "text": "<p>Add <i>r</i><sub>2</sub><i>F</i><sub>2</sub> to both sides.</p>",
+       "eq": "<i>r</i><sub>1</sub><i>F</i><sub>1</sub> = <i>r</i><sub>2</sub><i>F</i><sub>2</sub>"
+      }
+     ],
+     "result": "<i>r</i><sub>1</sub><i>F</i><sub>1</sub> = <i>r</i><sub>2</sub><i>F</i><sub>2</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>1</sub>, <i>F</i><sub>2</sub>",
+       "means": "the two forces, turning opposite ways",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>r</i><sub>1</sub>, <i>r</i><sub>2</sub>",
+       "means": "their lever arms, from the axis",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Rotational equilibrium, when just two forces have a torque about the axis.</p>",
+     "sense": "<p>Adult: (1 m)(600 N) = 600 N·m. Child: (2 m)(300 N) = 600 N·m.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Balance the seesaw",
+     "intro": "<p>An adult pushes down with 600 N, 1.0 m to the left of the pivot. Where should you sit? Counterclockwise is +.</p>",
+     "params": [
+      {
+       "id": "r",
+       "label": "Your distance from the pivot",
+       "sym": "<i>r</i>",
+       "min": 0.5,
+       "max": 3,
+       "step": 0.1,
+       "value": 1,
+       "unit": "m"
+      },
+      {
+       "id": "F",
+       "label": "Your weight",
+       "sym": "<i>F</i>",
+       "min": 200,
+       "max": 600,
+       "step": 100,
+       "value": 300,
+       "unit": "N"
+      }
+     ],
+     "values": [
+      {
+       "id": "A",
+       "label": "Adult’s torque",
+       "sym": "<i>τ</i><sub>1</sub>",
+       "expr": "600",
+       "unit": "N·m",
+       "digits": 0
+      },
+      {
+       "id": "B",
+       "label": "Your torque",
+       "sym": "<i>τ</i><sub>2</sub>",
+       "expr": "0-r*F",
+       "unit": "N·m",
+       "digits": 0
+      },
+      {
+       "id": "N",
+       "label": "Net torque",
+       "sym": "Σ<i>τ</i>",
+       "expr": "round(600-r*F)",
+       "unit": "N·m",
+       "digits": 0
+      },
+      {
+       "id": "q",
+       "label": "tilt",
+       "expr": "7*sign(N)",
+       "digits": 0,
+       "hide": true
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A seesaw. A 600 N adult is 1.0 m to the left of the pivot. You, at {F|0} N, are {r|1} m to the right of it. The net torque is {N|0} N·m, with counterclockwise positive: a positive net torque tips the left side down, a negative one tips the right side down, and zero leaves the board level.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           40
+          ],
+          [
+           0,
+           40
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           340,
+           150
+          ],
+          [
+           340,
+           150
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           "=170+(-160)*cosd(q)-(4)*sind(q)",
+           "=112-(-160)*sind(q)-(4)*cosd(q)"
+          ],
+          [
+           "=170+(160)*cosd(q)-(4)*sind(q)",
+           "=112-(160)*sind(q)-(4)*cosd(q)"
+          ],
+          [
+           "=170+(160)*cosd(q)-(-4)*sind(q)",
+           "=112-(160)*sind(q)-(-4)*cosd(q)"
+          ],
+          [
+           "=170+(-160)*cosd(q)-(-4)*sind(q)",
+           "=112-(-160)*sind(q)-(-4)*cosd(q)"
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 170,
+         "y": 116,
+         "size": 18
+        },
+        {
+         "k": "block",
+         "x": "=170+(-45)*cosd(q)-(21)*sind(q)",
+         "y": "=112-(-45)*sind(q)-(21)*cosd(q)",
+         "w": 46,
+         "h": 34,
+         "rot": "=q",
+         "label": "adult"
+        },
+        {
+         "k": "block",
+         "x": "=170+(45*r)*cosd(q)-(4+12+F/60)*sind(q)",
+         "y": "=112-(45*r)*sind(q)-(4+12+F/60)*cosd(q)",
+         "w": 46,
+         "h": "=24+F/30",
+         "rot": "=q",
+         "label": "you"
+        }
+       ],
+       "caption": "The seesaw starts to tip toward the bigger torque."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Size of your torque against your distance: a straight line from zero that reaches {F|0} times 3 at 3 m. A level line marks the adult’s 600 N·m. At {r|1} m your torque is {r*F|0} N·m.",
+       "xLabel": "Your distance (m)",
+       "yLabel": "Torque, size (N·m)",
+       "x": {
+        "min": 0,
+        "max": 3,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2,
+         2.5,
+         3
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1800,
+        "ticks": [
+         0,
+         300,
+         600,
+         900,
+         1200,
+         1500,
+         1800
+        ]
+       },
+       "curves": [
+        {
+         "name": "you",
+         "y": "F*x"
+        },
+        {
+         "name": "adult",
+         "y": "600"
+        }
+       ],
+       "points": [
+        {
+         "x": "r",
+         "y": "r*F",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "r",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The board tips left, then right. In between, at 2.0 m, your 600 N·m cancels the adult’s.</p>",
+      "<p>Set your weight to 600 N, then find the balance point. It’s 1.0 m: twice the weight, half the distance.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A meterstick balances on a pivot at its middle. You hang 4 N from it, 30 cm to the left. Where do you hang 6 N to keep it level?</p>",
+     "choices": [
+      "20 cm to the right",
+      "28 cm to the right",
+      "30 cm to the right",
+      "45 cm to the right"
+     ],
+     "answer": 0,
+     "explain": "<p><b>(30 cm)(4 N) = (20 cm)(6 N). The heavier weight goes closer in.</b></p><ul><li>28 cm adds (30 + 4 = 28 + 6) instead of multiplying.</li><li>30 cm works only for equal weights.</li><li>45 cm puts the heavier weight farther out.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up Σ<i>τ</i> = 0",
+     "intro": "<p>Mark the axis. Then set the counterclockwise torques equal to the clockwise ones.</p>",
+     "items": [
+      {
+       "title": "Lift a wheelbarrow",
+       "situation": "<p>You hold a loaded 600 N wheelbarrow still. How hard do you lift?</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A wheelbarrow seen from the side. Its weight, 600 N, acts 0.50 m from the wheel’s axle. Your hands lift straight up at the ends of the handles, 1.5 m from the axle.",
+         "items": [
+          {
+           "k": "ground",
+           "x1": 0,
+           "x2": 290,
+           "y": 124
+          },
+          {
+           "k": "circle",
+           "x": 40,
+           "y": 106,
+           "r": 18,
+           "dash": false,
+           "muted": false
+          },
+          {
+           "k": "poly",
+           "fill": "obj",
+           "pts": [
+            [
+             40,
+             102
+            ],
+            [
+             262,
+             86
+            ],
+            [
+             262,
+             92
+            ],
+            [
+             40,
+             109
+            ]
+           ]
+          },
+          {
+           "k": "poly",
+           "fill": "ramp",
+           "pts": [
+            [
+             62,
+             44
+            ],
+            [
+             164,
+             44
+            ],
+            [
+             144,
+             95
+            ],
+            [
+             80,
+             99
+            ]
+           ]
+          },
+          {
+           "k": "pivot",
+           "x": 40,
+           "y": 106,
+           "style": "pin"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            114,
+            62
+           ],
+           "to": [
+            114,
+            122
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 122,
+           "y": 112,
+           "text": "600 N",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            256,
+            88
+           ],
+           "to": [
+            256,
+            68
+           ],
+           "kind": "force",
+           "label": "<i>F</i>"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             126
+            ],
+            [
+             40,
+             176
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             114,
+             126
+            ],
+            [
+             114,
+             154
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             256,
+             94
+            ],
+            [
+             256,
+             176
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            40,
+            150
+           ],
+           "to": [
+            114,
+            150
+           ]
+          },
+          {
+           "k": "text",
+           "x": 120,
+           "y": 151,
+           "text": "0.50 m",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            40,
+            172
+           ],
+           "to": [
+            256,
+            172
+           ],
+           "label": "1.5 m"
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "axis: the wheel’s axle",
+        "(1.5 m)<i>F</i> = (0.50 m)(600 N)",
+        "<i>F</i> = (300 N·m)/(1.5 m) = 200 N"
+       ],
+       "note": "<p>Both forces are on one side of the axis. But one is up and one is down, so their torques are opposite.</p>"
+      },
+      {
+       "title": "A steady spin",
+       "situation": "<p>An exercise bike’s wheel spins at a constant rate. The brake drags on its rim with 30 N, 0.25 m from the axle. The chain pulls at a right angle, 0.050 m from the axle. How hard?</p>",
+       "setup": [
+        "constant <i>ω</i>, so Σ<i>τ</i> = 0",
+        "(0.050 m)<i>F</i> = (0.25 m)(30 N)",
+        "<i>F</i> = (7.5 N·m)/(0.050 m) = 150 N"
+       ]
+      },
+      {
+       "title": "When you can’t use it",
+       "situation": "<p>Same bike, same chain pull. You turn the brake up to 40 N. Is Σ<i>τ</i> still 0?</p>",
+       "setup": [
+        "chain: (0.050 m)(150 N) = 7.5 N·m",
+        "brake: (0.25 m)(40 N) = 10 N·m",
+        "they don’t cancel, so Σ<i>τ</i> isn’t 0"
+       ],
+       "note": "<p><i>ω</i> must be changing: the wheel slows down.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More balances: a stick’s weight, three weights, a mobile, and symbols",
+     "intro": "<p>Each one is Σ<i>τ</i> = 0.</p>",
+     "items": [
+      {
+       "title": "Weigh a meterstick",
+       "situation": "<p>A uniform meterstick balances at its 40 cm mark when 0.60 N hangs from its 20 cm mark. How much does the stick weigh?</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A uniform meterstick rests level on a pivot at its 40 cm mark. A 0.60 N weight hangs from its 20 cm mark. The ends are labeled 0 and 100 cm.",
+         "items": [
+          {
+           "k": "poly",
+           "fill": "obj",
+           "pts": [
+            [
+             20,
+             56.0
+            ],
+            [
+             300,
+             56.0
+            ],
+            [
+             300,
+             64.0
+            ],
+            [
+             20,
+             64.0
+            ]
+           ]
+          },
+          {
+           "k": "pivot",
+           "x": 132,
+           "y": 64,
+           "size": 16
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             76,
+             64
+            ],
+            [
+             76,
+             84
+            ]
+           ]
+          },
+          {
+           "k": "block",
+           "x": 76,
+           "y": 96,
+           "w": 50,
+           "h": 24,
+           "label": "0.60 N"
+          },
+          {
+           "k": "text",
+           "x": 20,
+           "y": 42,
+           "text": "0",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 76,
+           "y": 42,
+           "text": "20",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 132,
+           "y": 42,
+           "text": "40",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 300,
+           "y": 42,
+           "text": "100 cm",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             20,
+             50
+            ],
+            [
+             20,
+             56
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             76,
+             50
+            ],
+            [
+             76,
+             56
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             132,
+             50
+            ],
+            [
+             132,
+             56
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             300,
+             50
+            ],
+            [
+             300,
+             56
+            ]
+           ]
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "the stick’s weight <i>F</i><sub>g</sub> acts at its middle, 50 cm",
+        "(0.20 m)(0.60 N) = (0.10 m)<i>F</i><sub>g</sub>",
+        "<i>F</i><sub>g</sub> = (0.12 N·m)/(0.10 m) = 1.2 N"
+       ]
+      },
+      {
+       "title": "Two weights on one side",
+       "situation": "<p>A meterstick balances at its middle. On the left, you hang 2.0 N at 0.40 m and 3.0 N at 0.20 m. Where does 5.0 N go on the right?</p>",
+       "setup": [
+        "(0.40 m)(2.0 N) + (0.20 m)(3.0 N) = <i>r</i>(5.0 N)",
+        "<i>r</i> = (1.4 N·m)/(5.0 N) = 0.28 m"
+       ],
+       "note": "<p>Add the torques, not the weights.</p>"
+      },
+      {
+       "title": "A mobile",
+       "situation": "<p>The rod is light and hangs level. How much does the moon weigh? How hard does the string pull?</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A light level rod hangs from one string. A star that weighs 2.0 N hangs 0.30 m to the left of the string. A moon hangs 0.10 m to the right of it.",
+         "items": [
+          {
+           "k": "ceiling",
+           "x1": 130,
+           "x2": 250,
+           "y": 6
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             190,
+             6
+            ],
+            [
+             190,
+             46
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             60,
+             46
+            ],
+            [
+             240,
+             46
+            ]
+           ]
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             70,
+             46
+            ],
+            [
+             70,
+             84
+            ]
+           ]
+          },
+          {
+           "k": "block",
+           "x": 70,
+           "y": 97,
+           "w": 58,
+           "h": 26,
+           "label": "star"
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             230,
+             46
+            ],
+            [
+             230,
+             84
+            ]
+           ]
+          },
+          {
+           "k": "block",
+           "x": 230,
+           "y": 97,
+           "w": 58,
+           "h": 26,
+           "label": "moon"
+          },
+          {
+           "k": "measure",
+           "from": [
+            70,
+            64
+           ],
+           "to": [
+            190,
+            64
+           ],
+           "label": "0.30 m"
+          },
+          {
+           "k": "measure",
+           "from": [
+            190,
+            64
+           ],
+           "to": [
+            230,
+            64
+           ]
+          },
+          {
+           "k": "text",
+           "x": 238,
+           "y": 64,
+           "text": "0.10 m",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 70,
+           "y": 122,
+           "text": "2.0 N",
+           "anchor": "middle",
+           "size": 12
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "axis: where the string is tied",
+        "(0.30 m)(2.0 N) = (0.10 m)<i>F</i>",
+        "<i>F</i> = (0.60 N·m)/(0.10 m) = 6.0 N",
+        "string: 2.0 N + 6.0 N = 8.0 N, up"
+       ]
+      },
+      {
+       "title": "Only symbols",
+       "situation": "<p>Masses <i>m</i><sub>1</sub> and <i>m</i><sub>2</sub> balance on a light seesaw. <i>m</i><sub>1</sub> is at a distance <i>r</i><sub>1</sub>. Find <i>r</i><sub>2</sub>. Would they still balance on the Moon?</p>",
+       "setup": [
+        "<i>r</i><sub>1</sub><i>m</i><sub>1</sub><i>g</i> = <i>r</i><sub>2</sub><i>m</i><sub>2</sub><i>g</i>",
+        "<i>r</i><sub>2</sub> = <i>m</i><sub>1</sub><i>r</i><sub>1</sub>/<i>m</i><sub>2</sub>"
+       ],
+       "note": "<p><i>g</i> cancels. So yes, they’d balance on the Moon.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: cut a balanced bat in two",
+     "q": "<p>A bat hangs level from a string at its balance point. You cut it right there. Which piece weighs more?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A baseball bat hangs level from one string. The string is tied at the bat’s balance point, close to its thick end. The thin handle reaches far to the left.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 160,
+         "x2": 260,
+         "y": 6
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           208,
+           6
+          ],
+          [
+           208,
+           52
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           20,
+           55
+          ],
+          [
+           28,
+           55
+          ],
+          [
+           28,
+           59
+          ],
+          [
+           120,
+           58
+          ],
+          [
+           208,
+           52
+          ],
+          [
+           286,
+           51
+          ],
+          [
+           292,
+           55
+          ],
+          [
+           292,
+           71
+          ],
+          [
+           286,
+           75
+          ],
+          [
+           208,
+           74
+          ],
+          [
+           120,
+           68
+          ],
+          [
+           28,
+           67
+          ],
+          [
+           28,
+           71
+          ],
+          [
+           20,
+           71
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           208,
+           46
+          ],
+          [
+           208,
+           92
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 208,
+         "y": 104,
+         "text": "cut here",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 90,
+         "y": 92,
+         "text": "handle",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 272,
+         "y": 92,
+         "text": "thick end",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "The long handle piece",
+      "The short thick piece",
+      "Neither: they balanced, so they weigh the same",
+      "You can’t tell without a scale"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Balanced means equal torques, not equal weights.</b> The short piece’s weight sits closer to the string. With a shorter lever arm, it has to be heavier.</p><ul><li>The handle is longer, so its weight sits farther out. It needs less weight.</li><li>“The same” mixes up torque and weight.</li><li>You can tell which is heavier, just not by how much.</li></ul>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: weigh a meterstick by balancing it",
+     "html": "<ul><li><b>Set up.</b> Put a pivot under a uniform meterstick, away from its middle. Hang a 2.0 N weight from the short side. Slide the weight until the stick stays level.</li><li><b>Measure</b> two distances from the pivot: <i>s</i> to the stick’s middle, and <i>d</i> to the weight. Repeat for at least five pivot spots.</li><li><b>Use Σ<i>τ</i> = 0.</b> <i>d</i>(2.0 N) = <i>sF</i><sub>g</sub>, so <i>d</i> = (<i>F</i><sub>g</sub>/2.0 N)<i>s</i>.</li><li><b>Graph</b> <i>d</i> against <i>s</i>. It’s a straight line through zero, and its slope is <i>F</i><sub>g</sub>/(2.0 N). In the graph below, the slope is (0.18 m)/(0.30 m) = 0.60. So <i>F</i><sub>g</sub> = (0.60)(2.0 N) = 1.2 N.</li><li><b>Watch out.</b> Balance the bare stick first. If it doesn’t balance at 50 cm, measure <i>s</i> from where it does.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Distance to the weight against distance to the stick’s middle: five points close to a straight best-fit line from zero to 0.18 m at 0.30 m.",
+       "caption": "The best-fit line passes through zero and (0.30 m, 0.18 m).",
+       "xLabel": "Distance to the stick’s middle, <i>s</i> (m)",
+       "yLabel": "Distance to the weight, <i>d</i> (m)",
+       "x": {
+        "min": 0,
+        "max": 0.35,
+        "ticks": [
+         0,
+         0.05,
+         0.1,
+         0.15,
+         0.2,
+         0.25,
+         0.3,
+         0.35
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 0.25,
+        "ticks": [
+         0,
+         0.05,
+         0.1,
+         0.15,
+         0.2,
+         0.25
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.1,
+           0.063
+          ],
+          [
+           0.15,
+           0.087
+          ],
+          [
+           0.2,
+           0.122
+          ],
+          [
+           0.25,
+           0.148
+          ],
+          [
+           0.3,
+           0.182
+          ]
+         ],
+         "mode": "points",
+         "name": "data"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.35,
+           0.21
+          ]
+         ],
+         "mode": "line",
+         "name": "best fit"
+        }
+       ]
+      }
+     ],
+     "more": true,
+     "title": "Data from the balancing lab"
+    }
+   ]
+  },
+  {
+   "title": "No pivot? Pick any axis",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A light plank 4 m long rests level on two scales, one under each end. A 600 N person stands on it, 1 m from the left end. The left scale reads 450 N. The right scale reads 150 N.",
+       "items": [
+        {
+         "k": "person",
+         "x": 108,
+         "ground": 84,
+         "h": 66
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           44,
+           84.0
+          ],
+          [
+           296,
+           84.0
+          ],
+          [
+           296,
+           92.0
+          ],
+          [
+           44,
+           92.0
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 18,
+         "y": 92,
+         "w": 56,
+         "h": 24,
+         "label": "450 N"
+        },
+        {
+         "k": "rect",
+         "x": 266,
+         "y": 92,
+         "w": 56,
+         "h": 24,
+         "label": "150 N"
+        },
+        {
+         "k": "ground",
+         "x1": 6,
+         "x2": 334,
+         "y": 116
+        },
+        {
+         "k": "text",
+         "x": 108,
+         "y": 8,
+         "text": "600 N",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          46,
+          140
+         ],
+         "to": [
+          108,
+          140
+         ]
+        },
+        {
+         "k": "text",
+         "x": 116,
+         "y": 140,
+         "text": "1 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          46,
+          158
+         ],
+         "to": [
+          294,
+          158
+         ]
+        },
+        {
+         "k": "text",
+         "x": 302,
+         "y": 158,
+         "text": "4 m",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "A light plank sits on two bathroom scales."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>This plank is at rest, with no pivot. So where is the axis?</p><p>Anywhere you like! The plank doesn’t start to turn about its left end, its middle, or any other point. So the torques must cancel about all of them.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Torques about three axes. Axis at the left end: left scale 0, person −600, right scale +600, total 0. Axis at the middle: −900, +600, +300, total 0. Axis at the right end: −1,800, +1,800, 0, total 0.",
+       "headers": [
+        "Torque from",
+        "Axis at left end",
+        "Axis at middle",
+        "Axis at right end"
+       ],
+       "rows": [
+        [
+         "left scale",
+         "0",
+         "−900",
+         "−1,800"
+        ],
+        [
+         "person",
+         "−600",
+         "+600",
+         "+1,800"
+        ],
+        [
+         "right scale",
+         "+600",
+         "+300",
+         "0"
+        ],
+        [
+         "<b>total</b>",
+         "<b>0</b>",
+         "<b>0</b>",
+         "<b>0</b>"
+        ]
+       ],
+       "caption": "Torques in N·m. Counterclockwise is +. Try one: about the middle, the left scale gives −(2 m)(450 N) = −900 N·m."
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Why every axis works",
+     "start": "<p>The torques add to zero about one axis. What if you slide the axis a distance <i>d</i> to the left?</p>",
+     "steps": [
+      {
+       "text": "<p>Seen from the new axis, every force sits <i>d</i> farther to the right. So each torque changes by <i>d</i> × its force. The change is + for a force up (counterclockwise) and − for a force down.</p>",
+       "eq": "change in Σ<i>τ</i> = <i>dF</i><sub>L</sub> + <i>dF</i><sub>R</sub> − <i>dF</i><sub>P</sub>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Force diagram of the plank. The left scale pushes up at the left end, the person pushes down 1 m from it, and the right scale pushes up at the right end. Two small circles on the plank mark an old axis and a new axis, a distance d to its left.",
+         "items": [
+          {
+           "k": "poly",
+           "fill": "obj",
+           "pts": [
+            [
+             40,
+             86.0
+            ],
+            [
+             300,
+             86.0
+            ],
+            [
+             300,
+             94.0
+            ],
+            [
+             40,
+             94.0
+            ]
+           ]
+          },
+          {
+           "k": "arrow",
+           "from": [
+            42,
+            90
+           ],
+           "to": [
+            42,
+            36
+           ],
+           "kind": "force",
+           "label": "<i>F</i><sub>L</sub>"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            105,
+            90
+           ],
+           "to": [
+            105,
+            162
+           ],
+           "kind": "force",
+           "label": "<i>F</i><sub>P</sub>"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            298,
+            90
+           ],
+           "to": [
+            298,
+            72
+           ],
+           "kind": "force",
+           "label": "<i>F</i><sub>R</sub>"
+          },
+          {
+           "k": "pivot",
+           "x": 228,
+           "y": 90,
+           "style": "pin"
+          },
+          {
+           "k": "pivot",
+           "x": 162,
+           "y": 90,
+           "style": "pin"
+          },
+          {
+           "k": "text",
+           "x": 228,
+           "y": 72,
+           "text": "old axis",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 162,
+           "y": 72,
+           "text": "new axis",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             162,
+             96
+            ],
+            [
+             162,
+             124
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             228,
+             96
+            ],
+            [
+             228,
+             124
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            162,
+            118
+           ],
+           "to": [
+            228,
+            118
+           ],
+           "label": "<i>d</i>"
+          }
+         ],
+         "caption": "Each scale pushes up. The person pushes down."
+        }
+       ]
+      },
+      {
+       "text": "<p>Every part has a <i>d</i>. Pull it out front.</p>",
+       "eq": "change in Σ<i>τ</i> = <i>d</i>(<i>F</i><sub>L</sub> + <i>F</i><sub>R</sub> − <i>F</i><sub>P</sub>)"
+      },
+      {
+       "text": "<p>The part in parentheses is the net force. The plank is at rest, so it’s zero.</p>",
+       "eq": "change in Σ<i>τ</i> = <i>d</i> × 0 = 0"
+      }
+     ],
+     "result": "Σ<i>τ</i> = 0 about every axis",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>L</sub>, <i>F</i><sub>R</sub>",
+       "means": "pushes from the left and right scales",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>F</i><sub>P</sub>",
+       "means": "push from the person",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>d</i>",
+       "means": "how far you slide the axis",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Only when the forces cancel too, as they do at rest. If they don’t, use the axle or the center of mass.</p>",
+     "sense": "<p>In the table, slide from the middle to the left end. The left scale’s torque goes from −900 to 0: a change of +(2 m)(450 N).</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Put the axis at a force you don’t know",
+     "html": "<p>That force’s lever arm is then zero, so it <b>drops out</b> of your torque equation. Often, that leaves just one unknown.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "How hard does each support push?",
+     "problem": "<p>A uniform 300 N plank rests on two supports. A 600 N painter stands on it.</p><p>(a) Draw the force diagram of the plank.<br>(b) How hard does each support push up?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A plank 4.0 m long rests on two supports: one at its left end, the other 3.0 m from the left end, so the right end sticks out. A 600 N painter stands 1.0 m from the left end.",
+       "items": [
+        {
+         "k": "person",
+         "x": 100,
+         "ground": 84,
+         "h": 66
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           38,
+           84.0
+          ],
+          [
+           280,
+           84.0
+          ],
+          [
+           280,
+           92.0
+          ],
+          [
+           38,
+           92.0
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 40,
+         "y": 92,
+         "size": 16
+        },
+        {
+         "k": "pivot",
+         "x": 220,
+         "y": 92,
+         "size": 16
+        },
+        {
+         "k": "text",
+         "x": 100,
+         "y": 8,
+         "text": "600 N",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          130
+         ],
+         "to": [
+          100,
+          130
+         ]
+        },
+        {
+         "k": "text",
+         "x": 108,
+         "y": 130,
+         "text": "1.0 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          148
+         ],
+         "to": [
+          220,
+          148
+         ]
+        },
+        {
+         "k": "text",
+         "x": 228,
+         "y": 148,
+         "text": "3.0 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          166
+         ],
+         "to": [
+          280,
+          166
+         ]
+        },
+        {
+         "k": "text",
+         "x": 288,
+         "y": 166,
+         "text": "4.0 m",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Draw four forces.</b> Each support pushes up. The painter pushes down. The plank’s weight pulls down at its middle, 2.0 m from the left end.</p>",
+      "<p><b>Pick the axis.</b> You don’t know <i>F</i><sub>L</sub> or <i>F</i><sub>R</sub>. Put the axis at the left support, and <i>F</i><sub>L</sub> drops out.</p>",
+      "<p><b>Balance the torques.</b> Counterclockwise is +.<br>(3.0 m)<i>F</i><sub>R</sub> − (1.0 m)(600 N) − (2.0 m)(300 N) = 0<br>(3.0 m)<i>F</i><sub>R</sub> = 1,200 N·m, so <i>F</i><sub>R</sub> = 400 N.</p>",
+      "<p><b>Balance the forces.</b> Up is +.<br><i>F</i><sub>L</sub> + 400 N − 600 N − 300 N = 0, so <i>F</i><sub>L</sub> = 500 N.</p>"
+     ],
+     "answer": "<p>(a) See the diagram.<br>(b) Left: 500 N. Right: 400 N.</p><p>Check it about the right support:<br>(3.0 m)(500 N) = (2.0 m)(600 N) + (1.0 m)(300 N)</p>",
+     "answerFigures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Force diagram of the plank. The left support pushes up at the left end, 500 N. The painter pushes down 1.0 m from the left end, 600 N. The plank’s weight, 300 N, points down at its middle, 2.0 m from the left end. The right support pushes up 3.0 m from the left end, 400 N.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           38,
+           86.0
+          ],
+          [
+           280,
+           86.0
+          ],
+          [
+           280,
+           94.0
+          ],
+          [
+           38,
+           94.0
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          40,
+          90
+         ],
+         "to": [
+          40,
+          40
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>L</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          100,
+          90
+         ],
+         "to": [
+          100,
+          150
+         ],
+         "kind": "force",
+         "label": "600 N (painter)"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          160,
+          90
+         ],
+         "to": [
+          160,
+          120
+         ],
+         "kind": "force",
+         "label": "300 N (Earth)"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          220,
+          90
+         ],
+         "to": [
+          220,
+          50
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>R</sub>"
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          188
+         ],
+         "to": [
+          100,
+          188
+         ]
+        },
+        {
+         "k": "text",
+         "x": 108,
+         "y": 188,
+         "text": "1.0 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          206
+         ],
+         "to": [
+          160,
+          206
+         ]
+        },
+        {
+         "k": "text",
+         "x": 168,
+         "y": 206,
+         "text": "2.0 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          224
+         ],
+         "to": [
+          220,
+          224
+         ]
+        },
+        {
+         "k": "text",
+         "x": 228,
+         "y": 224,
+         "text": "3.0 m",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: forgetting the plank’s own weight",
+     "html": "<p>“Uniform, 300 N” means one more arrow, down at the middle. Skip it only if the plank is “light.”</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Walk along the plank",
+     "intro": "<p>The same plank and painter. Slide the painter to the right.</p>",
+     "params": [
+      {
+       "id": "x",
+       "label": "Painter’s distance from the left end",
+       "sym": "<i>x</i>",
+       "min": 0,
+       "max": 3.5,
+       "step": 0.5,
+       "value": 1,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "L",
+       "label": "Left support’s push",
+       "sym": "<i>F</i><sub>L</sub>",
+       "expr": "700-200*x",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "R",
+       "label": "Right support’s push",
+       "sym": "<i>F</i><sub>R</sub>",
+       "expr": "200+200*x",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A painter stands on a plank, {x|1} m from its left end. Supports are under the left end and 3.0 m from it. Below, a force diagram: the left support pushes up with {L|0} N, the right support pushes up with {R|0} N, the painter pushes down with 600 N, and the plank’s weight is 300 N at its middle.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           14,
+           0
+          ],
+          [
+           14,
+           0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           326,
+           268
+          ],
+          [
+           326,
+           268
+          ]
+         ]
+        },
+        {
+         "k": "person",
+         "x": "=40+65*x",
+         "ground": 70,
+         "h": 56
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           38,
+           70.0
+          ],
+          [
+           300,
+           70.0
+          ],
+          [
+           300,
+           78.0
+          ],
+          [
+           38,
+           78.0
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 40,
+         "y": 78,
+         "size": 14
+        },
+        {
+         "k": "pivot",
+         "x": 235,
+         "y": 78,
+         "size": 14
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           38,
+           196.0
+          ],
+          [
+           300,
+           196.0
+          ],
+          [
+           300,
+           204.0
+          ],
+          [
+           38,
+           204.0
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          40,
+          200
+         ],
+         "to": [
+          40,
+          "=200-0.08*L"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          235,
+          200
+         ],
+         "to": [
+          235,
+          "=200-0.08*R"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=40+65*x",
+          200
+         ],
+         "to": [
+          "=40+65*x",
+          248
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          170,
+          200
+         ],
+         "to": [
+          170,
+          224
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 48,
+         "y": 146,
+         "text": "<i>F</i><sub>L</sub> = {L|0} N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 243,
+         "y": 146,
+         "text": "<i>F</i><sub>R</sub> = {R|0} N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": "=40+65*x",
+         "y": 261,
+         "text": "600 N",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": "=if(x>2,146,194)",
+         "y": 220,
+         "text": "300 N",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "Top: the painter on the plank. Bottom: the force diagram of the plank."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "The two supports’ pushes against the painter’s distance: the left one falls along a straight line from 700 N at 0 m to 0 at 3.5 m, and the right one rises from 200 N to 900 N. At {x|1} m they are {L|0} N and {R|0} N.",
+       "xLabel": "Painter’s distance (m)",
+       "yLabel": "Push (N)",
+       "x": {
+        "min": 0,
+        "max": 3.5,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2,
+         2.5,
+         3,
+         3.5
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1000,
+        "ticks": [
+         0,
+         200,
+         400,
+         600,
+         800,
+         1000
+        ]
+       },
+       "curves": [
+        {
+         "name": "left support",
+         "y": "700-200*x"
+        },
+        {
+         "name": "right support",
+         "y": "200+200*x"
+        }
+       ],
+       "points": [
+        {
+         "x": "x",
+         "y": "L",
+         "text": ""
+        },
+        {
+         "x": "x",
+         "y": "R",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "x",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The left push shrinks and the right push grows. Together, they always make 900 N, the total weight.</p>",
+      "<p>At 3.5 m, the left push is 0. The plank barely touches that support. One more step, and it tips.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: does the axis have to be the hinge?",
+     "q": "<p>A hinge and a cable hold a shelf at rest. You want the cable’s pull. Why do most people take torques about the hinge?</p>",
+     "choices": [
+      "It’s the only point where the torques add to zero",
+      "The hinge doesn’t push on the shelf",
+      "The hinge’s unknown force drops out there",
+      "A shelf can have torques only about a point where it can turn"
+     ],
+     "answer": 2,
+     "explain": "<p><b>At the hinge, the hinge’s force has no lever arm. So the cable’s pull is the only unknown left.</b></p><ul><li>At rest, the torques add to zero about <em>every</em> point.</li><li>The hinge does push. You just don’t know how hard yet.</li><li>You can find torques about any point, even one that isn’t a hinge.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "When a cable pulls at a slant",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>A slanted cable can hold a beam level. But only the part of its pull at a right angle to the beam has a torque (topic 5.3). The rest just presses the beam into the wall.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Hold up a sign",
+     "problem": "<p>A uniform 120 N beam is hinged to a wall. A cable holds it still, with a 60 N sign on its end. (sin 37° = 0.60, cos 37° = 0.80.)</p><p>(a) Draw the force diagram of the beam.<br>(b) How hard does the cable pull?<br>(c) How hard does the hinge push, to the right and up?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A level beam 2.0 m long is hinged to a wall at its left end. A cable runs from the beam’s right end up to the wall and makes a 37 degree angle with the beam. A sign that weighs 60 N hangs from the right end.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 0,
+         "y2": 160,
+         "side": "left"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           184,
+           126
+          ],
+          [
+           24,
+           6
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           24,
+           126.0
+          ],
+          [
+           188,
+           126.0
+          ],
+          [
+           188,
+           134.0
+          ],
+          [
+           24,
+           134.0
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 24,
+         "y": 130,
+         "style": "pin"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           184,
+           134
+          ],
+          [
+           184,
+           150
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 184,
+         "y": 163,
+         "w": 54,
+         "h": 26,
+         "label": "60 N"
+        },
+        {
+         "k": "text",
+         "x": 98,
+         "y": 146,
+         "text": "beam, 120 N",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "angle",
+         "x": 184,
+         "y": 126,
+         "r": 40,
+         "from": 143,
+         "to": 180,
+         "label": "37°"
+        },
+        {
+         "k": "text",
+         "x": 116,
+         "y": 62,
+         "text": "cable",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          24,
+          196
+         ],
+         "to": [
+          184,
+          196
+         ],
+         "label": "2.0 m"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>(a) Draw four forces.</b> The cable and the sign pull at the end. The beam’s weight acts at its middle. The hinge pushes too.</p>",
+      "<p><b>Pick the axis.</b> The hinge’s push is unknown. Put the axis there, and it drops out. Counterclockwise is +.</p>",
+      "<p><b>(b) Balance the torques.</b> The part of the cable’s pull <i>T</i> at a right angle to the beam is across from 37°, so use sine: <i>T</i> sin 37° = 0.60<i>T</i>.<br>(2.0 m)(0.60<i>T</i>) − (1.0 m)(120 N) − (2.0 m)(60 N) = 0<br>(1.2 m)<i>T</i> = 240 N·m, so <i>T</i> = 200 N.</p>",
+      "<p><b>(c) Balance left and right.</b> The cable pulls left with (200 N)(0.80) = 160 N. So the hinge pushes right with 160 N.</p>",
+      "<p><b>Balance up and down.</b> The cable lifts with (200 N)(0.60) = 120 N of the 180 N total weight. The hinge lifts the other 60 N.</p>"
+     ],
+     "answer": "<p>(a) See the diagram.<br>(b) 200 N<br>(c) 160 N to the right, and 60 N up</p>",
+     "answerFigures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Force diagram of the beam. The cable’s pull, 200 N, starts at the right end and points up and to the left, 37 degrees above the beam. The sign pulls down there with 60 N. The beam’s weight, 120 N, points down at the middle. The hinge’s force starts at the left end and points right and slightly up.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           24,
+           106.0
+          ],
+          [
+           232,
+           106.0
+          ],
+          [
+           232,
+           114.0
+          ],
+          [
+           24,
+           114.0
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 24,
+         "y": 110,
+         "style": "pin"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228,
+          110
+         ],
+         "to": [
+          148,
+          50
+         ],
+         "kind": "force",
+         "label": "<i>T</i> (cable)"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228,
+          110
+         ],
+         "to": [
+          228,
+          140
+         ],
+         "kind": "force",
+         "label": "60 N (sign)"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          126,
+          110
+         ],
+         "to": [
+          126,
+          170
+         ],
+         "kind": "force",
+         "label": "120 N (Earth)"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          24,
+          110
+         ],
+         "to": [
+          104,
+          80
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>H</sub> (hinge)"
+        },
+        {
+         "k": "angle",
+         "x": 228,
+         "y": 110,
+         "r": 44,
+         "from": 143,
+         "to": 180,
+         "label": "37°"
+        }
+       ],
+       "caption": "The hinge’s force is one arrow. It points right and up."
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Which way is +?",
+     "html": "<ul><li>Here, counterclockwise is +. Choose clockwise instead, and you get the same answers.</li><li>A force comes out negative? Its size is right. It just points the other way.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Calculate” or “derive”:</b> name your axis and your + direction. Start from Σ<i>τ</i> = 0, then use Σ<i>F</i> = 0.</li><li><b>“Justify”:</b> link the facts: “<i>ω</i> is constant, so the net torque is zero.”</li><li><b>Force diagrams:</b> start each arrow where its force acts. Show every force, even one at the axis: it still counts in Σ<i>F</i>.</li><li><b>Graphs:</b> while Σ<i>τ</i> = 0, the <i>ω</i>–time graph is flat, but not always at zero.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a cable at a smaller angle",
+     "q": "<p>In “Hold up a sign,” you attach the cable lower on the wall. Now it makes a 30° angle with the beam instead of 37°. What happens to the cable’s pull?</p>",
+     "choices": [
+      "It grows, because a smaller part of it lifts",
+      "It shrinks, because the cable is shorter",
+      "It stays the same, because the weights didn’t change",
+      "It grows, because the weights’ torques grow"
+     ],
+     "answer": 0,
+     "explain": "<p><b>The cable still needs the same torque. But sin 30° is smaller than sin 37°, so less of the pull counts. The whole pull has to grow, to 240 N.</b></p><ul><li>A cable’s length doesn’t set its pull.</li><li>The weights didn’t change, so the <em>torque</em> stays the same, not the pull.</li><li>The weights and their lever arms are the same as before.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "A ladder against a smooth wall",
+     "problem": "<p>A uniform 200 N ladder leans against a wall with no friction. The floor has friction.</p><p>(a) How hard does the wall push?<br>(b) How big must the coefficient of static friction, <i>μ</i><sub>s</sub> (“mu”), be to keep the ladder from slipping?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A ladder leans against a wall on the right. Its foot is on the floor, 3.0 m from the wall. Its top touches the wall 4.0 m above the floor.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 180,
+         "y": 180
+        },
+        {
+         "k": "wall",
+         "x": 170,
+         "y1": 0,
+         "y2": 180,
+         "side": "right"
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           50,
+           180
+          ],
+          [
+           170,
+           20
+          ],
+          [
+           170,
+           28
+          ],
+          [
+           56,
+           180
+          ]
+         ]
+        },
+        {
+         "k": "measure",
+         "from": [
+          50,
+          204
+         ],
+         "to": [
+          170,
+          204
+         ],
+         "label": "3.0 m"
+        },
+        {
+         "k": "measure",
+         "from": [
+          202,
+          180
+         ],
+         "to": [
+          202,
+          20
+         ],
+         "label": "4.0 m"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Draw four forces.</b> The wall has no friction, so it pushes straight out, to the left. Gravity pulls down at the middle. At the foot, the floor pushes up (<i>F</i><sub>N</sub>) and friction (<i>f</i><sub>s</sub>) pushes toward the wall.</p>",
+      "<p><b>Pick the axis.</b> Two unknown forces act at the foot. Put the axis there, and both drop out. Counterclockwise is +.</p>",
+      "<p><b>Find the lever arms.</b> The wall pushes sideways, so its lever arm is the height, 4.0 m. Gravity pulls straight down, so its lever arm is the distance across to the middle: half of 3.0 m, or 1.5 m.</p>",
+      "<p><b>(a) Balance the torques.</b> (4.0 m)<i>F</i><sub>wall</sub> − (1.5 m)(200 N) = 0, so <i>F</i><sub>wall</sub> = (300 N·m)/(4.0 m) = 75 N.</p>",
+      "<p><b>(b) Balance the forces.</b> Left and right: <i>f</i><sub>s</sub> = 75 N. Up and down: <i>F</i><sub>N</sub> = 200 N. Friction can be at most <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> (topic 2.7). So <i>μ</i><sub>s</sub> must be at least (75 N)/(200 N) = 0.375, or about 0.38.</p>"
+     ],
+     "answer": "<p>(a) 75 N<br>(b) At least 0.38</p>",
+     "answerFigures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Force diagram of the ladder. At the foot, the floor pushes up with 200 N and friction pushes right with 75 N. At the middle, gravity pulls down with 200 N. At the top, the wall pushes left with 75 N. Dashed lines show the lever arms about the foot: 4.0 m for the wall’s push and 1.5 m for gravity.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           190
+          ],
+          [
+           180,
+           30
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 60,
+         "y": 190,
+         "style": "pin"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          180,
+          30
+         ],
+         "to": [
+          146,
+          30
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>wall</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          120,
+          110
+         ],
+         "to": [
+          120,
+          200
+         ],
+         "kind": "force",
+         "label": "200 N (Earth)"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          60,
+          190
+         ],
+         "to": [
+          60,
+          100
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>N</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          60,
+          190
+         ],
+         "to": [
+          94,
+          190
+         ],
+         "kind": "force",
+         "label": "<i>f</i><sub>s</sub>"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           180,
+           30
+          ],
+          [
+           236,
+           30
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           130,
+           190
+          ],
+          [
+           236,
+           190
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          228,
+          190
+         ],
+         "to": [
+          228,
+          30
+         ],
+         "label": "4.0 m"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           196
+          ],
+          [
+           60,
+           226
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           120,
+           204
+          ],
+          [
+           120,
+           226
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          60,
+          220
+         ],
+         "to": [
+          120,
+          220
+         ],
+         "label": "1.5 m"
+        }
+       ],
+       "caption": "The axis is the ladder’s foot. <i>F</i><sub>N</sub> and <i>f</i><sub>s</sub> act there, so they have no torque."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<b>Rotational equilibrium:</b> Σ<i>τ</i> = 0, so <i>ω</i> stays constant, at zero or any other value.",
+  "If the torques on a rigid object don’t cancel, <i>ω</i> must be changing.",
+  "Check Σ<i>F</i> and Σ<i>τ</i> separately: one can be zero while the other isn’t.",
+  "To <b>stay at rest</b>, an object needs both to be zero.",
+  "Two torques balance when <i>r</i><sub>1</sub><i>F</i><sub>1</sub> = <i>r</i><sub>2</sub><i>F</i><sub>2</sub>: half the force, twice the lever arm.",
+  "At rest, the torques cancel about <b>every</b> axis. Put yours at an unknown force, and it drops out.",
+  "When a plank is about to tip, the push from the support it lifts off is 0."
+ ],
+ "vocab": [
+  {
+   "term": "rotational equilibrium",
+   "def": "When the torques on an object add to zero, so its angular velocity stays constant."
+  },
+  {
+   "term": "translational equilibrium",
+   "def": "When the forces on an object add to zero, so its center’s velocity stays constant."
+  },
+  {
+   "term": "rigid",
+   "def": "Keeps its shape."
+  },
+  {
+   "term": "uniform",
+   "def": "Mass spread evenly, so the weight acts at the middle."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>A fan spins at a steady rate. What is the net torque on it? What does its graph of <i>ω</i> against time look like?</p>",
+   "a": "<p>Zero: a rigid object’s angular velocity is constant only if the net torque on it is zero. The graph is a flat line.</p>"
+  },
+  {
+   "q": "<p>Name an object with a net force on it but no net torque. Then name the opposite.</p>",
+   "a": "<p>A falling ball: gravity pulls at its center, so about the center there’s no torque. The opposite: a wheel on a fixed axle, speeding up. Its forces cancel, but its torques don’t.</p>"
+  },
+  {
+   "q": "<p>What must be true for an object to stay at rest?</p>",
+   "a": "<p>The forces on it add to zero, and so do the torques.</p>"
+  },
+  {
+   "q": "<p>You weigh half as much as your friend. How do you balance on a light seesaw?</p>",
+   "a": "<p>Sit twice as far from the pivot as your friend. The torques must match: <i>r</i><sub>1</sub><i>F</i><sub>1</sub> = <i>r</i><sub>2</sub><i>F</i><sub>2</sub>.</p>"
+  },
+  {
+   "q": "<p>A beam is at rest. Which axis should you choose for its torques, and why?</p>",
+   "a": "<p>One at a force you don’t know. Its lever arm is zero there, so it drops out.</p>"
+  },
+  {
+   "q": "<p>Why do the torques on an object at rest cancel about <em>every</em> axis?</p>",
+   "a": "<p>Sliding the axis by <i>d</i> changes the total torque by <i>d</i> × the net force. At rest, the net force is zero.</p>"
+  },
+  {
+   "q": "<p>A plank on two supports is about to tip. What do you know about the support it’s lifting off?</p>",
+   "a": "<p>Its push on the plank is 0.</p>"
+  }
+ ]
+}
