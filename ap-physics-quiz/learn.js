@@ -261,7 +261,7 @@
       case 'equation':
         return h('div', { class: 'lx-eqs' }, (b.items || []).map(function (it) {
           return h('div', { class: 'lx-eq' }, h('div', { class: 'lx-eq-top' }, h('span', { class: 'lx-eq-f', rich: it.eq }),
-            h('span', { class: 'chip ' + (it.sheet ? 'chip-accent' : 'chip-warn'), text: it.sheet ? 'On the equation sheet' : 'Not on the sheet: know it' })),
+            sheetChip(it.sheet, it.beyond)),
             h('div', { class: 'lx-text lx-eq-say', rich: it.say }))
         }))
       case 'example': return example(b)
@@ -327,7 +327,10 @@
   }
 
   // ---------- where an equation comes from ----------
-  function sheetChip(sheet) { return sheet === undefined || sheet === null ? null : h('span', { class: 'chip ' + (sheet ? 'chip-accent' : 'chip-warn'), text: sheet ? 'On the equation sheet' : 'Not on the sheet: know it' }) }
+  function sheetChip(sheet, beyond) {
+    if (sheet === undefined || sheet === null) return null
+    return h('span', { class: 'chip ' + (beyond ? '' : sheet ? 'chip-accent' : 'chip-warn'), text: beyond ? 'Beyond the exam: just for interest' : sheet ? 'On the equation sheet' : 'Not on the sheet: know it' })
+  }
   function symTable(list) {
     return h('dl', { class: 'lx-syms' }, list.map(function (x) {
       return h('div', { class: 'lx-sym' }, h('dt', { rich: x.sym }), h('dd', null, h('span', { rich: x.means }), x.unit ? h('span', { class: 'lx-sym-u', rich: x.unit }) : null))
@@ -343,7 +346,7 @@
     var steps = b.steps || [], shown = 0
     var ol = h('ol', { class: 'lx-steps lx-dsteps' })
     var tail = h('div', { class: 'lx-dres', hidden: !open },
-      h('div', { class: 'lx-eq lx-eq-res' }, h('p', { class: 'lx-call-k', text: 'Result' }), h('div', { class: 'lx-eq-top' }, h('span', { class: 'lx-eq-f', rich: b.result }), sheetChip(b.sheet))),
+      h('div', { class: 'lx-eq lx-eq-res' }, h('p', { class: 'lx-call-k', text: 'Result' }), h('div', { class: 'lx-eq-top' }, h('span', { class: 'lx-eq-f', rich: b.result }), sheetChip(b.sheet, b.beyond))),
       b.symbols && b.symbols.length ? h('div', { class: 'lx-dnote' }, h('p', { class: 'lx-call-k', text: 'What each symbol means' }), symTable(b.symbols)) : null,
       b.when ? h('div', { class: 'lx-dnote' }, h('p', { class: 'lx-call-k', text: 'When you can use it' }), h('div', { class: 'lx-text', rich: b.when })) : null,
       b.sense ? h('div', { class: 'lx-dnote' }, h('p', { class: 'lx-call-k', text: 'Does it make sense?' }), h('div', { class: 'lx-text', rich: b.sense })) : null)

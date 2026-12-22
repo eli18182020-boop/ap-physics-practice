@@ -43,6 +43,14 @@ checked blocks (up to 6,000 words).
 - Say each thing once. No "as we saw", no restating the figure in words, no lists of every special case.
 - No text block over 90 words, and never two text blocks in a row: put a picture, an equation or a question between.
 - Numbers that are easy to follow in your head (g = 10 m/s², masses like 2 kg and 5 kg), so the idea is what stands out.
+- `sheet` is true only for what the exam's sheet prints. It does NOT print: v_avg = Δx/Δt, a_avg = Δv/Δt, vector
+  components, F_g = mg, g = GM/r², v = 2πr/T, T = 2π/ω, F_c = mv²/r, conservation of energy or momentum, or table values
+  of rotational inertia. It does print: the three constant-acceleration equations and their rotational twins, x_cm,
+  a_sys = ΣF/m, |F_g| = Gm₁m₂/r², |F_f| ≤ |μF_N|, F_s = −kΔx, a_c = v²/r, K, W = Fd cos θ, ΔK = ΣW, U_s, U_G, ΔU_g = mgΔy,
+  P_avg, P_inst, p = mv, F_net = Δp/Δt, J = F_avgΔt = Δp, v_cm, v = rω, a_T = rα, τ, I = Σmr², I′ = I_cm + Md², α = Στ/I,
+  K = ½Iω², W = τΔθ, L = Iω, L = rmv sin θ, ΔL = τΔt, Δx_cm = rΔθ, T = 1/f, T_s, T_p, x = A cos(2πft), x = A sin(2πft),
+  ρ, P = F/A, P = P₀ + ρgh, P_gauge = ρgh, F_b = ρVg, A₁v₁ = A₂v₂, Bernoulli, and the sines of 0, 30, 37, 45, 53, 60, 90°.
+- `"beyond": true` on an equation item or derivation (only under Go deeper, with `sheet: false`) labels it as beyond the exam.
 - American spelling, as College Board writes it: labeled, gray, meter, center, traveled, modeled.
 - Explanations of checks: one sentence on why the answer is right, then a few words for each wrong choice.
 

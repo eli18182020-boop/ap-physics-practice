@@ -34,9 +34,15 @@
   function wrap(spec, child, maxW) {
     var f = document.createElement('figure')
     f.className = 'fig fig-' + spec.type
-    if (child.namespaceURI === NS) { f.setAttribute('role', 'img'); f.setAttribute('aria-label', spec.alt || 'Figure'); child.setAttribute('aria-hidden', 'true') }
+    // with a caption, the drawing itself carries the description, so a screen reader still reads the caption
+    if (child.namespaceURI === NS) {
+      var named = spec.caption ? child : f
+      named.setAttribute('role', 'img'); named.setAttribute('aria-label', spec.alt || 'Figure')
+      if (!spec.caption) child.setAttribute('aria-hidden', 'true')
+    }
     if (maxW) f.style.maxWidth = Math.round(maxW) + 'px'
     f.appendChild(child)
+    if (spec.caption) { var fc = document.createElement('figcaption'); fc.className = 'fig-cap'; Rich.fill(fc, spec.caption); f.appendChild(fc) }
     return f
   }
   function niceTicks(lo, hi, n) {

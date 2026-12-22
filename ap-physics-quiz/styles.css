@@ -122,7 +122,7 @@ figure.fig-svg { width: auto; }
 .fig-scroll { overflow-x: auto; max-width: 100%; }
 /* free-body diagrams and sketches in explanations (diagrams.js) */
 figure.fig-dg { width: 100%; }
-.fig-dg figcaption { font-size: .84rem; color: var(--ink-2); margin-top: 6px; line-height: 1.35; }
+.fig-dg figcaption, .fig-cap { font-size: .84rem; color: var(--ink-2); margin-top: 6px; line-height: 1.35; }
 svg.dg text { font-family: var(--font-ui); }
 .dg-t { fill: var(--fig-ink); paint-order: stroke; stroke: var(--fig-surface); stroke-width: 3px; stroke-linejoin: round; }
 .dg-tm { fill: var(--fig-ink2); } .dg-ta { fill: var(--dg-acc); } .dg-tv { fill: var(--dg-vel); } .dg-tc { fill: var(--dg-force); }
@@ -861,6 +861,7 @@ a.learn-item:focus-visible { box-shadow: var(--ring); outline: none; }
 .lx-demo-btns { gap: 8px; }
 .lx-demo-btns:empty { display: none; }
 .lx-demo-vals { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.lx-demo > .lx-demo-vals { margin-top: 12px; }
 .lx-demo-val { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; background: var(--surface-2); display: grid; gap: 2px; min-width: 9em; }
 .lx-demo-val dt { font-size: .8rem; color: var(--ink-2); }
 .lx-demo-val dd { margin: 0; font-weight: 600; font-size: 1.05rem; }

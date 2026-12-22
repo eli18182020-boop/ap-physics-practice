@@ -21,8 +21,13 @@ const { chromium } = require('playwright')
   const first = map.ready[0], id = first.replace('#learn-', '')
   await p.click('a.learn-item[href="' + first + '"]'); await p.waitForSelector('.lesson .lx-sec', { timeout: 15000 })
   const les = await p.evaluate(() => ({ h1: document.querySelector('h1').textContent, secs: document.querySelectorAll('.lx-sec[id^="lx-sec-"]').length, toc: document.querySelectorAll('.lx-toc a').length, checks: document.querySelectorAll('.lx-check').length, ex: document.querySelectorAll('.lx-ex').length, figs: document.querySelectorAll('.lesson figure').length, fallback: document.querySelectorAll('.fig-fallback').length, calls: document.querySelectorAll('.lx-call').length, hash: location.hash }))
-  ok(les.hash === first && les.secs >= 5 && les.toc === les.secs, 'lesson ' + id + ' opens with its sections and contents list: ' + JSON.stringify(les))
-  ok(les.checks >= 4 && les.ex >= 3 && les.figs >= 4 && les.fallback === 0, 'it shows its checks, worked examples and drawings, none failed to draw')
+  // what the lesson file holds outside the closed Go deeper boxes (figures shown before anything is opened)
+  const want = await p.evaluate(id => fetch('data/lessons/' + id + '.json').then(r => r.json()).then(L => {
+    const core = [].concat(...L.sections.map(s => s.blocks)).filter(b => !b.more), n = k => core.filter(b => b.kind === k).length
+    return { secs: L.sections.length, checks: n('check'), ex: n('example'), figs: core.reduce((t, b) => t + (/^(figures|example|check)$/.test(b.kind) && b.figures ? b.figures.length : 0), 0) }
+  }), id)
+  ok(les.hash === first && les.secs === want.secs && les.toc === les.secs, 'lesson ' + id + ' opens with its sections and contents list: ' + JSON.stringify(les))
+  ok(les.checks === want.checks && les.ex === want.ex && les.figs >= want.figs && want.figs >= 3 && les.fallback === 0, 'it shows every check, worked example and drawing in the lesson file, none failed to draw: ' + JSON.stringify(want))
   // contents link scrolls to a section without leaving the lesson
   await p.click('.lx-toc li:nth-child(3) a'); await p.waitForTimeout(300)
   ok(await p.evaluate(() => location.hash) === first && await p.evaluate(() => { const r = document.getElementById('lx-sec-2').getBoundingClientRect(); return r.top >= -2 && r.top < 200 }), 'a contents link jumps to its section')

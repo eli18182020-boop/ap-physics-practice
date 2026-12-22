@@ -273,7 +273,7 @@
       {
        "eq": "<i>v</i><sub>avg</sub> = Δ<i>x</i>/Δ<i>t</i>",
        "say": "<p><b>Average velocity</b> is displacement ÷ time, in m/s. Here: (+4 m)/(4 s) = +1 m/s.</p>",
-       "sheet": true
+       "sheet": false
       }
      ]
     },
@@ -1085,7 +1085,7 @@
       {
        "eq": "<i>a</i><sub>avg</sub> = Δ<i>v</i>/Δ<i>t</i>",
        "say": "<p><b>Average acceleration</b> is change in velocity ÷ time. Δ<i>v</i> is final − starting velocity, with signs.</p>",
-       "sheet": true
+       "sheet": false
       }
      ]
     },

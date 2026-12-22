@@ -2,310 +2,266 @@
  "topic": "2.1",
  "unit": 2,
  "title": "Systems and Center of Mass",
- "minutes": 75,
- "v": 2,
- "intro": "<p>Toss a hammer so that it tumbles. Every part of it swings around, yet one point flies along a smooth parabola, like a thrown ball. Two skaters pulling on a rope, a person walking along a floating raft, a firework bursting: each group has a point that moves as if the group were one simple object. That point is the <b>center of mass</b>.</p><p>This lesson opens Unit 2, the unit about forces: how to choose a <b>system</b>, where its center of mass is, and why only forces from outside can change how that point moves.</p>",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>Toss a hammer so it tumbles. Its ends swing wildly, but one point follows a smooth curve, just like a thrown ball. That point is its <b>center of mass</b>.</p><p>Where is it, and why can’t the tumbling disturb it? First, a skill for all of Unit 2: choosing your <b>system</b>.</p>",
  "goals": [
-  "Choose a system, say what is inside and outside it, and decide when it can be treated as one object.",
-  "Classify forces as internal or external to a system, and explain why internal forces cancel.",
-  "Calculate the center of mass of point masses on a line or in a plane with <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>, with numbers and with symbols.",
-  "Locate the center of mass of two objects, of uniform symmetric objects and of objects built from pieces.",
-  "Use <i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i>, and predict how a center of mass moves when the net external force is zero.",
-  "Plan and analyze a center-of-mass experiment, and justify claims by naming the system and its external forces."
+  "Choose a system, and tell internal forces from external ones.",
+  "Calculate a center of mass on a line and on a flat surface.",
+  "Find the center of mass of a symmetric object, or one built from parts.",
+  "Explain why only external forces can change how a center of mass moves."
  ],
  "before": [
   "1.1",
   "1.2",
-  "1.4",
   "1.5"
  ],
  "sections": [
   {
-   "title": "Choosing a system",
+   "title": "Choose your system: what is inside?",
    "blocks": [
-    {
-     "kind": "text",
-     "html": "<p>Two carts on a level track are joined by a string, and a person pulls cart B with a rope. What makes the carts speed up? It depends on which carts you mean: cart A alone is pulled by the string, but for the pair the string is just one of the parts. So physics starts by deciding what, exactly, you are studying.</p>"
-    },
     {
      "kind": "figures",
      "figures": [
       {
        "type": "scene",
        "legend": false,
-       "alt": "Two carts on a track joined by a string; a person on the right pulls cart B with a rope. A dashed boundary encloses cart A, the string and cart B.",
-       "caption": "System 1: both carts and the string between them. The person and the rope to the person are outside.",
+       "alt": "A person pushes block A, which touches block B, along a floor. A dashed boundary goes around both blocks. The push of the hand on A comes from outside the boundary and is drawn in blue. The pushes between A and B are both inside it and are drawn in gray.",
+       "caption": "You push A, and A pushes B. Blue: the push from outside. Gray: the pushes between the parts. (Up and down forces are not drawn.)",
        "items": [
         {
          "k": "ground",
          "x1": 0,
-         "x2": 330,
+         "x2": 300,
          "y": 130
         },
         {
-         "k": "cart",
-         "id": "A",
-         "x": 60,
-         "ground": 130,
-         "label": "A"
-        },
-        {
-         "k": "cart",
-         "id": "B",
-         "x": 170,
-         "ground": 130,
-         "label": "B"
-        },
-        {
-         "k": "rope",
-         "pts": [
-          [
-           90,
-           100
-          ],
-          [
-           140,
-           100
-          ]
-         ]
-        },
-        {
-         "k": "rope",
-         "pts": [
-          [
-           200,
-           97
-          ],
-          [
-           269.6,
-           89.2
-          ]
-         ]
-        },
-        {
          "k": "person",
-         "x": 290,
+         "x": 40,
          "ground": 130,
-         "h": 60,
-         "arms": "left"
-        },
-        {
-         "k": "line",
-         "pts": [
-          [
-           20,
-           66
-          ],
-          [
-           210,
-           66
-          ],
-          [
-           210,
-           140
-          ],
-          [
-           20,
-           140
-          ],
-          [
-           20,
-           66
-          ]
-         ],
-         "dash": true
-        },
-        {
-         "k": "text",
-         "x": 115,
-         "y": 56,
-         "text": "system: A + string + B",
-         "size": 12
-        }
-       ]
-      },
-      {
-       "type": "scene",
-       "legend": false,
-       "alt": "The same carts and string, but the dashed boundary encloses only cart A.",
-       "caption": "System 2: cart A alone. Now the string, cart B and the person are all outside.",
-       "items": [
-        {
-         "k": "ground",
-         "x1": 0,
-         "x2": 330,
-         "y": 130
-        },
-        {
-         "k": "cart",
-         "id": "A",
-         "x": 60,
-         "ground": 130,
-         "label": "A"
-        },
-        {
-         "k": "cart",
-         "id": "B",
-         "x": 170,
-         "ground": 130,
-         "label": "B"
-        },
-        {
-         "k": "rope",
-         "pts": [
-          [
-           90,
-           100
-          ],
-          [
-           140,
-           100
-          ]
-         ]
-        },
-        {
-         "k": "rope",
-         "pts": [
-          [
-           200,
-           97
-          ],
-          [
-           269.6,
-           89.2
-          ]
-         ]
-        },
-        {
-         "k": "person",
-         "x": 290,
-         "ground": 130,
-         "h": 60,
-         "arms": "left"
-        },
-        {
-         "k": "line",
-         "pts": [
-          [
-           22,
-           66
-          ],
-          [
-           100,
-           66
-          ],
-          [
-           100,
-           140
-          ],
-          [
-           22,
-           140
-          ],
-          [
-           22,
-           66
-          ]
-         ],
-         "dash": true
-        },
-        {
-         "k": "text",
-         "x": 61,
-         "y": 56,
-         "text": "system: A",
-         "size": 12
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "text",
-     "html": "<p>A <b>system</b> is the object, or group of objects, that you choose to analyze; everything else is the <b>environment</b> (or surroundings). A dashed <b>boundary</b> around the system shows what is inside: in the first drawing cart A, the string and cart B; in the second, cart A alone. Either choice is allowed. Pick the one whose behavior answers the question: “how fast do the carts speed up?” calls for the pair, and “how hard does the string pull on cart A?” calls for cart A alone.</p>"
-    },
-    {
-     "kind": "key",
-     "title": "The big idea: name the system first",
-     "html": "<p>Before any analysis, say what is inside: “The system is cart A, cart B and the string.” Every later step depends on that choice, and the AP exam gives credit for stating it.</p>"
-    },
-    {
-     "kind": "text",
-     "html": "<p>Often you do not care what goes on inside a system. To find how long a car takes to reach 30 m/s you ignore its spinning wheels and treat it as one object with one position, velocity and acceleration, as in Unit 1. That is the <b>point-object model</b>: when the parts’ motions relative to each other do not matter, the system acts like a single object with the system’s total mass. Section 3 finds where that object sits: at the system’s <b>center of mass</b>.</p><p>The model fails when the question is about the inside: how the parts move relative to each other, or how hard one part pulls on another.</p>"
-    },
-    {
-     "kind": "check",
-     "q": "<p>For which question can a car be treated as a single object, with one position and one velocity?</p>",
-     "choices": [
-      "How long the car takes to travel 50 km at 90 km/h",
-      "How fast the top of a wheel moves compared with the road",
-      "Which way the front wheels point in a turn",
-      "How the passengers lean when the car brakes"
-     ],
-     "answer": 0,
-     "explain": "<p><b>Correct: the travel time.</b> Only the motion of the car as a whole matters (50 km ÷ 90 km/h = 0.56 h).</p><ul><li>The top of a wheel moves relative to the car body.</li><li>The direction of the wheels concerns one part, not the whole car.</li><li>Leaning passengers are parts moving relative to the rest.</li></ul>"
-    },
-    {
-     "kind": "detail",
-     "title": "Words the exam uses",
-     "html": "<p>The exam either names the system (“the block and Earth”) or asks you to choose one and justify it. A system may be one object or many; its <b>total mass</b> is <i>M</i> = Σ<i>m</i>, where Σ (capital sigma) means “add up for every object”.</p>"
-    }
-   ]
-  },
-  {
-   "title": "Forces: internal or external",
-   "blocks": [
-    {
-     "kind": "text",
-     "html": "<p>Now push two blocks across a smooth, level floor: your hand pushes block A, and A pushes block B ahead of it. Which pushes matter for the motion of the pair?</p>"
-    },
-    {
-     "kind": "figures",
-     "figures": [
-      {
-       "type": "scene",
-       "legend": false,
-       "alt": "A person on the left pushes block A, which touches block B and pushes it along a smooth, level floor.",
-       "caption": "Your hand pushes A; A pushes B. Which of these pushes count depends on the system.",
-       "items": [
-        {
-         "k": "ground",
-         "x1": 0,
-         "x2": 290,
-         "y": 120
-        },
-        {
-         "k": "person",
-         "x": 50,
-         "ground": 120,
          "h": 64,
          "arms": "right"
         },
         {
          "k": "block",
-         "id": "A",
-         "x": 97,
-         "ground": 120,
-         "w": 50,
-         "h": 50,
-         "label": "A"
+         "x": 124,
+         "ground": 130,
+         "w": 116,
+         "h": 60
         },
         {
          "k": "block",
-         "id": "B",
-         "x": 152,
-         "ground": 120,
-         "w": 60,
-         "h": 60,
-         "label": "B"
+         "x": 234,
+         "ground": 130,
+         "w": 104,
+         "h": 60
         },
         {
          "k": "text",
-         "x": 240,
-         "y": 108,
-         "text": "smooth floor",
+         "x": 124,
+         "y": 118,
+         "text": "<b>A</b>",
+         "size": 14
+        },
+        {
+         "k": "text",
+         "x": 234,
+         "y": 118,
+         "text": "<b>B</b>",
+         "size": 14
+        },
+        {
+         "k": "arrow",
+         "from": [
+          66,
+          87
+         ],
+         "to": [
+          108,
+          87
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 100,
+         "y": 58,
+         "text": "hand on A",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          180,
+          87
+         ],
+         "to": [
+          152,
+          87
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 158,
+         "y": 58,
+         "text": "B on A",
          "size": 12,
          "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          184,
+          87
+         ],
+         "to": [
+          212,
+          87
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 207,
+         "y": 58,
+         "text": "A on B",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           62,
+           44
+          ],
+          [
+           292,
+           44
+          ],
+          [
+           292,
+           140
+          ],
+          [
+           62,
+           140
+          ],
+          [
+           62,
+           44
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 177,
+         "y": 33,
+         "text": "your system: A and B",
+         "size": 12
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same person and blocks. Now the dashed boundary goes around block B only, and the push of A on B is drawn in blue because it comes from outside.",
+       "caption": "A is outside now, so its push on B is blue.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 300,
+         "y": 130
+        },
+        {
+         "k": "person",
+         "x": 40,
+         "ground": 130,
+         "h": 64,
+         "arms": "right"
+        },
+        {
+         "k": "block",
+         "x": 124,
+         "ground": 130,
+         "w": 116,
+         "h": 60
+        },
+        {
+         "k": "block",
+         "x": 234,
+         "ground": 130,
+         "w": 104,
+         "h": 60
+        },
+        {
+         "k": "text",
+         "x": 124,
+         "y": 118,
+         "text": "<b>A</b>",
+         "size": 14
+        },
+        {
+         "k": "text",
+         "x": 234,
+         "y": 118,
+         "text": "<b>B</b>",
+         "size": 14
+        },
+        {
+         "k": "arrow",
+         "from": [
+          184,
+          87
+         ],
+         "to": [
+          212,
+          87
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 211,
+         "y": 58,
+         "text": "A on B",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           181,
+           44
+          ],
+          [
+           292,
+           44
+          ],
+          [
+           292,
+           140
+          ],
+          [
+           181,
+           140
+          ],
+          [
+           181,
+           44
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 33,
+         "text": "your system: B alone",
+         "size": 12
         }
        ]
       }
@@ -313,634 +269,338 @@
     },
     {
      "kind": "text",
-     "html": "<p>A <b>force</b> is a push or a pull that one object exerts on another: an <b>interaction</b>, with an object that exerts it and an object it acts on. It is a vector (topic 1.1), measured in <b>newtons</b> (N); a medium apple weighs about 1 N. The forces of this unit have names (topic 2.2 teaches each one):</p><ul><li>the <b>gravitational force</b> <i>F</i><sub>g</sub> (weight): Earth’s pull;</li><li>the <b>normal force</b> <i>F</i><sub>N</sub>: a surface’s push, perpendicular (“normal”) to it;</li><li><b>tension</b> <i>T</i>: a rope’s pull along its length;</li><li><b>friction</b> <i>f</i>: a surface’s push along itself, against sliding;</li><li>an <b>applied force</b>, such as a hand’s push.</li></ul><p>The <b>net force</b> on an object is the vector sum of all the forces on it. Along one line, add with signs: 12 N to the right and 5 N to the left give +12 N − 5 N = +7 N, a net force of 7 N to the right.</p>"
-    },
-    {
-     "kind": "text",
-     "html": "<p>One more fact, <b>Newton’s third law</b> (topic 2.3): when object A exerts a force on object B, B exerts a force on A that is equal in size and opposite in direction. Hook two spring scales together and pull: both read the same. The two forces of such a <b>third-law pair</b> are the same type and act on different objects.</p>"
-    },
-    {
-     "kind": "text",
-     "html": "<p>Once the system is chosen, sort every force on the objects inside it:</p><ul><li>An <b>internal force</b> is exerted on an object inside the system by another object inside the system.</li><li>An <b>external force</b> is exerted on an object inside the system by an object outside it.</li></ul><p>For the system “A and B”, your hand’s push, Earth’s pulls and the floor’s pushes are external, and the pushes between A and B are internal. For the system “B alone”, A’s push on B is external. The same force can be internal for one choice and external for another.</p><p>A <b>free-body diagram</b> shows one object or system by itself, with an arrow for every force exerted on it (topic 2.2 teaches how to draw them). Here are the diagrams for A, for B and for A + B.</p>"
-    },
-    {
-     "kind": "figures",
-     "figures": [
-      {
-       "type": "fbd",
-       "body": "box",
-       "name": "A",
-       "w": 50,
-       "h": 44,
-       "alt": "Free-body diagram of block A: the hand pushes right, B pushes left with a smaller force, the floor pushes up, Earth pulls down.",
-       "caption": "Block A alone: <i>F</i><sub>B on A</sub> is external to this system.",
-       "accel": {
-        "dir": 0
-       },
-       "forces": [
-        {
-         "label": "<i>F</i><sub>hand on A</sub>",
-         "dir": 0,
-         "size": 12
-        },
-        {
-         "label": "<i>F</i><sub>B on A</sub>",
-         "dir": 180,
-         "size": 8
-        },
-        {
-         "label": "<i>F</i><sub>N</sub>",
-         "dir": 90,
-         "size": 9.8
-        },
-        {
-         "label": "<i>F</i><sub>g</sub>",
-         "dir": 270,
-         "size": 9.8
-        }
-       ]
-      },
-      {
-       "type": "fbd",
-       "body": "box",
-       "name": "B",
-       "w": 56,
-       "h": 50,
-       "alt": "Free-body diagram of block B: A pushes it to the right, the floor pushes up, Earth pulls down.",
-       "caption": "Block B alone: <i>F</i><sub>A on B</sub> is the only sideways force.",
-       "accel": {
-        "dir": 0
-       },
-       "forces": [
-        {
-         "label": "<i>F</i><sub>A on B</sub>",
-         "dir": 0,
-         "size": 8
-        },
-        {
-         "label": "<i>F</i><sub>N</sub>",
-         "dir": 90,
-         "size": 19.6
-        },
-        {
-         "label": "<i>F</i><sub>g</sub>",
-         "dir": 270,
-         "size": 19.6
-        }
-       ]
-      },
-      {
-       "type": "fbd",
-       "body": "box",
-       "name": "A + B",
-       "w": 84,
-       "h": 50,
-       "alt": "Free-body diagram of the system of A and B together: only the hand push to the right, the floor pushing up and Earth pulling down. The pushes between A and B do not appear.",
-       "caption": "The system A + B: only external forces. The pair <i>F</i><sub>A on B</sub>, <i>F</i><sub>B on A</sub> is internal and cancels.",
-       "accel": {
-        "dir": 0
-       },
-       "forces": [
-        {
-         "label": "<i>F</i><sub>hand on A</sub>",
-         "dir": 0,
-         "size": 12
-        },
-        {
-         "label": "<i>F</i><sub>N</sub>",
-         "dir": 90,
-         "size": 29.4
-        },
-        {
-         "label": "<i>F</i><sub>g</sub>",
-         "dir": 270,
-         "size": 29.4
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "derive",
-     "title": "Why only external forces add up for a system",
-     "start": "<p>Start from the two blocks in the drawing, A and B, and add every force on each, as you would to find the net force on the pair.</p>",
-     "steps": [
-      {
-       "text": "<p>Group the forces: those from outside (the hand, Earth, the floor), then the two forces A and B exert on each other.</p>",
-       "eq": "Σ<i>F</i><sub>on system</sub> = Σ<i>F</i><sub>ext</sub> + (<i>F</i><sub>B on A</sub> + <i>F</i><sub>A on B</sub>)"
-      },
-      {
-       "text": "<p>The bracket holds a third-law pair: equal in size, opposite in direction, so it adds to zero.</p>",
-       "eq": "<i>F</i><sub>B on A</sub> = −<i>F</i><sub>A on B</sub>, so <i>F</i><sub>B on A</sub> + <i>F</i><sub>A on B</sub> = 0"
-      },
-      {
-       "text": "<p>With more objects inside, every internal force has its partner inside, so every internal pair cancels. Only the external forces are left.</p>",
-       "eq": "Σ<i>F</i><sub>on system</sub> = Σ<i>F</i><sub>ext</sub>"
-      }
-     ],
-     "result": "Σ<i>F</i><sub>on system</sub> = Σ<i>F</i><sub>ext</sub> (internal forces cancel in pairs)",
-     "sheet": false,
-     "symbols": [
-      {
-       "sym": "Σ<i>F</i><sub>on system</sub>",
-       "means": "vector sum of every force on every object in the system",
-       "unit": "N"
-      },
-      {
-       "sym": "Σ<i>F</i><sub>ext</sub>",
-       "means": "sum of the external forces only: the net external force",
-       "unit": "N"
-      }
-     ],
-     "when": "<p>Always, for any system: it uses only Newton’s third law. Internal forces still act on the individual objects.</p>",
-     "sense": "<p>A one-object system has only external forces, so nothing changes. Units: newtons on both sides.</p>"
+     "html": "<p>A <b>force</b> is a push or a pull by one object on another, measured in newtons (N). The objects you choose to study are your <b>system</b>. Everything else is the <b>environment</b>.</p><ul><li><b>External force:</b> something outside pushes or pulls on the system.</li><li><b>Internal force:</b> one part of the system acts on another part.</li></ul><p>A’s push on B never changed. Only your choice of system did.</p>"
     },
     {
      "kind": "check",
-     "q": "<p>Cart A and cart B are joined by a string, and a hand pulls cart B. For which system is the string’s pull on cart A an <b>internal</b> force?</p>",
+     "q": "<p>An apple falls from a tree. For which system is Earth’s pull on the apple an <b>internal</b> force?</p>",
      "choices": [
-      "Cart A alone",
-      "Cart A, the string and cart B",
-      "Cart B alone",
-      "The hand and cart B"
+      "The apple alone",
+      "The apple and the tree",
+      "The apple and Earth",
+      "None. Gravity is always external."
      ],
-     "answer": 1,
-     "explain": "<p><b>Correct: cart A, the string and cart B.</b> Both the string (which exerts the force) and cart A (which it acts on) are inside.</p><ul><li>Cart A alone: the string is outside, so its pull is external.</li><li>Cart B alone: the force acts on cart A, outside the system.</li><li>The hand and cart B: again the force acts on cart A, outside the system.</li></ul>"
+     "answer": 2,
+     "explain": "<p><b>Earth pulls, the apple is pulled, and both are inside.</b></p><ul><li>The apple alone, or with the tree: Earth is outside.</li><li>No force is <i>always</i> external. It depends on your system.</li></ul>"
     },
     {
-     "kind": "trap",
-     "title": "Mistake: counting forces the system exerts on its surroundings",
-     "html": "<p>Block A pushes back on your hand, but that force acts on the hand, not on the system, so it does not belong on the system’s free-body diagram. List only forces <em>on</em> objects inside the boundary.</p>"
-    },
-    {
-     "kind": "trap",
-     "title": "Mistake: “internal forces do nothing”",
-     "html": "<p>Internal forces cannot change the motion of the system as a whole (section 8), but they do change how the parts move: A’s push is what speeds B up. Internal means the pair cancels in the system’s total, not that it is unimportant.</p>"
+     "kind": "text",
+     "html": "<p>Do you only care how the whole system moves? Then treat it as <b>one dot</b> with all the mass (the object model, topic 1.2). A car on a long trip can be a dot. To study its wheels, it can’t.</p><p>The dot goes at the <b>center of mass</b>.</p>"
     },
     {
      "kind": "detail",
-     "title": "Notation: who pushes whom",
-     "html": "<p>Write the force exerted by A on B as <i>F</i><sub>A on B</sub>. Books use plain subscripts (<i>F</i><sub>AB</sub>) both ways, so the word “on” prevents mistakes.</p>"
+     "title": "A system is not always simple",
+     "html": "<ul><li>Parts can move in their own way: a car’s wheels spin while it rolls forward.</li><li>How parts hold together matters: steel is stiff, rubber stretches.</li><li>Mass can leave: a rocket gets lighter as its gas shoots out.</li><li>A push from outside can change the inside: sit on a couch, and its springs squash.</li></ul>"
     }
    ]
   },
   {
-   "title": "The center of mass: a mass-weighted average",
+   "title": "The center of mass: every kilogram counts once",
    "blocks": [
     {
-     "kind": "text",
-     "html": "<p>A light rod holds a 1.0 kg ball at one end and a 3.0 kg ball 4.0 m away. To replace the pair by one dot with the total mass, where should the dot go? The midpoint ignores that one ball is heavier. The answer is a <b>weighted average</b>: an average in which some values count more than others, like a course grade where the final exam counts three times as much as a quiz.</p><p>The <b>center of mass</b> of a system is the average position of its mass, weighted by mass: each kilogram counts once, wherever it is.</p>"
-    },
-    {
-     "kind": "derive",
-     "title": "Where <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> comes from",
-     "start": "<p>Start from symmetry and the ordinary average of a list of numbers.</p>",
-     "steps": [
-      {
-       "text": "<p>Two <em>equal</em> masses at <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub>: neither is special, so their center is halfway between them, the ordinary average.</p>",
-       "eq": "<i>x</i><sub>cm</sub> = (<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub>)/2"
-      },
-      {
-       "text": "<p>Unequal masses: cut each object into equal pieces of mass Δ<i>m</i> (1 kg pieces for 1 kg and 3 kg). Object 1 becomes <i>m</i><sub>1</sub>/Δ<i>m</i> pieces at <i>x</i><sub>1</sub>; object 2 becomes <i>m</i><sub>2</sub>/Δ<i>m</i> pieces at <i>x</i><sub>2</sub>.</p>",
-       "figures": [
-        {
-         "type": "scene",
-         "legend": false,
-         "alt": "A number line from 0 to 4 m. One 1 kg block sits at 0; a stack of three 1 kg blocks sits at 4 m. A dashed line at 3 m marks the average position of the four equal blocks.",
-         "caption": "The 3 kg object counts as three 1 kg pieces. The average of the four equal pieces’ positions is 3 m.",
-         "items": [
-          {
-           "k": "line",
-           "from": [
-            30,
-            122
-           ],
-           "to": [
-            320,
-            122
-           ],
-           "arrow": true
-          },
-          {
-           "k": "line",
-           "from": [
-            50,
-            117
-           ],
-           "to": [
-            50,
-            127
-           ]
-          },
-          {
-           "k": "text",
-           "x": 50,
-           "y": 140,
-           "text": "0",
-           "size": 12,
-           "muted": true
-          },
-          {
-           "k": "line",
-           "from": [
-            110,
-            117
-           ],
-           "to": [
-            110,
-            127
-           ]
-          },
-          {
-           "k": "text",
-           "x": 110,
-           "y": 140,
-           "text": "1 m",
-           "size": 12,
-           "muted": true
-          },
-          {
-           "k": "line",
-           "from": [
-            170,
-            117
-           ],
-           "to": [
-            170,
-            127
-           ]
-          },
-          {
-           "k": "text",
-           "x": 170,
-           "y": 140,
-           "text": "2 m",
-           "size": 12,
-           "muted": true
-          },
-          {
-           "k": "line",
-           "from": [
-            230,
-            117
-           ],
-           "to": [
-            230,
-            127
-           ]
-          },
-          {
-           "k": "text",
-           "x": 230,
-           "y": 140,
-           "text": "3 m",
-           "size": 12,
-           "muted": true
-          },
-          {
-           "k": "line",
-           "from": [
-            290,
-            117
-           ],
-           "to": [
-            290,
-            127
-           ]
-          },
-          {
-           "k": "text",
-           "x": 290,
-           "y": 140,
-           "text": "4 m",
-           "size": 12,
-           "muted": true
-          },
-          {
-           "k": "block",
-           "x": 50,
-           "y": 108,
-           "w": 34,
-           "h": 22,
-           "label": "1 kg"
-          },
-          {
-           "k": "block",
-           "x": 290,
-           "y": 108,
-           "w": 34,
-           "h": 22,
-           "label": "1 kg"
-          },
-          {
-           "k": "block",
-           "x": 290,
-           "y": 85,
-           "w": 34,
-           "h": 22,
-           "label": "1 kg"
-          },
-          {
-           "k": "block",
-           "x": 290,
-           "y": 62,
-           "w": 34,
-           "h": 22,
-           "label": "1 kg"
-          },
-          {
-           "k": "line",
-           "from": [
-            230,
-            40
-           ],
-           "to": [
-            230,
-            117
-           ],
-           "dash": true
-          },
-          {
-           "k": "text",
-           "x": 230,
-           "y": 30,
-           "text": "average: (0 + 4 + 4 + 4)/4 = 3 m",
-           "size": 12
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "text": "<p>All the pieces are equal, so average their positions: add every piece’s position and divide by the number of pieces.</p>",
-       "eq": "<i>x</i><sub>cm</sub> = [(<i>m</i><sub>1</sub>/Δ<i>m</i>)<i>x</i><sub>1</sub> + (<i>m</i><sub>2</sub>/Δ<i>m</i>)<i>x</i><sub>2</sub>] / [<i>m</i><sub>1</sub>/Δ<i>m</i> + <i>m</i><sub>2</sub>/Δ<i>m</i>]"
-      },
-      {
-       "text": "<p>Multiply the top and the bottom by Δ<i>m</i>: the piece size cancels.</p>",
-       "eq": "<i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub><i>x</i><sub>1</sub> + <i>m</i><sub>2</sub><i>x</i><sub>2</sub>)/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)"
-      },
-      {
-       "text": "<p>More objects add more terms. Σ means “add up for every object i”.</p>",
-       "eq": "<i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>"
-      }
-     ],
-     "result": "<i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> = (<i>m</i><sub>1</sub><i>x</i><sub>1</sub> + <i>m</i><sub>2</sub><i>x</i><sub>2</sub> + …)/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub> + …)",
-     "sheet": true,
-     "symbols": [
-      {
-       "sym": "<i>x</i><sub>cm</sub>",
-       "means": "position of the system’s center of mass",
-       "unit": "m"
-      },
-      {
-       "sym": "<i>m</i><sub>i</sub>",
-       "means": "mass of object i (always positive)",
-       "unit": "kg"
-      },
-      {
-       "sym": "<i>x</i><sub>i</sub>",
-       "means": "position of object i, with its sign, from the same origin",
-       "unit": "m"
-      },
-      {
-       "sym": "Σ<i>m</i><sub>i</sub>",
-       "means": "total mass <i>M</i> of the system",
-       "unit": "kg"
-      }
-     ],
-     "when": "<p>Point masses (small compared with the distances between them), or larger objects each placed at its own center of mass (section 7). All positions from one origin, in one unit. It is a definition, so it holds whether or not anything moves.</p>",
-     "sense": "<p>Units: kg·m/kg = m. Equal masses give the midpoint; <i>m</i><sub>1</sub> = 0 gives exactly <i>x</i><sub>2</sub>. With positive weights, <i>x</i><sub>cm</sub> always lies between the outermost masses.</p>"
-    },
-    {
-     "kind": "detail",
-     "title": "Origin, signs and units",
-     "html": "<p><b>Signs.</b> Choose one origin and one positive direction and give every position its sign: 1.5 m left of the origin is <i>x</i> = −1.5 m. Masses are always positive. <i>x</i><sub>cm</sub> is measured from <em>your</em> origin, so say which. An origin on one object removes a term, since 0 × <i>m</i> = 0.</p><p><b>Units.</b> The mass unit cancels (kg·m/kg = m), so grams may stay grams. Positions must share one unit (35 cm = 0.35 m), and the answer comes out in it. Round only the final answer.</p>"
-    },
-    {
-     "kind": "example",
-     "title": "Three blocks, one to the left of the origin",
-     "problem": "<p>From a mark on a straight track, with right positive: block A (2.0 kg) is 1.5 m to the left, block B (3.0 kg) is 0.50 m to the right and block C (5.0 kg) is 2.0 m to the right. Find their center of mass.</p>",
-     "steps": [
-      "<p>Signed positions: <i>x</i><sub>A</sub> = −1.5 m, <i>x</i><sub>B</sub> = +0.50 m, <i>x</i><sub>C</sub> = +2.0 m.</p>",
-      "<p>Products: (2.0 kg)(−1.5 m) = −3.0 kg·m, (3.0 kg)(0.50 m) = 1.5 kg·m, (5.0 kg)(2.0 m) = 10.0 kg·m. Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub> = 8.5 kg·m and Σ<i>m</i><sub>i</sub> = 10.0 kg.</p>",
-      "<p><i>x</i><sub>cm</sub> = 8.5 kg·m/10.0 kg = 0.85 m.</p>",
-      "<p>Check with the origin at block A: positions 0, 2.0 m and 3.5 m give (0 + 6.0 + 17.5) kg·m/10.0 kg = 2.35 m from A, and 2.35 m − 1.5 m = 0.85 m from the mark. Same point; only the coordinate depends on the origin.</p>"
-     ],
-     "answer": "<p><i>x</i><sub>cm</sub> = 0.85 m, right of the mark, between B and C: the 5.0 kg block far to the right outweighs the 2.0 kg block on the left.</p>",
+     "kind": "figures",
      "figures": [
       {
        "type": "scene",
        "legend": false,
-       "alt": "A track with a mark at the origin. Block A, 2.0 kg, is 1.5 m left of the mark; block B, 3.0 kg, is 0.50 m right of it; block C, 5.0 kg, is 2.0 m right of it.",
-       "caption": "Right is positive, origin at the mark.",
+       "alt": "A number line from 0 to 4 m. One 1 kg block sits at 0; a stack of three 1 kg blocks sits at 4 m. A dashed line at 3 m marks the center of mass, the average position of the four blocks.",
+       "caption": "A 1 kg object at 0, and a 3 kg object at 4 m drawn as three 1 kg blocks.",
        "items": [
         {
          "k": "line",
          "from": [
-          10,
-          110
+          30,
+          122
          ],
          "to": [
-          270,
-          110
+          320,
+          122
          ],
          "arrow": true
         },
         {
-         "k": "block",
-         "x": 30.0,
-         "ground": 110,
-         "w": 30,
-         "h": 22,
-         "label": "A"
-        },
-        {
-         "k": "block",
-         "x": 150.0,
-         "ground": 110,
-         "w": 34,
-         "h": 26,
-         "label": "B"
-        },
-        {
-         "k": "block",
-         "x": 240.0,
-         "ground": 110,
-         "w": 40,
-         "h": 32,
-         "label": "C"
-        },
-        {
-         "k": "text",
-         "x": 30.0,
-         "y": 74,
-         "text": "2.0 kg",
-         "size": 12
-        },
-        {
-         "k": "text",
-         "x": 150.0,
-         "y": 70,
-         "text": "3.0 kg",
-         "size": 12
-        },
-        {
-         "k": "text",
-         "x": 240.0,
-         "y": 64,
-         "text": "5.0 kg",
-         "size": 12
-        },
-        {
          "k": "line",
          "from": [
-          120,
-          104
+          50,
+          117
          ],
          "to": [
-          120,
-          116
-         ]
-        },
-        {
-         "k": "line",
-         "from": [
-          240.0,
-          110
-         ],
-         "to": [
-          240.0,
-          116
-         ]
-        },
-        {
-         "k": "line",
-         "from": [
-          150.0,
-          110
-         ],
-         "to": [
-          150.0,
-          116
-         ]
-        },
-        {
-         "k": "line",
-         "from": [
-          30.0,
-          110
-         ],
-         "to": [
-          30.0,
-          116
+          50,
+          127
          ]
         },
         {
          "k": "text",
-         "x": 30.0,
-         "y": 126,
-         "text": "−1.5 m",
-         "size": 12,
-         "muted": true
-        },
-        {
-         "k": "text",
-         "x": 120,
-         "y": 126,
+         "x": 50,
+         "y": 140,
          "text": "0",
          "size": 12,
          "muted": true
         },
         {
+         "k": "line",
+         "from": [
+          110,
+          117
+         ],
+         "to": [
+          110,
+          127
+         ]
+        },
+        {
          "k": "text",
-         "x": 154.0,
-         "y": 126,
-         "text": "0.50 m",
+         "x": 110,
+         "y": 140,
+         "text": "1 m",
          "size": 12,
          "muted": true
         },
         {
+         "k": "line",
+         "from": [
+          170,
+          117
+         ],
+         "to": [
+          170,
+          127
+         ]
+        },
+        {
          "k": "text",
-         "x": 240.0,
-         "y": 126,
-         "text": "2.0 m",
+         "x": 170,
+         "y": 140,
+         "text": "2 m",
          "size": 12,
          "muted": true
         },
         {
+         "k": "line",
+         "from": [
+          230,
+          117
+         ],
+         "to": [
+          230,
+          127
+         ]
+        },
+        {
          "k": "text",
-         "x": 280,
-         "y": 110,
-         "text": "+<i>x</i>",
-         "anchor": "start",
+         "x": 230,
+         "y": 140,
+         "text": "3 m",
          "size": 12,
          "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          290,
+          117
+         ],
+         "to": [
+          290,
+          127
+         ]
+        },
+        {
+         "k": "text",
+         "x": 290,
+         "y": 140,
+         "text": "4 m",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "block",
+         "x": 50,
+         "y": 108,
+         "w": 34,
+         "h": 22,
+         "label": "1 kg"
+        },
+        {
+         "k": "block",
+         "x": 290,
+         "y": 108,
+         "w": 34,
+         "h": 22,
+         "label": "1 kg"
+        },
+        {
+         "k": "block",
+         "x": 290,
+         "y": 85,
+         "w": 34,
+         "h": 22,
+         "label": "1 kg"
+        },
+        {
+         "k": "block",
+         "x": 290,
+         "y": 62,
+         "w": 34,
+         "h": 22,
+         "label": "1 kg"
+        },
+        {
+         "k": "line",
+         "from": [
+          230,
+          40
+         ],
+         "to": [
+          230,
+          117
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 230,
+         "y": 30,
+         "text": "center of mass: 3 m",
+         "size": 12
         }
        ]
       }
      ]
     },
     {
-     "kind": "check",
-     "q": "<p>A 1.0 kg ball is at <i>x</i> = 0 and a 4.0 kg ball is at <i>x</i> = 5.0 m. Where is the center of mass of the two balls?</p>",
-     "choices": [
-      "<i>x</i> = 1.0 m",
-      "<i>x</i> = 2.5 m",
-      "<i>x</i> = 4.0 m",
-      "<i>x</i> = 5.0 m"
+     "kind": "text",
+     "html": "<p>Where should one dot for both objects go? Not in the middle: one has three times the mass. So count every kilogram once. The <b>center of mass</b> (cm) is the average position of all the kilograms.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where the center of mass equation comes from",
+     "start": "<p>Average the positions of the four 1 kg blocks in the picture.</p>",
+     "steps": [
+      {
+       "text": "<p>Add up the positions, then divide by how many there are.</p>",
+       "eq": "<i>x</i><sub>cm</sub> = (0 + 4 m + 4 m + 4 m)/4 = 3 m"
+      },
+      {
+       "text": "<p>4 + 4 + 4 is 3 × 4, so multiply each position by its kilograms. The bottom is the total mass.</p>",
+       "eq": "<i>x</i><sub>cm</sub> = [(1 kg)(0) + (3 kg)(4 m)]/(1 kg + 3 kg) = 3 m"
+      },
+      {
+       "text": "<p>Now use letters. The small 1 and 2 only say which object.</p>",
+       "eq": "<i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub><i>x</i><sub>1</sub> + <i>m</i><sub>2</sub><i>x</i><sub>2</sub>)/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)"
+      },
+      {
+       "text": "<p>More objects add more terms. Σ (“sigma”) means “add them all up”, and i stands for each object.</p>",
+       "eq": "<i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>"
+      }
      ],
-     "answer": 2,
-     "explain": "<p><b>Correct: 4.0 m.</b> <i>x</i><sub>cm</sub> = (1.0 kg × 0 + 4.0 kg × 5.0 m)/5.0 kg = 4.0 m, nearer the heavier ball.</p><ul><li>1.0 m: the weighting turned backward, toward the lighter ball.</li><li>2.5 m: the midpoint ignores the masses.</li><li>5.0 m: only if the light ball had no mass.</li></ul>"
+     "result": "<i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>x</i><sub>cm</sub>",
+       "means": "position of the center of mass",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>m</i><sub>i</sub>",
+       "means": "mass of each object",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>x</i><sub>i</sub>",
+       "means": "position of each object, with its sign",
+       "unit": "m"
+      },
+      {
+       "sym": "Σ<i>m</i><sub>i</sub>",
+       "means": "total mass",
+       "unit": "kg"
+      }
+     ],
+     "when": "<p>For a big object, use the position of its own center (section 5).</p>",
+     "sense": "<p>Two equal masses give the halfway point. The answer always lands between the outermost objects.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Zero point, signs and units",
+     "html": "<ul><li>Measure every position from one zero point, the <b>origin</b>. Positions to its left are usually negative.</li><li>Grams are fine if every mass is in grams, since that unit cancels.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up a center of mass on a line",
+     "intro": "<p>Fill in the sums.</p>",
+     "items": [
+      {
+       "title": "One mass on the left",
+       "situation": "<p>A 3.0 kg ball is 2.0 m left of the origin. A 1.0 kg ball is at 0. A 2.0 kg ball is 6.0 m to the right.</p>",
+       "setup": [
+        "<i>x</i><sub>cm</sub> = [(3.0 kg)(−2.0 m) + (1.0 kg)(0) + (2.0 kg)(6.0 m)]/(6.0 kg)",
+        "= (−6.0 + 0 + 12.0) kg·m/(6.0 kg) = +1.0 m"
+       ],
+       "note": "<p>The ball at 0 still counts on the bottom.</p>"
+      },
+      {
+       "title": "Find a missing mass",
+       "situation": "<p>A 3.0 kg ball is at 0 and a ball of mass <i>M</i> is at 2.0 m. Their center of mass is at 1.5 m. Find <i>M</i>.</p>",
+       "setup": [
+        "1.5 m = <i>M</i>(2.0 m)/(3.0 kg + <i>M</i>)",
+        "4.5 kg·m + (1.5 m)<i>M</i> = (2.0 m)<i>M</i>",
+        "4.5 kg·m = (0.5 m)<i>M</i>  →  <i>M</i> = 9.0 kg"
+       ],
+       "note": "<p>Line 2 multiplies both sides by the bottom.</p>"
+      },
+      {
+       "title": "Only letters",
+       "situation": "<p>Balls of mass <i>m</i> and 3<i>m</i> are a distance <i>L</i> apart. How far from ball <i>m</i> is the center of mass?</p>",
+       "setup": [
+        "<i>x</i><sub>cm</sub> = [<i>m</i>(0) + 3<i>m</i>(<i>L</i>)]/(<i>m</i> + 3<i>m</i>) = 3<i>L</i>/4"
+       ],
+       "note": "<p><i>m</i> cancels: only the ratio of the masses matters.</p>"
+      }
+     ]
     },
     {
      "kind": "trap",
      "title": "Mistake: dividing by the number of objects",
-     "html": "<p>For 2 kg at 0 and 6 kg at 4 m, (2 × 0 + 6 × 4)/2 = 12 m is not even between the blocks. Divide by the total mass, never by the number of objects; the answer must lie between the outermost masses.</p>"
+     "html": "<p>For 2 kg at 0 and 6 kg at 4 m, dividing by 2 gives 12 m. That is not even between them! Divide by the total mass: (6 kg)(4 m)/(8 kg) = 3 m.</p>"
     },
     {
      "kind": "setups",
-     "title": "Setting up <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>",
-     "intro": "<p>Choose an origin and a positive direction, write each signed position, then solve for the unknown.</p>",
+     "title": "More setups: mixed units, three letters, a new origin",
+     "intro": "<p>The same equation, with a small twist each time.</p>",
      "items": [
       {
-       "title": "A mass left of the origin",
-       "situation": "<p>Measured from the middle of a bench, right positive: 3.0 kg is 2.0 m to the left, 1.0 kg is at the middle and 2.0 kg is 4.0 m to the right.</p>",
-       "setup": [
-        "<i>x</i><sub>cm</sub> = [(3.0)(−2.0) + (1.0)(0) + (2.0)(4.0)] kg·m/6.0 kg",
-        "= (−6.0 + 0 + 8.0) kg·m/6.0 kg = 0.333 m ≈ 0.33 m"
-       ],
-       "note": "<p>Dropping the sign would give 14 kg·m/6.0 kg = 2.3 m, as if the 3.0 kg mass sat on the right. With 3.0 kg on the left, the center of mass must stay close to the middle.</p>"
-      },
-      {
-       "title": "Grams, centimetres and a kilogram",
-       "situation": "<p>On a light meter stick, a 50.0 g mass hangs at the 20.0 cm mark and a 0.200 kg mass at the 90.0 cm mark. Where is their center of mass?</p>",
+       "title": "Grams and a kilogram",
+       "situation": "<p>A 50.0 g mass hangs at the 20.0 cm mark of a very light stick, and a 0.200 kg mass at the 90.0 cm mark. Find the center of mass.</p>",
        "setup": [
         "0.200 kg = 200 g, so both masses are in grams",
-        "<i>x</i><sub>cm</sub> = [(50.0 g)(20.0 cm) + (200 g)(90.0 cm)]/250 g",
-        "= 19,000 g·cm/250 g = 76.0 cm = 0.760 m"
+        "<i>x</i><sub>cm</sub> = [(50.0 g)(20.0 cm) + (200 g)(90.0 cm)]/(250 g)",
+        "= 19,000 g·cm/(250 g) = 76.0 cm"
        ],
-       "note": "<p>Mass units cancel only when top and bottom use the same one. Centimetres in give centimetres out.</p>"
+       "note": "<p>Centimeters go in, so centimeters come out.</p>"
       },
       {
-       "title": "An unknown mass",
-       "situation": "<p>A 3.0 kg ball is at <i>x</i> = 0 and a ball of unknown mass <i>m</i> at <i>x</i> = 2.0 m. Their center of mass is at <i>x</i> = 1.5 m. Find <i>m</i>.</p>",
-       "setup": [
-        "multiply by the total mass first: (1.5 m)(3.0 kg + <i>m</i>) = (3.0 kg)(0) + (2.0 m)<i>m</i>",
-        "4.5 kg·m + (1.5 m)<i>m</i> = (2.0 m)<i>m</i>",
-        "4.5 kg·m = (0.50 m)<i>m</i>  →  <i>m</i> = 9.0 kg"
-       ],
-       "note": "<p>Check: (9.0 kg)(2.0 m)/12.0 kg = 1.5 m. The center of mass is near the unknown ball, so it had to be the heavier one.</p>"
-      },
-      {
-       "title": "Symbolic",
-       "situation": "<p>Masses <i>m</i>, 2<i>m</i> and 3<i>m</i> are at <i>x</i> = 0, <i>L</i> and 2<i>L</i>. Find <i>x</i><sub>cm</sub>.</p>",
+       "title": "Three letters",
+       "situation": "<p>Masses <i>m</i>, 2<i>m</i> and 3<i>m</i> sit at 0, <i>L</i> and 2<i>L</i>. Find <i>x</i><sub>cm</sub>.</p>",
        "setup": [
         "<i>x</i><sub>cm</sub> = [<i>m</i>(0) + 2<i>m</i>(<i>L</i>) + 3<i>m</i>(2<i>L</i>)]/(<i>m</i> + 2<i>m</i> + 3<i>m</i>)",
-        "= 8<i>mL</i>/6<i>m</i> = 4<i>L</i>/3"
+        "= 8<i>mL</i>/(6<i>m</i>) = 4<i>L</i>/3"
        ],
-       "note": "<p><i>m</i> cancels: only the mass ratios matter.</p>"
+       "note": "<p>It lies between <i>L</i> and 2<i>L</i>, where most of the mass is.</p>"
+      },
+      {
+       "title": "A different origin",
+       "situation": "<p>Take “One mass on the left” from above, but put the origin at the 3.0 kg ball. The balls are now at 0, 2.0 m and 8.0 m.</p>",
+       "setup": [
+        "<i>x</i><sub>cm</sub> = [(3.0 kg)(0) + (1.0 kg)(2.0 m) + (2.0 kg)(8.0 m)]/(6.0 kg)",
+        "= 18.0 kg·m/(6.0 kg) = 3.0 m from the 3.0 kg ball",
+        "3.0 m − 2.0 m = 1.0 m right of the old origin"
+       ],
+       "note": "<p>It is the same point as before. Only its number changes.</p>"
       }
-     ]
+     ],
+     "more": true
     }
    ]
   },
@@ -948,17 +608,13 @@
    "title": "Two objects: closer to the heavier one",
    "blocks": [
     {
-     "kind": "text",
-     "html": "<p>For two objects there is a shortcut. On the rod with 1.0 kg and 3.0 kg balls 4.0 m apart, the formula gives 3.0 m from the light ball and 1.0 m from the heavy one. The distances are in the ratio 3 : 1, the masses 1 : 3: the inverse ratio.</p>"
-    },
-    {
      "kind": "figures",
      "figures": [
       {
        "type": "scene",
        "legend": false,
        "alt": "A light rod 4.0 m long with a 1.0 kg ball at the left end and a 3.0 kg ball at the right end. The center of mass is marked 3.0 m from the light ball and 1.0 m from the heavy ball.",
-       "caption": "The masses are in the ratio 1 : 3, the distances in the ratio 3 : 1.",
+       "caption": "Three times the mass, one third of the distance.",
        "items": [
         {
          "k": "line",
@@ -1039,249 +695,157 @@
      ]
     },
     {
-     "kind": "derive",
-     "title": "Where <i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub> comes from",
-     "start": "<p>Start from <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> for two masses a distance <i>L</i> apart, with the origin at the center of mass itself.</p>",
-     "steps": [
-      {
-       "text": "<p>Then <i>x</i><sub>cm</sub> = 0, <i>x</i><sub>1</sub> = −<i>d</i><sub>1</sub> and <i>x</i><sub>2</sub> = +<i>d</i><sub>2</sub>.</p>",
-       "eq": "0 = [<i>m</i><sub>1</sub>(−<i>d</i><sub>1</sub>) + <i>m</i><sub>2</sub><i>d</i><sub>2</sub>]/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)"
-      },
-      {
-       "text": "<p>A fraction is zero only when its top is zero.</p>",
-       "eq": "<i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>, so <i>d</i><sub>1</sub>/<i>d</i><sub>2</sub> = <i>m</i><sub>2</sub>/<i>m</i><sub>1</sub>"
-      },
-      {
-       "text": "<p>The distances add up to the separation, <i>d</i><sub>2</sub> = <i>L</i> − <i>d</i><sub>1</sub>. Substitute and collect the <i>d</i><sub>1</sub> terms.</p>",
-       "eq": "<i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub>(<i>L</i> − <i>d</i><sub>1</sub>)  →  (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>L</i>"
-      },
-      {
-       "text": "<p>Divide by the total mass; <i>d</i><sub>2</sub> follows the same way.</p>",
-       "eq": "<i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>L</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>),  <i>d</i><sub>2</sub> = <i>m</i><sub>1</sub><i>L</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)"
-      }
-     ],
-     "result": "<i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>;  <i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>L</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)",
-     "sheet": false,
-     "symbols": [
-      {
-       "sym": "<i>d</i><sub>1</sub>, <i>d</i><sub>2</sub>",
-       "means": "distances from mass 1 and from mass 2 to the center of mass",
-       "unit": "m"
-      },
-      {
-       "sym": "<i>L</i>",
-       "means": "separation of the two masses, <i>d</i><sub>1</sub> + <i>d</i><sub>2</sub>",
-       "unit": "m"
-      },
-      {
-       "sym": "<i>m</i><sub>1</sub>, <i>m</i><sub>2</sub>",
-       "means": "the two masses",
-       "unit": "kg"
-      }
-     ],
-     "when": "<p>Two point masses, or two objects each at its own center of mass. For more objects use the full sum or combine them two at a time (section 7). Distances are positive sizes.</p>",
-     "sense": "<p>Equal masses: <i>d</i><sub>1</sub> = <i>L</i>/2. Huge <i>m</i><sub>2</sub>: <i>d</i><sub>1</sub> → <i>L</i>. Doubling <i>m</i><sub>2</sub> from <i>m</i><sub>1</sub> to 2<i>m</i><sub>1</sub> moves <i>d</i><sub>1</sub> from <i>L</i>/2 to 2<i>L</i>/3, not to <i>L</i>. Units: m.</p>"
+     "kind": "text",
+     "html": "<p>The heavier object is always closer. Why? Measure from the center of mass itself. The average position is then 0, so mass × distance must match on the two sides: (1.0 kg)(3.0 m) = (3.0 kg)(1.0 m).</p>"
     },
     {
-     "kind": "example",
-     "title": "The center of mass of Earth and the Moon",
-     "problem": "<p>Earth (5.97 × 10<sup>24</sup> kg) and the Moon (7.35 × 10<sup>22</sup> kg) are 3.84 × 10<sup>8</sup> m apart, center to center. How far from Earth’s center is the center of mass of the Earth–Moon system? Is it inside Earth (radius 6.37 × 10<sup>6</sup> m)?</p>",
-     "steps": [
-      "<p>Earth’s radius is 1/60 of the separation, so treat both as point masses at their centers. With Earth as mass 1, <i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>L</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>).</p>",
-      "<p>Top: (7.35 × 10<sup>22</sup> kg)(3.84 × 10<sup>8</sup> m) = 2.822 × 10<sup>31</sup> kg·m. Bottom: 5.97 × 10<sup>24</sup> kg + 0.0735 × 10<sup>24</sup> kg = 6.044 × 10<sup>24</sup> kg.</p>",
-      "<p><i>d</i><sub>Earth</sub> = 2.822 × 10<sup>31</sup> kg·m ÷ 6.044 × 10<sup>24</sup> kg = 4.67 × 10<sup>6</sup> m. That is less than Earth’s radius: inside Earth, about 1,700 km below the surface.</p>",
-      "<p>Sense: Earth has 81.2 times the Moon’s mass, so its distance is 1/(81.2 + 1) = 1/82.2 of the separation: 3.84 × 10<sup>8</sup> m ÷ 82.2 = 4.67 × 10<sup>6</sup> m.</p>"
-     ],
-     "answer": "<p>4.67 × 10<sup>6</sup> m from Earth’s center: inside Earth.</p>"
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>",
+       "say": "<p><i>d</i><sub>1</sub> and <i>d</i><sub>2</sub> are the distances to the center of mass. Two objects only.</p>",
+       "sheet": false
+      }
+     ]
     },
     {
      "kind": "demo",
-     "title": "Two masses: where is the center of mass?",
-     "intro": "<p>Mass 1 sits at the origin and mass 2 a distance <i>L</i> to its right. Move the sliders, or press Play to make mass 2 heavier. The graph shows <i>x</i><sub>cm</sub> against <i>m</i><sub>2</sub> for your <i>m</i><sub>1</sub> and <i>L</i>.</p>",
+     "title": "Two balls on a rod",
+     "intro": "<p>This rod is 6.0 m long, with almost no mass.</p>",
      "params": [
       {
        "id": "m1",
-       "label": "Mass 1",
+       "label": "Ball 1",
        "sym": "<i>m</i><sub>1</sub>",
-       "min": 0.5,
-       "max": 10,
-       "step": 0.5,
+       "min": 1,
+       "max": 7,
+       "step": 2,
        "value": 1,
        "unit": "kg"
       },
       {
        "id": "m2",
-       "label": "Mass 2",
+       "label": "Ball 2",
        "sym": "<i>m</i><sub>2</sub>",
-       "min": 0.5,
-       "max": 10,
-       "step": 0.5,
+       "min": 1,
+       "max": 7,
+       "step": 2,
        "value": 3,
        "unit": "kg"
-      },
-      {
-       "id": "L",
-       "label": "Separation",
-       "sym": "<i>L</i>",
-       "min": 1,
-       "max": 8,
-       "step": 0.5,
-       "value": 4,
-       "unit": "m"
       }
      ],
      "values": [
       {
-       "id": "M",
-       "label": "Total mass",
-       "sym": "<i>M</i>",
-       "expr": "m1 + m2",
-       "unit": "kg",
-       "digits": 1
-      },
-      {
-       "id": "xc",
-       "label": "Center of mass, from mass 1",
-       "sym": "<i>x</i><sub>cm</sub> = <i>d</i><sub>1</sub>",
-       "expr": "m2*L/M",
+       "id": "d1",
+       "label": "Distance, ball 1",
+       "sym": "<i>d</i><sub>1</sub>",
+       "expr": "6*m2/(m1 + m2)",
        "unit": "m",
        "digits": 2
       },
       {
-       "id": "dd2",
-       "label": "Distance from mass 2",
+       "id": "d2",
+       "label": "Distance, ball 2",
        "sym": "<i>d</i><sub>2</sub>",
-       "expr": "L - xc",
+       "expr": "6 - d1",
        "unit": "m",
        "digits": 2
       },
       {
-       "id": "rd",
-       "label": "Distance ratio",
-       "sym": "<i>d</i><sub>1</sub>/<i>d</i><sub>2</sub>",
-       "expr": "xc/dd2",
+       "id": "p1",
+       "label": "Mass × distance, ball 1",
+       "sym": "<i>m</i><sub>1</sub><i>d</i><sub>1</sub>",
+       "expr": "m1*d1",
+       "unit": "kg·m",
        "digits": 2
       },
       {
-       "id": "rm",
-       "label": "Mass ratio",
-       "sym": "<i>m</i><sub>2</sub>/<i>m</i><sub>1</sub>",
-       "expr": "m2/m1",
+       "id": "p2",
+       "label": "Mass × distance, ball 2",
+       "sym": "<i>m</i><sub>2</sub><i>d</i><sub>2</sub>",
+       "expr": "m2*d2",
+       "unit": "kg·m",
        "digits": 2
-      }
-     ],
-     "plots": [
-      {
-       "alt": "Center of mass position against mass 2, for mass 1 = {m1|1} kg and separation {L|1} m: the curve rises from 0 toward {L|1} m; now mass 2 = {m2|1} kg gives {xc|2} m.",
-       "xLabel": "Mass 2 (kg)",
-       "yLabel": "Center of mass from mass 1 (m)",
-       "x": {
-        "min": 0,
-        "max": 10
-       },
-       "y": {
-        "min": 0,
-        "max": "=1.1*L"
-       },
-       "curves": [
-        {
-         "name": "<i>x</i><sub>cm</sub>",
-         "var": "s",
-         "from": "0",
-         "to": "10",
-         "y": "s*L/(m1 + s)"
-        },
-        {
-         "name": "position of mass 2",
-         "var": "s",
-         "from": "0",
-         "to": "10",
-         "y": "L",
-         "dash": true
-        },
-        {
-         "name": "midpoint",
-         "var": "s",
-         "from": "0",
-         "to": "10",
-         "y": "L/2",
-         "dash": true
-        }
-       ],
-       "points": [
-        {
-         "x": "m2",
-         "y": "xc",
-         "text": "now"
-        }
-       ]
       }
      ],
      "figures": [
       {
        "type": "scene",
        "legend": false,
-       "alt": "A light rod with mass 1 ({m1|1} kg) at its left end and mass 2 ({m2|1} kg) {L|1} m away; the center of mass is marked {xc|2} m from mass 1.",
-       "caption": "<i>d</i><sub>1</sub> = {xc|2} m, <i>d</i><sub>2</sub> = {dd2|2} m; <i>m</i><sub>1</sub><i>d</i><sub>1</sub> = {m1*xc|2} kg·m = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>.",
+       "alt": "A light rod 6.0 m long with ball 1 ({m1|0} kg) on the left and ball 2 ({m2|0} kg) on the right. The center of mass is {d1|2} m from ball 1 and {d2|2} m from ball 2.",
        "items": [
         {
          "k": "line",
          "from": [
-          24,
+          40,
           70
          ],
          "to": [
-          318,
-          70
-         ],
-         "muted": true
-        },
-        {
-         "k": "line",
-         "from": [
-          36,
-          70
-         ],
-         "to": [
-          "=36 + 34*L",
+          280,
           70
          ]
         },
         {
          "k": "ball",
-         "x": 36,
+         "x": 40,
          "y": 70,
-         "r": "=5 + 2.5*sqrt(m1)",
+         "r": "=6 + 3.5*sqrt(m1)",
          "label": "1"
         },
         {
          "k": "ball",
-         "x": "=36 + 34*L",
+         "x": 280,
          "y": 70,
-         "r": "=5 + 2.5*sqrt(m2)",
+         "r": "=6 + 3.5*sqrt(m2)",
          "label": "2"
         },
         {
          "k": "dot",
-         "x": "=36 + 34*xc",
+         "x": "=40 + 40*d1",
          "y": 70
         },
         {
          "k": "text",
-         "x": "=36 + 34*xc",
-         "y": 44,
+         "x": "=40 + 40*d1",
+         "y": 40,
          "text": "cm",
          "size": 12
         },
         {
          "k": "line",
          "from": [
-          "=36 + 34*xc",
+          "=40 + 40*d1",
           76
          ],
          "to": [
-          "=36 + 34*xc",
-          112
+          "=40 + 40*d1",
+          116
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          40,
+          96
+         ],
+         "to": [
+          40,
+          116
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          280,
+          96
+         ],
+         "to": [
+          280,
+          116
          ],
          "dash": true,
          "muted": true
@@ -1289,24 +853,24 @@
         {
          "k": "measure",
          "from": [
-          36,
-          112
+          40,
+          116
          ],
          "to": [
-          "=36 + 34*xc",
-          112
+          "=40 + 40*d1",
+          116
          ],
          "label": "<i>d</i><sub>1</sub>"
         },
         {
          "k": "measure",
          "from": [
-          "=36 + 34*xc",
-          112
+          "=40 + 40*d1",
+          116
          ],
          "to": [
-          "=36 + 34*L",
-          112
+          280,
+          116
          ],
          "label": "<i>d</i><sub>2</sub>"
         }
@@ -1315,53 +879,100 @@
      ],
      "play": {
       "param": "m2",
-      "seconds": 5
+      "seconds": 4
      },
      "notice": [
-      "<p>The distance ratio <i>d</i><sub>1</sub>/<i>d</i><sub>2</sub> always equals the mass ratio <i>m</i><sub>2</sub>/<i>m</i><sub>1</sub>.</p>",
-      "<p>Equal masses put the center of mass on the dashed midpoint line. As <i>m</i><sub>2</sub> grows the curve climbs toward <i>L</i> but never reaches it.</p>",
-      "<p>Change <i>L</i>: the curve keeps its shape and only the numbers on the vertical axis change. Every distance is proportional to <i>L</i>: double the separation and <i>d</i><sub>1</sub> doubles.</p>"
+      "<p>Press Play. As ball 2 gets heavier, the center of mass slides toward it but never reaches it.</p>",
+      "<p>Try other masses. <i>m</i><sub>1</sub><i>d</i><sub>1</sub> and <i>m</i><sub>2</sub><i>d</i><sub>2</sub> always match.</p>"
      ]
     },
     {
      "kind": "check",
-     "q": "<p>Two balls of mass <i>m</i> sit at the ends of a light rod of length <i>L</i>. The right ball is replaced by one of mass 3<i>m</i>. How far, and which way, does the center of mass move?</p>",
+     "q": "<p>A 1.0 kg ball is at 0 and a 4.0 kg ball is at 5.0 m. Where is their center of mass?</p>",
      "choices": [
-      "<i>L</i>/2 toward the right end",
-      "<i>L</i>/4 toward the right end",
-      "<i>L</i>/4 toward the left end",
-      "It does not move; only the total mass changes"
+      "1.0 m",
+      "2.5 m",
+      "4.0 m",
+      "5.0 m"
      ],
-     "answer": 1,
-     "explain": "<p><b>Correct: <i>L</i>/4 toward the right.</b> Before: <i>L</i>/2. After: (3<i>m</i>)<i>L</i>/(<i>m</i> + 3<i>m</i>) = 3<i>L</i>/4 from the left ball. It moved 3<i>L</i>/4 − <i>L</i>/2 = <i>L</i>/4.</p><ul><li><i>L</i>/2 would put it on the heavy ball.</li><li>The center of mass moves toward added mass, not away from it.</li><li>The mass ratio changed from 1 : 1 to 1 : 3, so the position changed.</li></ul>"
+     "answer": 2,
+     "explain": "<p><b>(4.0 kg)(5.0 m)/(5.0 kg) = 4.0 m, close to the heavy ball.</b></p><ul><li>1.0 m is close to the light ball.</li><li>2.5 m needs equal masses.</li><li>5.0 m forgets the 1.0 kg ball.</li></ul>"
     },
     {
-     "kind": "trap",
-     "title": "Mistake: putting the center of mass nearer the lighter object",
-     "html": "<p>The heavier object gets the <em>shorter</em> distance: <i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>. Check any answer by multiplying: for 1 kg and 3 kg balls 4 m apart, (1 kg)(3 m) = (3 kg)(1 m).</p>"
+     "kind": "derive",
+     "title": "Where <i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub> comes from, and a formula for <i>d</i><sub>1</sub>",
+     "start": "<p>Put the origin right at the center of mass of two objects.</p>",
+     "steps": [
+      {
+       "text": "<p>Object 1 is on the negative side and object 2 on the positive side.</p>",
+       "eq": "<i>x</i><sub>cm</sub> = 0,  <i>x</i><sub>1</sub> = −<i>d</i><sub>1</sub>,  <i>x</i><sub>2</sub> = +<i>d</i><sub>2</sub>"
+      },
+      {
+       "text": "<p>Put these into the equation for <i>x</i><sub>cm</sub>.</p>",
+       "eq": "0 = [<i>m</i><sub>1</sub>(−<i>d</i><sub>1</sub>) + <i>m</i><sub>2</sub><i>d</i><sub>2</sub>]/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)"
+      },
+      {
+       "text": "<p>A fraction is zero only when its top is zero. Then add <i>m</i><sub>1</sub><i>d</i><sub>1</sub> to both sides.</p>",
+       "eq": "<i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>"
+      },
+      {
+       "text": "<p>The distances add up to the whole distance <i>L</i>, so <i>d</i><sub>2</sub> = <i>L</i> − <i>d</i><sub>1</sub>. Put that in and collect the <i>d</i><sub>1</sub> terms.</p>",
+       "eq": "(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>L</i>"
+      },
+      {
+       "text": "<p>Divide by the total mass.</p>",
+       "eq": "<i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>L</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)"
+      }
+     ],
+     "result": "<i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>;  <i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>L</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>d</i><sub>1</sub>, <i>d</i><sub>2</sub>",
+       "means": "distance from each object to the center of mass",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>L</i>",
+       "means": "distance between the two objects",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>m</i><sub>1</sub>, <i>m</i><sub>2</sub>",
+       "means": "the two masses",
+       "unit": "kg"
+      }
+     ],
+     "when": "<p>Two objects only.</p>",
+     "sense": "<p>In <i>d</i><sub>1</sub> the <i>other</i> mass is on top. A heavier object 2 pulls the center of mass away from object 1.</p>",
+     "more": true
     },
     {
-     "kind": "detail",
-     "title": "Typical values",
-     "html": "<p>Sun–Jupiter: about 7.4 × 10<sup>8</sup> m from the Sun’s center, just outside its surface (radius 7.0 × 10<sup>8</sup> m). A standing person: about 55% of their height above the floor. A car: about half a metre above the road.</p>"
+     "kind": "example",
+     "title": "The center of mass of Earth and the Moon",
+     "problem": "<p>Earth has a mass of 5.97 × 10<sup>24</sup> kg and a radius of 6.37 × 10<sup>6</sup> m. The Moon’s mass is 7.35 × 10<sup>22</sup> kg, and its center is 3.84 × 10<sup>8</sup> m from Earth’s center. Is their center of mass inside Earth?</p>",
+     "steps": [
+      "<p>Put the origin at Earth’s center. Then Earth’s term on top is zero.</p>",
+      "<p>Top: (7.35 × 10<sup>22</sup> kg)(3.84 × 10<sup>8</sup> m) = 2.82 × 10<sup>31</sup> kg·m.</p>",
+      "<p>Bottom: 5.97 × 10<sup>24</sup> kg + 0.0735 × 10<sup>24</sup> kg = 6.04 × 10<sup>24</sup> kg.</p>",
+      "<p>Divide: <i>x</i><sub>cm</sub> = 4.67 × 10<sup>6</sup> m from Earth’s center.</p>"
+     ],
+     "answer": "<p>Yes. 4.67 × 10<sup>6</sup> m is less than Earth’s radius.</p>",
+     "more": true
     }
    ]
   },
   {
-   "title": "Center of mass in a plane",
+   "title": "On a flat floor: once for <i>x</i>, once for <i>y</i>",
    "blocks": [
-    {
-     "kind": "text",
-     "html": "<p>Three small objects lie on a level floor. One number cannot locate their center of mass: you need a point (<i>x</i><sub>cm</sub>, <i>y</i><sub>cm</sub>), two coordinates measured from one origin along perpendicular axes (topic 1.1).</p>"
-    },
     {
      "kind": "figures",
      "figures": [
       {
        "type": "scene",
        "legend": false,
-       "alt": "Axes in metres. A 2.00 kg ball at the origin, a 1.00 kg ball at (4.00 m, 0) and a 3.00 kg ball at (2.00 m, 3.00 m). The center of mass is marked at (1.67 m, 1.50 m), with dashed lines down to the x axis and across to the y axis.",
-       "caption": "Each coordinate of the center of mass is its own weighted average.",
+       "alt": "Axes in meters. A 1.0 kg ball at the origin, a 2.0 kg ball at (4.0 m, 0) and another 2.0 kg ball at (1.0 m, 3.0 m).",
+       "caption": "Three balls on a floor, seen from above.",
        "items": [
         {
          "k": "line",
@@ -1370,7 +981,7 @@
           220
          ],
          "to": [
-          305.0,
+          300,
           220
          ],
          "arrow": true,
@@ -1384,24 +995,24 @@
          ],
          "to": [
           60,
-          30.0
+          34
          ],
          "arrow": true,
          "muted": true
         },
         {
          "k": "text",
-         "x": 311.0,
+         "x": 306,
          "y": 220,
          "text": "<i>x</i> (m)",
-         "anchor": "start",
          "size": 12,
+         "anchor": "start",
          "muted": true
         },
         {
          "k": "text",
          "x": 60,
-         "y": 20.0,
+         "y": 22,
          "text": "<i>y</i> (m)",
          "size": 12,
          "muted": true
@@ -1421,7 +1032,7 @@
         {
          "k": "text",
          "x": 110,
-         "y": 236,
+         "y": 240,
          "text": "1",
          "size": 11,
          "muted": true
@@ -1441,7 +1052,7 @@
         {
          "k": "text",
          "x": 160,
-         "y": 236,
+         "y": 240,
          "text": "2",
          "size": 11,
          "muted": true
@@ -1461,7 +1072,7 @@
         {
          "k": "text",
          "x": 210,
-         "y": 236,
+         "y": 240,
          "text": "3",
          "size": 11,
          "muted": true
@@ -1481,7 +1092,7 @@
         {
          "k": "text",
          "x": 260,
-         "y": 236,
+         "y": 240,
          "text": "4",
          "size": 11,
          "muted": true
@@ -1500,7 +1111,7 @@
         },
         {
          "k": "text",
-         "x": 50,
+         "x": 48,
          "y": 170,
          "text": "1",
          "size": 11,
@@ -1520,7 +1131,7 @@
         },
         {
          "k": "text",
-         "x": 50,
+         "x": 48,
          "y": 120,
          "text": "2",
          "size": 11,
@@ -1540,7 +1151,246 @@
         },
         {
          "k": "text",
-         "x": 50,
+         "x": 48,
+         "y": 70,
+         "text": "3",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 60,
+         "y": 220,
+         "r": 9,
+         "label": "1.0 kg"
+        },
+        {
+         "k": "ball",
+         "x": 260,
+         "y": 220,
+         "r": 12,
+         "label": "2.0 kg"
+        },
+        {
+         "k": "ball",
+         "x": 110,
+         "y": 70,
+         "r": 12,
+         "label": "2.0 kg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Now you need two numbers: how far across (<i>x</i>) and how far up the picture (<i>y</i>). Average each one.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>y</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>y</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>",
+       "say": "<p>The equation sheet prints only the <i>x</i> version.</p>",
+       "sheet": false
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Three balls on a floor",
+     "problem": "<p>Find the center of mass of the three balls in the picture.</p>",
+     "steps": [
+      "<p>Total mass: 1.0 kg + 2.0 kg + 2.0 kg = 5.0 kg.</p>",
+      "<p>Across: <i>x</i><sub>cm</sub> = [(1.0 kg)(0) + (2.0 kg)(4.0 m) + (2.0 kg)(1.0 m)]/(5.0 kg) = 10.0 kg·m/(5.0 kg) = 2.0 m.</p>",
+      "<p>Up: <i>y</i><sub>cm</sub> = [(1.0 kg)(0) + (2.0 kg)(0) + (2.0 kg)(3.0 m)]/(5.0 kg) = 6.0 kg·m/(5.0 kg) = 1.2 m.</p>"
+     ],
+     "answer": "<p>At (2.0 m, 1.2 m), inside the triangle of balls.</p>",
+     "answerFigures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same three balls with their center of mass marked at (2.0 m, 1.2 m) and dashed lines from it to both axes.",
+       "caption": "Two averages give one point.",
+       "items": [
+        {
+         "k": "line",
+         "from": [
+          60,
+          220
+         ],
+         "to": [
+          300,
+          220
+         ],
+         "arrow": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          60,
+          220
+         ],
+         "to": [
+          60,
+          34
+         ],
+         "arrow": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 306,
+         "y": 220,
+         "text": "<i>x</i> (m)",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 22,
+         "text": "<i>y</i> (m)",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          110,
+          216
+         ],
+         "to": [
+          110,
+          224
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 110,
+         "y": 240,
+         "text": "1",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          160,
+          216
+         ],
+         "to": [
+          160,
+          224
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": 240,
+         "text": "2",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          210,
+          216
+         ],
+         "to": [
+          210,
+          224
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 210,
+         "y": 240,
+         "text": "3",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          260,
+          216
+         ],
+         "to": [
+          260,
+          224
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 260,
+         "y": 240,
+         "text": "4",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          56,
+          170
+         ],
+         "to": [
+          64,
+          170
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 48,
+         "y": 170,
+         "text": "1",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          56,
+          120
+         ],
+         "to": [
+          64,
+          120
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 48,
+         "y": 120,
+         "text": "2",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          56,
+          70
+         ],
+         "to": [
+          64,
+          70
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 48,
          "y": 70,
          "text": "3",
          "size": 11,
@@ -1549,11 +1399,11 @@
         {
          "k": "line",
          "from": [
-          143.3,
-          145.0
+          160,
+          160.0
          ],
          "to": [
-          143.3,
+          160,
           220
          ],
          "dash": true
@@ -1561,12 +1411,12 @@
         {
          "k": "line",
          "from": [
-          143.3,
-          145.0
+          160,
+          160.0
          ],
          "to": [
           60,
-          145.0
+          160.0
          ],
          "dash": true
         },
@@ -1574,112 +1424,49 @@
          "k": "ball",
          "x": 60,
          "y": 220,
-         "r": 11,
-         "label": "2.00 kg"
+         "r": 9,
+         "label": "1.0 kg"
         },
         {
          "k": "ball",
          "x": 260,
          "y": 220,
-         "r": 8,
-         "label": "1.00 kg"
+         "r": 12,
+         "label": "2.0 kg"
         },
         {
          "k": "ball",
-         "x": 160,
+         "x": 110,
          "y": 70,
-         "r": 13,
-         "label": "3.00 kg"
+         "r": 12,
+         "label": "2.0 kg"
         },
         {
          "k": "dot",
-         "x": 143.3,
-         "y": 145.0
+         "x": 160,
+         "y": 160.0
         },
         {
          "k": "text",
-         "x": 155.3,
-         "y": 133.0,
-         "text": "cm (1.67 m, 1.50 m)",
-         "anchor": "start",
-         "size": 12
+         "x": 170,
+         "y": 148.0,
+         "text": "center of mass (2.0 m, 1.2 m)",
+         "size": 12,
+         "anchor": "start"
         }
        ]
       }
      ]
     },
     {
-     "kind": "derive",
-     "title": "Where <i>y</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>y</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> comes from",
-     "start": "<p>Start from the equal-pieces picture of section 3, now on a flat surface: each piece has a position (<i>x</i>, <i>y</i>).</p>",
-     "steps": [
-      {
-       "text": "<p>The center of a set of equal pieces is their average position. Positions in a plane are vectors, and vectors add component by component (topic 1.1); dividing by the number of pieces, <i>N</i>, divides each component. So each coordinate is averaged on its own.</p>",
-       "eq": "<i>x</i><sub>cm</sub> = (<i>x</i><sub>1</sub> + … + <i>x</i><sub><i>N</i></sub>)/<i>N</i>,  <i>y</i><sub>cm</sub> = (<i>y</i><sub>1</sub> + … + <i>y</i><sub><i>N</i></sub>)/<i>N</i>"
-      },
-      {
-       "text": "<p>Group the pieces by object, as in section 3: object i gives <i>m</i><sub>i</sub>/Δ<i>m</i> pieces at (<i>x</i><sub>i</sub>, <i>y</i><sub>i</sub>), and the piece size Δ<i>m</i> cancels. The <i>x</i> average is the one of section 3; the <i>y</i> average is the same with <i>y</i>.</p>",
-       "eq": "<i>y</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>y</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>"
-      }
-     ],
-     "result": "<i>y</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>y</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> (with <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> from the sheet)",
-     "sheet": false,
-     "symbols": [
-      {
-       "sym": "(<i>x</i><sub>i</sub>, <i>y</i><sub>i</sub>)",
-       "means": "coordinates of object i, with signs, from one origin",
-       "unit": "m"
-      },
-      {
-       "sym": "(<i>x</i><sub>cm</sub>, <i>y</i><sub>cm</sub>)",
-       "means": "coordinates of the center of mass",
-       "unit": "m"
-      },
-      {
-       "sym": "<i>m</i><sub>i</sub>",
-       "means": "mass of object i",
-       "unit": "kg"
-      }
-     ],
-     "when": "<p>Any objects in a plane. The coordinates never mix: moving an object parallel to the <i>y</i> axis changes only <i>y</i><sub>cm</sub>. The sheet prints only the <i>x</i> form; write the <i>y</i> form yourself.</p>",
-     "sense": "<p>If every object is on the <i>x</i> axis (all <i>y</i><sub>i</sub> = 0), <i>y</i><sub>cm</sub> = 0: back to section 3. Units: m.</p>"
-    },
-    {
-     "kind": "example",
-     "title": "Three objects on a floor",
-     "problem": "<p>Find the center of mass of the three objects in the figure: 2.00 kg at (0, 0), 1.00 kg at (4.00 m, 0) and 3.00 kg at (2.00 m, 3.00 m).</p>",
-     "steps": [
-      "<p>Total mass: 2.00 kg + 1.00 kg + 3.00 kg = 6.00 kg.</p>",
-      "<p><i>x</i>: Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub> = (2.00 kg)(0) + (1.00 kg)(4.00 m) + (3.00 kg)(2.00 m) = 10.0 kg·m, so <i>x</i><sub>cm</sub> = 10.0 kg·m/6.00 kg = 1.67 m.</p>",
-      "<p><i>y</i>: Σ<i>m</i><sub>i</sub><i>y</i><sub>i</sub> = (2.00 kg)(0) + (1.00 kg)(0) + (3.00 kg)(3.00 m) = 9.00 kg·m, so <i>y</i><sub>cm</sub> = 9.00 kg·m/6.00 kg = 1.50 m.</p>",
-      "<p>Sense: inside the triangle the objects form, nearer the 3.00 kg object than the 1.00 kg one.</p>"
-     ],
-     "answer": "<p>(<i>x</i><sub>cm</sub>, <i>y</i><sub>cm</sub>) = (1.67 m, 1.50 m).</p>"
-    },
-    {
-     "kind": "detail",
-     "title": "What the equation sheet prints",
-     "html": "<p>The sheet prints <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub> ÷ Σ<i>m</i><sub>i</sub> (the <i>x</i> form only) and <i>a</i><sub>sys</sub> = Σ<i>F</i> ÷ <i>m</i><sub>sys</sub> = <i>F</i><sub>net</sub> ÷ <i>m</i><sub>sys</sub> (section 8). Nothing else about centers of mass is printed: not the <i>y</i> form, the two-object rule (section 4), the symmetry rule (section 6) or the displacement rule (section 9). Derive or remember them. Some books say <b>center of gravity</b>; near Earth’s surface it is the same point.</p>"
-    },
-    {
      "kind": "demo",
-     "title": "Three masses in a plane: the table method",
-     "intro": "<p>Mass 1 sits at the origin and mass 2 at (4.0 m, 0); you place mass 3 and choose the masses. The table is the layout to use on paper: a row per object, a column per product, the sums at the bottom.</p>",
+     "title": "Move three masses and watch the table",
+     "intro": "<p>Ball 1 is at the origin and ball 2 at (4.0 m, 0). You place ball 3. Copy the table’s layout on paper.</p>",
      "params": [
       {
        "id": "m1",
-       "label": "Mass 1, at (0, 0)",
+       "label": "Ball 1, at (0, 0)",
        "sym": "<i>m</i><sub>1</sub>",
-       "min": 0.5,
-       "max": 5,
-       "step": 0.5,
-       "value": 2,
-       "unit": "kg"
-      },
-      {
-       "id": "m2",
-       "label": "Mass 2, at (4.0 m, 0)",
-       "sym": "<i>m</i><sub>2</sub>",
        "min": 0.5,
        "max": 5,
        "step": 0.5,
@@ -1687,28 +1474,38 @@
        "unit": "kg"
       },
       {
+       "id": "m2",
+       "label": "Ball 2, at (4.0 m, 0)",
+       "sym": "<i>m</i><sub>2</sub>",
+       "min": 0.5,
+       "max": 5,
+       "step": 0.5,
+       "value": 2,
+       "unit": "kg"
+      },
+      {
        "id": "m3",
-       "label": "Mass 3",
+       "label": "Ball 3",
        "sym": "<i>m</i><sub>3</sub>",
        "min": 0.5,
        "max": 5,
        "step": 0.5,
-       "value": 3,
+       "value": 2,
        "unit": "kg"
       },
       {
        "id": "x3",
-       "label": "Mass 3, across",
+       "label": "Ball 3, across",
        "sym": "<i>x</i><sub>3</sub>",
        "min": 0,
        "max": 4,
        "step": 0.5,
-       "value": 2,
+       "value": 1,
        "unit": "m"
       },
       {
        "id": "y3",
-       "label": "Mass 3, up",
+       "label": "Ball 3, up",
        "sym": "<i>y</i><sub>3</sub>",
        "min": 0.5,
        "max": 3,
@@ -1759,7 +1556,7 @@
       {
        "type": "scene",
        "legend": false,
-       "alt": "Axes in metres with mass 1 at the origin, mass 2 at (4.0 m, 0) and mass 3 at ({x3|1} m, {y3|1} m). The center of mass is marked at ({xc|2} m, {yc|2} m) with dashed lines to the axes.",
+       "alt": "Axes in meters with ball 1 at the origin, ball 2 at (4.0 m, 0) and ball 3 at ({x3|1} m, {y3|1} m). The center of mass is marked at ({xc|2} m, {yc|2} m) with dashed lines to the axes.",
        "caption": "Center of mass at ({xc|2} m, {yc|2} m).",
        "items": [
         {
@@ -2009,7 +1806,7 @@
        "type": "table",
        "alt": "The table method: each mass with its coordinates and the products m times x and m times y, their sums, and the center of mass found by dividing each sum by the total mass.",
        "headers": [
-        "Object",
+        "Ball",
         "<i>m</i> (kg)",
         "<i>x</i> (m)",
         "<i>y</i> (m)",
@@ -2061,40 +1858,25 @@
       }
      ],
      "notice": [
-      "<p>Move mass 3 straight up (only <i>y</i><sub>3</sub>): the <i>mx</i> column does not change, so <i>x</i><sub>cm</sub> stays put while <i>y</i><sub>cm</sub> rises.</p>",
-      "<p>Make mass 3 heavy and the others light: the center of mass crowds toward mass 3 but never reaches it.</p>",
-      "<p>The starting sliders are the worked example above.</p>"
-     ]
-    },
-    {
-     "kind": "check",
-     "q": "<p>In the example above, the 3.00 kg object is moved straight up from (2.00 m, 3.00 m) to (2.00 m, 5.00 m). What happens to the center of mass?</p>",
-     "choices": [
-      "Only <i>y</i><sub>cm</sub> changes; it rises by 1.00 m.",
-      "Only <i>y</i><sub>cm</sub> changes; it rises by 2.00 m.",
-      "Both coordinates change, because the object is now farther from the origin.",
-      "Nothing changes, because no mass was added."
+      "<p>The starting sliders are the worked example. Move ball 3 up or down: only <i>y</i><sub>cm</sub> changes.</p>",
+      "<p>Press Reset, then move ball 3 across: only <i>x</i><sub>cm</sub> changes.</p>",
+      "<p>Make ball 3 heavy and the others light. The center of mass crowds toward ball 3 but never reaches it.</p>"
      ],
-     "answer": 0,
-     "explain": "<p><b>Correct: only <i>y</i><sub>cm</sub>, up 1.00 m.</b> No <i>x</i> changed, so <i>x</i><sub>cm</sub> stays 1.67 m; <i>y</i><sub>cm</sub> = (3.00 kg)(5.00 m)/6.00 kg = 2.50 m, up from 1.50 m.</p><ul><li>2.00 m treats the center of mass as the moved object; the other 3.00 kg did not move.</li><li>The distance from the origin is not in the formula; each coordinate is its own average.</li><li>A position changed, and positions are in the sum.</li></ul>"
+     "more": true
     }
    ]
   },
   {
-   "title": "Symmetric and uniform objects",
+   "title": "Symmetric shapes: just look",
    "blocks": [
-    {
-     "kind": "text",
-     "html": "<p>A real object is a huge number of tiny pieces. Adding them one by one would need calculus, which AP Physics 1 never asks for; symmetry does the job instead. An object is <b>uniform</b> if its mass is spread evenly: equal-sized pieces have equal masses (one material, the same thickness throughout). A <b>line of symmetry</b> splits an object into two mirror-image halves.</p>"
-    },
     {
      "kind": "figures",
      "figures": [
       {
        "type": "scene",
        "legend": false,
-       "alt": "Three uniform objects with their lines of symmetry dashed: a thin rod with its center of mass at its middle; a rectangular plate with its two lines of symmetry crossing at its center; a ring whose center of mass is at its center, in the empty middle.",
-       "caption": "Uniform objects: the center of mass is where the lines of symmetry cross. For the ring that point is empty space.",
+       "alt": "Three uniform objects with dashed lines of symmetry: a thin rod with its center of mass at its middle; a rectangular plate with its center of mass where its two lines cross, and two small matching squares on the left and right of the upright line; a ring whose center of mass is at its center, in the empty middle.",
+       "caption": "Dots mark each center of mass. On the plate, the two small squares are twins: same mass, same distance from the line.",
        "items": [
         {
          "k": "rect",
@@ -2135,7 +1917,7 @@
         {
          "k": "text",
          "x": 58,
-         "y": 128,
+         "y": 134,
          "text": "uniform rod",
          "size": 12
         },
@@ -2178,7 +1960,7 @@
         {
          "k": "text",
          "x": 184,
-         "y": 128,
+         "y": 134,
          "text": "uniform plate",
          "size": 12
         },
@@ -2233,6 +2015,117 @@
          "y": 134,
          "text": "uniform ring",
          "size": 12
+        },
+        {
+         "k": "block",
+         "x": 154,
+         "y": 52,
+         "w": 12,
+         "h": 12
+        },
+        {
+         "k": "block",
+         "x": 214,
+         "y": 52,
+         "w": 12,
+         "h": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Uniform</b> means the mass is spread evenly. A <b>line of symmetry</b> cuts an object into two mirror halves.</p><p>Every bit on one side has a twin on the other. So the average position is <b>on the line</b>. With two lines, it is where they cross, even if that spot is empty, as in the ring.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Built from parts? One dot for each part",
+     "html": "<p>A part’s kilograms average out to its <b>own center</b>. So put its whole mass there, never at its edge. Then use <i>x</i><sub>cm</sub>.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A small 3.0 kg block is fixed to the right end of a uniform 2.0 kg rod, 1.0 m long. How far is the center of mass from the <b>left end</b>?</p>",
+     "choices": [
+      "0.50 m",
+      "0.60 m",
+      "0.75 m",
+      "0.80 m"
+     ],
+     "answer": 3,
+     "explain": "<p><b>The rod is a 2.0 kg dot at its middle: [(2.0 kg)(0.50 m) + (3.0 kg)(1.0 m)]/(5.0 kg) = 0.80 m.</b></p><ul><li>0.50 m is the rod alone.</li><li>0.60 m puts the rod’s mass at its left end.</li><li>0.75 m is halfway between the two dots.</li></ul>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A uniform rod 1.0 m long with a mass of 2.0 kg. A small 3.0 kg block is fixed to its right end.",
+       "caption": "The block is small, so its center is right at the end of the rod.",
+       "items": [
+        {
+         "k": "rect",
+         "x": 40,
+         "y": 66,
+         "w": 220,
+         "h": 8
+        },
+        {
+         "k": "block",
+         "x": 260,
+         "y": 70,
+         "w": 26,
+         "h": 26
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 50,
+         "text": "rod: 2.0 kg",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 260,
+         "y": 44,
+         "text": "block: 3.0 kg",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          104
+         ],
+         "to": [
+          260,
+          104
+         ],
+         "label": "1.0 m"
+        },
+        {
+         "k": "line",
+         "from": [
+          40,
+          78
+         ],
+         "to": [
+          40,
+          110
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          260,
+          86
+         ],
+         "to": [
+          260,
+          110
+         ],
+         "dash": true,
+         "muted": true
         }
        ]
       }
@@ -2240,233 +2133,56 @@
     },
     {
      "kind": "derive",
-     "title": "Why the center of mass lies on a line of symmetry",
-     "start": "<p>Start from <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> for a uniform object with a line of symmetry, cut into many tiny pieces.</p>",
+     "title": "Why a whole part can be one dot",
+     "start": "<p>An object has two parts, A and B. Imagine each one as many tiny pieces.</p>",
      "steps": [
       {
-       "text": "<p>Put the origin on the line of symmetry, with the <i>x</i> axis perpendicular to it. Every piece at <i>x</i> has a mirror-image piece at −<i>x</i>.</p>",
-       "figures": [
-        {
-         "type": "scene",
-         "legend": false,
-         "alt": "A uniform plate with a vertical dashed line of symmetry as the y axis. Two small equal pieces are marked at mirror positions, one at minus x and one at plus x.",
-         "caption": "Every piece at +<i>x</i> has an equal mirror piece at −<i>x</i>: their terms cancel in Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>.",
-         "items": [
-          {
-           "k": "rect",
-           "x": 70,
-           "y": 30,
-           "w": 200,
-           "h": 100
-          },
-          {
-           "k": "line",
-           "from": [
-            170,
-            14
-           ],
-           "to": [
-            170,
-            146
-           ],
-           "dash": true
-          },
-          {
-           "k": "line",
-           "from": [
-            60,
-            160
-           ],
-           "to": [
-            290,
-            160
-           ],
-           "arrow": true,
-           "muted": true
-          },
-          {
-           "k": "text",
-           "x": 296,
-           "y": 160,
-           "text": "<i>x</i>",
-           "anchor": "start",
-           "size": 12,
-           "muted": true
-          },
-          {
-           "k": "text",
-           "x": 170,
-           "y": 174,
-           "text": "0",
-           "size": 12,
-           "muted": true
-          },
-          {
-           "k": "block",
-           "x": 230,
-           "y": 62,
-           "w": 18,
-           "h": 18
-          },
-          {
-           "k": "block",
-           "x": 110,
-           "y": 62,
-           "w": 18,
-           "h": 18
-          },
-          {
-           "k": "text",
-           "x": 230,
-           "y": 92,
-           "text": "Δ<i>m</i> at +<i>x</i>",
-           "size": 12
-          },
-          {
-           "k": "text",
-           "x": 110,
-           "y": 92,
-           "text": "Δ<i>m</i> at −<i>x</i>",
-           "size": 12
-          },
-          {
-           "k": "line",
-           "from": [
-            230,
-            104
-           ],
-           "to": [
-            230,
-            160
-           ],
-           "dash": true,
-           "muted": true
-          },
-          {
-           "k": "line",
-           "from": [
-            110,
-            104
-           ],
-           "to": [
-            110,
-            160
-           ],
-           "dash": true,
-           "muted": true
-          }
-         ]
-        }
-       ]
+       "text": "<p>Add up mass × position for all the pieces, part A first, then part B.</p>",
+       "eq": "<i>x</i><sub>cm</sub> = (A’s sum + B’s sum)/(<i>M</i><sub>A</sub> + <i>M</i><sub>B</sub>)"
       },
       {
-       "text": "<p>The object is uniform, so mirror pieces have equal masses Δ<i>m</i>, and their terms cancel.</p>",
-       "eq": "Δ<i>m</i>(<i>x</i>) + Δ<i>m</i>(−<i>x</i>) = 0"
+       "text": "<p>A’s own center of mass is <i>X</i><sub>A</sub> = (A’s sum)/<i>M</i><sub>A</sub>. Multiply both sides by <i>M</i><sub>A</sub>. Do the same for B.</p>",
+       "eq": "A’s sum = <i>M</i><sub>A</sub><i>X</i><sub>A</sub>,  B’s sum = <i>M</i><sub>B</sub><i>X</i><sub>B</sub>"
       },
       {
-       "text": "<p>Every piece has a partner, so the whole top of the fraction is zero: the center of mass is on the line of symmetry.</p>",
-       "eq": "Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub> = 0  →  <i>x</i><sub>cm</sub> = 0"
-      },
-      {
-       "text": "<p>With a second line of symmetry, the center of mass is on that line too: where the lines cross, the <b>geometric center</b>.</p>"
-      }
-     ],
-     "result": "Uniform object: the center of mass lies on every line of symmetry, so at the geometric center when there are two or more",
-     "sheet": false,
-     "symbols": [
-      {
-       "sym": "line of symmetry",
-       "means": "splits the object into two mirror-image halves"
-      },
-      {
-       "sym": "uniform",
-       "means": "equal-sized pieces have equal masses"
-      },
-      {
-       "sym": "geometric center",
-       "means": "where the lines of symmetry cross"
-      }
-     ],
-     "when": "<p>Only when the <em>mass</em> is symmetric, not just the shape. A baseball bat is round about its long axis, so its center of mass is on that axis, but its thick end has more wood, so it is not at the middle of its length.</p>",
-     "sense": "<p>Uniform rod: its middle. Uniform rectangle: where the diagonals cross. Uniform disk, ring, sphere or cube: its center. A ring’s center has no material: the center of mass need not be inside the object.</p>"
-    },
-    {
-     "kind": "text",
-     "html": "<p>When the mass is not spread evenly (a bat, or a person who bends), find the center of mass by experiment. An object on one narrow support (a finger, a knife edge) balances only when the support is directly below its center of mass, and an object hanging from one point comes to rest with its center of mass directly below that point. Here these are measured facts; Unit 5 explains why.</p>"
-    },
-    {
-     "kind": "check",
-     "q": "<p>Which statement about centers of mass is correct?</p>",
-     "choices": [
-      "A baseball bat’s center of mass is halfway along its length, because the bat is round.",
-      "Every object’s center of mass is somewhere inside its material.",
-      "Any object with a symmetric shape has its center of mass at its geometric center.",
-      "A uniform ring’s center of mass is at the empty center of the ring."
-     ],
-     "answer": 3,
-     "explain": "<p><b>Correct: the ring.</b> Its lines of symmetry all cross at the center, where there is no material.</p><ul><li>The bat is round about its axis but not uniform along it: the thick end has more wood.</li><li>A ring has its center of mass in empty space, as the drawing above shows.</li><li>The mass must be symmetric too, not just the outline.</li></ul>"
-    }
-   ]
-  },
-  {
-   "title": "Objects made of pieces",
-   "blocks": [
-    {
-     "kind": "text",
-     "html": "<p>Many objects are built from simple pieces: a hammer is a handle and a head, an L-shaped bracket is two rectangles. Each piece alone is symmetric, so you know its own center of mass. Can each piece be treated as a single point mass at its center?</p>"
-    },
-    {
-     "kind": "derive",
-     "title": "Why each part acts as one point mass at its own center",
-     "start": "<p>Start from <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> over all the small pieces of an object made of two parts, A and B (a handle and a head, or two rectangles).</p>",
-     "steps": [
-      {
-       "text": "<p>Split the sum on top into the pieces of A and the pieces of B, and the total mass into <i>M</i><sub>A</sub> + <i>M</i><sub>B</sub>.</p>",
-       "eq": "<i>x</i><sub>cm</sub> = (Σ<sub>A</sub><i>m</i><sub>i</sub><i>x</i><sub>i</sub> + Σ<sub>B</sub><i>m</i><sub>i</sub><i>x</i><sub>i</sub>)/(<i>M</i><sub>A</sub> + <i>M</i><sub>B</sub>)"
-      },
-      {
-       "text": "<p>Part A’s own center of mass is <i>X</i><sub>A</sub> = Σ<sub>A</sub><i>m</i><sub>i</sub><i>x</i><sub>i</sub>/<i>M</i><sub>A</sub>, so A’s whole sum is <i>M</i><sub>A</sub><i>X</i><sub>A</sub>. The same holds for B.</p>",
-       "eq": "Σ<sub>A</sub><i>m</i><sub>i</sub><i>x</i><sub>i</sub> = <i>M</i><sub>A</sub><i>X</i><sub>A</sub>,  Σ<sub>B</sub><i>m</i><sub>i</sub><i>x</i><sub>i</sub> = <i>M</i><sub>B</sub><i>X</i><sub>B</sub>"
-      },
-      {
-       "text": "<p>Substitute: each part now appears as one mass at one position, its own center of mass. More parts, or <i>y</i>, work the same way.</p>",
+       "text": "<p>Put these in. Each part now shows up as one mass at one place.</p>",
        "eq": "<i>x</i><sub>cm</sub> = (<i>M</i><sub>A</sub><i>X</i><sub>A</sub> + <i>M</i><sub>B</sub><i>X</i><sub>B</sub>)/(<i>M</i><sub>A</sub> + <i>M</i><sub>B</sub>)"
       }
      ],
-     "result": "<i>x</i><sub>cm</sub> = (<i>M</i><sub>A</sub><i>X</i><sub>A</sub> + <i>M</i><sub>B</sub><i>X</i><sub>B</sub> + …)/(<i>M</i><sub>A</sub> + <i>M</i><sub>B</sub> + …)",
+     "result": "<i>x</i><sub>cm</sub> = (<i>M</i><sub>A</sub><i>X</i><sub>A</sub> + <i>M</i><sub>B</sub><i>X</i><sub>B</sub>)/(<i>M</i><sub>A</sub> + <i>M</i><sub>B</sub>)",
      "sheet": false,
      "symbols": [
       {
        "sym": "<i>M</i><sub>A</sub>, <i>M</i><sub>B</sub>",
-       "means": "masses of the parts",
+       "means": "mass of each part",
        "unit": "kg"
       },
       {
        "sym": "<i>X</i><sub>A</sub>, <i>X</i><sub>B</sub>",
-       "means": "positions of each part’s own center of mass",
+       "means": "position of each part’s own center of mass",
        "unit": "m"
       }
      ],
-     "when": "<p>Any object you can split into parts whose centers of mass you know (by symmetry, section 6). Use each part’s <em>center</em>, never its end or edge. The sheet does not state this rule, so write “each part acts as a point mass at its own center”.</p>",
-     "sense": "<p>Two parts act like two point masses: the center of mass is on the line joining their centers, nearer the heavier part (section 4).</p>"
+     "when": "<p>Any object you can split into parts whose centers you know. More parts add more terms.</p>",
+     "more": true
     },
     {
      "kind": "example",
      "title": "An L-shaped plate",
-     "problem": "<p>A uniform 64 g plate is cut in an L shape (figure): piece A is a 2.0 cm × 10.0 cm strip and piece B a 6.0 cm × 2.0 cm strip along the bottom. Find the center of mass, with the origin at the bottom-left corner.</p>",
+     "problem": "<p>A uniform plate has a mass of 64 g. Strip A is 2.0 cm × 10.0 cm and strip B is 6.0 cm × 2.0 cm. Find the center of mass from the bottom-left corner.</p>",
      "steps": [
-      "<p>Uniform, so mass is in proportion to area: A is 20 cm<sup>2</sup> and B 12 cm<sup>2</sup>, 32 cm<sup>2</sup> in all, so 64 g/32 cm<sup>2</sup> = 2.0 g/cm<sup>2</sup>. <i>M</i><sub>A</sub> = 40 g, <i>M</i><sub>B</sub> = 24 g.</p>",
-      "<p>Each rectangle’s center is its middle: A at (1.0 cm, 5.0 cm); B at (2.0 cm + 3.0 cm, 1.0 cm) = (5.0 cm, 1.0 cm).</p>",
-      "<p><i>x</i><sub>cm</sub> = [(40 g)(1.0 cm) + (24 g)(5.0 cm)]/64 g = 160 g·cm/64 g = 2.5 cm; <i>y</i><sub>cm</sub> = [(40 g)(5.0 cm) + (24 g)(1.0 cm)]/64 g = 224 g·cm/64 g = 3.5 cm.</p>",
-      "<p>Sense: on the line joining the two centers, nearer the heavier piece A, and outside the plate, in the empty corner of the L.</p>"
+      "<p>The plate is uniform, so mass follows area. A is 20 cm<sup>2</sup> and B is 12 cm<sup>2</sup>: 32 cm<sup>2</sup> in all, or 2.0 g for each cm<sup>2</sup>. So A is 40 g and B is 24 g.</p>",
+      "<p>Each strip’s center is its middle: A at (1.0 cm, 5.0 cm), B at (5.0 cm, 1.0 cm).</p>",
+      "<p><i>x</i><sub>cm</sub> = [(40 g)(1.0 cm) + (24 g)(5.0 cm)]/(64 g) = 160 g·cm/(64 g) = 2.5 cm.</p>",
+      "<p><i>y</i><sub>cm</sub> = [(40 g)(5.0 cm) + (24 g)(1.0 cm)]/(64 g) = 224 g·cm/(64 g) = 3.5 cm.</p>"
      ],
-     "answer": "<p>(<i>x</i><sub>cm</sub>, <i>y</i><sub>cm</sub>) = (2.5 cm, 3.5 cm) from the bottom-left corner, just outside the plate.</p>",
-     "figures": [
+     "answer": "<p>At (2.5 cm, 3.5 cm), in the empty corner of the L.</p>",
+     "answerFigures": [
       {
        "type": "scene",
        "legend": false,
-       "alt": "An L-shaped uniform plate on centimetre axes: a vertical piece A, 2.0 cm wide and 10.0 cm tall, and a horizontal piece B, 6.0 cm long and 2.0 cm tall, along the bottom to the right of A. A dot marks the center of each piece, at (1.0, 5.0) and (5.0, 1.0). The center of mass of the whole plate is at (2.5 cm, 3.5 cm), on the dashed line joining the two centers, in the empty corner outside the plate.",
-       "caption": "Each piece acts as one point mass at its own center. The whole plate’s center of mass lies on the line joining them, here outside the plate.",
+       "alt": "An L-shaped uniform plate on centimeter axes: a vertical piece A, 2.0 cm wide and 10.0 cm tall, and a horizontal piece B, 6.0 cm long and 2.0 cm tall, along the bottom to the right of A. A dot marks the center of each piece, at (1.0, 5.0) and (5.0, 1.0). The center of mass of the whole plate is at (2.5 cm, 3.5 cm), on the dashed line joining the two centers, in the empty corner outside the plate.",
+       "caption": "Each strip acts as one dot at its own center. The center of mass of the whole plate is on the line between them.",
        "items": [
         {
          "k": "poly",
@@ -2566,7 +2282,7 @@
          "k": "text",
          "x": 102.0,
          "y": 170.0,
-         "text": "cm (2.5 cm, 3.5 cm)",
+         "text": "center of mass (2.5, 3.5)",
          "anchor": "start",
          "size": 12
         },
@@ -2620,173 +2336,164 @@
         }
        ]
       }
-     ]
-    },
-    {
-     "kind": "setups",
-     "title": "Setting up objects made of parts",
-     "intro": "<p>Find each part’s own center, treat the part as a point mass there, then use the sum.</p>",
-     "items": [
+     ],
+     "figures": [
       {
-       "title": "Blocks side by side: centers, not edges",
-       "situation": "<p>A uniform 8.0 kg cube 0.20 m on a side and a 1.0 kg cube 0.10 m on a side touch on a line, the big cube’s left face at <i>x</i> = 0. Find <i>x</i><sub>cm</sub>.</p>",
-       "setup": [
-        "big cube’s center: <i>x</i> = 0.10 m;  small cube’s center: <i>x</i> = 0.20 m + 0.05 m = 0.25 m",
-        "<i>x</i><sub>cm</sub> = [(8.0 kg)(0.10 m) + (1.0 kg)(0.25 m)]/9.0 kg = 1.05 kg·m/9.0 kg = 0.117 m ≈ 0.12 m"
-       ],
-       "note": "<p>The faces at 0 and 0.20 m do not belong in the formula: they would give 0.022 m.</p>"
-      },
-      {
-       "title": "A hoop with a bead (symbolic)",
-       "situation": "<p>A uniform hoop of mass <i>M</i> and radius <i>R</i> has a small bead of mass <i>m</i> stuck to its rim. How far from the hoop’s center is the center of mass?</p>",
-       "setup": [
-        "hoop: <i>M</i> at its center, <i>x</i> = 0;  bead: <i>m</i> at <i>x</i> = <i>R</i>",
-        "<i>x</i><sub>cm</sub> = (<i>M</i> · 0 + <i>mR</i>)/(<i>M</i> + <i>m</i>) = <i>mR</i>/(<i>M</i> + <i>m</i>)"
-       ],
-       "note": "<p>Limiting cases: <i>m</i> = 0 gives 0, the hoop’s center; <i>m</i> = <i>M</i> gives <i>R</i>/2.</p>"
-      },
-      {
-       "title": "When the formula cannot be used: a baseball bat",
-       "situation": "<p>Is the center of mass of a 0.84 m bat 0.42 m from the knob?</p>",
-       "setup": [
-        "not uniform along its length (the barrel is thicker): no symmetry to use there",
-        "round about its long axis: the center of mass is on that axis",
-        "no masses and positions to put in the sum: balance the bat on one finger and measure"
-       ],
-       "note": "<p>No: a typical bat balances roughly two thirds of the way from the knob. When neither symmetry nor known parts apply, find the center of mass by experiment.</p>"
-      },
-      {
-       "title": "By drawing, two at a time",
-       "situation": "<p>Three equal masses <i>m</i> sit at the corners A, B and C of a triangle drawn to scale (figure). Find the center of mass with a ruler.</p>",
-       "setup": [
-        "A and B are equal: they act as 2<i>m</i> at their midpoint",
-        "2<i>m</i> at the midpoint and <i>m</i> at C: distances in the ratio 1 : 2, the shorter from the 2<i>m</i>",
-        "center of mass: one third of the way from the midpoint to C"
-       ],
-       "note": "<p>Each pair acts as one point mass at its own center of mass. Check with coordinates in the drawing’s units, A (0, 0), B (4, 0), C (1, 2.5): (<i>x</i><sub>cm</sub>, <i>y</i><sub>cm</sub>) = (5/3, 2.5/3) = (1.67, 0.833), one third of the way from (2, 0) to C.</p>",
-       "figures": [
+       "type": "scene",
+       "legend": false,
+       "alt": "An L-shaped uniform plate: an upright strip A, 2.0 cm wide and 10.0 cm tall, and a strip B, 6.0 cm long and 2.0 cm tall, along the bottom to the right of A.",
+       "caption": "A and B are cut from one flat sheet.",
+       "items": [
         {
-         "type": "scene",
-         "legend": false,
-         "alt": "Three equal masses A, B and C at the corners of a triangle. A dot marks the midpoint of A and B. A dashed line runs from that midpoint to C, and the center of mass is marked one third of the way along it from the midpoint.",
-         "caption": "Combine A and B first (2<i>m</i> at their midpoint), then that 2<i>m</i> with <i>m</i> at C: the center of mass is one third of the way from the midpoint to C.",
-         "items": [
-          {
-           "k": "line",
-           "from": [
-            50,
-            200
-           ],
-           "to": [
-            290,
-            200
-           ],
-           "dash": true,
-           "muted": true
-          },
-          {
-           "k": "line",
-           "from": [
-            170,
-            200
-           ],
-           "to": [
-            110,
-            50.0
-           ],
-           "dash": true
-          },
-          {
-           "k": "ball",
-           "x": 50,
-           "y": 200,
-           "r": 9,
-           "label": "A"
-          },
-          {
-           "k": "ball",
-           "x": 290,
-           "y": 200,
-           "r": 9,
-           "label": "B"
-          },
-          {
-           "k": "ball",
-           "x": 110,
-           "y": 50.0,
-           "r": 9,
-           "label": "C"
-          },
-          {
-           "k": "dot",
-           "x": 170,
-           "y": 200
-          },
-          {
-           "k": "text",
-           "x": 170,
-           "y": 218,
-           "text": "2<i>m</i> at the midpoint of AB",
-           "size": 12
-          },
-          {
-           "k": "dot",
-           "x": 150.0,
-           "y": 150.0
-          },
-          {
-           "k": "text",
-           "x": 160.0,
-           "y": 146.0,
-           "text": "cm",
-           "anchor": "start",
-           "size": 12
-          },
-          {
-           "k": "text",
-           "x": 170.0,
-           "y": 177.0,
-           "text": "1 part",
-           "anchor": "start",
-           "size": 11,
-           "muted": true
-          },
-          {
-           "k": "text",
-           "x": 140.0,
-           "y": 102.0,
-           "text": "2 parts",
-           "anchor": "start",
-           "size": 11,
-           "muted": true
-          }
-         ]
+         "k": "poly",
+         "pts": [
+          [
+           40,
+           240
+          ],
+          [
+           200,
+           240
+          ],
+          [
+           200,
+           200
+          ],
+          [
+           80,
+           200
+          ],
+          [
+           80,
+           40
+          ],
+          [
+           40,
+           40
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "line",
+         "from": [
+          80,
+          240
+         ],
+         "to": [
+          80,
+          200
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 130,
+         "text": "A",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 140,
+         "y": 220,
+         "text": "B",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          26,
+          240
+         ],
+         "to": [
+          26,
+          40
+         ],
+         "label": "10.0 cm"
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          28
+         ],
+         "to": [
+          80,
+          28
+         ],
+         "label": "2.0 cm"
+        },
+        {
+         "k": "measure",
+         "from": [
+          214,
+          240
+         ],
+         "to": [
+          214,
+          200
+         ],
+         "label": "2.0 cm"
+        },
+        {
+         "k": "measure",
+         "from": [
+          80,
+          256
+         ],
+         "to": [
+          200,
+          256
+         ],
+         "label": "6.0 cm"
         }
        ]
       }
-     ]
+     ],
+     "more": true
     },
     {
-     "kind": "check",
-     "q": "<p>A uniform 1.0 m rod of mass 2.0 kg has a small 3.0 kg block fixed to its right end. How far from the left end is the center of mass?</p>",
-     "choices": [
-      "0.60 m",
-      "0.80 m",
-      "0.75 m",
-      "1.0 m"
+     "kind": "setups",
+     "title": "More objects made of parts",
+     "intro": "<p>Find each part’s own center first.</p>",
+     "items": [
+      {
+       "title": "Two cubes side by side",
+       "situation": "<p>A uniform 8.0 kg cube is 0.20 m wide. A 1.0 kg cube, 0.10 m wide, touches its right side. Find <i>x</i><sub>cm</sub> from the left face of the big cube.</p>",
+       "setup": [
+        "big cube’s center: 0.10 m;  small cube’s center: 0.20 m + 0.05 m = 0.25 m",
+        "<i>x</i><sub>cm</sub> = [(8.0 kg)(0.10 m) + (1.0 kg)(0.25 m)]/(9.0 kg) = 1.05 kg·m/(9.0 kg) = 0.12 m"
+       ],
+       "note": "<p>Use the centers, not the faces.</p>"
+      },
+      {
+       "title": "A hoop with a bead",
+       "situation": "<p>A uniform hoop of mass <i>M</i> and radius <i>R</i> has a bead of mass <i>m</i> stuck on its rim. How far from the hoop’s center is the center of mass?</p>",
+       "setup": [
+        "hoop: <i>M</i> at 0;  bead: <i>m</i> at <i>R</i>",
+        "<i>x</i><sub>cm</sub> = [<i>M</i>(0) + <i>mR</i>]/(<i>M</i> + <i>m</i>) = <i>mR</i>/(<i>M</i> + <i>m</i>)"
+       ],
+       "note": "<p>No bead (<i>m</i> = 0) gives 0, the hoop’s center. That makes sense.</p>"
+      },
+      {
+       "title": "When the equation can’t help",
+       "situation": "<p>Is the center of mass of a baseball bat halfway along it?</p>",
+       "setup": [
+        "no: the thick end has more wood, so the bat is not uniform along its length",
+        "you don’t know each part’s mass, so measure: balance the bat on one finger"
+       ],
+       "note": "<p>The bat balances only when your finger is right under its center of mass.</p>"
+      }
      ],
-     "answer": 1,
-     "explain": "<p><b>Correct: 0.80 m.</b> The rod counts as 2.0 kg at its middle: [(2.0 kg)(0.50 m) + (3.0 kg)(1.0 m)]/5.0 kg = 0.80 m.</p><ul><li>0.60 m puts the rod’s mass at its left end.</li><li>0.75 m is the plain midpoint of 0.50 m and 1.0 m, ignoring the masses.</li><li>1.0 m treats the rod as massless.</li></ul>"
+     "more": true
     }
    ]
   },
   {
-   "title": "What moves the center of mass: external forces",
+   "title": "What can change how the center of mass moves?",
    "blocks": [
-    {
-     "kind": "text",
-     "html": "<p>Toss a hammer so that it tumbles (air resistance negligible). The handle and head swing round in a complicated way, yet the point marked at its center of mass follows a smooth parabola, like a thrown ball (topic 1.5). Why that point?</p>"
-    },
     {
      "kind": "figures",
      "figures": [
@@ -2794,7 +2501,7 @@
        "type": "scene",
        "legend": false,
        "alt": "A hammer tossed so that it tumbles, drawn at six equal time intervals. The handle and head point in a different direction each time, but the dot at the hammer’s center of mass, near the head, lies every time on one smooth dashed parabola.",
-       "caption": "Pictures at equal time intervals. The hammer turns, but its center of mass (the dot near the head) follows a parabola, like a thrown ball.",
+       "caption": "One toss, drawn at equal time steps. The hammer spins, but the dot, its center of mass, flies like a thrown ball.",
        "items": [
         {
          "k": "ground",
@@ -3048,187 +2755,235 @@
     },
     {
      "kind": "text",
-     "html": "<p>The answer uses <b>Newton’s second law</b> (topic 2.5): an object’s acceleration equals the net force on it divided by its mass, <i>a</i> = <i>F</i><sub>net</sub>/<i>m</i>, in the direction of the net force. It is found by experiment: pull a cart with a force sensor, and doubling the net force doubles the acceleration, while doubling the mass halves it. It also defines the newton: 1 N = 1 kg·m/s<sup>2</sup>. Near Earth’s surface the gravitational force on a mass <i>m</i> is <i>F</i><sub>g</sub> = <i>mg</i>, with <i>g</i> = 9.8 m/s<sup>2</sup> (topic 2.2).</p>"
+     "html": "<p>The head and the handle tug on each other the whole time. Why doesn’t that shake the dot off its path? Look again at blocks A and B.</p>"
     },
     {
      "kind": "derive",
-     "title": "Where <i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i> comes from",
-     "start": "<p>Start from the definition of the center of mass, the position equation of topic 1.2 and Newton’s second and third laws, for two objects pushed from rest by constant forces.</p>",
+     "title": "Why only external forces count",
+     "start": "<p>The <b>net force</b> is all the forces on an object, added up with signs. It equals mass × acceleration (Newton’s second law, topic 2.5). Look only along the floor, and ignore friction.</p>",
      "steps": [
       {
-       "text": "<p>Each object starts at rest with a constant acceleration (topic 1.2):</p>",
-       "eq": "<i>x</i><sub>1</sub> = <i>x</i><sub>10</sub> + ½<i>a</i><sub>1</sub><i>t</i><sup>2</sup>,  <i>x</i><sub>2</sub> = <i>x</i><sub>20</sub> + ½<i>a</i><sub>2</sub><i>t</i><sup>2</sup>"
+       "text": "<p>Your hand pushes A forward, and B pushes back on A. Only A pushes B.</p>",
+       "eq": "<i>m</i><sub>A</sub><i>a</i><sub>A</sub> = <i>F</i><sub>hand</sub> + <i>F</i><sub>B on A</sub>;  <i>m</i><sub>B</sub><i>a</i><sub>B</sub> = <i>F</i><sub>A on B</sub>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Blocks A and B drawn apart. A blue arrow from the left pushes A to the right: the hand. Between the blocks, two gray arrows of equal length: B pushes A to the left, and A pushes B to the right.",
+         "caption": "The same two blocks, drawn apart so you can see each push.",
+         "items": [
+          {
+           "k": "ground",
+           "x1": 0,
+           "x2": 330,
+           "y": 100
+          },
+          {
+           "k": "block",
+           "x": 110,
+           "ground": 100,
+           "w": 56,
+           "h": 44,
+           "label": "<b>A</b>"
+          },
+          {
+           "k": "block",
+           "x": 286,
+           "ground": 100,
+           "w": 56,
+           "h": 44,
+           "label": "<b>B</b>"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            22,
+            78
+           ],
+           "to": [
+            82,
+            78
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 50,
+           "y": 60,
+           "text": "<i>F</i><sub>hand</sub>",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            178,
+            78
+           ],
+           "to": [
+            138,
+            78
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "text",
+           "x": 162,
+           "y": 60,
+           "text": "<i>F</i><sub>B on A</sub>",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "arrow",
+           "from": [
+            218,
+            78
+           ],
+           "to": [
+            258,
+            78
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "text",
+           "x": 234,
+           "y": 60,
+           "text": "<i>F</i><sub>A on B</sub>",
+           "size": 12,
+           "muted": true
+          }
+         ]
+        }
+       ]
       },
       {
-       "text": "<p>Put both into <i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub><i>x</i><sub>1</sub> + <i>m</i><sub>2</sub><i>x</i><sub>2</sub>)/<i>M</i> and sort the terms.</p>",
-       "eq": "<i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub><i>x</i><sub>10</sub> + <i>m</i><sub>2</sub><i>x</i><sub>20</sub>)/<i>M</i> + ½[(<i>m</i><sub>1</sub><i>a</i><sub>1</sub> + <i>m</i><sub>2</sub><i>a</i><sub>2</sub>)/<i>M</i>]<i>t</i><sup>2</sup>"
+       "text": "<p>Add the two lines. A and B push on each other equally hard, in opposite directions (Newton’s third law, topic 2.3). So those pushes cancel.</p>",
+       "eq": "<i>m</i><sub>A</sub><i>a</i><sub>A</sub> + <i>m</i><sub>B</sub><i>a</i><sub>B</sub> = <i>F</i><sub>hand</sub>"
       },
       {
-       "text": "<p>Compare with <i>x</i> = <i>x</i><sub>0</sub> + ½<i>at</i><sup>2</sup>: the center of mass accelerates at the mass-weighted average of the parts’ accelerations.</p>",
-       "eq": "<i>a</i><sub>cm</sub> = (<i>m</i><sub>1</sub><i>a</i><sub>1</sub> + <i>m</i><sub>2</sub><i>a</i><sub>2</sub>)/<i>M</i>"
+       "text": "<p>Divide by the total mass, <i>m</i><sub>sys</sub>. The left side now averages the accelerations, just as <i>x</i><sub>cm</sub> averages the positions. So it is the acceleration of the center of mass, <i>a</i><sub>sys</sub>.</p>",
+       "eq": "<i>a</i><sub>sys</sub> = (<i>m</i><sub>A</sub><i>a</i><sub>A</sub> + <i>m</i><sub>B</sub><i>a</i><sub>B</sub>)/<i>m</i><sub>sys</sub> = <i>F</i><sub>hand</sub>/<i>m</i><sub>sys</sub>"
       },
       {
-       "text": "<p>Newton’s second law for each object: its mass times acceleration is the net force on it, the external part plus the force from the other object.</p>",
-       "eq": "<i>m</i><sub>1</sub><i>a</i><sub>1</sub> = <i>F</i><sub>1,ext</sub> + <i>F</i><sub>2 on 1</sub>,  <i>m</i><sub>2</sub><i>a</i><sub>2</sub> = <i>F</i><sub>2,ext</sub> + <i>F</i><sub>1 on 2</sub>"
-      },
-      {
-       "text": "<p>Add them. The internal forces are a third-law pair and cancel (section 2).</p>",
-       "eq": "<i>m</i><sub>1</sub><i>a</i><sub>1</sub> + <i>m</i><sub>2</sub><i>a</i><sub>2</sub> = <i>F</i><sub>1,ext</sub> + <i>F</i><sub>2,ext</sub> = Σ<i>F</i><sub>ext</sub>"
-      },
-      {
-       "text": "<p>By step 3 the left side is <i>M</i><i>a</i><sub>cm</sub>. Divide by <i>M</i>.</p>",
-       "eq": "<i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i>"
+       "text": "<p>In any system, internal forces come in pairs that cancel. Only the external forces are left.</p>",
+       "eq": "<i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>"
       }
      ],
-     "result": "<i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i>  (the sheet: <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>)",
+     "result": "<i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>",
      "sheet": true,
      "symbols": [
       {
-       "sym": "<i>a</i><sub>cm</sub>",
+       "sym": "<i>a</i><sub>sys</sub>",
        "means": "acceleration of the system’s center of mass",
        "unit": "m/s<sup>2</sup>"
       },
       {
-       "sym": "Σ<i>F</i><sub>ext</sub>",
-       "means": "net external force on the system",
+       "sym": "Σ<i>F</i>",
+       "means": "the external forces, added up",
        "unit": "N"
       },
       {
-       "sym": "<i>M</i>",
-       "means": "total mass of the system, the sheet’s <i>m</i><sub>sys</sub>",
+       "sym": "<i>m</i><sub>sys</sub>",
+       "means": "total mass of the system",
        "unit": "kg"
       }
      ],
-     "when": "<p>Any system whose mass stays the same, along each axis, and at every instant, not only for the constant forces used here: over any short interval the forces are nearly constant, so the same steps hold instant by instant. It is each part’s acceleration only when the parts move together.</p>",
-     "sense": "<p>Units: N/kg = (kg·m/s<sup>2</sup>)/kg = m/s<sup>2</sup>. One object: <i>a</i> = <i>F</i><sub>net</sub>/<i>m</i>. Zero net external force: <i>a</i><sub>cm</sub> = 0, so the center of mass keeps a constant velocity.</p>"
-    },
-    {
-     "kind": "text",
-     "html": "<p>This is why the point-object model of section 1 works: for the motion of its center of mass, a system behaves like one object of mass <i>M</i> pushed by the external forces alone. For the flying hammer the only external force is gravity, <i>Mg</i> in all, so <i>a</i><sub>cm</sub> = <i>Mg</i>/<i>M</i> = <i>g</i> downward: its center of mass is a projectile. The internal forces between head and handle only change how the parts move around it.</p><p>It also shows why the center of mass is weighted by <em>mass</em>: Newton’s second law supplies each <i>m</i><sub>i</sub><i>a</i><sub>i</sub>, so only the mass-weighted average of the parts’ accelerations follows the external forces.</p>"
+     "when": "<p>Any system whose total mass stays the same.</p>",
+     "sense": "<p>Your hand has to move both blocks, so divide by both masses.</p>"
     },
     {
      "kind": "key",
-     "title": "The big idea: only external forces move the center of mass",
-     "html": "<p><i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i>: internal forces cancel in pairs, so only external forces change how a system’s center of mass moves. With Σ<i>F</i><sub>ext</sub> = 0 it keeps a constant velocity.</p>"
+     "title": "What the center of mass does",
+     "html": "<ul><li><b>The hammer in the air:</b> gravity is the only external force (ignoring air resistance), so the center of mass flies like any thrown ball.</li><li><b>The external forces cancel:</b> the center of mass stays at rest, or keeps a constant velocity.</li></ul>"
     },
     {
      "kind": "example",
-     "title": "One situation, two systems",
-     "problem": "<p>Your hand pushes block A (1.0 kg) with a 12 N horizontal force, and A pushes block B (2.0 kg) ahead of it across a frictionless, level floor (the drawing in section 2). Find the blocks’ acceleration and the force A exerts on B.</p>",
+     "title": "Where do the skaters meet?",
+     "problem": "<p>Two skaters at rest on frictionless ice pull on a light rope until they meet. How far does the 50 kg skater move?</p>",
      "steps": [
-      "<p><b>System 1: A and B.</b> The pushes between them are internal. Vertically, the floor’s push balances Earth’s pull, (3.0 kg)(9.8 m/s<sup>2</sup>) = 29.4 N. Horizontally the only external force is the hand’s 12 N.</p>",
-      "<p><i>a</i> = Σ<i>F</i><sub>ext</sub>/<i>M</i> = 12 N/(1.0 kg + 2.0 kg) = 4.0 m/s<sup>2</sup> to the right, for both blocks, since they move together.</p>",
-      "<p><b>System 2: B alone.</b> Now A is outside, so <i>F</i><sub>A on B</sub> is external, and it is the only horizontal force on B: <i>F</i><sub>A on B</sub> = <i>m</i><sub>B</sub><i>a</i> = (2.0 kg)(4.0 m/s<sup>2</sup>) = 8.0 N.</p>",
-      "<p>Check with A alone: B pushes back on A with 8.0 N, so the net force on A is 12 N − 8.0 N = 4.0 N = (1.0 kg)(4.0 m/s<sup>2</sup>).</p>"
+      "<p>System: both skaters and the rope, so the rope’s pulls are internal. The ice’s push cancels Earth’s pull. Nothing outside pushes sideways.</p>",
+      "<p>So the center of mass stays put. When both skaters are in one spot, that spot is their center of mass.</p>",
+      "<p>Put the 50 kg skater at 0: <i>x</i><sub>cm</sub> = [(50 kg)(0) + (75 kg)(10.0 m)]/(125 kg) = 750 kg·m/(125 kg) = 6.0 m.</p>"
      ],
-     "answer": "<p><i>a</i> = 4.0 m/s<sup>2</sup> for both blocks, and A pushes B with 8.0 N. The big system gave the acceleration; B alone gave the internal force.</p>",
-     "figures": [
-      {
-       "type": "fbd",
-       "body": "box",
-       "name": "B",
-       "w": 56,
-       "h": 50,
-       "alt": "Free-body diagram of block B: A pushes it to the right, the floor pushes up, Earth pulls down. Values: 8.0 N, 19.6 N, 19.6 N.",
-       "caption": "Block B alone: <i>F</i><sub>A on B</sub> is the only sideways force, so it alone speeds B up.",
-       "accel": {
-        "dir": 0
-       },
-       "forces": [
-        {
-         "label": "<i>F</i><sub>A on B</sub> = 8.0 N",
-         "dir": 0,
-         "size": 8
-        },
-        {
-         "label": "<i>F</i><sub>N</sub> = 19.6 N",
-         "dir": 90,
-         "size": 19.6
-        },
-        {
-         "label": "<i>F</i><sub>g</sub> = 19.6 N",
-         "dir": 270,
-         "size": 19.6
-        }
-       ]
-      },
-      {
-       "type": "fbd",
-       "body": "box",
-       "name": "A + B",
-       "w": 84,
-       "h": 50,
-       "alt": "Free-body diagram of the system of A and B together: only the hand push to the right, the floor pushing up and Earth pulling down. The pushes between A and B do not appear. Values: 12 N, 29.4 N, 29.4 N.",
-       "caption": "The system A + B: only external forces. The pair <i>F</i><sub>A on B</sub>, <i>F</i><sub>B on A</sub> is internal and cancels.",
-       "accel": {
-        "dir": 0
-       },
-       "forces": [
-        {
-         "label": "<i>F</i><sub>hand on A</sub> = 12 N",
-         "dir": 0,
-         "size": 12
-        },
-        {
-         "label": "<i>F</i><sub>N</sub> = 29.4 N",
-         "dir": 90,
-         "size": 29.4
-        },
-        {
-         "label": "<i>F</i><sub>g</sub> = 29.4 N",
-         "dir": 270,
-         "size": 29.4
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "check",
-     "q": "<p>Cart 1 (1.0 kg) and cart 2 (2.0 kg) sit on a frictionless track with a light spring between them. A hand pushes cart 1 toward cart 2 with a constant 6.0 N, squeezing the spring. Meanwhile, what is the acceleration of the two carts’ center of mass?</p>",
-     "choices": [
-      "6.0 m/s<sup>2</sup>, because the push acts on cart 1",
-      "Less than 2.0 m/s<sup>2</sup>, because the spring takes up part of the push",
-      "Zero until the spring is fully squeezed",
-      "2.0 m/s<sup>2</sup>, whatever the spring does"
-     ],
-     "answer": 3,
-     "explain": "<p><b>Correct: 2.0 m/s<sup>2</sup>.</b> For the two carts and the spring, the spring’s forces are internal; the only horizontal external force is the push: 6.0 N/3.0 kg = 2.0 m/s<sup>2</sup>.</p><ul><li>6.0 m/s<sup>2</sup> divides by cart 1’s mass only.</li><li>The spring is inside the system: it changes how each cart moves, not the center of mass.</li><li>A net external force accelerates the center of mass from the first instant.</li></ul>"
-    },
-    {
-     "kind": "check",
-     "q": "<p>An apple falls from a tree (air resistance negligible). The system is the apple and Earth; ignore everything else. What is the acceleration of the system’s center of mass?</p>",
-     "choices": [
-      "9.8 m/s<sup>2</sup> downward, like the apple",
-      "Zero",
-      "A little less than 9.8 m/s<sup>2</sup>, because Earth’s mass is included",
-      "It cannot be found without knowing how Earth moves"
-     ],
-     "answer": 1,
-     "explain": "<p><b>Correct: zero.</b> Earth’s pull on the apple and the apple’s pull on Earth are a third-law pair inside the system. Nothing outside acts, so <i>a</i><sub>cm</sub> = 0. Earth does accelerate toward a 0.20 kg apple, but only about 3 × 10<sup>−25</sup> m/s<sup>2</sup>.</p><ul><li>9.8 m/s<sup>2</sup> is right for the system “apple alone”, where Earth’s pull is external.</li><li>Including Earth makes the pull internal, leaving no external force at all.</li><li>The system law needs only the external forces, not the parts’ motions.</li></ul>"
-    },
-    {
-     "kind": "trap",
-     "title": "Mistake: the wrong mass, or <i>a</i><sub>cm</sub> for every part",
-     "html": "<p>In <i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i>, <i>M</i> is the whole system’s mass, even when the force touches only one object. And <i>a</i><sub>cm</sub> is each part’s acceleration only when the parts move together; when one part is pushed and another is not, it is only their mass-weighted average.</p>"
-    }
-   ]
-  },
-  {
-   "title": "Zero net external force: the center of mass stays put",
-   "blocks": [
-    {
-     "kind": "text",
-     "html": "<p>Two skaters, 50 kg and 75 kg, stand at rest 10.0 m apart on smooth ice, holding a light rope. They pull hand over hand until they meet. Where?</p>"
-    },
-    {
-     "kind": "figures",
+     "answer": "<p>6.0 m. The 75 kg skater moves only 4.0 m: the lighter one moves farther.</p>",
      "figures": [
       {
        "type": "scene",
        "legend": false,
+       "alt": "Two skaters on ice, 10.0 m apart, holding a rope: a 50 kg skater on the left and a 75 kg skater on the right.",
+       "caption": "Before they pull.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 330,
+         "y": 90
+        },
+        {
+         "k": "person",
+         "x": 40,
+         "ground": 90,
+         "h": 54,
+         "arms": "right",
+         "reach": 16
+        },
+        {
+         "k": "person",
+         "x": 280,
+         "ground": 90,
+         "h": 64,
+         "arms": "left",
+         "reach": 18
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           56,
+           53.28
+          ],
+          [
+           262,
+           46.48
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 40,
+         "y": 104,
+         "text": "50 kg",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 280,
+         "y": 104,
+         "text": "75 kg",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          124
+         ],
+         "to": [
+          280,
+          124
+         ],
+         "label": "10.0 m"
+        }
+       ]
+      }
+     ],
+     "answerFigures": [
+      {
+       "type": "scene",
+       "legend": false,
        "alt": "Two skaters on ice. Before: a 50 kg skater on the left and a 75 kg skater on the right, 10.0 m apart, holding a rope. A dashed vertical line marks their center of mass, 6.0 m from the 50 kg skater and 4.0 m from the 75 kg skater. After: the two skaters meet at the dashed line.",
-       "caption": "Before (top) and after (bottom). They meet at the center of mass, which never moves: 6.0 m from where the 50 kg skater started.",
+       "caption": "Before (top) and after (bottom). The dashed line, their center of mass, never moves.",
        "items": [
         {
          "k": "ground",
@@ -3368,71 +3123,403 @@
      ]
     },
     {
-     "kind": "text",
-     "html": "<p>System: both skaters and the rope. The rope’s pulls are internal; Earth’s pull and the ice’s push cancel on each skater; smooth ice exerts no sideways friction. So Σ<i>F</i><sub>ext</sub> = 0 and <i>a</i><sub>cm</sub> = 0: the center of mass stays at rest while both skaters move, and they meet there.</p>"
-    },
-    {
-     "kind": "derive",
-     "title": "Where <i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub> comes from (center of mass at rest)",
-     "start": "<p>Start from <i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub><i>x</i><sub>1</sub> + <i>m</i><sub>2</sub><i>x</i><sub>2</sub>)/<i>M</i> before and after the parts move. The masses do not change.</p>",
-     "steps": [
+     "kind": "demo",
+     "title": "Can the skaters move their center of mass?",
+     "intro": "<p>The same skaters. A coach can also push A from behind.</p>",
+     "params": [
       {
-       "text": "<p>Before (no prime) and after (prime), with one origin:</p>",
-       "eq": "<i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub><i>x</i><sub>1</sub> + <i>m</i><sub>2</sub><i>x</i><sub>2</sub>)/<i>M</i>,  <i>x</i><sub>cm</sub>′ = (<i>m</i><sub>1</sub><i>x</i><sub>1</sub>′ + <i>m</i><sub>2</sub><i>x</i><sub>2</sub>′)/<i>M</i>"
+       "id": "T",
+       "label": "Rope’s pull on each (internal)",
+       "min": 20,
+       "max": 100,
+       "step": 10,
+       "value": 40,
+       "unit": "N"
       },
       {
-       "text": "<p>Subtract; each change is after minus before.</p>",
-       "eq": "Δ<i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> + <i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>)/<i>M</i>"
+       "id": "F",
+       "label": "Coach’s push on A (external)",
+       "min": 0,
+       "max": 20,
+       "step": 5,
+       "value": 0,
+       "unit": "N"
       },
       {
-       "text": "<p>With Σ<i>F</i><sub>ext</sub> = 0 and everything at rest at the start, the center of mass stays at rest (section 8): Δ<i>x</i><sub>cm</sub> = 0. Multiply by <i>M</i>.</p>",
-       "eq": "<i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> + <i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub> = 0, so <i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>"
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 6,
+       "step": 0.1,
+       "value": 0,
+       "unit": "s"
       }
      ],
-     "result": "Δ<i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> + <i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>)/<i>M</i>;  center of mass at rest: <i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>",
-     "sheet": false,
-     "symbols": [
+     "values": [
       {
-       "sym": "Δ<i>x</i><sub>1</sub>, Δ<i>x</i><sub>2</sub>",
-       "means": "displacement of each object, with its sign",
-       "unit": "m"
+       "id": "aA",
+       "label": "aA",
+       "expr": "(T + F)/50",
+       "hide": true
       },
       {
-       "sym": "Δ<i>x</i><sub>cm</sub>",
-       "means": "displacement of the center of mass",
-       "unit": "m"
+       "id": "aB",
+       "label": "aB",
+       "expr": "-T/75",
+       "hide": true
+      },
+      {
+       "id": "tm",
+       "label": "meet",
+       "expr": "sqrt(20/(aA - aB))",
+       "hide": true
+      },
+      {
+       "id": "xc",
+       "label": "Center of mass",
+       "sym": "<i>x</i><sub>cm</sub>",
+       "expr": "6 + 0.5*(F/125)*t^2",
+       "unit": "m",
+       "digits": 1
+      },
+      {
+       "id": "xA",
+       "label": "Skater A (50 kg)",
+       "expr": "if(t < tm, 0.5*aA*t^2, xc)",
+       "unit": "m",
+       "digits": 1
+      },
+      {
+       "id": "xB",
+       "label": "Skater B (75 kg)",
+       "expr": "if(t < tm, 10 + 0.5*aB*t^2, xc)",
+       "unit": "m",
+       "digits": 1
       }
      ],
-     "when": "<p>The first form always (constant masses; more objects add terms). The second only when the center of mass stays put: zero net external force along that direction and the system at rest to begin with.</p>",
-     "sense": "<p>Opposite directions, sizes in the inverse ratio of the masses: |Δ<i>x</i><sub>1</sub>|/|Δ<i>x</i><sub>2</sub>| = <i>m</i><sub>2</sub>/<i>m</i><sub>1</sub>. Equal masses move equally; a very heavy object barely moves.</p>"
-    },
-    {
-     "kind": "example",
-     "title": "Where the skaters meet",
-     "problem": "<p>The skaters in the figure (50 kg and 75 kg, 10.0 m apart, at rest on frictionless ice) pull on a light rope until they meet. Where?</p>",
-     "steps": [
-      "<p>They meet at the center of mass, which stays put: <i>d</i> = (75 kg)(10.0 m)/125 kg = 6.0 m from the 50 kg skater, so 4.0 m from the 75 kg skater.</p>",
-      "<p>Check: (50 kg)(+6.0 m) = +300 kg·m and (75 kg)(−4.0 m) = −300 kg·m.</p>"
+     "plots": [
+      {
+       "alt": "Positions against time: skater A starts at 0, skater B at 10 m, and their center of mass at 6.0 m. With a coach’s push of {F|0} N the center of mass is at {xc|1} m now. The skaters meet at {tm|1} s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Position (m)",
+       "x": {
+        "min": 0,
+        "max": 6
+       },
+       "y": {
+        "min": 0,
+        "max": 10
+       },
+       "curves": [
+        {
+         "name": "skater A",
+         "var": "s",
+         "from": "0",
+         "to": "6",
+         "y": "if(s < tm, 0.5*aA*s^2, 6 + 0.5*(F/125)*s^2)"
+        },
+        {
+         "name": "skater B",
+         "var": "s",
+         "from": "0",
+         "to": "6",
+         "y": "if(s < tm, 10 + 0.5*aB*s^2, 6 + 0.5*(F/125)*s^2)"
+        },
+        {
+         "name": "center of mass",
+         "var": "s",
+         "from": "0",
+         "to": "6",
+         "y": "6 + 0.5*(F/125)*s^2",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "xA",
+         "text": ""
+        },
+        {
+         "x": "t",
+         "y": "xB",
+         "text": ""
+        },
+        {
+         "x": "t",
+         "y": "xc",
+         "text": "cm"
+        }
+       ]
+      }
      ],
-     "answer": "<p>6.0 m from the 50 kg skater’s start, 4.0 m from the 75 kg skater’s.</p>"
-    },
-    {
-     "kind": "example",
-     "title": "Walking on a raft",
-     "problem": "<p>A 60 kg person stands at one end of a 120 kg raft at rest on still water. She walks 4.0 m along the raft. How far do she and the raft move relative to the water? Treat the water’s horizontal drag as negligible.</p>",
-     "steps": [
-      "<p>System: person + raft. Her feet and the raft push on each other: internal. With no drag, the center of mass stays at rest: (60 kg)Δ<i>x</i><sub>p</sub> + (120 kg)Δ<i>x</i><sub>r</sub> = 0.</p>",
-      "<p>Relative motion (topic 1.4): she moves 4.0 m relative to the raft, so Δ<i>x</i><sub>p</sub> = Δ<i>x</i><sub>r</sub> + 4.0 m.</p>",
-      "<p>Substitute: (60 kg)(Δ<i>x</i><sub>r</sub> + 4.0 m) + (120 kg)Δ<i>x</i><sub>r</sub> = 0, so (180 kg)Δ<i>x</i><sub>r</sub> = −240 kg·m and Δ<i>x</i><sub>r</sub> = −1.333 m.</p>",
-      "<p>Then Δ<i>x</i><sub>p</sub> = −1.333 m + 4.0 m = 2.667 m. Check: (60 kg)(2.667 m) = 160 kg·m = (120 kg)(1.333 m).</p>"
-     ],
-     "answer": "<p>The raft slides 1.3 m backward and she moves 2.7 m forward relative to the water.</p>",
      "figures": [
       {
        "type": "scene",
        "legend": false,
+       "alt": "Skater A at {xA|1} m and skater B at {xB|1} m on the ice, joined by a rope. Blue arrow behind A: the coach’s push, {F|0} N. Gray arrows above the skaters: the rope’s pull, {T|0} N on each until they meet. The center of mass is at {xc|1} m; a dashed line marks where it started, 6.0 m.",
+       "caption": "Gray: the rope’s pulls. Blue: the coach’s push. Dashed line: where the center of mass started. When they meet, they hold on.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 350,
+         "y": 120
+        },
+        {
+         "k": "line",
+         "from": [
+          "=50 + 26*6",
+          30
+         ],
+         "to": [
+          "=50 + 26*6",
+          120
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           "=50 + 26*xA - 1",
+           104
+          ],
+          [
+           "=50 + 26*xB + 1",
+           104
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": "=50 + 26*xA - 14",
+         "ground": 120,
+         "w": 28,
+         "h": 36,
+         "label": "A"
+        },
+        {
+         "k": "block",
+         "x": "=50 + 26*xB + 14",
+         "ground": 120,
+         "w": 28,
+         "h": 36,
+         "label": "B"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=50 + 26*xA - 14",
+          72
+         ],
+         "to": [
+          "=50 + 26*xA - 14 + if(t < tm, T, 0)",
+          72
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=50 + 26*xB + 14",
+          56
+         ],
+         "to": [
+          "=50 + 26*xB + 14 - if(t < tm, T, 0)",
+          56
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=50 + 26*xA - 28 - F",
+          104
+         ],
+         "to": [
+          "=50 + 26*xA - 28",
+          104
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "dot",
+         "x": "=50 + 26*xc",
+         "y": 134
+        },
+        {
+         "k": "text",
+         "x": "=50 + 26*xc",
+         "y": 150,
+         "text": "cm",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. Both skaters move, but the center of mass stays at 6.0 m.</p>",
+      "<p>Press Reset, set the rope’s pull to 100 N and press Play. They meet sooner, at the same place.</p>",
+      "<p>Press Reset, set the coach’s push to 20 N and press Play. Now the center of mass speeds up.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>An astronaut floats at rest in space, far from everything. She throws a wrench. What does their center of mass do?</p>",
+     "choices": [
+      "Moves with the wrench",
+      "Moves with the astronaut, who is heavier",
+      "Moves during the throw, then stops",
+      "Stays at rest"
+     ],
+     "answer": 3,
+     "explain": "<p><b>She and the wrench push only on each other. Those forces are internal, even during the throw.</b></p><ul><li>Each one moves, but their center of mass does not.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Calculate” or “derive”:</b> write the sheet’s equation first, then fill it in.</li><li><b>“Internal or external?”</b> Name the system first. The answer depends on it.</li><li><b>Parts that push or burst apart:</b> those forces are internal, so the center of mass moves as if nothing happened.</li><li><b>“Justify”:</b> name the system, list its external forces, say whether they cancel, then say what the center of mass does.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "One push, two systems: how hard does A push B?",
+     "problem": "<p>Your hand pushes block A (1.0 kg) with 12 N. A pushes block B (2.0 kg) ahead of it on a frictionless floor. Find the acceleration, and how hard A pushes B.</p>",
+     "steps": [
+      "<p><b>System 1, A and B.</b> Along the floor, the only external force is your 12 N push: <i>a</i> = 12 N/(3.0 kg) = 4.0 m/s<sup>2</sup>. The blocks move together, so both have this acceleration.</p>",
+      "<p><b>System 2, B alone.</b> A is now outside, and its push is the only force along the floor: <i>F</i><sub>A on B</sub> = <i>m</i><sub>B</sub><i>a</i> = (2.0 kg)(4.0 m/s<sup>2</sup>) = 8.0 N.</p>",
+      "<p>Check with A alone: 12 N − 8.0 N = 4.0 N, and (1.0 kg)(4.0 m/s<sup>2</sup>) = 4.0 N.</p>"
+     ],
+     "answer": "<p><i>a</i> = 4.0 m/s<sup>2</sup>, and A pushes B with 8.0 N. To find a force between two parts, make one part your system.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of blocks A and B as one dot: the hand pushes right with 12 N, the floor pushes up with 30 N and Earth pulls down with 30 N.",
+       "caption": "System 1, A and B. <i>F</i><sub>N</sub> is the floor’s push up and <i>F</i><sub>g</sub> is Earth’s pull (topic 2.2).",
+       "accel": {
+        "dir": 0
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>hand on A</sub> = 12 N",
+         "dir": 0,
+         "size": 12
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> = 30 N",
+         "dir": 90,
+         "size": 30
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 30 N",
+         "dir": 270,
+         "size": 30
+        }
+       ]
+      },
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of block B as a dot: A pushes right with 8.0 N, the floor pushes up with 20 N and Earth pulls down with 20 N.",
+       "caption": "System 2, B alone: now A’s push is external.",
+       "accel": {
+        "dir": 0
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>A on B</sub> = 8.0 N",
+         "dir": 0,
+         "size": 8
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> = 20 N",
+         "dir": 90,
+         "size": 20
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 20 N",
+         "dir": 270,
+         "size": 20
+        }
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "check",
+     "q": "<p>Cart 1 (1.0 kg) and cart 2 (2.0 kg) sit on a frictionless track with a light spring between them. A hand pushes cart 1 toward cart 2 with 6.0 N, squeezing the spring. What is the acceleration of the carts’ center of mass?</p>",
+     "choices": [
+      "6.0 m/s<sup>2</sup>",
+      "Less than 2.0 m/s<sup>2</sup>, because the spring takes some of the push",
+      "2.0 m/s<sup>2</sup>, whatever the spring does",
+      "Zero, until the spring is fully squeezed"
+     ],
+     "answer": 2,
+     "explain": "<p><b>The spring is internal. The only external force along the track is 6.0 N: 6.0 N/(3.0 kg) = 2.0 m/s<sup>2</sup>.</b></p><ul><li>6.0 m/s<sup>2</sup> divides by cart 1 only.</li><li>The spring changes how each cart moves, not the center of mass.</li><li>The push acts from the first instant.</li></ul>",
+     "title": "Quick check: a spring between two carts",
+     "more": true
+    },
+    {
+     "kind": "derive",
+     "title": "How far each part moves: <i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>",
+     "start": "<p>Two objects start at rest, and the external forces cancel. Δ (delta) means “change in”, so Δ<i>x</i> is how far each one moves, with its sign.</p>",
+     "steps": [
+      {
+       "text": "<p>Take <i>x</i><sub>cm</sub> after minus <i>x</i><sub>cm</sub> before. The masses stay the same, so only the positions change.</p>",
+       "eq": "Δ<i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> + <i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>)/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)"
+      },
+      {
+       "text": "<p>The center of mass stays put, so the top must be zero.</p>",
+       "eq": "<i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> + <i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub> = 0"
+      },
+      {
+       "text": "<p>Move one term to the other side.</p>",
+       "eq": "<i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>"
+      }
+     ],
+     "result": "<i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "Δ<i>x</i><sub>1</sub>, Δ<i>x</i><sub>2</sub>",
+       "means": "how far each object moves, with its sign",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>m</i><sub>1</sub>, <i>m</i><sub>2</sub>",
+       "means": "the two masses",
+       "unit": "kg"
+      }
+     ],
+     "when": "<p>Only if the center of mass starts at rest and the external forces cancel.</p>",
+     "sense": "<p>The skaters: (50 kg)(+6.0 m) = 300 kg·m and −(75 kg)(−4.0 m) = 300 kg·m.</p>",
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "Walking on a raft",
+     "problem": "<p>A 60 kg person walks 4.0 m along a 120 kg raft at rest on still water. How far does the raft slide? Ignore the water’s drag.</p>",
+     "steps": [
+      "<p>System: person and raft. Her feet push the raft and it pushes her: internal. So the center of mass stays put.</p>",
+      "<p>She moves 4.0 m as seen from the raft (topic 1.4), so Δ<i>x</i><sub>person</sub> = Δ<i>x</i><sub>raft</sub> + 4.0 m.</p>",
+      "<p>Use <i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> + <i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub> = 0: (60 kg)(Δ<i>x</i><sub>raft</sub> + 4.0 m) + (120 kg)Δ<i>x</i><sub>raft</sub> = 0, so (180 kg)Δ<i>x</i><sub>raft</sub> = −240 kg·m.</p>",
+      "<p>Δ<i>x</i><sub>raft</sub> = −1.33 m, and Δ<i>x</i><sub>person</sub> = −1.33 m + 4.0 m = 2.67 m.</p>"
+     ],
+     "answer": "<p>The raft slides 1.3 m backward. She moves only 2.7 m forward over the water.</p>",
+     "answerFigures": [
+      {
+       "type": "scene",
+       "legend": false,
        "alt": "A person on a raft on still water, before and after walking 4.0 m along it toward the right. After the walk the raft has slid 1.3 m to the left and the person has moved 2.7 m to the right; a dashed vertical line shows the center of mass in the same place in both pictures.",
-       "caption": "The person walks 4.0 m along the raft; the raft slides back 1.3 m, so the person moves only 2.7 m forward. The center of mass (dashed) does not move.",
+       "caption": "The center of mass (dashed) does not move.",
        "items": [
         {
          "k": "fluid",
@@ -3602,380 +3689,38 @@
         }
        ]
       }
-     ]
-    },
-    {
-     "kind": "demo",
-     "title": "Internal and external forces on two skaters",
-     "intro": "<p>Skaters A and B start at rest 6.0 m apart on frictionless ice and pull on a light rope with force <i>T</i>, internal to the system of both skaters and the rope. A coach may also push A forward with force <i>F</i> (external). When they meet they hold on and move together. Press Play to run the clock.</p>",
-     "params": [
-      {
-       "id": "mA",
-       "label": "Mass of A",
-       "sym": "<i>m</i><sub>A</sub>",
-       "min": 40,
-       "max": 100,
-       "step": 5,
-       "value": 50,
-       "unit": "kg"
-      },
-      {
-       "id": "mB",
-       "label": "Mass of B",
-       "sym": "<i>m</i><sub>B</sub>",
-       "min": 40,
-       "max": 100,
-       "step": 5,
-       "value": 75,
-       "unit": "kg"
-      },
-      {
-       "id": "T",
-       "label": "Rope pull on each (internal)",
-       "sym": "<i>T</i>",
-       "min": 20,
-       "max": 100,
-       "step": 5,
-       "value": 40,
-       "unit": "N"
-      },
-      {
-       "id": "F",
-       "label": "Coach’s push on A (external)",
-       "sym": "<i>F</i>",
-       "min": 0,
-       "max": 20,
-       "step": 1,
-       "value": 0,
-       "unit": "N"
-      },
-      {
-       "id": "t",
-       "label": "Time",
-       "sym": "<i>t</i>",
-       "min": 0,
-       "max": 6,
-       "step": 0.1,
-       "value": 0,
-       "unit": "s"
-      }
      ],
-     "values": [
-      {
-       "id": "M",
-       "label": "total mass",
-       "expr": "mA + mB",
-       "hide": true
-      },
-      {
-       "id": "aA",
-       "label": "A’s acceleration (before they meet)",
-       "sym": "<i>a</i><sub>A</sub>",
-       "expr": "(T + F)/mA",
-       "unit": "m/s²",
-       "digits": 2
-      },
-      {
-       "id": "aB",
-       "label": "B’s acceleration (before they meet)",
-       "sym": "<i>a</i><sub>B</sub>",
-       "expr": "-T/mB",
-       "unit": "m/s²",
-       "digits": 2
-      },
-      {
-       "id": "ac1",
-       "label": "Center of mass, from the parts",
-       "sym": "(<i>m</i><sub>A</sub><i>a</i><sub>A</sub> + <i>m</i><sub>B</sub><i>a</i><sub>B</sub>)/<i>M</i>",
-       "expr": "(mA*aA + mB*aB)/M",
-       "unit": "m/s²",
-       "digits": 3
-      },
-      {
-       "id": "ac2",
-       "label": "Center of mass, from the external force",
-       "sym": "Σ<i>F</i><sub>ext</sub>/<i>M</i>",
-       "expr": "F/M",
-       "unit": "m/s²",
-       "digits": 3
-      },
-      {
-       "id": "tm",
-       "label": "They meet at",
-       "expr": "sqrt(12/(aA - aB))",
-       "unit": "s",
-       "digits": 2
-      },
-      {
-       "id": "c0",
-       "label": "start",
-       "expr": "6*mB/M",
-       "hide": true
-      },
-      {
-       "id": "xc",
-       "label": "Center of mass position",
-       "sym": "<i>x</i><sub>cm</sub>",
-       "expr": "c0 + 0.5*ac2*t^2",
-       "unit": "m",
-       "digits": 2
-      },
-      {
-       "id": "xA",
-       "label": "A’s position",
-       "expr": "if(t < tm, 0.5*aA*t^2, xc)",
-       "unit": "m",
-       "digits": 2
-      },
-      {
-       "id": "xB",
-       "label": "B’s position",
-       "expr": "if(t < tm, 6 - 0.5*(T/mB)*t^2, xc)",
-       "unit": "m",
-       "digits": 2
-      }
-     ],
-     "plots": [
-      {
-       "alt": "Positions against time: skater A from 0, skater B from 6.0 m, and their center of mass starting at {c0|2} m with acceleration {ac2|3} m/s²; they meet at {tm|2} s.",
-       "xLabel": "Time (s)",
-       "yLabel": "Position (m)",
-       "x": {
-        "min": 0,
-        "max": 6
-       },
-       "y": {
-        "min": -0.5,
-        "max": 9.5
-       },
-       "curves": [
-        {
-         "name": "skater A",
-         "var": "s",
-         "from": "0",
-         "to": "6",
-         "y": "if(s < tm, 0.5*aA*s^2, c0 + 0.5*ac2*s^2)"
-        },
-        {
-         "name": "skater B",
-         "var": "s",
-         "from": "0",
-         "to": "6",
-         "y": "if(s < tm, 6 - 0.5*(T/mB)*s^2, c0 + 0.5*ac2*s^2)"
-        },
-        {
-         "name": "center of mass",
-         "var": "s",
-         "from": "0",
-         "to": "6",
-         "y": "c0 + 0.5*ac2*s^2",
-         "dash": true
-        }
-       ],
-       "points": [
-        {
-         "x": "t",
-         "y": "xA",
-         "text": ""
-        },
-        {
-         "x": "t",
-         "y": "xB",
-         "text": ""
-        },
-        {
-         "x": "t",
-         "y": "xc",
-         "text": "now"
-        }
-       ]
-      }
-     ],
-     "figures": [
-      {
-       "type": "scene",
-       "legend": false,
-       "alt": "Skater A at {xA|2} m and skater B at {xB|2} m on the ice, joined by a rope; force arrows for the rope pull T = {T|0} N on each and the coach’s push F = {F|0} N on A. The center of mass is marked at {xc|2} m; a dashed line marks where it started, {c0|2} m.",
-       "caption": "Arrows above the skaters: the rope’s pull, <i>T</i> = {T|0} N on each until they meet (internal). Arrow behind A: the coach’s push, <i>F</i> = {F|0} N (external). One scale for all arrows. Dashed line: the center of mass at the start.",
-       "items": [
-        {
-         "k": "ground",
-         "x1": 0,
-         "x2": 350,
-         "y": 120
-        },
-        {
-         "k": "line",
-         "from": [
-          "=60 + 30*c0",
-          30
-         ],
-         "to": [
-          "=60 + 30*c0",
-          120
-         ],
-         "dash": true,
-         "muted": true
-        },
-        {
-         "k": "rope",
-         "pts": [
-          [
-           "=60 + 30*xA - 1",
-           104
-          ],
-          [
-           "=60 + 30*xB + 1",
-           104
-          ]
-         ]
-        },
-        {
-         "k": "block",
-         "x": "=60 + 30*xA - 15",
-         "ground": 120,
-         "w": 28,
-         "h": 36,
-         "label": "A"
-        },
-        {
-         "k": "block",
-         "x": "=60 + 30*xB + 15",
-         "ground": 120,
-         "w": 28,
-         "h": 36,
-         "label": "B"
-        },
-        {
-         "k": "arrow",
-         "from": [
-          "=60 + 30*xA - 15",
-          72
-         ],
-         "to": [
-          "=60 + 30*xA - 15 + if(t < tm, T, 0)",
-          72
-         ],
-         "kind": "force"
-        },
-        {
-         "k": "arrow",
-         "from": [
-          "=60 + 30*xB + 15",
-          56
-         ],
-         "to": [
-          "=60 + 30*xB + 15 - if(t < tm, T, 0)",
-          56
-         ],
-         "kind": "force"
-        },
-        {
-         "k": "arrow",
-         "from": [
-          "=60 + 30*xA - 29 - F",
-          102
-         ],
-         "to": [
-          "=60 + 30*xA - 29",
-          102
-         ],
-         "kind": "force"
-        },
-        {
-         "k": "dot",
-         "x": "=60 + 30*xc",
-         "y": 134
-        },
-        {
-         "k": "text",
-         "x": "=60 + 30*xc",
-         "y": 150,
-         "text": "cm",
-         "size": 12
-        }
-       ]
-      },
-      {
-       "type": "table",
-       "alt": "Masses, horizontal forces and accelerations of skater A, skater B and the system of both skaters and the rope before they meet.",
-       "headers": [
-        "Before they meet",
-        "Mass (kg)",
-        "Horizontal forces",
-        "Acceleration, right + (m/s²)"
-       ],
-       "rows": [
-        [
-         "Skater A",
-         "{mA|0}",
-         "<i>T</i> = {T|0} N forward, coach {F|0} N forward",
-         "{aA|2}"
-        ],
-        [
-         "Skater B",
-         "{mB|0}",
-         "<i>T</i> = {T|0} N toward A",
-         "{aB|2}"
-        ],
-        [
-         "System A + B + rope",
-         "{M|0}",
-         "external only: coach {F|0} N",
-         "{ac2|3}"
-        ]
-       ]
-      }
-     ],
-     "play": {
-      "param": "t",
-      "seconds": 6
-     },
-     "notice": [
-      "<p>With <i>F</i> = 0, change <i>T</i>: the skaters meet sooner or later, but always at the same place, and the center-of-mass line stays flat.</p>",
-      "<p>The two center-of-mass accelerations in the readout always agree, because the rope’s pulls cancel.</p>",
-      "<p>Raise <i>F</i>: the center-of-mass curve bends upward like ½<i>at</i><sup>2</sup> with <i>a</i> = <i>F</i>/<i>M</i>, whatever <i>T</i> is. The slope of each curve is that skater’s velocity.</p>"
-     ]
+     "more": true
     },
     {
      "kind": "setups",
-     "title": "Setting up system problems",
-     "intro": "<p>Name the system, list the external forces, decide whether they add to zero, then use <i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i> or the displacement form.</p>",
+     "title": "More system problems: one pushed block, a firework, a tied boat",
+     "intro": "<p>Name the system, list its external forces, and see whether they cancel.</p>",
      "items": [
       {
-       "title": "Grams must become kilograms here",
-       "situation": "<p>A 250 g cart and a 750 g cart, joined by a string, are pulled along a level, low-friction track by a 0.60 N horizontal force. Find their acceleration.</p>",
+       "title": "Only one block is pushed",
+       "situation": "<p>Two separate blocks, 2.0 kg and 6.0 kg, sit apart on frictionless ice. A 4.0 N push acts on the 2.0 kg block only.</p>",
        "setup": [
-        "<i>M</i> = 250 g + 750 g = 1,000 g = 1.000 kg",
-        "<i>a</i> = Σ<i>F</i><sub>ext</sub>/<i>M</i> = 0.60 N/1.000 kg = 0.60 m/s<sup>2</sup>"
+        "pushed block: <i>a</i> = 4.0 N/(2.0 kg) = 2.0 m/s<sup>2</sup>;  other block: <i>a</i> = 0",
+        "center of mass: <i>a</i><sub>sys</sub> = 4.0 N/(8.0 kg) = 0.50 m/s<sup>2</sup>"
        ],
-       "note": "<p>1 N = 1 kg·m/s<sup>2</sup>, so the mass must be in kilograms; unlike in <i>x</i><sub>cm</sub>, the unit does not cancel. The string’s pulls are internal.</p>"
+       "note": "<p><i>a</i><sub>sys</sub> is each part’s acceleration only when the parts move together.</p>"
       },
       {
-       "title": "Only one object pushed",
-       "situation": "<p>Two separate blocks, 2.0 kg and 6.0 kg, sit apart on frictionless ice. A 4.0 N horizontal push acts on the 2.0 kg block only. Find the accelerations.</p>",
+       "title": "A firework bursts at the top",
+       "situation": "<p>A shell would land a distance <i>R</i> away. At the top it bursts into two pieces: 1/3 of the mass stops and falls straight down, and 2/3 flies on. Where does the big piece land? Ignore air resistance.</p>",
        "setup": [
-        "pushed block: 4.0 N/2.0 kg = 2.0 m/s<sup>2</sup>;  other block: 0",
-        "center of mass: 4.0 N/8.0 kg = 0.50 m/s<sup>2</sup>",
-        "check: [(2.0 kg)(2.0 m/s<sup>2</sup>) + (6.0 kg)(0)]/8.0 kg = 0.50 m/s<sup>2</sup>"
+        "gravity is still the only external force, so the center of mass lands at <i>R</i>",
+        "the small piece lands below the top, at <i>R</i>/2",
+        "<i>R</i> = (1/3)(<i>R</i>/2) + (2/3)<i>x</i>  →  <i>x</i> = 5<i>R</i>/4"
        ],
-       "note": "<p>The system law gives the center of mass’s acceleration, not each part’s.</p>"
-      },
-      {
-       "title": "A burst at the top of the path",
-       "situation": "<p>A firework shell would land a distance <i>R</i> from its launch point on level ground. At the top of its path it bursts horizontally into two pieces: 1/3 of the mass, left at rest, and 2/3 of the mass. Air resistance is negligible. Where does the bigger piece land?</p>",
-       "setup": [
-        "only external force: gravity, so the center of mass stays on the parabola and lands at <i>R</i>",
-        "small piece lands straight below the top: <i>x</i> = <i>R</i>/2",
-        "<i>R</i> = [(<i>M</i>/3)(<i>R</i>/2) + (2<i>M</i>/3)<i>x</i>]/<i>M</i>  →  <i>x</i> = 5<i>R</i>/4"
-       ],
-       "note": "<p>Both pieces fall from the top with no vertical velocity, so they land together. The rule holds only while both are in the air: the ground’s push is a new external force.</p>",
+       "note": "<p>Both pieces fall from the same height and land together, so the center of mass gets all the way to <i>R</i>.</p>",
        "figures": [
         {
          "type": "scene",
          "legend": false,
-         "alt": "The dashed parabola of the unburst shell from the launch point to a landing point R away. At the top, halfway across, the shell bursts: the lighter piece falls straight down to R/2, the heavier piece follows a curve to 5R/4, and the center of mass still lands at R.",
-         "caption": "The center of mass keeps to the dashed parabola and lands at <i>R</i>; the pieces land on either side of it.",
+         "alt": "The dashed parabola of the unburst shell from the launch point to a landing point R away. At the top, halfway across, the shell bursts: the lighter piece falls straight down to R/2, and the heavier piece follows a longer curve and lands beyond R, at a point marked with a question mark.",
+         "caption": "Dashed: the path the shell would have followed. Where does the big piece land?",
          "items": [
           {
            "k": "ground",
@@ -4176,7 +3921,7 @@
            "k": "text",
            "x": 330.0,
            "y": 186,
-           "text": "5<i>R</i>/4",
+           "text": "<i>x</i> = ?",
            "size": 12
           },
           {
@@ -4191,51 +3936,37 @@
        ]
       },
       {
-       "title": "When the center of mass is not fixed: a boat tied to a dock",
-       "situation": "<p>A 60 kg person walks 4.0 m along a 120 kg boat tied tightly to a dock. Does the boat slide back as the raft in the example did?</p>",
+       "title": "A boat tied to a dock",
+       "situation": "<p>A 60 kg person walks 4.0 m along a 120 kg boat tied tightly to a dock. Does the boat slide back like the raft?</p>",
        "setup": [
-        "the dock’s rope pulls on the boat: an external force, so Σ<i>F</i><sub>ext</sub> ≠ 0",
-        "boat: Δ<i>x</i> = 0;  person: Δ<i>x</i> = +4.0 m",
-        "Δ<i>x</i><sub>cm</sub> = [(60 kg)(4.0 m) + (120 kg)(0)]/180 kg = 1.33 m ≈ 1.3 m forward"
+        "no: the rope’s pull is an external force, and it holds the boat still",
+        "Δ<i>x</i><sub>cm</sub> = [(60 kg)(4.0 m) + (120 kg)(0)]/(180 kg) = 1.3 m forward"
        ],
-       "note": "<p>No. <i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub> needs zero net external force. Use what you know instead (the boat stays put) in the general form: the center of mass moves.</p>"
+       "note": "<p>Here the center of mass moves, because an external force acts.</p>"
       }
-     ]
-    },
-    {
-     "kind": "check",
-     "q": "<p>An astronaut floats at rest in deep space, far from everything, and throws a wrench away from her. Afterward, what does the center of mass of the astronaut–wrench system do?</p>",
-     "choices": [
-      "It stays at rest, while she and the wrench move apart",
-      "It moves along with the wrench, because the wrench was thrown",
-      "It moves the way she does, because she is heavier",
-      "It moves during the throw, then stops when the throw ends"
      ],
-     "answer": 0,
-     "explain": "<p><b>Correct: it stays at rest.</b> The pushes between her and the wrench are internal, and nothing external acts, so <i>a</i><sub>cm</sub> = 0 during the throw and after.</p><ul><li>The throw is internal; it cannot move the center of mass.</li><li>Being heavier only means she moves less.</li><li>No external force acts at any instant.</li></ul>"
+     "more": true
     },
-    {
-     "kind": "trap",
-     "title": "Mistake: “whoever pulls harder moves less”",
-     "html": "<p>Who pulls does not matter: the rope forces are internal, so each skater’s displacement is set by the masses alone, and the lighter one moves farther. Likewise a walker cannot keep a free raft still by stepping gently.</p>"
-    }
-   ]
-  },
-  {
-   "title": "In the lab",
-   "blocks": [
     {
      "kind": "lab",
-     "title": "Center-of-mass experiments: what to measure and what to graph",
-     "html": "<p><b>Finding a center of mass.</b> Slide the object on one narrow support until it balances: the support is then below the center of mass. Or hang a flat shape from a pin, hang a plumb line (a string with a small weight) from the same pin and draw along it; repeat from a second pin. The lines cross at the center of mass.</p><p><b>Testing <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>.</b> Hang known masses at measured marks on a meter stick, find the balance point and compare with the prediction (percent error). Include the stick itself: a uniform stick is one more point mass at its 50 cm mark. Errors: hanger masses left out, a stick that is not quite uniform.</p><p><b>Testing “the center of mass stays put”.</b> Two carts on a level, low-friction track are pushed apart from rest by a spring plunger. Put a stop for cart B a distance <i>d</i><sub>B</sub> away, and move cart A’s stop until both carts hit at the same instant (one click). Predicted: <i>m</i><sub>A</sub><i>d</i><sub>A</sub> = <i>m</i><sub>B</sub><i>d</i><sub>B</sub>. Vary <i>m</i><sub>B</sub>; measure <i>d</i><sub>A</sub>; keep <i>m</i><sub>A</sub>, <i>d</i><sub>B</sub> and the plunger setting fixed.</p><p><b>Linearize.</b> Graph <i>d</i><sub>A</sub>/<i>d</i><sub>B</sub> (vertical) against <i>m</i><sub>B</sub>/<i>m</i><sub>A</sub> (horizontal): the model predicts a straight line through the origin with slope 1 (no unit). <b>Errors:</b> friction and a tilted track are external forces, so the center of mass is not exactly fixed.</p>"
+     "title": "In the lab: find it and test it",
+     "html": "<p><b>Find a center of mass.</b> Balance the object on one finger: its center of mass is right above your finger. Or hang a flat shape from a pin and draw a line straight down. Repeat from a second pin. The lines cross at the center of mass.</p><p><b>Test that it stays put.</b> A spring pushes two carts apart from rest on a level, low-friction track. Move the end stops until both carts hit at the same instant. Then <i>m</i><sub>A</sub><i>d</i><sub>A</sub> should equal <i>m</i><sub>B</sub><i>d</i><sub>B</sub>, where <i>d</i> is how far each cart travels.</p><p><b>Graph it.</b> Change <i>m</i><sub>B</sub>. Plot <i>d</i><sub>A</sub>/<i>d</i><sub>B</sub> against <i>m</i><sub>B</sub>/<i>m</i><sub>A</sub>. You should get a straight line through zero with a slope of 1. Friction or a tilted track leaves an external force that is not canceled, so it spoils the result.</p>",
+     "more": true
     },
     {
-     "kind": "figures",
+     "kind": "example",
+     "title": "Lab data: is the slope 1?",
+     "problem": "<p>The best-fit line of the cart experiment passes through (0.50, 0.50) and (3.50, 3.49). Do the data support “the center of mass stayed at rest”?</p>",
+     "steps": [
+      "<p>Use two points far apart on the line, not data points: slope = (3.49 − 0.50)/(3.50 − 0.50) = 2.99/3.00 = 0.997.</p>",
+      "<p>The prediction is <i>d</i><sub>A</sub>/<i>d</i><sub>B</sub> = <i>m</i><sub>B</sub>/<i>m</i><sub>A</sub>, a line through zero with a slope of 1. The measured slope is 0.3% below that.</p>"
+     ],
+     "answer": "<p>Yes. The slope is within 0.3% of 1. A little friction can explain the difference.</p>",
      "figures": [
       {
        "type": "table",
        "alt": "Data: mass of cart B, the mass ratio mB/mA, the distance dA cart A travels while cart B travels 0.300 m, and the ratio dA/dB, for five masses of cart B.",
-       "caption": "Cart A: 0.500 kg. Cart B travels <i>d</i><sub>B</sub> = 0.300 m every time.",
+       "caption": "Cart A is 0.500 kg. Cart B travels <i>d</i><sub>B</sub> = 0.300 m every time.",
        "headers": [
         "<i>m</i><sub>B</sub> (kg)",
         "<i>m</i><sub>B</sub>/<i>m</i><sub>A</sub>",
@@ -4278,7 +4009,7 @@
       {
        "type": "xy",
        "alt": "Graph of dA/dB against mB/mA: five data points lie close to a straight best-fit line through the origin, passing through (0.50, 0.50) and (3.50, 3.49).",
-       "caption": "A straight line through the origin with slope close to 1, as the center-of-mass model predicts.",
+       "caption": "The dashed line is the best fit.",
        "xLabel": "Mass ratio <i>m</i><sub>B</sub>/<i>m</i><sub>A</sub>",
        "yLabel": "Distance ratio <i>d</i><sub>A</sub>/<i>d</i><sub>B</sub>",
        "x": {
@@ -4333,195 +4064,107 @@
         }
        ]
       }
-     ]
+     ],
+     "more": true
     },
     {
      "kind": "example",
-     "title": "Lab analysis: is the slope 1?",
-     "problem": "<p>In the cart experiment above, the best-fit line of <i>d</i><sub>A</sub>/<i>d</i><sub>B</sub> against <i>m</i><sub>B</sub>/<i>m</i><sub>A</sub> passes through (0.50, 0.50) and (3.50, 3.49). Find its slope and decide whether the data support “the center of mass stayed at rest”.</p>",
+     "title": "Free response: two blocks and a spring",
+     "problem": "<p>Block 1 (mass <i>m</i>) is at 0 and block 2 (mass 2<i>m</i>) is at <i>L</i>, at rest on a frictionless floor. A thread holds them against a squeezed light spring. You cut the thread. (a) Derive <i>x</i><sub>cm</sub> before the cut. (b) Later, block 2 is at <i>L</i> + <i>d</i>. Where is block 1? (c) Justify the idea you used in (b).</p>",
      "steps": [
-      "<p>Model: <i>m</i><sub>A</sub><i>d</i><sub>A</sub> = <i>m</i><sub>B</sub><i>d</i><sub>B</sub> gives <i>d</i><sub>A</sub>/<i>d</i><sub>B</sub> = <i>m</i><sub>B</sub>/<i>m</i><sub>A</sub>: slope 1, intercept 0.</p>",
-      "<p>Slope from two far-apart points on the line, not data points: (3.49 − 0.50)/(3.50 − 0.50) = 2.99/3.00 = 0.997. Percent error: |0.997 − 1|/1 × 100% = 0.3%.</p>",
-      "<p>Claim, evidence, reasoning: the data support the claim. The graph is a straight line through the origin with slope 0.997. Only internal forces (the plunger’s pushes) act along the track, so the center of mass should stay at rest, which requires slope 1. The small difference fits a little friction.</p>"
+      "<p>(a) <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> = [<i>m</i>(0) + 2<i>m</i>(<i>L</i>)]/(3<i>m</i>) = 2<i>L</i>/3.</p>",
+      "<p>(c) comes first. System: both blocks and the spring. The spring’s pushes are internal. The floor’s push cancels Earth’s pull, and there is no friction. So the center of mass stays at rest at 2<i>L</i>/3.</p>",
+      "<p>(b) 2<i>L</i>/3 = [<i>mx</i> + 2<i>m</i>(<i>L</i> + <i>d</i>)]/(3<i>m</i>). Multiply by 3 and cancel <i>m</i>: 2<i>L</i> = <i>x</i> + 2<i>L</i> + 2<i>d</i>, so <i>x</i> = −2<i>d</i>.</p>"
      ],
-     "answer": "<p>Slope 0.997, within 0.3% of the predicted 1: the center of mass stayed (very nearly) at rest.</p>"
-    }
-   ]
-  },
-  {
-   "title": "On the AP exam",
-   "blocks": [
-    {
-     "kind": "exam",
-     "title": "How the AP exam asks about systems and centers of mass",
-     "html": "<p><b>Multiple choice</b> asks you to locate a center of mass (with numbers or symbols such as 3<i>L</i>/4), to classify forces as internal or external for a named system, and to predict what a center of mass does when the parts push, walk, throw or burst apart. Read the system carefully: “the rock” and “the rock and Earth” have different external forces.</p><p><b>Free response</b> (Mathematical Routines, Translation Between Representations, Experimental Design and Analysis, Qualitative/Quantitative Translation) asks you to <b>derive</b>: start from the sheet’s equation as printed, <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> or <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>, substitute and simplify using only the given quantities. It also asks you to <b>justify</b>: claim, evidence, reasoning.</p><p>A full-credit justification about a center of mass names the system, lists the external forces and says whether they add to zero, then concludes with <i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i>. State the origin and positive direction, write the general equation before numbers, and check that <i>x</i><sub>cm</sub> lies between the outermost masses.</p>"
-    },
-    {
-     "kind": "example",
-     "title": "Free response: two blocks pushed apart by a spring",
-     "problem": "<p>Block 1 (mass <i>m</i>) at <i>x</i> = 0 and block 2 (mass 2<i>m</i>) at <i>x</i> = <i>L</i> rest on a frictionless, level surface, held against a compressed light spring by a thread. The thread is cut. (a) Derive <i>x</i><sub>cm</sub> before the thread is cut. (b) Later, block 2 is at <i>x</i> = <i>L</i> + <i>d</i>. Derive the position of block 1. (c) Justify the physics you used in (b).</p>",
-     "steps": [
-      "<p>(a) From the sheet: <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> = [<i>m</i>(0) + 2<i>m</i>(<i>L</i>)]/(<i>m</i> + 2<i>m</i>) = 2<i>L</i>/3.</p>",
-      "<p>(c) first, because (b) depends on it: system = both blocks and the spring. The spring’s forces are internal; gravity and the normal forces cancel; the surface is frictionless. So Σ<i>F</i><sub>ext</sub> = 0, <i>a</i><sub>cm</sub> = 0, and the center of mass, at rest, stays at 2<i>L</i>/3.</p>",
-      "<p>(b) 2<i>L</i>/3 = [<i>mx</i> + 2<i>m</i>(<i>L</i> + <i>d</i>)]/(3<i>m</i>). Multiply by 3<i>m</i> and cancel <i>m</i>: 2<i>L</i> = <i>x</i> + 2<i>L</i> + 2<i>d</i>, so <i>x</i> = −2<i>d</i>.</p>",
-      "<p>Check: <i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub> gives <i>m</i>Δ<i>x</i><sub>1</sub> = −2<i>m</i>(<i>d</i>), so Δ<i>x</i><sub>1</sub> = −2<i>d</i>. Limiting case: <i>d</i> = 0 leaves block 1 at 0.</p>"
-     ],
-     "answer": "<p>(a) <i>x</i><sub>cm</sub> = 2<i>L</i>/3. (b) <i>x</i><sub>1</sub> = −2<i>d</i>. (c) No net external horizontal force, so the center of mass stays at rest.</p>"
-    },
-    {
-     "kind": "check",
-     "q": "<p>A student must justify: “After the thread is cut, the center of mass of the two-block system in the example does not move.” Which justification is best?</p>",
-     "choices": [
-      "The spring pushes both blocks with equal forces, so they move equal distances.",
-      "The blocks were at rest before, and objects at rest stay at rest.",
-      "The spring’s forces are internal and cancel; gravity and the normal forces cancel; the surface is frictionless. So the net external force is zero, the center of mass does not accelerate, and it stays at rest.",
-      "The center of mass is at 2<i>L</i>/3, which is a fixed number."
-     ],
-     "answer": 2,
-     "explain": "<p><b>Correct: C.</b> It names the internal forces, shows the external ones add to zero and concludes with the system form of Newton’s second law.</p><ul><li>Equal forces on unequal masses give unequal distances: block 1 moves twice as far.</li><li>The blocks do not stay at rest; only the center of mass does.</li><li>2<i>L</i>/3 is where it starts; that does not explain why it stays.</li></ul>"
+     "answer": "<p>(a) 2<i>L</i>/3. (b) At −2<i>d</i>: it has half the mass and moves twice as far. (c) No net external force, so the center of mass stays at rest.</p>",
+     "more": true
     }
    ]
   }
  ],
  "summary": [
-  "A <b>system</b> is what you choose to study; everything else is the environment. Name the system first.",
-  "An <b>internal force</b> acts between two objects inside the system; an <b>external force</b> comes from outside. The same force can be either, depending on the choice.",
-  "Internal forces come in third-law pairs that cancel, so the net force on a system is Σ<i>F</i><sub>ext</sub>.",
-  "Center of mass: the mass-weighted average position, <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> (on the sheet), and the same for <i>y</i>. One origin, signed positions.",
-  "Two objects: <i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>: nearer the heavier one, always between them.",
-  "A uniform object’s center of mass is on every line of symmetry; it can be in empty space (a ring, an L shape). Non-uniform objects need known parts or an experiment.",
-  "An object built from parts: each part acts as a point mass at its own center, never its edge.",
-  "<i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i> (the sheet’s <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>), with <i>M</i> the whole system’s mass; each part’s acceleration only when the parts move together.",
-  "Zero net external force: the center of mass keeps a constant velocity; from rest it stays put, and <i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>.",
-  "Lab: find a center of mass by balancing or hanging; test <i>m</i><sub>A</sub><i>d</i><sub>A</sub> = <i>m</i><sub>B</sub><i>d</i><sub>B</sub> with a graph of slope 1.",
-  "Justify: name the system, list the external forces, say whether they add to zero, conclude with <i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i>."
+  "Name your <b>system</b> first. <b>Internal</b> forces act between its parts. <b>External</b> forces come from outside.",
+  "The <b>center of mass</b> is the average position, with every kilogram counted once: <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>.",
+  "Two objects: <i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>, closer to the heavier one.",
+  "On a flat surface, do <i>x</i> and <i>y</i> separately.",
+  "Uniform shape: look where the lines of symmetry cross. Built from parts: one dot for each part.",
+  "Internal forces cancel in pairs. Only external forces count in <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>.",
+  "If the external forces cancel, the center of mass stays at rest or keeps its velocity."
  ],
  "vocab": [
   {
    "term": "system",
-   "def": "The object or group of objects chosen for analysis."
+   "def": "The objects you choose to study."
   },
   {
-   "term": "environment (surroundings)",
-   "def": "Everything outside the system boundary."
-  },
-  {
-   "term": "point-object model",
-   "def": "Treating a system as one object with the total mass, at its center of mass."
-  },
-  {
-   "term": "force",
-   "def": "A push or pull one object exerts on another; a vector, in newtons (1 N = 1 kg·m/s<sup>2</sup>)."
-  },
-  {
-   "term": "net force",
-   "def": "The vector sum of all the forces on an object."
-  },
-  {
-   "term": "third-law pair",
-   "def": "The two forces two objects exert on each other: equal in size, opposite in direction, on different objects."
+   "term": "environment",
+   "def": "Everything outside the system."
   },
   {
    "term": "internal force",
-   "def": "A force on an object in the system exerted by another object in the system."
+   "def": "A force between two parts of the system."
   },
   {
    "term": "external force",
-   "def": "A force on an object in the system exerted by an object outside it."
+   "def": "A force on the system from outside."
   },
   {
-   "term": "net external force, Σ<i>F</i><sub>ext</sub>",
-   "def": "The sum of the external forces on a system; equal to the net force on it."
-  },
-  {
-   "term": "free-body diagram",
-   "def": "A drawing of one object or system alone with an arrow for every force on it."
-  },
-  {
-   "term": "center of mass",
-   "def": "The mass-weighted average position of a system’s mass."
-  },
-  {
-   "term": "weighted average",
-   "def": "An average in which each value counts in proportion to its weight (here, its mass)."
+   "term": "center of mass (cm)",
+   "def": "The average position of a system’s mass."
   },
   {
    "term": "uniform",
-   "def": "Having mass spread evenly: equal-sized pieces have equal masses."
+   "def": "With the mass spread evenly."
   },
   {
    "term": "line of symmetry",
-   "def": "A line that splits an object into two mirror-image halves."
+   "def": "A line that cuts an object into two mirror halves."
   },
   {
-   "term": "geometric center",
-   "def": "Where an object’s lines of symmetry cross."
+   "term": "net force",
+   "def": "All the forces on an object, added up."
   }
  ],
  "recall": [
   {
-   "q": "<p>How do you choose a system, and when can you treat it as one object?</p>",
-   "a": "<p>Choose the objects whose behavior answers the question: all of them for the group’s motion (their forces on each other drop out), one part alone for a force between parts. It acts as one object at its center of mass when the parts’ motions relative to each other do not matter.</p>"
+   "q": "<p>When is a force internal to your system? When is it external?</p>",
+   "a": "<p>Internal: both objects are inside. External: the one doing the pushing or pulling is outside.</p>"
   },
   {
-   "q": "<p>What makes a force on a system internal or external?</p>",
-   "a": "<p>Internal: both the object exerting it and the object it acts on are inside the system. External: something outside exerts it on something inside.</p>"
+   "q": "<p>Where does the center of mass equation come from?</p>",
+   "a": "<p>Cut everything into 1 kg pieces and average their positions. That gives <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>.</p>"
   },
   {
-   "q": "<p>Why can’t internal forces change the motion of a system’s center of mass?</p>",
-   "a": "<p>Add Newton’s second law for every part: Σ<i>m</i><sub>i</sub><i>a</i><sub>i</sub> = Σ<i>F</i><sub>ext</sub> + (internal third-law pairs, which add to zero). The left side is <i>Ma</i><sub>cm</sub>, so <i>a</i><sub>cm</sub> = Σ<i>F</i><sub>ext</sub>/<i>M</i>.</p>"
+   "q": "<p>In the center of mass equation, what do you divide by?</p>",
+   "a": "<p>The total mass, not the number of objects.</p>"
   },
   {
-   "q": "<p>Where does <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> come from?</p>",
-   "a": "<p>Cut the objects into equal small pieces and average the pieces’ positions; the piece size cancels.</p>"
+   "q": "<p>Ball 2 has three times the mass of ball 1. How do their distances from the center of mass compare?</p>",
+   "a": "<p>Ball 2 is one third as far away: <i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>.</p>"
   },
   {
-   "q": "<p>A student finds the center of mass of 2 kg at <i>x</i> = 0 and 6 kg at <i>x</i> = 4 m as 12 m. What went wrong?</p>",
-   "a": "<p>They divided by the number of objects (2), not the total mass (8 kg). Correct: (6 kg)(4 m)/8 kg = 3 m, between the masses and nearer the heavier one.</p>"
+   "q": "<p>How do you find a center of mass on a flat surface?</p>",
+   "a": "<p>Average the <i>x</i> positions and the <i>y</i> positions separately.</p>"
   },
   {
-   "q": "<p>Sign convention: how do you handle origins and signs in a center-of-mass calculation?</p>",
-   "a": "<p>State one origin and one positive direction. Positions on the negative side get a minus sign; masses are always positive. <i>x</i><sub>cm</sub> is measured from that origin.</p>"
+   "q": "<p>Where is the center of mass of a uniform ring? Why?</p>",
+   "a": "<p>At its empty center, where its lines of symmetry cross.</p>"
   },
   {
-   "q": "<p>Two masses are a distance <i>L</i> apart. Where is their center of mass?</p>",
-   "a": "<p>Nearer the heavier: <i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>, so <i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>L</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>). It comes from putting the origin at the center of mass: 0 = −<i>m</i><sub>1</sub><i>d</i><sub>1</sub> + <i>m</i><sub>2</sub><i>d</i><sub>2</sub>.</p>"
+   "q": "<p>An object is built from two uniform parts. How do you find its center of mass?</p>",
+   "a": "<p>Treat each part as one dot at its own center. Then average.</p>"
   },
   {
-   "q": "<p>How do you find a center of mass in a plane?</p>",
-   "a": "<p>One coordinate at a time: <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub> and <i>y</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>y</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>. Moving an object along <i>y</i> changes only <i>y</i><sub>cm</sub>.</p>"
+   "q": "<p>Why can’t internal forces change how a system’s center of mass moves?</p>",
+   "a": "<p>They come in equal and opposite pairs, so they cancel.</p>"
   },
   {
-   "q": "<p>Where is a uniform symmetric object’s center of mass? Must it be inside the material?</p>",
-   "a": "<p>On every line of symmetry, at the geometric center. No: a ring’s is in its empty middle.</p>"
+   "q": "<p>Two skaters at rest on frictionless ice pull on a rope. Where do they meet, and why?</p>",
+   "a": "<p>At their center of mass. The rope’s pulls are internal, so it stays put.</p>"
   },
   {
-   "q": "<p>The point-mass formula does not apply directly to an extended or non-uniform object. What do you do instead?</p>",
-   "a": "<p>Split it into symmetric parts, each a point mass at its own center (never its edge). If the mass distribution is unknown (a bat), balance it on one support or hang it from a point.</p>"
-  },
-  {
-   "q": "<p>What does a center of mass do when the net external force is zero?</p>",
-   "a": "<p>It keeps a constant velocity; from rest it stays at rest, and <i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>.</p>"
-  },
-  {
-   "q": "<p>When <i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> = −<i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub> does not apply (a boat tied to a dock), what do you use?</p>",
-   "a": "<p>The general form Δ<i>x</i><sub>cm</sub> = (<i>m</i><sub>1</sub>Δ<i>x</i><sub>1</sub> + <i>m</i><sub>2</sub>Δ<i>x</i><sub>2</sub>)/<i>M</i> with what you know about each motion: an external force lets the center of mass move.</p>"
-  },
-  {
-   "q": "<p>On a position–time graph of two skaters and their center of mass, what does the slope mean, and what does the center-of-mass curve look like?</p>",
-   "a": "<p>Slope = velocity; the area under it has no useful meaning. With zero net external force from rest, the center-of-mass curve is flat; with a constant external force it curves like ½<i>at</i><sup>2</sup> with <i>a</i> = Σ<i>F</i><sub>ext</sub>/<i>M</i>.</p>"
-  },
-  {
-   "q": "<p>A firework bursts in flight (air resistance negligible). What does the center of mass of the pieces do?</p>",
-   "a": "<p>It keeps following the original parabola, since gravity is still the only external force, until a piece lands.</p>"
-  },
-  {
-   "q": "<p>Lab: carts pushed apart from rest. What graph tests <i>m</i><sub>A</sub><i>d</i><sub>A</sub> = <i>m</i><sub>B</sub><i>d</i><sub>B</sub>, and what should its slope be?</p>",
-   "a": "<p><i>d</i><sub>A</sub>/<i>d</i><sub>B</sub> against <i>m</i><sub>B</sub>/<i>m</i><sub>A</sub>: a line through the origin with slope 1; the area under it means nothing.</p>"
-  },
-  {
-   "q": "<p>Why can grams stay grams in <i>x</i><sub>cm</sub> but not in <i>a</i> = Σ<i>F</i><sub>ext</sub>/<i>M</i>?</p>",
-   "a": "<p>In <i>x</i><sub>cm</sub> the mass unit cancels. In <i>a</i> = <i>F</i>/<i>M</i>, 1 N = 1 kg·m/s<sup>2</sup>, so the mass must be in kilograms.</p>"
+   "q": "<p>A firework shell bursts in the air. What does its center of mass do? Ignore air resistance.</p>",
+   "a": "<p>It stays on the same curve until a piece lands. The burst is internal, so only gravity counts.</p>"
   }
  ]
 }

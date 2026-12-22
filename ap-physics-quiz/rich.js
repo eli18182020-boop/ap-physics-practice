@@ -5,12 +5,14 @@
   var ALLOWED = { p: 1, br: 1, sub: 1, sup: 1, i: 1, b: 1, em: 1, strong: 1, ul: 1, ol: 1, li: 1 }
   var ENT = { '&lt;': '<', '&gt;': '>', '&amp;': '&', '&nbsp;': ' ' }
   var TAG = /<\/?([a-zA-Z][a-zA-Z0-9]*)\s*\/?>/g
+  // a number stays on the same line as its unit: "2 s", "10 m/s"
+  var UNIT = /(\d) (?=(?:km|cm|mm|m|s|ms|h|min|kg|g|N|J|kJ|W|kW|Pa|kPa|Hz|rad|rev|rpm|L|mL|°C)(?![A-Za-z’']))/g
   function decode(s) { return s.replace(/&(?:lt|gt|amp|nbsp);/g, function (m) { return ENT[m] }) }
 
   /** Appends the markup in `src` to `parent` as DOM nodes. Returns parent. */
   function fill(parent, src) {
     var doc = parent.ownerDocument, s = String(src == null ? '' : src), stack = [parent], last = 0, m
-    function put(t) { if (t) stack[stack.length - 1].appendChild(doc.createTextNode(decode(t))) }
+    function put(t) { if (t) stack[stack.length - 1].appendChild(doc.createTextNode(decode(t).replace(UNIT, '$1\u00a0'))) }
     TAG.lastIndex = 0
     while ((m = TAG.exec(s))) {
       var name = m[1].toLowerCase()

@@ -8,7 +8,7 @@
   // t: topic id; sheet: given on the equation sheet; f: the formula; sym: what the symbols mean; use: when to use it; trap: a common mistake
   var LIST = [
     // ---------- Unit 1 ----------
-    { t: '1.1', name: 'Components of a vector', sheet: true, f: '<i>A</i><sub>x</sub> = <i>A</i> cos <i>θ</i>, <i>A</i><sub>y</sub> = <i>A</i> sin <i>θ</i>',
+    { t: '1.1', name: 'Components of a vector', sheet: false, f: '<i>A</i><sub>x</sub> = <i>A</i> cos <i>θ</i>, <i>A</i><sub>y</sub> = <i>A</i> sin <i>θ</i>',
       sym: '<i>A</i> = magnitude, <i>θ</i> = angle measured from the +<i>x</i> axis', use: 'Splitting a velocity, displacement or force into perpendicular parts.',
       trap: 'The part next to the angle gets cos. If the angle is measured from the vertical, or on an incline from the line perpendicular to the slope (as for the weight), sine and cosine swap. Draw the triangle first.' },
     { t: '1.1', name: 'Magnitude and direction from components', sheet: false, f: '<i>A</i> = √(<i>A</i><sub>x</sub><sup>2</sup> + <i>A</i><sub>y</sub><sup>2</sup>), tan <i>θ</i> = <i>A</i><sub>y</sub> / <i>A</i><sub>x</sub>',
@@ -21,7 +21,7 @@
     { t: '1.2', name: 'Displacement', sheet: false, f: 'Δ<i>x</i> = <i>x</i><sub>f</sub> − <i>x</i><sub>i</sub>',
       sym: 'final position minus starting position; a vector with a sign', use: 'Whenever a question asks how far from the start, or for average velocity.',
       trap: 'Distance (total path length) is a scalar and never negative. A round trip has zero displacement but not zero distance.' },
-    { t: '1.2', name: 'Average velocity and average acceleration', sheet: true, f: '<i>v</i><sub>avg</sub> = Δ<i>x</i> / Δ<i>t</i>, <i>a</i><sub>avg</sub> = Δ<i>v</i> / Δ<i>t</i>',
+    { t: '1.2', name: 'Average velocity and average acceleration', sheet: false, f: '<i>v</i><sub>avg</sub> = Δ<i>x</i> / Δ<i>t</i>, <i>a</i><sub>avg</sub> = Δ<i>v</i> / Δ<i>t</i>',
       sym: 'Δ means final minus initial', use: 'Over any time interval, even when the acceleration is not constant.',
       trap: 'Average speed is total distance ÷ time. It equals the size of the average velocity only if the object moves one way along a straight line; a round trip or a curved path makes the distance larger.' },
     { t: '1.2', name: 'Velocity and time', sheet: true, f: '<i>v</i><sub>x</sub> = <i>v</i><sub>x0</sub> + <i>a</i><sub>x</sub><i>t</i>',
@@ -54,7 +54,7 @@
       sym: 'for example, a boat’s velocity relative to the ground = its velocity relative to the water + the water’s velocity relative to the ground', use: 'Boats in rivers, planes in wind, walking on a moving train or walkway.',
       trap: 'Add these as vectors (perpendicular ones with the Pythagorean theorem), and remember <i>v</i><sub>A rel B</sub> = −<i>v</i><sub>B rel A</sub>.' },
 
-    { t: '1.5', name: 'Projectile motion', sheet: true, f: '<i>a</i><sub>x</sub> = 0, <i>a</i><sub>y</sub> = −<i>g</i>; <i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> cos <i>θ</i>, <i>v</i><sub>y0</sub> = <i>v</i><sub>0</sub> sin <i>θ</i>',
+    { t: '1.5', name: 'Projectile motion', sheet: false, f: '<i>a</i><sub>x</sub> = 0, <i>a</i><sub>y</sub> = −<i>g</i>; <i>v</i><sub>x0</sub> = <i>v</i><sub>0</sub> cos <i>θ</i>, <i>v</i><sub>y0</sub> = <i>v</i><sub>0</sub> sin <i>θ</i>',
       sym: 'up positive; <i>θ</i> = launch angle above the horizontal', use: 'Every projectile: horizontal motion at constant velocity, vertical motion in free fall, joined by the same time.',
       trap: 'Never put the horizontal and vertical numbers into one kinematics equation. The only thing they share is <i>t</i>.' },
     { t: '1.5', name: 'Launched horizontally from a height', sheet: false, f: '<i>t</i> = √(2<i>h</i> / <i>g</i>), horizontal distance = <i>v</i><sub>0</sub><i>t</i>',
@@ -75,7 +75,7 @@
       sym: 'the sheet’s <i>a</i><sub>sys</sub> = Σ<i>F</i> / <i>m</i><sub>sys</sub> applied to the whole system; forces between objects inside it cancel in pairs, so only outside forces count', use: 'Several objects moving together: find their shared acceleration first, then look at one object.',
       trap: 'Leaving an internal force (such as tension between two carts) in the system’s net force.' },
 
-    { t: '2.2', name: 'Weight', sheet: true, f: '<i>F</i><sub>g</sub> = <i>mg</i>',
+    { t: '2.2', name: 'Weight', sheet: false, f: '<i>F</i><sub>g</sub> = <i>mg</i>',
       sym: '<i>g</i> = 9.8 m/s<sup>2</sup> (or 10 m/s<sup>2</sup> when the question says so), always straight down', use: 'The gravitational force on any object near a planet’s surface.',
       trap: 'Mass (kg) is not weight (N). An object’s weight does not change because it is moving or on a slope.' },
     { t: '2.2', name: 'Weight on an incline', sheet: false, f: 'along the slope: <i>mg</i> sin <i>θ</i>; into the slope: <i>mg</i> cos <i>θ</i>',
@@ -118,7 +118,7 @@
     { t: '2.6', name: 'Universal gravitation', sheet: true, f: '|<i>F</i><sub>g</sub>| = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub> / <i>r</i><sup>2</sup>',
       sym: '<i>G</i> = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>, <i>r</i> = distance between the centers', use: 'Gravity between planets, moons and satellites, and scaling questions.',
       trap: 'Inverse square: doubling <i>r</i> makes the force ¼ as large. Measure <i>r</i> from the planet’s center, not its surface.' },
-    { t: '2.6', name: 'Gravitational field', sheet: true, f: '<i>g</i> = <i>G</i><i>M</i> / <i>r</i><sup>2</sup>',
+    { t: '2.6', name: 'Gravitational field', sheet: false, f: '<i>g</i> = <i>G</i><i>M</i> / <i>r</i><sup>2</sup>',
       sym: '<i>M</i> = the planet’s mass, <i>r</i> = distance from its center', use: 'The value of <i>g</i> on another planet or at a height above Earth.',
       trap: 'At the surface <i>r</i> is the planet’s radius. Twice the radius with the same mass gives ¼ the surface <i>g</i>.' },
 
@@ -145,8 +145,8 @@
     { t: '2.9', name: 'Centripetal acceleration', sheet: true, f: '<i>a</i><sub>c</sub> = <i>v</i><sup>2</sup> / <i>r</i>',
       sym: 'points toward the center of the circle', use: 'Anything moving in a circle, even at constant speed.',
       trap: 'Constant speed does not mean zero acceleration: the direction of the velocity keeps changing.' },
-    { t: '2.9', name: 'Speed, period and frequency', sheet: true, f: '<i>v</i> = 2π<i>r</i> / <i>T</i>, <i>T</i> = 1 / <i>f</i>',
-      sym: '<i>T</i> = time for one revolution, <i>f</i> = revolutions per second', use: 'When a question gives the time for a lap or revolutions per minute.',
+    { t: '2.9', name: 'Speed, period and frequency', sheet: false, f: '<i>v</i> = 2π<i>r</i> / <i>T</i>, <i>T</i> = 1 / <i>f</i>',
+      sym: '<i>T</i> = time for one revolution, <i>f</i> = revolutions per second (the sheet prints only <i>T</i> = 1/<i>f</i>)', use: 'When a question gives the time for a lap or revolutions per minute.',
       trap: 'Convert revolutions per minute to per second (÷ 60) before using <i>f</i>.' },
     { t: '2.9', name: 'Net force in circular motion', sheet: false, f: 'Σ<i>F</i><sub>toward center</sub> = <i>m</i><i>v</i><sup>2</sup> / <i>r</i>',
       sym: 'Newton’s second law with <i>a</i><sub>c</sub>; inward forces positive', use: 'Every circular-motion problem: add the real forces toward the center.',
@@ -176,7 +176,7 @@
     { name: 'Units', rows: ['1 N = 1 kg·m/s<sup>2</sup>', 'km/h ÷ 3.6 = m/s', '1 min = 60 s, 1 h = 3600 s', '1 J = 1 N·m = 1 kg·m<sup>2</sup>/s<sup>2</sup>; 1 W = 1 J/s (Unit 3)', 'momentum and impulse: 1 kg·m/s = 1 N·s (Unit 4)', '1 rev = 2π rad = 360°; rpm ÷ 60 × 2π = rad/s (Units 5–6)', '1 Hz = 1 per second (Unit 7)', '1 Pa = 1 N/m<sup>2</sup>; 1 g/cm<sup>3</sup> = 1000 kg/m<sup>3</sup> (Unit 8)'] },
     { name: 'Constants on the sheet', rows: ['<i>g</i> = 9.8 m/s<sup>2</sup> = 9.8 N/kg at Earth’s surface (10 m/s<sup>2</sup> when your class or the question says so)', '<i>G</i> = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>', '1 atm = 1.0 × 10<sup>5</sup> Pa (Unit 8)'] },
     { name: 'Worth knowing (not on the sheet)', rows: ['density of water: 1000 kg/m<sup>3</sup> = 1.00 g/cm<sup>3</sup>', 'rotational inertias are given in questions when you need them: hoop <i>MR</i><sup>2</sup>, disk ½<i>MR</i><sup>2</sup>, solid sphere (2/5)<i>MR</i><sup>2</sup>, rod about its center (1/12)<i>ML</i><sup>2</sup>, rod about one end (1/3)<i>ML</i><sup>2</sup>'] },
-    { name: 'Math on the sheet', rows: ['right triangle with hypotenuse <i>c</i>, side <i>a</i> opposite <i>θ</i> and side <i>b</i> next to it: <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>, sin <i>θ</i> = <i>a</i>/<i>c</i>, cos <i>θ</i> = <i>b</i>/<i>c</i>, tan <i>θ</i> = <i>a</i>/<i>b</i>', 'circumference = 2π<i>r</i>, area = π<i>r</i><sup>2</sup>', 'kilo 10<sup>3</sup>, centi 10<sup>−2</sup>, milli 10<sup>−3</sup>, micro 10<sup>−6</sup>'] }
+    { name: 'Math on the sheet', rows: ['right triangle with hypotenuse <i>c</i>, side <i>a</i> opposite <i>θ</i> and side <i>b</i> next to it: <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>, sin <i>θ</i> = <i>a</i>/<i>c</i>, cos <i>θ</i> = <i>b</i>/<i>c</i>, tan <i>θ</i> = <i>a</i>/<i>b</i>', 'circumference = 2π<i>r</i>, area = π<i>r</i><sup>2</sup>', 'kilo 10<sup>3</sup>, centi 10<sup>−2</sup>, milli 10<sup>−3</sup>, micro 10<sup>−6</sup>', 'sin 30° = cos 60° = 1/2, sin 37° = cos 53° = 3/5, sin 53° = cos 37° = 4/5, sin 45° = cos 45° = √2/2, sin 60° = cos 30° = √3/2'] }
   ]
   g.Formulas = { list: LIST, general: GENERAL }
 

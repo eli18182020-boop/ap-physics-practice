@@ -715,7 +715,7 @@
       }
      ],
      "result": "<i>F</i><sub>g</sub> = <i>mg</i>",
-     "sheet": true,
+     "sheet": false,
      "symbols": [
       {
        "sym": "<i>F</i><sub>g</sub>",

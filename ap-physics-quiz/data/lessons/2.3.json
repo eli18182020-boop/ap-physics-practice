@@ -1,0 +1,3406 @@
+{
+ "topic": "2.3",
+ "unit": 2,
+ "title": "Newton’s Third Law",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>Stand on a skateboard and push a wall. You roll backward. But your push landed on the wall, not on you. So what pushed <em>you</em>?</p><p>The wall did. Nothing can push without being pushed back. But if the two pushes match, how does anything ever move?</p>",
+ "goals": [
+  "Name the third-law partner of any force.",
+  "Tell a third-law pair from balanced forces.",
+  "Explain why a pair doesn’t cancel, and which object speeds up more.",
+  "Find the push between touching objects, and the tension in a rope."
+ ],
+ "before": [
+  "1.2",
+  "2.1",
+  "2.2"
+ ],
+ "sections": [
+  {
+   "title": "Every push gets a push back",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "Two students stand on skateboards on a smooth, level floor, facing each other with their hands together, A on the left and B on the right. A force arrow on B points right, labeled F A on B. A force arrow on A points left, labeled F B on A. The arrows are the same length.",
+       "caption": "A pushes B. B only holds her hands still. Yet both of them roll away.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 330,
+         "y": 150
+        },
+        {
+         "k": "cart",
+         "x": 135,
+         "ground": 150,
+         "w": 46,
+         "h": 8
+        },
+        {
+         "k": "cart",
+         "x": 189,
+         "ground": 150,
+         "w": 46,
+         "h": 8
+        },
+        {
+         "k": "person",
+         "id": "A",
+         "x": 135,
+         "ground": 130,
+         "h": 70,
+         "arms": "right",
+         "reach": 27
+        },
+        {
+         "k": "person",
+         "id": "B",
+         "x": 189,
+         "ground": 130,
+         "h": 70,
+         "arms": "left",
+         "reach": 27
+        },
+        {
+         "k": "text",
+         "x": 135,
+         "y": 168,
+         "text": "A",
+         "size": 13,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 189,
+         "y": 168,
+         "text": "B",
+         "size": 13,
+         "anchor": "middle"
+        },
+        {
+         "k": "forces",
+         "on": "A",
+         "accel": "skip",
+         "long": 56,
+         "list": [
+          {
+           "label": "<i>F</i><sub>B on A</sub>",
+           "dir": 180,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "forces",
+         "on": "B",
+         "accel": "skip",
+         "long": 56,
+         "list": [
+          {
+           "label": "<i>F</i><sub>A on B</sub>",
+           "dir": 0,
+           "size": 1
+          }
+         ]
+        }
+       ],
+       "legend": false
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>What pushed A? B’s hands did, even though she didn’t try. Their hands get squeezed a little, like a spring between them. A squeezed spring pushes out at <b>both</b> ends.</p><p>So a force is always one half of an <b>interaction</b>: A pushes B, <em>and</em> B pushes A. Which push is bigger? Measure them.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A 3 kg cart A rolls right toward a 1 kg cart B at rest. Each cart has a force sensor on its front, facing the other.",
+       "caption": "A heavy cart A rolls into a light cart B. Each one has a force sensor.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 300,
+         "y": 96
+        },
+        {
+         "k": "cart",
+         "id": "a",
+         "x": 90,
+         "ground": 96,
+         "w": 76,
+         "h": 32,
+         "label": "A: 3 kg"
+        },
+        {
+         "k": "rect",
+         "x": 128,
+         "y": 54,
+         "w": 14,
+         "h": 10
+        },
+        {
+         "k": "cart",
+         "id": "b",
+         "x": 226,
+         "ground": 96,
+         "w": 62,
+         "h": 24,
+         "label": "B: 1 kg"
+        },
+        {
+         "k": "rect",
+         "x": 181,
+         "y": 60,
+         "w": 14,
+         "h": 10
+        },
+        {
+         "k": "arrow",
+         "from": [
+          66,
+          34
+         ],
+         "dir": 0,
+         "len": 44,
+         "kind": "vel",
+         "label": "<i>v</i>"
+        }
+       ],
+       "legend": false
+      },
+      {
+       "type": "xy",
+       "alt": "Force against time for two sensors while two carts bump. The force on B rises from 0 to 8 N and falls back to 0 between 10 and 50 milliseconds. The force on A is its mirror image below the time axis, reaching −8 N at the same instant.",
+       "caption": "What the two sensors record.",
+       "xLabel": "Time (thousandths of a second)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": 0,
+        "max": 60
+       },
+       "y": {
+        "min": -10,
+        "max": 10
+       },
+       "series": [
+        {
+         "name": "<i>F</i><sub>A on B</sub>",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           5,
+           0.0
+          ],
+          [
+           10,
+           0.0
+          ],
+          [
+           12.5,
+           0.304
+          ],
+          [
+           15.0,
+           1.172
+          ],
+          [
+           17.5,
+           2.469
+          ],
+          [
+           20.0,
+           4.0
+          ],
+          [
+           22.5,
+           5.531
+          ],
+          [
+           25.0,
+           6.828
+          ],
+          [
+           27.5,
+           7.696
+          ],
+          [
+           30.0,
+           8.0
+          ],
+          [
+           32.5,
+           7.696
+          ],
+          [
+           35.0,
+           6.828
+          ],
+          [
+           37.5,
+           5.531
+          ],
+          [
+           40.0,
+           4.0
+          ],
+          [
+           42.5,
+           2.469
+          ],
+          [
+           45.0,
+           1.172
+          ],
+          [
+           47.5,
+           0.304
+          ],
+          [
+           50,
+           0.0
+          ],
+          [
+           55,
+           0.0
+          ],
+          [
+           60,
+           0.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "<i>F</i><sub>B on A</sub>",
+         "pts": [
+          [
+           0,
+           -0.0
+          ],
+          [
+           5,
+           -0.0
+          ],
+          [
+           10,
+           -0.0
+          ],
+          [
+           12.5,
+           -0.304
+          ],
+          [
+           15.0,
+           -1.172
+          ],
+          [
+           17.5,
+           -2.469
+          ],
+          [
+           20.0,
+           -4.0
+          ],
+          [
+           22.5,
+           -5.531
+          ],
+          [
+           25.0,
+           -6.828
+          ],
+          [
+           27.5,
+           -7.696
+          ],
+          [
+           30.0,
+           -8.0
+          ],
+          [
+           32.5,
+           -7.696
+          ],
+          [
+           35.0,
+           -6.828
+          ],
+          [
+           37.5,
+           -5.531
+          ],
+          [
+           40.0,
+           -4.0
+          ],
+          [
+           42.5,
+           -2.469
+          ],
+          [
+           45.0,
+           -1.172
+          ],
+          [
+           47.5,
+           -0.304
+          ],
+          [
+           50,
+           -0.0
+          ],
+          [
+           55,
+           -0.0
+          ],
+          [
+           60,
+           -0.0
+          ]
+         ],
+         "mode": "curve",
+         "dash": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The curves are mirror images. At every moment, the two pushes have the same size and opposite directions.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>F</i><sub>A on B</sub> = −<i>F</i><sub>B on A</sub>",
+       "say": "<p><b>Newton’s third law.</b> Read <i>F</i><sub>A on B</sub> as “the force A puts on B.” The minus sign means “opposite direction.” It holds for any two objects, touching or far apart.</p>",
+       "sheet": false
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "One interaction, two forces",
+     "html": "<p>The two forces are a <b>third-law pair</b>. They are always equal, opposite, the <b>same type</b> (both gravity, both friction, …), and on two <b>different objects</b>.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A small car hits a heavy parked truck. During the crash, which one pushes harder?</p>",
+     "choices": [
+      "The car, because it is moving",
+      "The truck, because it is heavier",
+      "Neither: the forces are equal the whole time",
+      "The car at first; later they match"
+     ],
+     "answer": 2,
+     "explain": "<p><b>They are two halves of one interaction, so they match at every moment.</b></p><ul><li>Speed doesn’t matter.</li><li>Mass changes what a force <em>does</em>, not how big it is.</li><li>They match from the first touch.</li></ul>"
+    },
+    {
+     "kind": "detail",
+     "title": "Signs and names",
+     "html": "<ul><li>Say right is positive. If <i>F</i><sub>A on B</sub> = +90 N, then <i>F</i><sub>B on A</sub> = −90 N. Both <b>magnitudes</b> (sizes) are 90 N.</li><li>Some books say “action” and “reaction.” Neither comes first.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "How we know the third law is true",
+     "start": "<p>Nobody proves the third law from a simpler rule. It comes from measurements.</p>",
+     "steps": [
+      {
+       "text": "<p>Hook two spring scales together and pull. Scale A shows how hard B pulls on it. Scale B shows how hard A pulls on it. The readings match.</p>",
+       "eq": "size of <i>F</i><sub>B on A</sub> = size of <i>F</i><sub>A on B</sub>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "A wall on the left. Spring scale A is tied to the wall, its hook pointing right. Spring scale B is hooked onto it, and a student on the right pulls scale B with a cord. Both scales read 12 N.",
+         "caption": "Pull harder or softer. The two readings always match.",
+         "items": [
+          {
+           "k": "wall",
+           "x": 14,
+           "y1": 50,
+           "y2": 150,
+           "side": "left"
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             14,
+             102
+            ],
+            [
+             34,
+             102
+            ]
+           ]
+          },
+          {
+           "k": "rect",
+           "x": 34,
+           "y": 87,
+           "w": 76,
+           "h": 30
+          },
+          {
+           "k": "text",
+           "x": 72,
+           "y": 102,
+           "text": "A: 12 N",
+           "size": 12,
+           "anchor": "middle"
+          },
+          {
+           "k": "line",
+           "from": [
+            110,
+            102
+           ],
+           "to": [
+            134,
+            102
+           ]
+          },
+          {
+           "k": "rect",
+           "x": 134,
+           "y": 87,
+           "w": 76,
+           "h": 30
+          },
+          {
+           "k": "text",
+           "x": 172,
+           "y": 102,
+           "text": "B: 12 N",
+           "size": 12,
+           "anchor": "middle"
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             210,
+             102
+            ],
+            [
+             252,
+             102
+            ]
+           ]
+          },
+          {
+           "k": "ground",
+           "x1": 14,
+           "x2": 330,
+           "y": 150
+          },
+          {
+           "k": "person",
+           "x": 290,
+           "ground": 150,
+           "h": 70,
+           "arms": "left",
+           "reach": 38
+          }
+         ],
+         "legend": false
+        }
+       ]
+      },
+      {
+       "text": "<p>Now put force sensors on two carts. Each point is one moment. The line goes through zero, and its slope is −1.0. Right is positive.</p>",
+       "eq": "<i>F</i><sub>B on A</sub> = (−1.0)<i>F</i><sub>A on B</sub>",
+       "figures": [
+        {
+         "type": "xy",
+         "alt": "Graph of the force B exerts on A (vertical axis, 0 to −12 N) against the force A exerts on B (horizontal axis, 0 to 12 N). Seven measured points lie on a straight line through the origin with slope −1.",
+         "caption": "Many moments: at rest, speeding up, slowing down.",
+         "xLabel": "<i>F</i><sub>A on B</sub> (N)",
+         "yLabel": "<i>F</i><sub>B on A</sub> (N)",
+         "x": {
+          "min": 0,
+          "max": 12
+         },
+         "y": {
+          "min": -12,
+          "max": 0
+         },
+         "series": [
+          {
+           "name": "measured",
+           "pts": [
+            [
+             1.0,
+             -1.1
+            ],
+            [
+             2.6,
+             -2.5
+            ],
+            [
+             4.1,
+             -4.2
+            ],
+            [
+             5.8,
+             -5.7
+            ],
+            [
+             7.2,
+             -7.3
+            ],
+            [
+             8.9,
+             -8.8
+            ],
+            [
+             10.5,
+             -10.6
+            ]
+           ],
+           "mode": "points"
+          },
+          {
+           "name": "best-fit line, slope −1.0",
+           "pts": [
+            [
+             0,
+             0
+            ],
+            [
+             12,
+             -12
+            ]
+           ],
+           "mode": "line",
+           "dash": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Could they differ by a tiny bit? Fix two magnets to one cart, so they pull on each other. If one pulled harder, the cart would speed up forever with nothing outside pushing it. Nobody has ever seen that.</p>",
+       "eq": "<i>F</i><sub>A on B</sub> + <i>F</i><sub>B on A</sub> = 0"
+      }
+     ],
+     "result": "<i>F</i><sub>A on B</sub> = −<i>F</i><sub>B on A</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>A on B</sub>",
+       "means": "the force A puts on B",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>F</i><sub>B on A</sub>",
+       "means": "the force B puts on A",
+       "unit": "N"
+      }
+     ],
+     "when": "<p>Always, for any two objects. It compares the two forces of <em>one</em> interaction. It says nothing about the net force on either object.</p>",
+     "sense": "<p>Swap the names A and B and you get the same law. Neither object is special.</p>",
+     "more": true
+    },
+    {
+     "kind": "lab",
+     "title": "Lab: test the third law with two force sensors",
+     "html": "<p><b>Set up.</b> Put a force sensor on each of two low-friction carts. Zero both. Set one so that both count the same direction as positive.</p><p><b>Measure.</b> Record both forces against time while the carts bump, then while a string between them pulls. Repeat with extra mass on one cart, and with one cart faster.</p><p><b>Graph.</b> Plot <i>F</i><sub>B on A</sub> (vertical) against <i>F</i><sub>A on B</sub> (horizontal). The third law predicts a straight line through zero with slope −1.</p><p><b>What can go wrong.</b> A sensor that wasn’t zeroed shifts the line, so it misses zero, but the slope stays −1. A sensor with a wrong scale changes the slope.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Find the partner: swap the two objects",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "Two pairs drawn apart. On the left, pair 1, normal forces: an arrow up on the book labeled table on book, and an equal arrow down on the table labeled book on table. On the right, pair 2, gravity: an arrow down on the book labeled Earth on book, and an equal arrow up on Earth labeled book on Earth.",
+       "caption": "A book at rest on a table, pulled apart to show its two pairs. Each pair is one arrow on each object.",
+       "legend": false,
+       "items": [
+        {
+         "k": "text",
+         "x": 85,
+         "y": 14,
+         "text": "<b>Pair 1: normal force</b>",
+         "size": 13,
+         "anchor": "middle"
+        },
+        {
+         "k": "block",
+         "x": 85,
+         "y": 92,
+         "w": 58,
+         "h": 20,
+         "label": "book"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          85,
+          82
+         ],
+         "dir": 90,
+         "len": 48,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 95,
+         "y": 56,
+         "text": "table on book",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "table",
+         "x": 35,
+         "y": 132,
+         "w": 100,
+         "h": 46
+        },
+        {
+         "k": "text",
+         "x": 24,
+         "y": 142,
+         "text": "table",
+         "size": 12,
+         "anchor": "end",
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          85,
+          139
+         ],
+         "dir": 270,
+         "len": 48,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 85,
+         "y": 204,
+         "text": "book on table",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "line",
+         "from": [
+          178,
+          6
+         ],
+         "to": [
+          178,
+          206
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 14,
+         "text": "<b>Pair 2: gravity</b>",
+         "size": 13,
+         "anchor": "middle"
+        },
+        {
+         "k": "block",
+         "x": 262,
+         "y": 44,
+         "w": 58,
+         "h": 20,
+         "label": "book"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          262,
+          54
+         ],
+         "dir": 270,
+         "len": 48,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 272,
+         "y": 84,
+         "text": "Earth on book",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "circle",
+         "x": 262,
+         "y": 172,
+         "r": 34,
+         "dash": false,
+         "muted": false,
+         "center": true
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 193,
+         "text": "Earth",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          262,
+          172
+         ],
+         "dir": 90,
+         "len": 48,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 272,
+         "y": 132,
+         "text": "book on Earth",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Earth pulls the book down. What is the partner of that force?</p><ol><li>Say the force in full: <b>type, by what, on what, which way</b>. “Gravity, by Earth, on the book, down.”</li><li><b>Swap the two objects</b> and <b>flip the direction</b>. Keep the type. “Gravity, by the book, on Earth, up.”</li></ol><p>Yes, the book pulls the whole Earth up, just as hard.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A person walks to the right. At the shoe, an arrow just above the ground points right, labeled friction, ground on shoe. An arrow just below the ground points left, labeled friction, shoe on ground. A green velocity arrow points right.",
+       "caption": "How you walk: your shoe pushes the ground backward, so the ground pushes you forward.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 330,
+         "y": 130
+        },
+        {
+         "k": "person",
+         "x": 150,
+         "ground": 130,
+         "h": 76
+        },
+        {
+         "k": "arrow",
+         "from": [
+          166,
+          121
+         ],
+         "dir": 0,
+         "len": 46,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 219,
+         "y": 118,
+         "text": "friction: ground on shoe",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          165,
+          144
+         ],
+         "dir": 180,
+         "len": 46,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 112,
+         "y": 153,
+         "text": "friction: shoe on ground",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          180,
+          66
+         ],
+         "dir": 0,
+         "len": 40,
+         "kind": "vel",
+         "label": "<i>v</i>"
+        }
+       ]
+      },
+      {
+       "type": "table",
+       "alt": "Three forces and their partners. A rocket pushes its gas backward: the gas pushes the rocket forward. A swimmer pushes water backward: the water pushes the swimmer forward. A hammer pushes a nail down: the nail pushes the hammer up.",
+       "caption": "The rocket pushes on its own gas, so it needs no air to push against.",
+       "headers": [
+        "Force",
+        "Its partner"
+       ],
+       "rows": [
+        [
+         "a rocket pushes its gas backward",
+         "the gas pushes the rocket forward"
+        ],
+        [
+         "a swimmer pushes water backward",
+         "the water pushes the swimmer forward"
+        ],
+        [
+         "a hammer pushes a nail down",
+         "the nail pushes the hammer up"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: pairing weight with the normal force",
+     "html": "<p>Earth pulls a 2 kg book down with 20 N. The table pushes it up with 20 N. Equal and opposite, but <b>not</b> a pair: both act on the book, and they are different types.</p><p>They are <b>balanced forces</b>. They match only while nothing else pushes and the book isn’t accelerating.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Try to break the pair",
+     "intro": "<p>So break that match. A hand presses down on the book, which stays at rest.</p>",
+     "params": [
+      {
+       "id": "P",
+       "label": "Hand’s push, down",
+       "sym": "<i>P</i>",
+       "min": 0,
+       "max": 30,
+       "step": 5,
+       "value": 0,
+       "unit": "N"
+      },
+      {
+       "id": "m",
+       "label": "Mass of the book",
+       "sym": "<i>m</i>",
+       "min": 1,
+       "max": 4,
+       "step": 1,
+       "value": 2,
+       "unit": "kg"
+      }
+     ],
+     "values": [
+      {
+       "id": "N",
+       "label": "Table on book, up",
+       "sym": "<i>mg</i> + <i>P</i>",
+       "expr": "10*m + P",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "N2",
+       "label": "Book on table, down",
+       "expr": "N",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "W",
+       "label": "Earth on book, down",
+       "sym": "<i>mg</i>",
+       "expr": "10*m",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Force against the hand’s push from 0 to 30 N, for a {m|0} kg book. Table on book rises in a straight line from {W|0} N. Earth on book is a level dashed line at {W|0} N. At a push of {P|0} N the table pushes with {N|0} N.",
+       "xLabel": "Hand’s push <i>P</i> (N)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": 0,
+        "max": 30
+       },
+       "y": {
+        "min": 0,
+        "max": 80
+       },
+       "curves": [
+        {
+         "name": "table on book, and book on table",
+         "y": "10*m + x"
+        },
+        {
+         "name": "Earth on book",
+         "y": "10*m",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "P",
+         "y": "N",
+         "text": ""
+        },
+        {
+         "x": "P",
+         "y": "W",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The book drawn lifted off the table. The arrow up on the book and the arrow down on the table are equally long: {N|0} N each.",
+       "caption": "The pair, drawn apart: {N|0} N on the book, {N2|0} N on the table.",
+       "items": [
+        {
+         "k": "block",
+         "x": 130,
+         "y": 110,
+         "w": 70,
+         "h": 22,
+         "label": "book"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          130,
+          99
+         ],
+         "to": [
+          130,
+          "=99 - 1.1*N"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 142,
+         "y": "=min(91, 99 - 0.55*N)",
+         "text": "table on book",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "table",
+         "x": 25,
+         "y": 140,
+         "w": 210,
+         "h": 96
+        },
+        {
+         "k": "text",
+         "x": 242,
+         "y": 150,
+         "text": "table",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          130,
+          147
+         ],
+         "to": [
+          130,
+          "=147 + 1.1*N"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 142,
+         "y": "=max(163, 151 + 0.55*N)",
+         "text": "book on table",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "P",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. The table pushes harder, but Earth’s pull stays the same. That match breaks, so it was never a pair.</p>",
+      "<p>Now change the mass. “Table on book” and “book on table” still match. <b>Nothing</b> breaks a third-law pair.</p>"
+     ]
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "A third-law pair compared with balanced forces: what they act on, their type and when they are equal.",
+       "caption": "Equal and opposite is not enough. Check the objects first.",
+       "headers": [
+        "Compare",
+        "Third-law pair",
+        "Balanced forces"
+       ],
+       "rows": [
+        [
+         "Act on",
+         "two objects",
+         "one object"
+        ],
+        [
+         "Type",
+         "always the same",
+         "often different"
+        ],
+        [
+         "Equal",
+         "always",
+         "only when <i>a</i> = 0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A lamp hangs at rest from a cord tied to the ceiling. What is the partner of the cord’s pull on the lamp?</p>",
+     "choices": [
+      "Earth’s pull on the lamp",
+      "The lamp’s pull on the cord",
+      "The ceiling’s pull on the cord",
+      "The lamp’s pull on Earth"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Swap the objects: “cord on lamp, up” becomes “lamp on cord, down.”</b></p><ul><li>Earth’s pull acts on the lamp too. It only <em>balances</em> the cord.</li><li>The ceiling isn’t part of “cord on lamp.”</li><li>“Lamp on Earth” goes with “Earth on lamp.”</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "More partners: a kick, a liftoff, a car",
+     "items": [
+      {
+       "title": "A kick at an angle",
+       "situation": "<p>A foot pushes a ball with 30 N to the right and 40 N up. How does the ball push the foot?</p>",
+       "setup": [
+        "30 N to the left and 40 N down",
+        "size: √(30<sup>2</sup> + 40<sup>2</sup>) N = 50 N, the same for both"
+       ],
+       "note": "<p>Both parts flip, so the arrow turns around and keeps its length.</p>"
+      },
+      {
+       "title": "A rocket lifts off",
+       "situation": "<p>A 2,000 kg rocket pushes gas down with 26,000 N. Find its acceleration at liftoff. Up is positive.</p>",
+       "setup": [
+        "<i>F</i><sub>gas on rocket</sub> = +26,000 N",
+        "<i>F</i><sub>g</sub> = (2,000 kg)(10 N/kg) = 20,000 N, down",
+        "<i>a</i> = (26,000 N − 20,000 N)/(2,000 kg) = 3.0 m/s<sup>2</sup>, up"
+       ],
+       "note": "<p>The third law gives the force <em>on the rocket</em>. Then the second law gives its acceleration.</p>"
+      },
+      {
+       "title": "Four forces on a car",
+       "situation": "<p>The road pushes a car’s tires forward and pushes the car up. The air pushes it back. Earth pulls it down. Name each partner.</p>",
+       "setup": [
+        "friction: tires on road, backward",
+        "normal: car on road, down",
+        "air resistance: car on air, forward",
+        "gravity: car on Earth, up"
+       ],
+       "note": "<p>No two of the forces <em>on the car</em> are partners. Partners are always on the other object.</p>"
+      },
+      {
+       "title": "Right number, wrong law",
+       "situation": "<p>A 15 N picture hangs still from a wire. A student writes, “By the third law, the wire pulls with 15 N.” What is wrong?</p>",
+       "setup": [
+        "both forces act on the picture, so they are not a pair",
+        "at rest: <i>T</i> − 15 N = 0, so <i>T</i> = 15 N"
+       ],
+       "note": "<p>Forces on <em>one</em> object: use its acceleration, not the third law.</p>"
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "Rank three forces in an elevator (no numbers)",
+     "problem": "<p>A student rides an elevator that is moving <b>up</b> and <b>slowing down</b>. <i>F</i><sub>1</sub> is the size of the floor’s push on her. <i>F</i><sub>2</sub> is the size of her push on the floor. <i>W</i> is her weight. Rank the three.</p>",
+     "steps": [
+      "<p>Look for a pair. “Floor on her” and “her on floor” are the same type with the objects swapped. So <i>F</i><sub>1</sub> = <i>F</i><sub>2</sub>, whatever the elevator does.</p>",
+      "<p><i>F</i><sub>1</sub> and <i>W</i> both act on <em>her</em>. The third law can’t compare them, so look at her acceleration.</p>",
+      "<p>Moving up but slowing down means her acceleration points down. So the downward force wins: <i>W</i> &gt; <i>F</i><sub>1</sub>.</p>"
+     ],
+     "answer": "<p><i>F</i><sub>1</sub> = <i>F</i><sub>2</sub> &lt; <i>W</i></p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the rider as a dot: a short arrow up labeled F1, the floor on her, and a longer arrow down labeled W, Earth on her. The acceleration points down.",
+       "caption": "The forces on her. The acceleration points down, so <i>W</i> is longer.",
+       "accel": {
+        "dir": 270
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>1</sub> (floor on her)",
+         "dir": 90,
+         "size": 0.75
+        },
+        {
+         "label": "<i>W</i> (Earth on her)",
+         "dir": 270,
+         "size": 1.0
+        }
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: push on a table while standing on a scale",
+     "q": "<p>You stand on a bathroom scale that reads 600 N. You put a hand on a table beside you and push straight down with 50 N. What does the scale read now?</p>",
+     "choices": [
+      "650 N",
+      "600 N",
+      "550 N",
+      "50 N"
+     ],
+     "answer": 2,
+     "explain": "<p><b>You push the table down, so the table pushes <em>you</em> up with 50 N.</b> You are at rest: scale + 50 N = 600 N, so the scale pushes with 550 N.</p><ul><li>650 N: your push acts on the table, not on the scale.</li><li>600 N forgets that the table pushes back.</li><li>50 N is the table’s push, not the scale’s.</li></ul>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Why the two forces don’t cancel",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A student walks to the right on snow, pulling a sled behind her by its handle. An orange acceleration arrow points right.",
+       "caption": "What you see: a student pulls a sled by its handle. Both speed up.",
+       "legend": false,
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 320,
+         "y": 110
+        },
+        {
+         "k": "block",
+         "x": 95,
+         "ground": 110,
+         "w": 66,
+         "h": 44,
+         "label": "sled"
+        },
+        {
+         "k": "line",
+         "from": [
+          128,
+          67
+         ],
+         "to": [
+          198,
+          67
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          128,
+          67
+         ],
+         "to": [
+          128,
+          72
+         ]
+        },
+        {
+         "k": "person",
+         "x": 232,
+         "ground": 110,
+         "h": 64,
+         "arms": "left",
+         "reach": 34
+        },
+        {
+         "k": "arrow",
+         "from": [
+          140,
+          30
+         ],
+         "dir": 0,
+         "len": 44,
+         "kind": "acc",
+         "label": "<i>a</i>"
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "alt": "The sled and the student drawn apart, with the horizontal forces on each. On the sled: a pull forward labeled student on sled, and a shorter friction force backward labeled snow on sled. On the student: a pull backward labeled sled on student, as long as her pull on the sled, and a longer push forward labeled snow on student.",
+       "caption": "Now taken apart (up and down forces not drawn). “Student on sled” and “sled on student” are the pair: equally long, but on different objects.",
+       "legend": false,
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 140,
+         "y": 140
+        },
+        {
+         "k": "block",
+         "x": 62,
+         "ground": 140,
+         "w": 56,
+         "h": 50,
+         "label": "sled"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          90,
+          104
+         ],
+         "dir": 0,
+         "len": 38,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 70,
+         "y": 82,
+         "text": "student on sled",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          34,
+          130
+         ],
+         "dir": 180,
+         "len": 26,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 162,
+         "text": "snow on sled",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "ground",
+         "x1": 215,
+         "x2": 350,
+         "y": 140
+        },
+        {
+         "k": "person",
+         "x": 266,
+         "ground": 140,
+         "h": 70
+        },
+        {
+         "k": "arrow",
+         "from": [
+          266,
+          106
+         ],
+         "dir": 180,
+         "len": 38,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 224,
+         "y": 110,
+         "text": "sled on student",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          278,
+          130
+         ],
+         "dir": 0,
+         "len": 76,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 274,
+         "y": 162,
+         "text": "snow on student",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The sled pulls her back just as hard as she pulls it forward. So why don’t the two pulls cancel?</p><p>Forces add up only when they act on the <b>same object</b>. Her pull acts on the sled. The sled’s pull acts on <em>her</em>. They never go in the same sum.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Count only the forces ON the object",
+     "html": "<p>Leave out the forces it puts on other things.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "The student and the sled, with numbers",
+     "problem": "<p>A 60 kg student pulls a 20 kg sled. Both accelerate forward at 1.0 m/s<sup>2</sup>. Friction on the sled is 40 N.</p><p>Draw the horizontal forces on each. Find (a) her pull on the sled and (b) the snow’s push on her boots.</p>",
+     "steps": [
+      "<p><b>The sled.</b> Net force = mass × acceleration (topic 2.2).</p><p>pull − 40 N = (20 kg)(1.0 m/s<sup>2</sup>) = 20 N, so pull = 60 N.</p>",
+      "<p><b>Third law.</b> The sled pulls her back with 60 N.</p>",
+      "<p><b>The student.</b> Her boots push the snow backward, so the snow pushes her forward.</p><p>push − 60 N = (60 kg)(1.0 m/s<sup>2</sup>) = 60 N, so push = 120 N.</p>",
+      "<p><b>Check both together.</b> 120 N − 40 N = 80 N, and 80 N/(80 kg) = 1.0 m/s<sup>2</sup>.</p>"
+     ],
+     "answer": "<p>(a) 60 N. (b) 120 N, more than the sled’s pull back, so she speeds up.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Horizontal forces on the sled, drawn as a dot: the student pulls forward with 60 N, the snow’s friction pulls back with 40 N. The acceleration is forward.",
+       "caption": "The sled: 60 N − 40 N = 20 N forward.",
+       "accel": {
+        "dir": 0
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>student on sled</sub> = 60 N",
+         "dir": 0,
+         "size": 60
+        },
+        {
+         "label": "<i>f</i><sub>snow on sled</sub> = 40 N",
+         "dir": 180,
+         "size": 40
+        }
+       ],
+       "long": 42,
+       "note": "Up and down forces balance; not drawn."
+      },
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Horizontal forces on the student, to the same scale: the snow pushes her forward with 120 N, the sled pulls her back with 60 N. The acceleration is forward.",
+       "caption": "The student, same scale: 120 N − 60 N = 60 N forward.",
+       "accel": {
+        "dir": 0
+       },
+       "forces": [
+        {
+         "label": "<i>f</i><sub>snow on student</sub> = 120 N",
+         "dir": 0,
+         "size": 120
+        },
+        {
+         "label": "<i>F</i><sub>sled on student</sub> = 60 N",
+         "dir": 180,
+         "size": 60
+        }
+       ],
+       "long": 84,
+       "note": "Up and down forces balance; not drawn."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Now treat the student and the sled as <b>one system</b>. Both pulls are inside it: <b>internal forces</b> (topic 2.1). They land in the same sum and cancel. So internal forces can’t change how a system’s center of mass moves. Only outside forces can.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A car in neutral sits on a level road. A passenger <em>inside</em> pushes forward on the dashboard. What happens to the car?</p>",
+     "choices": [
+      "Nothing: the push is internal",
+      "It speeds up slowly",
+      "Nothing: the dashboard pushes back harder",
+      "It moves if the push is big enough"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Car and passenger are one system, and every push between them cancels.</b></p><ul><li>Only an outside force could do that.</li><li>The dashboard pushes back <em>equally</em> hard.</li><li>A bigger push is still internal.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "A mover pushes a crate across a rough floor",
+     "problem": "<p>A 60 kg mover pushes a 40 kg crate with 90 N. They walk forward together, speeding up. The floor’s friction on the crate is 30 N. Find the acceleration, and the floor’s forward push on her shoes.</p>",
+     "steps": [
+      "<p><b>The crate.</b> 90 N − 30 N = (40 kg)<i>a</i>, so <i>a</i> = 60 N/(40 kg) = 1.5 m/s<sup>2</sup>.</p>",
+      "<p><b>Third law.</b> The crate pushes back on her with 90 N.</p>",
+      "<p><b>The mover</b> has the same acceleration. push − 90 N = (60 kg)(1.5 m/s<sup>2</sup>) = 90 N, so push = 180 N.</p>",
+      "<p><b>Check with both as one system.</b> 180 N − 30 N = 150 N, and 150 N/(100 kg) = 1.5 m/s<sup>2</sup>.</p>"
+     ],
+     "answer": "<p><i>a</i> = 1.5 m/s<sup>2</sup>. The floor pushes her forward with 180 N.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Same force, different accelerations",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "Two skaters on smooth ice push apart: A, 40 kg, on the left and B, 80 kg, on the right. Blue force arrows of equal length: 80 N on A to the left and 80 N on B to the right. Orange acceleration arrows above their heads: A’s, to the left, is twice as long as B’s, to the right.",
+       "caption": "Two skaters push off each other on smooth ice.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 330,
+         "y": 140
+        },
+        {
+         "k": "person",
+         "id": "A",
+         "x": 146,
+         "ground": 140,
+         "h": 64,
+         "arms": "right",
+         "reach": 29
+        },
+        {
+         "k": "person",
+         "id": "B",
+         "x": 204,
+         "ground": 140,
+         "h": 64,
+         "arms": "left",
+         "reach": 29
+        },
+        {
+         "k": "text",
+         "x": 166,
+         "y": 158,
+         "text": "A: 40 kg",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 188,
+         "y": 158,
+         "text": "B: 80 kg",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          146,
+          109.3
+         ],
+         "dir": 180,
+         "len": 50,
+         "kind": "force",
+         "label": "80 N"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          204,
+          109.3
+         ],
+         "dir": 0,
+         "len": 50,
+         "kind": "force",
+         "label": "80 N"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          146,
+          58
+         ],
+         "dir": 180,
+         "len": 68,
+         "kind": "acc",
+         "label": "<i>a</i><sub>A</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          204,
+          58
+         ],
+         "dir": 0,
+         "len": 34,
+         "kind": "acc",
+         "label": "<i>a</i><sub>B</sub>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The third law promises equal <b>forces</b>, not equal motion. The same push has less mass to move in A, so A speeds up more. How much more?</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "How the two accelerations compare",
+     "start": "<p>On smooth ice, the push is the only horizontal force on each skater. So acceleration = push ÷ mass.</p>",
+     "steps": [
+      {
+       "text": "<p>By the third law, both pushes have the same size, <i>F</i>. Bars | | mean “just the size.”</p>",
+       "eq": "|<i>a</i><sub>A</sub>| = <i>F</i>/<i>m</i><sub>A</sub>  and  |<i>a</i><sub>B</sub>| = <i>F</i>/<i>m</i><sub>B</sub>"
+      },
+      {
+       "text": "<p>Multiply each by its mass.</p>",
+       "eq": "<i>m</i><sub>A</sub>|<i>a</i><sub>A</sub>| = <i>F</i> = <i>m</i><sub>B</sub>|<i>a</i><sub>B</sub>|"
+      },
+      {
+       "text": "<p>Divide by <i>m</i><sub>A</sub> and by |<i>a</i><sub>B</sub>|.</p>",
+       "eq": "|<i>a</i><sub>A</sub>|/|<i>a</i><sub>B</sub>| = <i>m</i><sub>B</sub>/<i>m</i><sub>A</sub>"
+      }
+     ],
+     "result": "|<i>a</i><sub>A</sub>|/|<i>a</i><sub>B</sub>| = <i>m</i><sub>B</sub>/<i>m</i><sub>A</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>a</i><sub>A</sub>, <i>a</i><sub>B</sub>",
+       "means": "accelerations of A and B",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>m</i><sub>A</sub>, <i>m</i><sub>B</sub>",
+       "means": "their masses",
+       "unit": "kg"
+      }
+     ],
+     "when": "<p>Only when that push is the <em>only</em> force along the motion.</p>",
+     "sense": "<p>A: 80 N/(40 kg) = 2.0 m/s<sup>2</sup>. B: 80 N/(80 kg) = 1.0 m/s<sup>2</sup>. Twice the mass, half the acceleration.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Make one skater heavier",
+     "intro": "<p>A is 40 kg. At the start, B is too.</p>",
+     "params": [
+      {
+       "id": "mB",
+       "label": "Mass of B",
+       "sym": "<i>m</i><sub>B</sub>",
+       "min": 20,
+       "max": 100,
+       "step": 20,
+       "value": 40,
+       "unit": "kg"
+      },
+      {
+       "id": "F",
+       "label": "Push on each",
+       "sym": "<i>F</i>",
+       "min": 40,
+       "max": 120,
+       "step": 20,
+       "value": 80,
+       "unit": "N"
+      }
+     ],
+     "values": [
+      {
+       "id": "aA",
+       "label": "Acceleration of A, to the left",
+       "sym": "<i>F</i>/<i>m</i><sub>A</sub>",
+       "expr": "F/40",
+       "unit": "m/s²",
+       "digits": 2
+      },
+      {
+       "id": "aB",
+       "label": "Acceleration of B, to the right",
+       "sym": "<i>F</i>/<i>m</i><sub>B</sub>",
+       "expr": "F/mB",
+       "unit": "m/s²",
+       "digits": 2
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Size of each acceleration against the mass of B, for a push of {F|0} N. B’s is a curve that falls as B gets heavier. A’s is a level dashed line at {aA|2} m/s². At {mB|0} kg, B’s acceleration is {aB|2} m/s².",
+       "xLabel": "Mass of B (kg)",
+       "yLabel": "Acceleration (m/s²)",
+       "x": {
+        "min": 0,
+        "max": 120
+       },
+       "y": {
+        "min": 0,
+        "max": 7
+       },
+       "curves": [
+        {
+         "name": "skater B",
+         "y": "F/x",
+         "from": "20",
+         "to": "100"
+        },
+        {
+         "name": "skater A",
+         "y": "F/40",
+         "from": "20",
+         "to": "100",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "if(mB == 40, 0/0, mB)",
+         "y": "aB",
+         "text": "B"
+        },
+        {
+         "x": "if(mB == 40, 0/0, mB)",
+         "y": "aA",
+         "text": "A"
+        },
+        {
+         "x": "if(mB == 40, mB, 0/0)",
+         "y": "aA",
+         "text": "A and B"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "Skaters A and B push apart. The force arrows are equal: {F|0} N on each. A’s acceleration arrow points left, {aA|2} m/s². B’s points right, {aB|2} m/s².",
+       "caption": "Blue: {F|0} N on each, always equal. Orange: {aA|2} and {aB|2} m/s<sup>2</sup>.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 350,
+         "y": 150
+        },
+        {
+         "k": "person",
+         "x": 151,
+         "ground": 150,
+         "h": 64,
+         "arms": "right",
+         "reach": 29
+        },
+        {
+         "k": "person",
+         "x": 209,
+         "ground": 150,
+         "h": 64,
+         "arms": "left",
+         "reach": 29
+        },
+        {
+         "k": "text",
+         "x": 171,
+         "y": 168,
+         "text": "A: 40 kg",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 193,
+         "y": 168,
+         "text": "B: {mB|0} kg",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          151,
+          119
+         ],
+         "to": [
+          "=151 - 0.6*F",
+          119
+         ],
+         "kind": "force",
+         "label": "<i>F</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          209,
+          119
+         ],
+         "to": [
+          "=209 + 0.6*F",
+          119
+         ],
+         "kind": "force",
+         "label": "<i>F</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          151,
+          66
+         ],
+         "to": [
+          "=151 - 20*aA",
+          66
+         ],
+         "kind": "acc",
+         "label": "<i>a</i><sub>A</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          209,
+          66
+         ],
+         "to": [
+          "=209 + 20*aB",
+          66
+         ],
+         "kind": "acc",
+         "label": "<i>a</i><sub>B</sub>"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "mB",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. B gets heavier, so B’s acceleration drops. A’s doesn’t change: same push, same mass.</p>",
+      "<p>Now B is 100 kg. Change the push. A’s acceleration stays 2.5 times B’s, because 100/40 = 2.5.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: two carts with magnets",
+     "q": "<p>Two low-friction carts with magnets are let go from rest and pull each other together. Cart A has four times the mass of cart B. What is true before they touch?</p>",
+     "choices": [
+      "A pulls B four times as hard as B pulls A",
+      "The forces are equal, and so are the accelerations",
+      "B feels a smaller force but has a larger acceleration",
+      "The forces are equal, and B’s acceleration is four times A’s"
+     ],
+     "answer": 3,
+     "explain": "<p><b>One interaction, one size of force. A quarter of the mass gives four times the acceleration.</b></p><ul><li>Mass doesn’t change the pair.</li><li>Equal forces give equal accelerations only when the masses are equal.</li><li>“Smaller force” is wrong, so the whole choice is wrong.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "Does a falling apple pull Earth up?",
+     "problem": "<p>A 0.20 kg apple falls from a tree. Earth’s mass is 6.0 × 10<sup>24</sup> kg. Ignore air resistance. Find the force and the acceleration of each.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "Not to scale: an apple above Earth. An arrow on the apple points down, toward Earth, labeled 2.0 N. An arrow drawn from Earth’s center points up, toward the apple, also labeled 2.0 N. The arrows are the same length.",
+       "caption": "Not to scale. One gravity pair: 2.0 N on each.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 175,
+         "r": 66,
+         "dash": false,
+         "muted": false,
+         "center": true
+        },
+        {
+         "k": "text",
+         "x": 120,
+         "y": 205,
+         "text": "Earth",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 120,
+         "y": 34,
+         "r": 9
+        },
+        {
+         "k": "text",
+         "x": 138,
+         "y": 32,
+         "text": "apple, 0.20 kg",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          120,
+          44
+         ],
+         "dir": 270,
+         "len": 42,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 132,
+         "y": 68,
+         "text": "<i>F</i><sub>g, Earth on apple</sub> = 2.0 N",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          120,
+          175
+         ],
+         "dir": 90,
+         "len": 42,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 196,
+         "y": 150,
+         "text": "<i>F</i><sub>g, apple on Earth</sub> = 2.0 N",
+         "size": 12,
+         "anchor": "start"
+        }
+       ],
+       "legend": false
+      }
+     ],
+     "steps": [
+      "<p>Force on the apple: (0.20 kg)(10 N/kg) = 2.0 N, down.</p>",
+      "<p>Third law: the apple pulls Earth <em>up</em> with 2.0 N.</p>",
+      "<p>Apple: <i>a</i> = 2.0 N/(0.20 kg) = 10 m/s<sup>2</sup>, down.</p>",
+      "<p>Earth: <i>a</i> = 2.0 N/(6.0 × 10<sup>24</sup> kg) = 3.3 × 10<sup>−25</sup> m/s<sup>2</sup>, up. That is far too small to notice.</p>"
+     ],
+     "answer": "<p>2.0 N on each. The apple accelerates at 10 m/s<sup>2</sup>, Earth at 3.3 × 10<sup>−25</sup> m/s<sup>2</sup>.</p>",
+     "more": true
+    },
+    {
+     "kind": "setups",
+     "title": "More pairs that push apart",
+     "intro": "<p>The pair is the only force along the motion in each one.</p>",
+     "items": [
+      {
+       "title": "One acceleration known",
+       "situation": "<p>A spring pushes a 0.40 kg toy car and a 1.2 kg toy truck apart. The car accelerates at 3.0 m/s<sup>2</sup> to the left. Find the push and the truck’s acceleration.</p>",
+       "setup": [
+        "on the car: <i>F</i> = (0.40 kg)(3.0 m/s<sup>2</sup>) = 1.2 N, left",
+        "on the truck: 1.2 N, right",
+        "<i>a</i><sub>truck</sub> = 1.2 N/(1.2 kg) = 1.0 m/s<sup>2</sup>, right"
+       ],
+       "note": "<p>Three times the mass, a third of the acceleration.</p>"
+      },
+      {
+       "title": "Read it from a graph",
+       "situation": "<p>A spring pushes two carts apart from rest. Right is positive. Cart A is 0.50 kg. Find cart B’s mass.</p>",
+       "figures": [
+        {
+         "type": "xy",
+         "alt": "Velocity against time for two carts pushed apart by a spring. Cart B’s line rises from 0 to 0.40 m/s in the first 0.20 s, then stays flat. Cart A’s line falls from 0 to −0.60 m/s in the first 0.20 s, then stays flat.",
+         "caption": "The spring pushes for 0.20 s.",
+         "xLabel": "Time (s)",
+         "yLabel": "Velocity (m/s)",
+         "x": {
+          "min": 0,
+          "max": 0.4,
+          "ticks": [
+           0,
+           0.1,
+           0.2,
+           0.3,
+           0.4
+          ]
+         },
+         "y": {
+          "min": -0.8,
+          "max": 0.6,
+          "ticks": [
+           -0.8,
+           -0.6,
+           -0.4,
+           -0.2,
+           0,
+           0.2,
+           0.4,
+           0.6
+          ]
+         },
+         "series": [
+          {
+           "name": "cart A (0.50 kg)",
+           "pts": [
+            [
+             0,
+             0
+            ],
+            [
+             0.2,
+             -0.6
+            ],
+            [
+             0.4,
+             -0.6
+            ]
+           ],
+           "mode": "line"
+          },
+          {
+           "name": "cart B",
+           "pts": [
+            [
+             0,
+             0
+            ],
+            [
+             0.2,
+             0.4
+            ],
+            [
+             0.4,
+             0.4
+            ]
+           ],
+           "mode": "line",
+           "dash": true
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "slope while they push: <i>a</i><sub>A</sub> = (−0.60 m/s)/(0.20 s) = −3.0 m/s<sup>2</sup>",
+        "<i>a</i><sub>B</sub> = (0.40 m/s)/(0.20 s) = +2.0 m/s<sup>2</sup>",
+        "<i>m</i><sub>B</sub> = <i>m</i><sub>A</sub>|<i>a</i><sub>A</sub>|/|<i>a</i><sub>B</sub>| = (0.50 kg)(3.0/2.0) = 0.75 kg"
+       ],
+       "note": "<p>After 0.20 s the lines are flat. No more push, so constant velocity.</p>"
+      },
+      {
+       "title": "Speeds after the push",
+       "situation": "<p>An 80 kg astronaut pushes a 2.0 kg tool away with 10 N for 0.50 s. Both start at rest. How fast does each end up?</p>",
+       "setup": [
+        "tool: <i>a</i> = 10 N/(2.0 kg) = 5.0 m/s<sup>2</sup>, <i>v</i> = <i>at</i> = (5.0 m/s<sup>2</sup>)(0.50 s) = 2.5 m/s",
+        "astronaut: <i>a</i> = 10 N/(80 kg) = 0.125 m/s<sup>2</sup>, <i>v</i> = (0.125 m/s<sup>2</sup>)(0.50 s) ≈ 0.063 m/s, the other way"
+       ],
+       "note": "<p>The push lasts equally long for both. So from rest, the speeds compare the same way as the accelerations.</p>"
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Objects that touch",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A hand pushes block 1, 2 kg, to the right with 10 N. Block 1 touches block 2, 3 kg, and pushes it ahead across a smooth, level floor. An orange arrow shows both accelerating to the right.",
+       "caption": "Smooth floor. Your hand touches only block 1. Block 1 pushes block 2.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 310,
+         "y": 130
+        },
+        {
+         "k": "block",
+         "id": "b1",
+         "x": 131,
+         "ground": 130,
+         "w": 62,
+         "h": 42
+        },
+        {
+         "k": "text",
+         "x": 131,
+         "y": 104,
+         "text": "1",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 131,
+         "y": 119,
+         "text": "2 kg",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "block",
+         "id": "b2",
+         "x": 202,
+         "ground": 130,
+         "w": 80,
+         "h": 54
+        },
+        {
+         "k": "text",
+         "x": 202,
+         "y": 102,
+         "text": "2",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 202,
+         "y": 117,
+         "text": "3 kg",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "forces",
+         "on": "b1",
+         "accel": "skip",
+         "long": 50,
+         "list": [
+          {
+           "label": "<i>F</i> = 10 N",
+           "dir": 0,
+           "size": 1,
+           "push": true
+          }
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          52
+         ],
+         "dir": 0,
+         "len": 40,
+         "kind": "acc",
+         "label": "<i>a</i>"
+        }
+       ],
+       "legend": false
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The two blocks push on each other equally hard. Call the size of that push <i>F</i><sub>c</sub> (c for <b>contact</b>: touching). Does your full 10 N reach block 2?</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "The push between two blocks",
+     "start": "<p>The blocks move together, with one acceleration, <i>a</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Take <b>both blocks</b> as one system. Along the floor, only your push is external.</p>",
+       "eq": "<i>a</i> = <i>F</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>) = 10 N/(5 kg) = 2 m/s<sup>2</sup>"
+      },
+      {
+       "text": "<p>Take <b>block 2 alone</b>. Only block 1 pushes it forward.</p>",
+       "eq": "<i>F</i><sub>c</sub> = <i>m</i><sub>2</sub><i>a</i> = (3 kg)(2 m/s<sup>2</sup>) = 6 N",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "box",
+         "name": "2",
+         "w": 56,
+         "h": 40,
+         "alt": "Horizontal force on block 2: block 1 pushes it to the right with 6 N. The acceleration is to the right.",
+         "caption": "Block 2: one horizontal force.",
+         "accel": {
+          "dir": 0
+         },
+         "forces": [
+          {
+           "label": "<i>F</i><sub>1 on 2</sub> = 6 N",
+           "dir": 0,
+           "size": 6
+          }
+         ],
+         "long": 48,
+         "note": "Up and down forces balance; not drawn."
+        }
+       ]
+      },
+      {
+       "text": "<p>Now in symbols. Put the first line into the second.</p>",
+       "eq": "<i>F</i><sub>c</sub> = <i>m</i><sub>2</sub><i>F</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)"
+      },
+      {
+       "text": "<p>Check <b>block 1</b>. Block 2 pushes it back with 6 N.</p>",
+       "eq": "10 N − 6 N = 4 N = (2 kg)(2 m/s<sup>2</sup>)",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "box",
+         "name": "1",
+         "w": 44,
+         "h": 32,
+         "alt": "Horizontal forces on block 1, to the same scale: the hand pushes right with 10 N, block 2 pushes back left with 6 N. The acceleration is to the right.",
+         "caption": "Block 1, same scale: 4 N is left over to speed it up.",
+         "accel": {
+          "dir": 0
+         },
+         "forces": [
+          {
+           "label": "<i>F</i><sub>hand on 1</sub> = 10 N",
+           "dir": 0,
+           "size": 10
+          },
+          {
+           "label": "<i>F</i><sub>2 on 1</sub> = 6 N",
+           "dir": 180,
+           "size": 6
+          }
+         ],
+         "long": 80,
+         "note": "Up and down forces balance; not drawn."
+        }
+       ]
+      }
+     ],
+     "result": "<i>F</i><sub>c</sub> = <i>m</i><sub>2</sub><i>F</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>c</sub>",
+       "means": "push between the blocks",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>F</i>",
+       "means": "your push on block 1",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>m</i><sub>1</sub>",
+       "means": "mass of the block you push",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>m</i><sub>2</sub>",
+       "means": "mass in front of it",
+       "unit": "kg"
+      }
+     ],
+     "when": "<p>A smooth, level floor. If there is friction, count it in steps 1 and 2.</p>",
+     "sense": "<p>It is less than <i>F</i>, because block 1 needs some of the push to speed up.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Other touching objects",
+     "intro": "<p>If they speed up, find <i>a</i> first. Then take the object with the fewest forces.</p>",
+     "items": [
+      {
+       "title": "Push from the other side",
+       "situation": "<p>Your 10 N now pushes the 3 kg block toward the 2 kg block.</p>",
+       "setup": [
+        "<i>a</i> = 10 N/(5 kg) = 2 m/s<sup>2</sup>",
+        "<i>F</i><sub>c</sub> = (2 kg)(2 m/s<sup>2</sup>) = 4 N"
+       ],
+       "note": "<p>Less mass in front now, so less gets through.</p>"
+      },
+      {
+       "title": "A stack of books",
+       "situation": "<p>How hard does the bottom book push up on the top one? And the table on the bottom one?</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "A 1 kg book rests on a 2 kg book, which rests on a table.",
+         "caption": "Two books at rest on a table. Use <i>g</i> = 10 N/kg.",
+         "items": [
+          {
+           "k": "ground",
+           "x1": 0,
+           "x2": 260,
+           "y": 160
+          },
+          {
+           "k": "table",
+           "x": 40,
+           "y": 100,
+           "w": 180,
+           "h": 60
+          },
+          {
+           "k": "text",
+           "x": 130,
+           "y": 134,
+           "text": "table",
+           "size": 12,
+           "anchor": "middle",
+           "muted": true
+          },
+          {
+           "k": "block",
+           "x": 130,
+           "ground": 100,
+           "w": 112,
+           "h": 24,
+           "label": "bottom: 2 kg"
+          },
+          {
+           "k": "block",
+           "x": 130,
+           "ground": 76,
+           "w": 98,
+           "h": 22,
+           "label": "top: 1 kg"
+          }
+         ],
+         "legend": false
+        }
+       ],
+       "setup": [
+        "on the top book: (1 kg)(10 N/kg) = 10 N, up",
+        "third law: it pushes the bottom book down with 10 N",
+        "table: 10 N + (2 kg)(10 N/kg) = 30 N, up"
+       ],
+       "note": "<p>At rest, each one holds up everything above it.</p>"
+      },
+      {
+       "title": "In symbols",
+       "situation": "<p>Box A (mass <i>m</i>) pushes box B (mass 3<i>m</i>) on a smooth floor. Your push on A is <i>F</i>. How hard does B push <em>back on A</em>?</p>",
+       "setup": [
+        "<i>a</i> = <i>F</i>/(4<i>m</i>)",
+        "A on B: (3<i>m</i>)<i>a</i> = 3<i>F</i>/4",
+        "B on A: 3<i>F</i>/4, by the third law"
+       ],
+       "note": "<p>Not a full <i>F</i>: then A couldn’t speed up.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "demo",
+     "title": "How much of the push gets through?",
+     "intro": "<p>A 20 N push acts on block 1, which pushes block 2. The floor is smooth.</p>",
+     "params": [
+      {
+       "id": "m2",
+       "label": "Block 2 (in front)",
+       "sym": "<i>m</i><sub>2</sub>",
+       "min": 1,
+       "max": 8,
+       "step": 1,
+       "value": 2,
+       "unit": "kg"
+      },
+      {
+       "id": "m1",
+       "label": "Block 1 (behind)",
+       "sym": "<i>m</i><sub>1</sub>",
+       "min": 1,
+       "max": 8,
+       "step": 1,
+       "value": 2,
+       "unit": "kg"
+      }
+     ],
+     "values": [
+      {
+       "id": "a",
+       "label": "Acceleration of both",
+       "sym": "<i>F</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)",
+       "expr": "20/(m1 + m2)",
+       "unit": "m/s²",
+       "digits": 2
+      },
+      {
+       "id": "C",
+       "label": "Push between the blocks",
+       "sym": "<i>F</i><sub>c</sub> = <i>m</i><sub>2</sub><i>a</i>",
+       "expr": "m2*a",
+       "unit": "N",
+       "digits": 1
+      },
+      {
+       "id": "n1",
+       "label": "Net force on block 1",
+       "sym": "<i>F</i> − <i>F</i><sub>c</sub>",
+       "expr": "20 - C",
+       "unit": "N",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Push between the blocks against the mass of the front block, for a rear block of {m1|0} kg: a curve that rises and bends toward the dashed line at 20 N without reaching it. Now: {m2|0} kg, {C|1} N.",
+       "xLabel": "Mass of the front block, <i>m</i><sub>2</sub> (kg)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": 0,
+        "max": 8
+       },
+       "y": {
+        "min": 0,
+        "max": 25
+       },
+       "curves": [
+        {
+         "name": "push between the blocks",
+         "y": "20*x/(m1 + x)"
+        },
+        {
+         "name": "your push",
+         "y": "20",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "m2",
+         "y": "C",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "m2",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>At the start the masses are equal, so exactly half gets through: 10 N.</p>",
+      "<p>Press Play. The heavier the front block, the more gets through. It never reaches 20 N, because block 1 always needs some.</p>"
+     ],
+     "more": true
+    },
+    {
+     "kind": "setups",
+     "title": "More contact forces: friction, three blocks, an elevator",
+     "items": [
+      {
+       "title": "A rough floor",
+       "situation": "<p>You push a 4 kg block with 30 N, and it pushes a 2 kg block. Friction is 8 N on the first and 10 N on the second.</p>",
+       "setup": [
+        "both: 30 N − 18 N = (6 kg)<i>a</i>, so <i>a</i> = 2 m/s<sup>2</sup>",
+        "front block: <i>F</i><sub>c</sub> − 10 N = (2 kg)(2 m/s<sup>2</sup>)",
+        "<i>F</i><sub>c</sub> = 14 N"
+       ],
+       "note": "<p>The short formula would say 10 N. It has no friction in it.</p>"
+      },
+      {
+       "title": "Three blocks in a row",
+       "situation": "<p>Blocks of 1.0, 2.0 and 3.0 kg stand in a row on a smooth floor. An 18 N push acts on the 1.0 kg block. Find the push at each contact.</p>",
+       "setup": [
+        "<i>a</i> = 18 N/(6.0 kg) = 3.0 m/s<sup>2</sup>",
+        "first contact: (2.0 kg + 3.0 kg)(3.0 m/s<sup>2</sup>) = 15 N",
+        "second contact: (3.0 kg)(3.0 m/s<sup>2</sup>) = 9.0 N"
+       ],
+       "note": "<p>Use all the mass in front of the contact you want.</p>"
+      },
+      {
+       "title": "A stack in an elevator",
+       "situation": "<p>A 10 kg box lies on a 20 kg box in an elevator that accelerates <b>up</b> at 2.0 m/s<sup>2</sup>. Find the push between the boxes and the push on the floor.</p>",
+       "setup": [
+        "top box: <i>F</i><sub>N</sub> − (10 kg)(10 N/kg) = (10 kg)(2.0 m/s<sup>2</sup>)",
+        "<i>F</i><sub>N</sub> = 100 N + 20 N = 120 N between the boxes",
+        "both boxes: floor’s push = 300 N + (30 kg)(2.0 m/s<sup>2</sup>) = 360 N"
+       ],
+       "note": "<p>The floor pushes the stack up with 360 N, so the stack pushes the floor down with 360 N.</p>"
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: three stacked books",
+     "q": "<p>Three identical books, each of weight <i>W</i>, are stacked on a table. How hard does the <em>bottom</em> book push on the <em>middle</em> book?</p>",
+     "choices": [
+      "<i>W</i>",
+      "2<i>W</i>",
+      "3<i>W</i>",
+      "0"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Two books rest on that contact, so the push is 2<i>W</i>, up.</b></p><ul><li><i>W</i> is the push between the top two books.</li><li>3<i>W</i> is the push between the table and the bottom book.</li><li>0 breaks the third law: the middle book pushes down, so the bottom one pushes back.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "Free response: the same push from two sides",
+     "problem": "<p>Box X (mass <i>M</i>) touches box Y (mass <i>m</i>) on a smooth, level floor, and <i>M</i> &gt; <i>m</i>. In trial 1 a force <i>F</i> pushes X toward Y. In trial 2 the same force pushes Y toward X.</p><ul><li>(a) Derive the size of the push between the boxes in trial 1.</li><li>(b) Is it greater, less or the same in trial 2? Justify.</li><li>(c) A classmate says, “In trial 1, X must push harder on Y than Y pushes on X, or Y would not speed up.” Is that right?</li></ul>",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "Two drawings of box X, mass M, on the left touching box Y, mass m, on the right, on a smooth, level floor. In trial 1 a force F pushes X to the right. In trial 2 a force F pushes Y to the left.",
+       "caption": "The same two boxes, pushed from opposite sides with the same force.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 30,
+         "x2": 290,
+         "y": 80
+        },
+        {
+         "k": "text",
+         "x": 30,
+         "y": 18,
+         "text": "Trial 1",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "block",
+         "id": "XTrial 1",
+         "x": 132,
+         "ground": 80,
+         "w": 64,
+         "h": 44,
+         "label": "X: <i>M</i>"
+        },
+        {
+         "k": "block",
+         "id": "YTrial 1",
+         "x": 184,
+         "ground": 80,
+         "w": 40,
+         "h": 30,
+         "label": "Y: <i>m</i>"
+        },
+        {
+         "k": "forces",
+         "on": "XTrial 1",
+         "accel": "skip",
+         "long": 44,
+         "list": [
+          {
+           "label": "<i>F</i>",
+           "dir": 0,
+           "size": 1,
+           "push": true
+          }
+         ]
+        },
+        {
+         "k": "ground",
+         "x1": 30,
+         "x2": 290,
+         "y": 178
+        },
+        {
+         "k": "text",
+         "x": 30,
+         "y": 116,
+         "text": "Trial 2",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "block",
+         "id": "XTrial 2",
+         "x": 132,
+         "ground": 178,
+         "w": 64,
+         "h": 44,
+         "label": "X: <i>M</i>"
+        },
+        {
+         "k": "block",
+         "id": "YTrial 2",
+         "x": 184,
+         "ground": 178,
+         "w": 40,
+         "h": 30,
+         "label": "Y: <i>m</i>"
+        },
+        {
+         "k": "forces",
+         "on": "YTrial 2",
+         "accel": "skip",
+         "long": 44,
+         "list": [
+          {
+           "label": "<i>F</i>",
+           "dir": 180,
+           "size": 1,
+           "push": true
+          }
+         ]
+        }
+       ],
+       "legend": false
+      }
+     ],
+     "steps": [
+      "<p>(a) Both boxes: <i>a</i> = Σ<i>F</i>/<i>m</i><sub>sys</sub> = <i>F</i>/(<i>M</i> + <i>m</i>). Y alone: <i>F</i><sub>X on Y</sub> = <i>ma</i> = <i>mF</i>/(<i>M</i> + <i>m</i>).</p>",
+      "<p>(b) Greater. The same force moves the same total mass, so <i>a</i> has the same size. But now the push between the boxes has to speed up X, which has more mass. It is <i>MF</i>/(<i>M</i> + <i>m</i>).</p>",
+      "<p>(c) No. X on Y and Y on X are a third-law pair, so they are always equal. Y speeds up because X’s push is the only horizontal force <em>on Y</em>. The partner acts on X.</p>"
+     ],
+     "answer": "<p>(a) <i>mF</i>/(<i>M</i> + <i>m</i>). (b) Greater. (c) No: the forces are equal, but they act on different boxes.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Ropes pull at both ends",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A rope is tied to a wall on the left; a student on the right pulls it with 50 N. The rope is at rest.",
+       "caption": "She pulls the rope with 50 N. The rope pulls her back with 50 N, and pulls the wall with 50 N too.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 50,
+         "y2": 140,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 300,
+         "y": 140
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           20,
+           96.5
+          ],
+          [
+           216,
+           96.5
+          ]
+         ]
+        },
+        {
+         "k": "person",
+         "x": 250,
+         "ground": 140,
+         "h": 64,
+         "arms": "left",
+         "reach": 34
+        },
+        {
+         "k": "text",
+         "x": 118,
+         "y": 86,
+         "text": "light rope",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        }
+       ],
+       "legend": false
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A close-up of one spot in the rope, drawn as two pieces with a gap between them. A force arrow on the left piece points right, toward the right piece. An equally long force arrow on the right piece points left, toward the left piece. Each arrow is labeled T.",
+       "caption": "Zoom in on one spot. Each piece pulls the other toward itself, equally hard.",
+       "items": [
+        {
+         "k": "rect",
+         "x": 10,
+         "y": 60,
+         "w": 84,
+         "h": 22
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 71,
+         "text": "left piece",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "rect",
+         "x": 196,
+         "y": 60,
+         "w": 84,
+         "h": 22
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 71,
+         "text": "right piece",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          94,
+          71
+         ],
+         "dir": 0,
+         "len": 42,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 112,
+         "y": 61,
+         "text": "<i>T</i>",
+         "size": 13,
+         "anchor": "middle"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          196,
+          71
+         ],
+         "dir": 180,
+         "len": 42,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 178,
+         "y": 61,
+         "text": "<i>T</i>",
+         "size": 13,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A rope is a line of tiny pieces, each pulling on the next. At any spot, the two pulls are a third-law pair. Their size is the <b>tension</b>, <i>T</i>. Piece by piece, her pull reaches the wall.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A rope runs from a box up over a pulley fixed to the ceiling and down to its free end. You pull that end down with 50 N, and the rope pulls the box up with 50 N. The box hangs at rest.",
+       "caption": "An <b>ideal pulley</b> turns the rope around. It doesn’t change the tension.",
+       "legend": false,
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 50,
+         "x2": 190,
+         "y": 16
+        },
+        {
+         "k": "pulley",
+         "id": "p",
+         "x": 120,
+         "y": 48,
+         "r": 20,
+         "hang": 16
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           100,
+           48
+          ],
+          [
+           100,
+           140
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 100,
+         "y": 156,
+         "w": 46,
+         "h": 32,
+         "label": "box"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           140,
+           48
+          ],
+          [
+           140,
+           96
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          100,
+          140
+         ],
+         "dir": 90,
+         "len": 46,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 90,
+         "y": 112,
+         "text": "50 N",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          140,
+          96
+         ],
+         "dir": 270,
+         "len": 46,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 126,
+         "text": "you pull: 50 N",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "alt": "A heavy chain hangs from a ceiling. At the top, the tension is largest: it holds up the whole chain. In the middle it holds up half. At the bottom end there is nothing left to hold.",
+       "caption": "A <b>heavy chain</b> hanging at rest. Each link holds up all the links below it. The exam asks about this in words only.",
+       "legend": false,
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 20,
+         "x2": 120,
+         "y": 20
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 28,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 40,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 52,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 64,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 76,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 88,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 100,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 112,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 124,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 136,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 148,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 160,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 172,
+         "r": 6.5,
+         "dash": false,
+         "muted": false,
+         "center": false
+        },
+        {
+         "k": "text",
+         "x": 92,
+         "y": 34,
+         "text": "largest tension: holds the whole chain",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 92,
+         "y": 104,
+         "text": "less: holds only the lower half",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 92,
+         "y": 176,
+         "text": "smallest: almost nothing below",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "What “ideal” means",
+     "html": "<ul><li><b>Ideal string:</b> it doesn’t stretch and has almost no mass. So it needs almost no net force, even to speed up: the pulls on its two ends match. Its tension is <b>the same everywhere</b>.</li><li><b>Ideal pulley:</b> it has almost no mass, and it spins about its center with almost no friction.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A second student takes the wall’s place. Now each one pulls the light rope with 50 N. What is the tension?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "The same rope, now held by two students who pull in opposite directions, each with 50 N. The rope is at rest.",
+       "caption": "Both pull with 50 N, and nothing moves.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 300,
+         "y": 140
+        },
+        {
+         "k": "person",
+         "x": 50,
+         "ground": 140,
+         "h": 64,
+         "arms": "right",
+         "reach": 34
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           84,
+           96.5
+          ],
+          [
+           216,
+           96.5
+          ]
+         ]
+        },
+        {
+         "k": "person",
+         "x": 250,
+         "ground": 140,
+         "h": 64,
+         "arms": "left",
+         "reach": 34
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 86,
+         "text": "light rope",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        }
+       ],
+       "legend": false
+      }
+     ],
+     "choices": [
+      "0, because the pulls cancel",
+      "50 N",
+      "100 N, because the pulls add",
+      "25 N, because they share it"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The wall was pulling back with 50 N too, so nothing changes for the rope.</b></p><ul><li>The pulls balance, but the rope is still tight.</li><li>Tension is the pull at one spot, so don’t add the ends or share it out.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "One block hanging below another",
+     "problem": "<p>Draw the forces on each block. Find the tension in each string.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A 2.0 kg block hangs from a ceiling by string 1. A 3.0 kg block hangs from the bottom of the 2.0 kg block by string 2. Both are at rest.",
+       "caption": "Both blocks hang at rest from light strings. Use <i>g</i> = 10 N/kg.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 70,
+         "x2": 230,
+         "y": 20
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           150,
+           20
+          ],
+          [
+           150,
+           68
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 150,
+         "y": 84,
+         "w": 62,
+         "h": 32,
+         "label": "2.0 kg"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           150,
+           100
+          ],
+          [
+           150,
+           140
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 150,
+         "y": 160,
+         "w": 68,
+         "h": 40,
+         "label": "3.0 kg"
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": 48,
+         "text": "string 1",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": 124,
+         "text": "string 2",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        }
+       ],
+       "legend": false
+      }
+     ],
+     "steps": [
+      "<p><b>Lower block.</b> At rest, string 2 balances its weight: <i>T</i><sub>2</sub> = (3.0 kg)(10 N/kg) = 30 N.</p>",
+      "<p><b>String 2</b> is light, so it pulls the upper block <em>down</em> with 30 N too.</p>",
+      "<p><b>Upper block.</b> String 1 holds up its weight, (2.0 kg)(10 N/kg) = 20 N, plus string 2’s pull.</p><p><i>T</i><sub>1</sub> = 20 N + 30 N = 50 N.</p>"
+     ],
+     "answer": "<p><i>T</i><sub>1</sub> = 50 N and <i>T</i><sub>2</sub> = 30 N. A string carries everything below it.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the upper block: string 1 pulls up with 50 N, string 2 pulls down with 30 N, Earth pulls down with 20 N. At rest.",
+       "caption": "Upper block.",
+       "accel": 0,
+       "forces": [
+        {
+         "label": "<i>T</i><sub>1</sub> = 50 N",
+         "dir": 90,
+         "size": 50
+        },
+        {
+         "label": "<i>T</i><sub>2</sub> = 30 N",
+         "dir": 270,
+         "size": 30
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 20 N",
+         "dir": 270,
+         "size": 20
+        }
+       ],
+       "long": 75
+      },
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the lower block, to the same scale: string 2 pulls up with 30 N, Earth pulls down with 30 N. At rest.",
+       "caption": "Lower block, same scale.",
+       "accel": 0,
+       "forces": [
+        {
+         "label": "<i>T</i><sub>2</sub> = 30 N",
+         "dir": 90,
+         "size": 30
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 30 N",
+         "dir": 270,
+         "size": 30
+        }
+       ],
+       "long": 45
+      }
+     ]
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Compare the forces”:</b> a pair is always equal. The accelerations may differ.</li><li><b>“Name the partner”:</b> never pair weight with the normal force.</li><li><b>Two diagrams:</b> put one arrow of the pair on each, equally long, labeled <i>F</i><sub>1 on 2</sub> and <i>F</i><sub>2 on 1</sub>.</li><li><b>“Justify”:</b> name both objects. “Car on truck and truck on car are a third-law pair, so they are equal.”</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "Why a light rope pulls equally hard at both ends",
+     "start": "<p>You drag a box with a rope, speeding up. Look at the <b>rope itself</b>. You pull its front end forward. The box pulls its back end backward.</p>",
+     "steps": [
+      {
+       "text": "<p>For the rope, net force = mass × acceleration.</p>",
+       "eq": "<i>T</i><sub>front</sub> − <i>T</i><sub>back</sub> = <i>m</i><sub>rope</sub><i>a</i>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "box",
+         "alt": "A rope drawn as a long box, with a pull T back to the left at its back end and a longer pull T front to the right at its front end. The acceleration is to the right.",
+         "caption": "The horizontal forces on a <b>heavy</b> rope that drags a box behind it and speeds up.",
+         "accel": {
+          "dir": 0
+         },
+         "forces": [
+          {
+           "label": "<i>T</i><sub>back</sub>",
+           "dir": 180,
+           "size": 0.7
+          },
+          {
+           "label": "<i>T</i><sub>front</sub>",
+           "dir": 0,
+           "size": 1.0
+          }
+         ],
+         "name": "rope",
+         "w": 96,
+         "h": 18,
+         "long": 60
+        }
+       ]
+      },
+      {
+       "text": "<p>An <b>ideal</b> rope has almost no mass. So the right side is 0, even while it speeds up.</p>",
+       "eq": "<i>T</i><sub>front</sub> − <i>T</i><sub>back</sub> = 0"
+      },
+      {
+       "text": "<p>So the two ends pull equally hard.</p>",
+       "eq": "<i>T</i><sub>front</sub> = <i>T</i><sub>back</sub> = <i>T</i>"
+      }
+     ],
+     "result": "ideal rope: the same <i>T</i> everywhere",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>T</i>",
+       "means": "tension",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>m</i><sub>rope</sub>",
+       "means": "mass of the rope",
+       "unit": "kg"
+      }
+     ],
+     "when": "<p>The problem says ideal, light or massless.</p>",
+     "sense": "<p>With a heavy rope, the front pulls harder. It has to drag the rope’s own mass too.</p>",
+     "more": true
+    },
+    {
+     "kind": "derive",
+     "title": "Beyond the exam: tension at the top of a heavy rope",
+     "start": "<p>The exam asks for this in words only, but the math is short. A 60 kg climber hangs at rest from a 2.0 kg rope.</p>",
+     "steps": [
+      {
+       "text": "<p>At the bottom end, the rope holds up the climber.</p>",
+       "eq": "<i>T</i><sub>bottom</sub> = (60 kg)(10 N/kg) = 600 N"
+      },
+      {
+       "text": "<p>Now draw the rope itself. It is at rest, so up balances down.</p>",
+       "eq": "<i>T</i><sub>top</sub> = <i>T</i><sub>bottom</sub> + <i>m</i><sub>rope</sub><i>g</i>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "box",
+         "alt": "A hanging rope drawn as a box: the beam pulls its top end up with T top, Earth pulls it down with its weight, and the climber pulls its bottom end down with T bottom. At rest.",
+         "caption": "The top end carries the climber and the rope’s own weight. (Not to scale.)",
+         "accel": 0,
+         "forces": [
+          {
+           "label": "<i>T</i><sub>top</sub>",
+           "dir": 90,
+           "size": 1.0
+          },
+          {
+           "label": "<i>T</i><sub>bottom</sub>",
+           "dir": 270,
+           "size": 0.6
+          },
+          {
+           "label": "<i>m</i><sub>rope</sub><i>g</i>",
+           "dir": 270,
+           "size": 0.4
+          }
+         ],
+         "name": "rope",
+         "w": 44,
+         "h": 46,
+         "long": 84
+        }
+       ]
+      },
+      {
+       "text": "<p>Put in the numbers.</p>",
+       "eq": "<i>T</i><sub>top</sub> = 600 N + (2.0 kg)(10 N/kg) = 620 N"
+      }
+     ],
+     "result": "<i>T</i><sub>top</sub> = <i>T</i><sub>bottom</sub> + <i>m</i><sub>rope</sub><i>g</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>T</i><sub>top</sub>",
+       "means": "tension at the top end",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>T</i><sub>bottom</sub>",
+       "means": "tension at the bottom end",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>m</i><sub>rope</sub><i>g</i>",
+       "means": "weight of the rope",
+       "unit": "N"
+      }
+     ],
+     "when": "<p>A rope with mass, hanging at rest.</p>",
+     "sense": "<p>If the rope’s mass shrinks to zero, the two ends match, just like an ideal rope.</p>",
+     "more": true
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: who wins a tug-of-war?",
+     "q": "<p>Team Red is winning a tug-of-war on level ground. Both teams and the light rope speed up toward Red’s side. Which is true?</p>",
+     "choices": [
+      "Red pulls the rope harder than Blue does",
+      "The rope pulls Blue harder than it pulls Red",
+      "The rope pulls both equally, and the ground pushes Red harder than Blue",
+      "All the horizontal forces are equal"
+     ],
+     "answer": 2,
+     "explain": "<p><b>A light rope pulls equally hard at both ends. Everyone speeds up toward Red, so the ground must push Red harder.</b></p><ul><li>The first two break the light-rope rule. It holds even while speeding up.</li><li>If all the forces were equal, nobody would speed up.</li></ul><p>You win a tug-of-war with your feet.</p>",
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<b>Newton’s third law:</b> <i>F</i><sub>A on B</sub> = −<i>F</i><sub>B on A</sub>. Always equal, opposite, the same type, and on two different objects.",
+  "<b>To find a partner,</b> swap the objects and flip the direction. Keep the type.",
+  "Weight and normal force are <b>not</b> a pair. Both act on one object.",
+  "A pair doesn’t cancel, because each force is on a different object. Count only the forces <b>on</b> yours.",
+  "Inside one system, a pair is internal and cancels. It can’t change how the center of mass moves.",
+  "Same force, less mass, more acceleration.",
+  "<b>Touching objects:</b> find <i>a</i> from the whole system, then take one object alone.",
+  "<b>Ideal string:</b> the same tension everywhere, even around an ideal pulley. <b>Heavy hanging chain:</b> most at the top."
+ ],
+ "vocab": [
+  {
+   "term": "third-law pair",
+   "def": "The two forces of one interaction: A on B, and B on A."
+  },
+  {
+   "term": "balanced forces",
+   "def": "Forces on <i>one</i> object that add to zero."
+  },
+  {
+   "term": "internal force",
+   "def": "A force between two parts of the same system."
+  },
+  {
+   "term": "tension, <i>T</i>",
+   "def": "How hard a rope pulls, at its ends and between its pieces."
+  },
+  {
+   "term": "ideal string, ideal pulley",
+   "def": "Almost no mass. The string doesn’t stretch. The pulley has almost no friction."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What does Newton’s third law say?</p>",
+   "a": "<p>If A pushes B, then B pushes A: equal in size, opposite in direction, the same type, on different objects. Always.</p>"
+  },
+  {
+   "q": "<p>Earth pulls a ball down. What is the third-law partner of that force?</p>",
+   "a": "<p>Swap the objects and flip the direction: the ball pulls Earth up, just as hard. It is gravity both ways.</p>"
+  },
+  {
+   "q": "<p>A book rests on a table. Are its weight and the table’s push a third-law pair?</p>",
+   "a": "<p>No. Both act on the book, and they are different types. Press on the book and they stop matching.</p>"
+  },
+  {
+   "q": "<p>You pull a sled, and it pulls you back just as hard. Why does it still speed up?</p>",
+   "a": "<p>The pulls act on different objects, so they can’t cancel. On the sled, your pull beats friction.</p>"
+  },
+  {
+   "q": "<p>Why can’t you move a car by pushing on the dashboard from inside?</p>",
+   "a": "<p>The push is internal, so its partner cancels it. Only an outside force can change how a system’s center of mass moves.</p>"
+  },
+  {
+   "q": "<p>Two skaters push off each other on smooth ice. How do their accelerations compare, and why?</p>",
+   "a": "<p>The forces are equal, so the lighter one accelerates more. Half the mass, twice the acceleration.</p>"
+  },
+  {
+   "q": "<p>You push two touching blocks along a smooth floor. How do you find the push between them?</p>",
+   "a": "<p>Find <i>a</i> from both together. The push is then the front block’s mass times <i>a</i>.</p>"
+  },
+  {
+   "q": "<p>Two people pull the ends of a light rope with 50 N each. What is its tension?</p>",
+   "a": "<p>50 N, the same everywhere in the rope. If a wall held one end, it would pull with 50 N too.</p>"
+  },
+  {
+   "q": "<p>Where is the tension largest in a heavy hanging chain? Why?</p>",
+   "a": "<p>At the top, where one link holds up all the rest.</p>"
+  }
+ ]
+}
