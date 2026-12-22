@@ -1,0 +1,2266 @@
+{
+ "topic": "7.2",
+ "unit": 7,
+ "title": "Frequency and Period of SHM",
+ "v": 3,
+ "minutes": 17,
+ "intro": "<p>A small kid and a big adult sit on matching swings. Each trip there and back takes them about the same time.</p><p>Now they bounce on matching springs, and the adult is much slower. Why does mass matter on a spring, but not on a swing?</p>",
+ "goals": [
+  "Switch between period and frequency.",
+  "Find the period of a block on a spring, and of a pendulum.",
+  "Say what changes a period, and by how much.",
+  "Explain why mass matters on a spring but not on a pendulum."
+ ],
+ "before": [
+  "2.2",
+  "2.5",
+  "2.8",
+  "2.9",
+  "7.1"
+ ],
+ "sections": [
+  {
+   "title": "One full cycle: period and frequency",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A block on a spring at five moments of one cycle, one row for each. Start: at rest at the right end. A quarter cycle later it passes the middle, moving left. At half a cycle it is at rest at the left end. At three quarters it passes the middle, moving right. At one full cycle it is back at rest at the right end.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           140,
+           2
+          ],
+          [
+           140,
+           272
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 16,
+         "y1": 8,
+         "y2": 40,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 16,
+         "x2": 226,
+         "y": 40
+        },
+        {
+         "k": "spring",
+         "from": [
+          16,
+          25
+         ],
+         "to": [
+          172,
+          25
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 190,
+         "ground": 40,
+         "w": 36,
+         "h": 30
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 26,
+         "text": "start",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "wall",
+         "x": 16,
+         "y1": 64,
+         "y2": 96,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 16,
+         "x2": 226,
+         "y": 96
+        },
+        {
+         "k": "spring",
+         "from": [
+          16,
+          81
+         ],
+         "to": [
+          122,
+          81
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 140,
+         "ground": 96,
+         "w": 36,
+         "h": 30
+        },
+        {
+         "k": "arrow",
+         "from": [
+          140,
+          58
+         ],
+         "to": [
+          96,
+          58
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 82,
+         "text": "¼ cycle",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "wall",
+         "x": 16,
+         "y1": 120,
+         "y2": 152,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 16,
+         "x2": 226,
+         "y": 152
+        },
+        {
+         "k": "spring",
+         "from": [
+          16,
+          137
+         ],
+         "to": [
+          72,
+          137
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 90,
+         "ground": 152,
+         "w": 36,
+         "h": 30
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 138,
+         "text": "½ cycle",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "wall",
+         "x": 16,
+         "y1": 176,
+         "y2": 208,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 16,
+         "x2": 226,
+         "y": 208
+        },
+        {
+         "k": "spring",
+         "from": [
+          16,
+          193
+         ],
+         "to": [
+          122,
+          193
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 140,
+         "ground": 208,
+         "w": 36,
+         "h": 30
+        },
+        {
+         "k": "arrow",
+         "from": [
+          140,
+          170
+         ],
+         "to": [
+          184,
+          170
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 194,
+         "text": "¾ cycle",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "wall",
+         "x": 16,
+         "y1": 232,
+         "y2": 264,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 16,
+         "x2": 226,
+         "y": 264
+        },
+        {
+         "k": "spring",
+         "from": [
+          16,
+          249
+         ],
+         "to": [
+          172,
+          249
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 190,
+         "ground": 264,
+         "w": 36,
+         "h": 30
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 250,
+         "text": "1 full cycle",
+         "size": 12,
+         "anchor": "start"
+        }
+       ],
+       "caption": "A 0.50 kg block on a spring with <i>k</i> = 50 N/m, let go at the right end. The dashed line is its equilibrium position. Green: velocity."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>This is simple harmonic motion, or SHM (topic 7.1). One <b>cycle</b> is there <em>and</em> back. Two words from topic 2.9 work here too:</p><ul><li><b>Period</b>, <i>T</i>: the time for one cycle, in seconds.</li><li><b>Frequency</b>, <i>f</i>: the number of cycles each second, in <b>hertz</b> (Hz).</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>T</i> = 1/<i>f</i> comes from",
+     "start": "<p>Time the block with a stopwatch. 10 full cycles take 6.3 s.</p>",
+     "steps": [
+      {
+       "text": "<p>Find the seconds for each cycle.</p>",
+       "eq": "<i>T</i> = (6.3 s)/(10 cycles) = 0.63 s"
+      },
+      {
+       "text": "<p>Find the cycles in each second. Divide the other way.</p>",
+       "eq": "<i>f</i> = (10 cycles)/(6.3 s) = 1.6 Hz"
+      },
+      {
+       "text": "<p>It’s the same fraction, upside down. So each one is 1 over the other.</p>",
+       "eq": "<i>T</i> = 1/<i>f</i>  and  <i>f</i> = 1/<i>T</i>"
+      }
+     ],
+     "result": "<i>T</i> = 1/<i>f</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>T</i>",
+       "means": "period: time for one cycle",
+       "unit": "s"
+      },
+      {
+       "sym": "<i>f</i>",
+       "means": "frequency: cycles each second",
+       "unit": "Hz"
+      }
+     ],
+     "when": "<p>Any motion that repeats in equal times.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A small swing takes 1.0 s to go from its front end to its back end. Find its period and frequency.</p>",
+     "choices": [
+      "<i>T</i> = 1.0 s, <i>f</i> = 1.0 Hz",
+      "<i>T</i> = 2.0 s, <i>f</i> = 2.0 Hz",
+      "<i>T</i> = 2.0 s, <i>f</i> = 0.50 Hz",
+      "<i>T</i> = 0.50 s, <i>f</i> = 2.0 Hz"
+     ],
+     "answer": 2,
+     "explain": "<p><b>There and back takes 2.0 s, and <i>f</i> = 1/(2.0 s) = 0.50 Hz.</b></p><ul><li>1.0 s is only half a cycle.</li><li>2.0 Hz with 2.0 s forgets to flip.</li><li>0.50 s halves the time instead of doubling it.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "A block on a spring",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two blocks on identical springs, both pulled the same distance to the right of a dashed line. Each spring pulls left with 5 newtons. The 0.50 kg block has an acceleration of 10 meters per second squared to the left. The 2.0 kg block has 2.5 meters per second squared to the left.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           120,
+           2
+          ],
+          [
+           120,
+           152
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 16,
+         "y1": 14,
+         "y2": 62,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 16,
+         "x2": 290,
+         "y": 62
+        },
+        {
+         "k": "spring",
+         "from": [
+          16,
+          50
+         ],
+         "to": [
+          165,
+          50
+         ],
+         "coils": 9,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 194.0,
+         "ground": 62,
+         "w": 58,
+         "h": 38,
+         "label": "0.50 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          165,
+          33
+         ],
+         "to": [
+          115,
+          33
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          295,
+          42
+         ],
+         "to": [
+          235,
+          42
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 301,
+         "y": 43,
+         "text": "10 m/s<sup>2</sup>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "wall",
+         "x": 16,
+         "y1": 92,
+         "y2": 140,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 16,
+         "x2": 290,
+         "y": 140
+        },
+        {
+         "k": "spring",
+         "from": [
+          16,
+          128
+         ],
+         "to": [
+          165,
+          128
+         ],
+         "coils": 9,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 201.0,
+         "ground": 140,
+         "w": 72,
+         "h": 54,
+         "label": "2.0 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          165,
+          111
+         ],
+         "to": [
+          115,
+          111
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          264,
+          120
+         ],
+         "to": [
+          249,
+          120
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 270,
+         "y": 121,
+         "text": "2.5 m/s<sup>2</sup>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 143,
+         "y": 100,
+         "text": "5 N",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 143,
+         "y": 22,
+         "text": "5 N",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ],
+       "caption": "Identical springs, the same 10 cm stretch from the dashed line, where a relaxed spring ends. Blue: the spring’s pull. Orange: acceleration."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Same stretch, same pull (topic 2.8). But the heavier block is harder to speed up (topic 2.5), so its cycle takes longer.</p><p>A stiffer spring pulls harder, so a cycle takes less time. How much less? We need an equation.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>T</i><sub>s</sub> = 2π√(<i>m</i>/<i>k</i>) comes from",
+     "start": "<p>Picture a turntable: a disk spinning at a steady speed, with a peg on its rim. Shine a light across it. The peg goes in a circle, but its <b>shadow</b> slides back and forth, like our block. And we know circles (topic 2.9).</p>",
+     "steps": [
+      {
+       "text": "<p>The peg’s acceleration, <i>a</i><sub>c</sub>, points at the center. The shadow gets only the left–right part. In the picture, that part is the same fraction of <i>a</i><sub>c</sub> as <i>x</i> is of <i>A</i>.</p>",
+       "eq": "shadow’s acceleration = <i>a</i><sub>c</sub> × (<i>x</i>/<i>A</i>)",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A turntable seen from above with a peg on its rim. An orange arrow from the peg points at the center: the acceleration a c. A dashed line drops from the peg to a block on a spring drawn below it, a distance x to the right of the middle. A shorter orange arrow at the block points left: the left–right part of the peg’s acceleration.",
+         "items": [
+          {
+           "k": "circle",
+           "x": 140,
+           "y": 82,
+           "r": 60,
+           "dash": false
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             140,
+             82
+            ],
+            [
+             140,
+             240
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             182.4,
+             39.6
+            ],
+            [
+             182.4,
+             240
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             140,
+             82
+            ],
+            [
+             182.4,
+             39.6
+            ]
+           ],
+           "muted": true
+          },
+          {
+           "k": "dot",
+           "x": 140,
+           "y": 82,
+           "r": 3
+          },
+          {
+           "k": "ball",
+           "x": 182.4,
+           "y": 39.6,
+           "r": 6
+          },
+          {
+           "k": "arrow",
+           "from": [
+            178.2,
+            43.8
+           ],
+           "to": [
+            145.7,
+            76.3
+           ],
+           "kind": "acc"
+          },
+          {
+           "k": "text",
+           "x": 192.4,
+           "y": 33.6,
+           "text": "peg",
+           "size": 12,
+           "anchor": "start"
+          },
+          {
+           "k": "text",
+           "x": 153.6,
+           "y": 50.4,
+           "text": "<i>a</i><sub>c</sub>",
+           "size": 12,
+           "anchor": "end"
+          },
+          {
+           "k": "measure",
+           "from": [
+            80,
+            82
+           ],
+           "to": [
+            140,
+            82
+           ]
+          },
+          {
+           "k": "text",
+           "x": 110.0,
+           "y": 94,
+           "text": "<i>A</i>",
+           "size": 12,
+           "anchor": "middle"
+          },
+          {
+           "k": "wall",
+           "x": 16,
+           "y1": 170,
+           "y2": 214,
+           "side": "left"
+          },
+          {
+           "k": "ground",
+           "x1": 16,
+           "x2": 250,
+           "y": 214
+          },
+          {
+           "k": "spring",
+           "from": [
+            16,
+            199
+           ],
+           "to": [
+            162.4,
+            199
+           ],
+           "coils": 9,
+           "width": 7
+          },
+          {
+           "k": "block",
+           "x": 182.4,
+           "ground": 214,
+           "w": 40,
+           "h": 30
+          },
+          {
+           "k": "arrow",
+           "from": [
+            182.4,
+            174
+           ],
+           "to": [
+            149.9,
+            174
+           ],
+           "kind": "acc"
+          },
+          {
+           "k": "measure",
+           "from": [
+            140,
+            236
+           ],
+           "to": [
+            182.4,
+            236
+           ]
+          },
+          {
+           "k": "text",
+           "x": 190.4,
+           "y": 237,
+           "text": "<i>x</i>",
+           "size": 12,
+           "anchor": "start"
+          },
+          {
+           "k": "text",
+           "x": 212,
+           "y": 116,
+           "text": "turntable,",
+           "size": 12,
+           "anchor": "start",
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 212,
+           "y": 131,
+           "text": "from above",
+           "size": 12,
+           "anchor": "start",
+           "muted": true
+          }
+         ],
+         "caption": "<i>A</i>: the turntable’s radius. <i>x</i>: how far the shadow is from the middle. The block sits where the shadow falls. Its orange arrow is the left–right part of <i>a</i><sub>c</sub>."
+        }
+       ]
+      },
+      {
+       "text": "<p>The block’s acceleration is proportional to <i>x</i> too (topic 7.1). If they match at <i>x</i> = <i>A</i>, they always match. There, the shadow has all of <i>a</i><sub>c</sub>: <i>v</i><sup>2</sup>/<i>A</i>. The block has pull ÷ mass: <i>kA</i>/<i>m</i>.</p>",
+       "eq": "<i>v</i><sup>2</sup>/<i>A</i> = <i>k</i><i>A</i>/<i>m</i>"
+      },
+      {
+       "text": "<p>The peg goes one lap, 2π<i>A</i>, in one period. So <i>v</i> = 2π<i>A</i>/<i>T</i> (topic 2.9). Put that in and square it. One <i>A</i> cancels.</p>",
+       "eq": "(2π<i>A</i>/<i>T</i>)<sup>2</sup>/<i>A</i> = <i>k</i><i>A</i>/<i>m</i>  →  4π<sup>2</sup><i>A</i>/<i>T</i><sup>2</sup> = <i>k</i><i>A</i>/<i>m</i>"
+      },
+      {
+       "text": "<p>Divide both sides by <i>A</i>. It’s gone! Then flip both sides and multiply by 4π<sup>2</sup>.</p>",
+       "eq": "4π<sup>2</sup>/<i>T</i><sup>2</sup> = <i>k</i>/<i>m</i>  →  <i>T</i><sup>2</sup> = 4π<sup>2</sup><i>m</i>/<i>k</i>"
+      },
+      {
+       "text": "<p>Take the square root of both sides. The root of 4π<sup>2</sup> is 2π.</p>",
+       "eq": "<i>T</i> = 2π√(<i>m</i>/<i>k</i>)"
+      }
+     ],
+     "result": "<i>T</i><sub>s</sub> = 2π√(<i>m</i>/<i>k</i>)",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>T</i><sub>s</sub>",
+       "means": "period (the small s is for spring)",
+       "unit": "s"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of the block",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>k</i>",
+       "means": "spring constant",
+       "unit": "N/m"
+      }
+     ],
+     "when": "<p>An ideal spring, no friction. The block can slide or hang: gravity only moves its equilibrium position (topic 7.1).</p>",
+     "sense": "<p><i>A</i> canceled, so how far you pull the block doesn’t matter. (More in topic 7.3.)</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Check it against the stopwatch",
+     "problem": "<p>Our block has <i>m</i> = 0.50 kg and <i>k</i> = 50 N/m.</p><p>(a) Predict its period.<br>(b) Predict it for a 2.0 kg block, without a calculator.</p>",
+     "steps": [
+      "<p>(a) Divide first: (0.50 kg)/(50 N/m) = 0.010 s<sup>2</sup>.</p>",
+      "<p>Then take the root: √(0.010 s<sup>2</sup>) = 0.10 s.</p>",
+      "<p>Then multiply by 2π: <i>T</i> = 2π(0.10 s) = 0.63 s.</p>",
+      "<p>(b) 4 times the mass makes the number under the root 4 times as big. √4 = 2, so the period doubles: 2(0.63 s) = 1.26 s.</p>"
+     ],
+     "answer": "<p>(a) 0.63 s, just what the stopwatch said. (b) 1.3 s</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "One lap of the turntable, one cycle of the block",
+     "intro": "<p>Slow motion. The turntable’s speed is set to match the block.</p>",
+     "params": [
+      {
+       "id": "m",
+       "label": "Mass of the block",
+       "sym": "<i>m</i>",
+       "min": 0.5,
+       "max": 2,
+       "step": 0.5,
+       "value": 0.5,
+       "unit": "kg"
+      },
+      {
+       "id": "k",
+       "label": "Spring constant",
+       "sym": "<i>k</i>",
+       "min": 50,
+       "max": 200,
+       "step": 50,
+       "value": 50,
+       "unit": "N/m"
+      },
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 2,
+       "step": 0.02,
+       "value": 0,
+       "unit": "s"
+      }
+     ],
+     "values": [
+      {
+       "id": "T",
+       "label": "Period",
+       "sym": "<i>T</i>",
+       "expr": "2*pi*sqrt(m/k)",
+       "unit": "s",
+       "digits": 2
+      },
+      {
+       "id": "c",
+       "label": "c",
+       "expr": "cos(2*pi*t/T)",
+       "hide": true
+      },
+      {
+       "id": "s",
+       "label": "s",
+       "expr": "sin(2*pi*t/T)",
+       "hide": true
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A turntable with a peg on its rim, seen from above, and a {m|1} kg block on a spring below it. At {t|2} s the block is {10*c|1} cm from the middle, straight below the peg.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 140,
+         "y": 72,
+         "r": 60,
+         "dash": false
+        },
+        {
+         "k": "dot",
+         "x": 140,
+         "y": 72,
+         "r": 3
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           140,
+           72
+          ],
+          [
+           140,
+           214
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=140+60*c",
+           "=72-60*s"
+          ],
+          [
+           "=140+60*c",
+           185
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           140,
+           72
+          ],
+          [
+           "=140+60*c",
+           "=72-60*s"
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": "=140+60*c",
+         "y": "=72-60*s",
+         "r": 6
+        },
+        {
+         "k": "wall",
+         "x": 16,
+         "y1": 154,
+         "y2": 200,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 16,
+         "x2": 264,
+         "y": 200
+        },
+        {
+         "k": "spring",
+         "from": [
+          16,
+          186
+         ],
+         "to": [
+          "=140+60*c-(13+5*m)",
+          186
+         ],
+         "coils": 9,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": "=140+60*c",
+         "ground": 200,
+         "w": "=26+10*m",
+         "h": "=22+10*m"
+        }
+       ],
+       "caption": "Top: the turntable, from above. Bottom: the block."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Position of the block against time. It starts at 10 cm and makes one full wave every {T|2} s.",
+       "caption": "One full wave = one cycle.",
+       "xLabel": "Time (s)",
+       "yLabel": "Position <i>x</i> (cm)",
+       "x": {
+        "min": 0,
+        "max": 2,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2
+        ]
+       },
+       "y": {
+        "min": -12,
+        "max": 12,
+        "ticks": [
+         -10,
+         0,
+         10
+        ]
+       },
+       "curves": [
+        {
+         "name": "x",
+         "y": "10*cos(2*pi*u/T)",
+         "var": "u",
+         "samples": 160
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "10*c",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 7
+     },
+     "notice": [
+      "<p>Press Play. The block stays right under the peg. Each lap draws one full wave.</p>",
+      "<p>Raise <i>k</i> to 200 N/m: 4 times as stiff, half the period.</p>",
+      "<p>Now raise <i>m</i> to 2 kg: 4 times the mass, twice the period. It’s back to 0.63 s.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>You <b>double</b> the mass on a spring. How does the period change?</p>",
+     "choices": [
+      "It gets 2 times as long",
+      "It gets about 1.4 times as long",
+      "It gets about 0.7 times as long",
+      "It stays the same"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The number under the root doubles, and √2 ≈ 1.4.</b></p><ul><li>“2 times” forgets the root.</li><li>0.7 is backward: more mass is slower.</li><li>“The same” forgets that <i>m</i> is under the root.</li></ul>"
+    },
+    {
+     "kind": "equation",
+     "title": "Beyond the exam: angular frequency",
+     "items": [
+      {
+       "eq": "<i>ω</i> = 2π<i>f</i> = √(<i>k</i>/<i>m</i>)",
+       "say": "<p>This isn’t on the exam’s list, but some classes use it. One lap of the turntable is 2π radians (topic 5.1), and it makes <i>f</i> laps each second. So it turns at <i>ω</i> = 2π<i>f</i>, in rad/s. For the block, that number is called the <b>angular frequency</b>. Ours is √((50 N/m)/(0.50 kg)) = 10 rad/s.</p>",
+       "sheet": false,
+       "beyond": true
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "A pendulum",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A ball hangs from the ceiling on a string of length ℓ, pulled to the right. The string makes an angle theta with a dashed vertical line. The ball’s center is a horizontal distance x from that line. A curved dashed line shows its path.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 40,
+         "x2": 230,
+         "y": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           110,
+           12
+          ],
+          [
+           110,
+           180
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 110,
+         "y": 12,
+         "r": 150,
+         "from": 238,
+         "to": 302,
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           110,
+           12
+          ],
+          [
+           185.0,
+           141.9
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 185.0,
+         "y": 141.9,
+         "r": 11
+        },
+        {
+         "k": "angle",
+         "x": 110,
+         "y": 12,
+         "r": 44,
+         "from": 270,
+         "to": 300,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "measure",
+         "from": [
+          110,
+          141.9
+         ],
+         "to": [
+          185.0,
+          141.9
+         ]
+        },
+        {
+         "k": "text",
+         "x": 142.0,
+         "y": 131.9,
+         "text": "<i>x</i>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 157.5,
+         "y": 69.0,
+         "text": "ℓ",
+         "size": 14,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 101,
+         "y": 27,
+         "text": "pivot",
+         "size": 12,
+         "anchor": "end",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 203.0,
+         "y": 141.9,
+         "text": "bob",
+         "size": 12,
+         "anchor": "start"
+        }
+       ],
+       "caption": "The angle is drawn big so you can see it."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A <b>simple pendulum</b> is a small, heavy <b>bob</b> on a light string. Its length, ℓ (a curly L), goes from the pivot to the bob’s <em>center</em>.</p><p>When the angle <i>θ</i> (“theta”) is small, the bob moves in SHM (topic 7.1). But there’s no spring. So what does the spring’s job?</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>T</i><sub>p</sub> = 2π√(ℓ/<i>g</i>) comes from",
+     "start": "<p>Gravity acts like a spring here: it pulls the bob back to the middle. If we find gravity’s “<i>k</i>,” we can reuse <i>T</i><sub>s</sub>.</p>",
+     "steps": [
+      {
+       "text": "<p>The string only pulls toward the pivot, so gravity must bring the bob back. Where the bob is, the path tilts by <i>θ</i>, like a ramp (topic 2.2). The part of gravity along it is the restoring force (topic 7.1).</p>",
+       "eq": "restoring force = <i>m</i><i>g</i> sin <i>θ</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "The bob pulled to the right on its string. Its weight, m g, points straight down. A dashed line along the path, down and to the left, shows the part of the weight that pulls the bob back: m g sine theta. The bob is a horizontal distance x from the dashed vertical line, and the string has length ℓ.",
+         "items": [
+          {
+           "k": "ceiling",
+           "x1": 40,
+           "x2": 230,
+           "y": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             12
+            ],
+            [
+             110,
+             149.9
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            110,
+            141.9
+           ],
+           "to": [
+            185.0,
+            141.9
+           ]
+          },
+          {
+           "k": "text",
+           "x": 142.0,
+           "y": 131.9,
+           "text": "<i>x</i>",
+           "size": 12,
+           "anchor": "middle"
+          },
+          {
+           "k": "text",
+           "x": 157.5,
+           "y": 69.0,
+           "text": "ℓ",
+           "size": 14,
+           "anchor": "start"
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             110,
+             12
+            ],
+            [
+             185.0,
+             141.9
+            ]
+           ]
+          },
+          {
+           "k": "ball",
+           "x": 185.0,
+           "y": 141.9,
+           "r": 11
+          },
+          {
+           "k": "angle",
+           "x": 110,
+           "y": 12,
+           "r": 44,
+           "from": 270,
+           "to": 300,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            185.0,
+            141.9
+           ],
+           "to": [
+            185.0,
+            225.9
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 193.0,
+           "y": 211.9,
+           "text": "<i>m</i><i>g</i>",
+           "size": 12,
+           "anchor": "start"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             185.0,
+             141.9
+            ],
+            [
+             148.6,
+             162.9
+            ]
+           ],
+           "dash": true,
+           "arrow": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             148.6,
+             162.9
+            ],
+            [
+             185.0,
+             225.9
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 141.6,
+           "y": 171.9,
+           "text": "<i>m</i><i>g</i> sin <i>θ</i>",
+           "size": 12,
+           "anchor": "end"
+          }
+         ],
+         "caption": "Solid: the weight. Dashed arrow: the part of it along the path."
+        }
+       ]
+      },
+      {
+       "text": "<p>In the same picture, <i>x</i> is opposite <i>θ</i>, and ℓ is the longest side.</p>",
+       "eq": "sin <i>θ</i> = <i>x</i>/ℓ  →  restoring force = (<i>m</i><i>g</i>/ℓ)<i>x</i>"
+      },
+      {
+       "text": "<p>A small swing is nearly flat, like the block’s path. The spring pulls the block back with <i>k</i><i>x</i>. So <i>m</i><i>g</i>/ℓ does the job of <i>k</i>.</p>",
+       "eq": "“<i>k</i>” = <i>m</i><i>g</i>/ℓ"
+      },
+      {
+       "text": "<p>Put it into <i>T</i><sub>s</sub> in place of <i>k</i>. To divide by a fraction, flip it and multiply. Then <i>m</i> cancels.</p>",
+       "eq": "<i>T</i> = 2π√(<i>m</i> ÷ (<i>m</i><i>g</i>/ℓ)) = 2π√(<i>m</i>ℓ/(<i>m</i><i>g</i>)) = 2π√(ℓ/<i>g</i>)"
+      }
+     ],
+     "result": "<i>T</i><sub>p</sub> = 2π√(ℓ/<i>g</i>)",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>T</i><sub>p</sub>",
+       "means": "period (the small p is for pendulum)",
+       "unit": "s"
+      },
+      {
+       "sym": "ℓ",
+       "means": "length, pivot to bob’s center",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "strength of gravity: 10 on Earth",
+       "unit": "m/s<sup>2</sup>"
+      }
+     ],
+     "when": "<p>Small swings, about 15° or less, with no friction.</p>",
+     "sense": "<p>A longer string makes it slower. Stronger gravity makes it faster.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “a heavier bob swings faster”",
+     "html": "<p>Gravity pulls harder on a heavier bob. But that bob is also harder to speed up, and the two cancel. So the kid and the adult swing together. A spring pulls no harder on a heavier block, so there, mass matters.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Change the string, the bob and the planet",
+     "intro": "<p>The bob always starts 10° to the side.</p>",
+     "params": [
+      {
+       "id": "L",
+       "label": "Length",
+       "sym": "ℓ",
+       "min": 0.25,
+       "max": 1,
+       "step": 0.25,
+       "value": 1,
+       "unit": "m"
+      },
+      {
+       "id": "m",
+       "label": "Mass of the bob",
+       "sym": "<i>m</i>",
+       "min": 0.5,
+       "max": 2,
+       "step": 0.5,
+       "value": 0.5,
+       "unit": "kg"
+      },
+      {
+       "id": "g",
+       "label": "Gravity",
+       "sym": "<i>g</i>",
+       "min": 2.5,
+       "max": 10,
+       "step": 2.5,
+       "value": 10,
+       "unit": "m/s²"
+      },
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 4,
+       "step": 0.05,
+       "value": 0,
+       "unit": "s"
+      }
+     ],
+     "values": [
+      {
+       "id": "T",
+       "label": "Period",
+       "sym": "<i>T</i>",
+       "expr": "2*pi*sqrt(L/g)",
+       "unit": "s",
+       "digits": 1
+      },
+      {
+       "id": "q",
+       "label": "q",
+       "expr": "10*cos(2*pi*t/T)",
+       "hide": true
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pendulum {L|2} m long with a {m|1} kg bob, where g is {g|1} m/s². At {t|2} s it is {q|0} degrees from the vertical dashed line.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 60,
+         "x2": 220,
+         "y": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           140,
+           12
+          ],
+          [
+           140,
+           196
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           140,
+           12
+          ],
+          [
+           "=140+160*L*sind(q)",
+           "=12+160*L*cosd(q)"
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": "=140+160*L*sind(q)",
+         "y": "=12+160*L*cosd(q)",
+         "r": "=6+5*m"
+        }
+       ]
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Angle of the pendulum against time. It starts at 10 degrees and makes one full wave every {T|1} s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Angle (°)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": -12,
+        "max": 12,
+        "ticks": [
+         -10,
+         0,
+         10
+        ]
+       },
+       "curves": [
+        {
+         "name": "angle",
+         "y": "10*cos(2*pi*u/T)",
+         "var": "u",
+         "samples": 160
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "q",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>Press Play. One swing there and back takes 2.0 s. Raise <i>m</i> to 2 kg: still 2.0 s.</p>",
+      "<p>Cut ℓ to 0.25 m. A quarter of the length, half the period: 1.0 s.</p>",
+      "<p>Now lower <i>g</i> to 2.5 m/s<sup>2</sup>. A quarter of the gravity, twice the period: 2.0 s again.</p>"
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Measure <i>g</i> with a string",
+     "problem": "<p>A small ball hangs from a string, 1.0 m from the pivot to its center. With small swings, 10 full cycles take 20 s. Find <i>g</i>.</p>",
+     "steps": [
+      "<p>One cycle: <i>T</i> = (20 s)/10 = 2.0 s.</p>",
+      "<p><i>g</i> is under a root. Square both sides to free it:<br><i>T</i><sup>2</sup> = 4π<sup>2</sup>ℓ/<i>g</i></p>",
+      "<p>Multiply by <i>g</i>, then divide by <i>T</i><sup>2</sup>:<br><i>g</i> = 4π<sup>2</sup>ℓ/<i>T</i><sup>2</sup></p>",
+      "<p><i>g</i> = 4π<sup>2</sup>(1.0 m)/(2.0 s)<sup>2</sup> = (39.5 m)/(4.0 s<sup>2</sup>)</p>"
+     ],
+     "answer": "<p><i>g</i> = 9.9 m/s<sup>2</sup>, close to the 10 we use.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A pendulum gets a bob with 2 times the mass, on a string 4 times as long. How does its period change?</p>",
+     "choices": [
+      "It gets 2 times as long",
+      "It gets about 2.8 times as long",
+      "It gets 4 times as long",
+      "It stays the same"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Only the length matters, and √4 = 2.</b></p><ul><li>2.8 is √8. It counts the mass too.</li><li>“4 times” forgets the root.</li><li>“The same” forgets the length.</li></ul>"
+    },
+    {
+     "kind": "lab",
+     "title": "In the lab: find <i>g</i> or <i>k</i> from a straight line",
+     "html": "<ul><li><b>Change</b> the length ℓ: at least five values. Keep the same bob and the same small angle.</li><li><b>Measure</b> the time for 10 full cycles and divide by 10. Your thumb may be 0.2 s late, but that error gets split over 10 cycles.</li><li><b>Graph.</b> <i>T</i> against ℓ is a curve. But square the equation: <i>T</i><sup>2</sup> = (4π<sup>2</sup>/<i>g</i>)ℓ. So <i>T</i><sup>2</sup> against ℓ is a straight line through zero, with slope 4π<sup>2</sup>/<i>g</i>.</li><li><b>Use the slope.</b> In the graph below, it’s (4.0 s<sup>2</sup>)/(1.0 m) = 4.0 s<sup>2</sup>/m. So <i>g</i> = 4π<sup>2</sup>/slope = 39.5/4.0 = 9.9 m/s<sup>2</sup>.</li><li><b>For a spring,</b> change the mass instead. <i>T</i><sup>2</sup> against <i>m</i> is a straight line with slope 4π<sup>2</sup>/<i>k</i>.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "title": "Data from the pendulum lab",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Period squared against length: five data points close to a straight best-fit line from zero to 4.0 seconds squared at 1.0 meter.",
+       "caption": "The best-fit line passes through zero and (1.0 m, 4.0 s<sup>2</sup>).",
+       "xLabel": "Length ℓ (m)",
+       "yLabel": "<i>T</i><sup>2</sup> (s<sup>2</sup>)",
+       "x": {
+        "min": 0,
+        "max": 1.2,
+        "ticks": [
+         0,
+         0.2,
+         0.4,
+         0.6,
+         0.8,
+         1,
+         1.2
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 5,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "series": [
+        {
+         "name": "data",
+         "pts": [
+          [
+           0.2,
+           0.81
+          ],
+          [
+           0.4,
+           1.56
+          ],
+          [
+           0.6,
+           2.41
+          ],
+          [
+           0.8,
+           3.18
+          ],
+          [
+           1.0,
+           4.01
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best fit",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           1.2,
+           4.8
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "What changes the period?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "What happens to each period when one thing becomes 4 times as big. Mass: the spring’s period doubles, the pendulum’s does not change. Spring constant: the spring’s period halves. Length: the pendulum’s period doubles. Gravity: the spring’s period does not change, the pendulum’s halves.",
+       "headers": [
+        "Make this 4 times as big",
+        "Block on a spring",
+        "Pendulum"
+       ],
+       "rows": [
+        [
+         "mass, <i>m</i>",
+         "2<i>T</i>",
+         "no change"
+        ],
+        [
+         "stiffness, <i>k</i>",
+         "½<i>T</i>",
+         "—"
+        ],
+        [
+         "length, ℓ",
+         "—",
+         "2<i>T</i>"
+        ],
+        [
+         "gravity, <i>g</i>",
+         "no change",
+         "½<i>T</i>"
+        ]
+       ],
+       "caption": "<i>T</i> is the old period. Each row changes only one thing."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Is it under the root? If not, it doesn’t change the period.</p><p>If so, ask how many times as big the number under the root gets. Then take the square root of that. For example, 4 times the <i>k</i> makes <i>m</i>/<i>k</i> a quarter as big, and √¼ = ½.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>T</i><sub>s</sub> and <i>T</i><sub>p</sub>",
+     "items": [
+      {
+       "title": "Which length goes in?",
+       "situation": "<p>A string is 0.38 m long. It holds a ball with a radius of 0.02 m. Find the period.</p>",
+       "setup": [
+        "to the ball’s center: ℓ = 0.38 m + 0.02 m = 0.40 m",
+        "<i>T</i> = 2π√((0.40 m)/(10 m/s<sup>2</sup>)) = 2π(0.20 s) = 1.3 s"
+       ]
+      },
+      {
+       "title": "Twice as many cycles each second",
+       "situation": "<p>You want to double our block’s frequency. What <i>k</i> do you need instead of 50 N/m?</p>",
+       "setup": [
+        "<i>f</i> doubles, so <i>T</i> = 1/<i>f</i> is cut in half",
+        "½ = √¼, so <i>m</i>/<i>k</i> must be ¼ as big",
+        "<i>k</i> must be 4 times as big: 200 N/m"
+       ]
+      },
+      {
+       "title": "Off to the Moon",
+       "situation": "<p>The Moon’s <i>g</i> is about ⅙ of Earth’s. You take a pendulum and a block on a spring there. What happens to each period?</p>",
+       "setup": [
+        "pendulum: ℓ/<i>g</i> is 6 times as big, and √6 ≈ 2.4, so 2.4 times as long",
+        "spring: no <i>g</i> in <i>T</i><sub>s</sub>, so no change"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Units and typical sizes",
+     "html": "<ul><li>Use kg, N/m and m. Then <i>T</i> comes out in seconds. And 1 Hz = 1/s.</li><li>A 1 m pendulum takes about 2 s for a full cycle.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“What happens to <i>T</i>?”</b> Say what stays the same, too. “<i>k</i> is the same and <i>m</i> is 4 times as big, so <i>T</i> is √4 = 2 times as long.”</li><li><b>“Justify”:</b> point to the equation. “<i>g</i> isn’t in <i>T</i><sub>s</sub>, so the Moon doesn’t change it.”</li><li><b>“Design an experiment”:</b> time 10 full cycles, then divide by 10. A slow thumb matters less that way.</li><li><b>“Make a straight-line graph”:</b> plot <i>T</i><sup>2</sup> against <i>m</i> or ℓ. (See the lab in part 3.)</li></ul>"
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: compare two masses from a graph",
+     "q": "<p>Blocks A and B are on identical springs. How does B’s mass compare with A’s?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Position against time for blocks A and B. Both start at 10 cm. Block A makes a full wave every 0.5 s. Block B makes a full wave every 1.0 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Position (cm)",
+       "x": {
+        "min": 0,
+        "max": 2,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2
+        ]
+       },
+       "y": {
+        "min": -12,
+        "max": 12,
+        "ticks": [
+         -10,
+         0,
+         10
+        ]
+       },
+       "series": [
+        {
+         "name": "block A",
+         "pts": [
+          [
+           0.0,
+           10.0
+          ],
+          [
+           0.03125,
+           9.239
+          ],
+          [
+           0.0625,
+           7.071
+          ],
+          [
+           0.09375,
+           3.827
+          ],
+          [
+           0.125,
+           0.0
+          ],
+          [
+           0.15625,
+           -3.827
+          ],
+          [
+           0.1875,
+           -7.071
+          ],
+          [
+           0.21875,
+           -9.239
+          ],
+          [
+           0.25,
+           -10.0
+          ],
+          [
+           0.28125,
+           -9.239
+          ],
+          [
+           0.3125,
+           -7.071
+          ],
+          [
+           0.34375,
+           -3.827
+          ],
+          [
+           0.375,
+           -0.0
+          ],
+          [
+           0.40625,
+           3.827
+          ],
+          [
+           0.4375,
+           7.071
+          ],
+          [
+           0.46875,
+           9.239
+          ],
+          [
+           0.5,
+           10.0
+          ],
+          [
+           0.53125,
+           9.239
+          ],
+          [
+           0.5625,
+           7.071
+          ],
+          [
+           0.59375,
+           3.827
+          ],
+          [
+           0.625,
+           0.0
+          ],
+          [
+           0.65625,
+           -3.827
+          ],
+          [
+           0.6875,
+           -7.071
+          ],
+          [
+           0.71875,
+           -9.239
+          ],
+          [
+           0.75,
+           -10.0
+          ],
+          [
+           0.78125,
+           -9.239
+          ],
+          [
+           0.8125,
+           -7.071
+          ],
+          [
+           0.84375,
+           -3.827
+          ],
+          [
+           0.875,
+           -0.0
+          ],
+          [
+           0.90625,
+           3.827
+          ],
+          [
+           0.9375,
+           7.071
+          ],
+          [
+           0.96875,
+           9.239
+          ],
+          [
+           1.0,
+           10.0
+          ],
+          [
+           1.03125,
+           9.239
+          ],
+          [
+           1.0625,
+           7.071
+          ],
+          [
+           1.09375,
+           3.827
+          ],
+          [
+           1.125,
+           0.0
+          ],
+          [
+           1.15625,
+           -3.827
+          ],
+          [
+           1.1875,
+           -7.071
+          ],
+          [
+           1.21875,
+           -9.239
+          ],
+          [
+           1.25,
+           -10.0
+          ],
+          [
+           1.28125,
+           -9.239
+          ],
+          [
+           1.3125,
+           -7.071
+          ],
+          [
+           1.34375,
+           -3.827
+          ],
+          [
+           1.375,
+           -0.0
+          ],
+          [
+           1.40625,
+           3.827
+          ],
+          [
+           1.4375,
+           7.071
+          ],
+          [
+           1.46875,
+           9.239
+          ],
+          [
+           1.5,
+           10.0
+          ],
+          [
+           1.53125,
+           9.239
+          ],
+          [
+           1.5625,
+           7.071
+          ],
+          [
+           1.59375,
+           3.827
+          ],
+          [
+           1.625,
+           -0.0
+          ],
+          [
+           1.65625,
+           -3.827
+          ],
+          [
+           1.6875,
+           -7.071
+          ],
+          [
+           1.71875,
+           -9.239
+          ],
+          [
+           1.75,
+           -10.0
+          ],
+          [
+           1.78125,
+           -9.239
+          ],
+          [
+           1.8125,
+           -7.071
+          ],
+          [
+           1.84375,
+           -3.827
+          ],
+          [
+           1.875,
+           -0.0
+          ],
+          [
+           1.90625,
+           3.827
+          ],
+          [
+           1.9375,
+           7.071
+          ],
+          [
+           1.96875,
+           9.239
+          ],
+          [
+           2.0,
+           10.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "block B",
+         "pts": [
+          [
+           0.0,
+           10.0
+          ],
+          [
+           0.0625,
+           9.239
+          ],
+          [
+           0.125,
+           7.071
+          ],
+          [
+           0.1875,
+           3.827
+          ],
+          [
+           0.25,
+           0.0
+          ],
+          [
+           0.3125,
+           -3.827
+          ],
+          [
+           0.375,
+           -7.071
+          ],
+          [
+           0.4375,
+           -9.239
+          ],
+          [
+           0.5,
+           -10.0
+          ],
+          [
+           0.5625,
+           -9.239
+          ],
+          [
+           0.625,
+           -7.071
+          ],
+          [
+           0.6875,
+           -3.827
+          ],
+          [
+           0.75,
+           -0.0
+          ],
+          [
+           0.8125,
+           3.827
+          ],
+          [
+           0.875,
+           7.071
+          ],
+          [
+           0.9375,
+           9.239
+          ],
+          [
+           1.0,
+           10.0
+          ],
+          [
+           1.0625,
+           9.239
+          ],
+          [
+           1.125,
+           7.071
+          ],
+          [
+           1.1875,
+           3.827
+          ],
+          [
+           1.25,
+           0.0
+          ],
+          [
+           1.3125,
+           -3.827
+          ],
+          [
+           1.375,
+           -7.071
+          ],
+          [
+           1.4375,
+           -9.239
+          ],
+          [
+           1.5,
+           -10.0
+          ],
+          [
+           1.5625,
+           -9.239
+          ],
+          [
+           1.625,
+           -7.071
+          ],
+          [
+           1.6875,
+           -3.827
+          ],
+          [
+           1.75,
+           -0.0
+          ],
+          [
+           1.8125,
+           3.827
+          ],
+          [
+           1.875,
+           7.071
+          ],
+          [
+           1.9375,
+           9.239
+          ],
+          [
+           2.0,
+           10.0
+          ]
+         ],
+         "mode": "curve",
+         "dash": true
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "B has half the mass",
+      "They have the same mass",
+      "B has 2 times the mass",
+      "B has 4 times the mass"
+     ],
+     "answer": 3,
+     "explain": "<p><b>One full wave takes A 0.5 s and B 1.0 s. To double <i>T</i>, the mass must be 4 times as big, since √4 = 2.</b></p><ul><li>“Half” is backward: B is slower, so it’s heavier.</li><li>“The same” compares how high the waves go, not how long they take.</li><li>“2 times” forgets the root.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "setups",
+     "title": "More setups: added clay, only a ruler, a chosen mass, a matching pendulum",
+     "intro": "<p>Each one adds an idea from earlier, or solves for a different letter.</p>",
+     "items": [
+      {
+       "title": "Clay lands on the block",
+       "situation": "<p>A block of mass <i>m</i> on a spring has period <i>T</i>. Clay of mass 3<i>m</i> drops onto it and sticks. What is the new period?</p>",
+       "setup": [
+        "total mass: <i>m</i> + 3<i>m</i> = 4<i>m</i>",
+        "2π√(4<i>m</i>/<i>k</i>) = 2 × 2π√(<i>m</i>/<i>k</i>) = 2<i>T</i>"
+       ]
+      },
+      {
+       "title": "Only a ruler",
+       "situation": "<p>A block hangs at rest and stretches its spring by <i>d</i> = 0.10 m. You don’t know <i>m</i> or <i>k</i>. Pull it down a little and let go. What is its period?</p>",
+       "setup": [
+        "at rest: <i>k</i><i>d</i> = <i>m</i><i>g</i> (topic 2.8), so <i>m</i>/<i>k</i> = <i>d</i>/<i>g</i>",
+        "<i>T</i> = 2π√(<i>d</i>/<i>g</i>) = 2π√((0.10 m)/(10 m/s<sup>2</sup>)) = 0.63 s"
+       ],
+       "note": "<p>The stretch tells you all you need.</p>"
+      },
+      {
+       "title": "Build a one-second clock",
+       "situation": "<p>Which mass on our spring (<i>k</i> = 50 N/m) gives a period of 1.0 s?</p>",
+       "setup": [
+        "square both sides: <i>T</i><sup>2</sup> = 4π<sup>2</sup><i>m</i>/<i>k</i>",
+        "<i>m</i> = <i>k</i><i>T</i><sup>2</sup>/(4π<sup>2</sup>) = (50 N/m)(1.0 s)<sup>2</sup>/39.5 = 1.3 kg"
+       ]
+      },
+      {
+       "title": "Keep time with the block",
+       "situation": "<p>How long a pendulum has the same period as our 0.50 kg block?</p>",
+       "setup": [
+        "same period, so the same number under the root: ℓ/<i>g</i> = <i>m</i>/<i>k</i> = 0.010 s<sup>2</sup>",
+        "ℓ = (0.010 s<sup>2</sup>)(10 m/s<sup>2</sup>) = 0.10 m"
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: fix a slow clock",
+     "q": "<p>A pendulum clock runs slow: each swing takes too long. How can you fix it?</p>",
+     "choices": [
+      "Use a lighter bob",
+      "Use a heavier bob",
+      "Move the bob up, closer to the pivot",
+      "Move the bob down, farther from the pivot"
+     ],
+     "answer": 2,
+     "explain": "<p><b>A shorter ℓ gives a shorter period.</b></p><ul><li>The bob’s mass cancels, so lighter or heavier makes no difference.</li><li>Farther down makes each swing take even longer.</li></ul>",
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<i>T</i> is the time for one cycle, there <b>and</b> back. <i>f</i> is cycles each second. <i>T</i> = 1/<i>f</i>.",
+  "Block on an ideal spring: <i>T</i><sub>s</sub> = 2π√(<i>m</i>/<i>k</i>). Only <i>m</i> and <i>k</i> matter.",
+  "Pendulum with small swings: <i>T</i><sub>p</sub> = 2π√(ℓ/<i>g</i>). Only ℓ and <i>g</i> matter.",
+  "A heavier bob gets a bigger pull, so its mass cancels. A heavier block gets no bigger pull from its spring.",
+  "4 times as big under the root means 2 times the period, because √4 = 2."
+ ],
+ "vocab": [
+  {
+   "term": "cycle",
+   "def": "One full trip there and back."
+  },
+  {
+   "term": "period, <i>T</i>",
+   "def": "The time for one cycle, in seconds."
+  },
+  {
+   "term": "frequency, <i>f</i>",
+   "def": "The number of cycles each second, in hertz (Hz)."
+  },
+  {
+   "term": "simple pendulum",
+   "def": "A small, heavy object (the bob) on a light string."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What are period and frequency? How are they related?</p>",
+   "a": "<p>Period <i>T</i>: seconds for one cycle, there and back. Frequency <i>f</i>: cycles each second, in Hz. <i>T</i> = 1/<i>f</i>.</p>"
+  },
+  {
+   "q": "<p>What sets the period of a block on an ideal spring?</p>",
+   "a": "<p>Only its mass and the spring’s stiffness: <i>T</i><sub>s</sub> = 2π√(<i>m</i>/<i>k</i>).</p>"
+  },
+  {
+   "q": "<p>Why is there a 2π in the period of a block on a spring?</p>",
+   "a": "<p>The block moves like the shadow of a peg that goes in a circle. One lap is 2π times the radius.</p>"
+  },
+  {
+   "q": "<p>What sets the period of a simple pendulum? When does the equation work?</p>",
+   "a": "<p>Only its length (pivot to bob’s center) and gravity: <i>T</i><sub>p</sub> = 2π√(ℓ/<i>g</i>). It works for small swings.</p>"
+  },
+  {
+   "q": "<p>A pendulum has no spring. How do you get its period from <i>T</i><sub>s</sub> = 2π√(<i>m</i>/<i>k</i>)?</p>",
+   "a": "<p>For small swings, gravity pulls it back with (<i>m</i><i>g</i>/ℓ)<i>x</i>. So put <i>m</i><i>g</i>/ℓ in place of <i>k</i>, and <i>m</i> cancels.</p>"
+  },
+  {
+   "q": "<p>Why does mass change the period on a spring, but not on a pendulum?</p>",
+   "a": "<p>Gravity pulls harder on a heavier bob, and that cancels the extra mass. A spring pulls no harder on a heavier block.</p>"
+  },
+  {
+   "q": "<p>You put 4 times the mass on a spring. What happens to its period and frequency?</p>",
+   "a": "<p>√4 = 2, so the period doubles. The frequency is cut in half.</p>"
+  },
+  {
+   "q": "<p>You take a pendulum and a block on a spring to the Moon, where gravity is weaker. Do their periods change?</p>",
+   "a": "<p>The pendulum’s gets longer. The spring’s stays the same: no <i>g</i> in its equation.</p>"
+  }
+ ]
+}

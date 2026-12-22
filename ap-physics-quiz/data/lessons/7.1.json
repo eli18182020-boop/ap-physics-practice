@@ -1,0 +1,2886 @@
+{
+ "topic": "7.1",
+ "unit": 7,
+ "title": "Defining Simple Harmonic Motion",
+ "v": 3,
+ "minutes": 15,
+ "intro": "<p>Pull a block on a spring to one side and let go. It slides back to the middle. But it doesn’t stop there. It shoots past, turns around and comes back, again and again.</p><p>Why doesn’t it stop? And what does it have in common with a pendulum, a ball swinging on a string?</p>",
+ "goals": [
+  "Find equilibrium, and tell which way a restoring force points.",
+  "Explain why an object shoots past equilibrium.",
+  "Use <i>m</i><i>a</i><sub>x</sub> = −<i>k</i>Δ<i>x</i> to find and graph an acceleration.",
+  "Tell whether a repeating motion is simple harmonic.",
+  "Explain why small pendulum swings are simple harmonic."
+ ],
+ "before": [
+  "2.4",
+  "2.5",
+  "2.8",
+  "5.1",
+  "5.3"
+ ],
+ "sections": [
+  {
+   "title": "A force that always points back",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A block on a level floor is attached to a spring on the wall at its left. A dashed line marks equilibrium. Top: the block is to the right of the line, its displacement arrow points right, and the spring’s force on it points left. Bottom: the block is to the left of the line, its displacement arrow points left, and the spring’s force points right.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           160,
+           0
+          ],
+          [
+           160,
+           192
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": -10,
+         "text": "equilibrium",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 14,
+         "y2": 66,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 292,
+         "y": 66
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          51
+         ],
+         "to": [
+          199,
+          51
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "id": "b66",
+         "x": 222,
+         "ground": 66,
+         "w": 46,
+         "h": 42,
+         "label": "block"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          199,
+          33
+         ],
+         "to": [
+          147,
+          33
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>s</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          160,
+          85
+         ],
+         "to": [
+          222,
+          85
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 104,
+         "y2": 156,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 292,
+         "y": 156
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          141
+         ],
+         "to": [
+          75,
+          141
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "id": "b156",
+         "x": 98,
+         "ground": 156,
+         "w": 46,
+         "h": 42,
+         "label": "block"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          121,
+          123
+         ],
+         "to": [
+          173,
+          123
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>s</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          160,
+          175
+         ],
+         "to": [
+          98,
+          175
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 230,
+         "y": 85,
+         "text": "Δ<i>x</i> is +",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 175,
+         "text": "Δ<i>x</i> is −",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "<i>F</i><sub>s</sub> (blue) is the spring’s force on the block. Gray shows how far the block is from equilibrium. The floor is frictionless."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The dashed line is the block’s <b>equilibrium position</b>: the place where the net force on it is zero. On this floor, that’s where the spring is relaxed.</p><p>Δ<i>x</i> (“delta <i>x</i>”) is its <b>displacement</b>: how far it is from equilibrium, and on which side. Right is +.</p><p>Move the block either way, and the force points back, opposite to Δ<i>x</i>. That’s a <b>restoring force</b>.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Where is equilibrium for a hanging block?",
+     "problem": "<p>A 2 kg block hangs from a spring with spring constant (stiffness) <i>k</i> = 20 N/m.</p><p>(a) How far is the spring stretched at equilibrium?<br>(b) You pull the block 0.30 m lower and let go. What is the net force on it then?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same spring hangs from the ceiling three times. Empty, it is short. With the 2 kg block at equilibrium it is longer, by an unknown stretch. In the third picture the block is 0.30 m lower than equilibrium.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 12,
+         "x2": 322,
+         "y": 10
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           34,
+           52
+          ],
+          [
+           196,
+           52
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           132
+          ],
+          [
+           306,
+           132
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          52,
+          10
+         ],
+         "to": [
+          52,
+          52
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 212,
+         "text": "empty spring",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          172,
+          10
+         ],
+         "to": [
+          172,
+          132
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "x": 172,
+         "y": 147,
+         "w": 44,
+         "h": 30,
+         "label": "2 kg"
+        },
+        {
+         "k": "text",
+         "x": 172,
+         "y": 212,
+         "text": "equilibrium",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          272,
+          10
+         ],
+         "to": [
+          272,
+          156.0
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "x": 272,
+         "y": 171.0,
+         "w": 44,
+         "h": 30,
+         "label": "2 kg"
+        },
+        {
+         "k": "text",
+         "x": 272,
+         "y": 212,
+         "text": "you let go here",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          132,
+          52
+         ],
+         "to": [
+          132,
+          132
+         ]
+        },
+        {
+         "k": "text",
+         "x": 124,
+         "y": 92.0,
+         "text": "stretch = ?",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          312,
+          132
+         ],
+         "to": [
+          312,
+          156.0
+         ]
+        },
+        {
+         "k": "text",
+         "x": 321,
+         "y": 145.0,
+         "text": "0.30 m",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>(a) At equilibrium, the spring’s pull balances the weight: (2 kg)(10 N/kg) = 20 N.</p>",
+      "<p>Hooke’s law (topic 2.8): force = <i>k</i> × stretch. So stretch = (20 N)/(20 N/m) = 1.0 m.</p>",
+      "<p>(b) Now the stretch is 1.3 m. The spring pulls up with (20 N/m)(1.3 m) = 26 N.</p>",
+      "<p>Net force = 26 N − 20 N = 6 N, up.</p>"
+     ],
+     "answer": "<p>(a) 1.0 m. This spring isn’t relaxed at equilibrium.<br>(b) 6 N, up: back toward equilibrium.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the hanging block just after it is let go: the spring’s pull, 26 N, up; gravity, 20 N, down. The acceleration points up.",
+       "caption": "Right after you let go.",
+       "accel": {
+        "dir": 90
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>s</sub> = 26 N (spring)",
+         "dir": 90,
+         "size": 26
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 20 N (Earth)",
+         "dir": 270,
+         "size": 20
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why doesn’t it stop in the middle?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Five moments of the block after it is let go on the right. 1: at the far right, the force points left and it is not moving. 2: halfway in, a smaller force and the velocity both point left. 3: in the middle, no force, and the longest velocity arrow, to the left. 4: halfway out on the left, the force points right and the velocity still points left. 5: at the far left, the largest force points right and it is not moving.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           165,
+           -4
+          ],
+          [
+           165,
+           322
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 8,
+         "y2": 48,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 254,
+         "y": 48
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          37
+         ],
+         "to": [
+          211.0,
+          37
+         ],
+         "coils": 8,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 231,
+         "ground": 48,
+         "w": 40,
+         "h": 34
+        },
+        {
+         "k": "arrow",
+         "from": [
+          211.0,
+          22
+         ],
+         "to": [
+          163.0,
+          22
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": -2,
+         "y": 32,
+         "text": "<b>1</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 264,
+         "y": 32,
+         "text": "let go",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 74,
+         "y2": 114,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 254,
+         "y": 114
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          103
+         ],
+         "to": [
+          178.0,
+          103
+         ],
+         "coils": 8,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 198.0,
+         "ground": 114,
+         "w": 40,
+         "h": 34
+        },
+        {
+         "k": "arrow",
+         "from": [
+          178.0,
+          88
+         ],
+         "to": [
+          154.0,
+          88
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          198.0,
+          72
+         ],
+         "to": [
+          156.4,
+          72
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": -2,
+         "y": 98,
+         "text": "<b>2</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 264,
+         "y": 98,
+         "text": "speeding up",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 140,
+         "y2": 180,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 254,
+         "y": 180
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          169
+         ],
+         "to": [
+          145.0,
+          169
+         ],
+         "coils": 8,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 165,
+         "ground": 180,
+         "w": 40,
+         "h": 34
+        },
+        {
+         "k": "arrow",
+         "from": [
+          165,
+          138
+         ],
+         "to": [
+          117,
+          138
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": -2,
+         "y": 164,
+         "text": "<b>3</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 264,
+         "y": 164,
+         "text": "fastest",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 206,
+         "y2": 246,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 254,
+         "y": 246
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          235
+         ],
+         "to": [
+          112.0,
+          235
+         ],
+         "coils": 8,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 132.0,
+         "ground": 246,
+         "w": 40,
+         "h": 34
+        },
+        {
+         "k": "arrow",
+         "from": [
+          152.0,
+          220
+         ],
+         "to": [
+          176.0,
+          220
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          132.0,
+          204
+         ],
+         "to": [
+          90.4,
+          204
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": -2,
+         "y": 230,
+         "text": "<b>4</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 264,
+         "y": 230,
+         "text": "slowing down",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 272,
+         "y2": 312,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 254,
+         "y": 312
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          301
+         ],
+         "to": [
+          79.0,
+          301
+         ],
+         "coils": 8,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 99,
+         "ground": 312,
+         "w": 40,
+         "h": 34
+        },
+        {
+         "k": "arrow",
+         "from": [
+          119.0,
+          286
+         ],
+         "to": [
+          167.0,
+          286
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": -2,
+         "y": 296,
+         "text": "<b>5</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 264,
+         "y": 296,
+         "text": "stopped",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "Five moments after you let go. Blue: the spring’s force. Green: velocity. Dashed: equilibrium, the middle."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<ul><li><b>1 to 3:</b> the force points the way the block moves, so it speeds up all the way in.</li><li><b>At 3:</b> no net force means no change in velocity (topic 2.4). So it can’t stop here. It shoots past.</li><li><b>3 to 5:</b> now the force points against the motion. The block slows, then stops for an instant at a <b>turning point</b>.</li></ul><p>Then the force sends it back. Moving back and forth like this is called <b>oscillating</b>. One full trip, there and back, is a <b>cycle</b>.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Follow the block",
+     "intro": "<p>The block is 2 kg, and <i>k</i> = 20 N/m. You let go 0.30 m to the right. It goes there and back about every 2 s.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time since you let go",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 4,
+       "step": 0.05,
+       "value": 0,
+       "unit": "s"
+      }
+     ],
+     "values": [
+      {
+       "id": "x",
+       "label": "Displacement",
+       "sym": "Δ<i>x</i>",
+       "expr": "0.3*cos(pi*t)",
+       "unit": "m",
+       "digits": 2
+      },
+      {
+       "id": "F",
+       "label": "Spring’s force",
+       "sym": "<i>F</i><sub>s</sub>",
+       "expr": "0-20*x",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "v",
+       "label": "Velocity",
+       "sym": "<i>v</i>",
+       "expr": "0-0.3*pi*sin(pi*t)",
+       "unit": "m/s",
+       "digits": 1
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The block on its spring, {t|2} s after it is let go. It is {x|2} m from equilibrium, marked by a dashed line. The spring’s force on it is {F|0} N, drawn as a blue arrow, and its velocity is {v|1} m/s, drawn as a green arrow. Right is plus.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           12,
+           0
+          ],
+          [
+           12,
+           0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           304,
+           96
+          ],
+          [
+           304,
+           96
+          ]
+         ]
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 20,
+         "y2": 84,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 300,
+         "y": 84
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           165,
+           2
+          ],
+          [
+           165,
+           100
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          60
+         ],
+         "to": [
+          "=143+300*x",
+          60
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "x": "=165+300*x",
+         "ground": 84,
+         "w": 44,
+         "h": 44
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=165+300*x-if(x>0,22,-22)",
+          46
+         ],
+         "to": [
+          "=165+300*x-if(x>0,22,-22)+10*F",
+          46
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=165+300*x",
+          28
+         ],
+         "to": [
+          "=165+300*x+58*v",
+          28
+         ],
+         "kind": "vel"
+        }
+       ],
+       "caption": "Blue: force. Green: velocity. Dashed: equilibrium."
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 8
+     },
+     "notice": [
+      "<p>Press Play (at half speed). The force fades to zero in the middle, just when the block is fastest.</p>",
+      "<p>Press Reset, then drag to 1.00 s, the far left. Now <i>v</i> = 0, but the force is 6 N to the right.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>The block stops for an instant at its left turning point. What is its acceleration right then?</p>",
+     "choices": [
+      "Zero, because it isn’t moving",
+      "At its largest, to the left",
+      "Small, because it has slowed down",
+      "At its largest, to the right"
+     ],
+     "answer": 3,
+     "explain": "<p><b>The spring is squeezed the most here, so the force and the acceleration are largest. They point back, to the right.</b></p><ul><li>“Zero” is its velocity. That is changing, from left to right.</li><li>Left is the way it was going, not the way it’s pushed.</li><li>“Small” fits its speed. Acceleration depends on the force.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "The rule: twice as far, twice the force",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Top: a graph of the net force on the block against its displacement. The points (−0.30 m, 6 N), (−0.15 m, 3 N), (0, 0), (0.15 m, −3 N) and (0.30 m, −6 N) lie on a straight line through zero that slopes down. Below, lined up with the points: the block at those five places. The force arrow on it always points toward the middle and is twice as long at 0.30 m as at 0.15 m.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           22,
+           86
+          ],
+          [
+           302,
+           86
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           160,
+           20
+          ],
+          [
+           160,
+           152
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 168,
+         "y": 16,
+         "text": "net force (N)",
+         "anchor": "start",
+         "size": 11
+        },
+        {
+         "k": "text",
+         "x": 306,
+         "y": 87,
+         "text": "Δ<i>x</i> (m)",
+         "anchor": "start",
+         "size": 11
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40.0,
+           32.0
+          ],
+          [
+           40.0,
+           184
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           100.0,
+           59.0
+          ],
+          [
+           100.0,
+           184
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           160,
+           86
+          ],
+          [
+           160,
+           184
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           220.0,
+           113.0
+          ],
+          [
+           220.0,
+           184
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           280.0,
+           140.0
+          ],
+          [
+           280.0,
+           184
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40.0,
+           32
+          ],
+          [
+           280.0,
+           140
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": 40.0,
+         "y": 32.0
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40.0,
+           83
+          ],
+          [
+           40.0,
+           89
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 45.0,
+         "y": 98,
+         "text": "−0.30",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           157,
+           32.0
+          ],
+          [
+           163,
+           32.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 169,
+         "y": 32.0,
+         "text": "6",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "block",
+         "x": 40.0,
+         "ground": 214,
+         "w": 36,
+         "h": 28
+        },
+        {
+         "k": "arrow",
+         "from": [
+          40.0,
+          175
+         ],
+         "to": [
+          82.0,
+          175
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "dot",
+         "x": 100.0,
+         "y": 59.0
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           100.0,
+           83
+          ],
+          [
+           100.0,
+           89
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 105.0,
+         "y": 98,
+         "text": "−0.15",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           157,
+           59.0
+          ],
+          [
+           163,
+           59.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 169,
+         "y": 59.0,
+         "text": "3",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "block",
+         "x": 100.0,
+         "ground": 214,
+         "w": 36,
+         "h": 28
+        },
+        {
+         "k": "arrow",
+         "from": [
+          100.0,
+          175
+         ],
+         "to": [
+          121.0,
+          175
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "dot",
+         "x": 160,
+         "y": 86
+        },
+        {
+         "k": "block",
+         "x": 160,
+         "ground": 214,
+         "w": 36,
+         "h": 28
+        },
+        {
+         "k": "dot",
+         "x": 220.0,
+         "y": 113.0
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           220.0,
+           83
+          ],
+          [
+           220.0,
+           89
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 220.0,
+         "y": 75,
+         "text": "0.15",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           157,
+           113.0
+          ],
+          [
+           163,
+           113.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 151,
+         "y": 113.0,
+         "text": "−3",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "block",
+         "x": 220.0,
+         "ground": 214,
+         "w": 36,
+         "h": 28
+        },
+        {
+         "k": "arrow",
+         "from": [
+          220.0,
+          175
+         ],
+         "to": [
+          199.0,
+          175
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "dot",
+         "x": 280.0,
+         "y": 140.0
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           280.0,
+           83
+          ],
+          [
+           280.0,
+           89
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 280.0,
+         "y": 75,
+         "text": "0.30",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           157,
+           140.0
+          ],
+          [
+           163,
+           140.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 151,
+         "y": 140.0,
+         "text": "−6",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "block",
+         "x": 280.0,
+         "ground": 214,
+         "w": 36,
+         "h": 28
+        },
+        {
+         "k": "arrow",
+         "from": [
+          280.0,
+          175
+         ],
+         "to": [
+          238.0,
+          175
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "ground",
+         "x1": 16,
+         "x2": 304,
+         "y": 214
+        }
+       ],
+       "caption": "The same block at five places (the spring isn’t drawn). Each dot on the graph is right above its block."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Twice as far, twice the force: that’s Hooke’s law again. The line slopes down because the force is always opposite to Δ<i>x</i>. Its slope is −<i>k</i>, here −20 N/m.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>m</i><i>a</i><sub>x</sub> = −<i>k</i>Δ<i>x</i> comes from",
+     "start": "<p>Our block is on the frictionless floor, to the right of equilibrium.</p>",
+     "steps": [
+      {
+       "text": "<p>The floor’s push balances the weight. So the net force is just the spring’s force.</p>",
+       "eq": "<i>F</i><sub>net</sub> = <i>F</i><sub>s</sub>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of the block at the right of equilibrium: the spring’s force F s to the left, the normal force F N up and gravity F g down, equally long. The acceleration points left.",
+         "accel": {
+          "dir": 180
+         },
+         "long": 52,
+         "forces": [
+          {
+           "label": "<i>F</i><sub>s</sub> (spring)",
+           "dir": 180,
+           "size": 0.7
+          },
+          {
+           "label": "<i>F</i><sub>N</sub> (floor)",
+           "dir": 90,
+           "size": 1
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> (Earth)",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Net force = mass × acceleration (Newton’s second law, topic 2.5). The small <i>x</i> means “along the floor.”</p>",
+       "eq": "<i>F</i><sub>s</sub> = <i>m</i><i>a</i><sub>x</sub>"
+      },
+      {
+       "text": "<p>Hooke’s law gives the same force. The spring is relaxed at equilibrium, so Δ<i>x</i> is also its stretch.</p>",
+       "eq": "<i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>"
+      },
+      {
+       "text": "<p>Both equal <i>F</i><sub>s</sub>, so they equal each other.</p>",
+       "eq": "<i>m</i><i>a</i><sub>x</sub> = −<i>k</i>Δ<i>x</i>"
+      }
+     ],
+     "result": "<i>m</i><i>a</i><sub>x</sub> = −<i>k</i>Δ<i>x</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of the object",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>a</i><sub>x</sub>",
+       "means": "its acceleration",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>k</i>",
+       "means": "spring constant",
+       "unit": "N/m"
+      },
+      {
+       "sym": "Δ<i>x</i>",
+       "means": "displacement from equilibrium",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>An ideal spring and no friction, with Δ<i>x</i> measured from equilibrium.</p>",
+     "sense": "<p>On the right, Δ<i>x</i> is +, so <i>a</i><sub>x</sub> is −: it points back. In the middle, both are 0.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Simple harmonic motion (SHM)",
+     "html": "<p>An object is in SHM when the restoring force on it is <b>proportional to its displacement from equilibrium</b>. Double one, and the other doubles.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>m</i><i>a</i><sub>x</sub> = −<i>k</i>Δ<i>x</i>",
+     "intro": "<p>Measure Δ<i>x</i> from equilibrium, with its sign.</p>",
+     "items": [
+      {
+       "title": "Right after you let go",
+       "situation": "<p>Our 2 kg block (<i>k</i> = 20 N/m) is let go at Δ<i>x</i> = +0.30 m. Find its acceleration.</p>",
+       "setup": [
+        "(2 kg)<i>a</i><sub>x</sub> = −(20 N/m)(+0.30 m)",
+        "<i>a</i><sub>x</sub> = (−6.0 N)/(2 kg) = −3.0 m/s<sup>2</sup>"
+       ],
+       "note": "<p>To the left. Halfway back, it’s half as big.</p>"
+      },
+      {
+       "title": "Only letters",
+       "situation": "<p>A block of mass <i>m</i> is a distance <i>d</i> to the left of equilibrium. Find its acceleration.</p>",
+       "setup": [
+        "<i>m</i><i>a</i><sub>x</sub> = −<i>k</i>(−<i>d</i>) = +<i>k</i><i>d</i>",
+        "<i>a</i><sub>x</sub> = +<i>k</i><i>d</i>/<i>m</i>"
+       ],
+       "note": "<p>Plus: to the right.</p>"
+      },
+      {
+       "title": "The hanging block",
+       "situation": "<p>The 2 kg block hanging on its spring (<i>k</i> = 20 N/m) is 0.30 m below equilibrium. Up is +. Find its acceleration.</p>",
+       "setup": [
+        "(2 kg)<i>a</i><sub>y</sub> = −(20 N/m)(−0.30 m)",
+        "<i>a</i><sub>y</sub> = (+6.0 N)/(2 kg) = +3.0 m/s<sup>2</sup>"
+       ],
+       "note": "<p>Up: the same 6 N as in the first example. Measure from equilibrium, and gravity drops out. (Go deeper shows why.)</p>"
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: using the constant-acceleration equations",
+     "html": "<p>This acceleration changes from place to place, so the equations of topic 1.2 don’t work. To find a speed, use energy (topic 3.4).</p>"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "title": "A hanging block: why gravity drops out",
+     "start": "<p>A block hangs from a spring. At equilibrium, the stretch is <i>s</i>. Down is +. Now the block is Δ<i>y</i> below equilibrium.</p>",
+     "steps": [
+      {
+       "text": "<p>The whole stretch is now <i>s</i> + Δ<i>y</i>, and the spring pulls up (−).</p>",
+       "eq": "<i>F</i><sub>s</sub> = −<i>k</i>(<i>s</i> + Δ<i>y</i>)"
+      },
+      {
+       "text": "<p>Add gravity, which points down (+).</p>",
+       "eq": "<i>F</i><sub>net</sub> = <i>m</i><i>g</i> − <i>k</i>(<i>s</i> + Δ<i>y</i>)"
+      },
+      {
+       "text": "<p>Multiply out the parentheses.</p>",
+       "eq": "<i>F</i><sub>net</sub> = <i>m</i><i>g</i> − <i>k</i><i>s</i> − <i>k</i>Δ<i>y</i>"
+      },
+      {
+       "text": "<p>At equilibrium, the forces balance: <i>k</i><i>s</i> = <i>m</i><i>g</i>. So the first two parts cancel.</p>",
+       "eq": "<i>F</i><sub>net</sub> = −<i>k</i>Δ<i>y</i>"
+      }
+     ],
+     "result": "<i>m</i><i>a</i><sub>y</sub> = −<i>k</i>Δ<i>y</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "Δ<i>y</i>",
+       "means": "displacement from the hanging equilibrium",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>a</i><sub>y</sub>",
+       "means": "the block’s acceleration, down is +",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of the block",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>k</i>",
+       "means": "spring constant",
+       "unit": "N/m"
+      }
+     ],
+     "when": "<p>An ideal spring that stays stretched, no air resistance, and Δ<i>y</i> measured from equilibrium.</p>",
+     "sense": "<p>It’s the same rule as on the floor. Gravity only moves the equilibrium position.</p>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "A block with a spring on each side",
+     "problem": "<p>A block on a frictionless floor sits between two springs. Both have constant <i>k</i> and are relaxed at equilibrium. You move the block right by Δ<i>x</i>. What is the net force on it? Will it move in SHM?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A block sits between two walls with a spring on each side. It has been moved to the right of a dashed line, so the left spring is stretched and the right spring is squeezed.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 14,
+         "y2": 66,
+         "side": "left"
+        },
+        {
+         "k": "wall",
+         "x": 270,
+         "y1": 14,
+         "y2": 66,
+         "side": "right"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 270,
+         "y": 66
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          48
+         ],
+         "to": [
+          163,
+          48
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "spring",
+         "from": [
+          207,
+          48
+         ],
+         "to": [
+          270,
+          48
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 185,
+         "ground": 66,
+         "w": 44,
+         "h": 36
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           145,
+           8
+          ],
+          [
+           145,
+           90
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          145,
+          84
+         ],
+         "to": [
+          185,
+          84
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 193,
+         "y": 85,
+         "text": "Δ<i>x</i>",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>The left spring is stretched by Δ<i>x</i>. It pulls left: −<i>k</i>Δ<i>x</i>.</p>",
+      "<p>The right spring is squeezed by Δ<i>x</i>. It pushes left too: −<i>k</i>Δ<i>x</i>.</p>",
+      "<p>Add them: <i>F</i><sub>net</sub> = −2<i>k</i>Δ<i>x</i>.</p>"
+     ],
+     "answer": "<p><i>F</i><sub>net</sub> = −2<i>k</i>Δ<i>x</i>. Yes, it’s SHM: the force points back and is proportional to Δ<i>x</i>. The pair acts like one spring with constant 2<i>k</i>.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Repeating isn’t enough",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A bouncing ball at three heights in the air: high, halfway and low. The gravity arrow on it points down and is equally long all three times.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 250,
+         "y": 176
+        },
+        {
+         "k": "ball",
+         "x": 50,
+         "y": 30,
+         "r": 10
+        },
+        {
+         "k": "arrow",
+         "from": [
+          50,
+          40
+         ],
+         "to": [
+          50,
+          72
+         ],
+         "kind": "force",
+         "label": ""
+        },
+        {
+         "k": "text",
+         "x": 50,
+         "y": 196,
+         "text": "high",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 130,
+         "y": 78,
+         "r": 10
+        },
+        {
+         "k": "arrow",
+         "from": [
+          130,
+          88
+         ],
+         "to": [
+          130,
+          120
+         ],
+         "kind": "force",
+         "label": ""
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 196,
+         "text": "halfway",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 210,
+         "y": 126,
+         "r": 10
+        },
+        {
+         "k": "arrow",
+         "from": [
+          210,
+          136
+         ],
+         "to": [
+          210,
+          168
+         ],
+         "kind": "force",
+         "label": ""
+        },
+        {
+         "k": "text",
+         "x": 210,
+         "y": 196,
+         "text": "low",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "A ball in the air, between bounces. Blue: gravity, the only force on it."
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A sketch graph of net force against displacement from equilibrium. The block on a spring gives a straight line through zero that slopes down. The bouncing ball in the air gives a flat dashed line below zero.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           14,
+           70
+          ],
+          [
+           246,
+           70
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           130,
+           8
+          ],
+          [
+           130,
+           134
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 138,
+         "y": 6,
+         "text": "net force",
+         "anchor": "start",
+         "size": 11
+        },
+        {
+         "k": "text",
+         "x": 250,
+         "y": 71,
+         "text": "Δ<i>x</i>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           26,
+           16
+          ],
+          [
+           234,
+           124
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           134,
+           97
+          ],
+          [
+           234,
+           97
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 240,
+         "y": 124,
+         "text": "block on a spring",
+         "anchor": "start",
+         "size": 11
+        },
+        {
+         "k": "text",
+         "x": 240,
+         "y": 97,
+         "text": "ball in the air",
+         "anchor": "start",
+         "size": 11
+        }
+       ],
+       "caption": "The ball’s equilibrium is where it would rest on the floor. Up is +, so its line is below zero."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Motion that repeats, with every cycle taking the same time, is <b>periodic</b>. A ball that always bounces to the same height is periodic. But in the air, high or low, the force on it is <i>m</i><i>g</i>. It doesn’t grow with distance, so this isn’t SHM.</p><p>SHM is one special kind of periodic motion: the kind whose force graph is a straight line through zero that slopes down.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Sketch a graph that shows SHM",
+     "problem": "<p>Our 2 kg block (<i>k</i> = 20 N/m) turns around at Δ<i>x</i> = +0.30 m and −0.30 m. Sketch a graph of its acceleration (vertical axis) against Δ<i>x</i> (horizontal axis). What is the slope?</p>",
+     "steps": [
+      "<p>Divide both sides of <i>m</i><i>a</i><sub>x</sub> = −<i>k</i>Δ<i>x</i> by <i>m</i>:<br><i>a</i><sub>x</sub> = −(<i>k</i>/<i>m</i>)Δ<i>x</i></p>",
+      "<p><i>k</i> and <i>m</i> never change. So it’s a straight line through zero, with slope −<i>k</i>/<i>m</i>.</p>",
+      "<p><i>k</i>/<i>m</i> = 20/2 = 10. So at +0.30 m, <i>a</i><sub>x</sub> = −(10)(0.30) = −3.0 m/s<sup>2</sup>. At −0.30 m, it’s +3.0 m/s<sup>2</sup>. Join these two ends.</p>"
+     ],
+     "answer": "<p>A straight line. Its slope is −<i>k</i>/<i>m</i> = −10 m/s<sup>2</sup> for each meter.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Acceleration against displacement: a straight line from 3 m/s² at −0.30 m, through zero, to −3 m/s² at 0.30 m. It stops at both ends.",
+       "xLabel": "Displacement from equilibrium (m)",
+       "yLabel": "Acceleration (m/s²)",
+       "x": {
+        "min": -0.4,
+        "max": 0.4,
+        "ticks": [
+         -0.3,
+         -0.15,
+         0,
+         0.15,
+         0.3
+        ]
+       },
+       "y": {
+        "min": -4,
+        "max": 4,
+        "ticks": [
+         -3,
+         -1.5,
+         0,
+         1.5,
+         3
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           -0.3,
+           3
+          ],
+          [
+           0.3,
+           -3
+          ]
+         ],
+         "mode": "points line"
+        }
+       ],
+       "caption": "The line ends at the turning points."
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>The table shows the net force on four objects at three displacements. Which one can be in SHM?</p>",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Net force in newtons at displacements of 0.1, 0.2 and 0.3 meters. P: −2, −2, −2. Q: −1, −4, −9. R: −2, −4, −6. S: 2, 4, 6.",
+       "headers": [
+        "Δ<i>x</i> (m)",
+        "P (N)",
+        "Q (N)",
+        "R (N)",
+        "S (N)"
+       ],
+       "rows": [
+        [
+         "0.1",
+         "−2",
+         "−1",
+         "−2",
+         "+2"
+        ],
+        [
+         "0.2",
+         "−2",
+         "−4",
+         "−4",
+         "+4"
+        ],
+        [
+         "0.3",
+         "−2",
+         "−9",
+         "−6",
+         "+6"
+        ]
+       ]
+      }
+     ],
+     "choices": [
+      "Object P",
+      "Object Q",
+      "Object R",
+      "Object S"
+     ],
+     "answer": 2,
+     "explain": "<p><b>R’s force points back, and it doubles when the displacement doubles.</b></p><ul><li>P’s force never grows.</li><li>Q’s grows too fast: twice as far gives 4 times the force.</li><li>S’s pushes away from equilibrium.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a block in a V-shaped track",
+     "q": "<p>A block slides down one frictionless slope and up the other, again and again. Is its motion simple harmonic?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two equally steep, frictionless ramps meet at the bottom and make a V. A block is high on the left ramp.",
+       "items": [
+        {
+         "k": "poly",
+         "pts": [
+          [
+           10,
+           18
+          ],
+          [
+           135,
+           90.2
+          ],
+          [
+           10,
+           90.2
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           260,
+           18
+          ],
+          [
+           135,
+           90.2
+          ],
+          [
+           260,
+           90.2
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 60.5,
+         "y": 34.5,
+         "w": 34,
+         "h": 22,
+         "rot": -30
+        },
+        {
+         "k": "angle",
+         "x": 135,
+         "y": 90.2,
+         "r": 30,
+         "from": 150,
+         "to": 180,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "angle",
+         "x": 135,
+         "y": 90.2,
+         "r": 30,
+         "from": 0,
+         "to": 30,
+         "label": "<i>θ</i>"
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "Yes, because it repeats",
+      "Yes, because the force always points back to the bottom",
+      "No, because the force along the slope is the same size everywhere",
+      "No, because it isn’t periodic"
+     ],
+     "answer": 2,
+     "explain": "<p><b>The force along the slope is <i>m</i><i>g</i> sin <i>θ</i> (topic 2.2), near the bottom or far from it. It doesn’t grow with distance.</b></p><ul><li>Repeating isn’t enough.</li><li>Pointing back isn’t enough either. The force must also be proportional to the displacement.</li><li>It is periodic: with no friction, every trip takes the same time.</li></ul>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: is this motion simple harmonic?",
+     "html": "<ul><li><b>Set up:</b> attach a cart to a spring on a level, low-friction track. Mark where the cart rests. That’s equilibrium.</li><li><b>Measure:</b> hold the cart still at five or more places on both sides with a force sensor. Write down the force and the displacement from your mark, with signs.</li><li><b>Graph:</b> put the spring’s force on the vertical axis and displacement on the horizontal axis. Your pull is equal and opposite to the spring’s, so flip its sign.</li><li><b>Decide:</b> if the points make a straight line through zero that slopes down, the motion is SHM. The slope is −<i>k</i>.</li><li><b>Watch for:</b> friction. It changes the force you need, so tap the track before each reading.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "A pendulum, for small swings",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pendulum: a small ball hangs on a string from a fixed point, the pivot. The string makes an angle theta with a dashed vertical line, and the ball is to the right of the line. Gravity on the ball points straight down. The string’s pull points along the string toward the pivot.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 70,
+         "x2": 150,
+         "y": 16
+        },
+        {
+         "k": "circle",
+         "x": 110,
+         "y": 16,
+         "r": 130,
+         "from": 235,
+         "to": 305,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           110,
+           16
+          ],
+          [
+           110,
+           162
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           110,
+           16
+          ],
+          [
+           175.0,
+           128.6
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 110,
+         "y": 16,
+         "style": "pin"
+        },
+        {
+         "k": "ball",
+         "id": "b",
+         "x": 175.0,
+         "y": 128.6,
+         "r": 10
+        },
+        {
+         "k": "angle",
+         "x": 110,
+         "y": 16,
+         "r": 36,
+         "from": 270,
+         "to": 300,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          175.0,
+          138.6
+         ],
+         "to": [
+          175.0,
+          182.6
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>g</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          170.0,
+          119.9
+         ],
+         "to": [
+          151.0,
+          87.0
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>T</sub>"
+        },
+        {
+         "k": "text",
+         "x": 110,
+         "y": 174,
+         "text": "equilibrium",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 193.0,
+         "y": 128.6,
+         "text": "bob",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 101,
+         "y": 31,
+         "text": "pivot",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "<i>F</i><sub>T</sub>: the string’s pull (tension). <i>F</i><sub>g</sub>: gravity. The angle is drawn large so that you can see it."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The ball is called the <b>bob</b>. It swings around a fixed point, the pivot. So use the angle <i>θ</i> (“theta”) in place of Δ<i>x</i>, and torque <i>τ</i> (“tau,” topic 5.3) in place of force. Equilibrium is straight down.</p><p>In a small swing, the torque is proportional to the angle. So it’s SHM. Here’s why.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>τ</i> ≈ −(<i>m</i><i>g</i><i>ℓ</i>)<i>θ</i> comes from",
+     "start": "<p>The bob’s mass is <i>m</i>, and the string’s length is <i>ℓ</i> (a curly L). Counterclockwise is +. (≈ means “about equal to.”)</p>",
+     "steps": [
+      {
+       "text": "<p>The string pulls straight at the pivot, so only gravity makes a torque. It’s a <b>restoring torque</b>: it turns the bob back, here clockwise, so −. Torque is lever arm × force.</p>",
+       "eq": "<i>τ</i> = −<i>r</i><sub>⊥</sub>(<i>m</i><i>g</i>)"
+      },
+      {
+       "text": "<p>The lever arm <i>r</i><sub>⊥</sub> is how far the bob is to the side. It’s opposite <i>θ</i>, and the string is the longest side. So use sine.</p>",
+       "eq": "<i>r</i><sub>⊥</sub> = <i>ℓ</i> sin <i>θ</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A right triangle. Its corners are the pivot, the ball, and the point straight below the pivot at the ball’s height. The string, length ℓ, is the longest side. Theta is the angle at the pivot. The level side across from theta is the lever arm, r perpendicular.",
+         "items": [
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             14
+            ],
+            [
+             40,
+             117.9
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             14
+            ],
+            [
+             100.0,
+             117.9
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             117.9
+            ],
+            [
+             100.0,
+             117.9
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             108.9
+            ],
+            [
+             49,
+             108.9
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             49,
+             108.9
+            ],
+            [
+             49,
+             117.9
+            ]
+           ]
+          },
+          {
+           "k": "pivot",
+           "x": 40,
+           "y": 14,
+           "style": "pin"
+          },
+          {
+           "k": "dot",
+           "x": 100.0,
+           "y": 117.9
+          },
+          {
+           "k": "angle",
+           "x": 40,
+           "y": 14,
+           "r": 34,
+           "from": 270,
+           "to": 300,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "text",
+           "x": 82.0,
+           "y": 62.0,
+           "text": "<i>ℓ</i>",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 70.0,
+           "y": 132.9,
+           "text": "<i>r</i><sub>⊥</sub>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 52,
+           "y": 12,
+           "text": "pivot",
+           "anchor": "start",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 110.0,
+           "y": 117.9,
+           "text": "bob",
+           "anchor": "start",
+           "size": 12,
+           "muted": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Put that in.</p>",
+       "eq": "<i>τ</i> = −<i>m</i><i>g</i><i>ℓ</i> sin <i>θ</i>"
+      },
+      {
+       "text": "<p>With <i>θ</i> in radians, the bob’s arc is <i>ℓ</i><i>θ</i> long (topic 5.1). For a small angle, the arc is almost flat, so it almost matches <i>r</i><sub>⊥</sub>.</p>",
+       "eq": "<i>ℓ</i><i>θ</i> ≈ <i>ℓ</i> sin <i>θ</i>  →  <i>θ</i> ≈ sin <i>θ</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Two pendulums with equally long strings. At 60 degrees, the dashed arc from the lowest point to the ball is clearly longer than the level line from the vertical to the ball. At 15 degrees, the arc and the level line almost lie on top of each other.",
+         "items": [
+          {
+           "k": "line",
+           "pts": [
+            [
+             14,
+             12
+            ],
+            [
+             14,
+             142
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             14,
+             12
+            ],
+            [
+             126.6,
+             77.0
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             14,
+             77.0
+            ],
+            [
+             126.6,
+             77.0
+            ]
+           ]
+          },
+          {
+           "k": "circle",
+           "x": 14,
+           "y": 12,
+           "r": 130,
+           "from": 270,
+           "to": 330,
+           "dash": true,
+           "muted": false
+          },
+          {
+           "k": "pivot",
+           "x": 14,
+           "y": 12,
+           "style": "pin"
+          },
+          {
+           "k": "dot",
+           "x": 126.6,
+           "y": 77.0
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             192,
+             12
+            ],
+            [
+             192,
+             142
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             192,
+             12
+            ],
+            [
+             225.6,
+             137.6
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             192,
+             137.6
+            ],
+            [
+             225.6,
+             137.6
+            ]
+           ]
+          },
+          {
+           "k": "circle",
+           "x": 192,
+           "y": 12,
+           "r": 130,
+           "from": 270,
+           "to": 285,
+           "dash": true,
+           "muted": false
+          },
+          {
+           "k": "pivot",
+           "x": 192,
+           "y": 12,
+           "style": "pin"
+          },
+          {
+           "k": "dot",
+           "x": 225.6,
+           "y": 137.6
+          },
+          {
+           "k": "text",
+           "x": 34,
+           "y": 164,
+           "text": "60°: not close",
+           "anchor": "start",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 180,
+           "y": 164,
+           "text": "15°: a close match",
+           "anchor": "start",
+           "size": 12,
+           "muted": true
+          }
+         ],
+         "caption": "Dashed: the arc. Solid level line: <i>r</i><sub>⊥</sub>."
+        }
+       ]
+      },
+      {
+       "text": "<p>So put <i>θ</i> in place of sin <i>θ</i>.</p>",
+       "eq": "<i>τ</i> ≈ −(<i>m</i><i>g</i><i>ℓ</i>)<i>θ</i>"
+      }
+     ],
+     "result": "<i>τ</i> ≈ −(<i>m</i><i>g</i><i>ℓ</i>)<i>θ</i>",
+     "sheet": false,
+     "work": true,
+     "symbols": [
+      {
+       "sym": "<i>τ</i>",
+       "means": "gravity’s torque about the pivot",
+       "unit": "N·m"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of the bob",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "gravitational field strength",
+       "unit": "N/kg"
+      },
+      {
+       "sym": "<i>ℓ</i>",
+       "means": "length, pivot to the middle of the bob",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "angle from straight down",
+       "unit": "rad"
+      }
+     ],
+     "when": "<p>Small swings only, with <i>θ</i> in radians.</p>",
+     "sense": "<p>It’s the same pattern as <i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>: −(a constant) × how far from equilibrium.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "How big is too big?",
+     "intro": "<p>A 1 kg bob on a 1 m string, so <i>m</i><i>g</i><i>ℓ</i> = 10 N·m. Compare the real size of the torque with the small-angle rule.</p>",
+     "params": [
+      {
+       "id": "a",
+       "label": "Angle from straight down",
+       "sym": "<i>θ</i>",
+       "min": 0,
+       "max": 90,
+       "step": 5,
+       "value": 10,
+       "unit": "°"
+      }
+     ],
+     "values": [
+      {
+       "id": "q",
+       "label": "Angle in radians",
+       "sym": "<i>θ</i>",
+       "expr": "a*pi/180",
+       "unit": "rad",
+       "digits": 2
+      },
+      {
+       "id": "R",
+       "label": "Real torque",
+       "sym": "<i>m</i><i>g</i><i>ℓ</i> sin <i>θ</i>",
+       "expr": "10*sin(q)",
+       "unit": "N·m",
+       "digits": 1
+      },
+      {
+       "id": "L",
+       "label": "Small-angle rule",
+       "sym": "<i>m</i><i>g</i><i>ℓ</i><i>θ</i>",
+       "expr": "10*q",
+       "unit": "N·m",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Size of the torque against angle. The small-angle rule is a straight line. The real torque follows it closely up to about 15 degrees, then bends away below it. At {a|0} degrees the real torque is {R|1} N·m and the rule gives {L|1} N·m.",
+       "xLabel": "Angle (°)",
+       "yLabel": "Size of torque (N·m)",
+       "x": {
+        "min": 0,
+        "max": 90,
+        "ticks": [
+         0,
+         15,
+         30,
+         45,
+         60,
+         75,
+         90
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 16,
+        "ticks": [
+         0,
+         4,
+         8,
+         12,
+         16
+        ]
+       },
+       "curves": [
+        {
+         "name": "real torque",
+         "y": "10*sind(x)"
+        },
+        {
+         "name": "small-angle rule",
+         "y": "10*x*pi/180",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "a",
+         "y": "R",
+         "text": ""
+        },
+        {
+         "x": "a",
+         "y": "L",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pendulum at {a|0} degrees from straight down, with gravity pulling the bob down.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           10,
+           4
+          ],
+          [
+           10,
+           4
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           190,
+           190
+          ],
+          [
+           190,
+           190
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           24,
+           16
+          ],
+          [
+           24,
+           160
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 24,
+         "y": 16,
+         "r": 130,
+         "from": 270,
+         "to": 360,
+         "muted": true
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           24,
+           16
+          ],
+          [
+           "=24+130*sind(a)",
+           "=16+130*cosd(a)"
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 24,
+         "y": 16,
+         "style": "pin"
+        },
+        {
+         "k": "ball",
+         "x": "=24+130*sind(a)",
+         "y": "=16+130*cosd(a)",
+         "r": 9
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=24+130*sind(a)",
+          "=25+130*cosd(a)"
+         ],
+         "to": [
+          "=24+130*sind(a)",
+          "=61+130*cosd(a)"
+         ],
+         "kind": "force"
+        }
+       ],
+       "caption": "Blue: gravity on the bob."
+      }
+     ],
+     "play": {
+      "param": "a",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Drag to 15°. The two torques stay together: both are 2.6 N·m.</p>",
+      "<p>Go on to 60°. The real torque is 8.7 N·m, not 10.5. A swing this big still repeats, but it isn’t SHM.</p>"
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Small angles and radians",
+     "html": "<ul><li>There’s no official limit for “small,” but many books use 15°.</li><li>1 rad is about 57°, so 15° is 0.26 rad. And sin 15° is 0.26 too.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>You hold a pendulum at 5°, then at 10°. How big is gravity’s torque at 10°, compared with 5°?</p>",
+     "choices": [
+      "About twice as big",
+      "The same, because the weight is the same",
+      "About 4 times as big",
+      "Half as big"
+     ],
+     "answer": 0,
+     "explain": "<p><b>For small angles, the torque is proportional to the angle.</b></p><ul><li>The weight is the same, but its lever arm doubles.</li><li>“4 times” would mean it grows with <i>θ</i><sup>2</sup>.</li><li>“Half” is backward.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Is it SHM?”</b> “It repeats” isn’t enough. Say that the restoring force (or torque) is proportional to the displacement from equilibrium.</li><li><b>“Derive”:</b> start with <i>F</i><sub>net</sub> = <i>ma</i> at a displacement Δ<i>x</i>. Work until the net force is a negative constant × Δ<i>x</i>.</li><li><b>“Explain”:</b> don’t mix up force and speed. Where one is largest, the other is zero.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a pendulum at the bottom of its swing",
+     "q": "<p>A bob swings through its lowest point. What’s true right then?</p>",
+     "choices": [
+      "The torque and the net force are both zero",
+      "The torque is zero, but the net force points up",
+      "The torque is at its largest, and the net force points up",
+      "The torque is zero, but the net force points forward"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Gravity’s line of action goes through the pivot, so there’s no torque. But the bob is moving in a circle, so it needs a net force toward the center: up (topic 2.9).</b></p><ul><li>“Both zero” forgets that moving in a circle takes a net force.</li><li>The torque is largest at the ends of the swing.</li><li>Nothing pushes the bob forward. It’s already moving.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "A pendulum at 10°: forces and torque",
+     "problem": "<p>A 1.0 kg bob hangs on a 1.0 m string. You let go of it at 10°, on the right. Counterclockwise is +.</p><p>(a) Draw its free-body diagram just after you let go.<br>(b) Find gravity’s torque about the pivot.<br>(c) Does the small-angle rule give the same answer?</p>",
+     "steps": [
+      "<p>Two forces: the string pulls along itself, toward the pivot. Gravity pulls straight down, (1.0 kg)(10 N/kg) = 10 N.</p>",
+      "<p>Lever arm: <i>r</i><sub>⊥</sub> = <i>ℓ</i> sin <i>θ</i> = (1.0 m)(sin 10°) = 0.174 m.</p>",
+      "<p>Torque: <i>τ</i> = −(0.174 m)(10 N) = −1.74 N·m. The minus means clockwise, back down.</p>",
+      "<p>Rule: 10° × (2π rad)/(360°) = 0.175 rad. Then <i>τ</i> ≈ −(10 N·m)(0.175) = −1.75 N·m.</p>"
+     ],
+     "answer": "<p>(a) See the diagram. (b) About −1.7 N·m. (c) Yes: −1.74 and −1.75 differ by less than 1%.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the bob just after it is let go: the string’s pull, 9.8 N, up and slightly to the left along the string; gravity, 10 N, straight down. The acceleration points left and slightly down, along the arc.",
+       "caption": "Only two forces. Neither one is called “restoring force.”",
+       "accel": {
+        "dir": 190
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>T</sub> (string)",
+         "dir": 100,
+         "size": 9.848
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 10 N (Earth)",
+         "dir": 270,
+         "size": 10
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<b>Equilibrium</b> is where the net force is zero. A <b>restoring force</b> points back toward it.",
+  "In the middle: no net force, but top speed, so it shoots past. At a turning point: no speed, but the largest force.",
+  "<b>SHM:</b> the restoring force is proportional to the displacement from equilibrium, <i>m</i><i>a</i><sub>x</sub> = −<i>k</i>Δ<i>x</i>.",
+  "A graph of force against Δ<i>x</i> is a straight line through zero with slope −<i>k</i>. For acceleration, the slope is −<i>k</i>/<i>m</i>.",
+  "SHM is one special kind of <b>periodic</b> motion. A bouncing ball is periodic, but not SHM.",
+  "A pendulum is SHM only for small swings, when its torque is proportional to its angle."
+ ],
+ "vocab": [
+  {
+   "term": "equilibrium position",
+   "def": "The place where the net force on an object is zero."
+  },
+  {
+   "term": "restoring force",
+   "def": "A force that points back toward equilibrium, opposite to the displacement."
+  },
+  {
+   "term": "turning point",
+   "def": "Where the object stops for an instant and turns back."
+  },
+  {
+   "term": "oscillate",
+   "def": "To move back and forth over the same path, again and again."
+  },
+  {
+   "term": "cycle",
+   "def": "One full trip, there and back."
+  },
+  {
+   "term": "periodic motion",
+   "def": "Motion that repeats, with every cycle taking the same time."
+  },
+  {
+   "term": "simple harmonic motion (SHM)",
+   "def": "Periodic motion whose restoring force is proportional to the displacement from equilibrium."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What is an equilibrium position? Which way does a restoring force point?</p>",
+   "a": "<p>The place where the net force is zero. A restoring force points back toward it.</p>"
+  },
+  {
+   "q": "<p>A block on a spring reaches equilibrium, where the net force is zero. Why doesn’t it stop there?</p>",
+   "a": "<p>It arrives at top speed, and with no net force its velocity can’t change.</p>"
+  },
+  {
+   "q": "<p>A block slides back and forth on a spring. Where is its acceleration largest?</p>",
+   "a": "<p>At the turning points. It’s farthest from equilibrium there, so the force is largest.</p>"
+  },
+  {
+   "q": "<p>What makes a motion <em>simple harmonic</em>? How does that look on a graph of force against displacement?</p>",
+   "a": "<p>The restoring force is proportional to the displacement from equilibrium. The graph is a straight line through zero that slopes down (slope −<i>k</i> for a spring).</p>"
+  },
+  {
+   "q": "<p>How do you get <i>m</i><i>a</i><sub>x</sub> = −<i>k</i>Δ<i>x</i> for a block on a spring?</p>",
+   "a": "<p>The net force is <i>m</i><i>a</i><sub>x</sub> (Newton’s second law). On a level, frictionless floor, it’s just the spring’s force, −<i>k</i>Δ<i>x</i> (Hooke’s law).</p>"
+  },
+  {
+   "q": "<p>A block oscillates on a spring. Why can’t you find its speed with <i>v</i> = <i>v</i><sub>0</sub> + <i>a</i><i>t</i>?</p>",
+   "a": "<p>That needs a constant acceleration, and this one changes with position. Use energy instead.</p>"
+  },
+  {
+   "q": "<p>Name a motion that is periodic but not simple harmonic. Why isn’t it?</p>",
+   "a": "<p>A ball that always bounces to the same height. In the air, the force on it is always <i>m</i><i>g</i>. It doesn’t grow with distance.</p>"
+  },
+  {
+   "q": "<p>Why is a small pendulum swing simple harmonic, but not a big one?</p>",
+   "a": "<p>The torque is −<i>m</i><i>g</i><i>ℓ</i> sin <i>θ</i>. Only for small angles is sin <i>θ</i> ≈ <i>θ</i> (in radians), so only then is the torque proportional to the angle.</p>"
+  }
+ ]
+}

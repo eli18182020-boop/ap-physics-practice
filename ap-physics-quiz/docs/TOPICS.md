@@ -392,28 +392,73 @@ another; two bodies of similar mass circling each other.
 
 ## Unit 7 — Oscillations (5–8%)
 
-**7.1 Defining Simple Harmonic Motion.** Assessed: simple harmonic motion happens when the restoring force (net force)
-is proportional to the displacement from equilibrium and points back toward equilibrium, F = −kx; equilibrium
-position, displacement, amplitude A; a mass on a spring (horizontal or vertical: the vertical one oscillates about the
-new stretched equilibrium); a simple pendulum at small angles. Not assessed: damped and driven oscillations beyond
-qualitatively; physical pendulums.
+**7.1 Defining Simple Harmonic Motion.** Assessed: simple harmonic motion (SHM) is one special kind of periodic motion
+(motion that repeats in equal times); it happens when the restoring force grows in direct proportion to how far the
+object is from its equilibrium position, ma_x = −kΔx; a restoring force points opposite to that displacement, so back
+toward equilibrium (this is the minus sign); an equilibrium position is a place where the net force on the object or
+system is zero; a pendulum's swing counts as SHM as long as the angle stays small, since the restoring torque is then
+proportional to the angle. Consequences worth teaching, though not printed by College Board: periodic motion need not be
+SHM (a ball bouncing on a floor, or a pendulum with a large swing); the acceleration is a_x = −(k/m)Δx, not constant, so
+the equations of 1.2 do not apply, and graphs of net force or acceleration against displacement are straight lines
+through the origin with negative slope (−k and −k/m); the object passes through equilibrium without stopping, because of
+its inertia; a mass hanging on a vertical spring oscillates about the place where the stretch is mg/k, and its net force
+is −k times the displacement from **that** place; for a pendulum the torque about the pivot is −mgℓ sin θ, and sin θ ≈ θ
+(in radians) when θ is small. Cautions: here Δx is measured from equilibrium, while in F_s = −kΔx (2.8) it is measured
+from the relaxed length; the two are the same only when the spring force alone acts along the motion. At the bottom of
+its swing a pendulum has zero restoring torque, but its net force is not zero while it moves: it points up, toward the
+pivot (2.9). Limits: ideal springs, no friction or air resistance, small angles for pendulums (College Board gives no
+number; about 15° or less is a common rule). Not assessed: damped and driven oscillations, resonance; physical pendulums
+(swinging extended objects).
 
-**7.2 Frequency and Period of SHM.** Assessed: period T and frequency f = 1/T (hertz); angular frequency ω = 2πf;
-mass–spring period T_s = 2π√(m/k); pendulum period T_p = 2π√(ℓ/g); the period does not depend on the amplitude (for a
-pendulum, at small angles) and a pendulum's period does not depend on its mass; scaling (four times the mass doubles
-the period); finding k or g from measured periods (linearizing T² versus m or ℓ). Not assessed: physical pendulums,
-large-angle corrections.
+**7.2 Frequency and Period of SHM.** Assessed: the period and the frequency are related by T = 1/f; an object on an
+ideal spring has period T_s = 2π√(m/k); a simple pendulum displaced by a small angle has period T_p = 2π√(ℓ/g).
+Consequences worth teaching, though not printed by College Board: T in seconds is the time for one full cycle (there
+**and** back) and f in hertz is the number of cycles per second; T_s depends only on m and k, so not on g, and is the
+same for a horizontal and a vertical spring; T_p depends only on ℓ and g, so not on the mass of the bob; scaling (four
+times the mass on the same spring, or four times the length, doubles the period and halves the frequency; a stiffer
+spring shortens T_s; a larger g shortens T_p), including moving both oscillators to another planet; experiments that
+find k or g: time many cycles and divide, then linearize: T² against m has slope 4π²/k, and T² against ℓ has slope
+4π²/g. That the amplitude does not change the period is listed under 7.3. Limits: an ideal spring; a light string, with
+ℓ measured from the pivot to the center of a small bob, and small angles. Not on the exam's list (at most a simple
+optional extra): angular frequency, ω = 2πf. Not assessed: physical pendulums; corrections for large angles; the mass of
+the spring.
 
-**7.3 Representing and Analyzing SHM.** Assessed: x(t) = A cos(2πft) or A sin(2πft) depending on where it starts;
-position, velocity and acceleration graphs versus time and how they relate (velocity is greatest at equilibrium and
-zero at the turning points; acceleration is greatest at the turning points, opposite the displacement, and zero at
-equilibrium); reading A, T and f from graphs; motion diagrams and free-body diagrams at key points. Not assessed:
-phase constants in calculations; calculus.
+**7.3 Representing and Analyzing SHM.** Assessed: the displacement measured from equilibrium is x = A cos(2πft) or
+x = A sin(2πft); displacement, velocity and acceleration each have maxima, minima and zeros, and knowing where and when
+these happen is the way to describe the motion in words; the period is the same at every amplitude; finding and
+analyzing the properties of SHM (A, T, f, turning points, directions) from graphs. Consequences worth teaching, though
+not printed by College Board: the amplitude A is the largest distance from equilibrium, half the distance between the
+turning points, and the object travels 4A in one period; use cos when it is released from rest at x = +A at t = 0, sin
+when it passes equilibrium in the + direction at t = 0, and a minus sign in front for the opposite starts; at the
+turning points x = ±A the velocity is zero and the acceleration has its largest size, kA/m on a spring, pointing back
+toward equilibrium (most negative at +A, most positive at −A); at equilibrium the acceleration is zero and the speed is
+largest, with the velocity at its maximum going one way and at its minimum (most negative) going the other; velocity is
+the slope of the x–t graph and acceleration is the slope of the v–t graph (1.3), so each graph is a quarter period ahead
+of the one before it, and the a–t graph (like the net force–time graph) is the x–t graph's shape upside down; a larger
+amplitude brings proportionally larger forces and speeds, which is why the longer trip takes the same time; free-body
+diagrams at the turning points and at equilibrium that agree with the graphs. Limits: 2πft is in radians, so set the
+calculator to radians; velocity and acceleration against time as sketches with their maxima, minima and zeros; for a
+pendulum, small angles only. Not on the exam's list (at most a simple optional extra): equations for v(t) and a(t);
+v_max = 2πA/T. Not assessed: phase constants; calculus.
 
-**7.4 Energy of Simple Harmonic Oscillators.** Assessed: total mechanical energy of a mass–spring system E = ½kA²; it
-moves back and forth between kinetic and potential energy (½kA² = ½mv_max²); energy bar charts and energy–position
-graphs; a pendulum's energy as K and mgh; doubling the amplitude quadruples the energy but leaves the period the same.
-Not assessed: energy loss rates in damped systems.
+**7.4 Energy of Simple Harmonic Oscillators.** Assessed: kinetic and potential energy together make up the whole energy
+of a system in SHM, E_total = U + K, and by energy conservation this total stays constant; K is largest when U is
+smallest, and U is largest when K is smallest; the smallest K is zero; a different amplitude means a different largest
+U, and so a different total energy; for an object on a spring, E_total = ½kA² (the exam's equation sheet does not print
+it). Consequences worth teaching, though not printed by College Board: K is zero at the turning points, where all of the
+energy that changes back and forth is potential, and largest at equilibrium; for a horizontal spring ½kA² = ½mv² + ½kx²
+at every position, so ½kA² = ½mv_max² and v_max = A√(k/m); doubling A gives four times the energy and twice the maximum
+speed with the same period; E_total depends on k and A, not on m, so a heavier block with the same amplitude has the
+same energy and maximum K but a smaller maximum speed and a longer period; a pendulum trades K for the gravitational
+potential energy mgΔy of the Earth–bob system, so v_max = √(2gh) when it is released from rest a height h above the
+bottom; energy bar charts at the turning points and at equilibrium that agree with the free-body diagrams there; graphs
+of K, U and their total against position (parabolas and a flat line) and against time (K and U each peak twice in one
+period); clay dropped straight down onto a sliding block and sticking: at a turning point A and E_total stay the same,
+at equilibrium both get smaller (a perfectly inelastic collision, Unit 4), and the period gets longer either way.
+Cautions: name the system, since the potential energy belongs to the object and spring (or object and Earth) together;
+the smallest U is zero only if the zero is chosen at equilibrium; on a vertical spring ½kA² counts the spring's and
+gravity's potential energy together, measured from equilibrium, so it is not the spring's ½k(Δx)² alone. Limits: no
+friction or air resistance, so mechanical energy is constant. Not assessed: how fast a damped oscillator loses energy.
 
 ## Unit 8 — Fluids (10–15%)
 
