@@ -9103,5 +9103,2431 @@
     ]
    }
   ]
+ },
+ {
+  "id": "U6A",
+  "kind": "long",
+  "type": "Qualitative/Quantitative Translation",
+  "points": 8,
+  "title": "Nereid, a moon of Neptune",
+  "topics": [
+   "6.4",
+   "6.6"
+  ],
+  "unit": 6,
+  "intro": "<p>Nereid is a small moon of Neptune. Its orbit is a long ellipse. At its closest point, N, it is a distance <i>d</i> from Neptune’s center. At its farthest point, F, it is a distance 7<i>d</i> from Neptune’s center. At N and at F, its velocity is at a right angle to the line from Neptune’s center.</p><p>Neptune has mass <i>M</i>. Nereid’s mass, <i>m</i>, is far smaller, so treat Neptune as at rest and Nereid as a small object. Ignore the Sun and Neptune’s other moons. Then Neptune’s gravity is the only force on Nereid.</p><p>The system is Nereid and Neptune. Its gravitational potential energy <i>U</i><sub>G</sub> is zero when they are infinitely far apart. The axis goes through Neptune’s center, at a right angle to the orbit. In the picture, Nereid moves counterclockwise, which is +.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A long elliptical orbit with Neptune near its left end. Point N is the left end of the orbit, a distance d from Neptune’s center. Point F is the right end, a distance 7d from Neptune’s center. Nereid moves around the orbit counterclockwise.",
+    "caption": "The orbit is to scale. Neptune and Nereid are drawn much too big.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        328,
+        116
+       ],
+       [
+        327.4,
+        107.2
+       ],
+       [
+        325.7,
+        98.5
+       ],
+       [
+        322.8,
+        90
+       ],
+       [
+        318.8,
+        81.6
+       ],
+       [
+        313.8,
+        73.5
+       ],
+       [
+        307.6,
+        65.7
+       ],
+       [
+        300.5,
+        58.3
+       ],
+       [
+        292.4,
+        51.4
+       ],
+       [
+        283.5,
+        44.9
+       ],
+       [
+        273.7,
+        39
+       ],
+       [
+        263.2,
+        33.6
+       ],
+       [
+        252,
+        28.9
+       ],
+       [
+        240.2,
+        24.9
+       ],
+       [
+        228,
+        21.5
+       ],
+       [
+        215.3,
+        18.9
+       ],
+       [
+        202.4,
+        17
+       ],
+       [
+        189.2,
+        15.8
+       ],
+       [
+        176,
+        15.5
+       ],
+       [
+        162.8,
+        15.8
+       ],
+       [
+        149.6,
+        17
+       ],
+       [
+        136.7,
+        18.9
+       ],
+       [
+        124,
+        21.5
+       ],
+       [
+        111.8,
+        24.9
+       ],
+       [
+        100,
+        28.9
+       ],
+       [
+        88.8,
+        33.6
+       ],
+       [
+        78.3,
+        39
+       ],
+       [
+        68.5,
+        44.9
+       ],
+       [
+        59.6,
+        51.4
+       ],
+       [
+        51.5,
+        58.3
+       ],
+       [
+        44.4,
+        65.7
+       ],
+       [
+        38.2,
+        73.5
+       ],
+       [
+        33.2,
+        81.6
+       ],
+       [
+        29.2,
+        90
+       ],
+       [
+        26.3,
+        98.5
+       ],
+       [
+        24.6,
+        107.2
+       ],
+       [
+        24,
+        116
+       ],
+       [
+        24.6,
+        124.8
+       ],
+       [
+        26.3,
+        133.5
+       ],
+       [
+        29.2,
+        142
+       ],
+       [
+        33.2,
+        150.4
+       ],
+       [
+        38.2,
+        158.5
+       ],
+       [
+        44.4,
+        166.3
+       ],
+       [
+        51.5,
+        173.7
+       ],
+       [
+        59.6,
+        180.6
+       ],
+       [
+        68.5,
+        187.1
+       ],
+       [
+        78.3,
+        193
+       ],
+       [
+        88.8,
+        198.4
+       ],
+       [
+        100,
+        203.1
+       ],
+       [
+        111.8,
+        207.1
+       ],
+       [
+        124,
+        210.5
+       ],
+       [
+        136.7,
+        213.1
+       ],
+       [
+        149.6,
+        215
+       ],
+       [
+        162.8,
+        216.2
+       ],
+       [
+        176,
+        216.5
+       ],
+       [
+        189.2,
+        216.2
+       ],
+       [
+        202.4,
+        215
+       ],
+       [
+        215.3,
+        213.1
+       ],
+       [
+        228,
+        210.5
+       ],
+       [
+        240.2,
+        207.1
+       ],
+       [
+        252,
+        203.1
+       ],
+       [
+        263.2,
+        198.4
+       ],
+       [
+        273.7,
+        193
+       ],
+       [
+        283.5,
+        187.1
+       ],
+       [
+        292.4,
+        180.6
+       ],
+       [
+        300.5,
+        173.7
+       ],
+       [
+        307.6,
+        166.3
+       ],
+       [
+        313.8,
+        158.5
+       ],
+       [
+        318.8,
+        150.4
+       ],
+       [
+        322.8,
+        142
+       ],
+       [
+        325.7,
+        133.5
+       ],
+       [
+        327.4,
+        124.8
+       ],
+       [
+        328,
+        116
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "ball",
+      "x": 62,
+      "y": 116,
+      "r": 13
+     },
+     {
+      "k": "ball",
+      "x": 24,
+      "y": 116,
+      "r": 4.5
+     },
+     {
+      "k": "ball",
+      "x": 328,
+      "y": 116,
+      "r": 4.5
+     },
+     {
+      "k": "text",
+      "x": 15,
+      "y": 116,
+      "text": "<b>N</b>",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "k": "text",
+      "x": 337,
+      "y": 116,
+      "text": "<b>F</b>",
+      "size": 12,
+      "anchor": "start"
+     },
+     {
+      "k": "text",
+      "x": 80,
+      "y": 116,
+      "text": "Neptune, <i>M</i>",
+      "size": 12,
+      "anchor": "start"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       207.9,
+       6.5
+      ],
+      "to": [
+       157.9,
+       6.5
+      ],
+      "kind": "mute"
+     },
+     {
+      "k": "ball",
+      "x": 217.9,
+      "y": 19.4,
+      "r": 4.5
+     },
+     {
+      "k": "text",
+      "x": 215.9,
+      "y": 37.4,
+      "text": "Nereid, <i>m</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        24,
+        125
+       ],
+       [
+        24,
+        240
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        62,
+        133
+       ],
+       [
+        62,
+        240
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        328,
+        125
+       ],
+       [
+        328,
+        240
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       24,
+       234
+      ],
+      "to": [
+       62,
+       234
+      ]
+     },
+     {
+      "k": "text",
+      "x": 43,
+      "y": 248,
+      "text": "<i>d</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "measure",
+      "from": [
+       62,
+       234
+      ],
+      "to": [
+       328,
+       234
+      ]
+     },
+     {
+      "k": "text",
+      "x": 195,
+      "y": 248,
+      "text": "7<i>d</i>",
+      "size": 12,
+      "anchor": "middle"
+     }
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 2,
+    "topic": "6.6",
+    "prompt": "<p>Answer this part in words, without writing equations.</p><p>Is Nereid’s speed at N greater than, less than or equal to the escape velocity at N? Justify your answer. In your justification, compare the system’s total mechanical energy with the total it would have if Nereid moved at the escape velocity.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States that Nereid’s speed at N is less than the escape velocity at N"
+     },
+     {
+      "pts": 1,
+      "criterion": "Gives a correct reason that compares the two totals: at the escape velocity, the total mechanical energy would be zero. Nereid never gets away (it turns back at F, or it stays in orbit), so its real total is negative, which is less. (The answer does not have to say that <i>U</i><sub>G</sub> is the same in both cases)"
+     }
+    ],
+    "model": "<p>Less than the escape velocity.</p><p>An object with exactly the escape velocity has a total mechanical energy of zero. That is just enough to keep moving away forever. Nereid doesn’t do that. It turns back at F and stays in orbit, so the total for Nereid and Neptune is negative.</p><p>Now compare the two at the same place, N. The distance is the same, so the potential energy is the same. A smaller total then has to mean less kinetic energy, and that means a lower speed.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "values": true,
+      "alt": "Energy bars for the system when Nereid is at N, in the same units. With Nereid’s real speed: K plus 7, U G minus 8, total minus 1. With the escape velocity: K plus 8, U G minus 8, total 0.",
+      "caption": "Same place, so the same <i>U</i><sub>G</sub>. Nereid has less <i>K</i> than it would need to escape. (These bars use <i>G</i><i>M</i><i>m</i>/(8<i>d</i>) as the unit.)",
+      "groups": [
+       {
+        "title": "Real speed at N",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 7,
+          "text": "+7"
+         },
+         {
+          "label": "<i>U</i><sub>G</sub>",
+          "value": -8,
+          "text": "−8"
+         },
+         {
+          "label": "Total",
+          "value": -1,
+          "text": "−1"
+         }
+        ]
+       },
+       {
+        "title": "Escape velocity at N",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 8,
+          "text": "+8"
+         },
+         {
+          "label": "<i>U</i><sub>G</sub>",
+          "value": -8,
+          "text": "−8"
+         },
+         {
+          "label": "Total",
+          "value": 0,
+          "text": "0"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "points": 2,
+    "topic": "6.4",
+    "prompt": "<p>(i) Explain why Nereid’s angular momentum about the axis stays the same while it moves from N to F.</p><p>(ii) Nereid’s speed is <i>v</i><sub>N</sub> at N and <i>v</i><sub>F</sub> at F. Derive an expression for <i>v</i><sub>F</sub> in terms of <i>v</i><sub>N</sub>. Begin with conservation of angular momentum.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) States that the net torque on Nereid about the axis is zero, because gravity is the only force and it points straight at Neptune’s center, where the axis is (accept “gravity has no lever arm” or “gravity points along the line to the axis”). Also accept: nothing outside exerts a torque on Nereid and Neptune, and Neptune is at rest on the axis, so all the angular momentum is Nereid’s. Saying only that gravity is an internal force, or only that there is no net torque, does not earn this point"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Sets the angular momentum at N equal to the angular momentum at F, <i>m</i><i>v</i><sub>N</sub><i>d</i> = <i>m</i><i>v</i><sub>F</sub>(7<i>d</i>), to get <i>v</i><sub>F</sub> = <i>v</i><sub>N</sub>/7"
+     }
+    ],
+    "model": "<p>(i) Gravity is the only force on Nereid, and it always points straight at Neptune’s center. The axis goes through that point. So gravity has no lever arm, and its torque about the axis is zero. With no torque, there is no angular impulse, and the angular momentum can’t change.</p><p>(ii) At N and at F, the velocity is at a right angle to the line from the axis. So <i>L</i> = <i>r</i><i>m</i><i>v</i> sin 90° = <i>r</i><i>m</i><i>v</i>.</p><p><i>d</i><i>m</i><i>v</i><sub>N</sub> = (7<i>d</i>)<i>m</i><i>v</i><sub>F</sub>, so <i>v</i><sub>F</sub> = <i>v</i><sub>N</sub>/7. Nereid is 7 times as far away at F, so it moves at one seventh of the speed.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": true,
+      "alt": "The orbit with Nereid drawn at three places. On the way from N to F, along the lower half of the orbit, the gravity arrow on Nereid points straight at Neptune’s center, along a dashed line. At N, the velocity arrow is long and points down the page. At F, the velocity arrow points up the page and is one seventh as long.",
+      "caption": "Gravity’s line always goes through Neptune’s center, the axis, so it has no lever arm. The velocities are to scale: <i>v</i><sub>F</sub> is one seventh of <i>v</i><sub>N</sub>.",
+      "items": [
+       {
+        "k": "line",
+        "pts": [
+         [
+          328,
+          116
+         ],
+         [
+          327.4,
+          107.2
+         ],
+         [
+          325.7,
+          98.5
+         ],
+         [
+          322.8,
+          90
+         ],
+         [
+          318.8,
+          81.6
+         ],
+         [
+          313.8,
+          73.5
+         ],
+         [
+          307.6,
+          65.7
+         ],
+         [
+          300.5,
+          58.3
+         ],
+         [
+          292.4,
+          51.4
+         ],
+         [
+          283.5,
+          44.9
+         ],
+         [
+          273.7,
+          39
+         ],
+         [
+          263.2,
+          33.6
+         ],
+         [
+          252,
+          28.9
+         ],
+         [
+          240.2,
+          24.9
+         ],
+         [
+          228,
+          21.5
+         ],
+         [
+          215.3,
+          18.9
+         ],
+         [
+          202.4,
+          17
+         ],
+         [
+          189.2,
+          15.8
+         ],
+         [
+          176,
+          15.5
+         ],
+         [
+          162.8,
+          15.8
+         ],
+         [
+          149.6,
+          17
+         ],
+         [
+          136.7,
+          18.9
+         ],
+         [
+          124,
+          21.5
+         ],
+         [
+          111.8,
+          24.9
+         ],
+         [
+          100,
+          28.9
+         ],
+         [
+          88.8,
+          33.6
+         ],
+         [
+          78.3,
+          39
+         ],
+         [
+          68.5,
+          44.9
+         ],
+         [
+          59.6,
+          51.4
+         ],
+         [
+          51.5,
+          58.3
+         ],
+         [
+          44.4,
+          65.7
+         ],
+         [
+          38.2,
+          73.5
+         ],
+         [
+          33.2,
+          81.6
+         ],
+         [
+          29.2,
+          90
+         ],
+         [
+          26.3,
+          98.5
+         ],
+         [
+          24.6,
+          107.2
+         ],
+         [
+          24,
+          116
+         ],
+         [
+          24.6,
+          124.8
+         ],
+         [
+          26.3,
+          133.5
+         ],
+         [
+          29.2,
+          142
+         ],
+         [
+          33.2,
+          150.4
+         ],
+         [
+          38.2,
+          158.5
+         ],
+         [
+          44.4,
+          166.3
+         ],
+         [
+          51.5,
+          173.7
+         ],
+         [
+          59.6,
+          180.6
+         ],
+         [
+          68.5,
+          187.1
+         ],
+         [
+          78.3,
+          193
+         ],
+         [
+          88.8,
+          198.4
+         ],
+         [
+          100,
+          203.1
+         ],
+         [
+          111.8,
+          207.1
+         ],
+         [
+          124,
+          210.5
+         ],
+         [
+          136.7,
+          213.1
+         ],
+         [
+          149.6,
+          215
+         ],
+         [
+          162.8,
+          216.2
+         ],
+         [
+          176,
+          216.5
+         ],
+         [
+          189.2,
+          216.2
+         ],
+         [
+          202.4,
+          215
+         ],
+         [
+          215.3,
+          213.1
+         ],
+         [
+          228,
+          210.5
+         ],
+         [
+          240.2,
+          207.1
+         ],
+         [
+          252,
+          203.1
+         ],
+         [
+          263.2,
+          198.4
+         ],
+         [
+          273.7,
+          193
+         ],
+         [
+          283.5,
+          187.1
+         ],
+         [
+          292.4,
+          180.6
+         ],
+         [
+          300.5,
+          173.7
+         ],
+         [
+          307.6,
+          166.3
+         ],
+         [
+          313.8,
+          158.5
+         ],
+         [
+          318.8,
+          150.4
+         ],
+         [
+          322.8,
+          142
+         ],
+         [
+          325.7,
+          133.5
+         ],
+         [
+          327.4,
+          124.8
+         ],
+         [
+          328,
+          116
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "ball",
+        "x": 62,
+        "y": 116,
+        "r": 13
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          256.5,
+          201.3
+         ],
+         [
+          62,
+          116
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "pivot",
+        "x": 62,
+        "y": 116,
+        "style": "pin"
+       },
+       {
+        "k": "ball",
+        "x": 256.5,
+        "y": 201.3,
+        "r": 4.5
+       },
+       {
+        "k": "ball",
+        "x": 24,
+        "y": 116,
+        "r": 4.5
+       },
+       {
+        "k": "ball",
+        "x": 328,
+        "y": 116,
+        "r": 4.5
+       },
+       {
+        "k": "text",
+        "x": 15,
+        "y": 107,
+        "text": "<b>N</b>",
+        "size": 12,
+        "anchor": "end"
+       },
+       {
+        "k": "text",
+        "x": 337,
+        "y": 123,
+        "text": "<b>F</b>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "text",
+        "x": 58,
+        "y": 89,
+        "text": "Neptune",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         256.5,
+         201.3
+        ],
+        "to": [
+         208.9,
+         180.4
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 210.5,
+        "y": 163.3,
+        "text": "<i>F</i><sub>g</sub>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         24,
+         116
+        ],
+        "to": [
+         24,
+         193
+        ],
+        "kind": "vel"
+       },
+       {
+        "k": "text",
+        "x": 16,
+        "y": 164,
+        "text": "<i>v</i><sub>N</sub>",
+        "size": 12,
+        "anchor": "end"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         328,
+         116
+        ],
+        "to": [
+         328,
+         105
+        ],
+        "kind": "vel"
+       },
+       {
+        "k": "text",
+        "x": 337,
+        "y": 103,
+        "text": "<i>v</i><sub>F</sub>",
+        "size": 12,
+        "anchor": "start"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "points": 2,
+    "topic": "6.6",
+    "prompt": "<p>Derive an expression for <i>v</i><sub>N</sub> in terms of <i>M</i>, <i>d</i> and physical constants. Begin with conservation of energy.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Sets the total mechanical energy at N equal to the total at F, with both <i>K</i> and <i>U</i><sub>G</sub> at each point: ½<i>m</i><i>v</i><sub>N</sub><sup>2</sup> − <i>G</i><i>M</i><i>m</i>/<i>d</i> = ½<i>m</i><i>v</i><sub>F</sub><sup>2</sup> − <i>G</i><i>M</i><i>m</i>/(7<i>d</i>)"
+     },
+     {
+      "pts": 1,
+      "criterion": "Puts in <i>v</i><sub>F</sub> from part (b) to get <i>v</i><sub>N</sub> = √(7<i>G</i><i>M</i>/(4<i>d</i>)) (accept any equivalent form, and a result that is consistent with the answer to part (b)(ii))"
+     }
+    ],
+    "model": "<p>Only gravity acts, so the total mechanical energy is the same at N and at F.</p><p>½<i>m</i><i>v</i><sub>N</sub><sup>2</sup> − <i>G</i><i>M</i><i>m</i>/<i>d</i> = ½<i>m</i><i>v</i><sub>F</sub><sup>2</sup> − <i>G</i><i>M</i><i>m</i>/(7<i>d</i>)</p><p>Divide by <i>m</i>, and put in <i>v</i><sub>F</sub> = <i>v</i><sub>N</sub>/7. The square gives (1/7)<sup>2</sup> = 1/49.</p><p>½<i>v</i><sub>N</sub><sup>2</sup> − <i>G</i><i>M</i>/<i>d</i> = <i>v</i><sub>N</sub><sup>2</sup>/98 − <i>G</i><i>M</i>/(7<i>d</i>)</p><p>Multiply everything by 98: 49<i>v</i><sub>N</sub><sup>2</sup> − 98<i>G</i><i>M</i>/<i>d</i> = <i>v</i><sub>N</sub><sup>2</sup> − 14<i>G</i><i>M</i>/<i>d</i>.</p><p>So 48<i>v</i><sub>N</sub><sup>2</sup> = 84<i>G</i><i>M</i>/<i>d</i>, and <i>v</i><sub>N</sub><sup>2</sup> = 7<i>G</i><i>M</i>/(4<i>d</i>).</p><p><i>v</i><sub>N</sub> = √(7<i>G</i><i>M</i>/(4<i>d</i>)). Nereid’s own mass canceled.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "values": true,
+      "alt": "Energy bars for the system in the same units. At N: K plus 49, U G minus 56, total minus 7. At F: K plus 1, U G minus 8, total minus 7.",
+      "caption": "The unit here is Nereid’s <i>K</i> at F. At N, <i>K</i> is 7<sup>2</sup> = 49 times as big, and <i>U</i><sub>G</sub> is 7 times as far below zero. The total is the same.",
+      "groups": [
+       {
+        "title": "At N",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 49,
+          "text": "+49"
+         },
+         {
+          "label": "<i>U</i><sub>G</sub>",
+          "value": -56,
+          "text": "−56"
+         },
+         {
+          "label": "Total",
+          "value": -7,
+          "text": "−7"
+         }
+        ]
+       },
+       {
+        "title": "At F",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 1,
+          "text": "+1"
+         },
+         {
+          "label": "<i>U</i><sub>G</sub>",
+          "value": -8,
+          "text": "−8"
+         },
+         {
+          "label": "Total",
+          "value": -7,
+          "text": "−7"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "points": 2,
+    "topic": "6.6",
+    "prompt": "<p>(i) Write an expression for the escape velocity at N, in terms of <i>M</i>, <i>d</i> and physical constants. Does your expression for <i>v</i><sub>N</sub> from part (c) agree with your answer to part (a)? Explain how you can tell.</p><p>(ii) Imagine another small moon of Neptune, also of mass <i>m</i>. Its closest point is also a distance <i>d</i> from Neptune’s center, but its farthest point is farther away than 7<i>d</i>. Neptune’s gravity is the only force on it. At its closest point, is its speed greater than, less than or equal to <i>v</i><sub>N</sub>? Justify your answer.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Writes the escape velocity at N as √(2<i>G</i><i>M</i>/<i>d</i>) and compares it correctly with the expression from part (c): 7/4 is less than 2, so <i>v</i><sub>N</sub> is less than the escape velocity. (If the two answers do not agree, saying so with a correct comparison also earns this point)"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) States that the speed is greater, with a correct reason. Possible reasons: at the same distance <i>U</i><sub>G</sub> is the same, and this moon needs more <i>K</i> there, because it climbs farther from Neptune. Or: going farther out is closer to getting away completely, so its total energy is closer to zero and its speed is closer to the escape velocity. Or: part (c) done again with a larger number than 7 (9 gives <i>v</i><sup>2</sup> = 1.8<i>G</i><i>M</i>/<i>d</i>), or with a letter in place of 7. Saying only that the moon goes farther away does not earn this point"
+     }
+    ],
+    "model": "<p>(i) At the escape velocity, the total is zero: ½<i>m</i><i>v</i><sub>esc</sub><sup>2</sup> − <i>G</i><i>M</i><i>m</i>/<i>d</i> = 0, so <i>v</i><sub>esc</sub> = √(2<i>G</i><i>M</i>/<i>d</i>).</p><p>From part (c), <i>v</i><sub>N</sub> = √(1.75<i>G</i><i>M</i>/<i>d</i>). Since 1.75 is less than 2, <i>v</i><sub>N</sub> is less than <i>v</i><sub>esc</sub>. That agrees with part (a).</p><p>(ii) Greater than <i>v</i><sub>N</sub>. At the distance <i>d</i>, both moons have the same <i>U</i><sub>G</sub>. If this moon passed its closest point at exactly <i>v</i><sub>N</sub>, its orbit would have the same size and shape as Nereid’s, and it would turn back at 7<i>d</i>. To climb farther before it turns back, it needs more <i>K</i> at the start of the climb. The masses are equal, so more <i>K</i> means a higher speed.</p><p>Check: suppose the farthest point is at 9<i>d</i>. The same steps as in part (c) give <i>v</i><sup>2</sup> = 1.8<i>G</i><i>M</i>/<i>d</i>. That is more than 1.75<i>G</i><i>M</i>/<i>d</i>, and still less than 2<i>G</i><i>M</i>/<i>d</i>.</p>",
+    "modelFigures": [
+     {
+      "type": "xy",
+      "grid": true,
+      "alt": "Speed at the closest point against the distance to the farthest point. The curve rises from 1.00 at 1d, is at 1.32 at 7d, where Nereid is marked, and gets closer and closer to a dashed flat line at 1.41, the escape velocity.",
+      "caption": "Every orbit here has the closest distance <i>d</i>. The farther out the moon goes, the faster it is at its closest point, but it is always slower than the escape velocity.",
+      "xLabel": "Farthest distance (in units of <i>d</i>)",
+      "yLabel": "Speed at closest point (in units of √(<i>G</i><i>M</i>/<i>d</i>))",
+      "x": {
+       "min": 0,
+       "max": 20,
+       "ticks": [
+        0,
+        5,
+        10,
+        15,
+        20
+       ]
+      },
+      "y": {
+       "min": 0.9,
+       "max": 1.5,
+       "ticks": [
+        0.9,
+        1,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5
+       ]
+      },
+      "series": [
+       {
+        "name": "moons",
+        "pts": [
+         [
+          1,
+          1
+         ],
+         [
+          1.25,
+          1.0541
+         ],
+         [
+          1.5,
+          1.0954
+         ],
+         [
+          1.75,
+          1.1282
+         ],
+         [
+          2,
+          1.1547
+         ],
+         [
+          2.5,
+          1.1952
+         ],
+         [
+          3,
+          1.2247
+         ],
+         [
+          3.5,
+          1.2472
+         ],
+         [
+          4,
+          1.2649
+         ],
+         [
+          5,
+          1.291
+         ],
+         [
+          6,
+          1.3093
+         ],
+         [
+          7,
+          1.3229
+         ],
+         [
+          8,
+          1.3333
+         ],
+         [
+          10,
+          1.3484
+         ],
+         [
+          12,
+          1.3587
+         ],
+         [
+          14,
+          1.3663
+         ],
+         [
+          16,
+          1.372
+         ],
+         [
+          18,
+          1.3765
+         ],
+         [
+          20,
+          1.3801
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "escape velocity",
+        "pts": [
+         [
+          0,
+          1.4142
+         ],
+         [
+          20,
+          1.4142
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 7,
+        "y": 1.3229,
+        "text": "Nereid",
+        "at": [
+         8,
+         15,
+         "start"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "U6B",
+  "kind": "long",
+  "type": "Mathematical Routines",
+  "points": 10,
+  "title": "A museum ball machine",
+  "topics": [
+   "6.1",
+   "6.2",
+   "6.4",
+   "6.5"
+  ],
+  "unit": 6,
+  "intro": "<p>In a museum machine, a steel ball rolls down a track and a wheel catches it. The ball is solid and uniform, with mass <i>m</i> and radius <i>r</i>. It starts from rest and rolls down the track without slipping. Its center drops a height <i>h</i>. The end of the track is level. There, the ball’s center moves at speed <i>v</i>.</p><p>Next, the ball goes straight into a cup on the edge of the wheel, and it stays there. The wheel is a uniform solid disk of mass <i>M</i> and radius <i>R</i>. It lies flat and turns about a vertical axle through its center, the axis. The axle has no friction. The wheel is at rest until the ball arrives. The cup is so light that you can ignore its mass.</p><p>When the ball gets to the cup, its path is at a right angle to the line from the axis to the cup. The ball is small compared with the wheel. In the cup, treat it as a small object at a distance <i>R</i> from the axis. Seen from above, counterclockwise is +. Ignore the air.</p><p>About an axis through its center, a uniform solid ball has <i>I</i> = (2/5)<i>m</i><i>r</i><sup>2</sup>. The wheel has <i>I</i> = ½<i>M</i><i>R</i><sup>2</sup> about its axle.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Side view of the track. It curves down from the upper left and ends in a level part on the right. The ball starts at rest near the top. At the end of the track, it moves right at speed v. A dimension line shows that its center drops a height h.",
+    "caption": "The track from the side. The wheel (not drawn) is just past its right end.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        24,
+        148
+       ],
+       [
+        24,
+        36
+       ],
+       [
+        30,
+        43.6
+       ],
+       [
+        36,
+        50.8
+       ],
+       [
+        42,
+        57.7
+       ],
+       [
+        48,
+        64.4
+       ],
+       [
+        54,
+        70.7
+       ],
+       [
+        60,
+        76.6
+       ],
+       [
+        66,
+        82.3
+       ],
+       [
+        72,
+        87.6
+       ],
+       [
+        78,
+        92.7
+       ],
+       [
+        84,
+        97.4
+       ],
+       [
+        90,
+        101.8
+       ],
+       [
+        96,
+        105.9
+       ],
+       [
+        102,
+        109.6
+       ],
+       [
+        108,
+        113
+       ],
+       [
+        114,
+        116.2
+       ],
+       [
+        120,
+        119
+       ],
+       [
+        126,
+        121.5
+       ],
+       [
+        132,
+        123.6
+       ],
+       [
+        138,
+        125.5
+       ],
+       [
+        144,
+        127
+       ],
+       [
+        150,
+        128.2
+       ],
+       [
+        156,
+        129.1
+       ],
+       [
+        162,
+        129.7
+       ],
+       [
+        168,
+        130
+       ],
+       [
+        170,
+        130
+       ],
+       [
+        250,
+        130
+       ],
+       [
+        250,
+        148
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 39.9,
+      "y": 41.5,
+      "r": 9
+     },
+     {
+      "k": "ball",
+      "x": 222,
+      "y": 121,
+      "r": 9
+     },
+     {
+      "k": "text",
+      "x": 43.9,
+      "y": 22.5,
+      "text": "starts at rest",
+      "size": 11,
+      "anchor": "start",
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        51.9,
+        41.5
+       ],
+       [
+        306,
+        41.5
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        234,
+        121
+       ],
+       [
+        306,
+        121
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       300,
+       41.5
+      ],
+      "to": [
+       300,
+       121
+      ]
+     },
+     {
+      "k": "text",
+      "x": 308,
+      "y": 81.25,
+      "text": "<i>h</i>",
+      "size": 12,
+      "anchor": "start"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       222,
+       121
+      ],
+      "to": [
+       266,
+       121
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 258,
+      "y": 108,
+      "text": "<i>v</i>",
+      "size": 12,
+      "anchor": "middle"
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The wheel seen from above, with its axle at the center. The cup is on the edge of the wheel, at the bottom of the picture, a distance R from the axis. The end of the track comes from the left and points along the edge of the wheel, straight at the cup’s open side. The ball on the track moves right at speed v.",
+    "caption": "The wheel from above, just before the catch. The small circle is the axle, the axis.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        10,
+        136
+       ],
+       [
+        159,
+        136
+       ],
+       [
+        159,
+        152
+       ],
+       [
+        10,
+        152
+       ]
+      ]
+     },
+     {
+      "k": "circle",
+      "x": 190,
+      "y": 84,
+      "r": 60,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        181,
+        135
+       ],
+       [
+        199,
+        135
+       ],
+       [
+        199,
+        153
+       ],
+       [
+        181,
+        153
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 190,
+      "y": 84,
+      "style": "pin"
+     },
+     {
+      "k": "ball",
+      "x": 64,
+      "y": 144,
+      "r": 5.5
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        190,
+        89
+       ],
+       [
+        190,
+        134
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 197,
+      "y": 110,
+      "text": "<i>R</i>",
+      "size": 12,
+      "anchor": "start"
+     },
+     {
+      "k": "text",
+      "x": 190,
+      "y": 60,
+      "text": "wheel, <i>M</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       64,
+       144
+      ],
+      "to": [
+       112,
+       144
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 98,
+      "y": 125,
+      "text": "<i>v</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 38,
+      "y": 125,
+      "text": "ball, <i>m</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "text",
+      "x": 66,
+      "y": 164,
+      "text": "track",
+      "size": 11,
+      "anchor": "middle",
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 205,
+      "y": 157,
+      "text": "cup",
+      "size": 11,
+      "anchor": "start",
+      "muted": true
+     }
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 3,
+    "topic": "6.5",
+    "prompt": "<p>The system is the ball and Earth. Derive an expression for the speed <i>v</i> of the ball’s center at the end of the track, in terms of <i>h</i> and physical constants. Begin with conservation of energy.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Sets the starting potential energy equal to the sum of both kinds of kinetic energy at the end: <i>m</i><i>g</i><i>h</i> = ½<i>m</i><i>v</i><sup>2</sup> + ½<i>I</i><i>ω</i><sub>ball</sub><sup>2</sup>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses <i>I</i> = (2/5)<i>m</i><i>r</i><sup>2</sup> and rolling without slipping, <i>ω</i><sub>ball</sub> = <i>v</i>/<i>r</i>, for the spinning energy (it becomes (1/5)<i>m</i><i>v</i><sup>2</sup>)"
+     },
+     {
+      "pts": 1,
+      "criterion": "Correct result: <i>v</i> = √(10<i>g</i><i>h</i>/7) (accept any equivalent form)"
+     }
+    ],
+    "model": "<p>The ball doesn’t slip, so the friction on it is static. It acts where the ball touches the track, and that spot is at rest for an instant. So neither friction nor the normal force does work, and the mechanical energy stays the same.</p><p><i>m</i><i>g</i><i>h</i> = ½<i>m</i><i>v</i><sup>2</sup> + ½<i>I</i><i>ω</i><sub>ball</sub><sup>2</sup></p><p>Here <i>ω</i><sub>ball</sub> is the ball’s own angular velocity. Without slipping, <i>ω</i><sub>ball</sub> = <i>v</i>/<i>r</i>.</p><p>½<i>I</i><i>ω</i><sub>ball</sub><sup>2</sup> = ½(2/5)<i>m</i><i>r</i><sup>2</sup>(<i>v</i>/<i>r</i>)<sup>2</sup> = (1/5)<i>m</i><i>v</i><sup>2</sup>. The radius cancels.</p><p><i>m</i><i>g</i><i>h</i> = ½<i>m</i><i>v</i><sup>2</sup> + (1/5)<i>m</i><i>v</i><sup>2</sup> = (7/10)<i>m</i><i>v</i><sup>2</sup></p><p><i>v</i> = √(10<i>g</i><i>h</i>/7). The mass cancels too.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "Side view of the track with the ball at the start, at rest, and at the end. At the end, its center moves right at speed v, and it turns clockwise with angular velocity omega ball. Its center has dropped a height h.",
+      "caption": "At the end, the ball moves along (<i>v</i>) and spins (<i>ω</i><sub>ball</sub>) at the same time. Both take a share of <i>m</i><i>g</i><i>h</i>.",
+      "items": [
+       {
+        "k": "poly",
+        "fill": "ramp",
+        "pts": [
+         [
+          24,
+          148
+         ],
+         [
+          24,
+          36
+         ],
+         [
+          30,
+          43.6
+         ],
+         [
+          36,
+          50.8
+         ],
+         [
+          42,
+          57.7
+         ],
+         [
+          48,
+          64.4
+         ],
+         [
+          54,
+          70.7
+         ],
+         [
+          60,
+          76.6
+         ],
+         [
+          66,
+          82.3
+         ],
+         [
+          72,
+          87.6
+         ],
+         [
+          78,
+          92.7
+         ],
+         [
+          84,
+          97.4
+         ],
+         [
+          90,
+          101.8
+         ],
+         [
+          96,
+          105.9
+         ],
+         [
+          102,
+          109.6
+         ],
+         [
+          108,
+          113
+         ],
+         [
+          114,
+          116.2
+         ],
+         [
+          120,
+          119
+         ],
+         [
+          126,
+          121.5
+         ],
+         [
+          132,
+          123.6
+         ],
+         [
+          138,
+          125.5
+         ],
+         [
+          144,
+          127
+         ],
+         [
+          150,
+          128.2
+         ],
+         [
+          156,
+          129.1
+         ],
+         [
+          162,
+          129.7
+         ],
+         [
+          168,
+          130
+         ],
+         [
+          170,
+          130
+         ],
+         [
+          250,
+          130
+         ],
+         [
+          250,
+          148
+         ]
+        ]
+       },
+       {
+        "k": "ball",
+        "x": 39.9,
+        "y": 41.5,
+        "r": 9
+       },
+       {
+        "k": "ball",
+        "x": 222,
+        "y": 121,
+        "r": 9
+       },
+       {
+        "k": "text",
+        "x": 43.9,
+        "y": 22.5,
+        "text": "starts at rest",
+        "size": 11,
+        "anchor": "start",
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          51.9,
+          41.5
+         ],
+         [
+          306,
+          41.5
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          234,
+          121
+         ],
+         [
+          306,
+          121
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "measure",
+        "from": [
+         300,
+         41.5
+        ],
+        "to": [
+         300,
+         121
+        ]
+       },
+       {
+        "k": "text",
+        "x": 308,
+        "y": 81.25,
+        "text": "<i>h</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         222,
+         121
+        ],
+        "to": [
+         266,
+         121
+        ],
+        "kind": "vel"
+       },
+       {
+        "k": "text",
+        "x": 258,
+        "y": 108,
+        "text": "<i>v</i>",
+        "size": 12,
+        "anchor": "middle"
+       },
+       {
+        "k": "turn",
+        "x": 222,
+        "y": 121,
+        "r": 20,
+        "from": 200,
+        "to": 80,
+        "kind": "vel"
+       },
+       {
+        "k": "text",
+        "x": 200,
+        "y": 97,
+        "text": "<i>ω</i><sub>ball</sub>",
+        "size": 12,
+        "anchor": "end"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "points": 1,
+    "topic": "6.1",
+    "prompt": "<p>The energy bar chart below shows the ball and Earth at the start. All 7 blocks are gravitational potential energy <i>U</i><sub>g</sub>, which is zero when the ball is at the end of the track.</p><p>On the grid, draw the chart for the moment when the ball reaches the end of the track, to the same scale. Use the bottom line of the grid as zero, not the heavier line in the middle. Make each block one grid square tall. Include <i>U</i><sub>g</sub>, the ball’s translational kinetic energy <i>K</i><sub>trans</sub> and its rotational kinetic energy <i>K</i><sub>rot</sub>. Every bar is a whole number of blocks. Write 0 where there is no energy.</p>",
+    "figures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar chart for the ball and Earth at the start: U g is 7 blocks, K trans is 0 and K rot is 0.",
+      "caption": "The ball and Earth, at the start.",
+      "groups": [
+       {
+        "title": "Start",
+        "bars": [
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 7
+         },
+         {
+          "label": "<i>K</i><sub>trans</sub>",
+          "value": 0
+         },
+         {
+          "label": "<i>K</i><sub>rot</sub>",
+          "value": 0
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "pads": [
+     {
+      "id": "U6B-b1",
+      "kind": "grid",
+      "cap": "End of the track"
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "<i>K</i><sub>trans</sub> is 5 blocks, <i>K</i><sub>rot</sub> is 2 blocks, and <i>U</i><sub>g</sub> is 0 (marked 0 or left empty). (If part (a) has a different split, accept whole blocks that match it and add up to 7, as long as both kinetic energies are above 0: a rolling ball has both)"
+     }
+    ],
+    "model": "<p>The mechanical energy stays the same, so the bars still add up to 7 blocks. The height is zero, so <i>U</i><sub>g</sub> = 0.</p><p>From part (a), <i>K</i><sub>trans</sub> = ½<i>m</i><i>v</i><sup>2</sup> and <i>K</i><sub>rot</sub> = (1/5)<i>m</i><i>v</i><sup>2</sup>. As tenths, that is 5/10 and 2/10, a split of 5 to 2. So <i>K</i><sub>trans</sub> gets 5 blocks, and <i>K</i><sub>rot</sub> gets 2.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar charts for the ball and Earth. Start: U g 7 blocks, K trans 0, K rot 0. End of the track: U g 0, K trans 5 blocks, K rot 2 blocks.",
+      "caption": "The ball and Earth. Both charts add up to 7 blocks.",
+      "groups": [
+       {
+        "title": "Start",
+        "bars": [
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 7
+         },
+         {
+          "label": "<i>K</i><sub>trans</sub>",
+          "value": 0
+         },
+         {
+          "label": "<i>K</i><sub>rot</sub>",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "End of the track",
+        "bars": [
+         {
+          "label": "<i>U</i><sub>g</sub>",
+          "value": 0
+         },
+         {
+          "label": "<i>K</i><sub>trans</sub>",
+          "value": 5
+         },
+         {
+          "label": "<i>K</i><sub>rot</sub>",
+          "value": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "points": 2,
+    "topic": "6.4",
+    "prompt": "<p>Now the system is the ball and the wheel. Derive an expression for the angular velocity <i>ω</i> of the wheel just after it catches the ball, in terms of <i>m</i>, <i>M</i>, <i>R</i> and <i>v</i>. Begin with conservation of angular momentum about the axis.</p><p>(As the ball rolls, it spins about a level line. That spin adds nothing to the angular momentum about the vertical axis, so leave it out.)</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Uses <i>m</i><i>v</i><i>R</i> for the ball’s angular momentum before the catch, and sets it equal to the total after the catch, <i>I</i><i>ω</i> (the wheel has none before)"
+     },
+     {
+      "pts": 1,
+      "criterion": "Includes the wheel and the ball in the rotational inertia after the catch, ½<i>M</i><i>R</i><sup>2</sup> + <i>m</i><i>R</i><sup>2</sup>, to get <i>ω</i> = <i>m</i><i>v</i>/[(½<i>M</i> + <i>m</i>)<i>R</i>] (accept any equivalent form, such as 2<i>m</i><i>v</i>/[(<i>M</i> + 2<i>m</i>)<i>R</i>])"
+     }
+    ],
+    "model": "<p>Before the catch, only the ball moves. Its path is at a right angle to the line from the axis, and it is a distance <i>R</i> away. So its angular momentum is <i>R</i><i>m</i><i>v</i> sin 90° = <i>m</i><i>v</i><i>R</i>. It goes around the axis counterclockwise, so this is +. The wheel is at rest, so it has 0.</p><p>After the catch, the ball and the wheel turn together. The ball is a small object at the distance <i>R</i>, so it adds <i>m</i><i>R</i><sup>2</sup>.</p><p><i>I</i> = ½<i>M</i><i>R</i><sup>2</sup> + <i>m</i><i>R</i><sup>2</sup> = (½<i>M</i> + <i>m</i>)<i>R</i><sup>2</sup></p><p><i>m</i><i>v</i><i>R</i> = (½<i>M</i> + <i>m</i>)<i>R</i><sup>2</sup><i>ω</i>, so <i>ω</i> = <i>m</i><i>v</i>/[(½<i>M</i> + <i>m</i>)<i>R</i>].</p><p>Check: with a wheel that has almost no mass, this becomes <i>ω</i> = <i>v</i>/<i>R</i>. The ball would keep its speed <i>v</i> on the circle, which makes sense.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The wheel from above just after the catch. The ball is in the cup, at the edge of the wheel, a distance R from the axis. The wheel and the ball turn counterclockwise together with angular velocity omega.",
+      "caption": "Just after the catch. The ball and the wheel turn together, about the same axis.",
+      "items": [
+       {
+        "k": "poly",
+        "fill": "ramp",
+        "pts": [
+         [
+          10,
+          136
+         ],
+         [
+          159,
+          136
+         ],
+         [
+          159,
+          152
+         ],
+         [
+          10,
+          152
+         ]
+        ]
+       },
+       {
+        "k": "circle",
+        "x": 190,
+        "y": 84,
+        "r": 60,
+        "dash": false,
+        "muted": false
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          181,
+          135
+         ],
+         [
+          199,
+          135
+         ],
+         [
+          199,
+          153
+         ],
+         [
+          181,
+          153
+         ]
+        ]
+       },
+       {
+        "k": "pivot",
+        "x": 190,
+        "y": 84,
+        "style": "pin"
+       },
+       {
+        "k": "ball",
+        "x": 190,
+        "y": 144,
+        "r": 5.5
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          190,
+          89
+         ],
+         [
+          190,
+          134
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 197,
+        "y": 110,
+        "text": "<i>R</i>",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "turn",
+        "x": 190,
+        "y": 84,
+        "r": 74,
+        "from": -28,
+        "to": 38,
+        "kind": "vel"
+       },
+       {
+        "k": "text",
+        "x": 276,
+        "y": 80,
+        "text": "<i>ω</i>",
+        "size": 12,
+        "anchor": "start"
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "alt": "Table of angular momentum about the axis. Ball: before the catch, m v R; after, m R squared omega. Wheel: before, 0; after, one half M R squared omega. Total: before, m v R; after, one half M plus m, times R squared omega.",
+      "headers": [
+       "",
+       "Before",
+       "After"
+      ],
+      "rows": [
+       [
+        "Ball",
+        "<i>m</i><i>v</i><i>R</i>",
+        "<i>m</i><i>R</i><sup>2</sup><i>ω</i>"
+       ],
+       [
+        "Wheel",
+        "0",
+        "½<i>M</i><i>R</i><sup>2</sup><i>ω</i>"
+       ],
+       [
+        "<b>Total</b>",
+        "<i>m</i><i>v</i><i>R</i>",
+        "(½<i>M</i> + <i>m</i>)<i>R</i><sup>2</sup><i>ω</i>"
+       ]
+      ],
+      "caption": "Angular momentum about the axis. The two totals are equal."
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "points": 2,
+    "topic": "6.4",
+    "prompt": "<p>The system is still the ball and the wheel.</p><p>(i) Explain why the system’s total angular momentum about the axis stays the same during the catch.</p><p>(ii) A student says, “The axle has no friction, so the system’s total linear momentum stays the same during the catch too.” Is the student correct? Justify your answer.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) States that the net external torque about the axis is zero, with a correct reason: the axle’s push acts at the axis, so it has no lever arm, or the axle has no friction, so nothing outside twists the wheel. (The answer does not have to mention the vertical forces. “No external torque” with no reason does not earn this point. Neither does saying only that the forces between the ball and the cup are internal)"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) States that the student is not correct, with a correct reason: the axle pushes on the wheel from outside the system, so the net external force is not zero. Also accept: the wheel’s center stays at rest while the ball slows down, so the total linear momentum gets smaller. Saying that linear momentum turns into angular momentum does not earn this point"
+     }
+    ],
+    "model": "<p>(i) During the catch, the ball pushes on the cup, and the axle pushes back on the wheel to hold its center in place. The axle’s push comes from outside the system, but it acts right at the axis. So it has no lever arm and no torque about the axis. The axle has no friction, so it doesn’t twist the wheel either.</p><p>Gravity and the axle’s upward push are vertical, parallel to the axis, so they can’t turn the wheel about it. The net external torque about the axis is zero. The forces between the ball and the cup are inside the system.</p><p>(ii) No. The axle’s push has no torque about the axis, but it is still an external force. It gives the system an impulse against the ball’s motion, so the linear momentum gets smaller.</p><p>You can see it in the motion too. The wheel’s center never moves, so the wheel has no linear momentum before or after. And the ball slows down.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The wheel from above during the catch. The ball is in the cup at the bottom of the picture. The only horizontal outside force on the ball and the wheel is the axle’s push. It acts at the axis and points left, opposite to the way the ball was moving.",
+      "caption": "The big outside push during the catch. It acts at the axis, so it has no lever arm. But it points against the ball’s motion, so it takes away linear momentum.",
+      "items": [
+       {
+        "k": "poly",
+        "fill": "ramp",
+        "pts": [
+         [
+          10,
+          136
+         ],
+         [
+          159,
+          136
+         ],
+         [
+          159,
+          152
+         ],
+         [
+          10,
+          152
+         ]
+        ]
+       },
+       {
+        "k": "circle",
+        "x": 190,
+        "y": 84,
+        "r": 60,
+        "dash": false,
+        "muted": false
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          181,
+          135
+         ],
+         [
+          199,
+          135
+         ],
+         [
+          199,
+          153
+         ],
+         [
+          181,
+          153
+         ]
+        ]
+       },
+       {
+        "k": "pivot",
+        "x": 190,
+        "y": 84,
+        "style": "pin"
+       },
+       {
+        "k": "ball",
+        "x": 190,
+        "y": 144,
+        "r": 5.5
+       },
+       {
+        "k": "arrow",
+        "from": [
+         190,
+         84
+        ],
+        "to": [
+         144,
+         84
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 186,
+        "y": 65,
+        "text": "axle’s push",
+        "size": 12,
+        "anchor": "middle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(e)",
+    "points": 2,
+    "topic": "6.2",
+    "prompt": "<p>In this machine, <i>m</i> = 0.50 kg, <i>M</i> = 3.0 kg, <i>R</i> = 0.50 m and <i>h</i> = 1.12 m. Use <i>g</i> = 10 m/s<sup>2</sup>.</p><p>After the catch, a brake makes a constant torque on the wheel. It is the only torque about the axis. While the brake acts, the wheel turns 90°, and then it stops. Calculate the size of the brake’s torque.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Uses the work–energy theorem, <i>τ</i>Δ<i>θ</i> = ½<i>I</i><i>ω</i><sup>2</sup>, with the wheel and the ball together: <i>I</i> = 0.50 kg·m<sup>2</sup> and <i>ω</i> = 2.0 rad/s, so <i>K</i> = 1.0 J (accept values that are consistent with parts (a) and (c), or another correct method: <i>α</i> = <i>ω</i><sup>2</sup>/(2Δ<i>θ</i>) with <i>τ</i> = <i>I</i><i>α</i>, or the stopping time, 1.57 s, with <i>τ</i>Δ<i>t</i> = <i>I</i><i>ω</i>)"
+     },
+     {
+      "pts": 1,
+      "criterion": "Changes 90° to π/2 = 1.57 rad to get <i>τ</i> = 0.64 N·m (accept a value that is consistent with the values in the first point, and a minus sign for clockwise). Using 90 for the angle does not earn this point"
+     }
+    ],
+    "model": "<p>Find the speed of the ball, then the angular velocity after the catch.</p><p><i>v</i> = √(10<i>g</i><i>h</i>/7) = √(10 × 10 m/s<sup>2</sup> × 1.12 m ÷ 7) = √(16 m<sup>2</sup>/s<sup>2</sup>) = 4.0 m/s</p><p>½<i>M</i> + <i>m</i> = 1.5 kg + 0.50 kg = 2.0 kg</p><p><i>ω</i> = <i>m</i><i>v</i>/[(½<i>M</i> + <i>m</i>)<i>R</i>] = (0.50 kg)(4.0 m/s)/[(2.0 kg)(0.50 m)] = 2.0 rad/s</p><p><i>I</i> = (½<i>M</i> + <i>m</i>)<i>R</i><sup>2</sup> = (2.0 kg)(0.50 m)<sup>2</sup> = 0.50 kg·m<sup>2</sup></p><p><i>K</i> = ½<i>I</i><i>ω</i><sup>2</sup> = ½(0.50 kg·m<sup>2</sup>)(2.0 rad/s)<sup>2</sup> = 1.0 J</p><p>The brake’s work takes away all of this, so its size is <i>τ</i>Δ<i>θ</i> = 1.0 J. The angle has to be in radians: 90° = π/2 rad = 1.57 rad.</p><p><i>τ</i> = 1.0 J/1.57 rad = 0.64 N·m. The torque is clockwise, against the turning.</p><p>(At the end of the track, the ball’s kinetic energy was <i>m</i><i>g</i><i>h</i> = 5.6 J. Most of that became thermal energy and sound in the catch, so don’t use it here.)</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The wheel from above while the brake acts. The ball in the cup starts at the bottom of the picture and turns counterclockwise through 90 degrees to the right side, where it stops. A blue arrow shows the brake’s clockwise torque.",
+      "caption": "The wheel turns π/2 rad counterclockwise. The brake’s torque (blue) is clockwise, against the turning, so its work is negative.",
+      "items": [
+       {
+        "k": "circle",
+        "x": 190,
+        "y": 84,
+        "r": 60,
+        "dash": false,
+        "muted": false
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          241,
+          93
+         ],
+         [
+          241,
+          75
+         ],
+         [
+          259,
+          75
+         ],
+         [
+          259,
+          93
+         ]
+        ]
+       },
+       {
+        "k": "pivot",
+        "x": 190,
+        "y": 84,
+        "style": "pin"
+       },
+       {
+        "k": "ball",
+        "x": 250,
+        "y": 84,
+        "r": 5.5
+       },
+       {
+        "k": "circle",
+        "x": 190,
+        "y": 144,
+        "r": 5.5
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          190,
+          89
+         ],
+         [
+          190,
+          138
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          195,
+          84
+         ],
+         [
+          240,
+          84
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "turn",
+        "x": 190,
+        "y": 84,
+        "r": 26,
+        "from": 272,
+        "to": 358,
+        "kind": "mute"
+       },
+       {
+        "k": "text",
+        "x": 213,
+        "y": 110,
+        "text": "90°",
+        "size": 12,
+        "anchor": "start"
+       },
+       {
+        "k": "turn",
+        "x": 190,
+        "y": 84,
+        "r": 74,
+        "from": 145,
+        "to": 80,
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 142,
+        "y": 16,
+        "text": "<i>τ</i>",
+        "size": 12,
+        "anchor": "end"
+       },
+       {
+        "k": "text",
+        "x": 190,
+        "y": 161,
+        "text": "brake starts",
+        "size": 11,
+        "anchor": "middle",
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 265,
+        "y": 88,
+        "text": "stops",
+        "size": 11,
+        "anchor": "start",
+        "muted": true
+       }
+      ]
+     },
+     {
+      "type": "bars",
+      "values": true,
+      "alt": "Energy bar chart for the ball and the wheel. Just after the catch, the kinetic energy is 1.0 joule. The brake does minus 1.0 joule of work. When the wheel has stopped, the kinetic energy is 0.",
+      "caption": "The ball and the wheel, in joules. The brake’s work takes away all the kinetic energy.",
+      "groups": [
+       {
+        "title": "After the catch",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 1,
+          "text": "1.0"
+         }
+        ]
+       },
+       {
+        "title": "Work",
+        "flow": true,
+        "bars": [
+         {
+          "label": "<i>W</i>",
+          "value": -1,
+          "text": "−1.0"
+         }
+        ]
+       },
+       {
+        "title": "Stopped",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0,
+          "text": "0"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]
