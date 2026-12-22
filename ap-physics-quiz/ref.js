@@ -48,7 +48,7 @@
       ['<i>θ</i> = <i>θ</i><sub>0</sub> + <i>ω</i><sub>0</sub><i>t</i> + ½<i>αt</i><sup>2</sup>', 'angular position with constant angular acceleration <i>α</i>'],
       ['<i>ω</i> = <i>ω</i><sub>0</sub> + <i>αt</i>', 'angular velocity with constant <i>α</i>'],
       ['<i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>(<i>θ</i> − <i>θ</i><sub>0</sub>)', 'no time in this one'],
-      ['<i>v</i> = <i>rω</i>, <i>a</i><sub>T</sub> = <i>rα</i>, <i>s</i> = <i>rθ</i>', 'linking a point at distance <i>r</i> from the axis to the rotation (angles in radians)'],
+      ['<i>v</i> = <i>rω</i>, <i>a</i><sub>T</sub> = <i>rα</i>', 'linking a point at distance <i>r</i> from the axis to the rotation (angles in radians)'],
       ['<i>τ</i> = <i>r</i><sub>⊥</sub><i>F</i> = <i>rF</i> sin <i>θ</i>', 'torque about an axis; <i>r</i><sub>⊥</sub> = lever arm'],
       ['<i>I</i> = Σ<i>m</i><sub>i</sub><i>r</i><sub>i</sub><sup>2</sup>', 'rotational inertia of point masses'],
       ['<i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>', 'parallel-axis theorem: axis a distance <i>d</i> from the center of mass'],
@@ -103,7 +103,11 @@
       ['Projectiles', '<i>a</i><sub>x</sub> = 0 and <i>a</i><sub>y</sub> = −<i>g</i>; the two directions share only the time'],
       ['<i>F</i><sub>g</sub> = <i>mg</i>', 'weight near a planet’s surface'],
       ['<i>g</i> = <i>G</i><i>M</i> ÷ <i>r</i><sup>2</sup>', 'gravitational field of a planet of mass <i>M</i>'],
-      ['<i>v</i> = 2π<i>r</i> ÷ <i>T</i>', 'speed in a circle: one circumference in each period']
+      ['<i>v</i> = 2π<i>r</i> ÷ <i>T</i>', 'speed in a circle: one circumference in each period'],
+      ['<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>', 'mechanical energy is constant when no outside force does work on the system and nothing like friction acts inside it'],
+      ['Δ<i>E</i><sub>mech</sub> = −<i>f</i><sub>k</sub><i>d</i>', 'mechanical energy that sliding friction takes away; <i>d</i> = length of the path'],
+      ['<i>m</i><sub>A</sub><i>v</i><sub>A0</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B0</sub> = <i>m</i><sub>A</sub><i>v</i><sub>A</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B</sub>', 'total momentum before = total after, when no net external force acts on the system'],
+      ['Δ<i>s</i> = <i>r</i>Δ<i>θ</i>', 'distance along an arc at distance <i>r</i> from the axis (angle in radians)']
     ] }
   ]
   g.Ref = { sheet: sheet }

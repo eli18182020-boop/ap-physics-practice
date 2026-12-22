@@ -1,0 +1,1978 @@
+{
+ "topic": "5.2",
+ "unit": 5,
+ "title": "Connecting Linear and Rotational Motion",
+ "v": 3,
+ "minutes": 15,
+ "intro": "<p>Two kids ride a merry-go-round, one near the middle and one at the edge. They finish every lap together.</p><p>But the kid at the edge feels the wind and has to hold on tight. How can they turn together and not move equally fast?</p>",
+ "goals": [
+  "Find how far a point travels when an object turns.",
+  "Go from how fast an object turns to how fast a point on it moves, and back.",
+  "Find both parts of a point’s acceleration.",
+  "Connect a hanging block to the pulley its string unwinds from."
+ ],
+ "before": [
+  "1.2",
+  "2.9",
+  "5.1"
+ ],
+ "sections": [
+  {
+   "title": "How far does a point travel?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A merry-go-round seen from above. Kid A sits halfway out and kid B sits at the edge, on one line from the axis at the center. The ride turns counterclockwise through the angle delta theta, and the two kids are drawn again on a new line from the axis. Curved arrows show their paths. B’s path is twice as long as A’s.",
+       "caption": "A merry-go-round from above. The kids start on the dashed line and end on the solid one. B sits twice as far out as A.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 125,
+         "y": 125,
+         "r": 112,
+         "dash": false
+        },
+        {
+         "k": "line",
+         "from": [
+          125,
+          125
+         ],
+         "to": [
+          237.0,
+          125.0
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          125,
+          125
+         ],
+         "to": [
+          163.31,
+          19.75
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 175.0,
+         "y": 125.0,
+         "r": 9,
+         "label": "A"
+        },
+        {
+         "k": "ball",
+         "x": 225.0,
+         "y": 125.0,
+         "r": 9,
+         "label": "B"
+        },
+        {
+         "k": "ball",
+         "x": 142.1,
+         "y": 78.02,
+         "r": 9,
+         "label": "A"
+        },
+        {
+         "k": "ball",
+         "x": 159.2,
+         "y": 31.03,
+         "r": 9,
+         "label": "B"
+        },
+        {
+         "k": "turn",
+         "x": 125,
+         "y": 125,
+         "r": 50,
+         "from": 13,
+         "to": 57,
+         "kind": "mute"
+        },
+        {
+         "k": "turn",
+         "x": 125,
+         "y": 125,
+         "r": 100,
+         "from": 7,
+         "to": 63,
+         "kind": "mute"
+        },
+        {
+         "k": "angle",
+         "x": 125,
+         "y": 125,
+         "r": 20,
+         "from": 0,
+         "to": 70,
+         "label": "Δ<i>θ</i>"
+        },
+        {
+         "k": "pivot",
+         "x": 125,
+         "y": 125,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 115,
+         "y": 127,
+         "text": "axis",
+         "size": 12,
+         "anchor": "end"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>On a straight road, Δ<i>x</i> says how far you moved. A ride turns about an <b>axis</b>, the line everything turns around. So you need two numbers:</p><ul><li><b>The angle turned, Δ<i>θ</i></b> (topic 5.1). It’s the same for both kids.</li><li><b>The distance traveled, Δ<i>s</i>,</b> along the curved path, called an <b>arc</b>. B’s arc is longer.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where Δ<i>s</i> = <i>r</i>Δ<i>θ</i> comes from",
+     "start": "<p>Measure the angle in <b>radians</b> (rad), from topic 5.1. They link an angle to its arc.</p>",
+     "steps": [
+      {
+       "text": "<p>Walk along the circle until your arc is as long as <i>r</i>, your distance from the axis. That angle is <b>1 radian</b>.</p>",
+       "eq": "1 rad:  Δ<i>s</i> = <i>r</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A slice of a circle. Two straight sides of length r meet at the axis. The curved edge between them is also r long. The angle between the straight sides is 1 radian.",
+         "caption": "Three edges, all <i>r</i> long: two straight ones and the arc. The angle is 1 rad, about 57°.",
+         "items": [
+          {
+           "k": "line",
+           "from": [
+            24,
+            150
+           ],
+           "to": [
+            154.0,
+            150.0
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            24,
+            150
+           ],
+           "to": [
+            94.24,
+            40.61
+           ]
+          },
+          {
+           "k": "circle",
+           "x": 24,
+           "y": 150,
+           "r": 130,
+           "from": 0,
+           "to": 57.3,
+           "dash": false,
+           "muted": false
+          },
+          {
+           "k": "angle",
+           "x": 24,
+           "y": 150,
+           "r": 30,
+           "from": 0,
+           "to": 57.3,
+           "label": "1 rad"
+          },
+          {
+           "k": "pivot",
+           "x": 24,
+           "y": 150,
+           "style": "pin"
+          },
+          {
+           "k": "text",
+           "x": 89.0,
+           "y": 163,
+           "text": "<i>r</i>",
+           "size": 13
+          },
+          {
+           "k": "text",
+           "x": 48.12,
+           "y": 89.3,
+           "text": "<i>r</i>",
+           "size": 13
+          },
+          {
+           "k": "text",
+           "x": 168.13,
+           "y": 80.0,
+           "text": "arc = <i>r</i>",
+           "size": 13
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>At 2 radians, the arc is 2<i>r</i>. At 3, it’s 3<i>r</i>. So multiply <i>r</i> by the number of radians.</p>",
+       "eq": "Δ<i>s</i> = <i>r</i>Δ<i>θ</i>"
+      }
+     ],
+     "result": "Δ<i>s</i> = <i>r</i>Δ<i>θ</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "Δ<i>s</i>",
+       "means": "distance traveled along the arc",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance from the axis",
+       "unit": "m"
+      },
+      {
+       "sym": "Δ<i>θ</i>",
+       "means": "angle turned",
+       "unit": "rad"
+      }
+     ],
+     "when": "<p>The point stays at a distance <i>r</i> from a fixed axis, and the angle is in radians.</p>",
+     "sense": "<p>Try a full turn, 2π rad: Δ<i>s</i> = 2π<i>r</i>. That’s once around the circle.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Using radians",
+     "html": "<ul><li>Half a turn is 180°, or π rad. So to change degrees to radians, multiply by π/180°.</li><li>“rad” is just a label, so it drops out: (2 m)(3 rad) = 6 m.</li><li>Measure <i>r</i> from the axis. Given a diameter? Cut it in half.</li><li>You may also see it written <i>s</i> = <i>r</i><i>θ</i>.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up Δ<i>s</i> = <i>r</i>Δ<i>θ</i>",
+     "items": [
+      {
+       "title": "Half a turn",
+       "situation": "<p>Kid B is 2.0 m from the axis. How far does B travel in half a turn?</p>",
+       "setup": [
+        "half of 2π rad = π rad",
+        "Δ<i>s</i> = (2.0 m)(π) = 6.3 m"
+       ]
+      },
+      {
+       "title": "An angle in degrees",
+       "situation": "<p>A door handle is 0.80 m from the hinges (the axis). The door swings 90°. How far does the handle move?</p>",
+       "setup": [
+        "Δ<i>θ</i> = 90° × (π/180°) = 1.57 rad",
+        "Δ<i>s</i> = (0.80 m)(1.57) = 1.3 m"
+       ]
+      },
+      {
+       "title": "Go backward",
+       "situation": "<p>A Ferris wheel seat, 10 m from the axis, travels 25 m along its circle. What angle does the wheel turn through?</p>",
+       "setup": [
+        "Δ<i>θ</i> = Δ<i>s</i>/<i>r</i> = (25 m)/(10 m) = 2.5 rad"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: how much farther does the outer point go?",
+     "q": "<p>A wheel turns through 2 rad. Point P is 3 m from the axis. Point Q is 6 m from it. How much farther does Q travel than P?</p>",
+     "choices": [
+      "0 m",
+      "3 m",
+      "6 m",
+      "12 m"
+     ],
+     "answer": 2,
+     "explain": "<p><b>P travels (3 m)(2) = 6 m. Q travels (6 m)(2) = 12 m. The difference is 6 m.</b></p><ul><li>0 m: the angles are the same, not the distances.</li><li>3 m is only how much farther out Q is.</li><li>12 m is Q’s whole trip.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Same turning rate, different speeds",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The merry-go-round from above at 0, 1 and 2 seconds, turning counterclockwise. The line through the axis, A and B turns 1 radian each second. Between pictures A moves 1 m along the small circle and B moves 2 m along the big circle.",
+       "caption": "The ride at 0 s, 1 s and 2 s. A sits 1 m from the axis, and B sits 2 m out. Gray: how far each one moves in 1 s.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 130,
+         "y": 130,
+         "r": 100
+        },
+        {
+         "k": "circle",
+         "x": 130,
+         "y": 130,
+         "r": 50
+        },
+        {
+         "k": "line",
+         "from": [
+          130,
+          130
+         ],
+         "to": [
+          230.0,
+          130.0
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          130,
+          130
+         ],
+         "to": [
+          184.03,
+          45.85
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          130,
+          130
+         ],
+         "to": [
+          88.39,
+          39.07
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 180.0,
+         "y": 130.0,
+         "r": 9,
+         "label": "A"
+        },
+        {
+         "k": "ball",
+         "x": 230.0,
+         "y": 130.0,
+         "r": 9,
+         "label": "B"
+        },
+        {
+         "k": "ball",
+         "x": 157.02,
+         "y": 87.93,
+         "r": 9,
+         "label": "A"
+        },
+        {
+         "k": "ball",
+         "x": 184.03,
+         "y": 45.85,
+         "r": 9,
+         "label": "B"
+        },
+        {
+         "k": "ball",
+         "x": 109.19,
+         "y": 84.54,
+         "r": 9,
+         "label": "A"
+        },
+        {
+         "k": "ball",
+         "x": 88.39,
+         "y": 39.07,
+         "r": 9,
+         "label": "B"
+        },
+        {
+         "k": "text",
+         "x": 252.0,
+         "y": 130.0,
+         "text": "0 s",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 195.92,
+         "y": 27.34,
+         "text": "1 s",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 80.89,
+         "y": 22.7,
+         "text": "2 s",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 232.29,
+         "y": 76.3,
+         "text": "2 m",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 188.29,
+         "y": 99.8,
+         "text": "1 m",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 141.92,
+         "y": 18.28,
+         "text": "2 m",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 134.46,
+         "y": 67.16,
+         "text": "1 m",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "pivot",
+         "x": 130,
+         "y": 130,
+         "style": "pin"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Angular velocity</b>, <i>ω</i> (“omega,” topic 5.1), is how many radians an object turns each second. Here <i>ω</i> = 1 rad/s.</p><p>The ride is <b>rigid</b>: it keeps its shape. So A and B turn together, and <b>every point has the same <i>ω</i></b>. But each second, A moves 1 m and B moves 2 m. That’s a point’s <b>linear speed</b>, <i>v</i>, in m/s.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>v</i> = <i>r</i><i>ω</i> comes from",
+     "start": "<p>Start with Δ<i>s</i> = <i>r</i>Δ<i>θ</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Divide both sides by a tiny time, Δ<i>t</i>.</p>",
+       "eq": "Δ<i>s</i>/Δ<i>t</i> = <i>r</i>(Δ<i>θ</i>/Δ<i>t</i>)"
+      },
+      {
+       "text": "<p>Distance ÷ time is the point’s linear speed, <i>v</i>. Angle ÷ time is <i>ω</i>.</p>",
+       "eq": "<i>v</i> = <i>r</i><i>ω</i>"
+      }
+     ],
+     "result": "<i>v</i> = <i>r</i><i>ω</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>v</i>",
+       "means": "linear speed of the point",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance from the axis",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>ω</i>",
+       "means": "angular velocity of the object",
+       "unit": "rad/s"
+      }
+     ],
+     "when": "<p>Any point on a rigid object with a fixed axis, at any moment. Use <i>ω</i> in rad/s.</p>",
+     "sense": "<p>For B, (2 m)(1 rad/s) = 2 m/s. That matches the picture.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Slide the kid outward",
+     "intro": "<p>One kid on the ride, from above. The green arrow is velocity.</p>",
+     "params": [
+      {
+       "id": "r",
+       "label": "Distance from the axis",
+       "sym": "<i>r</i>",
+       "min": 0.5,
+       "max": 2,
+       "step": 0.5,
+       "value": 0.5,
+       "unit": "m"
+      },
+      {
+       "id": "w",
+       "label": "Angular velocity",
+       "sym": "<i>ω</i>",
+       "min": 1,
+       "max": 2,
+       "step": 0.5,
+       "value": 1,
+       "unit": "rad/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "v",
+       "label": "Kid’s speed",
+       "sym": "<i>r</i><i>ω</i>",
+       "expr": "r*w",
+       "unit": "m/s",
+       "digits": 2
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Speed against distance from the axis at {w|1} rad/s: a straight line through zero. At {r|1} m the speed is {v|2} m/s.",
+       "xLabel": "Distance from the axis (m)",
+       "yLabel": "Speed (m/s)",
+       "x": {
+        "min": 0,
+        "max": 2,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "curves": [
+        {
+         "name": "v",
+         "var": "q",
+         "y": "q*w"
+        }
+       ],
+       "points": [
+        {
+         "x": "r",
+         "y": "v",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The ride from above with a kid {r|1} m from the axis. The velocity arrow points along the kid’s circle: {v|2} m/s.",
+       "items": [
+        {
+         "k": "text",
+         "x": 10,
+         "y": 10,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 232,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 120,
+         "r": 110,
+         "dash": false
+        },
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 120,
+         "r": "=50*r"
+        },
+        {
+         "k": "line",
+         "from": [
+          120,
+          120
+         ],
+         "to": [
+          "=120+50*r",
+          120
+         ]
+        },
+        {
+         "k": "ball",
+         "x": "=120+50*r",
+         "y": 120,
+         "r": 7
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=120+50*r",
+          113
+         ],
+         "to": [
+          "=120+50*r",
+          "=113-25*v"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "pivot",
+         "x": 120,
+         "y": 120,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 120,
+         "y": 135,
+         "text": "axis",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "r",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. The kid ends up 4 times as far out, with 4 times the speed: 0.5 m/s to 2 m/s.</p>",
+      "<p>Press Reset, then raise <i>ω</i> to 2 rad/s. The line gets twice as steep. Its slope is <i>ω</i>.</p>"
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “the outside kid turns faster”",
+     "html": "<p>The outside kid <em>moves</em> faster (bigger <i>v</i>), but both <em>turn</em> equally fast (same <i>ω</i>). So don’t just write “faster.” Write “linear speed” or “angular velocity.”</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A wind turbine blade is rigid. Its tip is 3 times as far from the axis as point P. Compare the tip with P.</p>",
+     "choices": [
+      "3 times the <i>ω</i>, same <i>v</i>",
+      "3 times the <i>ω</i>, 3 times the <i>v</i>",
+      "Same <i>ω</i>, same <i>v</i>",
+      "Same <i>ω</i>, 3 times the <i>v</i>"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Rigid means one <i>ω</i> for every point. Then <i>v</i> = <i>r</i><i>ω</i>, so 3 times the <i>r</i> gives 3 times the <i>v</i>.</b></p><ul><li>With a bigger <i>ω</i> at the tip, the blade would bend.</li><li>With the same <i>v</i>, the tip would fall behind on its longer circle.</li></ul>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: find <i>ω</i> from a graph of speed against distance",
+     "html": "<ul><li><b>Set up.</b> Put five bits of colored tape on a turntable, at different distances <i>r</i> from the axis. Measure each <i>r</i> with a ruler.</li><li><b>Measure.</b> Film it from straight above while it turns steadily, with a ruler in the picture. For each bit of tape, measure how far it moves from one frame to the next. Divide by the time between frames to get <i>v</i>.</li><li><b>Graph</b> <i>v</i> against <i>r</i>. Since <i>v</i> = <i>r</i><i>ω</i>, the points should make a straight line through zero. <b>Its slope is <i>ω</i>.</b></li><li><b>Check.</b> Time 10 full turns. Divide 20π rad by that time. It should match the slope.</li><li><b>Watch out.</b> If the camera isn’t straight above, some distances look too short.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "When the turning speeds up",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The ride from above, with a curved arrow alpha counterclockwise around the axis. Orange arrows at A and at B point along their circles, the way the kids move. The arrow at B is twice as long as the arrow at A.",
+       "caption": "The ride is speeding up, counterclockwise. B gains speed twice as fast as A.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 120,
+         "r": 100,
+         "dash": true
+        },
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 120,
+         "r": 50
+        },
+        {
+         "k": "line",
+         "from": [
+          120,
+          120
+         ],
+         "to": [
+          220,
+          120
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 170,
+         "y": 120,
+         "r": 9,
+         "label": "A"
+        },
+        {
+         "k": "ball",
+         "x": 220,
+         "y": 120,
+         "r": 9,
+         "label": "B"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          170,
+          111
+         ],
+         "to": [
+          170,
+          81
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          220,
+          111
+         ],
+         "to": [
+          220,
+          51
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 70,
+         "text": "<i>a</i><sub>T</sub>",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 220,
+         "y": 40,
+         "text": "2<i>a</i><sub>T</sub>",
+         "size": 13
+        },
+        {
+         "k": "turn",
+         "x": 120,
+         "y": 120,
+         "r": 24,
+         "from": 40,
+         "to": 300,
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 120,
+         "text": "<i>α</i>",
+         "size": 14,
+         "anchor": "end"
+        },
+        {
+         "k": "pivot",
+         "x": 120,
+         "y": 120,
+         "style": "pin"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Angular acceleration</b>, <i>α</i> (“alpha,” topic 5.1), is how much <i>ω</i> changes each second, in rad/s<sup>2</sup>. Every point shares one <i>ω</i>, so every point shares one <i>α</i> too.</p><p>A point’s <b>tangential acceleration</b>, <i>a</i><sub>T</sub>, is how much its <em>speed</em> changes each second. It points along the circle: forward to speed up, backward to slow down. (Topic 2.9 wrote it <i>a</i><sub>tan</sub>.)</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>a</i><sub>T</sub> = <i>r</i><i>α</i> comes from",
+     "start": "<p>Use the same trick on <i>v</i> = <i>r</i><i>ω</i>. Each kid’s <i>r</i> stays the same.</p>",
+     "steps": [
+      {
+       "text": "<p>When <i>ω</i> changes, <i>v</i> changes by <i>r</i> times as much.</p>",
+       "eq": "Δ<i>v</i> = <i>r</i>Δ<i>ω</i>"
+      },
+      {
+       "text": "<p>Divide both sides by the time, Δ<i>t</i>.</p>",
+       "eq": "Δ<i>v</i>/Δ<i>t</i> = <i>r</i>(Δ<i>ω</i>/Δ<i>t</i>)"
+      },
+      {
+       "text": "<p>Change in speed ÷ time is <i>a</i><sub>T</sub>. Change in <i>ω</i> ÷ time is <i>α</i>.</p>",
+       "eq": "<i>a</i><sub>T</sub> = <i>r</i><i>α</i>"
+      }
+     ],
+     "result": "<i>a</i><sub>T</sub> = <i>r</i><i>α</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>a</i><sub>T</sub>",
+       "means": "tangential acceleration",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance from the axis",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>α</i>",
+       "means": "angular acceleration of the object",
+       "unit": "rad/s<sup>2</sup>"
+      }
+     ],
+     "when": "<p>Any point on a rigid object with a fixed axis, and <i>α</i> in rad/s<sup>2</sup>.</p>",
+     "sense": "<p>Twice the <i>r</i>, twice the <i>a</i><sub>T</sub>, as in the picture.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Three pairs. Angle turned, delta theta, and distance moved, delta s: delta s equals r delta theta. Angular velocity omega and speed v: v equals r omega. Angular acceleration alpha and tangential acceleration a T: a T equals r alpha.",
+       "caption": "To go from turning to moving, <b>multiply by <i>r</i></b>. To go back, <b>divide by <i>r</i></b>.",
+       "headers": [
+        "The object turns",
+        "A point moves",
+        "Link"
+       ],
+       "rows": [
+        [
+         "angle, Δ<i>θ</i>",
+         "distance, Δ<i>s</i>",
+         "Δ<i>s</i> = <i>r</i>Δ<i>θ</i>"
+        ],
+        [
+         "angular velocity, <i>ω</i>",
+         "speed, <i>v</i>",
+         "<i>v</i> = <i>r</i><i>ω</i>"
+        ],
+        [
+         "angular acceleration, <i>α</i>",
+         "tangential acceleration, <i>a</i><sub>T</sub>",
+         "<i>a</i><sub>T</sub> = <i>r</i><i>α</i>"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: <i>α</i> halfway out on a wheel",
+     "q": "<p>A point on the rim of a wheel is 0.5 m from the axis. Its tangential acceleration is 3 m/s<sup>2</sup>. What is <i>α</i> for a point halfway between the axis and the rim?</p>",
+     "choices": [
+      "12 rad/s<sup>2</sup>",
+      "6 rad/s<sup>2</sup>",
+      "3 rad/s<sup>2</sup>",
+      "1.5 rad/s<sup>2</sup>"
+     ],
+     "answer": 1,
+     "explain": "<p><b><i>α</i> = <i>a</i><sub>T</sub>/<i>r</i> = (3 m/s<sup>2</sup>)/(0.5 m) = 6 rad/s<sup>2</sup>. Every point on the wheel shares it.</b></p><ul><li>12 mixes the rim’s <i>a</i><sub>T</sub> with the other point’s <i>r</i>.</li><li>3 cuts <i>α</i> in half. Only <i>a</i><sub>T</sub> gets cut in half.</li><li>1.5 multiplies by <i>r</i> when it should divide.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Sketch it: two points on a disk that speeds up",
+     "problem": "<p>A disk starts from rest and speeds up with constant <i>α</i>. One point is a distance <i>r</i> from the axis. Another is 2<i>r</i> from it. Sketch both speeds against time on one graph.</p>",
+     "steps": [
+      "<p><i>α</i> is constant, so each point’s <i>a</i><sub>T</sub> = <i>r</i><i>α</i> is constant too. Each speed grows steadily: a straight line from zero.</p>",
+      "<p>The slope of a speed–time graph is <i>a</i><sub>T</sub>. At <i>r</i> the slope is <i>r</i><i>α</i>. At 2<i>r</i> it’s 2<i>r</i><i>α</i>.</p>"
+     ],
+     "answer": "<p>Two straight lines from zero. The outer point’s line is twice as steep.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Speed against time for two points on one disk. Both lines are straight and start at zero. The line for the point at 2r is twice as steep as the line for the point at r.",
+       "xLabel": "Time",
+       "yLabel": "Speed",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 4,
+        "ticks": "none"
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           3.6
+          ]
+         ],
+         "mode": "line",
+         "name": "point at 2<i>r</i>"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           1.8
+          ]
+         ],
+         "mode": "line",
+         "name": "point at <i>r</i>",
+         "dash": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Speeding up <i>and</i> turning",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Kid B at the right edge of the ride, seen from above, moving up the page. One orange arrow, a T, points up, the way B moves. A second, a c, points left to the axis. The net acceleration a is the diagonal between them.",
+       "caption": "Kid B as the ride speeds up. Add <i>a</i><sub>T</sub> and <i>a</i><sub>c</sub> as vectors to get the net acceleration, <i>a</i>.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 80,
+         "y": 130,
+         "r": 120,
+         "from": -14,
+         "to": 62
+        },
+        {
+         "k": "line",
+         "from": [
+          80,
+          130
+         ],
+         "to": [
+          200,
+          130
+         ],
+         "muted": true,
+         "dash": true
+        },
+        {
+         "k": "line",
+         "from": [
+          140,
+          130
+         ],
+         "to": [
+          140,
+          85.0
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          200,
+          85.0
+         ],
+         "to": [
+          140,
+          85.0
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 200,
+         "y": 130,
+         "r": 6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          200,
+          130
+         ],
+         "to": [
+          140,
+          130
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          200,
+          130
+         ],
+         "to": [
+          200,
+          85.0
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          200,
+          130
+         ],
+         "to": [
+          140,
+          85.0
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          234,
+          130
+         ],
+         "to": [
+          234,
+          74
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 164.0,
+         "y": 143,
+         "text": "<i>a</i><sub>c</sub>",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 207,
+         "y": 100.0,
+         "text": "<i>a</i><sub>T</sub>",
+         "size": 13,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 131,
+         "y": 79.0,
+         "text": "<i>a</i>",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 242,
+         "y": 88,
+         "text": "<i>v</i>",
+         "size": 13,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 206,
+         "y": 143,
+         "text": "B",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "pivot",
+         "x": 80,
+         "y": 130,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 80,
+         "y": 144,
+         "text": "axis",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>B’s direction keeps changing too. That takes a second acceleration, toward the axis: the centripetal acceleration, <i>a</i><sub>c</sub> (topic 2.9).</p><ul><li><b><i>a</i><sub>T</sub> = <i>r</i><i>α</i></b> changes the speed. It’s zero in a steady turn.</li><li><b><i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i></b> changes the direction. It’s zero only when B isn’t moving.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "Hold on: the kid at the edge",
+     "problem": "<p>Kid B is 2.0 m from the axis. Right now the ride has <i>ω</i> = 1.0 rad/s and <i>α</i> = 0.75 rad/s<sup>2</sup>, both counterclockwise. How big is B’s net acceleration?</p>",
+     "steps": [
+      "<p><b>Along the circle:</b> <i>a</i><sub>T</sub> = <i>r</i><i>α</i> = (2.0 m)(0.75 rad/s<sup>2</sup>) = 1.5 m/s<sup>2</sup>, forward.</p>",
+      "<p><b>Toward the axis:</b> first the speed, <i>v</i> = <i>r</i><i>ω</i> = (2.0 m)(1.0 rad/s) = 2.0 m/s.<br>Then <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> = (2.0 m/s)<sup>2</sup>/(2.0 m) = 2.0 m/s<sup>2</sup>.</p>",
+      "<p><b>Add them.</b> They meet at a right angle, so use the Pythagorean theorem.<br><i>a</i> = √(1.5<sup>2</sup> + 2.0<sup>2</sup>) = √6.25 = 2.5 m/s<sup>2</sup></p>"
+     ],
+     "answer": "<p>2.5 m/s<sup>2</sup>, pointing forward and in, like <i>a</i> in the picture.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Later the ride turns at a constant 1 rad/s. What is the acceleration of kid B, 2 m from the axis?</p>",
+     "choices": [
+      "0, because <i>α</i> = 0",
+      "2 m/s<sup>2</sup>, forward along the circle",
+      "2 m/s<sup>2</sup>, toward the axis",
+      "2 m/s<sup>2</sup>, away from the axis"
+     ],
+     "answer": 2,
+     "explain": "<p><b>B still turns. <i>v</i> = 2 m/s, so <i>a</i><sub>c</sub> = 2<sup>2</sup>/2 = 2 m/s<sup>2</sup>, toward the axis.</b></p><ul><li><i>α</i> = 0 only means the speed isn’t changing.</li><li>Forward would mean speeding up.</li><li>Away would bend B’s path outward.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "title": "Get <i>a</i><sub>c</sub> straight from <i>ω</i>: <i>a</i><sub>c</sub> = <i>r</i><i>ω</i><sup>2</sup>",
+     "start": "<p>If you know <i>ω</i> but not <i>v</i>, you can skip a step. Start with <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Put in <i>v</i> = <i>r</i><i>ω</i>.</p>",
+       "eq": "<i>a</i><sub>c</sub> = (<i>r</i><i>ω</i>)<sup>2</sup>/<i>r</i>"
+      },
+      {
+       "text": "<p>Square both parts, then cancel one <i>r</i>.</p>",
+       "eq": "<i>a</i><sub>c</sub> = <i>r</i><sup>2</sup><i>ω</i><sup>2</sup>/<i>r</i> = <i>r</i><i>ω</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>a</i><sub>c</sub> = <i>r</i><i>ω</i><sup>2</sup>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>a</i><sub>c</sub>",
+       "means": "centripetal acceleration, toward the axis",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance from the axis",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>ω</i>",
+       "means": "angular velocity",
+       "unit": "rad/s"
+      }
+     ],
+     "when": "<p>Any point on a rigid object that turns about a fixed axis, with <i>ω</i> in rad/s.</p>",
+     "sense": "<p>For B: (2.0 m)(1.0 rad/s)<sup>2</sup> = 2.0 m/s<sup>2</sup>, the same as in the example.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: whose <i>a</i><sub>c</sub> is bigger, A’s or B’s?",
+     "q": "<p>The ride turns steadily. B is twice as far from the axis as A. How do their centripetal accelerations compare?</p>",
+     "choices": [
+      "B’s is twice A’s",
+      "B’s is half of A’s",
+      "They are equal",
+      "B’s is 4 times A’s"
+     ],
+     "answer": 0,
+     "explain": "<p><b>B has 2 times the <i>v</i> and 2 times the <i>r</i>. So <i>v</i><sup>2</sup>/<i>r</i> is 4/2 = 2 times as big.</b></p><ul><li>“Half” changes <i>r</i> but forgets that <i>v</i> changes too.</li><li>“Equal” mixes up <i>a</i><sub>c</sub> with <i>ω</i>.</li><li>“4 times” changes <i>v</i> but forgets <i>r</i>.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "A string on a pulley",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A round pulley of radius r. A string wraps around it and hangs straight down from its right side, holding a block. A dot marks the point on the rim where the string leaves the pulley.",
+       "caption": "<b>Before.</b> A block hangs from a string wrapped around a pulley (a wheel). The dot is painted on the rim.",
+       "items": [
+        {
+         "k": "text",
+         "x": 4,
+         "y": 2,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "text",
+         "x": 186,
+         "y": 196,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 52,
+         "r": 44,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 70,
+         "y": 52,
+         "style": "pin"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           114,
+           52
+          ],
+          [
+           114,
+           112
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 97,
+         "y": 112,
+         "w": 34,
+         "h": 26
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           114.0,
+           52.0
+          ]
+         ],
+         "r": 5
+        },
+        {
+         "k": "line",
+         "from": [
+          70,
+          52
+         ],
+         "to": [
+          114.0,
+          52.0
+         ]
+        },
+        {
+         "k": "text",
+         "x": 90,
+         "y": 43,
+         "text": "<i>r</i>",
+         "size": 13
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same pulley after it turns clockwise by 1 radian. The dot has moved down along the rim by an arc of length r, and the block hangs lower by the same length r.",
+       "caption": "<b>After 1 radian, clockwise.</b> The dot moved an arc of length <i>r</i>. The block moved down <i>r</i> too.",
+       "items": [
+        {
+         "k": "text",
+         "x": 4,
+         "y": 2,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "text",
+         "x": 186,
+         "y": 196,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "circle",
+         "x": 70,
+         "y": 52,
+         "r": 44,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 70,
+         "y": 52,
+         "style": "pin"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           114,
+           52
+          ],
+          [
+           114,
+           156
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 97,
+         "y": 156,
+         "w": 34,
+         "h": 26
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           93.77,
+           89.02
+          ]
+         ],
+         "r": 5
+        },
+        {
+         "k": "line",
+         "from": [
+          70,
+          52
+         ],
+         "to": [
+          114,
+          52
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          70,
+          52
+         ],
+         "to": [
+          93.77,
+          89.02
+         ]
+        },
+        {
+         "k": "angle",
+         "x": 70,
+         "y": 52,
+         "r": 15,
+         "from": -57.3,
+         "to": 0
+        },
+        {
+         "k": "text",
+         "x": 92,
+         "y": 42,
+         "text": "1 rad",
+         "size": 11
+        },
+        {
+         "k": "text",
+         "x": 75,
+         "y": 79,
+         "text": "<i>r</i>",
+         "size": 13
+        },
+        {
+         "k": "line",
+         "from": [
+          131,
+          112
+         ],
+         "to": [
+          156,
+          112
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          131,
+          156
+         ],
+         "to": [
+          156,
+          156
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          150,
+          112
+         ],
+         "to": [
+          150,
+          156
+         ]
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": 134.0,
+         "text": "<i>r</i>",
+         "size": 13,
+         "anchor": "start"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "The block keeps up with the rim",
+     "html": "<p>If the string doesn’t slip or stretch, the pulley lets out as much string as the rim’s arc, <i>r</i>Δ<i>θ</i>. The block drops that far. So it keeps up with the rim: speed <b><i>v</i> = <i>r</i><i>ω</i></b>, acceleration <b><i>a</i> = <i>r</i><i>α</i></b>. Here <i>r</i> is the pulley’s radius.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "A bucket goes down a well",
+     "problem": "<p>A bucket hangs from a rope wrapped around a drum (a wide cylinder) of radius 0.20 m. The rope doesn’t slip. From rest, the bucket speeds up at a constant 1.0 m/s<sup>2</sup>, downward. Find the drum’s (a) angular acceleration and (b) angular velocity after 2.0 s.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A round drum of radius 0.20 m seen from its end. A rope hangs from its right side and holds a bucket. An orange arrow beside the bucket points down: 1.0 meters per second squared.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 80,
+         "y": 46,
+         "r": 34,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 80,
+         "y": 46,
+         "style": "pin"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           114,
+           46
+          ],
+          [
+           114,
+           120
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           97,
+           120
+          ],
+          [
+           131,
+           120
+          ],
+          [
+           126,
+           152
+          ],
+          [
+           102,
+           152
+          ]
+         ],
+         "fill": "obj"
+        },
+        {
+         "k": "line",
+         "from": [
+          80,
+          46
+         ],
+         "to": [
+          53.95,
+          24.15
+         ]
+        },
+        {
+         "k": "text",
+         "x": 42,
+         "y": 14,
+         "text": "0.20 m",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          148,
+          116
+         ],
+         "to": [
+          148,
+          158
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 158,
+         "y": 137,
+         "text": "1.0 m/s<sup>2</sup>",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Choose +.</b> As the bucket goes down, the drum turns clockwise. So down and clockwise are both +.</p>",
+      "<p><b>(a) From moving to turning:</b> divide by <i>r</i>.<br><i>α</i> = <i>a</i>/<i>r</i> = (1.0 m/s<sup>2</sup>)/(0.20 m) = 5.0 rad/s<sup>2</sup></p>",
+      "<p><b>(b)</b> After 2.0 s, the bucket’s speed is <i>v</i> = 0 + <i>a</i><i>t</i> = (1.0 m/s<sup>2</sup>)(2.0 s) = 2.0 m/s. Divide by <i>r</i> again.<br><i>ω</i> = <i>v</i>/<i>r</i> = (2.0 m/s)/(0.20 m) = 10 rad/s</p>"
+     ],
+     "answer": "<p>(a) 5.0 rad/s<sup>2</sup> and (b) 10 rad/s, both clockwise.</p><p>Check: gaining 5.0 rad/s each second for 2.0 s gives 10 rad/s.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A motor winds a rope onto a drum that is 0.50 m <b>across</b>. The drum turns at 4.0 rad/s. How fast does the load on the rope rise?</p>",
+     "choices": [
+      "1.0 m/s",
+      "2.0 m/s",
+      "8.0 m/s",
+      "16 m/s"
+     ],
+     "answer": 0,
+     "explain": "<p><b><i>r</i> is half of 0.50 m. So <i>v</i> = <i>r</i><i>ω</i> = (0.25 m)(4.0 rad/s) = 1.0 m/s.</b></p><ul><li>2.0 uses the diameter as <i>r</i>.</li><li>8.0 divides by the diameter.</li><li>16 divides by <i>r</i> when it should multiply.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Compare two points”:</b> say what they share first. “The disk is rigid, so <i>ω</i> is the same. <i>v</i> = <i>r</i><i>ω</i>, so the outer point has a greater linear speed.”</li><li><b>“Derive”:</b> start from <i>v</i> = <i>r</i><i>ω</i> or <i>a</i><sub>T</sub> = <i>r</i><i>α</i>, both on the equation sheet. Δ<i>s</i> = <i>r</i>Δ<i>θ</i> isn’t.</li><li><b>“Sketch”:</b> for points on one object, <i>v</i> against <i>r</i> is a straight line through zero, with slope <i>ω</i>.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "Turn a pulley and lower a block",
+     "intro": "<p>The dot is painted on the rim. Clockwise is + here.</p>",
+     "params": [
+      {
+       "id": "q",
+       "label": "Angle turned",
+       "sym": "Δ<i>θ</i>",
+       "min": 0,
+       "max": 3,
+       "step": 0.5,
+       "value": 0,
+       "unit": "rad"
+      },
+      {
+       "id": "R",
+       "label": "Pulley’s radius",
+       "sym": "<i>r</i>",
+       "min": 0.1,
+       "max": 0.2,
+       "step": 0.1,
+       "value": 0.1,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "d",
+       "label": "Arc the dot moves",
+       "sym": "Δ<i>s</i>",
+       "expr": "R*q",
+       "unit": "m",
+       "digits": 2
+      },
+      {
+       "id": "h",
+       "label": "Block moves down",
+       "sym": "Δ<i>x</i>",
+       "expr": "R*q",
+       "unit": "m",
+       "digits": 2
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pulley of radius {R|1} m has turned clockwise {q|1} rad. The dot on its rim has moved an arc of {d|2} m, and the block hanging from the string has moved down {h|2} m.",
+       "items": [
+        {
+         "k": "text",
+         "x": 10,
+         "y": 4,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "text",
+         "x": 230,
+         "y": 256,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "circle",
+         "x": 80,
+         "y": 50,
+         "r": "=200*R",
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 80,
+         "y": 50,
+         "style": "pin"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           "=80+200*R",
+           50
+          ],
+          [
+           "=80+200*R",
+           "=108+200*d"
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": "=80+200*R-15",
+         "y": "=108+200*d",
+         "w": 30,
+         "h": 24
+        },
+        {
+         "k": "line",
+         "from": [
+          80,
+          50
+         ],
+         "to": [
+          "=80+200*R*cos(q)",
+          "=50+200*R*sin(q)"
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=80+200*R*cos(q)",
+           "=50+200*R*sin(q)"
+          ]
+         ],
+         "r": 5
+        },
+        {
+         "k": "line",
+         "from": [
+          "=80+200*R+15",
+          108
+         ],
+         "to": [
+          "=80+200*R+50",
+          108
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          "=80+200*R+15",
+          "=108+200*d"
+         ],
+         "to": [
+          "=80+200*R+50",
+          "=108+200*d"
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          "=80+200*R+44",
+          108
+         ],
+         "to": [
+          "=80+200*R+44",
+          "=108+200*d"
+         ]
+        },
+        {
+         "k": "text",
+         "x": "=80+200*R+56",
+         "y": "=108+100*d",
+         "text": "{h|2} m",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "q",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. The dot’s arc and the block’s drop stay equal the whole way.</p>",
+      "<p>Now set <i>r</i> to 0.2 m. The same turn lets out twice as much string.</p>"
+     ]
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: a belt, two joined pulleys, a saw blade",
+     "intro": "<p>With two pulleys, first ask what they share: <i>v</i> or <i>ω</i>.</p>",
+     "items": [
+      {
+       "title": "One belt, two pulleys",
+       "situation": "<p>A belt runs around both pulleys without slipping. The small one turns at 30 rad/s. How fast does the big one turn?</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A small pulley of radius 0.10 m and a large pulley of radius 0.30 m side by side, with one belt wrapped around both.",
+         "items": [
+          {
+           "k": "circle",
+           "x": 40,
+           "y": 80,
+           "r": 18,
+           "dash": false,
+           "muted": false
+          },
+          {
+           "k": "line",
+           "from": [
+            40,
+            80
+           ],
+           "to": [
+            40,
+            98
+           ]
+          },
+          {
+           "k": "pivot",
+           "x": 40,
+           "y": 80,
+           "style": "pin"
+          },
+          {
+           "k": "circle",
+           "x": 190,
+           "y": 80,
+           "r": 54,
+           "dash": false,
+           "muted": false
+          },
+          {
+           "k": "line",
+           "from": [
+            190,
+            80
+           ],
+           "to": [
+            190,
+            134
+           ]
+          },
+          {
+           "k": "pivot",
+           "x": 190,
+           "y": 80,
+           "style": "pin"
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             35.68,
+             62.53
+            ],
+            [
+             177.04,
+             27.58
+            ]
+           ]
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             35.68,
+             97.47
+            ],
+            [
+             177.04,
+             132.42
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 40,
+           "y": 118,
+           "text": "0.10 m",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 195,
+           "y": 97,
+           "text": "0.30 m",
+           "size": 12,
+           "anchor": "start"
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "belt speed: <i>v</i> = (0.10 m)(30 rad/s) = 3.0 m/s",
+        "big pulley: <i>ω</i> = <i>v</i>/<i>r</i> = (3.0 m/s)/(0.30 m) = 10 rad/s"
+       ],
+       "note": "<p>The rims share the belt’s speed, <i>v</i>. They don’t share <i>ω</i>, because they aren’t one rigid object.</p>"
+      },
+      {
+       "title": "Two pulleys joined together",
+       "situation": "<p>Two pulleys, with radii 0.10 m and 0.30 m, are glued together on one axis. Each has its own string. The small one’s string moves at 2.0 m/s. How fast does the other string move?</p>",
+       "setup": [
+        "shared: <i>ω</i> = (2.0 m/s)/(0.10 m) = 20 rad/s",
+        "big pulley’s string: <i>v</i> = (0.30 m)(20 rad/s) = 6.0 m/s"
+       ],
+       "note": "<p>Glued together, they are one rigid object. So they share <i>ω</i>, not <i>v</i>.</p>"
+      },
+      {
+       "title": "A saw blade, in rpm",
+       "situation": "<p>A saw blade has a radius of 0.10 m and turns at 3,000 rpm (revolutions per minute). How fast do its teeth move?</p>",
+       "setup": [
+        "<i>ω</i> = 3,000 × (2π rad)/(60 s) = 314 rad/s",
+        "<i>v</i> = (0.10 m)(314 rad/s) = 31 m/s"
+       ],
+       "note": "<p>Change rpm to rad/s first, or <i>v</i> = <i>r</i><i>ω</i> gives nonsense.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Letters only: a falling block spins a pulley",
+     "problem": "<p>A block hangs from a string wrapped around a pulley of radius <i>R</i>. The string doesn’t slip. The block starts from rest and falls a distance <i>h</i> with constant acceleration <i>a</i>. Derive the pulley’s angular velocity at that moment, using <i>a</i>, <i>h</i> and <i>R</i>.</p>",
+     "steps": [
+      "<p><b>Block first.</b> There’s no time given, so use the equation without time (topic 1.2). Down is +.<br><i>v</i><sup>2</sup> = 0 + 2<i>a</i><i>h</i></p>",
+      "<p>Take the square root.<br><i>v</i> = √(2<i>ah</i>)</p>",
+      "<p><b>Now go from moving to turning:</b> divide by the radius.<br><i>ω</i> = <i>v</i>/<i>R</i></p>"
+     ],
+     "answer": "<p><i>ω</i> = √(2<i>ah</i>)/<i>R</i></p><p>Check: a bigger pulley turns more slowly for the same block speed, and <i>R</i> is on the bottom. Good.</p>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "A <b>radian</b> is the angle whose arc is as long as the radius.",
+  "Every point on a rigid object has the <b>same <i>ω</i> and the same <i>α</i></b>.",
+  "From turning to moving, multiply by <i>r</i>: Δ<i>s</i> = <i>r</i>Δ<i>θ</i>, <i>v</i> = <i>r</i><i>ω</i>, <i>a</i><sub>T</sub> = <i>r</i><i>α</i>. To go back, divide by <i>r</i>. Use radians.",
+  "A moving point on the object also accelerates toward the axis, <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>, even if <i>α</i> = 0.",
+  "If a string doesn’t slip on a pulley, the hanging block has <i>v</i> = <i>r</i><i>ω</i> and <i>a</i> = <i>r</i><i>α</i>."
+ ],
+ "vocab": [
+  {
+   "term": "radian (rad)",
+   "def": "The angle whose arc is as long as the radius. About 57°."
+  },
+  {
+   "term": "rigid",
+   "def": "Keeps its shape, so all of it turns together."
+  },
+  {
+   "term": "angular velocity, <i>ω</i>",
+   "def": "How fast an object turns, and which way, in rad/s."
+  },
+  {
+   "term": "linear speed, <i>v</i>",
+   "def": "How fast a point moves along its path, in m/s."
+  },
+  {
+   "term": "angular acceleration, <i>α</i>",
+   "def": "How fast <i>ω</i> changes, in rad/s<sup>2</sup>."
+  },
+  {
+   "term": "tangential acceleration, <i>a</i><sub>T</sub>",
+   "def": "The acceleration along the circle that changes a point’s speed."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>In Δ<i>s</i> = <i>r</i>Δ<i>θ</i>, why must the angle be in radians? How do you change degrees to radians?</p>",
+   "a": "<p>One radian covers an arc as long as the radius. So <i>r</i> × the number of radians is the arc. Multiply degrees by π/180°.</p>"
+  },
+  {
+   "q": "<p>A wheel turns through an angle. How far does a point on it travel? Is that equation on the AP sheet?</p>",
+   "a": "<p>Δ<i>s</i> = <i>r</i>Δ<i>θ</i>, with <i>r</i> from the axis and the angle in radians. It isn’t on the sheet.</p>"
+  },
+  {
+   "q": "<p>Two points are on a spinning disk. One is twice as far from the axis. Compare their <i>ω</i>, <i>α</i> and <i>v</i>.</p>",
+   "a": "<p>Same <i>ω</i> and same <i>α</i>, because the disk is rigid. The outer point has twice the <i>v</i>.</p>"
+  },
+  {
+   "q": "<p>Where does <i>v</i> = <i>r</i><i>ω</i> come from?</p>",
+   "a": "<p>Divide Δ<i>s</i> = <i>r</i>Δ<i>θ</i> by the time. Distance ÷ time is <i>v</i>, and angle ÷ time is <i>ω</i>.</p>"
+  },
+  {
+   "q": "<p>A disk spins faster and faster. What two accelerations does a point on its rim have? Which one is left once the spin is steady?</p>",
+   "a": "<p><i>a</i><sub>T</sub> = <i>r</i><i>α</i> along the circle, and <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> toward the axis. In a steady spin, only <i>a</i><sub>c</sub> is left.</p>"
+  },
+  {
+   "q": "<p>A block hangs from a string that unwinds from a pulley without slipping. How does its motion match the pulley’s?</p>",
+   "a": "<p>With <i>r</i> the pulley’s radius, it moves a distance <i>r</i>Δ<i>θ</i>, at speed <i>r</i><i>ω</i>, with acceleration <i>r</i><i>α</i>.</p>"
+  }
+ ]
+}

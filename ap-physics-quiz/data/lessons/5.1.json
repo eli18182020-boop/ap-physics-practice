@@ -1,0 +1,4161 @@
+{
+ "topic": "5.1",
+ "unit": 5,
+ "title": "Rotational Kinematics",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>Two kids ride a merry-go-round, one near the middle and one at the edge. The kid at the edge moves faster. So how fast is the <em>ride</em> going?</p><p>No single number in m/s fits both kids. But both share one number: how fast their <b>angle</b> changes. Use angles, and your Unit 1 equations work again.</p>",
+ "goals": [
+  "Describe a turn as an angle in radians, with a + or − sign.",
+  "Find how fast something turns, and how fast that changes.",
+  "Tell from the signs if a turn speeds up or slows down.",
+  "Use your three constant-acceleration equations for things that turn.",
+  "Read slopes and areas on graphs of a turn."
+ ],
+ "before": [
+  "1.2",
+  "1.3",
+  "2.1",
+  "2.9"
+ ],
+ "sections": [
+  {
+   "title": "Everything turns through the same angle",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A merry-go-round seen from above. Kid A sits near the middle and kid B near the edge, in different places around the ride. Both turn 60° counterclockwise about the center. A moves along a short curve, B along a long curve in a different direction.",
+       "caption": "A merry-go-round from above. Dashed: the start. Solid: one second later.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 122,
+         "y": 120,
+         "r": 114,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           122,
+           120
+          ],
+          [
+           63.7,
+           141.2
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           122,
+           120
+          ],
+          [
+           111.2,
+           181.1
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 63.7,
+         "y": 141.2,
+         "r": 10,
+         "dash": true,
+         "muted": false
+        },
+        {
+         "k": "turn",
+         "x": 122,
+         "y": 120,
+         "r": 62,
+         "from": 211.1,
+         "to": 248.9,
+         "kind": "mute"
+        },
+        {
+         "k": "ball",
+         "x": 111.2,
+         "y": 181.1,
+         "r": 10,
+         "label": "A"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           122,
+           120
+          ],
+          [
+           220.6,
+           111.4
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           122,
+           120
+          ],
+          [
+           163.8,
+           30.3
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 220.6,
+         "y": 111.4,
+         "r": 10,
+         "dash": true,
+         "muted": false
+        },
+        {
+         "k": "turn",
+         "x": 122,
+         "y": 120,
+         "r": 99,
+         "from": 11.9,
+         "to": 58.1,
+         "kind": "mute"
+        },
+        {
+         "k": "ball",
+         "x": 163.8,
+         "y": 30.3,
+         "r": 10,
+         "label": "B"
+        },
+        {
+         "k": "angle",
+         "x": 122,
+         "y": 120,
+         "r": 18,
+         "from": 5,
+         "to": 65,
+         "label": "60°"
+        },
+        {
+         "k": "angle",
+         "x": 122,
+         "y": 120,
+         "r": 18,
+         "from": 200,
+         "to": 260
+        },
+        {
+         "k": "text",
+         "x": 98.2,
+         "y": 149.3,
+         "text": "60°",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 122,
+         "y": 120
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The ride is a <b>rigid system</b>: it keeps its shape as it turns. But kids A and B move different distances, in different directions. So you can’t treat the ride as one object, drawn as one dot (topic 2.1).</p><p>What’s the same for both? The <b>angle</b>. Each one turned 60°. So describe a turn with an angle, <i>θ</i> (the Greek letter theta, “THAY-tuh”).</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "Δ<i>θ</i> = <i>θ</i> − <i>θ</i><sub>0</sub>",
+       "sheet": false,
+       "say": "<p><b>Angular displacement:</b> final angle − starting angle, just like Δ<i>x</i>.</p><p>Every turn has an <b>axis</b>: the line everything turns around. Here, that’s the center post.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two wheels. Left: a curved arrow against the way a clock's hands turn, counterclockwise, marked plus. Right: a curved arrow the way a clock's hands turn, clockwise, marked minus.",
+       "caption": "A clock’s hands turn clockwise. You choose which way is +. Most often, <b>counterclockwise is +</b>.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 60,
+         "y": 44,
+         "r": 26,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "turn",
+         "x": 60,
+         "y": 44,
+         "r": 38,
+         "from": -60,
+         "to": 200,
+         "kind": "mute"
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 60,
+         "y": 44
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 102,
+         "text": "counterclockwise",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 120,
+         "text": "<b>+</b>",
+         "anchor": "middle",
+         "size": 15
+        },
+        {
+         "k": "circle",
+         "x": 210,
+         "y": 44,
+         "r": 26,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "turn",
+         "x": 210,
+         "y": 44,
+         "r": 38,
+         "from": 240,
+         "to": -20,
+         "kind": "mute"
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 210,
+         "y": 44
+        },
+        {
+         "k": "text",
+         "x": 210,
+         "y": 102,
+         "text": "clockwise",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 210,
+         "y": 120,
+         "text": "<b>−</b>",
+         "anchor": "middle",
+         "size": 15
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "When is one dot enough?",
+     "html": "<p>When the turning doesn’t matter. Earth’s daily spin hardly matters for its trip around the Sun, so treat Earth as one object at its center of mass.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A clock’s second hand moves from 12 to 3. Point P is at its tip, and Q is halfway along it. Counterclockwise is +. What are their angular displacements?</p>",
+     "choices": [
+      "P: −90°, Q: −45°",
+      "P: +90°, Q: +90°",
+      "P: −90°, Q: −90°",
+      "P: +90°, Q: +45°"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Both turn through the same quarter circle, and clockwise is −.</b></p><ul><li>−45°: Q moves half the <em>distance</em>, not half the angle.</li><li>+90° forgets that clockwise is −.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: when can you ignore the spin?",
+     "q": "<p>A football is thrown, spinning. For which question can you treat it as one object?</p>",
+     "choices": [
+      "How many times does it turn before the catch?",
+      "Which way does its tip point when it’s caught?",
+      "How far away does it land?",
+      "How fast is a point on its laces moving?"
+     ],
+     "answer": 2,
+     "explain": "<p><b>How far it goes depends only on how its center of mass moves.</b> The other three ask about the turning, or about one point of the ball. One dot can’t answer those.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Radians: count the radii",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A small wheel and a big wheel. On each one, a piece of rim as long as that wheel's own radius r is marked. The angle between the lines from the center to its two ends is 1 radian on both wheels.",
+       "caption": "The blue piece of rim is as long as the radius, <i>r</i>. Both shaded angles are 1 radian.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 68,
+         "y": 100,
+         "r": 62,
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           68,
+           100
+          ],
+          [
+           130.0,
+           100.0
+          ],
+          [
+           129.8,
+           94.8
+          ],
+          [
+           129.1,
+           89.7
+          ],
+          [
+           128.1,
+           84.7
+          ],
+          [
+           126.6,
+           79.7
+          ],
+          [
+           124.7,
+           74.9
+          ],
+          [
+           122.4,
+           70.3
+          ],
+          [
+           119.7,
+           65.8
+          ],
+          [
+           116.7,
+           61.7
+          ],
+          [
+           113.4,
+           57.7
+          ],
+          [
+           109.7,
+           54.1
+          ],
+          [
+           105.7,
+           50.8
+          ],
+          [
+           101.5,
+           47.8
+          ]
+         ],
+         "fill": "fluid"
+        },
+        {
+         "k": "text",
+         "x": 102.1,
+         "y": 110,
+         "text": "<i>r</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 130.3,
+         "y": 66.0,
+         "text": "<i>r</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 104.7,
+         "y": 83.6,
+         "text": "1 rad",
+         "anchor": "middle",
+         "size": 11
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 68,
+         "y": 100
+        },
+        {
+         "k": "circle",
+         "x": 236,
+         "y": 100,
+         "r": 92,
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           236,
+           100
+          ],
+          [
+           328.0,
+           100.0
+          ],
+          [
+           327.7,
+           92.3
+          ],
+          [
+           326.7,
+           84.7
+          ],
+          [
+           325.1,
+           77.2
+          ],
+          [
+           322.9,
+           69.9
+          ],
+          [
+           320.1,
+           62.8
+          ],
+          [
+           316.7,
+           55.9
+          ],
+          [
+           312.8,
+           49.3
+          ],
+          [
+           308.3,
+           43.1
+          ],
+          [
+           303.3,
+           37.3
+          ],
+          [
+           297.9,
+           31.9
+          ],
+          [
+           292.0,
+           27.0
+          ],
+          [
+           285.7,
+           22.6
+          ]
+         ],
+         "fill": "fluid"
+        },
+        {
+         "k": "text",
+         "x": 286.6,
+         "y": 110,
+         "text": "<i>r</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 324.6,
+         "y": 51.6,
+         "text": "<i>r</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 286.1,
+         "y": 73.7,
+         "text": "1 rad",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 236,
+         "y": 100
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Physics uses <b>radians</b> for angles, because they come from the circle itself. Cut a string as long as the radius, <i>r</i>. Lay it along the rim. The angle it covers is 1 radian (1 rad), about 57°.</p><p>Two strings cover 2 rad. So an angle in radians is the length along the rim ÷ the radius. The meters cancel, so “rad” is just a label.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Why one full turn is 2π radians",
+     "start": "<p>How many radii fit along the whole rim?</p>",
+     "steps": [
+      {
+       "text": "<p>The rim is one circumference: once around the circle (topic 2.9).</p>",
+       "eq": "rim = 2π<i>r</i>"
+      },
+      {
+       "text": "<p>Divide by the radius to count the radii. The <i>r</i> cancels, so the size of the wheel doesn’t matter.</p>",
+       "eq": "2π<i>r</i>/<i>r</i> = 2π ≈ 6.28",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A circle with its rim marked off in pieces as long as the radius. Six whole pieces, numbered 1 to 6, go almost all the way around. A small gap, 0.28 of a radius, is left.",
+         "caption": "Six radii fit around the rim, plus 0.28 more.",
+         "items": [
+          {
+           "k": "circle",
+           "x": 110,
+           "y": 104,
+           "r": 78,
+           "dash": false,
+           "muted": false
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             104
+            ],
+            [
+             194.0,
+             104.0
+            ]
+           ],
+           "muted": false
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             104
+            ],
+            [
+             155.4,
+             33.3
+            ]
+           ],
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             104
+            ],
+            [
+             75.0,
+             27.6
+            ]
+           ],
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             104
+            ],
+            [
+             26.8,
+             92.1
+            ]
+           ],
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             104
+            ],
+            [
+             55.1,
+             167.6
+            ]
+           ],
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             104
+            ],
+            [
+             133.8,
+             184.5
+            ]
+           ],
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             104
+            ],
+            [
+             190.7,
+             127.5
+            ]
+           ],
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 191.6,
+           "y": 59.4,
+           "text": "1",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 116.6,
+           "y": 11.2,
+           "text": "2",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 35.5,
+           "y": 48.3,
+           "text": "3",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 22.9,
+           "y": 136.6,
+           "text": "4",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 90.4,
+           "y": 194.9,
+           "text": "5",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 175.9,
+           "y": 169.6,
+           "text": "6",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 197.1,
+           "y": 117.5,
+           "text": "0.28 more",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 156.8,
+           "y": 96,
+           "text": "<i>r</i>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "pivot",
+           "style": "pin",
+           "x": 110,
+           "y": 104
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "result": "1 revolution = 2π rad = 360°",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "1 revolution",
+       "means": "one full turn (1 rev)"
+      },
+      {
+       "sym": "rad",
+       "means": "radian"
+      }
+     ],
+     "when": "<p>Every circle.</p>",
+     "sense": "<p>So 1 rad is 360° ÷ 6.28 = 57.3°. Half a turn is π rad, and a quarter turn is π/2 rad.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A wheel turns through 10 rad. About how many full turns is that?</p>",
+     "choices": [
+      "0.03",
+      "1.6",
+      "10",
+      "63"
+     ],
+     "answer": 1,
+     "explain": "<p><b>One turn is 6.28 rad, and 10 ÷ 6.28 = 1.6.</b></p><ul><li>0.03 treats the 10 as degrees.</li><li>10 treats a radian as a full turn.</li><li>63 multiplies by 2π instead of dividing.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "Lay a string along the rim: length ÷ radius",
+     "intro": "<p>Change the string or the wheel. Watch the angle.</p>",
+     "params": [
+      {
+       "id": "s",
+       "label": "String along the rim",
+       "min": 1,
+       "max": 6,
+       "step": 1,
+       "value": 2,
+       "unit": "m"
+      },
+      {
+       "id": "R",
+       "label": "Radius of the wheel",
+       "sym": "<i>r</i>",
+       "min": 1,
+       "max": 3,
+       "step": 1,
+       "value": 2,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "q",
+       "label": "String ÷ radius = angle",
+       "sym": "<i>θ</i>",
+       "expr": "s/R",
+       "unit": "rad",
+       "digits": 2
+      },
+      {
+       "id": "d",
+       "label": "The same angle in degrees",
+       "expr": "q*180/pi",
+       "unit": "°",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel of radius {R|1} m with a string {s|1} m long laid along its rim. The string covers an angle of {q|2} rad, which is {d|0}°.",
+       "caption": "Shaded: the angle that the string covers.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 150,
+         "y": 104,
+         "r": "=30*R",
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           150,
+           104
+          ],
+          [
+           "=150+30*R*cos(s/R*0.00000)",
+           "=104-30*R*sin(s/R*0.00000)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.04167)",
+           "=104-30*R*sin(s/R*0.04167)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.08333)",
+           "=104-30*R*sin(s/R*0.08333)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.12500)",
+           "=104-30*R*sin(s/R*0.12500)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.16667)",
+           "=104-30*R*sin(s/R*0.16667)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.20833)",
+           "=104-30*R*sin(s/R*0.20833)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.25000)",
+           "=104-30*R*sin(s/R*0.25000)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.29167)",
+           "=104-30*R*sin(s/R*0.29167)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.33333)",
+           "=104-30*R*sin(s/R*0.33333)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.37500)",
+           "=104-30*R*sin(s/R*0.37500)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.41667)",
+           "=104-30*R*sin(s/R*0.41667)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.45833)",
+           "=104-30*R*sin(s/R*0.45833)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.50000)",
+           "=104-30*R*sin(s/R*0.50000)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.54167)",
+           "=104-30*R*sin(s/R*0.54167)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.58333)",
+           "=104-30*R*sin(s/R*0.58333)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.62500)",
+           "=104-30*R*sin(s/R*0.62500)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.66667)",
+           "=104-30*R*sin(s/R*0.66667)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.70833)",
+           "=104-30*R*sin(s/R*0.70833)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.75000)",
+           "=104-30*R*sin(s/R*0.75000)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.79167)",
+           "=104-30*R*sin(s/R*0.79167)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.83333)",
+           "=104-30*R*sin(s/R*0.83333)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.87500)",
+           "=104-30*R*sin(s/R*0.87500)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.91667)",
+           "=104-30*R*sin(s/R*0.91667)"
+          ],
+          [
+           "=150+30*R*cos(s/R*0.95833)",
+           "=104-30*R*sin(s/R*0.95833)"
+          ],
+          [
+           "=150+30*R*cos(s/R*1.00000)",
+           "=104-30*R*sin(s/R*1.00000)"
+          ]
+         ],
+         "fill": "fluid"
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 150,
+         "y": 104
+        }
+       ]
+      }
+     ],
+     "notice": [
+      "<p>At the start, the string is as long as the radius: 1 rad, or 57°.</p>",
+      "<p>Set the radius to 3 m and the string to 3 m. The wheel is bigger, but the angle is still 1 rad.</p>",
+      "<p>Now make the string 6 m. Twice the string, twice the angle.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "How fast it turns, and how that changes",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two rows of pictures of a wheel with a dot on its rim, one each second from 0 to 3 s. Top row, steady: the dot has turned 0°, 45°, 90° and 135°. Bottom row, speeding up: 0°, 15°, 60° and 135°.",
+       "caption": "One picture each second. Dashed: where it started.",
+       "items": [
+        {
+         "k": "text",
+         "x": 40,
+         "y": 0,
+         "text": "0 s",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 116,
+         "y": 0,
+         "text": "1 s",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 0,
+         "text": "2 s",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 268,
+         "y": 0,
+         "text": "3 s",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 15,
+         "y": 20,
+         "text": "<b>steady</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "circle",
+         "x": 40,
+         "y": 58,
+         "r": 25,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           58
+          ],
+          [
+           65.0,
+           58.0
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": 65.0,
+         "y": 58.0,
+         "r": 4
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 40,
+         "y": 58
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           116,
+           58
+          ],
+          [
+           141,
+           58
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 116,
+         "y": 58,
+         "r": 25,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           116,
+           58
+          ],
+          [
+           133.7,
+           40.3
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": 133.7,
+         "y": 40.3,
+         "r": 4
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 116,
+         "y": 58
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           192,
+           58
+          ],
+          [
+           217,
+           58
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 192,
+         "y": 58,
+         "r": 25,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           192,
+           58
+          ],
+          [
+           192.0,
+           33.0
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": 192.0,
+         "y": 33.0,
+         "r": 4
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 192,
+         "y": 58
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           268,
+           58
+          ],
+          [
+           293,
+           58
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 268,
+         "y": 58,
+         "r": 25,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           268,
+           58
+          ],
+          [
+           250.3,
+           40.3
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": 250.3,
+         "y": 40.3,
+         "r": 4
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 268,
+         "y": 58
+        },
+        {
+         "k": "text",
+         "x": 15,
+         "y": 106,
+         "text": "<b>speeding up</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "circle",
+         "x": 40,
+         "y": 144,
+         "r": 25,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           144
+          ],
+          [
+           65.0,
+           144.0
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": 65.0,
+         "y": 144.0,
+         "r": 4
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 40,
+         "y": 144
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           116,
+           144
+          ],
+          [
+           141,
+           144
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 116,
+         "y": 144,
+         "r": 25,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           116,
+           144
+          ],
+          [
+           140.1,
+           137.5
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": 140.1,
+         "y": 137.5,
+         "r": 4
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 116,
+         "y": 144
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           192,
+           144
+          ],
+          [
+           217,
+           144
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 192,
+         "y": 144,
+         "r": 25,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           192,
+           144
+          ],
+          [
+           204.5,
+           122.3
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": 204.5,
+         "y": 122.3,
+         "r": 4
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 192,
+         "y": 144
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           268,
+           144
+          ],
+          [
+           293,
+           144
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 268,
+         "y": 144,
+         "r": 25,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           268,
+           144
+          ],
+          [
+           250.3,
+           126.3
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": 250.3,
+         "y": 126.3,
+         "r": 4
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 268,
+         "y": 144
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The top wheel turns 45° every second. The bottom one turns 15°, then 45°, then 75°.</p><p>In Unit 1, <i>v</i> was how fast <i>x</i> changes, and <i>a</i> was how fast <i>v</i> changes. Now do the same with the angle.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>ω</i><sub>avg</sub> = Δ<i>θ</i>/Δ<i>t</i>",
+       "sheet": false,
+       "say": "<p><b>Average angular velocity</b>, in rad/s: the partner of <i>v</i>. Say <i>ω</i> “oh-MAY-guh” (omega), not “w.”</p>"
+      },
+      {
+       "eq": "<i>α</i><sub>avg</sub> = Δ<i>ω</i>/Δ<i>t</i>",
+       "sheet": false,
+       "say": "<p><b>Average angular acceleration</b>, in rad/s<sup>2</sup>: the partner of <i>a</i>. Say <i>α</i> “AL-fuh” (alpha).</p><p>Over a tiny time, each average becomes the value at that instant, plain <i>ω</i> or <i>α</i>.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Switch on a fan",
+     "problem": "<p>A fan starts from rest. After 5.0 s it turns counterclockwise (+) at 300 rpm (<b>revolutions per minute</b>).</p><p>(a) How fast is that in rad/s?<br>(b) What is its average angular acceleration?</p>",
+     "steps": [
+      "<p><b>Change revolutions to radians.</b><br>(300 rev/min)(2π rad/rev) = 1,885 rad/min</p>",
+      "<p><b>Change minutes to seconds.</b><br>(1,885 rad/min)/(60 s/min) = 31.4 rad/s</p>",
+      "<p><b>Divide the change by the time.</b><br><i>α</i><sub>avg</sub> = (31.4 rad/s − 0)/(5.0 s) = 6.3 rad/s<sup>2</sup></p>"
+     ],
+     "answer": "<p>(a) 31.4 rad/s, counterclockwise<br>(b) 6.3 rad/s<sup>2</sup>, counterclockwise</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: putting rpm into an equation",
+     "html": "<p>The equations need radians and seconds. Multiply rpm by 2π, then divide by 60.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two wheels, both turning counterclockwise now. On wheel A, the angular acceleration is counterclockwise too. On wheel B, it is clockwise.",
+       "caption": "Wheel A speeds up. Wheel B slows down.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 66,
+         "y": 62,
+         "r": 34,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "turn",
+         "x": 66,
+         "y": 62,
+         "r": 46,
+         "from": 100,
+         "to": 230,
+         "kind": "vel",
+         "label": "<i>ω</i>"
+        },
+        {
+         "k": "turn",
+         "x": 66,
+         "y": 62,
+         "r": 46,
+         "from": -50,
+         "to": 50,
+         "kind": "acc",
+         "label": "<i>α</i>"
+        },
+        {
+         "k": "text",
+         "x": 66,
+         "y": 62,
+         "text": "<b>A</b>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "circle",
+         "x": 222,
+         "y": 62,
+         "r": 34,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "turn",
+         "x": 222,
+         "y": 62,
+         "r": 46,
+         "from": 100,
+         "to": 230,
+         "kind": "vel",
+         "label": "<i>ω</i>"
+        },
+        {
+         "k": "turn",
+         "x": 222,
+         "y": 62,
+         "r": 46,
+         "from": 50,
+         "to": -50,
+         "kind": "acc",
+         "label": "<i>α</i>"
+        },
+        {
+         "k": "text",
+         "x": 222,
+         "y": 62,
+         "text": "<b>B</b>",
+         "anchor": "middle",
+         "size": 13
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "Speeding up or slowing down?",
+     "html": "<p><i>α</i> tells you what <i>ω</i> gains each second. <b>Same sign: speeding up. Opposite signs: slowing down.</b> Just like <i>v</i> and <i>a</i>.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A fan has <i>ω</i> = −20 rad/s and <i>α</i> = +4 rad/s<sup>2</sup>. Counterclockwise is +. What is it doing?</p>",
+     "choices": [
+      "Turning clockwise, slowing down",
+      "Turning clockwise, speeding up",
+      "Turning counterclockwise, speeding up",
+      "Turning counterclockwise, slowing down"
+     ],
+     "answer": 0,
+     "explain": "<p><b><i>ω</i> is −, so it turns clockwise. <i>α</i> has the opposite sign, so it slows: −20, −16, −12 rad/s.</b></p><ul><li>“Speeding up” looks only at the + on <i>α</i>.</li><li>“Counterclockwise” takes the direction from <i>α</i>, not from <i>ω</i>.</li></ul>"
+    },
+    {
+     "kind": "detail",
+     "title": "Small things to know",
+     "html": "<ul><li>On the exam, “about an axis” means around it.</li><li>From the other side, clockwise looks counterclockwise. Keep one view for the whole problem.</li><li>A ceiling fan turns at about 20 rad/s.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "More setups: a clock, Earth and a drill",
+     "intro": "<p>Counterclockwise is +. Write one turn as 2π rad.</p>",
+     "items": [
+      {
+       "title": "A clock’s second hand",
+       "situation": "<p>It makes one full turn each minute. Find its angular velocity.</p>",
+       "setup": [
+        "Δ<i>θ</i> = −2π rad (clockwise)",
+        "<i>ω</i> = (−2π rad)/(60 s) = −0.105 rad/s"
+       ]
+      },
+      {
+       "title": "Earth’s daily spin",
+       "situation": "<p>Earth turns once in 24 hours. Seen from above the North Pole, it turns counterclockwise. Find its angular velocity.</p>",
+       "setup": [
+        "24 h = (24 h)(3,600 s/h) = 86,400 s",
+        "<i>ω</i> = (2π rad)/(86,400 s) = 7.3 × 10<sup>−5</sup> rad/s"
+       ],
+       "note": "<p>That’s slow. The second hand turns 1,440 times as fast.</p>"
+      },
+      {
+       "title": "A drill stops",
+       "situation": "<p>A drill turns clockwise at 120 rad/s. It stops in 0.50 s. Find its average angular acceleration.</p>",
+       "setup": [
+        "Δ<i>ω</i> = 0 − (−120 rad/s) = +120 rad/s",
+        "<i>α</i><sub>avg</sub> = (120 rad/s)/(0.50 s) = +240 rad/s<sup>2</sup>"
+       ],
+       "note": "<p>It’s + because it is opposite to the clockwise turning. The drill slows down.</p>"
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Constant <i>α</i>: the Unit 1 equations again",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two graphs side by side. Left: a cart's velocity against time, a straight line through 4, 6, 8 and 10 m/s at 0, 1, 2 and 3 s. Right: a wheel's angular velocity against time, the same straight line through 4, 6, 8 and 10 rad/s.",
+       "caption": "The cart is from topic 1.2.",
+       "items": [
+        {
+         "k": "text",
+         "x": 6,
+         "y": -18,
+         "text": "<b>Unit 1:</b> a cart",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          30,
+          150
+         ],
+         "to": [
+          30,
+          22
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          30,
+          150
+         ],
+         "to": [
+          146,
+          150
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 6,
+         "y": 8,
+         "text": "<i>v</i> (m/s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 150,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 11
+        },
+        {
+         "k": "text",
+         "x": 23,
+         "y": 150,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           27,
+           110
+          ],
+          [
+           33,
+           110
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 23,
+         "y": 110,
+         "text": "4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           27,
+           90
+          ],
+          [
+           33,
+           90
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 23,
+         "y": 90,
+         "text": "6",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           27,
+           70
+          ],
+          [
+           33,
+           70
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 23,
+         "y": 70,
+         "text": "8",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           27,
+           50
+          ],
+          [
+           33,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 23,
+         "y": 50,
+         "text": "10",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           64,
+           147
+          ],
+          [
+           64,
+           153
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 64,
+         "y": 163,
+         "text": "1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           98,
+           147
+          ],
+          [
+           98,
+           153
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 98,
+         "y": 163,
+         "text": "2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           132,
+           147
+          ],
+          [
+           132,
+           153
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 132,
+         "y": 163,
+         "text": "3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           30,
+           110
+          ],
+          [
+           132,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           30,
+           110
+          ],
+          [
+           64,
+           90
+          ],
+          [
+           98,
+           70
+          ],
+          [
+           132,
+           50
+          ]
+         ],
+         "r": 3.5
+        },
+        {
+         "k": "text",
+         "x": 176,
+         "y": -18,
+         "text": "<b>Now:</b> a wheel",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          200,
+          150
+         ],
+         "to": [
+          200,
+          22
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          200,
+          150
+         ],
+         "to": [
+          316,
+          150
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 176,
+         "y": 8,
+         "text": "<i>ω</i> (rad/s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 320,
+         "y": 150,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 11
+        },
+        {
+         "k": "text",
+         "x": 193,
+         "y": 150,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           197,
+           110
+          ],
+          [
+           203,
+           110
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 193,
+         "y": 110,
+         "text": "4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           197,
+           90
+          ],
+          [
+           203,
+           90
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 193,
+         "y": 90,
+         "text": "6",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           197,
+           70
+          ],
+          [
+           203,
+           70
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 193,
+         "y": 70,
+         "text": "8",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           197,
+           50
+          ],
+          [
+           203,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 193,
+         "y": 50,
+         "text": "10",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           234,
+           147
+          ],
+          [
+           234,
+           153
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 234,
+         "y": 163,
+         "text": "1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           268,
+           147
+          ],
+          [
+           268,
+           153
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 268,
+         "y": 163,
+         "text": "2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           302,
+           147
+          ],
+          [
+           302,
+           153
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 302,
+         "y": 163,
+         "text": "3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           200,
+           110
+          ],
+          [
+           302,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           200,
+           110
+          ],
+          [
+           234,
+           90
+          ],
+          [
+           268,
+           70
+          ],
+          [
+           302,
+           50
+          ]
+         ],
+         "r": 3.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Same numbers, same line. Why? <i>ω</i> and <i>α</i> are built from <i>θ</i> the way <i>v</i> and <i>a</i> are built from <i>x</i>. So the steps from topic 1.2 work again.</p><p>This wheel gains 2 rad/s every second. So <i>α</i> is <b>constant</b>: 2 rad/s<sup>2</sup>.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>ω</i> = <i>ω</i><sub>0</sub> + <i>α</i><i>t</i> comes from",
+     "start": "<p>With constant <i>α</i>, the average is also the value at every instant. Start the clock at 0, so Δ<i>t</i> is just <i>t</i>.</p>",
+     "steps": [
+      {
+       "text": "<p><i>α</i> is the change in <i>ω</i> ÷ the time.</p>",
+       "eq": "<i>α</i> = (<i>ω</i> − <i>ω</i><sub>0</sub>)/<i>t</i>"
+      },
+      {
+       "text": "<p>Multiply both sides by <i>t</i>. That’s the <i>ω</i> it gains.</p>",
+       "eq": "<i>α</i><i>t</i> = <i>ω</i> − <i>ω</i><sub>0</sub>"
+      },
+      {
+       "text": "<p>Add what it started with, <i>ω</i><sub>0</sub>.</p>",
+       "eq": "<i>ω</i> = <i>ω</i><sub>0</sub> + <i>α</i><i>t</i>"
+      }
+     ],
+     "result": "<i>ω</i> = <i>ω</i><sub>0</sub> + <i>α</i><i>t</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>ω</i>",
+       "means": "angular velocity at time <i>t</i>",
+       "unit": "rad/s"
+      },
+      {
+       "sym": "<i>ω</i><sub>0</sub>",
+       "means": "starting angular velocity",
+       "unit": "rad/s"
+      },
+      {
+       "sym": "<i>α</i>",
+       "means": "constant angular acceleration",
+       "unit": "rad/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>t</i>",
+       "means": "time since the start",
+       "unit": "s"
+      }
+     ],
+     "when": "<p>Only while <i>α</i> is constant.</p>",
+     "sense": "<p>Check the graph at 3 s: 4 + 2 × 3 = 10 rad/s.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>θ</i> = <i>θ</i><sub>0</sub> + <i>ω</i><sub>0</sub><i>t</i> + ½<i>α</i><i>t</i><sup>2</sup> comes from",
+     "start": "<p>Under a velocity graph, area is displacement. Under this one, height × width is (rad/s)(s) = rad. So area is the <b>angle turned</b>.</p>",
+     "steps": [
+      {
+       "text": "<p>The rectangle is the angle it would turn at its starting <i>ω</i>.</p>",
+       "eq": "rectangle = <i>ω</i><sub>0</sub><i>t</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Sketch of angular velocity against time: a straight line from ω0 at time 0 up to ω at time t. Under it, a rectangle of height ω0 and width t, with a triangle of height αt on top. Brackets mark ω0, αt and t.",
+         "caption": "The area under the line, cut in two.",
+         "items": [
+          {
+           "k": "line",
+           "from": [
+            44,
+            150
+           ],
+           "to": [
+            44,
+            8
+           ],
+           "arrow": true
+          },
+          {
+           "k": "line",
+           "from": [
+            44,
+            150
+           ],
+           "to": [
+            272,
+            150
+           ],
+           "arrow": true
+          },
+          {
+           "k": "text",
+           "x": 278,
+           "y": 150,
+           "text": "<i>t</i>",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 44,
+           "y": -2,
+           "text": "<i>ω</i>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             44,
+             150
+            ],
+            [
+             230,
+             150
+            ],
+            [
+             230,
+             102
+            ],
+            [
+             44,
+             102
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             44,
+             102
+            ],
+            [
+             230,
+             102
+            ],
+            [
+             230,
+             30
+            ]
+           ],
+           "fill": "ramp"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             44,
+             102
+            ],
+            [
+             230,
+             30
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 137,
+           "y": 126,
+           "text": "rectangle",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 224,
+           "y": 90,
+           "text": "triangle",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            244,
+            149
+           ],
+           "to": [
+            244,
+            102
+           ],
+           "label": "<i>ω</i><sub>0</sub>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            244,
+            102
+           ],
+           "to": [
+            244,
+            30
+           ],
+           "label": "<i>α</i><i>t</i>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            44,
+            166
+           ],
+           "to": [
+            230,
+            166
+           ],
+           "label": "<i>t</i>"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>The triangle is the extra from speeding up: half of base × height. Its height is the <i>ω</i> gained, <i>α</i><i>t</i>.</p>",
+       "eq": "triangle = ½ × <i>t</i> × <i>α</i><i>t</i> = ½<i>α</i><i>t</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Add both to the starting angle, <i>θ</i><sub>0</sub>.</p>",
+       "eq": "<i>θ</i> = <i>θ</i><sub>0</sub> + <i>ω</i><sub>0</sub><i>t</i> + ½<i>α</i><i>t</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>θ</i> = <i>θ</i><sub>0</sub> + <i>ω</i><sub>0</sub><i>t</i> + ½<i>α</i><i>t</i><sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>θ</i>",
+       "means": "angle at time <i>t</i>",
+       "unit": "rad"
+      },
+      {
+       "sym": "<i>θ</i><sub>0</sub>",
+       "means": "starting angle",
+       "unit": "rad"
+      },
+      {
+       "sym": "<i>ω</i><sub>0</sub>",
+       "means": "starting angular velocity",
+       "unit": "rad/s"
+      },
+      {
+       "sym": "<i>α</i>",
+       "means": "constant angular acceleration",
+       "unit": "rad/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>t</i>",
+       "means": "time since the start",
+       "unit": "s"
+      }
+     ],
+     "when": "<p>Only while <i>α</i> is constant.</p>",
+     "sense": "<p>The wheel at 3 s: 4 × 3 = 12 rad, plus ½ × 2 × 3<sup>2</sup> = 9 rad, makes 21 rad.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>(<i>θ</i> − <i>θ</i><sub>0</sub>)",
+       "sheet": true,
+       "say": "<p>The one without time, for constant <i>α</i>. It comes from the other two, as in topic 1.2 (steps in Go deeper).</p>"
+      }
+     ]
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Each Unit 1 equation beside its partner for turning. The first leaves out displacement, the second leaves out the final velocity, and the third leaves out time.",
+       "caption": "Swap <i>x</i> for <i>θ</i>, <i>v</i> for <i>ω</i>, and <i>a</i> for <i>α</i>.",
+       "headers": [
+        "Unit 1",
+        "Turning",
+        "Leaves out"
+       ],
+       "rows": [
+        [
+         "<i>v</i> = <i>v</i><sub>0</sub> + <i>a</i><i>t</i>",
+         "<i>ω</i> = <i>ω</i><sub>0</sub> + <i>α</i><i>t</i>",
+         "Δ<i>x</i> or Δ<i>θ</i>"
+        ],
+        [
+         "Δ<i>x</i> = <i>v</i><sub>0</sub><i>t</i> + ½<i>a</i><i>t</i><sup>2</sup>",
+         "Δ<i>θ</i> = <i>ω</i><sub>0</sub><i>t</i> + ½<i>α</i><i>t</i><sup>2</sup>",
+         "final <i>v</i> or <i>ω</i>"
+        ],
+        [
+         "<i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>a</i>Δ<i>x</i>",
+         "<i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>Δ<i>θ</i>",
+         "<i>t</i>"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "demo",
+     "title": "Slow a wheel until it turns back",
+     "intro": "<p>Counterclockwise is +. Press Play.</p>",
+     "params": [
+      {
+       "id": "w0",
+       "label": "Starting angular velocity",
+       "sym": "<i>ω</i><sub>0</sub>",
+       "min": -4,
+       "max": 4,
+       "step": 2,
+       "value": 4,
+       "unit": "rad/s"
+      },
+      {
+       "id": "al",
+       "label": "Angular acceleration",
+       "sym": "<i>α</i>",
+       "min": -2,
+       "max": 2,
+       "step": 2,
+       "value": -2,
+       "unit": "rad/s²"
+      },
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 4,
+       "step": 0.1,
+       "value": 0,
+       "unit": "s"
+      }
+     ],
+     "values": [
+      {
+       "id": "w",
+       "label": "Angular velocity now",
+       "sym": "<i>ω</i>",
+       "expr": "w0 + al*t",
+       "unit": "rad/s",
+       "digits": 1
+      },
+      {
+       "id": "th",
+       "label": "Angular displacement = shaded area",
+       "sym": "Δ<i>θ</i>",
+       "expr": "w0*t + 0.5*al*t^2",
+       "unit": "rad",
+       "digits": 2
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Top: a wheel with a dot on its rim, turned {th|2} rad from its start. Bottom: angular velocity against time, a straight line that starts at {w0|0} rad/s. At {t|1} s it is {w|1} rad/s. The space between the line and the time axis is shaded up to that time.",
+       "caption": "Green: which way it turns (longer means faster). Shaded: Δ<i>θ</i> so far.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           160,
+           8
+          ],
+          [
+           160,
+           8
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 160,
+         "y": 68,
+         "r": 42,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           160,
+           68
+          ],
+          [
+           218,
+           68
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 222,
+         "y": 68,
+         "text": "start",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "angle",
+         "x": 160,
+         "y": 68,
+         "r": 16,
+         "from": 0,
+         "to": "=clamp(th*180/pi,-359.9,359.9)"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           160,
+           68
+          ],
+          [
+           "=160+42*cos(th)",
+           "=68-42*sin(th)"
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": "=160+42*cos(th)",
+         "y": "=68-42*sin(th)",
+         "r": 4.5
+        },
+        {
+         "k": "pivot",
+         "style": "pin",
+         "x": 160,
+         "y": 68
+        },
+        {
+         "k": "turn",
+         "x": 160,
+         "y": 68,
+         "r": "=if(abs(w)<0.05,0.01,55)",
+         "from": "=if(w<0,1,-1)*(20+8*abs(w))+90",
+         "to": "=if(w<0,-1,1)*(20+8*abs(w))+90",
+         "kind": "vel"
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           48,
+           222
+          ],
+          [
+           48,
+           "=222-6*w0"
+          ],
+          [
+           "=48+56*t",
+           "=222-6*w"
+          ],
+          [
+           "=48+56*t",
+           222
+          ]
+         ],
+         "fill": "fluid"
+        },
+        {
+         "k": "line",
+         "from": [
+          48,
+          298
+         ],
+         "to": [
+          48,
+          144
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          48,
+          222
+         ],
+         "to": [
+          290,
+          222
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 296,
+         "y": 222,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 42,
+         "y": 134,
+         "text": "<i>ω</i> (rad/s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           45,
+           150
+          ],
+          [
+           51,
+           150
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 150,
+         "text": "12",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           45,
+           174
+          ],
+          [
+           51,
+           174
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 174,
+         "text": "8",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           45,
+           198
+          ],
+          [
+           51,
+           198
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 198,
+         "text": "4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           45,
+           246
+          ],
+          [
+           51,
+           246
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 246,
+         "text": "−4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           45,
+           270
+          ],
+          [
+           51,
+           270
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 270,
+         "text": "−8",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           45,
+           294
+          ],
+          [
+           51,
+           294
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 294,
+         "text": "−12",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 222,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           104,
+           219
+          ],
+          [
+           104,
+           225
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 104,
+         "y": "=if(w0+al*1 < -0.3 && w0+al*1 > -3.5, 210, 234)",
+         "text": "1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           160,
+           219
+          ],
+          [
+           160,
+           225
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": "=if(w0+al*2 < -0.3 && w0+al*2 > -3.5, 210, 234)",
+         "text": "2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           219
+          ],
+          [
+           216,
+           225
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 216,
+         "y": "=if(w0+al*3 < -0.3 && w0+al*3 > -3.5, 210, 234)",
+         "text": "3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           272,
+           219
+          ],
+          [
+           272,
+           225
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 272,
+         "y": "=if(w0+al*4 < -0.3 && w0+al*4 > -3.5, 210, 234)",
+         "text": "4",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           48,
+           "=222-6*w0"
+          ],
+          [
+           272,
+           "=222-6*(w0+4*al)"
+          ]
+         ]
+        },
+        {
+         "k": "dot",
+         "x": "=48+56*t",
+         "y": "=222-6*w",
+         "r": 4.5
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>The wheel slows, stops for an instant at 2 s, then turns back, like a ball thrown straight up.</p>",
+      "<p>Slide the time to 2 s. The area is ½(2 s)(4 rad/s) = 4 rad. Later, area below the axis brings the angle back to 0.</p>",
+      "<p>Stay at 2 s and set <i>α</i> to 0. Now the area is a rectangle: (4 rad/s)(2 s) = 8 rad.</p>"
+     ]
+    },
+    {
+     "kind": "setups",
+     "title": "Which equation?",
+     "intro": "<p>What isn’t given and isn’t asked for? Pick the equation that leaves it out. The starting direction is +.</p>",
+     "items": [
+      {
+       "title": "Brakes on a wheel",
+       "situation": "<p>A wheel turns at 12 rad/s. Its brakes give it a constant <i>α</i> = −3 rad/s<sup>2</sup>. How long until it stops?</p>",
+       "setup": [
+        "no angle: <i>ω</i> = <i>ω</i><sub>0</sub> + <i>α</i><i>t</i>",
+        "0 = 12 rad/s + (−3 rad/s<sup>2</sup>)<i>t</i>",
+        "<i>t</i> = 4 s"
+       ]
+      },
+      {
+       "title": "A spinning chair stops",
+       "situation": "<p>An office chair turns at 6 rad/s. It turns 9 rad more as it slows to a stop. Find its constant <i>α</i>.</p>",
+       "setup": [
+        "no time: <i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>Δ<i>θ</i>",
+        "0 = (6 rad/s)<sup>2</sup> + 2<i>α</i>(9 rad)",
+        "<i>α</i> = −(36 rad<sup>2</sup>/s<sup>2</sup>)/(18 rad) = −2 rad/s<sup>2</sup>"
+       ]
+      },
+      {
+       "title": "Count the turns",
+       "situation": "<p>A bike wheel starts from rest with a constant <i>α</i> = 4 rad/s<sup>2</sup>. How many turns does it make in 5 s?</p>",
+       "setup": [
+        "no final <i>ω</i>: Δ<i>θ</i> = <i>ω</i><sub>0</sub><i>t</i> + ½<i>α</i><i>t</i><sup>2</sup>",
+        "Δ<i>θ</i> = 0 + ½(4 rad/s<sup>2</sup>)(5 s)<sup>2</sup> = 50 rad",
+        "(50 rad)/(6.28 rad/turn) ≈ 8 turns"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A wheel starts from rest with constant <i>α</i>. It makes 1 turn in the first 2 s. How many turns has it made in all by 4 s?</p>",
+     "choices": [
+      "2",
+      "3",
+      "4",
+      "You can’t tell without <i>α</i>"
+     ],
+     "answer": 2,
+     "explain": "<p><b>From rest, Δ<i>θ</i> = ½<i>α</i><i>t</i><sup>2</sup>. Twice the time gives 2<sup>2</sup> = 4 times the angle.</b></p><ul><li>2 forgets that <i>t</i> is squared.</li><li>3 is what it adds after 2 s.</li><li>You don’t need <i>α</i>: it stays the same.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>(<i>θ</i> − <i>θ</i><sub>0</sub>) comes from",
+     "start": "<p>What if you don’t know the time? Build an equation without <i>t</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>The graph is straight, so the average <i>ω</i> is halfway between <i>ω</i><sub>0</sub> and <i>ω</i>. The angle turned is that average × the time.</p>",
+       "eq": "<i>θ</i> − <i>θ</i><sub>0</sub> = ½(<i>ω</i> + <i>ω</i><sub>0</sub>)<i>t</i>"
+      },
+      {
+       "text": "<p>Get the time from <i>ω</i> = <i>ω</i><sub>0</sub> + <i>α</i><i>t</i>.</p>",
+       "eq": "<i>t</i> = (<i>ω</i> − <i>ω</i><sub>0</sub>)/<i>α</i>"
+      },
+      {
+       "text": "<p>Put it into step 1.</p>",
+       "eq": "<i>θ</i> − <i>θ</i><sub>0</sub> = (<i>ω</i> + <i>ω</i><sub>0</sub>)(<i>ω</i> − <i>ω</i><sub>0</sub>)/(2<i>α</i>)"
+      },
+      {
+       "text": "<p>Multiply out the two brackets. The middle terms cancel.</p>",
+       "eq": "<i>θ</i> − <i>θ</i><sub>0</sub> = (<i>ω</i><sup>2</sup> − <i>ω</i><sub>0</sub><sup>2</sup>)/(2<i>α</i>)"
+      },
+      {
+       "text": "<p>Multiply by 2<i>α</i>, then add <i>ω</i><sub>0</sub><sup>2</sup>.</p>",
+       "eq": "<i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>(<i>θ</i> − <i>θ</i><sub>0</sub>)"
+      }
+     ],
+     "result": "<i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>(<i>θ</i> − <i>θ</i><sub>0</sub>)",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>ω</i>",
+       "means": "angular velocity at time <i>t</i>",
+       "unit": "rad/s"
+      },
+      {
+       "sym": "<i>ω</i><sub>0</sub>",
+       "means": "starting angular velocity",
+       "unit": "rad/s"
+      },
+      {
+       "sym": "<i>α</i>",
+       "means": "constant angular acceleration",
+       "unit": "rad/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>θ</i> − <i>θ</i><sub>0</sub>",
+       "means": "angle turned, Δ<i>θ</i>",
+       "unit": "rad"
+      }
+     ],
+     "when": "<p>Only while <i>α</i> is constant. You get <i>ω</i><sup>2</sup>, so choose + or − for <i>ω</i> from the way it turns.</p>",
+     "sense": "<p>The wheel again: 4<sup>2</sup> + 2 × 2 × 21 = 100, and 10<sup>2</sup> = 100.</p>",
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "Symbols only: slow to a stop in <i>N</i> turns",
+     "problem": "<p>A wheel turning at <i>ω</i><sub>0</sub> slows at a constant rate. It stops after <i>N</i> full turns. Derive <i>α</i> in terms of <i>ω</i><sub>0</sub> and <i>N</i>. The way it turns is +.</p>",
+     "steps": [
+      "<p><b>Pick the equation.</b> There’s no time, so use <i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>(<i>θ</i> − <i>θ</i><sub>0</sub>).</p>",
+      "<p><b>Put in what you know.</b> It stops, so <i>ω</i> = 0. And <i>N</i> turns is 2π<i>N</i> rad.<br>0 = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>(2π<i>N</i>)</p>",
+      "<p><b>Solve for <i>α</i>.</b> Subtract <i>ω</i><sub>0</sub><sup>2</sup>, then divide by 4π<i>N</i>.</p>"
+     ],
+     "answer": "<p><i>α</i> = −<i>ω</i><sub>0</sub><sup>2</sup>/(4π<i>N</i>)</p><p>The minus sign makes sense: <i>α</i> is opposite to the turning, so the wheel slows down.</p>",
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "Two stages: speed up, then turn steadily",
+     "problem": "<p>A merry-go-round starts from rest. For 4.0 s it has <i>α</i> = 0.50 rad/s<sup>2</sup>. Then it turns at a steady rate for 10.0 s. How many turns does it make in all? The way it turns is +.</p>",
+     "steps": [
+      "<p><b>Split it.</b> <i>α</i> changes at 4.0 s, so no single equation covers both stages.</p>",
+      "<p><b>Stage 1.</b> Δ<i>θ</i> = ½(0.50 rad/s<sup>2</sup>)(4.0 s)<sup>2</sup> = 4.0 rad.<br>It ends with <i>ω</i> = (0.50 rad/s<sup>2</sup>)(4.0 s) = 2.0 rad/s.</p>",
+      "<p><b>Stage 2.</b> Now <i>α</i> = 0, so Δ<i>θ</i> = (2.0 rad/s)(10.0 s) = 20 rad.</p>",
+      "<p><b>Add, then change to turns.</b> 4.0 + 20 = 24 rad, and (24 rad)/(6.28 rad/turn) = 3.8 turns.</p>"
+     ],
+     "answer": "<p>About 3.8 turns</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Graphs: slope one way, area the other",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three graphs lined up, for the same 4 seconds. Top: angle against time, an arch that starts at 0, peaks at 4 rad at 2 s and is back to 0 at 4 s. Middle: angular velocity, a straight line from 4 rad/s down through 0 at 2 s to −4 rad/s at 4 s. Bottom: angular acceleration, flat at −2 rad/s squared.",
+       "caption": "The wheel from the demonstration. It turns back at 2 s (dashed).",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           152,
+           14
+          ],
+          [
+           152,
+           322
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          52,
+          86
+         ],
+         "to": [
+          52,
+          14
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          52,
+          86
+         ],
+         "to": [
+          268,
+          86
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 274,
+         "y": 86,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 46,
+         "y": 4,
+         "text": "<i>θ</i> (rad)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 45,
+         "y": 86,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           49,
+           26
+          ],
+          [
+           55,
+           26
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 45,
+         "y": 26,
+         "text": "4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "smooth": true,
+         "pts": [
+          [
+           52.0,
+           86.0
+          ],
+          [
+           64.5,
+           71.9
+          ],
+          [
+           77.0,
+           59.8
+          ],
+          [
+           89.5,
+           49.4
+          ],
+          [
+           102.0,
+           41.0
+          ],
+          [
+           114.5,
+           34.4
+          ],
+          [
+           127.0,
+           29.8
+          ],
+          [
+           139.5,
+           26.9
+          ],
+          [
+           152.0,
+           26.0
+          ],
+          [
+           164.5,
+           26.9
+          ],
+          [
+           177.0,
+           29.8
+          ],
+          [
+           189.5,
+           34.4
+          ],
+          [
+           202.0,
+           41.0
+          ],
+          [
+           214.5,
+           49.4
+          ],
+          [
+           227.0,
+           59.8
+          ],
+          [
+           239.5,
+           71.9
+          ],
+          [
+           252.0,
+           86.0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          52,
+          222
+         ],
+         "to": [
+          52,
+          132
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          52,
+          182
+         ],
+         "to": [
+          268,
+          182
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 274,
+         "y": 182,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 46,
+         "y": 122,
+         "text": "<i>ω</i> (rad/s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           49,
+           146
+          ],
+          [
+           55,
+           146
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 45,
+         "y": 146,
+         "text": "4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 45,
+         "y": 182,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           49,
+           218
+          ],
+          [
+           55,
+           218
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 45,
+         "y": 218,
+         "text": "−4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           52,
+           146
+          ],
+          [
+           252,
+           218
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          52,
+          310
+         ],
+         "to": [
+          52,
+          258
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          52,
+          268
+         ],
+         "to": [
+          268,
+          268
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 274,
+         "y": 268,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 46,
+         "y": 248,
+         "text": "<i>α</i> (rad/s<sup>2</sup>)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 45,
+         "y": 268,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           49,
+           292
+          ],
+          [
+           55,
+           292
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 45,
+         "y": 292,
+         "text": "−2",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           52,
+           292
+          ],
+          [
+           252,
+           292
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           102,
+           83
+          ],
+          [
+           102,
+           89
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           102,
+           179
+          ],
+          [
+           102,
+           185
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           102,
+           265
+          ],
+          [
+           102,
+           271
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 102,
+         "y": 97,
+         "text": "1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           152,
+           83
+          ],
+          [
+           152,
+           89
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           152,
+           179
+          ],
+          [
+           152,
+           185
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           152,
+           265
+          ],
+          [
+           152,
+           271
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 152,
+         "y": 97,
+         "text": "2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           202,
+           83
+          ],
+          [
+           202,
+           89
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           202,
+           179
+          ],
+          [
+           202,
+           185
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           202,
+           265
+          ],
+          [
+           202,
+           271
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 202,
+         "y": 97,
+         "text": "3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           252,
+           83
+          ],
+          [
+           252,
+           89
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           252,
+           179
+          ],
+          [
+           252,
+           185
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           252,
+           265
+          ],
+          [
+           252,
+           271
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 252,
+         "y": 97,
+         "text": "4",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 206,
+         "y": 113,
+         "text": "↓ slope",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 218,
+         "y": 113,
+         "text": "↑ area",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 206,
+         "y": 234,
+         "text": "↓ slope",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 218,
+         "y": 234,
+         "text": "↑ area",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Use the rules from topic 1.3:</p><ul><li><b>Going down, use the slope.</b> The slope of the <i>θ</i> graph is <i>ω</i>. The slope of the <i>ω</i> graph is <i>α</i>.</li><li><b>Going up, use the area.</b> Area under the <i>α</i> graph is Δ<i>ω</i>. Area under the <i>ω</i> graph is Δ<i>θ</i>. Below the axis, it’s negative.</li></ul><p>An area gives only the <b>change</b>. Add it to the starting value.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Read an <i>ω</i> graph",
+     "problem": "<p>The graph shows a wheel’s angular velocity. Counterclockwise is +.</p><p>(a) Which way does it turn at first, and when does it turn around?<br>(b) Find <i>α</i>.<br>(c) Find its angular displacement from 0 to 6 s.</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Angular velocity against time: a straight line from −4 rad/s at 0 s, through zero at 2 s, up to 8 rad/s at 6 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Angular velocity (rad/s)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": -6,
+        "max": 10,
+        "ticks": [
+         -4,
+         -2,
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           -4
+          ],
+          [
+           6,
+           8
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>(a) Read the height.</b> <i>ω</i> starts at −4 rad/s, so clockwise. It turns around where <i>ω</i> = 0, at 2 s.</p>",
+      "<p><b>(b) Find the slope.</b> The rise is 8 − (−4) = 12 rad/s. The run is 6 s.<br><i>α</i> = (12 rad/s)/(6 s) = 2 rad/s<sup>2</sup></p>",
+      "<p><b>(c) Find each area.</b><br>Triangle below, 0 to 2 s: −½(2 s)(4 rad/s) = −4 rad<br>Triangle above, 2 to 6 s: ½(4 s)(8 rad/s) = 16 rad</p>",
+      "<p><b>Add them.</b> Δ<i>θ</i> = −4 + 16 = +12 rad</p>"
+     ],
+     "answer": "<p>(a) Clockwise; at 2 s<br>(b) +2 rad/s<sup>2</sup><br>(c) +12 rad, counterclockwise</p>",
+     "answerFigures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The angular velocity graph with its two areas shaded. From 0 to 2 s, a triangle below the time axis, marked −4 rad. From 2 to 6 s, a bigger triangle above it, marked +16 rad.",
+       "items": [
+        {
+         "k": "poly",
+         "pts": [
+          [
+           44,
+           98
+          ],
+          [
+           44,
+           134
+          ],
+          [
+           120,
+           98
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           120,
+           98
+          ],
+          [
+           272,
+           98
+          ],
+          [
+           272,
+           26
+          ]
+         ],
+         "fill": "fluid"
+        },
+        {
+         "k": "line",
+         "from": [
+          44,
+          150
+         ],
+         "to": [
+          44,
+          14
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          44,
+          98
+         ],
+         "to": [
+          294,
+          98
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 300,
+         "y": 98,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 4,
+         "text": "<i>ω</i> (rad/s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           41,
+           26
+          ],
+          [
+           47,
+           26
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 37,
+         "y": 26,
+         "text": "8",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 37,
+         "y": 98,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           41,
+           134
+          ],
+          [
+           47,
+           134
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 37,
+         "y": 134,
+         "text": "−4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           120,
+           95
+          ],
+          [
+           120,
+           101
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 124,
+         "y": 110,
+         "text": "2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           272,
+           95
+          ],
+          [
+           272,
+           101
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 272,
+         "y": 110,
+         "text": "6",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           44,
+           134
+          ],
+          [
+           272,
+           26
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 88,
+         "y": 132,
+         "text": "−4 rad",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 226,
+         "y": 80,
+         "text": "+16 rad",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “<i>ω</i> is zero, so <i>α</i> is zero”",
+     "html": "<p>When a wheel turns around, <i>ω</i> is 0 for an instant. But its <i>ω</i> graph still slopes there, so <i>α</i> isn’t 0.</p>"
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: a curved angle graph",
+     "q": "<p>This is a graph of a wheel’s <b>angle</b>. Counterclockwise is +. What is the wheel doing?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Sketch of angle against time, with no numbers: a curve that starts at zero and climbs, steep at first, then less and less steep.",
+       "xLabel": "Time",
+       "yLabel": "Angle",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 10,
+        "ticks": "none"
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           0.5,
+           0.918
+          ],
+          [
+           1.0,
+           1.784
+          ],
+          [
+           1.5,
+           2.597
+          ],
+          [
+           2.0,
+           3.358
+          ],
+          [
+           2.5,
+           4.066
+          ],
+          [
+           3.0,
+           4.722
+          ],
+          [
+           3.5,
+           5.326
+          ],
+          [
+           4.0,
+           5.877
+          ],
+          [
+           4.5,
+           6.375
+          ],
+          [
+           5.0,
+           6.821
+          ],
+          [
+           5.5,
+           7.215
+          ],
+          [
+           6.0,
+           7.556
+          ],
+          [
+           6.5,
+           7.844
+          ],
+          [
+           7.0,
+           8.08
+          ],
+          [
+           7.5,
+           8.264
+          ],
+          [
+           8.0,
+           8.395
+          ]
+         ],
+         "mode": "curve"
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "Turning counterclockwise and speeding up",
+      "Turning clockwise and slowing down",
+      "Turning counterclockwise at a steady rate",
+      "Turning counterclockwise and slowing down"
+     ],
+     "answer": 3,
+     "explain": "<p><b>The curve climbs, so its slope, <i>ω</i>, is +: counterclockwise. It gets less steep, so <i>ω</i> is shrinking.</b></p><ul><li>“Speeding up” reads the height. The height is the angle, not how fast it turns.</li><li>“Clockwise” needs a curve that goes down.</li><li>“Steady” needs a straight line.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Calculate”:</b> give units and a direction.</li><li><b>“Derive”:</b> start from an equation on the sheet. Say why something is zero: “It stops, so <i>ω</i> = 0.”</li><li><b>“By what factor?”</b> From rest with constant <i>α</i>: 3 times the time, 3<sup>2</sup> = 9 times the angle.</li><li><b>“Justify”:</b> name the slope or the area. “The <i>ω</i> graph has a constant slope, so <i>α</i> is constant.”</li></ul>"
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: when <i>α</i> isn’t constant",
+     "q": "<p>A motor starts from rest. The graph shows its <i>α</i>, which fades away. How fast does it turn at 4 s?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Angular acceleration against time: a straight line from 8 rad/s squared at 0 s down to 0 at 4 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Angular acceleration (rad/s²)",
+       "x": {
+        "min": 0,
+        "max": 5,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           8
+          ],
+          [
+           4,
+           0
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "0",
+      "2 rad/s",
+      "16 rad/s",
+      "32 rad/s"
+     ],
+     "answer": 2,
+     "explain": "<p><b>The three equations don’t work, because <i>α</i> changes. The area does: ½(4 s)(8 rad/s<sup>2</sup>) = 16 rad/s, starting from 0.</b></p><ul><li>0 is <i>α</i> at 4 s, not <i>ω</i>. It has stopped speeding up, but it’s still turning.</li><li>2 is the size of the graph’s slope.</li><li>32 is height × width. It forgets the ½.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "lab",
+     "title": "In the lab: measure a wheel’s <i>α</i>",
+     "html": "<ul><li><b>Question:</b> is <i>α</i> constant while a wheel speeds up, and how big is it?</li><li><b>Set up.</b> Stick a piece of tape on the rim. Wrap a string around the wheel and hang a weight on it. Let go from rest.</li><li><b>Measure.</b> Film it from straight in front. Step through the video. Each second, read the angle the tape has turned from its start. Count full turns too: each adds 2π rad.</li><li><b>Graph.</b> From rest, Δ<i>θ</i> = ½<i>α</i><i>t</i><sup>2</sup>. So plot Δ<i>θ</i> against <i>t</i><sup>2</sup>. A straight line means that <i>α</i> is constant.</li><li><b>Slope.</b> The slope is ½<i>α</i>, so <i>α</i> is twice the slope.</li><li><b>Be careful.</b> Start the clock when the wheel starts. Repeat, and use a best-fit line.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Angle turned against time squared: data points at (1, 0.6), (4, 2.5), (9, 5.3) and (16, 9.6), close to a straight line from zero with slope 0.60 rad/s squared.",
+       "caption": "The line goes through zero and (16 s<sup>2</sup>, 9.6 rad).",
+       "xLabel": "Time squared (s²)",
+       "yLabel": "Angle turned (rad)",
+       "x": {
+        "min": 0,
+        "max": 16,
+        "ticks": [
+         0,
+         4,
+         8,
+         12,
+         16
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           1,
+           0.6
+          ],
+          [
+           4,
+           2.5
+          ],
+          [
+           9,
+           5.3
+          ],
+          [
+           16,
+           9.6
+          ]
+         ],
+         "mode": "points",
+         "name": "data"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           16,
+           9.6
+          ]
+         ],
+         "mode": "line",
+         "name": "best-fit line"
+        }
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "text",
+     "html": "<p>The slope is (9.6 rad)/(16 s<sup>2</sup>) = 0.60 rad/s<sup>2</sup>. So <i>α</i> = 2(0.60 rad/s<sup>2</sup>) = 1.2 rad/s<sup>2</sup>.</p>",
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Every point of a <b>rigid system</b> turns through the same angle, Δ<i>θ</i>. You choose which way is +.",
+  "<b>Radians</b> count radii along the rim. 1 revolution = 2π rad = 360°.",
+  "<b>Angular velocity:</b> <i>ω</i><sub>avg</sub> = Δ<i>θ</i>/Δ<i>t</i>. From rpm to rad/s: × 2π, ÷ 60.",
+  "<b>Angular acceleration:</b> <i>α</i><sub>avg</sub> = Δ<i>ω</i>/Δ<i>t</i>. Same sign as <i>ω</i>: speeding up. Opposite: slowing down.",
+  "For constant <i>α</i>, use the Unit 1 equations, with <i>θ</i>, <i>ω</i> and <i>α</i> for <i>x</i>, <i>v</i> and <i>a</i>.",
+  "On time graphs, <b>slope</b> goes from <i>θ</i> to <i>ω</i> to <i>α</i>. <b>Area</b> goes back, and gives a change."
+ ],
+ "vocab": [
+  {
+   "term": "rigid system",
+   "def": "A system that keeps its shape while it moves or turns."
+  },
+  {
+   "term": "axis",
+   "def": "The line that everything turns around."
+  },
+  {
+   "term": "angular displacement, Δ<i>θ</i>",
+   "def": "The angle something turns through, with a sign."
+  },
+  {
+   "term": "radian (rad)",
+   "def": "The angle covered by one radius laid along the rim, about 57°."
+  },
+  {
+   "term": "angular velocity, <i>ω</i>",
+   "def": "How fast the angle changes, in rad/s."
+  },
+  {
+   "term": "angular acceleration, <i>α</i>",
+   "def": "How fast the angular velocity changes, in rad/s<sup>2</sup>."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>A merry-go-round turns a little. What is the same for every point on it?</p>",
+   "a": "<p>The angle it turns through. The distances and directions differ.</p>"
+  },
+  {
+   "q": "<p>What is one radian? How many are in one full turn, and why?</p>",
+   "a": "<p>The angle covered by one radius laid along the rim, about 57°. The rim is 2π<i>r</i> long, so a full turn is 2π rad.</p>"
+  },
+  {
+   "q": "<p>What are average angular velocity and average angular acceleration?</p>",
+   "a": "<p><i>ω</i><sub>avg</sub> = Δ<i>θ</i>/Δ<i>t</i>, how fast the angle changes. <i>α</i><sub>avg</sub> = Δ<i>ω</i>/Δ<i>t</i>, how fast <i>ω</i> changes.</p>"
+  },
+  {
+   "q": "<p>A wheel turns at 90 rpm (revolutions per minute). How do you change that to rad/s?</p>",
+   "a": "<p>Multiply by 2π (radians), then divide by 60 (seconds): 9.4 rad/s.</p>"
+  },
+  {
+   "q": "<p>A wheel has <i>ω</i> = −5 rad/s and <i>α</i> = −2 rad/s<sup>2</sup>. Is it speeding up or slowing down?</p>",
+   "a": "<p>Speeding up: <i>ω</i> and <i>α</i> have the same sign.</p>"
+  },
+  {
+   "q": "<p>Why do the constant-acceleration equations from Unit 1 also work for turning?</p>",
+   "a": "<p><i>ω</i> is how fast <i>θ</i> changes, as <i>v</i> is for <i>x</i>. <i>α</i> is how fast <i>ω</i> changes, as <i>a</i> is for <i>v</i>. So the equations match.</p>"
+  },
+  {
+   "q": "<p>A wheel slows to a stop. You know <i>ω</i><sub>0</sub> and its constant <i>α</i>, but not the time. How do you find the angle it turns?</p>",
+   "a": "<p>Use the equation without time, <i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>Δ<i>θ</i>, with <i>ω</i> = 0.</p>"
+  },
+  {
+   "q": "<p>On a graph of angular velocity against time, what do the slope and the area tell you?</p>",
+   "a": "<p>The slope is <i>α</i>. The area is Δ<i>θ</i>, negative below the time axis.</p><p>Where the line crosses zero, the wheel turns back, but <i>α</i> isn’t 0.</p>"
+  },
+  {
+   "q": "<p>Earth spins. When can you still treat it as one object?</p>",
+   "a": "<p>When the turning doesn’t matter, as for its trip around the Sun.</p>"
+  },
+  {
+   "q": "<p>A wheel starts from rest with constant <i>α</i>. You double the time. What happens to the angle it turns?</p>",
+   "a": "<p>It’s 4 times as big, because Δ<i>θ</i> = ½<i>α</i><i>t</i><sup>2</sup>.</p>"
+  }
+ ]
+}
