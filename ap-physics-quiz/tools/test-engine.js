@@ -174,5 +174,7 @@ for (const c of [{ units: [1], topics: ['1.4'], style: 'trap', nMcq: 20 }, { uni
     .concat(F.general.flatMap(gr => gr.rows.filter(r => !ok.test(r)).map(() => gr.name)))
   check(!marks.length, 'formula text uses only <i>, <b>, <sub> and <sup>: ' + marks.join(', '))
   check(F.list.some(x => x.sheet) && F.list.some(x => !x.sheet), 'some formulas are on the sheet and some are not') }
+{ const want = [[[4], 'Unit 4'], [[1, 2], 'Units 1 and 2'], [[1, 2, 3], 'Units 1\u20133'], [[1, 2, 3, 4, 8], 'Units 1\u20134 and 8'], [[1, 3, 5], 'Units 1, 3 and 5'], [[1, 2, 3, 4, 5, 6, 7, 8], 'Units 1\u20138']]
+  want.forEach(w => check(Engine.unitList(w[0]) === w[1], 'units ' + w[0].join(',') + ' are written "' + w[1] + '", not "' + Engine.unitList(w[0]) + '"')) }
 console.log(fails ? fails + ' check(s) failed' : 'all checks passed')
 if (fails) process.exitCode = 1

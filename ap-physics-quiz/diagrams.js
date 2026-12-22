@@ -241,9 +241,14 @@
           if (parts[k]) bd.place(parts[k], tipSpots(cx, cy, v[0] * Math.sign(dot), v[1] * Math.sign(dot), parts[k], 11), { size: 11, cls: 'dg-tc' })
         })
       }
-      return { x: x1, y: y1, u: u, f: f }
+      return { x: x1, y: y1, u: u, f: f, x0: x0 }
     })
-    tips.forEach(function (t) { if (t.f.label) bd.place(t.f.label, tipSpots(t.x, t.y, t.u[0], t.u[1], t.f.label), { size: o.size || 13 }) })
+    tips.forEach(function (t) {
+      if (!t.f.label) return
+      var spots = tipSpots(t.x, t.y, t.u[0], t.u[1], t.f.label), m = measure(t.f.label, o.size || 13)
+      if (o.over && Math.abs(t.u[1]) < 0.02 && m.w > 50) [-1, 1].forEach(function (up) { spots.unshift([t.x0 + t.u[0] * (m.w / 2 + 8), t.y - up * (m.h / 2 + 9)]) })
+      bd.place(t.f.label, spots, { size: o.size || 13 })
+    })
   }
   /** The acceleration, drawn apart from the forces: an arrow labeled a, or "a = 0". */
   function drawAccel(bd, acc, x, y) {
@@ -265,6 +270,12 @@
 
   /* ---------- 'fbd': one object and the forces on it ---------- */
   function fbd(s) {
+    var bd = fbdBoard(s, false), wide = bd.box[2] - bd.box[0]
+    // long labels past the tips of level arrows make a drawing too wide for a phone (its words shrink), so they go above the arrows
+    if (wide > 380) { var b2 = fbdBoard(s, true); if (b2.box[2] - b2.box[0] < wide - 20) bd = b2 }
+    return bd.done(s)
+  }
+  function fbdBoard(s, over) {
     var bd = new Board(), body = s.body || 'dot', tilt = num(s.tilt, 0)
     var W = num(s.w, body === 'ball' ? 44 : 62), H = num(s.h, body === 'ball' ? 44 : 40)
     var shape = new Shape(body === 'box' || body === 'ball' || body === 'cart' ? body : 'dot', 0, 0, W, H, tilt)
@@ -279,7 +290,7 @@
       bd.grow(bx - u[0] * L, by - u[1] * L, bx + u[0] * L, by + u[1] * L)
     }
     shape.draw(bd, s.name)
-    drawForces(bd, shape, s.forces || [], { long: s.long, axis: tilt })
+    drawForces(bd, shape, s.forces || [], { long: s.long, axis: tilt, over: over })
     bd.flush()
     var b = bd.box
     if (s.axes) {
@@ -291,7 +302,8 @@
     drawAccel(bd, s.accel, b[2] + 8, 0)
     bd.flush()
     if (s.note) bd.place(s.note, [[(bd.box[0] + bd.box[2]) / 2, bd.box[3] + 14]], { size: 11, cls: 'dg-tm' })
-    return bd.done(s)
+    bd.flush()
+    return bd
   }
 
   /* ---------- 'scene': a sketch of what is happening ---------- */

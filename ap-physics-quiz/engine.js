@@ -533,8 +533,18 @@
       config: { kind: 'followup', title: 'Trap-question drill', trapDrill: true, nMcq: 10, units: an.active.slice(), mode: 'study', timed: false } })
     return { analysis: an, quizzes: out }
   }
-  /** "Units 1 and 2", "Units 1, 2 and 3", "Unit 4" */
-  function unitList(us) { return us.length === 1 ? 'Unit ' + us[0] : 'Units ' + us.slice(0, -1).join(', ') + ' and ' + us[us.length - 1] }
+  /** "Unit 4", "Units 1 and 2", "Units 1–5", "Units 1–4 and 8": three or more in a row are written as a range */
+  function unitList(us) {
+    var parts = [], i, j
+    if (us.length === 1) return 'Unit ' + us[0]
+    for (i = 0; i < us.length; i = j + 1) {
+      j = i
+      while (j + 1 < us.length && us[j + 1] === us[j] + 1) j++
+      if (j - i > 1) parts.push(us[i] + '\u2013' + us[j])
+      else for (; i <= j; i++) parts.push('' + us[i])
+    }
+    return 'Units ' + (parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1])
+  }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i }) }
   function sum(list) { return list.reduce(function (t, s) { return t + s.priority }, 0) }
 
