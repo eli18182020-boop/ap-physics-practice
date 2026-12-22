@@ -107,7 +107,11 @@
       ['<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>', 'mechanical energy is constant when no outside force does work on the system and nothing like friction acts inside it'],
       ['Δ<i>E</i><sub>mech</sub> = −<i>f</i><sub>k</sub><i>d</i>', 'mechanical energy that sliding friction takes away; <i>d</i> = length of the path'],
       ['<i>m</i><sub>A</sub><i>v</i><sub>A0</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B0</sub> = <i>m</i><sub>A</sub><i>v</i><sub>A</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B</sub>', 'total momentum before = total after, when no net external force acts on the system'],
-      ['Δ<i>s</i> = <i>r</i>Δ<i>θ</i>', 'distance along an arc at distance <i>r</i> from the axis (angle in radians)']
+      ['Δ<i>s</i> = <i>r</i>Δ<i>θ</i>', 'distance along an arc at distance <i>r</i> from the axis (angle in radians)'],
+      ['Total <i>L</i> before = total <i>L</i> after', 'angular momentum of a system about one axis, when no net external torque acts on it; if one object changes shape, <i>I</i><sub>0</sub><i>ω</i><sub>0</sub> = <i>Iω</i>'],
+      ['<i>v</i><sub>cm</sub> = <i>rω</i>, <i>a</i><sub>cm</sub> = <i>rα</i>', 'speed and acceleration of the center of something that rolls without slipping'],
+      ['<i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>', 'kinetic energy of something that moves along and spins'],
+      ['<i>v</i><sub>esc</sub> = √(2<i>GM</i> ÷ <i>r</i>)', 'escape velocity, from <i>K</i> + <i>U</i><sub>G</sub> = 0; be ready to derive it']
     ] }
   ]
   g.Ref = { sheet: sheet }

@@ -1,0 +1,2624 @@
+{
+ "topic": "6.5",
+ "unit": 6,
+ "title": "Rolling",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>A car drives past at 30 m/s. At every moment, one spot on each tire isn’t moving at all. Really!</p><p>That odd fact tells you why friction can turn a wheel without wasting energy. It even picks the winner when a hoop races a disk down a ramp.</p>",
+ "goals": [
+  "Link how far and how fast something rolls to how it turns.",
+  "Explain why rolling without slipping dissipates no energy.",
+  "Find the total kinetic energy of a rolling object.",
+  "Predict which shape wins a race down a ramp, and find its speed.",
+  "Describe what happens to the speed and the spin while something slips."
+ ],
+ "before": [
+  "2.7",
+  "3.4",
+  "5.2",
+  "5.4",
+  "6.1"
+ ],
+ "sections": [
+  {
+   "title": "Rolling lays the rim on the road",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel rolls to the right without slipping, shown at the start and at the end. At the start, wet paint covers part of its rim, from the bottom up the right side, and a spoke points straight down. At the end, the wheel has turned clockwise through the angle delta theta, and the paint has left a stripe on the road. The stripe is as long as the painted part of the rim, and the center has moved exactly that far, delta x cm.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 60,
+         "y": 74,
+         "r": 48,
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 60,
+         "y": 74,
+         "r": 48,
+         "dash": false,
+         "muted": false,
+         "from": -90,
+         "to": 47.5
+        },
+        {
+         "k": "circle",
+         "x": 60,
+         "y": 74,
+         "r": 49.4,
+         "dash": false,
+         "muted": false,
+         "from": -90,
+         "to": 47.5
+        },
+        {
+         "k": "circle",
+         "x": 175.2,
+         "y": 74,
+         "r": 48,
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           122.7
+          ],
+          [
+           175.2,
+           122.7
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           124
+          ],
+          [
+           175.2,
+           124
+          ]
+         ]
+        },
+        {
+         "k": "ground",
+         "x1": 4,
+         "x2": 232,
+         "y": 125
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           74
+          ],
+          [
+           60,
+           122
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           175.2,
+           74
+          ],
+          [
+           175.2,
+           122
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           175.2,
+           74
+          ],
+          [
+           142.8,
+           38.6
+          ]
+         ]
+        },
+        {
+         "k": "angle",
+         "x": 175.2,
+         "y": 74,
+         "r": 17,
+         "from": 132.5,
+         "to": 270,
+         "label": "Δ<i>θ</i>"
+        },
+        {
+         "k": "pivot",
+         "x": 60,
+         "y": 74,
+         "style": "pin"
+        },
+        {
+         "k": "pivot",
+         "x": 175.2,
+         "y": 74,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 51,
+         "y": 98,
+         "text": "<i>r</i>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           68
+          ],
+          [
+           60,
+           8
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           175.2,
+           68
+          ],
+          [
+           175.2,
+           8
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          60,
+          13
+         ],
+         "to": [
+          175.2,
+          13
+         ]
+        },
+        {
+         "k": "text",
+         "x": 117.6,
+         "y": 2,
+         "text": "Δ<i>x</i><sub>cm</sub>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 117.6,
+         "y": 144,
+         "text": "wet stripe",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "Wet paint on the rim (thick line) leaves a stripe on the road. The solid spoke started out pointing straight down."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Each bit of rim lands on its own bit of road, and nothing slides. That’s <b>rolling without slipping</b>.</p><p>So the stripe is as long as the painted rim. The center stays above the spot that touches the road, so it moves just as far.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where Δ<i>x</i><sub>cm</sub> = <i>r</i>Δ<i>θ</i> comes from",
+     "start": "<p>The wheel turns through an angle Δ<i>θ</i>. Its center of mass (cm) moves a distance Δ<i>x</i><sub>cm</sub>.</p>",
+     "steps": [
+      {
+       "text": "<p>The painted rim is an arc. Its length is <i>r</i> × the angle in radians (topic 5.2).</p>",
+       "eq": "painted rim = <i>r</i>Δ<i>θ</i>"
+      },
+      {
+       "text": "<p>The stripe is just as long. So is the center’s trip.</p>",
+       "eq": "Δ<i>x</i><sub>cm</sub> = stripe = <i>r</i>Δ<i>θ</i>"
+      }
+     ],
+     "result": "Δ<i>x</i><sub>cm</sub> = <i>r</i>Δ<i>θ</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "Δ<i>x</i><sub>cm</sub>",
+       "means": "how far the center moves",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "radius of the wheel",
+       "unit": "m"
+      },
+      {
+       "sym": "Δ<i>θ</i>",
+       "means": "angle the wheel turns",
+       "unit": "rad"
+      }
+     ],
+     "when": "<p>Only <b>without slipping</b>, with the angle in radians.</p>",
+     "sense": "<p>One full turn is 2π rad. So the center moves 2π<i>r</i>, once around the rim.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>v</i><sub>cm</sub> = <i>rω</i>",
+       "sheet": false,
+       "say": "<p>Divide Δ<i>x</i><sub>cm</sub> = <i>r</i>Δ<i>θ</i> by the time, as in topic 5.2. That gives the center’s speed, <i>v</i><sub>cm</sub>, and <i>ω</i> (“omega”), how fast the wheel turns.</p>"
+      },
+      {
+       "eq": "<i>a</i><sub>cm</sub> = <i>rα</i>",
+       "sheet": false,
+       "say": "When <i>ω</i> changes, <i>v</i><sub>cm</sub> changes too: Δ<i>v</i><sub>cm</sub> = <i>r</i>Δ<i>ω</i>. Divide by the time to get <i>a</i><sub>cm</sub> and <i>α</i> (“alpha”), how fast <i>ω</i> changes. All three equations need radians and no slipping."
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Small things to know",
+     "html": "<ul><li>Rolling right means turning clockwise, so call both +.</li><li>The sheet’s <i>v</i> = <i>rω</i> looks the same, but it’s for a point circling an axis.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "Linking the motion to the spin",
+     "items": [
+      {
+       "title": "A bike ride",
+       "situation": "<p>A bike’s wheels (<i>r</i> = 0.35 m) roll without slipping at 20 rad/s. How fast is the bike? How many turns does a wheel make in 22 m?</p>",
+       "setup": [
+        "<i>v</i><sub>cm</sub> = <i>rω</i> = (0.35 m)(20 rad/s) = 7.0 m/s",
+        "Δ<i>θ</i> = Δ<i>x</i><sub>cm</sub>/<i>r</i> = (22 m)/(0.35 m) = 63 rad",
+        "(63 rad)/(2π rad per turn) = 10 turns"
+       ]
+      },
+      {
+       "title": "Speeding up",
+       "situation": "<p>A car speeds up at 3.0 m/s<sup>2</sup>. Its wheels (<i>r</i> = 0.30 m) don’t slip. Find their angular acceleration.</p>",
+       "setup": [
+        "<i>α</i> = <i>a</i><sub>cm</sub>/<i>r</i> = (3.0 m/s<sup>2</sup>)/(0.30 m) = 10 rad/s<sup>2</sup>"
+       ]
+      },
+      {
+       "title": "Slipping in mud",
+       "situation": "<p>A car’s wheels (<i>r</i> = 0.30 m) slip in deep mud, turning at 40 rad/s. How fast is the car?</p>",
+       "setup": [
+        "It slips, so <i>v</i><sub>cm</sub> ≠ <i>rω</i>"
+       ],
+       "note": "<p>You can’t tell. <i>rω</i> = 12 m/s is only how fast the rim circles the center.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The spot touching the road stands still",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three wheels with green velocity arrows at the top, the center and the bottom, in m/s. Moving along only: all three points move right at 2. Turning only, clockwise: the top moves right at 2, the center is at 0, and the bottom moves left at 2. Rolling, both at once: the top moves right at 4, the center moves right at 2, and the bottom is at 0, touching the ground.",
+       "items": [
+        {
+         "k": "text",
+         "x": 35,
+         "y": 14,
+         "text": "moving along",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 14,
+         "text": "turning",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 14,
+         "text": "rolling",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 33,
+         "y": 66,
+         "r": 30,
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           33,
+           36
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          33,
+          36
+         ],
+         "to": [
+          59,
+          36
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 65,
+         "y": 36,
+         "text": "2",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           33,
+           66
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          33,
+          66
+         ],
+         "to": [
+          59,
+          66
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 70,
+         "y": 66,
+         "text": "2",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           33,
+           96
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          33,
+          96
+         ],
+         "to": [
+          59,
+          96
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 65,
+         "y": 96,
+         "text": "2",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 98,
+         "y": 66,
+         "text": "+",
+         "anchor": "middle",
+         "size": 16
+        },
+        {
+         "k": "circle",
+         "x": 150,
+         "y": 66,
+         "r": 30,
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           150,
+           36
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          36
+         ],
+         "to": [
+          176,
+          36
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 36,
+         "text": "2",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           150,
+           66
+          ]
+         ],
+         "r": 4
+        },
+        {
+         "k": "text",
+         "x": 161,
+         "y": 66,
+         "text": "0",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           150,
+           96
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          96
+         ],
+         "to": [
+          124,
+          96
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 118,
+         "y": 96,
+         "text": "2",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 203,
+         "y": 66,
+         "text": "=",
+         "anchor": "middle",
+         "size": 16
+        },
+        {
+         "k": "circle",
+         "x": 252,
+         "y": 66,
+         "r": 30,
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           252,
+           36
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          252,
+          36
+         ],
+         "to": [
+          304,
+          36
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 310,
+         "y": 36,
+         "text": "4",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           252,
+           66
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          252,
+          66
+         ],
+         "to": [
+          278,
+          66
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 289,
+         "y": 66,
+         "text": "2",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           252,
+           96
+          ]
+         ],
+         "r": 4
+        },
+        {
+         "k": "text",
+         "x": 252,
+         "y": 114,
+         "text": "0",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "ground",
+         "x1": 216,
+         "x2": 320,
+         "y": 97
+        }
+       ],
+       "caption": "Green: velocities in m/s, compared with the road. Look at the bottom of each wheel."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Rolling is moving along and turning at once, so add the two velocities.</p><p>Moving along carries every point forward at <i>v</i><sub>cm</sub>. Turning carries the bottom <b>backward</b> at <i>rω</i> (topic 5.2). Without slipping, those are equal, so they cancel. For an instant, the <b>contact point</b> (the spot touching the road) is at rest.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Follow one dot on the rim",
+     "intro": "<p>A dot is painted on a wheel that rolls without slipping. It starts at the top.</p>",
+     "params": [
+      {
+       "id": "g",
+       "label": "Angle turned",
+       "sym": "Δ<i>θ</i>",
+       "min": 0,
+       "max": 360,
+       "step": 15,
+       "value": 0,
+       "unit": "°"
+      },
+      {
+       "id": "v",
+       "label": "Center’s speed",
+       "sym": "<i>v</i><sub>cm</sub>",
+       "min": 1,
+       "max": 3,
+       "step": 1,
+       "value": 2,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "q",
+       "label": "radians",
+       "expr": "g*pi/180",
+       "hide": true
+      },
+      {
+       "id": "u",
+       "label": "Dot’s speed",
+       "expr": "2*v*abs(cos(q/2))",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "xc",
+       "label": "center x",
+       "expr": "34+30*q",
+       "hide": true
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel rolling right has turned {g|0} degrees. The dot on its rim moves at {u|1} m/s. A dashed line shows the path the dot has taken.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           40
+          ],
+          [
+           0,
+           40
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           336,
+           120
+          ],
+          [
+           336,
+           120
+          ]
+         ]
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 300,
+         "y": 109
+        },
+        {
+         "k": "circle",
+         "x": "=xc",
+         "y": 78,
+         "r": 30,
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=34+30*(min(q,0)+sin(min(q,0)))",
+           "=78-30*cos(min(q,0))"
+          ],
+          [
+           "=34+30*(min(q,0.261799)+sin(min(q,0.261799)))",
+           "=78-30*cos(min(q,0.261799))"
+          ],
+          [
+           "=34+30*(min(q,0.523599)+sin(min(q,0.523599)))",
+           "=78-30*cos(min(q,0.523599))"
+          ],
+          [
+           "=34+30*(min(q,0.785398)+sin(min(q,0.785398)))",
+           "=78-30*cos(min(q,0.785398))"
+          ],
+          [
+           "=34+30*(min(q,1.0472)+sin(min(q,1.0472)))",
+           "=78-30*cos(min(q,1.0472))"
+          ],
+          [
+           "=34+30*(min(q,1.309)+sin(min(q,1.309)))",
+           "=78-30*cos(min(q,1.309))"
+          ],
+          [
+           "=34+30*(min(q,1.5708)+sin(min(q,1.5708)))",
+           "=78-30*cos(min(q,1.5708))"
+          ],
+          [
+           "=34+30*(min(q,1.8326)+sin(min(q,1.8326)))",
+           "=78-30*cos(min(q,1.8326))"
+          ],
+          [
+           "=34+30*(min(q,2.0944)+sin(min(q,2.0944)))",
+           "=78-30*cos(min(q,2.0944))"
+          ],
+          [
+           "=34+30*(min(q,2.35619)+sin(min(q,2.35619)))",
+           "=78-30*cos(min(q,2.35619))"
+          ],
+          [
+           "=34+30*(min(q,2.61799)+sin(min(q,2.61799)))",
+           "=78-30*cos(min(q,2.61799))"
+          ],
+          [
+           "=34+30*(min(q,2.87979)+sin(min(q,2.87979)))",
+           "=78-30*cos(min(q,2.87979))"
+          ],
+          [
+           "=34+30*(min(q,3.14159)+sin(min(q,3.14159)))",
+           "=78-30*cos(min(q,3.14159))"
+          ],
+          [
+           "=34+30*(min(q,3.40339)+sin(min(q,3.40339)))",
+           "=78-30*cos(min(q,3.40339))"
+          ],
+          [
+           "=34+30*(min(q,3.66519)+sin(min(q,3.66519)))",
+           "=78-30*cos(min(q,3.66519))"
+          ],
+          [
+           "=34+30*(min(q,3.92699)+sin(min(q,3.92699)))",
+           "=78-30*cos(min(q,3.92699))"
+          ],
+          [
+           "=34+30*(min(q,4.18879)+sin(min(q,4.18879)))",
+           "=78-30*cos(min(q,4.18879))"
+          ],
+          [
+           "=34+30*(min(q,4.45059)+sin(min(q,4.45059)))",
+           "=78-30*cos(min(q,4.45059))"
+          ],
+          [
+           "=34+30*(min(q,4.71239)+sin(min(q,4.71239)))",
+           "=78-30*cos(min(q,4.71239))"
+          ],
+          [
+           "=34+30*(min(q,4.97419)+sin(min(q,4.97419)))",
+           "=78-30*cos(min(q,4.97419))"
+          ],
+          [
+           "=34+30*(min(q,5.23599)+sin(min(q,5.23599)))",
+           "=78-30*cos(min(q,5.23599))"
+          ],
+          [
+           "=34+30*(min(q,5.49779)+sin(min(q,5.49779)))",
+           "=78-30*cos(min(q,5.49779))"
+          ],
+          [
+           "=34+30*(min(q,5.75959)+sin(min(q,5.75959)))",
+           "=78-30*cos(min(q,5.75959))"
+          ],
+          [
+           "=34+30*(min(q,6.02139)+sin(min(q,6.02139)))",
+           "=78-30*cos(min(q,6.02139))"
+          ],
+          [
+           "=34+30*(min(q,6.28319)+sin(min(q,6.28319)))",
+           "=78-30*cos(min(q,6.28319))"
+          ]
+         ],
+         "dash": true,
+         "muted": false
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=xc",
+           78
+          ]
+         ],
+         "r": 2.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=xc+30*sin(q)",
+          "=78-30*cos(q)"
+         ],
+         "to": [
+          "=xc+30*sin(q)+13*v*(1+cos(q))",
+          "=78-30*cos(q)+13*v*sin(q)"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=xc+30*sin(q)",
+           "=78-30*cos(q)"
+          ]
+         ],
+         "r": 4.5
+        }
+       ],
+       "caption": "Green: the dot’s velocity. Dashed: its path."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "The dot’s speed against the angle turned. It falls from {2*v|0} m/s at the top to 0 at 180 degrees, then climbs back. A dashed line shows the center’s steady speed, {v|0} m/s.",
+       "xLabel": "Angle turned (°)",
+       "yLabel": "Speed (m/s)",
+       "x": {
+        "min": 0,
+        "max": 360,
+        "ticks": [
+         0,
+         90,
+         180,
+         270,
+         360
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "curves": [
+        {
+         "name": "dot",
+         "y": "2*v*abs(cos(x*pi/360))"
+        },
+        {
+         "name": "center",
+         "y": "v",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "g",
+         "y": "u",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "g",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>Press Play. The dot starts at twice the center’s speed. At 180° it touches the road, at speed 0.</p>",
+      "<p>Raise <i>v</i><sub>cm</sub> to 3 m/s and play it again. The dot still stops when it touches the road.</p>"
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "Friction, but no rubbing",
+     "html": "<p>The contact point doesn’t slide along the road. So any friction there is <b>static</b> (topic 2.7).</p><p>It can still push a wheel or turn it, but nothing rubs. So in ideal rolling (no squashed tires), it <b>dissipates</b> no energy: it turns none into thermal energy (topic 3.4).</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A car drives at 20 m/s. Its tires don’t slip. How fast is the bottom of a tire moving, compared with the road?</p>",
+     "choices": [
+      "20 m/s forward",
+      "0",
+      "20 m/s backward",
+      "40 m/s forward"
+     ],
+     "answer": 1,
+     "explain": "<p><b>It moves forward at 20 m/s with the car and backward at 20 m/s from the turning. That adds up to 0.</b></p><ul><li>20 m/s forward is the center.</li><li>20 m/s backward is only the turning.</li><li>40 m/s is the top.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Two kinds of energy at once",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A solid disk and a hoop with the same mass and radius roll to the right on level ground at the same speed v cm. Both turn clockwise.",
+       "items": [
+        {
+         "k": "ball",
+         "x": 58,
+         "y": 60,
+         "r": 38
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           58,
+           60
+          ]
+         ],
+         "r": 2.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          58,
+          60
+         ],
+         "to": [
+          124,
+          60
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 132,
+         "y": 60,
+         "text": "<i>v</i><sub>cm</sub>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "turn",
+         "x": 58,
+         "y": 60,
+         "r": 24,
+         "from": 150,
+         "to": 40,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 58,
+         "y": 10,
+         "text": "solid disk",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "circle",
+         "x": 218,
+         "y": 60,
+         "r": 38,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "circle",
+         "x": 218,
+         "y": 60,
+         "r": 33,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           218,
+           60
+          ]
+         ],
+         "r": 2.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          218,
+          60
+         ],
+         "to": [
+          284,
+          60
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 292,
+         "y": 60,
+         "text": "<i>v</i><sub>cm</sub>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "turn",
+         "x": 218,
+         "y": 60,
+         "r": 24,
+         "from": 150,
+         "to": 40,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 218,
+         "y": 10,
+         "text": "hoop",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "ground",
+         "x1": 4,
+         "x2": 322,
+         "y": 98
+        }
+       ],
+       "caption": "Same mass, radius and speed. The disk’s mass is spread all over. The hoop’s is all at the rim."
+      }
+     ]
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>",
+       "sheet": false,
+       "say": "<p>From topic 6.1: moving along (<b>translational</b>) plus spinning (<b>rotational</b>). <i>M</i> is the mass, and <i>I</i><sub>cm</sub> is the rotational inertia about the center.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "A disk’s energy, with no radius given",
+     "problem": "<p>A 4.0 kg solid disk rolls without slipping at 3.0 m/s. For a solid disk, <i>I</i><sub>cm</sub> = ½<i>Mr</i><sup>2</sup>. Find its total kinetic energy.</p>",
+     "steps": [
+      "<p><b>Moving:</b> ½<i>Mv</i><sub>cm</sub><sup>2</sup> = ½(4.0 kg)(3.0 m/s)<sup>2</sup> = 18 J.</p>",
+      "<p><b>Spinning:</b> you don’t know <i>r</i>, so use letters. Without slipping, <i>ω</i> = <i>v</i><sub>cm</sub>/<i>r</i>.<br>½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup> = ½(½<i>Mr</i><sup>2</sup>)(<i>v</i><sub>cm</sub>/<i>r</i>)<sup>2</sup></p>",
+      "<p><b>Cancel</b> the <i>r</i><sup>2</sup> on top and bottom. That leaves ¼<i>Mv</i><sub>cm</sub><sup>2</sup> = ¼(4.0 kg)(3.0 m/s)<sup>2</sup> = 9.0 J.</p>",
+      "<p><b>Add:</b> 18 J + 9.0 J = 27 J.</p>"
+     ],
+     "answer": "<p>27 J, whatever the radius. A smaller disk has less <i>I</i><sub>cm</sub>, but it spins faster.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "bars",
+       "blocks": true,
+       "barWidth": 36,
+       "alt": "Kinetic energy of a solid disk and a hoop with the same mass and speed. Disk: 2 blocks from moving along, 1 block from spinning. Hoop: 2 blocks from moving along, 2 blocks from spinning.",
+       "caption": "Kinetic energy: same mass, same speed. The hoop’s <i>I</i><sub>cm</sub> = <i>Mr</i><sup>2</sup> is twice the disk’s.",
+       "groups": [
+        {
+         "title": "Solid disk",
+         "bars": [
+          {
+           "label": "moving",
+           "value": 2
+          },
+          {
+           "label": "spinning",
+           "value": 1
+          }
+         ]
+        },
+        {
+         "title": "Hoop",
+         "bars": [
+          {
+           "label": "moving",
+           "value": 2
+          },
+          {
+           "label": "spinning",
+           "value": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "The number in front tells the split",
+     "html": "<p>Write <i>I</i><sub>cm</sub> as a number times <i>Mr</i><sup>2</sup>. It’s ½ for a solid disk, 1 for a hoop and 2/5 for a solid ball. (The exam gives you these.)</p><p>In rolling without slipping, the <i>r</i><sup>2</sup> always cancels, as it did for the disk. So spinning energy = <b>that number</b> × moving energy, whatever the mass and radius.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A solid disk (<i>I</i><sub>cm</sub> = ½<i>Mr</i><sup>2</sup>) rolls without slipping. What share of its <b>total</b> kinetic energy is rotational?</p>",
+     "choices": [
+      "Half",
+      "Two thirds",
+      "It depends on the radius",
+      "One third"
+     ],
+     "answer": 3,
+     "explain": "<p><b>For every 2 parts moving, there’s 1 part spinning. That’s 1 out of 3.</b></p><ul><li>Half compares spinning with moving, not with the total.</li><li>Two thirds is the moving share.</li><li>The radius cancels.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "A race down a ramp",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A round object starts at rest at the top of a ramp and rolls down to the right. At the bottom its center has dropped a height h, and it moves down the ramp at speed v cm while it turns clockwise.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           44,
+           34
+          ],
+          [
+           260.1,
+           112.7
+          ],
+          [
+           44,
+           112.7
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 60.4,
+         "y": 24.0,
+         "r": 15
+        },
+        {
+         "k": "ball",
+         "x": 214.5,
+         "y": 80.1,
+         "r": 15
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           60.4,
+           24.0
+          ]
+         ],
+         "r": 2.2
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           214.5,
+           80.1
+          ]
+         ],
+         "r": 2.2
+        },
+        {
+         "k": "text",
+         "x": 82.4,
+         "y": 16.0,
+         "text": "at rest",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228.6,
+          85.2
+         ],
+         "to": [
+          272.8,
+          101.3
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 276.5,
+         "y": 90.7,
+         "text": "<i>v</i><sub>cm</sub>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "turn",
+         "x": 214.5,
+         "y": 80.1,
+         "r": 22,
+         "from": 150,
+         "to": 40,
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42.4,
+           24.0
+          ],
+          [
+           14,
+           24.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           197.5,
+           80.1
+          ],
+          [
+           14,
+           80.1
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          20,
+          24.0
+         ],
+         "to": [
+          20,
+          80.1
+         ]
+        },
+        {
+         "k": "text",
+         "x": 12,
+         "y": 52.1,
+         "text": "<i>h</i>",
+         "anchor": "end",
+         "size": 13
+        }
+       ],
+       "caption": "It rolls down from rest without slipping. Its center drops a height <i>h</i>."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A block that slides down with no friction turns all of its <i>Mgh</i> into ½<i>Mv</i><sup>2</sup> (topic 3.4). A rolling object puts some of its <i>Mgh</i> into spinning, so it ends up slower.</p><p>Now race a hoop against a solid disk. The hoop puts a bigger share into spinning, so less is left for moving. The disk wins.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "bars",
+       "blocks": true,
+       "barWidth": 36,
+       "alt": "Kinetic energy at the bottom of the ramp for a solid disk and a hoop of equal mass. Each has 6 blocks in all. Disk: 4 blocks from moving along, 2 from spinning. Hoop: 3 from moving along, 3 from spinning.",
+       "caption": "Kinetic energy at the bottom. Same mass and height, so each has 6 blocks in all.",
+       "groups": [
+        {
+         "title": "Solid disk",
+         "bars": [
+          {
+           "label": "moving",
+           "value": 4
+          },
+          {
+           "label": "spinning",
+           "value": 2
+          }
+         ]
+        },
+        {
+         "title": "Hoop",
+         "bars": [
+          {
+           "label": "moving",
+           "value": 3
+          },
+          {
+           "label": "spinning",
+           "value": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "How fast is it at the bottom?",
+     "start": "<p>It doesn’t slip, so friction dissipates nothing. All of <i>Mgh</i> becomes kinetic energy (topic 3.4):</p><p><i>Mgh</i> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup></p>",
+     "steps": [
+      {
+       "text": "<p>No slipping, so swap <i>ω</i> for <i>v</i><sub>cm</sub>/<i>r</i>.</p>",
+       "eq": "<i>Mgh</i> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub>(<i>v</i><sub>cm</sub>/<i>r</i>)<sup>2</sup>"
+      },
+      {
+       "text": "<p>Write (<i>v</i><sub>cm</sub>/<i>r</i>)<sup>2</sup> as <i>v</i><sub>cm</sub><sup>2</sup>/<i>r</i><sup>2</sup>. Then divide every term by <i>M</i>.</p>",
+       "eq": "<i>gh</i> = ½<i>v</i><sub>cm</sub><sup>2</sup> + ½[<i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]<i>v</i><sub>cm</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Multiply every term by 2.</p>",
+       "eq": "2<i>gh</i> = <i>v</i><sub>cm</sub><sup>2</sup> + [<i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]<i>v</i><sub>cm</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Factor out <i>v</i><sub>cm</sub><sup>2</sup>.</p>",
+       "eq": "2<i>gh</i> = [1 + <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]<i>v</i><sub>cm</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Divide by the brackets. Then take the square root.</p>",
+       "eq": "<i>v</i><sub>cm</sub> = √{2<i>gh</i>/[1 + <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]}"
+      }
+     ],
+     "result": "<i>v</i><sub>cm</sub> = √{2<i>gh</i>/[1 + <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]}",
+     "sheet": false,
+     "work": true,
+     "symbols": [
+      {
+       "sym": "<i>v</i><sub>cm</sub>",
+       "means": "speed of the center at the bottom",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "free-fall acceleration",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>h</i>",
+       "means": "how far the center drops",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)",
+       "means": "the number in front of <i>Mr</i><sup>2</sup>",
+       "unit": "none"
+      }
+     ],
+     "when": "<p>It starts from rest and rolls without slipping.</p>",
+     "sense": "<p>A solid ball (2/5 = 0.4) drops 0.63 m: √[2(10 m/s<sup>2</sup>)(0.63 m)/1.4] = 3.0 m/s. A block with no friction reaches √(2<i>gh</i>) = 3.5 m/s.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: <i>Mgh</i> = ½<i>Mv</i><sup>2</sup>",
+     "html": "<p>That leaves out the spinning, so your speed comes out too big. Write both kinds of kinetic energy.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Race a ball, a disk and a hoop",
+     "intro": "<p>All three start at rest on ramps 0.40 m high and roll without slipping.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 2,
+       "step": 0.1,
+       "value": 0,
+       "unit": "s"
+      },
+      {
+       "id": "m",
+       "label": "Hoop’s mass",
+       "sym": "<i>M</i>",
+       "min": 1,
+       "max": 5,
+       "step": 1,
+       "value": 2,
+       "unit": "kg"
+      },
+      {
+       "id": "r",
+       "label": "Hoop’s radius",
+       "sym": "<i>r</i>",
+       "min": 0.05,
+       "max": 0.1,
+       "step": 0.05,
+       "value": 0.1,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "a1",
+       "label": "a ball",
+       "expr": "10*0.2/(1+0.4)",
+       "hide": true
+      },
+      {
+       "id": "a2",
+       "label": "a disk",
+       "expr": "10*0.2/(1+0.5)",
+       "hide": true
+      },
+      {
+       "id": "a3",
+       "label": "a hoop",
+       "expr": "10*0.2/(1+m*r^2/(m*r^2))",
+       "hide": true
+      },
+      {
+       "id": "s1",
+       "label": "s ball",
+       "expr": "min(2,a1*t^2/2)",
+       "hide": true
+      },
+      {
+       "id": "s2",
+       "label": "s disk",
+       "expr": "min(2,a2*t^2/2)",
+       "hide": true
+      },
+      {
+       "id": "s3",
+       "label": "s hoop",
+       "expr": "min(2,a3*t^2/2)",
+       "hide": true
+      },
+      {
+       "id": "v1",
+       "label": "Solid ball’s speed",
+       "expr": "min(a1*t,sqrt(2*a1*2))",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "v2",
+       "label": "Solid disk’s speed",
+       "expr": "min(a2*t,sqrt(2*a2*2))",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "v3",
+       "label": "Hoop’s speed",
+       "expr": "min(a3*t,sqrt(2*a3*2))",
+       "unit": "m/s",
+       "digits": 1
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three ramps after {t|1} s. The solid ball has rolled {s1|2} m, the solid disk {s2|2} m and the hoop {s3|2} m of the 2 m to the bottom.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           336,
+           296
+          ],
+          [
+           336,
+           296
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           16,
+           34
+          ],
+          [
+           309.9,
+           94
+          ],
+          [
+           16,
+           94
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 24,
+         "y": 82,
+         "text": "solid ball: <i>I</i><sub>cm</sub> = (2/5)<i>Mr</i><sup>2</sup>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "ball",
+         "x": "=16+146.969*s1+0.2*15",
+         "y": "=34+30*s1-0.979796*15",
+         "r": 15
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=16+146.969*s1+0.2*15+0.62*(15)*sin(s1*150/(15))",
+           "=34+30*s1-0.979796*15-0.62*(15)*cos(s1*150/(15))"
+          ]
+         ],
+         "r": 2.4
+        },
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           16,
+           134
+          ],
+          [
+           309.9,
+           194
+          ],
+          [
+           16,
+           194
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 24,
+         "y": 182,
+         "text": "solid disk: <i>I</i><sub>cm</sub> = ½<i>Mr</i><sup>2</sup>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "ball",
+         "x": "=16+146.969*s2+0.2*15",
+         "y": "=134+30*s2-0.979796*15",
+         "r": 15
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=16+146.969*s2+0.2*15+0.62*(15)*sin(s2*150/(15))",
+           "=134+30*s2-0.979796*15-0.62*(15)*cos(s2*150/(15))"
+          ]
+         ],
+         "r": 2.4
+        },
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           16,
+           234
+          ],
+          [
+           309.9,
+           294
+          ],
+          [
+           16,
+           294
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 24,
+         "y": 282,
+         "text": "hoop: <i>I</i><sub>cm</sub> = <i>Mr</i><sup>2</sup>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "circle",
+         "x": "=16+146.969*s3+0.2*150*r",
+         "y": "=234+30*s3-0.979796*150*r",
+         "r": "=150*r",
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "circle",
+         "x": "=16+146.969*s3+0.2*150*r",
+         "y": "=234+30*s3-0.979796*150*r",
+         "r": "=0.8*(150*r)",
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=16+146.969*s3+0.2*150*r+0.9*(150*r)*sin(s3*150/(150*r))",
+           "=234+30*s3-0.979796*150*r-0.9*(150*r)*cos(s3*150/(150*r))"
+          ]
+         ],
+         "r": 2.4
+        }
+       ],
+       "caption": "Each one stops at the end."
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The ball just beats the disk. The hoop comes last. A smaller number in front means more speed.</p>",
+      "<p>Press Reset, change the hoop, then press Play. It still comes in last, at 2.0 m/s.</p>"
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "What makes it spin?",
+     "html": "<p>Static friction. Without it, the bottom would slide down the slope, so friction there points <b>up</b> the slope. That gives it a torque about the center. Gravity acts at the center, so it has none.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Two solid disks roll down the same ramp from rest without slipping. A is big and heavy. B is small and light. Which is faster at the bottom?</p>",
+     "choices": [
+      "Neither: they tie",
+      "A, because gravity pulls it harder",
+      "B, because it’s easier to spin",
+      "A, because each turn takes it farther"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Both have ½ in front of <i>Mr</i><sup>2</sup>. <i>M</i> and <i>r</i> cancel.</b></p><ul><li>Gravity pulls A harder, but A has more mass to move.</li><li>B is easier to spin, but it spins faster.</li><li>A goes farther each turn, but turns more slowly.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A hoop rolls down a ramp to the right. Three force arrows, each starting where the force acts: gravity straight down from the center, the normal force from the contact point through the center, and static friction from the contact point, up the slope.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           20,
+           30
+          ],
+          [
+           212,
+           174
+          ],
+          [
+           20,
+           174
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 110.8,
+         "y": 55.6,
+         "r": 34,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "circle",
+         "x": 110.8,
+         "y": 55.6,
+         "r": 29.5,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           110.8,
+           55.6
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          110.8,
+          55.6
+         ],
+         "to": [
+          110.8,
+          160.6
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 119.8,
+         "y": 149.6,
+         "text": "<i>F</i><sub>g</sub>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "arrow",
+         "from": [
+          90.4,
+          82.8
+         ],
+         "to": [
+          140.8,
+          15.6
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 148.8,
+         "y": 15.6,
+         "text": "<i>F</i><sub>N</sub>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "arrow",
+         "from": [
+          90.4,
+          82.8
+         ],
+         "to": [
+          65.2,
+          63.9
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 62.2,
+         "y": 78.9,
+         "text": "<i>f</i><sub>s</sub>",
+         "anchor": "end",
+         "size": 13
+        },
+        {
+         "k": "turn",
+         "x": 110.8,
+         "y": 55.6,
+         "r": 48,
+         "from": 25,
+         "to": -35,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 168.8,
+         "y": 61.6,
+         "text": "it spins this way",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "Forces on a hoop as it rolls down. Each arrow starts where the force acts."
+      }
+     ],
+     "more": true,
+     "title": "The forces on a rolling hoop"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "title": "How fast does it speed up on the ramp?",
+     "start": "<p>Look at the forces on the hoop above. Gravity acts at the center, and the normal force points right through it. So only static friction has a torque about the center.</p><p>Use both of Newton’s laws (topic 5.6). Down the slope is +, and so is the way it spins. <i>θ</i> is the ramp’s angle.</p>",
+     "steps": [
+      {
+       "text": "<p><b>Moving.</b> Gravity’s part along the slope is <i>Mg</i> sin <i>θ</i>, the side opposite <i>θ</i>. Friction holds back.</p>",
+       "eq": "<i>Mg</i> sin <i>θ</i> − <i>f</i><sub>s</sub> = <i>Ma</i><sub>cm</sub>"
+      },
+      {
+       "text": "<p><b>Spinning.</b> Friction’s lever arm about the center is <i>r</i>.</p>",
+       "eq": "<i>rf</i><sub>s</sub> = <i>I</i><sub>cm</sub><i>α</i>"
+      },
+      {
+       "text": "<p><b>Link.</b> No slipping, so <i>α</i> = <i>a</i><sub>cm</sub>/<i>r</i>. Swap it in.</p>",
+       "eq": "<i>rf</i><sub>s</sub> = <i>I</i><sub>cm</sub><i>a</i><sub>cm</sub>/<i>r</i>"
+      },
+      {
+       "text": "<p>Divide both sides by <i>r</i>.</p>",
+       "eq": "<i>f</i><sub>s</sub> = (<i>I</i><sub>cm</sub>/<i>r</i><sup>2</sup>)<i>a</i><sub>cm</sub>"
+      },
+      {
+       "text": "<p>Put that into the first equation, and add it to both sides.</p>",
+       "eq": "<i>Mg</i> sin <i>θ</i> = <i>Ma</i><sub>cm</sub> + (<i>I</i><sub>cm</sub>/<i>r</i><sup>2</sup>)<i>a</i><sub>cm</sub>"
+      },
+      {
+       "text": "<p>Divide every term by <i>M</i>.</p>",
+       "eq": "<i>g</i> sin <i>θ</i> = <i>a</i><sub>cm</sub> + [<i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]<i>a</i><sub>cm</sub>"
+      },
+      {
+       "text": "<p>Factor out <i>a</i><sub>cm</sub>. Then divide by the brackets.</p>",
+       "eq": "<i>a</i><sub>cm</sub> = <i>g</i> sin <i>θ</i>/[1 + <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]"
+      }
+     ],
+     "result": "<i>a</i><sub>cm</sub> = <i>g</i> sin <i>θ</i>/[1 + <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>a</i><sub>cm</sub>",
+       "means": "acceleration of the center, down the slope",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>f</i><sub>s</sub>",
+       "means": "static friction",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "free-fall acceleration",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "the ramp’s angle",
+       "unit": "°"
+      },
+      {
+       "sym": "<i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)",
+       "means": "the number in front of <i>Mr</i><sup>2</sup>",
+       "unit": "none"
+      }
+     ],
+     "when": "<p>Rolling up or down a ramp without slipping.</p>",
+     "sense": "<p>For a solid disk on a 30° ramp, <i>a</i><sub>cm</sub> = (10 m/s<sup>2</sup>)(0.50)/1.5 = 3.3 m/s<sup>2</sup>. A block with no friction gets 5.0 m/s<sup>2</sup>.</p>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "A ball rolls down one hill and up a smooth one",
+     "problem": "<p>A solid ball (<i>I</i><sub>cm</sub> = (2/5)<i>Mr</i><sup>2</sup>) rolls from rest down a hill without slipping. Its center drops 0.63 m. Then it goes up a second hill with no friction at all.</p><p>(a) How fast is it at the bottom?<br>(b) How high does it rise on the second hill?</p>",
+     "steps": [
+      "<p><b>(a) Split the energy.</b> The spinning part is 2/5 of the moving part: (2/5)(½<i>Mv</i><sub>cm</sub><sup>2</sup>) = (1/5)<i>Mv</i><sub>cm</sub><sup>2</sup>.</p>",
+      "<p><b>Add.</b> 1/2 + 1/5 = 7/10. So <i>Mgh</i> = (7/10)<i>Mv</i><sub>cm</sub><sup>2</sup>, and <i>M</i> cancels.</p>",
+      "<p><b>Solve.</b> <i>v</i><sub>cm</sub><sup>2</sup> = <i>gh</i>/0.70 = (10 m/s<sup>2</sup>)(0.63 m)/0.70 = 9.0 m<sup>2</sup>/s<sup>2</sup>, so <i>v</i><sub>cm</sub> = 3.0 m/s.</p>",
+      "<p><b>(b) What changes?</b> With no friction, nothing has a torque about the center. So the ball keeps all its spin, and only the moving part turns into <i>U</i><sub>g</sub>.</p>",
+      "<p><b>Solve.</b> ½<i>Mv</i><sub>cm</sub><sup>2</sup> = <i>Mgh</i>, so <i>h</i> = (3.0 m/s)<sup>2</sup>/[2(10 m/s<sup>2</sup>)] = 0.45 m.</p>"
+     ],
+     "answer": "<p>(a) 3.0 m/s<br>(b) 0.45 m. It doesn’t get back to 0.63 m, because it’s still spinning at the top.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: friction on the way up",
+     "q": "<p>A ball rolls <b>up</b> a ramp without slipping and slows down. Which way does static friction on it point?</p>",
+     "choices": [
+      "Down the slope, against its motion",
+      "Up the slope",
+      "There is none, because it doesn’t slip",
+      "Up at first, then down"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Its spin has to slow down too. Only friction can do that, and it takes a force up the slope at the contact point.</b></p><ul><li>“Against its motion” is for sliding. The contact point isn’t sliding.</li><li>No slipping means static friction, not zero friction.</li><li>It points up the slope the whole way, going up and coming down.</li></ul>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: find the number in front from a ramp",
+     "html": "<ul><li><b>Do:</b> let a disk roll from rest from at least five heights <i>h</i>. Measure its speed at the bottom with a photogate or a video.</li><li><b>Why it’s a line:</b> the bottom-speed equation gives <i>v</i><sub>cm</sub><sup>2</sup> = {2<i>g</i>/[1 + <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]}<i>h</i>. So graph <i>v</i><sub>cm</sub><sup>2</sup> against <i>h</i>.</li><li><b>Use the slope.</b> Below it’s 13.3 m/s<sup>2</sup>. So 1 + <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>) = (20 m/s<sup>2</sup>)/(13.3 m/s<sup>2</sup>) = 1.5, and the number is 0.5.</li><li><b>Watch out:</b> on a steep ramp it may slip. Then the equation doesn’t hold.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Speed squared at the bottom against height for a rolling disk. Five points from 0.10 m to 0.50 m lie close to a straight line through zero with slope 13.3 meters per second squared.",
+       "caption": "Points: five runs. Dashed: the best-fit line, with slope 13.3 m/s<sup>2</sup>.",
+       "xLabel": "Height <i>h</i> (m)",
+       "yLabel": "<i>v</i><sub>cm</sub><sup>2</sup> (m<sup>2</sup>/s<sup>2</sup>)",
+       "x": {
+        "min": 0,
+        "max": 0.6
+       },
+       "y": {
+        "min": 0,
+        "max": 8
+       },
+       "series": [
+        {
+         "name": "runs",
+         "pts": [
+          [
+           0.1,
+           1.4
+          ],
+          [
+           0.2,
+           2.6
+          ],
+          [
+           0.3,
+           4.0
+          ],
+          [
+           0.4,
+           5.3
+          ],
+          [
+           0.5,
+           6.7
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best fit",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.54,
+           7.182
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ],
+     "more": true,
+     "title": "Data from the ramp lab"
+    }
+   ]
+  },
+  {
+   "title": "When it slips",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A bowling ball at three moments, moving right. Just let go: a long velocity arrow, no spin, and kinetic friction pointing left at its bottom. A little later: a shorter velocity arrow, some clockwise spin, and kinetic friction still pointing left. Last: it rolls, with no friction arrow.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 4,
+         "x2": 376,
+         "y": 86
+        },
+        {
+         "k": "ball",
+         "x": 56,
+         "y": 60,
+         "r": 24
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           56,
+           60
+          ]
+         ],
+         "r": 2.2
+        },
+        {
+         "k": "arrow",
+         "from": [
+          56,
+          60
+         ],
+         "to": [
+          116.2,
+          60
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 56,
+         "y": 112,
+         "text": "just let go",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 56,
+         "y": 127,
+         "text": "no spin",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          56,
+          84
+         ],
+         "to": [
+          24,
+          84
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 20,
+         "y": 72,
+         "text": "<i>f</i><sub>k</sub>",
+         "anchor": "end",
+         "size": 13
+        },
+        {
+         "k": "ball",
+         "x": 186,
+         "y": 60,
+         "r": 24
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           186,
+           60
+          ]
+         ],
+         "r": 2.2
+        },
+        {
+         "k": "arrow",
+         "from": [
+          186,
+          60
+         ],
+         "to": [
+          237.6,
+          60
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 186,
+         "y": 112,
+         "text": "slipping",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 186,
+         "y": 127,
+         "text": "spin grows",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "turn",
+         "x": 186,
+         "y": 60,
+         "r": 16,
+         "from": 140,
+         "to": 80,
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          186,
+          84
+         ],
+         "to": [
+          154,
+          84
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 72,
+         "text": "<i>f</i><sub>k</sub>",
+         "anchor": "end",
+         "size": 13
+        },
+        {
+         "k": "ball",
+         "x": 312,
+         "y": 60,
+         "r": 24
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           312,
+           60
+          ]
+         ],
+         "r": 2.2
+        },
+        {
+         "k": "arrow",
+         "from": [
+          312,
+          60
+         ],
+         "to": [
+          355.0,
+          60
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 312,
+         "y": 112,
+         "text": "rolling",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 312,
+         "y": 127,
+         "text": "<i>v</i><sub>cm</sub> = <i>rω</i>",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "turn",
+         "x": 312,
+         "y": 60,
+         "r": 16,
+         "from": 200,
+         "to": 40,
+         "kind": "vel"
+        }
+       ],
+       "caption": "You slide a bowling ball down the lane with no spin. Green: its velocity and spin. Blue: friction from the lane."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>At first the ball’s bottom slides forward along the lane. So friction is <b>kinetic</b>, and it points backward. It slows the ball down, and its torque makes the ball spin faster.</p><p>That’s <b>slipping</b>. It ends when <i>v</i><sub>cm</sub> = <i>rω</i>. Then nothing slides, friction on the level lane drops to zero, and the ball just rolls.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Three rules for slipping",
+     "html": "<ul><li><i>v</i><sub>cm</sub> ≠ <i>rω</i>, so you can’t find one from the other.</li><li>Kinetic friction points opposite to the way the <b>bottom</b> slides, not always against the object’s motion.</li><li>The spot where friction acts slides along the surface, so friction dissipates energy.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "Set a spinning wheel on the floor",
+     "problem": "<p>You spin a wheel clockwise and set it on the floor. At first its center is at rest.</p><p>(a) Which way does friction push it?<br>(b) What happens to <i>v</i><sub>cm</sub> and <i>ω</i>?<br>(c) Sketch <i>v</i><sub>cm</sub> and <i>rω</i> against time.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel spinning clockwise has just been set down on the floor. Its center is at rest.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 190,
+         "y": 96
+        },
+        {
+         "k": "circle",
+         "x": 100,
+         "y": 58,
+         "r": 38,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           62,
+           58
+          ],
+          [
+           138,
+           58
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           100,
+           20
+          ],
+          [
+           100,
+           96
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "pivot",
+         "x": 100,
+         "y": 58,
+         "style": "pin"
+        },
+        {
+         "k": "turn",
+         "x": 100,
+         "y": 58,
+         "r": 48,
+         "from": 150,
+         "to": 40,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 100,
+         "y": -2,
+         "text": "spinning fast",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>(a)</b> Turning clockwise carries the bottom to the left, so it slides left. Friction points the other way: right.</p>",
+      "<p><b>(b)</b> That push speeds up the center. But friction’s torque is against the spin, so <i>ω</i> drops.</p>",
+      "<p><b>(c)</b> Kinetic friction is constant, so both lines are straight. They meet when <i>v</i><sub>cm</sub> = <i>rω</i>. Then it rolls, and both stay flat.</p>"
+     ],
+     "answer": "<p>(a) Right. (b) <i>v</i><sub>cm</sub> grows and <i>ω</i> drops. (c) See the graph.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Sketch of speed against time for the wheel. The center’s speed starts at zero and rises in a straight line. r omega starts high and falls in a straight line. They meet, and from then on both stay on one flat line.",
+       "caption": "The lines meet where the slipping ends.",
+       "xLabel": "Time",
+       "yLabel": "Speed",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 7,
+        "ticks": "none"
+       },
+       "series": [
+        {
+         "name": "<i>v</i><sub>cm</sub>",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           2.5
+          ],
+          [
+           4,
+           2.5
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "<i>rω</i>",
+         "pts": [
+          [
+           0,
+           6
+          ],
+          [
+           2,
+           2.5
+          ],
+          [
+           4,
+           2.5
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "marks": []
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A bowling ball slides with no spin, then ends up rolling on a level lane. How does its total kinetic energy at the end compare with the start?</p>",
+     "choices": [
+      "The same: the moving energy it lost became spinning energy",
+      "More: now it spins too",
+      "Less: friction dissipated some while it slipped",
+      "Less: friction keeps taking energy as it rolls"
+     ],
+     "answer": 2,
+     "explain": "<p><b>While the bottom slid, kinetic friction turned some energy into thermal energy.</b></p><ul><li>“The same” forgets the rubbing.</li><li>“More”: it spins, but it also slowed down.</li><li>Once it rolls without slipping, friction dissipates nothing.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Derive the speed”:</b> start with energy. Then use <i>v</i><sub>cm</sub> = <i>rω</i> and say why: “no slipping.”</li><li><b>“Hoop or disk: which is faster?”</b> “Same <i>Mgh</i>, but the hoop puts more into spinning, so less is left for moving.”</li><li><b>“Is mechanical energy constant?”</b> Without slipping, yes: static friction dissipates nothing. With slipping, no.</li><li><b>Slipping:</b> words only. Give friction’s direction, then what it does to <i>v</i><sub>cm</sub> and <i>ω</i>.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "Watch a sliding ball start to roll",
+     "intro": "<p>The exam won’t ask for these numbers, only for what goes up, what goes down and why. The ball is let go with no spin.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 3,
+       "step": 0.1,
+       "value": 0,
+       "unit": "s"
+      },
+      {
+       "id": "v0",
+       "label": "Starting speed",
+       "sym": "<i>v</i><sub>0</sub>",
+       "min": 3.5,
+       "max": 7,
+       "step": 3.5,
+       "value": 7,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "v",
+       "label": "Center’s speed",
+       "sym": "<i>v</i><sub>cm</sub>",
+       "expr": "max(v0-t,5*v0/7)",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "w",
+       "label": "Speed from the spin",
+       "sym": "<i>rω</i>",
+       "expr": "min(2.5*t,5*v0/7)",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "u",
+       "label": "Bottom’s speed along the lane",
+       "expr": "v-w",
+       "unit": "m/s",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Speed against time. The center’s speed starts at {v0|1} m/s and drops. r omega starts at zero and rises. They meet at {5*v0/7|1} m/s and stay together.",
+       "xLabel": "Time (s)",
+       "yLabel": "Speed (m/s)",
+       "x": {
+        "min": 0,
+        "max": 3,
+        "ticks": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 8,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "curves": [
+        {
+         "name": "<i>v</i><sub>cm</sub>",
+         "y": "max(v0-x,5*v0/7)",
+         "var": "x"
+        },
+        {
+         "name": "<i>rω</i>",
+         "y": "min(2.5*x,5*v0/7)",
+         "var": "x",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "v",
+         "text": ""
+        },
+        {
+         "x": "t",
+         "y": "w",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. <i>v</i><sub>cm</sub> drops while <i>rω</i> climbs. They meet at 2 s, and the bottom stops sliding.</p>",
+      "<p>Set <i>v</i><sub>0</sub> to 3.5 m/s and play it again. It slips for half as long.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: locked brakes",
+     "q": "<p>A car is moving when its brakes lock. The wheels stop turning, and the car skids. Which is true during the skid?</p>",
+     "choices": [
+      "<i>ω</i> = 0, so <i>v</i><sub>cm</sub> = <i>rω</i> = 0",
+      "Friction on the tires is static",
+      "Friction on the tires dissipates no energy",
+      "Friction on the tires is kinetic and points backward"
+     ],
+     "answer": 3,
+     "explain": "<p><b>The bottoms of the tires slide forward along the road, so kinetic friction points backward.</b></p><ul><li>The car slips, so <i>v</i><sub>cm</sub> = <i>rω</i> doesn’t hold. It’s still moving.</li><li>Static friction needs a contact point that doesn’t slide.</li><li>Sliding dissipates energy. The tires get hot and leave marks.</li></ul>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Rolling without slipping: Δ<i>x</i><sub>cm</sub> = <i>r</i>Δ<i>θ</i>, <i>v</i><sub>cm</sub> = <i>rω</i> and <i>a</i><sub>cm</sub> = <i>rα</i>.",
+  "The contact point is at rest for an instant, so friction is static and dissipates no energy.",
+  "A rolling object has <i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>. The number in front of <i>Mr</i><sup>2</sup> sets the split.",
+  "Down a ramp, a bigger share for spinning means less speed. The disk beats the hoop, whatever their mass and size.",
+  "While it slips, <i>v</i><sub>cm</sub> ≠ <i>rω</i>. Kinetic friction changes both and dissipates energy, until they match."
+ ],
+ "vocab": [
+  {
+   "term": "rolling without slipping",
+   "def": "Rolling so that the contact point never slides along the surface."
+  },
+  {
+   "term": "contact point",
+   "def": "The spot on the object that touches the surface right now."
+  },
+  {
+   "term": "slipping",
+   "def": "The contact point slides along the surface, so <i>v</i><sub>cm</sub> ≠ <i>rω</i>."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>Where does Δ<i>x</i><sub>cm</sub> = <i>r</i>Δ<i>θ</i> come from for a rolling wheel?</p>",
+   "a": "<p>Without slipping, the wheel lays its rim on the road. So its center moves as far as that arc of rim, <i>r</i>Δ<i>θ</i>.</p>"
+  },
+  {
+   "q": "<p>When can you use <i>v</i><sub>cm</sub> = <i>rω</i> and <i>a</i><sub>cm</sub> = <i>rα</i> for a wheel? Are they on the AP sheet?</p>",
+   "a": "<p>Only when it rolls without slipping. The sheet gives only Δ<i>x</i><sub>cm</sub> = <i>r</i>Δ<i>θ</i>, which leads to them.</p>"
+  },
+  {
+   "q": "<p>A wheel rolls without slipping. How fast is the spot that touches the road, and what does that mean for friction?</p>",
+   "a": "<p>It’s at rest, because moving along and turning cancel there. So friction is static and dissipates no energy.</p>"
+  },
+  {
+   "q": "<p>A solid disk (<i>I</i><sub>cm</sub> = ½<i>Mr</i><sup>2</sup>) rolls without slipping. How does its spinning energy compare with its moving energy?</p>",
+   "a": "<p>It’s half as big. The number in front of <i>Mr</i><sup>2</sup> tells you.</p>"
+  },
+  {
+   "q": "<p>A hoop and a solid disk roll from rest down the same ramp without slipping. Which is faster at the bottom, and why?</p>",
+   "a": "<p>The disk. The hoop puts a bigger share of its energy into spinning.</p>"
+  },
+  {
+   "q": "<p>An object starts at rest and rolls down a height <i>h</i> without slipping. How do you find its speed at the bottom?</p>",
+   "a": "<p>Write <i>Mgh</i> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>. Swap <i>ω</i> for <i>v</i><sub>cm</sub>/<i>r</i>, then solve for <i>v</i><sub>cm</sub>.</p>"
+  },
+  {
+   "q": "<p>A ball rolls down a ramp without slipping. Which force makes it spin?</p>",
+   "a": "<p>Static friction, pointing up the slope. Gravity acts at the center, so it has no torque about it.</p>"
+  },
+  {
+   "q": "<p>You slide a bowling ball down a level lane with no spin. What does friction do to its speed and its spin?</p>",
+   "a": "<p>Kinetic friction points backward. <i>v</i><sub>cm</sub> drops and <i>ω</i> grows until <i>v</i><sub>cm</sub> = <i>rω</i>. Friction dissipates energy until then.</p>"
+  }
+ ]
+}

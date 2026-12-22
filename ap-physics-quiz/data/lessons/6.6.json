@@ -1,0 +1,3275 @@
+{
+ "topic": "6.6",
+ "unit": 6,
+ "title": "Motion of Orbiting Satellites",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>Throw a ball straight up. It slows down, stops and falls back. Throw it harder, and it goes higher.</p><p>Could you throw it so hard that it never comes back? Yes, at about 11 km/s, with no air. Energy gives you that number. Add angular momentum, and you can explain every orbit, from moons to comets.</p>",
+ "goals": [
+  "Explain why we treat a planet as at rest while a satellite orbits it.",
+  "Say what stays constant in circular and elliptical orbits, and why.",
+  "Use energy and angular momentum to compare two points on an orbit.",
+  "Derive the escape velocity and use it."
+ ],
+ "before": [
+  "2.6",
+  "2.9",
+  "3.2",
+  "3.3",
+  "3.4",
+  "5.3",
+  "6.3",
+  "6.4"
+ ],
+ "sections": [
+  {
+   "title": "The planet hardly moves",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A large planet on the left, 3.6 × 10²⁴ kg, and a small satellite on the right, 500 kg. Two equal gravity arrows point toward each other: the planet pulls the satellite to the left, and the satellite pulls the planet to the right.",
+       "items": [
+        {
+         "k": "ball",
+         "x": 60,
+         "y": 70,
+         "r": 48
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 60,
+         "text": "planet",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 78,
+         "text": "3.6 × 10<sup>24</sup> kg",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "ball",
+         "x": 304,
+         "y": 70,
+         "r": 7
+        },
+        {
+         "k": "text",
+         "x": 304,
+         "y": 48,
+         "text": "satellite",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 304,
+         "y": 94,
+         "text": "500 kg",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          108,
+          70
+         ],
+         "to": [
+          160,
+          70
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          297,
+          70
+         ],
+         "to": [
+          245,
+          70
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 134,
+         "y": 54,
+         "text": "<i>F</i><sub>g</sub>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 258,
+         "y": 54,
+         "text": "<i>F</i><sub>g</sub>",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "Not to scale. We’ll use this pair all lesson."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A <b>satellite</b> is anything that orbits something far more massive, the <b>central object</b>. A moon orbits a planet. A comet orbits the Sun.</p><p>Gravity pulls equally hard on both (topic 2.3). But <i>a</i> = <i>F</i>/<i>m</i>, and the planet has about 7 × 10<sup>21</sup> times the mass. So its acceleration is almost zero. We treat the central object as <b>at rest</b>.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>U</i><sub>G</sub> = −<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i>",
+       "sheet": true,
+       "say": "Only the satellite moves, so it has all of the kinetic energy, <i>K</i>. The potential energy, <i>U</i><sub>G</sub>, belongs to the <b>pair</b> (topic 3.3). It’s zero when they’re infinitely far apart. Falling closer lowers it, so everywhere else it’s negative."
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Letters for this lesson",
+     "html": "<ul><li><i>M</i> is the central object’s mass, and <i>m</i> is the satellite’s. So <i>U</i><sub>G</sub> = −<i>GMm</i>/<i>r</i>.</li><li><i>r</i> starts at the planet’s <b>center</b>, not its surface.</li><li><i>E</i> is the total mechanical energy: <i>E</i> = <i>K</i> + <i>U</i><sub>G</sub>.</li><li>Don’t use <i>mg</i>Δ<i>y</i> for orbits, because <i>g</i> fades as you move away (topic 2.6).</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "How fast does the planet really move?",
+     "problem": "<p>The 500 kg satellite moves at 3,500 m/s. The planet’s mass is 3.6 × 10<sup>24</sup> kg. The pair’s total momentum is 0. How fast does the planet move?</p>",
+     "steps": [
+      "<p>Total momentum 0 means equal and opposite momenta (topic 4.3).</p>",
+      "<p>Satellite: <i>p</i> = <i>mv</i> = (500 kg)(3,500 m/s) = 1.75 × 10<sup>6</sup> kg·m/s.</p>",
+      "<p>Planet: <i>v</i> = <i>p</i>/<i>M</i> = (1.75 × 10<sup>6</sup> kg·m/s)/(3.6 × 10<sup>24</sup> kg) = 4.9 × 10<sup>−19</sup> m/s.</p>"
+     ],
+     "answer": "<p>About 5 × 10<sup>−19</sup> m/s. At that speed, it would take more than 6 years to move the width of one atom. “At rest” is a very good model.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Circular orbits: steady all the way around",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A satellite at three places on a circular orbit around a planet. At each place the gravity arrow points straight at the planet’s center, and the velocity arrow points along the circle, at a right angle to gravity.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 120,
+         "r": 100
+        },
+        {
+         "k": "ball",
+         "x": 120,
+         "y": 120,
+         "r": 25,
+         "label": "planet"
+        },
+        {
+         "k": "ball",
+         "x": 220.0,
+         "y": 120.0,
+         "r": 6
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           210.0,
+           120.0
+          ],
+          [
+           210.0,
+           110.0
+          ],
+          [
+           220.0,
+           110.0
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          220.0,
+          120.0
+         ],
+         "to": [
+          176.0,
+          120.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          220.0,
+          120.0
+         ],
+         "to": [
+          220.0,
+          70.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 70.0,
+         "y": 33.4,
+         "r": 6
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           75.0,
+           42.1
+          ],
+          [
+           66.3,
+           47.1
+          ],
+          [
+           61.3,
+           38.4
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          70.0,
+          33.4
+         ],
+         "to": [
+          92.0,
+          71.5
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          70.0,
+          33.4
+         ],
+         "to": [
+          26.7,
+          58.4
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 70.0,
+         "y": 206.6,
+         "r": 6
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           75.0,
+           197.9
+          ],
+          [
+           83.7,
+           202.9
+          ],
+          [
+           78.7,
+           211.6
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          70.0,
+          206.6
+         ],
+         "to": [
+          92.0,
+          168.5
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          70.0,
+          206.6
+         ],
+         "to": [
+          113.3,
+          231.6
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 134,
+         "text": "<i>F</i><sub>g</sub>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 232,
+         "y": 92,
+         "text": "<i>v</i>",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "One satellite at three moments. Blue: gravity. Green: velocity."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Gravity is always at a right angle to the motion, so it does <b>no work</b> (topic 3.2). The satellite turns but never speeds up or slows down, so <i>K</i> is constant.</p><p>Its distance <i>r</i> never changes either. So <i>U</i><sub>G</sub>, the total <i>E</i> and the angular momentum <i>L</i> = <i>rmv</i> (topic 6.3) are all constant too.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "bars",
+       "values": true,
+       "alt": "Energy bar chart for the satellite–planet system in a circular orbit, in gigajoules: K is plus 3, U G is minus 6 and the total is minus 3.",
+       "caption": "Our pair at <i>r</i> = 20,000 km, in gigajoules (1 GJ is a billion joules). The −6 is −<i>GMm</i>/<i>r</i>.",
+       "groups": [
+        {
+         "title": "All the way around",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 3,
+           "text": "+3"
+          },
+          {
+           "label": "<i>U</i><sub>G</sub>",
+           "value": -6,
+           "text": "−6"
+          },
+          {
+           "label": "Total",
+           "value": -3,
+           "text": "−3"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Why <i>K</i> is half the size of <i>U</i><sub>G</sub>",
+     "start": "<p>The satellite circles at a distance <i>r</i>. Gravity is the whole inward force (topic 2.9).</p>",
+     "steps": [
+      {
+       "text": "<p>Gravity’s pull = mass × centripetal acceleration.</p>",
+       "eq": "<i>GMm</i>/<i>r</i><sup>2</sup> = <i>mv</i><sup>2</sup>/<i>r</i>"
+      },
+      {
+       "text": "<p>Multiply both sides by <i>r</i>.</p>",
+       "eq": "<i>GMm</i>/<i>r</i> = <i>mv</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Take half of each side. The right side is now <i>K</i>.</p>",
+       "eq": "<i>GMm</i>/(2<i>r</i>) = ½<i>mv</i><sup>2</sup> = <i>K</i>"
+      },
+      {
+       "text": "<p>Add <i>U</i><sub>G</sub>, which is −<i>GMm</i>/<i>r</i>. A half minus a whole is minus a half.</p>",
+       "eq": "<i>E</i> = <i>GMm</i>/(2<i>r</i>) − <i>GMm</i>/<i>r</i>"
+      }
+     ],
+     "result": "<i>E</i> = −<i>GMm</i>/(2<i>r</i>)",
+     "sheet": false,
+     "work": true,
+     "symbols": [
+      {
+       "sym": "<i>E</i>",
+       "means": "total mechanical energy of the pair",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>M</i>",
+       "means": "mass of the central object",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of the satellite",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance between their centers",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>G</i>",
+       "means": "gravitational constant",
+       "unit": "N·m<sup>2</sup>/kg<sup>2</sup>"
+      }
+     ],
+     "when": "<p><b>Circular</b> orbits only, with gravity as the only force.</p>",
+     "sense": "<p>It matches the chart: 3 − 6 = −3. Below zero means the satellite is stuck in the planet’s “hole” (topic 3.3).</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Two satellites have the same mass and circle the same planet. B’s orbit has twice the radius of A’s. How does B compare with A?</p>",
+     "choices": [
+      "Less <i>K</i>, but a higher total energy",
+      "Less <i>K</i>, so a lower total energy",
+      "The same total energy, because energy is conserved",
+      "More <i>K</i>, because it has farther to go"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Twice the <i>r</i> halves the size of every bar. If A’s total is −3 GJ, B’s is −1.5 GJ, and that’s higher.</b></p><ul><li>“Lower” forgets <i>U</i><sub>G</sub>. B’s <i>K</i> is 1.5 GJ lower, but its <i>U</i><sub>G</sub> is 3 GJ higher.</li><li>Conserved means each total stays the same over time, not that the two are equal.</li><li>Farther out, a satellite is slower (topic 2.9).</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Ellipses: fall in, climb out",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "An elliptical orbit, a stretched circle, with the planet near its left end. At the closest point the satellite’s velocity arrow is long. At the farthest point it is short. Halfway around, it is in between. The closest point is 10,000 km from the planet’s center and the farthest is 30,000 km.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           30.0,
+           120.0
+          ],
+          [
+           30.7,
+           130.9
+          ],
+          [
+           32.6,
+           141.6
+          ],
+          [
+           35.9,
+           152.1
+          ],
+          [
+           40.4,
+           162.3
+          ],
+          [
+           46.1,
+           172.0
+          ],
+          [
+           52.9,
+           181.1
+          ],
+          [
+           60.8,
+           189.5
+          ],
+          [
+           69.7,
+           197.2
+          ],
+          [
+           79.5,
+           204.1
+          ],
+          [
+           90.0,
+           210.0
+          ],
+          [
+           101.2,
+           214.9
+          ],
+          [
+           112.9,
+           218.8
+          ],
+          [
+           125.1,
+           221.7
+          ],
+          [
+           137.5,
+           223.4
+          ],
+          [
+           150.0,
+           223.9
+          ],
+          [
+           162.5,
+           223.4
+          ],
+          [
+           174.9,
+           221.7
+          ],
+          [
+           187.1,
+           218.8
+          ],
+          [
+           198.8,
+           214.9
+          ],
+          [
+           210.0,
+           210.0
+          ],
+          [
+           220.5,
+           204.1
+          ],
+          [
+           230.3,
+           197.2
+          ],
+          [
+           239.2,
+           189.5
+          ],
+          [
+           247.1,
+           181.1
+          ],
+          [
+           253.9,
+           172.0
+          ],
+          [
+           259.6,
+           162.3
+          ],
+          [
+           264.1,
+           152.1
+          ],
+          [
+           267.4,
+           141.6
+          ],
+          [
+           269.3,
+           130.9
+          ],
+          [
+           270.0,
+           120.0
+          ],
+          [
+           269.3,
+           109.1
+          ],
+          [
+           267.4,
+           98.4
+          ],
+          [
+           264.1,
+           87.9
+          ],
+          [
+           259.6,
+           77.7
+          ],
+          [
+           253.9,
+           68.0
+          ],
+          [
+           247.1,
+           58.9
+          ],
+          [
+           239.2,
+           50.5
+          ],
+          [
+           230.3,
+           42.8
+          ],
+          [
+           220.5,
+           35.9
+          ],
+          [
+           210.0,
+           30.0
+          ],
+          [
+           198.8,
+           25.1
+          ],
+          [
+           187.1,
+           21.2
+          ],
+          [
+           174.9,
+           18.3
+          ],
+          [
+           162.5,
+           16.6
+          ],
+          [
+           150.0,
+           16.1
+          ],
+          [
+           137.5,
+           16.6
+          ],
+          [
+           125.1,
+           18.3
+          ],
+          [
+           112.9,
+           21.2
+          ],
+          [
+           101.2,
+           25.1
+          ],
+          [
+           90.0,
+           30.0
+          ],
+          [
+           79.5,
+           35.9
+          ],
+          [
+           69.7,
+           42.8
+          ],
+          [
+           60.8,
+           50.5
+          ],
+          [
+           52.9,
+           58.9
+          ],
+          [
+           46.1,
+           68.0
+          ],
+          [
+           40.4,
+           77.7
+          ],
+          [
+           35.9,
+           87.9
+          ],
+          [
+           32.6,
+           98.4
+          ],
+          [
+           30.7,
+           109.1
+          ],
+          [
+           30.0,
+           120.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 90,
+         "y": 120,
+         "r": 30
+        },
+        {
+         "k": "text",
+         "x": 90,
+         "y": 120,
+         "text": "planet",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "ball",
+         "x": 30.0,
+         "y": 120.0,
+         "r": 6
+        },
+        {
+         "k": "ball",
+         "x": 150.0,
+         "y": 223.9,
+         "r": 6
+        },
+        {
+         "k": "ball",
+         "x": 270.0,
+         "y": 120.0,
+         "r": 6
+        },
+        {
+         "k": "ball",
+         "x": 150.0,
+         "y": 16.1,
+         "r": 6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          30.0,
+          120.0
+         ],
+         "to": [
+          30.0,
+          180.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150.0,
+          223.9
+         ],
+         "to": [
+          184.6,
+          223.9
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          270.0,
+          120.0
+         ],
+         "to": [
+          270.0,
+          100.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150.0,
+          16.1
+         ],
+         "to": [
+          115.4,
+          16.1
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 20,
+         "y": 120,
+         "text": "closest",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 282,
+         "y": 122,
+         "text": "farthest",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 176,
+         "y": 196,
+         "text": "moving out",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 42,
+         "text": "moving in",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           30,
+           190
+          ],
+          [
+           30,
+           262
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           90,
+           154
+          ],
+          [
+           90,
+           262
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           270,
+           130
+          ],
+          [
+           270,
+           262
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          30,
+          254
+         ],
+         "to": [
+          90,
+          254
+         ]
+        },
+        {
+         "k": "measure",
+         "from": [
+          90,
+          254
+         ],
+         "to": [
+          270,
+          254
+         ]
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 270,
+         "text": "10,000 km",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 180,
+         "y": 270,
+         "text": "30,000 km",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "Green arrows show the velocity: longer means faster."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Most orbits aren’t perfect circles. They’re <b>ellipses</b>: stretched circles, with the planet off to one side. So <i>r</i> keeps changing.</p><p>Moving in, the satellite is falling, so it speeds up. Moving out, it’s climbing, so it slows down, like a ball thrown up.</p><p>What <i>K</i> gains, <i>U</i><sub>G</sub> loses. Only gravity acts, so their <b>total stays constant</b> (topic 3.4).</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Same total, two places",
+     "problem": "<p>On the orbit above, the total energy is −3 GJ. <i>U</i><sub>G</sub> is −6 GJ at 20,000 km and −12 GJ at the closest point. Find <i>K</i> at both places.</p>",
+     "steps": [
+      "<p><i>K</i> + <i>U</i><sub>G</sub> = <i>E</i>. Subtract <i>U</i><sub>G</sub> from both sides: <i>K</i> = <i>E</i> − <i>U</i><sub>G</sub>.</p>",
+      "<p>At 20,000 km: <i>K</i> = −3 − (−6) = 3 GJ.</p>",
+      "<p>At the closest point: <i>K</i> = −3 − (−12) = 9 GJ.</p>"
+     ],
+     "answer": "<p>3 GJ and 9 GJ. Falling in gave it 6 GJ more.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Ride the orbit",
+     "intro": "<p>One lap takes about 10 hours. The satellite starts at its closest point.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 10,
+       "step": 0.1,
+       "value": 0,
+       "unit": "h"
+      }
+     ],
+     "values": [
+      {
+       "id": "mm",
+       "label": "angle 0",
+       "expr": "2*pi*t/10",
+       "hide": true
+      },
+      {
+       "id": "u1",
+       "label": "u1",
+       "expr": "mm+0.5*sin(mm)",
+       "hide": true
+      },
+      {
+       "id": "u2",
+       "label": "u2",
+       "expr": "u1-(u1-0.5*sin(u1)-mm)/(1-0.5*cos(u1))",
+       "hide": true
+      },
+      {
+       "id": "u3",
+       "label": "u3",
+       "expr": "u2-(u2-0.5*sin(u2)-mm)/(1-0.5*cos(u2))",
+       "hide": true
+      },
+      {
+       "id": "u4",
+       "label": "u4",
+       "expr": "u3-(u3-0.5*sin(u3)-mm)/(1-0.5*cos(u3))",
+       "hide": true
+      },
+      {
+       "id": "u5",
+       "label": "u5",
+       "expr": "u4-(u4-0.5*sin(u4)-mm)/(1-0.5*cos(u4))",
+       "hide": true
+      },
+      {
+       "id": "q",
+       "label": "distance",
+       "expr": "2-cos(u5)",
+       "hide": true
+      },
+      {
+       "id": "r",
+       "label": "Distance from the planet’s center",
+       "sym": "<i>r</i>",
+       "expr": "10000*q",
+       "unit": "km",
+       "digits": 0
+      },
+      {
+       "id": "v",
+       "label": "Speed",
+       "sym": "<i>v</i>",
+       "expr": "2*sqrt(12/q-3)",
+       "unit": "km/s",
+       "digits": 1
+      },
+      {
+       "id": "K",
+       "label": "Kinetic energy",
+       "sym": "<i>K</i>",
+       "expr": "12/q-3",
+       "unit": "GJ",
+       "digits": 1
+      },
+      {
+       "id": "U",
+       "label": "Potential energy",
+       "sym": "<i>U</i><sub>G</sub>",
+       "expr": "0-12/q",
+       "unit": "GJ",
+       "digits": 1
+      },
+      {
+       "id": "Et",
+       "label": "Total",
+       "sym": "<i>E</i>",
+       "expr": "K+U",
+       "unit": "GJ",
+       "digits": 1
+      },
+      {
+       "id": "dx",
+       "label": "dx",
+       "expr": "2*sin(u5)",
+       "hide": true
+      },
+      {
+       "id": "dy",
+       "label": "dy",
+       "expr": "sqrt(3)*cos(u5)",
+       "hide": true
+      },
+      {
+       "id": "dn",
+       "label": "dn",
+       "expr": "hypot(dx,dy)",
+       "hide": true
+      },
+      {
+       "id": "sx",
+       "label": "sx",
+       "expr": "90-60*(2*cos(u5)-1)",
+       "hide": true
+      },
+      {
+       "id": "sy",
+       "label": "sy",
+       "expr": "120+60*sqrt(3)*sin(u5)",
+       "hide": true
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A satellite on an elliptical orbit at {t|1} hours, {r|0} km from the planet’s center, with a velocity arrow for its speed of {v|1} km/s.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           -22,
+           0
+          ],
+          [
+           -22,
+           0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           290,
+           240
+          ],
+          [
+           290,
+           240
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           30.0,
+           120.0
+          ],
+          [
+           30.7,
+           130.9
+          ],
+          [
+           32.6,
+           141.6
+          ],
+          [
+           35.9,
+           152.1
+          ],
+          [
+           40.4,
+           162.3
+          ],
+          [
+           46.1,
+           172.0
+          ],
+          [
+           52.9,
+           181.1
+          ],
+          [
+           60.8,
+           189.5
+          ],
+          [
+           69.7,
+           197.2
+          ],
+          [
+           79.5,
+           204.1
+          ],
+          [
+           90.0,
+           210.0
+          ],
+          [
+           101.2,
+           214.9
+          ],
+          [
+           112.9,
+           218.8
+          ],
+          [
+           125.1,
+           221.7
+          ],
+          [
+           137.5,
+           223.4
+          ],
+          [
+           150.0,
+           223.9
+          ],
+          [
+           162.5,
+           223.4
+          ],
+          [
+           174.9,
+           221.7
+          ],
+          [
+           187.1,
+           218.8
+          ],
+          [
+           198.8,
+           214.9
+          ],
+          [
+           210.0,
+           210.0
+          ],
+          [
+           220.5,
+           204.1
+          ],
+          [
+           230.3,
+           197.2
+          ],
+          [
+           239.2,
+           189.5
+          ],
+          [
+           247.1,
+           181.1
+          ],
+          [
+           253.9,
+           172.0
+          ],
+          [
+           259.6,
+           162.3
+          ],
+          [
+           264.1,
+           152.1
+          ],
+          [
+           267.4,
+           141.6
+          ],
+          [
+           269.3,
+           130.9
+          ],
+          [
+           270.0,
+           120.0
+          ],
+          [
+           269.3,
+           109.1
+          ],
+          [
+           267.4,
+           98.4
+          ],
+          [
+           264.1,
+           87.9
+          ],
+          [
+           259.6,
+           77.7
+          ],
+          [
+           253.9,
+           68.0
+          ],
+          [
+           247.1,
+           58.9
+          ],
+          [
+           239.2,
+           50.5
+          ],
+          [
+           230.3,
+           42.8
+          ],
+          [
+           220.5,
+           35.9
+          ],
+          [
+           210.0,
+           30.0
+          ],
+          [
+           198.8,
+           25.1
+          ],
+          [
+           187.1,
+           21.2
+          ],
+          [
+           174.9,
+           18.3
+          ],
+          [
+           162.5,
+           16.6
+          ],
+          [
+           150.0,
+           16.1
+          ],
+          [
+           137.5,
+           16.6
+          ],
+          [
+           125.1,
+           18.3
+          ],
+          [
+           112.9,
+           21.2
+          ],
+          [
+           101.2,
+           25.1
+          ],
+          [
+           90.0,
+           30.0
+          ],
+          [
+           79.5,
+           35.9
+          ],
+          [
+           69.7,
+           42.8
+          ],
+          [
+           60.8,
+           50.5
+          ],
+          [
+           52.9,
+           58.9
+          ],
+          [
+           46.1,
+           68.0
+          ],
+          [
+           40.4,
+           77.7
+          ],
+          [
+           35.9,
+           87.9
+          ],
+          [
+           32.6,
+           98.4
+          ],
+          [
+           30.7,
+           109.1
+          ],
+          [
+           30.0,
+           120.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 90,
+         "y": 120,
+         "r": 30
+        },
+        {
+         "k": "text",
+         "x": 90,
+         "y": 120,
+         "text": "planet",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "ball",
+         "x": "=sx",
+         "y": "=sy",
+         "r": 6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=sx",
+          "=sy"
+         ],
+         "to": [
+          "=sx+10*v*dx/dn",
+          "=sy+10*v*dy/dn"
+         ],
+         "kind": "vel"
+        }
+       ],
+       "caption": "Green: velocity."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Energy against time for one lap. K starts at 9 GJ, falls to 1 GJ at 5 hours and rises back to 9. U G starts at −12 GJ, rises to −4 and falls back. The total is a flat line at −3 GJ. At {t|1} h, K is {K|1} GJ and U G is {U|1} GJ.",
+       "xLabel": "Time (h)",
+       "yLabel": "Energy (GJ)",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "y": {
+        "min": -12,
+        "max": 12,
+        "ticks": [
+         -12,
+         -6,
+         0,
+         6,
+         12
+        ]
+       },
+       "curves": [
+        {
+         "name": "<i>K</i>",
+         "var": "s",
+         "from": "0",
+         "to": "2*pi",
+         "x": "10*(s-0.5*sin(s))/(2*pi)",
+         "y": "12/(2-cos(s))-3"
+        },
+        {
+         "name": "<i>U</i><sub>G</sub>",
+         "var": "s",
+         "from": "0",
+         "to": "2*pi",
+         "x": "10*(s-0.5*sin(s))/(2*pi)",
+         "y": "0-12/(2-cos(s))"
+        },
+        {
+         "name": "total",
+         "y": "-3",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "K",
+         "text": ""
+        },
+        {
+         "x": "t",
+         "y": "U",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 8
+     },
+     "notice": [
+      "<p>Press Play. The satellite crawls at the far end, near 5 h, and whips past the planet at the end of the lap.</p>",
+      "<p>At 5 h, 1 − 4 = −3 GJ. At 0 h, 9 − 12 = −3 GJ again.</p>"
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “closest means the most <i>U</i><sub>G</sub>”",
+     "html": "<p>Gravity’s <i>force</i> is strongest up close. But <i>U</i><sub>G</sub> is <b>lowest</b> there: −12 GJ is below −4 GJ.</p>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Sketch the energies against distance",
+     "problem": "<p>For the orbit above, sketch <i>K</i>, <i>U</i><sub>G</sub> and the total energy against the distance <i>r</i>, from the closest point (10,000 km) to the farthest (30,000 km).</p>",
+     "steps": [
+      "<p>Total: a flat line at −3 GJ. Draw it first.</p>",
+      "<p><i>U</i><sub>G</sub> = −<i>GMm</i>/<i>r</i>: −12 GJ at 10,000 km, −6 GJ at twice that distance, −4 GJ at 3 times. It rises, but less and less steeply.</p>",
+      "<p><i>K</i> is the total minus <i>U</i><sub>G</sub>: 9, 3 and 1 GJ. It’s the same curve flipped upside down.</p>",
+      "<p>Stop both curves at 10,000 km and 30,000 km. The satellite never goes closer or farther.</p>"
+     ],
+     "answer": "<p>Check any distance: <i>K</i> + <i>U</i><sub>G</sub> must equal −3 GJ.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Energy against distance from 10,000 to 30,000 km. K falls from 9 to 1 GJ. U G rises from −12 to −4 GJ. The total is flat at −3 GJ.",
+       "caption": "<i>K</i> falls exactly as much as <i>U</i><sub>G</sub> rises.",
+       "xLabel": "Distance <i>r</i> (km)",
+       "yLabel": "Energy (GJ)",
+       "x": {
+        "min": 0,
+        "max": 40000,
+        "ticks": [
+         0,
+         10000,
+         20000,
+         30000,
+         40000
+        ]
+       },
+       "y": {
+        "min": -12,
+        "max": 12,
+        "ticks": [
+         -12,
+         -6,
+         0,
+         6,
+         12
+        ]
+       },
+       "series": [
+        {
+         "name": "<i>K</i>",
+         "mode": "curve",
+         "pts": [
+          [
+           10000,
+           9.0
+          ],
+          [
+           11000,
+           7.909
+          ],
+          [
+           12000,
+           7.0
+          ],
+          [
+           13000,
+           6.231
+          ],
+          [
+           14000,
+           5.571
+          ],
+          [
+           15000,
+           5.0
+          ],
+          [
+           16000,
+           4.5
+          ],
+          [
+           18000,
+           3.667
+          ],
+          [
+           20000,
+           3.0
+          ],
+          [
+           22000,
+           2.455
+          ],
+          [
+           24000,
+           2.0
+          ],
+          [
+           26000,
+           1.615
+          ],
+          [
+           28000,
+           1.286
+          ],
+          [
+           30000,
+           1.0
+          ]
+         ]
+        },
+        {
+         "name": "<i>U</i><sub>G</sub>",
+         "mode": "curve",
+         "pts": [
+          [
+           10000,
+           -12.0
+          ],
+          [
+           11000,
+           -10.909
+          ],
+          [
+           12000,
+           -10.0
+          ],
+          [
+           13000,
+           -9.231
+          ],
+          [
+           14000,
+           -8.571
+          ],
+          [
+           15000,
+           -8.0
+          ],
+          [
+           16000,
+           -7.5
+          ],
+          [
+           18000,
+           -6.667
+          ],
+          [
+           20000,
+           -6.0
+          ],
+          [
+           22000,
+           -5.455
+          ],
+          [
+           24000,
+           -5.0
+          ],
+          [
+           26000,
+           -4.615
+          ],
+          [
+           28000,
+           -4.286
+          ],
+          [
+           30000,
+           -4.0
+          ]
+         ]
+        },
+        {
+         "name": "total",
+         "mode": "line",
+         "dash": true,
+         "pts": [
+          [
+           10000,
+           -3
+          ],
+          [
+           30000,
+           -3
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gravity can’t change <i>L</i>",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same elliptical orbit with the satellite at four places. At each one, a blue gravity arrow points along a dashed line that runs straight to the planet’s center. The arrows are longer closer to the planet.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           30.0,
+           120.0
+          ],
+          [
+           30.7,
+           130.9
+          ],
+          [
+           32.6,
+           141.6
+          ],
+          [
+           35.9,
+           152.1
+          ],
+          [
+           40.4,
+           162.3
+          ],
+          [
+           46.1,
+           172.0
+          ],
+          [
+           52.9,
+           181.1
+          ],
+          [
+           60.8,
+           189.5
+          ],
+          [
+           69.7,
+           197.2
+          ],
+          [
+           79.5,
+           204.1
+          ],
+          [
+           90.0,
+           210.0
+          ],
+          [
+           101.2,
+           214.9
+          ],
+          [
+           112.9,
+           218.8
+          ],
+          [
+           125.1,
+           221.7
+          ],
+          [
+           137.5,
+           223.4
+          ],
+          [
+           150.0,
+           223.9
+          ],
+          [
+           162.5,
+           223.4
+          ],
+          [
+           174.9,
+           221.7
+          ],
+          [
+           187.1,
+           218.8
+          ],
+          [
+           198.8,
+           214.9
+          ],
+          [
+           210.0,
+           210.0
+          ],
+          [
+           220.5,
+           204.1
+          ],
+          [
+           230.3,
+           197.2
+          ],
+          [
+           239.2,
+           189.5
+          ],
+          [
+           247.1,
+           181.1
+          ],
+          [
+           253.9,
+           172.0
+          ],
+          [
+           259.6,
+           162.3
+          ],
+          [
+           264.1,
+           152.1
+          ],
+          [
+           267.4,
+           141.6
+          ],
+          [
+           269.3,
+           130.9
+          ],
+          [
+           270.0,
+           120.0
+          ],
+          [
+           269.3,
+           109.1
+          ],
+          [
+           267.4,
+           98.4
+          ],
+          [
+           264.1,
+           87.9
+          ],
+          [
+           259.6,
+           77.7
+          ],
+          [
+           253.9,
+           68.0
+          ],
+          [
+           247.1,
+           58.9
+          ],
+          [
+           239.2,
+           50.5
+          ],
+          [
+           230.3,
+           42.8
+          ],
+          [
+           220.5,
+           35.9
+          ],
+          [
+           210.0,
+           30.0
+          ],
+          [
+           198.8,
+           25.1
+          ],
+          [
+           187.1,
+           21.2
+          ],
+          [
+           174.9,
+           18.3
+          ],
+          [
+           162.5,
+           16.6
+          ],
+          [
+           150.0,
+           16.1
+          ],
+          [
+           137.5,
+           16.6
+          ],
+          [
+           125.1,
+           18.3
+          ],
+          [
+           112.9,
+           21.2
+          ],
+          [
+           101.2,
+           25.1
+          ],
+          [
+           90.0,
+           30.0
+          ],
+          [
+           79.5,
+           35.9
+          ],
+          [
+           69.7,
+           42.8
+          ],
+          [
+           60.8,
+           50.5
+          ],
+          [
+           52.9,
+           58.9
+          ],
+          [
+           46.1,
+           68.0
+          ],
+          [
+           40.4,
+           77.7
+          ],
+          [
+           35.9,
+           87.9
+          ],
+          [
+           32.6,
+           98.4
+          ],
+          [
+           30.7,
+           109.1
+          ],
+          [
+           30.0,
+           120.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 90,
+         "y": 120,
+         "r": 30
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           93.7,
+           211.8
+          ],
+          [
+           90,
+           120
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           227.1,
+           199.6
+          ],
+          [
+           90,
+           120
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           258.8,
+           76.1
+          ],
+          [
+           90,
+           120
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           105.0,
+           23.6
+          ],
+          [
+           90,
+           120
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 93.7,
+         "y": 211.8,
+         "r": 6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          93.7,
+          211.8
+         ],
+         "to": [
+          91.4,
+          156.3
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "ball",
+         "x": 227.1,
+         "y": 199.6,
+         "r": 6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          227.1,
+          199.6
+         ],
+         "to": [
+          211.0,
+          190.3
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "ball",
+         "x": 258.8,
+         "y": 76.1,
+         "r": 6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          258.8,
+          76.1
+         ],
+         "to": [
+          243.9,
+          80.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "ball",
+         "x": 105.0,
+         "y": 23.6,
+         "r": 6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          105.0,
+          23.6
+         ],
+         "to": [
+          97.5,
+          72.3
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "pivot",
+         "x": 90,
+         "y": 120,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 102,
+         "y": 186,
+         "text": "<i>F</i><sub>g</sub>",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "Blue: gravity on the satellite. The small circle marks the planet’s center."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Only a torque can change angular momentum (topic 6.3). Does gravity make one about the planet’s center?</p><p>No. It always points straight <b>at</b> the center, so its lever arm is zero (topic 5.3). No torque means that <i>L</i> stays <b>constant</b>.</p><p>It’s like the puck on a string (topic 6.4): closer in means faster.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Compare the closest and farthest points",
+     "start": "<p><i>L</i> is about the planet’s center. <i>θ</i> (“theta”) is the angle between <i>r</i> and the velocity.</p>",
+     "steps": [
+      {
+       "text": "<p>Start with the angular momentum of a small object (topic 6.3).</p>",
+       "eq": "<i>L</i> = <i>rmv</i> sin <i>θ</i>"
+      },
+      {
+       "text": "<p>At these two points <i>θ</i> is 90°, and sin 90° = 1.</p>",
+       "eq": "<i>L</i> = <i>rmv</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "The elliptical orbit with the satellite at its closest and farthest points. The line r 1 runs from the planet’s center to the closest point and r 2 to the farthest point. At both points the velocity makes a right angle with that line.",
+         "items": [
+          {
+           "k": "line",
+           "pts": [
+            [
+             30.0,
+             120.0
+            ],
+            [
+             30.7,
+             130.9
+            ],
+            [
+             32.6,
+             141.6
+            ],
+            [
+             35.9,
+             152.1
+            ],
+            [
+             40.4,
+             162.3
+            ],
+            [
+             46.1,
+             172.0
+            ],
+            [
+             52.9,
+             181.1
+            ],
+            [
+             60.8,
+             189.5
+            ],
+            [
+             69.7,
+             197.2
+            ],
+            [
+             79.5,
+             204.1
+            ],
+            [
+             90.0,
+             210.0
+            ],
+            [
+             101.2,
+             214.9
+            ],
+            [
+             112.9,
+             218.8
+            ],
+            [
+             125.1,
+             221.7
+            ],
+            [
+             137.5,
+             223.4
+            ],
+            [
+             150.0,
+             223.9
+            ],
+            [
+             162.5,
+             223.4
+            ],
+            [
+             174.9,
+             221.7
+            ],
+            [
+             187.1,
+             218.8
+            ],
+            [
+             198.8,
+             214.9
+            ],
+            [
+             210.0,
+             210.0
+            ],
+            [
+             220.5,
+             204.1
+            ],
+            [
+             230.3,
+             197.2
+            ],
+            [
+             239.2,
+             189.5
+            ],
+            [
+             247.1,
+             181.1
+            ],
+            [
+             253.9,
+             172.0
+            ],
+            [
+             259.6,
+             162.3
+            ],
+            [
+             264.1,
+             152.1
+            ],
+            [
+             267.4,
+             141.6
+            ],
+            [
+             269.3,
+             130.9
+            ],
+            [
+             270.0,
+             120.0
+            ],
+            [
+             269.3,
+             109.1
+            ],
+            [
+             267.4,
+             98.4
+            ],
+            [
+             264.1,
+             87.9
+            ],
+            [
+             259.6,
+             77.7
+            ],
+            [
+             253.9,
+             68.0
+            ],
+            [
+             247.1,
+             58.9
+            ],
+            [
+             239.2,
+             50.5
+            ],
+            [
+             230.3,
+             42.8
+            ],
+            [
+             220.5,
+             35.9
+            ],
+            [
+             210.0,
+             30.0
+            ],
+            [
+             198.8,
+             25.1
+            ],
+            [
+             187.1,
+             21.2
+            ],
+            [
+             174.9,
+             18.3
+            ],
+            [
+             162.5,
+             16.6
+            ],
+            [
+             150.0,
+             16.1
+            ],
+            [
+             137.5,
+             16.6
+            ],
+            [
+             125.1,
+             18.3
+            ],
+            [
+             112.9,
+             21.2
+            ],
+            [
+             101.2,
+             25.1
+            ],
+            [
+             90.0,
+             30.0
+            ],
+            [
+             79.5,
+             35.9
+            ],
+            [
+             69.7,
+             42.8
+            ],
+            [
+             60.8,
+             50.5
+            ],
+            [
+             52.9,
+             58.9
+            ],
+            [
+             46.1,
+             68.0
+            ],
+            [
+             40.4,
+             77.7
+            ],
+            [
+             35.9,
+             87.9
+            ],
+            [
+             32.6,
+             98.4
+            ],
+            [
+             30.7,
+             109.1
+            ],
+            [
+             30.0,
+             120.0
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "ball",
+           "x": 90,
+           "y": 120,
+           "r": 30
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             90,
+             120
+            ],
+            [
+             30.0,
+             120.0
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             90,
+             120
+            ],
+            [
+             270.0,
+             120.0
+            ]
+           ]
+          },
+          {
+           "k": "pivot",
+           "x": 90,
+           "y": 120,
+           "style": "pin"
+          },
+          {
+           "k": "ball",
+           "x": 30.0,
+           "y": 120.0,
+           "r": 6
+          },
+          {
+           "k": "ball",
+           "x": 270.0,
+           "y": 120.0,
+           "r": 6
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             39.0,
+             120.0
+            ],
+            [
+             39.0,
+             129.0
+            ],
+            [
+             30.0,
+             129.0
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             261.0,
+             120.0
+            ],
+            [
+             261.0,
+             111.0
+            ],
+            [
+             270.0,
+             111.0
+            ]
+           ]
+          },
+          {
+           "k": "arrow",
+           "from": [
+            30.0,
+            120.0
+           ],
+           "to": [
+            30.0,
+            180.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            270.0,
+            120.0
+           ],
+           "to": [
+            270.0,
+            100.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "text",
+           "x": 45,
+           "y": 107,
+           "text": "<i>r</i><sub>1</sub>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 180,
+           "y": 107,
+           "text": "<i>r</i><sub>2</sub>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 20,
+           "y": 152,
+           "text": "<i>v</i><sub>1</sub>",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 280,
+           "y": 106,
+           "text": "<i>v</i><sub>2</sub>",
+           "anchor": "start",
+           "size": 12
+          }
+         ],
+         "caption": "Point 1 is closest and point 2 is farthest. At both, <i>v</i> is at a right angle to <i>r</i>."
+        }
+       ]
+      },
+      {
+       "text": "<p><i>L</i> is the same at both points.</p>",
+       "eq": "<i>r</i><sub>1</sub><i>mv</i><sub>1</sub> = <i>r</i><sub>2</sub><i>mv</i><sub>2</sub>"
+      },
+      {
+       "text": "<p>Divide both sides by <i>m</i>.</p>",
+       "eq": "<i>r</i><sub>1</sub><i>v</i><sub>1</sub> = <i>r</i><sub>2</sub><i>v</i><sub>2</sub>"
+      }
+     ],
+     "result": "<i>r</i><sub>1</sub><i>v</i><sub>1</sub> = <i>r</i><sub>2</sub><i>v</i><sub>2</sub>",
+     "sheet": false,
+     "work": true,
+     "symbols": [
+      {
+       "sym": "<i>r</i><sub>1</sub>, <i>r</i><sub>2</sub>",
+       "means": "distances from the center, closest and farthest",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>v</i><sub>1</sub>, <i>v</i><sub>2</sub>",
+       "means": "speeds at those points",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>Only at the <b>closest and farthest</b> points. Anywhere else, <i>θ</i> isn’t 90°, so keep the sin <i>θ</i>.</p>",
+     "sense": "<p>Three times as far away means a third of the speed.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "How fast at the far end?",
+     "problem": "<p>At its closest point, 10,000 km from the planet’s center, our 500 kg satellite moves at 6 km/s. Its farthest point is at 30,000 km. <i>U</i><sub>G</sub> is −4 GJ there.</p><p>(a) How fast is it there?<br>(b) Show that the total energy is still −3 GJ.</p>",
+     "steps": [
+      "<p><b>(a)</b> (10,000 km)(6 km/s) = (30,000 km)<i>v</i><sub>2</sub>. So <i>v</i><sub>2</sub> = 2 km/s. (Both sides have km, so km is fine.)</p>",
+      "<p><b>(b)</b> <i>K</i> = ½(500 kg)(2,000 m/s)<sup>2</sup> = 1 × 10<sup>9</sup> J = 1 GJ.</p>",
+      "<p><i>E</i> = <i>K</i> + <i>U</i><sub>G</sub> = 1 + (−4) = −3 GJ.</p>"
+     ],
+     "answer": "<p>(a) 2 km/s<br>(b) −3 GJ, the same as before. The two rules agree.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "What stays constant. Circular orbit: speed, K, U G, total energy and angular momentum are all constant. Elliptical orbit: speed, K and U G change; total energy and angular momentum are constant.",
+       "caption": "Energy and angular momentum are constant in every orbit. Those two rules limit how a satellite can move.",
+       "headers": [
+        "Quantity",
+        "Circle",
+        "Ellipse"
+       ],
+       "rows": [
+        [
+         "Speed and <i>K</i>",
+         "constant",
+         "change"
+        ],
+        [
+         "<i>U</i><sub>G</sub>",
+         "constant",
+         "changes"
+        ],
+        [
+         "<b>Total energy</b>",
+         "<b>constant</b>",
+         "<b>constant</b>"
+        ],
+        [
+         "<b>Angular momentum</b>",
+         "<b>constant</b>",
+         "<b>constant</b>"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A comet speeds up as it swings in toward the Sun. What happens to its angular momentum about the Sun’s center?</p>",
+     "choices": [
+      "It grows, because the speed grows",
+      "It shrinks, because the distance shrinks",
+      "It stays the same, because no force acts on the comet",
+      "It stays the same, because gravity makes no torque about that center"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Gravity points straight at the Sun’s center, so its lever arm is zero. No torque, no change in <i>L</i>.</b></p><ul><li>“Grows” looks only at <i>v</i>, and “shrinks” only at <i>r</i>. <i>L</i> depends on both.</li><li>Gravity does act. It makes the comet speed up and turn.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: a point in between, Earth’s own orbit, a comet",
+     "intro": "<p>Is it a closest or farthest point? Then <i>r</i><sub>1</sub><i>v</i><sub>1</sub> = <i>r</i><sub>2</sub><i>v</i><sub>2</sub> works. If not, use energy.</p>",
+     "items": [
+      {
+       "title": "A point in between",
+       "situation": "<p>Our satellite is 20,000 km out, on its way in. <i>U</i><sub>G</sub> = −6 GJ, and the total is −3 GJ. How fast does it move?</p>",
+       "setup": [
+        "<i>K</i> = <i>E</i> − <i>U</i><sub>G</sub> = −3 − (−6) = 3 GJ",
+        "<i>v</i> = √(2<i>K</i>/<i>m</i>) = √(2(3 × 10<sup>9</sup> J)/(500 kg)) = 3.5 × 10<sup>3</sup> m/s"
+       ],
+       "note": "<p>Why not <i>r</i><sub>1</sub><i>v</i><sub>1</sub> = <i>r</i><sub>2</sub><i>v</i><sub>2</sub>? Here the velocity isn’t at a right angle to <i>r</i>. Energy works at every point.</p>"
+      },
+      {
+       "title": "Earth’s own orbit",
+       "situation": "<p>In early January, Earth is closest to the Sun: 147 million km away, moving at 30.3 km/s. In July, it’s farthest: 152 million km. How fast does it move then?</p>",
+       "setup": [
+        "(147)(30.3 km/s) = (152)<i>v</i>",
+        "<i>v</i> = 29.3 km/s"
+       ],
+       "note": "<p>Earth’s orbit is almost a circle, so the speed hardly changes. And yes, the United States has winter when Earth is closest. Seasons come from Earth’s tilt.</p>"
+      },
+      {
+       "title": "A famous comet",
+       "situation": "<p>Halley’s Comet moves at 54.6 km/s at its closest point to the Sun. Its farthest point is 60 times as far away. How fast does it move there?</p>",
+       "setup": [
+        "<i>r</i>(54.6 km/s) = (60<i>r</i>)<i>v</i>",
+        "<i>v</i> = (54.6 km/s)/60 = 0.91 km/s"
+       ],
+       "note": "<p>The <i>r</i> cancels, so you only need how many times as far it is.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Escape velocity: never coming back",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three probes start 10,000 km from a planet’s center and coast straight away from it. At 4.9 km/s the probe turns back at 20,000 km. At 6.3 km/s it turns back at 60,000 km. At 7.0 km/s it never turns back.",
+       "items": [
+        {
+         "k": "ball",
+         "x": 30,
+         "y": 34,
+         "r": 25,
+         "label": "planet"
+        },
+        {
+         "k": "text",
+         "x": 72,
+         "y": 12,
+         "text": "4.9 km/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           80,
+           29
+          ],
+          [
+           125,
+           29
+          ],
+          [
+           128.5,
+           30.5
+          ],
+          [
+           130,
+           34
+          ],
+          [
+           128.5,
+           37.5
+          ],
+          [
+           125,
+           39
+          ],
+          [
+           84,
+           39
+          ]
+         ],
+         "arrow": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 80,
+         "y": 56,
+         "text": "turns back at 20,000 km",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 80,
+         "y": 34,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          80,
+          34
+         ],
+         "to": [
+          114.3,
+          34
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 30,
+         "y": 110,
+         "r": 25,
+         "label": "planet"
+        },
+        {
+         "k": "text",
+         "x": 72,
+         "y": 88,
+         "text": "6.3 km/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           80,
+           105
+          ],
+          [
+           325,
+           105
+          ],
+          [
+           328.5,
+           106.5
+          ],
+          [
+           330,
+           110
+          ],
+          [
+           328.5,
+           113.5
+          ],
+          [
+           325,
+           115
+          ],
+          [
+           84,
+           115
+          ]
+         ],
+         "arrow": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 330,
+         "y": 132,
+         "text": "turns back at 60,000 km",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 80,
+         "y": 110,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          80,
+          110
+         ],
+         "to": [
+          124.1,
+          110
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 30,
+         "y": 186,
+         "r": 25,
+         "label": "planet"
+        },
+        {
+         "k": "text",
+         "x": 72,
+         "y": 164,
+         "text": "7.0 km/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           80,
+           186
+          ],
+          [
+           345,
+           186
+          ]
+         ],
+         "arrow": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 330,
+         "y": 208,
+         "text": "never turns back",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 80,
+         "y": 186,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          80,
+          186
+         ],
+         "to": [
+          129.0,
+          186
+         ],
+         "kind": "vel"
+        }
+       ],
+       "caption": "Three 500 kg space probes, engines off, coast straight out. Each starts 10,000 km from the planet’s center."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>How fast is fast enough to never turn back?</p><p>Picture a probe that only just makes it. Infinitely far away, <i>U</i><sub>G</sub> is 0. The probe has no speed left, so <i>K</i> is 0 too. The total is 0, and it never changes. So it was 0 at the start.</p><p>The speed that makes the total energy zero is the <b>escape velocity</b>.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>v</i><sub>esc</sub> = √(2<i>GM</i>/<i>r</i>) comes from",
+     "start": "<p>An object is a distance <i>r</i> from a planet’s center. <i>v</i><sub>esc</sub> (“v escape”) is the speed it needs.</p>",
+     "steps": [
+      {
+       "text": "<p>Energy is conserved, and the total is zero.</p>",
+       "eq": "½<i>mv</i><sub>esc</sub><sup>2</sup> + (−<i>GMm</i>/<i>r</i>) = 0"
+      },
+      {
+       "text": "<p>Add <i>GMm</i>/<i>r</i> to both sides.</p>",
+       "eq": "½<i>mv</i><sub>esc</sub><sup>2</sup> = <i>GMm</i>/<i>r</i>"
+      },
+      {
+       "text": "<p>Divide both sides by <i>m</i>. The object’s mass is gone!</p>",
+       "eq": "½<i>v</i><sub>esc</sub><sup>2</sup> = <i>GM</i>/<i>r</i>"
+      },
+      {
+       "text": "<p>Multiply both sides by 2.</p>",
+       "eq": "<i>v</i><sub>esc</sub><sup>2</sup> = 2<i>GM</i>/<i>r</i>"
+      },
+      {
+       "text": "<p>Take the square root of both sides.</p>"
+      }
+     ],
+     "result": "<i>v</i><sub>esc</sub> = √(2<i>GM</i>/<i>r</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i><sub>esc</sub>",
+       "means": "escape velocity at that distance",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>G</i>",
+       "means": "gravitational constant, 6.67 × 10<sup>−11</sup>",
+       "unit": "N·m<sup>2</sup>/kg<sup>2</sup>"
+      },
+      {
+       "sym": "<i>M</i>",
+       "means": "mass of the central object",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance from its center at the start",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>The engine is off, and the central object’s gravity is the only force.</p>",
+     "sense": "<p>Farther out, <i>r</i> is bigger, so escaping takes less speed.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Will it come back?",
+     "intro": "<p>A 500 kg probe starts 10,000 km from the planet’s center and coasts straight out. You pick its starting kinetic energy, <i>K</i><sub>0</sub>.</p>",
+     "params": [
+      {
+       "id": "k0",
+       "label": "Starting kinetic energy",
+       "sym": "<i>K</i><sub>0</sub>",
+       "min": 4,
+       "max": 16,
+       "step": 2,
+       "value": 6,
+       "unit": "GJ"
+      },
+      {
+       "id": "d",
+       "label": "Let it coast out to",
+       "min": 10000,
+       "max": 70000,
+       "step": 5000,
+       "value": 10000,
+       "unit": "km"
+      }
+     ],
+     "values": [
+      {
+       "id": "v0",
+       "label": "Starting speed",
+       "expr": "2*sqrt(k0)",
+       "unit": "km/s",
+       "digits": 1
+      },
+      {
+       "id": "tp",
+       "label": "turning point",
+       "expr": "if(k0<12,120000/max(12-k0,1),1000000)",
+       "hide": true
+      },
+      {
+       "id": "r",
+       "label": "Distance it reaches",
+       "sym": "<i>r</i>",
+       "expr": "min(d,tp)",
+       "unit": "km",
+       "digits": 0
+      },
+      {
+       "id": "K",
+       "label": "Kinetic energy there",
+       "sym": "<i>K</i>",
+       "expr": "k0-12+120000/r",
+       "unit": "GJ",
+       "digits": 1
+      },
+      {
+       "id": "U",
+       "label": "Potential energy there",
+       "sym": "<i>U</i><sub>G</sub>",
+       "expr": "0-120000/r",
+       "unit": "GJ",
+       "digits": 1
+      },
+      {
+       "id": "Et",
+       "label": "Total",
+       "sym": "<i>E</i>",
+       "expr": "k0-12",
+       "unit": "GJ",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Energy against distance from the planet’s center. The U G curve rises from −12 GJ at 10,000 km and flattens out below zero. The total is a flat line at {Et|0} GJ. The gap between them is K: {K|1} GJ at {r|0} km.",
+       "xLabel": "Distance from the planet’s center (km)",
+       "yLabel": "Energy (GJ)",
+       "x": {
+        "min": 0,
+        "max": 70000,
+        "ticks": [
+         0,
+         20000,
+         40000,
+         60000
+        ]
+       },
+       "y": {
+        "min": -12,
+        "max": 6,
+        "ticks": [
+         -12,
+         -6,
+         0,
+         6
+        ]
+       },
+       "curves": [
+        {
+         "name": "<i>K</i>, the gap",
+         "var": "s",
+         "from": "U",
+         "to": "Et+0.001",
+         "x": "r",
+         "y": "s"
+        },
+        {
+         "name": "<i>U</i><sub>G</sub>",
+         "var": "s",
+         "from": "10000",
+         "to": "70000",
+         "y": "0-120000/s"
+        },
+        {
+         "name": "total",
+         "var": "s",
+         "from": "10000",
+         "to": "min(tp,70000)",
+         "y": "k0-12",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "r",
+         "y": "U",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A planet and a probe {r|0} km from its center, with a velocity arrow. Its kinetic energy is {K|1} GJ.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           4
+          ],
+          [
+           0,
+           4
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           345,
+           56
+          ],
+          [
+           345,
+           56
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           30,
+           30
+          ],
+          [
+           345,
+           30
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 30,
+         "y": 30,
+         "r": 22,
+         "label": "planet"
+        },
+        {
+         "k": "ball",
+         "x": "=30+r/250",
+         "y": 30,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=30+r/250",
+          30
+         ],
+         "to": [
+          "=30+r/250+5*2*sqrt(max(K,0))",
+          30
+         ],
+         "kind": "vel"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "d",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The gap between the lines is <i>K</i>. At 20,000 km it closes. No speed is left, so the probe turns back.</p>",
+      "<p>Press Reset, set <i>K</i><sub>0</sub> to 12 GJ, and press Play. The total is 0. The gap shrinks but never closes.</p>",
+      "<p>Do the same with 16 GJ. The total is +4 GJ, so the gap always stays bigger than 4 GJ.</p>"
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "The sign of the total energy decides",
+     "html": "<ul><li><b>Negative:</b> it can’t get away. It orbits or falls back.</li><li><b>Zero:</b> it just escapes. It keeps slowing down, but its speed reaches 0 only infinitely far away.</li><li><b>Positive:</b> it escapes with speed to spare.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up an escape",
+     "items": [
+      {
+       "title": "Leave Earth",
+       "situation": "<p>Find the escape velocity from Earth’s surface. Earth’s mass is 6.0 × 10<sup>24</sup> kg and its radius is 6.4 × 10<sup>6</sup> m.</p>",
+       "setup": [
+        "<i>v</i><sub>esc</sub><sup>2</sup> = 2(6.67 × 10<sup>−11</sup>)(6.0 × 10<sup>24</sup>)/(6.4 × 10<sup>6</sup>) = 1.25 × 10<sup>8</sup> m<sup>2</sup>/s<sup>2</sup>",
+        "<i>v</i><sub>esc</sub> = 1.1 × 10<sup>4</sup> m/s, or 11 km/s"
+       ],
+       "note": "<p>At the surface, <i>r</i> is Earth’s radius.</p>"
+      },
+      {
+       "title": "Start farther out",
+       "situation": "<p>A probe starts 4 times as far from Earth’s center as the surface is. How does its escape velocity compare?</p>",
+       "setup": [
+        "√(2<i>GM</i>/(4<i>r</i>)) = ½√(2<i>GM</i>/<i>r</i>)"
+       ],
+       "note": "<p>Half as much, because √4 = 2.</p>"
+      },
+      {
+       "title": "Will it get away?",
+       "situation": "<p>A coasting probe has <i>K</i> = 5 GJ where <i>U</i><sub>G</sub> = −8 GJ. Can it escape?</p>",
+       "setup": [
+        "<i>E</i> = 5 + (−8) = −3 GJ"
+       ],
+       "note": "<p>Negative, so no. It would need 3 GJ more.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A 100 kg probe and a 1,000 kg probe start from the same place. What does each need to escape?</p>",
+     "choices": [
+      "The heavy one needs more speed",
+      "The heavy one needs less speed",
+      "The same speed, but 10 times the <i>K</i> for the heavy one",
+      "The same speed and the same <i>K</i>"
+     ],
+     "answer": 2,
+     "explain": "<p><b>There’s no <i>m</i> in √(2<i>GM</i>/<i>r</i>), so the speed is the same. But <i>K</i> = ½<i>mv</i><sup>2</sup>, so 10 times the mass needs 10 times the <i>K</i>.</b></p><ul><li>“More” or “less speed”: gravity pulls it 10 times as hard, but it has 10 times the mass.</li><li>“Same <i>K</i>” would leave the heavy one too slow.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Is it constant?”</b> Give the reason. <i>E</i>: nothing outside the satellite–planet system does work. <i>L</i>: gravity makes no torque about the planet’s center.</li><li><b>“Derive the escape velocity.”</b> Start from <i>K</i> + <i>U</i><sub>G</sub> = 0. The equation sheet has <i>U</i><sub>G</sub>, but not <i>v</i><sub>esc</sub>.</li><li><b>“Sketch the energies.”</b> <i>K</i> is highest where <i>U</i><sub>G</sub> is lowest. They add to a flat line.</li><li><b>Given a height?</b> Add the planet’s radius to get <i>r</i>.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: leave a circular orbit, speed to spare, the Moon, a bigger planet",
+     "items": [
+      {
+       "title": "Break out of a circular orbit",
+       "situation": "<p>A satellite circles at speed <i>v</i>. How fast must it go to escape from there?</p>",
+       "setup": [
+        "circle: <i>mv</i><sup>2</sup> = <i>GMm</i>/<i>r</i>  →  <i>v</i> = √(<i>GM</i>/<i>r</i>)",
+        "<i>v</i><sub>esc</sub> = √2 × √(<i>GM</i>/<i>r</i>) = 1.4<i>v</i>"
+       ],
+       "note": "<p>Gravity is the inward force in the circle. From there, about 1.4 times the speed is enough.</p>"
+      },
+      {
+       "title": "Speed left over",
+       "situation": "<p>A 500 kg probe starts where <i>U</i><sub>G</sub> = −12 GJ, moving at 8 km/s. How fast is it moving when it’s very far away?</p>",
+       "setup": [
+        "<i>K</i> = ½(500 kg)(8,000 m/s)<sup>2</sup> = 1.6 × 10<sup>10</sup> J = 16 GJ",
+        "<i>E</i> = 16 + (−12) = 4 GJ",
+        "far away: <i>K</i> = 4 GJ  →  <i>v</i> = √(2(4 × 10<sup>9</sup> J)/(500 kg)) = 4,000 m/s"
+       ],
+       "note": "<p>Escape velocity there is 6.9 km/s, but the answer isn’t 8 − 6.9. Energies subtract. Speeds don’t.</p>"
+      },
+      {
+       "title": "Leave the Moon",
+       "situation": "<p>The Moon’s mass is 7.3 × 10<sup>22</sup> kg and its radius is 1.7 × 10<sup>6</sup> m. Find the escape velocity from its surface.</p>",
+       "setup": [
+        "<i>v</i><sub>esc</sub><sup>2</sup> = 2(6.67 × 10<sup>−11</sup>)(7.3 × 10<sup>22</sup>)/(1.7 × 10<sup>6</sup>) = 5.7 × 10<sup>6</sup> m<sup>2</sup>/s<sup>2</sup>",
+        "<i>v</i><sub>esc</sub> = 2.4 × 10<sup>3</sup> m/s"
+       ],
+       "note": "<p>That’s about a fifth of Earth’s. Some gas particles move that fast, so any air the Moon had leaked away.</p>"
+      },
+      {
+       "title": "Only letters",
+       "situation": "<p>Planet Y has twice the mass and twice the radius of planet X. Compare the escape velocities from their surfaces.</p>",
+       "setup": [
+        "Y: √(2<i>G</i>(2<i>M</i>)/(2<i>R</i>)) = √(2<i>GM</i>/<i>R</i>)"
+       ],
+       "note": "<p>They’re the same. The two 2’s cancel. Only <i>M</i>/<i>r</i> matters.</p>"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "The central object is so massive that we treat it as at rest.",
+  "<i>U</i><sub>G</sub> = −<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i> belongs to the pair. It’s 0 infinitely far apart and negative anywhere closer.",
+  "<b>Circular orbit:</b> <i>K</i>, <i>U</i><sub>G</sub>, total energy and <i>L</i> are all constant.",
+  "<b>Elliptical orbit:</b> total energy and <i>L</i> are constant. The satellite is fastest at its closest point and slowest at its farthest.",
+  "Gravity points at the center, so it makes no torque about it. That keeps <i>L</i> constant.",
+  "At the closest and farthest points only, <i>r</i><sub>1</sub><i>v</i><sub>1</sub> = <i>r</i><sub>2</sub><i>v</i><sub>2</sub>.",
+  "<b>Escape velocity</b> makes the total energy zero: <i>v</i><sub>esc</sub> = √(2<i>GM</i>/<i>r</i>). The object’s mass doesn’t matter.",
+  "<b>Total energy below zero:</b> it can’t escape."
+ ],
+ "vocab": [
+  {
+   "term": "satellite",
+   "def": "Anything that orbits a far more massive object."
+  },
+  {
+   "term": "central object",
+   "def": "The massive object a satellite orbits."
+  },
+  {
+   "term": "ellipse",
+   "def": "A stretched circle. In an elliptical orbit, the central object is off to one side."
+  },
+  {
+   "term": "escape velocity",
+   "def": "The speed that makes the total mechanical energy zero, so the object never falls back. Any direction works, if it misses the planet."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>A satellite and its planet pull equally hard on each other. Why do we treat the planet as at rest?</p>",
+   "a": "<p>Its mass is so huge that the same force gives it almost no acceleration.</p>"
+  },
+  {
+   "q": "<p>In a circular orbit, what stays constant?</p>",
+   "a": "<p>Its speed, kinetic energy and angular momentum, and the pair’s potential and total energy.</p>"
+  },
+  {
+   "q": "<p>A satellite’s orbit is an ellipse. What stays constant, and what changes?</p>",
+   "a": "<p>The total energy and the angular momentum stay constant. Its speed, <i>K</i> and <i>U</i><sub>G</sub> change.</p>"
+  },
+  {
+   "q": "<p>Why can’t gravity change a satellite’s angular momentum about the planet’s center?</p>",
+   "a": "<p>Gravity points straight at the center, so it has no lever arm and no torque.</p>"
+  },
+  {
+   "q": "<p>Where on an ellipse is a satellite fastest? Where is the potential energy lowest?</p>",
+   "a": "<p>Both at the closest point. Falling in turns potential energy into kinetic energy.</p>"
+  },
+  {
+   "q": "<p>When can you use <i>r</i><sub>1</sub><i>v</i><sub>1</sub> = <i>r</i><sub>2</sub><i>v</i><sub>2</sub> for an orbit?</p>",
+   "a": "<p>Only for the closest and farthest points, where the velocity is at a right angle to the line from the planet.</p>"
+  },
+  {
+   "q": "<p>In a circular orbit, how does <i>K</i> compare with <i>U</i><sub>G</sub>? What is the total?</p>",
+   "a": "<p><i>K</i> is half the size of <i>U</i><sub>G</sub>, and positive. So the total is −<i>GMm</i>/(2<i>r</i>).</p>"
+  },
+  {
+   "q": "<p>How do you derive escape velocity?</p>",
+   "a": "<p>Set the total energy to zero: ½<i>mv</i><sup>2</sup> − <i>GMm</i>/<i>r</i> = 0. Then solve for <i>v</i> = √(2<i>GM</i>/<i>r</i>). The object’s mass cancels.</p>"
+  },
+  {
+   "q": "<p>What does the sign of a satellite’s total energy tell you?</p>",
+   "a": "<p>Negative: it can’t get away. Zero: it just escapes. Positive: it escapes with speed to spare.</p>"
+  }
+ ]
+}

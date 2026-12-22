@@ -465,7 +465,8 @@
       }
      ],
      "when": "<p>One small object circling a fixed axis.</p>",
-     "sense": "<p>In the picture, ½(2 kg)(2 m/s)<sup>2</sup> = 4 J. And <i>I</i> = (2 kg)(0.5 m)<sup>2</sup> = 0.5 kg·m<sup>2</sup>, so ½(0.5 kg·m<sup>2</sup>)(4 rad/s)<sup>2</sup> = 4 J.</p>"
+     "sense": "<p>In the picture, ½(2 kg)(2 m/s)<sup>2</sup> = 4 J. And <i>I</i> = (2 kg)(0.5 m)<sup>2</sup> = 0.5 kg·m<sup>2</sup>, so ½(0.5 kg·m<sup>2</sup>)(4 rad/s)<sup>2</sup> = 4 J.</p>",
+     "work": true
     },
     {
      "kind": "key",

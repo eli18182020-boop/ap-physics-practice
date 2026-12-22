@@ -1,0 +1,191 @@
+[
+ {
+  "topic": "6.1",
+  "unit": 6,
+  "summary": "Anything that turns has kinetic energy, even if its center of mass stays in one place: <i>K</i><sub>rot</sub> = ½<i>Iω</i><sup>2</sup>. Exam questions compare the energies of turning objects, ask for the total when something moves along and spins, and use energy conservation when a wheel, a pulley or a rod takes a share.",
+  "mustKnow": [
+   "<i>K</i><sub>rot</sub> is the kinetic energy of all the moving parts of a turning object, added up. It equals ½<i>Iω</i><sup>2</sup>, with <i>I</i> about the axis it turns around. Use rad/s to get joules. A wheel on a fixed axle has it even though its center of mass is at rest.",
+   "Kinetic energy is a scalar: no direction, never negative. The two sides of a wheel move opposite ways, but their energies add. Twice the <i>ω</i> gives 4 times the energy; twice the <i>I</i> gives twice.",
+   "For one small object on a circle, <i>I</i> = <i>mr</i><sup>2</sup> and <i>v</i> = <i>rω</i>, so ½<i>Iω</i><sup>2</sup> = ½<i>mv</i><sup>2</sup>. That is one energy, and it is all the kinetic energy the object has. Use either form, never both.",
+   "A rigid object that moves along and spins has <i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>, with <i>I</i><sub>cm</sub> about its center of mass. The two parts always add, whichever way it moves or spins.",
+   "About a fixed axis, one term is enough: ½<i>Iω</i><sup>2</sup>, with <i>I</i> about that axis. The motion of the center of mass is already in it. If you are given only <i>I</i><sub>cm</sub>, first use the parallel-axis theorem, <i>I</i>′ = <i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>.",
+   "In <i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>, give each turning part its own ½<i>Iω</i><sup>2</sup>, and link it to the moving parts with <i>v</i> = <i>rω</i>. A wheel with a bigger <i>I</i> takes a bigger share of the same <i>mgh</i>, so the block that turns it ends up slower.",
+   "Example: a 2.0 kg block hangs from a string wound on a wheel with <i>r</i> = 0.20 m and <i>I</i> = 0.080 kg·m<sup>2</sup>. It falls 0.90 m from rest, with no friction (<i>g</i> = 10 m/s<sup>2</sup>). <i>mgh</i> = 18 J, and <i>I</i>/<i>r</i><sup>2</sup> = 2.0 kg. So 18 J = ½(2.0 kg)<i>v</i><sup>2</sup> + ½(2.0 kg)<i>v</i><sup>2</sup>, and <i>v</i> = 3.0 m/s. The block has 9.0 J and the wheel has 9.0 J. A dropped block would reach 4.2 m/s.",
+   "Example: a uniform 2.0 kg rod, 0.30 m long, is hinged at one end and let go from level. <i>I</i> = (1/3)<i>ML</i><sup>2</sup> = 0.060 kg·m<sup>2</sup> about the hinge. At the bottom its center has dropped 0.15 m, so (2.0 kg)(10 m/s<sup>2</sup>)(0.15 m) = 3.0 J = ½(0.060 kg·m<sup>2</sup>)<i>ω</i><sup>2</sup>, and <i>ω</i> = 10 rad/s."
+  ],
+  "formulas": [
+   "<i>K</i><sub>rot</sub> = ½<i>Iω</i><sup>2</sup> (anything rigid that turns; the equation sheet writes it as <i>K</i>)",
+   "½<i>mv</i><sup>2</sup> = ½<i>Iω</i><sup>2</sup> (one small object on a circle, with <i>I</i> = <i>mr</i><sup>2</sup>; the same energy, so count it once)",
+   "<i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup> (moves along and spins; the equation sheet gives the two parts separately)",
+   "<i>mgh</i> = ½<i>mv</i><sup>2</sup> + ½<i>Iω</i><sup>2</sup>, with <i>ω</i> = <i>v</i>/<i>r</i> (a block falls from rest and turns a wheel; no friction, no slipping)",
+   "<i>Mg</i>(<i>L</i>/2) = ½<i>Iω</i><sup>2</sup> (a uniform rod swings down from level about a hinge at its end; <i>I</i> about the hinge)"
+  ],
+  "traps": [
+   "Saying a spinning wheel has no kinetic energy because it is not going anywhere. Fix: only its center is at rest. Its other parts are moving.",
+   "Adding ½<i>Mv</i><sub>cm</sub><sup>2</sup> for a rod or a door on a hinge. Fix: with <i>I</i> about the hinge, ½<i>Iω</i><sup>2</sup> already counts every part.",
+   "Saying a third of the <i>ω</i> leaves a third of the energy. Fix: <i>ω</i> is squared, so it leaves a ninth.",
+   "Setting <i>mgh</i> = ½<i>mv</i><sup>2</sup> for a block that turns a wheel. Fix: add the wheel’s ½<i>Iω</i><sup>2</sup>. The block gets only a share.",
+   "Letting a hinged rod drop by its whole length. Fix: use the center of mass. For a uniform rod that goes from level to straight down, it drops <i>L</i>/2.",
+   "Putting rpm or turns per second into ½<i>Iω</i><sup>2</sup>. Fix: change to rad/s first. One turn is 2π rad."
+  ],
+  "tip": "In a derivation, first write all the energy at the start = all the energy at the end. Then put in <i>ω</i> = <i>v</i>/<i>r</i> and solve. Whenever you use <i>I</i>, say which axis it is about: that decides one term or two. To justify a comparison: “The same <i>mgh</i> is shared. The wheel with the larger <i>I</i> takes more of it, so less is left for the block, and the block is slower.”"
+ },
+ {
+  "topic": "6.2",
+  "unit": 6,
+  "summary": "A torque does work when it acts on something while it turns. <i>W</i> = <i>τ</i>Δ<i>θ</i> is the turning partner of <i>W</i> = <i>Fd</i>. Exam questions ask for the work of one torque or several, or read it from a graph of torque against angle, and then use it to find a new angular velocity.",
+  "mustKnow": [
+   "For a constant torque, <i>W</i> = <i>τ</i>Δ<i>θ</i>. Δ<i>θ</i> is the angle turned <b>while that torque acts</b>, in radians, so that <i>W</i> comes out in joules. Let go of a door and it may keep swinging, but you do no more work.",
+   "Pull a length <i>d</i> of string off a wheel with a force <i>F</i>. Your work is <i>Fd</i>. Since <i>d</i> = <i>r</i>Δ<i>θ</i> and <i>τ</i> = <i>rF</i>, that is also <i>τ</i>Δ<i>θ</i>. It is one amount of work, so do not count it twice.",
+   "Compare the torque with the turning. Same way: + work, and energy goes in. Opposite ways: − work, and energy comes out, as with a brake or axle friction. No turning: no work.",
+   "For several torques, add up the work of each, with signs. For a rigid object that turns about a fixed axis, the net work is the change in kinetic energy: Σ<i>W</i> = ½<i>Iω</i><sup>2</sup> − ½<i>Iω</i><sub>0</sub><sup>2</sup>. This is the work–energy theorem of topic 3.2 again.",
+   "On a graph of torque against angle, the area is the work. If + is the way the object turns, area below the axis is negative. If the graph shows the net torque, the area is Δ<i>K</i>, and <i>K</i> keeps growing as long as the net torque is +, even while it fades.",
+   "The same net torque through the same angle gives the same Δ<i>K</i>, whatever the <i>I</i>. From rest, a hoop and a disk of equal mass and radius then have equal <i>K</i>, but the disk turns faster, because its <i>I</i> is smaller.",
+   "Example: you pull a string off a wheel (<i>r</i> = 0.25 m, <i>I</i> = 0.50 kg·m<sup>2</sup>) with a steady 12 N, while friction exerts 1.0 N·m against the turning. The wheel starts at rest and turns 8.0 rad. Your work: +(0.25 m)(12 N)(8.0 rad) = +24 J. Friction’s: −(1.0 N·m)(8.0 rad) = −8.0 J. Net: 16 J = ½(0.50 kg·m<sup>2</sup>)<i>ω</i><sup>2</sup>, so <i>ω</i> = 8.0 rad/s.",
+   "Example: the net torque on a wheel (<i>I</i> = 2.0 kg·m<sup>2</sup>, <i>ω</i><sub>0</sub> = 2.0 rad/s) drops steadily from 6.0 N·m to 0 as it turns 4.0 rad. The area is a triangle: ½(4.0 rad)(6.0 N·m) = 12 J. The starting <i>K</i> is ½(2.0 kg·m<sup>2</sup>)(2.0 rad/s)<sup>2</sup> = 4.0 J. So <i>K</i> = 16 J at the end, and <i>ω</i> = 4.0 rad/s."
+  ],
+  "formulas": [
+   "<i>W</i> = <i>τ</i>Δ<i>θ</i> (constant torque, angle in radians; give it the right sign; on the equation sheet)",
+   "<i>Fd</i> = <i>τ</i>Δ<i>θ</i>, with <i>d</i> = <i>r</i>Δ<i>θ</i> and <i>τ</i> = <i>rF</i> (string pulled off a wheel of radius <i>r</i>)",
+   "Σ<i>W</i> = Δ<i>K</i> = ½<i>Iω</i><sup>2</sup> − ½<i>Iω</i><sub>0</sub><sup>2</sup> (rigid object on a fixed axis; the sheet gives Δ<i>K</i> = Σ<i>W</i> in Unit 3)",
+   "<i>W</i> = area under the torque–angle graph (any torque, constant or not)",
+   "Δ<i>θ</i> = <i>Iω</i><sub>0</sub><sup>2</sup>/(2<i>τ</i><sub>f</sub>) (coasting to a stop against a constant friction torque <i>τ</i><sub>f</sub>; build it from Σ<i>W</i> = Δ<i>K</i>)"
+  ],
+  "traps": [
+   "Putting turns or degrees into <i>W</i> = <i>τ</i>Δ<i>θ</i>. Fix: 3 turns is 3 × 2π = 18.8 rad. For degrees, multiply by π/180°.",
+   "Saying a clockwise torque always does negative work. Fix: compare it with the turning. A clockwise torque on a wheel that turns clockwise does + work.",
+   "Saying you do work on a stuck bolt because you twist it hard. Fix: Δ<i>θ</i> = 0, so <i>W</i> = 0.",
+   "Using the largest torque for the whole angle when the torque changes. Fix: use the area. For a straight line up from zero, it is a triangle, so half as much.",
+   "Taking the area under the net torque as the final <i>K</i>. Fix: it is only the change. Add ½<i>Iω</i><sub>0</sub><sup>2</sup>.",
+   "Writing a torque in joules. Fix: torque is in N·m. Only the work, torque × angle in radians, is in joules."
+  ],
+  "tip": "Write <i>W</i> = <i>τ</i>Δ<i>θ</i> before you put in numbers, and say why the sign is + or −. On a graph question, write “work = area” and show each shape. To justify a change: “The friction torque is opposite to the turning, so its work is negative. It takes kinetic energy out of the wheel, so <i>ω</i> decreases.”"
+ },
+ {
+  "topic": "6.3",
+  "unit": 6,
+  "summary": "Angular momentum, <i>L</i>, is the turning partner of momentum. A net torque acting for a time changes it, just as an impulse changes <i>mv</i>. Exam questions ask for the <i>L</i> of a spinning object, or of one that flies past a named point, for changes in <i>L</i> with signs, and for slopes and areas on graphs.",
+  "mustKnow": [
+   "A rigid object that turns about an axis has <i>L</i> = <i>Iω</i>. Choose one turning direction as +; <i>L</i> has the same sign as <i>ω</i>. The unit is kg·m<sup>2</sup>/s, which is the same as N·m·s.",
+   "A small object has <i>L</i> = <i>rmv</i> sin <i>θ</i> about a point, where <i>r</i> goes from the point to the object and <i>θ</i> is between <i>r</i> and the velocity. It is torque’s equation, <i>rF</i> sin <i>θ</i>, with <i>mv</i> in place of <i>F</i>. For the sign, ask which way the line from the point to the object is swinging.",
+   "<i>r</i> sin <i>θ</i> = <i>r</i><sub>⊥</sub>, the shortest distance from the point to the line of motion, so <i>L</i> = <i>mvr</i><sub>⊥</sub>. At constant velocity, <i>L</i> stays the same as the object passes by. It is zero about any point on the path, and it is <i>mvr</i> for a circle about its center.",
+   "<i>L</i> depends on the axis or point you choose, so always name it: “about the hinge”, “about the center”.",
+   "Angular impulse is <i>τ</i>Δ<i>t</i>, with the direction of the torque. The angular impulse of the net external torque equals the change in angular momentum: Δ<i>L</i> = <i>L</i> − <i>L</i><sub>0</sub> = <i>τ</i>Δ<i>t</i>. If the torque varies, use its average. The same net torque for the same time gives the same Δ<i>L</i>, whatever the <i>I</i>.",
+   "Graphs: the slope of <i>L</i> against <i>t</i> is the net torque, and where the line is flat the net torque is zero. The area under net external torque against <i>t</i> is Δ<i>L</i>. Area below the axis is negative.",
+   "Example: a wheel (<i>I</i> = 0.40 kg·m<sup>2</sup>) turns counterclockwise (+) at 10 rad/s. You push its rim clockwise with 5.0 N, 0.40 m from the axle, for 3.0 s. <i>L</i><sub>0</sub> = +4.0 kg·m<sup>2</sup>/s, and <i>τ</i> = −2.0 N·m. Δ<i>L</i> = (−2.0 N·m)(3.0 s) = −6.0 kg·m<sup>2</sup>/s. So <i>L</i> = −2.0 kg·m<sup>2</sup>/s and <i>ω</i> = −5.0 rad/s: it now turns the other way.",
+   "Example: a 0.20 kg ball at 15 m/s is about to hit an open door 0.70 m from its hinge. At a right angle to the door, <i>L</i> = (0.70 m)(0.20 kg)(15 m/s) = 2.1 kg·m<sup>2</sup>/s about the hinge. If its path makes 30° with the door, <i>L</i> is half that, 1.05 kg·m<sup>2</sup>/s."
+  ],
+  "formulas": [
+   "<i>L</i> = <i>Iω</i> (rigid object about its axis; on the equation sheet)",
+   "<i>L</i> = <i>rmv</i> sin <i>θ</i> (small object about a named point; <i>θ</i> is between <i>r</i> and <i>v</i>; on the equation sheet)",
+   "<i>L</i> = <i>mvr</i><sub>⊥</sub>, with <i>r</i><sub>⊥</sub> = <i>r</i> sin <i>θ</i> (easiest when you can see the path’s closest distance to the point)",
+   "Δ<i>L</i> = <i>τ</i>Δ<i>t</i> (net external torque, or its average; same axis for both; on the equation sheet)",
+   "<i>τ</i><sub>net</sub> = Δ<i>L</i>/Δ<i>t</i> (the slope of an <i>L</i>–<i>t</i> graph; with constant <i>I</i> it becomes <i>τ</i><sub>net</sub> = <i>Iα</i>)"
+  ],
+  "traps": [
+   "Saying something that moves in a straight line has no angular momentum. Fix: it has <i>mvr</i><sub>⊥</sub> about any point that is not on its path.",
+   "Using the distance to the object and leaving out the sine. Fix: use <i>r</i> sin <i>θ</i>, or the shortest distance from the point to the path.",
+   "Subtracting sizes when the turning reverses. Fix: +4.0 to −2.0 is a change of −6.0 kg·m<sup>2</sup>/s, not −2.0.",
+   "Reading the height of an <i>L</i>–<i>t</i> graph as the torque. Fix: the torque is the slope. It need not be zero where <i>L</i> is zero.",
+   "Taking the area under a torque–time graph as the final <i>L</i>. Fix: it is only the change, and only if the graph shows the net torque. Add <i>L</i><sub>0</sub>.",
+   "Treating <i>L</i> like <i>K</i>. Fix: twice the <i>ω</i> gives twice the <i>L</i> but 4 times the <i>K</i>."
+  ],
+  "tip": "Say “about the …” every time you write an <i>L</i>. On a graph question, name the feature and what it means: “The slope of the <i>L</i>–<i>t</i> graph is the net torque. The slope is constant and negative, so the net torque is constant and negative.” For a comparison, give every link: “Same net torque and same time, so same Δ<i>L</i>. Its <i>I</i> is larger, so its <i>ω</i> changes less.”"
+ },
+ {
+  "topic": "6.4",
+  "unit": 6,
+  "summary": "If no net external torque acts on a system, its total angular momentum stays the same. That tells you how fast a skater spins after pulling in her arms, and what happens when a disk, clay or a child lands on something that can turn. Exam questions ask for the new <i>ω</i>, for what happens to <i>K</i>, and for why <i>L</i> is or is not constant.",
+  "mustKnow": [
+   "Objects that turn each other exert equal and opposite torques for the same time. So their angular impulses are equal and opposite, and so are their changes in <i>L</i>. What one gains, the other loses.",
+   "A system’s total <i>L</i> is the sum of its parts’ <i>L</i> about the same axis, with + and − for the two turning directions. With no net external torque about that axis, total before = total after.",
+   "Angular momentum is always conserved, but only a system with no net external torque keeps a constant <i>L</i>. One disk that rubs on another gets an external torque, so its <i>L</i> changes. Put both disks in the system and the torques are internal. The rest is Δ<i>L</i> = <i>τ</i>Δ<i>t</i>, with the net torque from outside.",
+   "A system that moves its mass closer to the axis has a smaller <i>I</i>, so <i>ω</i> goes up: <i>I</i><sub>0</sub><i>ω</i><sub>0</sub> = <i>Iω</i>. A quarter of the <i>I</i> gives 4 times the <i>ω</i>. <i>K</i> = <i>L</i><sup>2</sup>/(2<i>I</i>) goes up as well, because muscles do work to pull the mass in.",
+   "In a rotational collision, before the hit count <i>rmv</i> sin <i>θ</i> for the moving object and <i>Iω</i><sub>0</sub> for the target. If the object sticks, both turn with <i>I</i> + <i>mr</i><sup>2</sup>. If it bounces off, give it its own <i>rmv</i> term after, with a sign. Use rad/s when <i>rmv</i> is in the equation.",
+   "A fixed axle pushes on the object it holds, so the linear momentum is not constant. But that push has no torque about the axle, so <i>L</i> about the axle is. When objects collide and stick, the total <i>K</i> goes down.",
+   "Example: a skater turns at 2.0 rad/s with <i>I</i> = 4.0 kg·m<sup>2</sup> and pulls in to <i>I</i> = 1.6 kg·m<sup>2</sup>. <i>L</i> = 8.0 kg·m<sup>2</sup>/s stays the same, so <i>ω</i> = (8.0 kg·m<sup>2</sup>/s)/(1.6 kg·m<sup>2</sup>) = 5.0 rad/s. Her <i>K</i> goes from 8.0 J to ½(1.6 kg·m<sup>2</sup>)(5.0 rad/s)<sup>2</sup> = 20 J. Her muscles supplied 12 J.",
+   "Example: a merry-go-round (<i>r</i> = 1.5 m, <i>I</i> = 110 kg·m<sup>2</sup>) is at rest on a smooth axle. A 40 kg child runs at 3.0 m/s, at a right angle to the radius, and jumps onto the edge. <i>L</i> = (1.5 m)(40 kg)(3.0 m/s) = 180 kg·m<sup>2</sup>/s. With the child on it, <i>I</i> = 110 kg·m<sup>2</sup> + (40 kg)(1.5 m)<sup>2</sup> = 200 kg·m<sup>2</sup>, so <i>ω</i> = 0.90 rad/s. <i>K</i> drops from 180 J to 81 J."
+  ],
+  "formulas": [
+   "<i>L</i><sub>A0</sub> + <i>L</i><sub>B0</sub> = <i>L</i><sub>A</sub> + <i>L</i><sub>B</sub> (no net external torque; one axis; use signs; not on the equation sheet)",
+   "<i>I</i><sub>0</sub><i>ω</i><sub>0</sub> = <i>Iω</i> (one system changes shape, such as a skater or a diver)",
+   "<i>I</i><sub>A</sub><i>ω</i><sub>A0</sub> + <i>I</i><sub>B</sub><i>ω</i><sub>B0</sub> = (<i>I</i><sub>A</sub> + <i>I</i><sub>B</sub>)<i>ω</i> (two disks end up turning together)",
+   "<i>rmv</i> sin <i>θ</i> + <i>Iω</i><sub>0</sub> = (<i>I</i> + <i>mr</i><sup>2</sup>)<i>ω</i> (a small object lands at distance <i>r</i> and sticks; <i>I</i> is the target’s)",
+   "<i>K</i> = <i>L</i><sup>2</sup>/(2<i>I</i>) (all parts turn together; good for comparing <i>K</i> when <i>L</i> is fixed)",
+   "Δ<i>L</i> = <i>τ</i>Δ<i>t</i> (for a system: <i>τ</i> is the net torque from outside; on the equation sheet)"
+  ],
+  "traps": [
+   "Saying a skater’s <i>L</i> goes up because she spins faster. Fix: <i>I</i> goes down as <i>ω</i> goes up, so <i>L</i> stays the same. It is <i>K</i> that grows.",
+   "Adding <i>mv</i> to <i>Iω</i>. Fix: the units do not match. Multiply <i>mv</i> by <i>r</i> sin <i>θ</i> first.",
+   "Forgetting the <i>mr</i><sup>2</sup> of what lands on the disk. Fix: after it sticks, the total is <i>I</i> + <i>mr</i><sup>2</sup>.",
+   "Leaving out the ball’s own <i>L</i> after it bounces off a door. Fix: it moves the other way now, so its term is negative, and the door ends up turning faster than if the ball had stopped.",
+   "Saying “<i>L</i> is conserved” with no system named. Fix: name the system and the axis, then say that no net external torque acts about it.",
+   "Setting <i>K</i> before = <i>K</i> after in a collision. Fix: use <i>L</i> to find <i>ω</i>. If they stick, <i>K</i> drops."
+  ],
+  "tip": "“Total <i>L</i> before = total <i>L</i> after” is not on the equation sheet, so write it yourself and say why it holds: “The axle’s force has no torque about the axle, so the net external torque on the child–ride system is zero.” For a skater, give all the links: “No net external torque, so <i>L</i> = <i>Iω</i> is constant. <i>I</i> decreases, so <i>ω</i> increases.” If you are asked about energy, answer that separately."
+ },
+ {
+  "topic": "6.5",
+  "unit": 6,
+  "summary": "A rolling object moves along and spins at once, so it has two kinds of kinetic energy. If it does not slip, <i>v</i><sub>cm</sub> = <i>rω</i> links them and friction dissipates no energy. Exam questions race shapes down a ramp, ask for the speed at the bottom or the direction of friction, and ask what changes while something slips.",
+  "mustKnow": [
+   "Without slipping, the center moves as far as the length of rim laid on the ground: Δ<i>x</i><sub>cm</sub> = <i>r</i>Δ<i>θ</i>. So <i>v</i><sub>cm</sub> = <i>rω</i> and <i>a</i><sub>cm</sub> = <i>rα</i>, with angles in radians. While the object slips, none of these hold.",
+   "When an object rolls without slipping on ground that stays still, its contact point is at rest for an instant. So the friction is static. It does no work and dissipates no energy, but it can still exert a torque.",
+   "<i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>. Without slipping, <i>K</i><sub>rot</sub>/<i>K</i><sub>trans</sub> = <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>): 2/5 for a solid sphere, ½ for a solid disk, 1 for a hoop. The exam gives you any <i>I</i> you need. For the disk, 1/3 of the total is rotational.",
+   "In a race down a ramp from rest, the smallest <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>) gets to the bottom first, because it puts the smallest share of its energy into spinning. Mass and radius do not matter. The order is solid sphere, disk, hoop, and a block that slides without friction beats them all.",
+   "On a ramp, gravity acts at the center and the normal force points through it, so only static friction has a torque about the center. It points up the slope both ways: rolling down, it makes the object spin faster; rolling up, it makes it spin more slowly.",
+   "While something slips, kinetic friction acts against the way the bottom slides, and it dissipates energy. A ball sent off sliding: <i>v</i><sub>cm</sub> drops and <i>ω</i> grows. A spinning wheel set on the floor: <i>ω</i> drops and <i>v</i><sub>cm</sub> grows. Slipping ends when <i>v</i><sub>cm</sub> = <i>rω</i>.",
+   "Example: a hoop (<i>I</i><sub>cm</sub> = <i>Mr</i><sup>2</sup>) rolls from rest down a ramp 0.90 m high without slipping (<i>g</i> = 10 m/s<sup>2</sup>). Its two energies are equal, so <i>Mgh</i> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>Mv</i><sub>cm</sub><sup>2</sup> = <i>Mv</i><sub>cm</sub><sup>2</sup>, and <i>v</i><sub>cm</sub> = √(<i>gh</i>) = 3.0 m/s. A block that slides without friction reaches √(2<i>gh</i>) = 4.2 m/s.",
+   "Example: a 3.0 kg solid disk (<i>r</i> = 0.20 m, <i>I</i><sub>cm</sub> = ½<i>Mr</i><sup>2</sup> = 0.060 kg·m<sup>2</sup>) rolls without slipping at a steady 2.0 m/s. <i>ω</i> = <i>v</i><sub>cm</sub>/<i>r</i> = 10 rad/s. <i>K</i> = 6.0 J + 3.0 J = 9.0 J. In 5.0 s it goes 10 m and turns (10 m)/(0.20 m) = 50 rad, which is 8.0 turns."
+  ],
+  "formulas": [
+   "Δ<i>x</i><sub>cm</sub> = <i>r</i>Δ<i>θ</i> (rolling without slipping; radians; on the equation sheet)",
+   "<i>v</i><sub>cm</sub> = <i>rω</i>, <i>a</i><sub>cm</sub> = <i>rα</i> (rolling without slipping only)",
+   "<i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup> (anything that rolls, slipping or not)",
+   "<i>K</i><sub>rot</sub>/<i>K</i><sub>trans</sub> = <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>) (rolling without slipping; mass and radius cancel)",
+   "<i>v</i><sub>cm</sub> = √{2<i>gh</i>/[1 + <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]} (rolls from rest down a height <i>h</i> without slipping; derive it from energy)",
+   "<i>a</i><sub>cm</sub> = <i>g</i> sin <i>θ</i>/[1 + <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)] (down the slope, on a ramp at angle <i>θ</i>, without slipping; derive it from Σ<i>F</i> = <i>ma</i> and Σ<i>τ</i> = <i>Iα</i>)"
+  ],
+  "traps": [
+   "Setting <i>Mgh</i> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> for something that rolls. Fix: add ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>, then swap <i>ω</i> for <i>v</i><sub>cm</sub>/<i>r</i>.",
+   "Saying the heavier or bigger object wins the race. Fix: <i>M</i> and <i>r</i> cancel. Only the shape, <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>), matters.",
+   "Saying friction takes energy from an object that rolls without slipping. Fix: the contact point does not slide, so the friction is static and dissipates nothing.",
+   "Pointing friction down the slope for a ball that rolls up. Fix: its spin must slow down too, and that takes friction up the slope.",
+   "Using <i>v</i><sub>cm</sub> = <i>rω</i> while it slips. Fix: a car that skids with locked wheels has <i>ω</i> = 0 but still moves.",
+   "Saying kinetic friction always slows the center. Fix: it acts against the way the bottom slides. For a spinning wheel set on the floor, it pushes the wheel forward."
+  ],
+  "tip": "For a race, argue with energy: “Each one turns all of its <i>Mgh</i> into kinetic energy. The hoop puts a larger share into rotation, so a smaller share is left for moving along, and the disk is faster.” Write “rolls without slipping, so <i>v</i><sub>cm</sub> = <i>rω</i>” before you use it. For slipping, give the direction of friction first, then say what its force does to <i>v</i><sub>cm</sub> and what its torque does to <i>ω</i>."
+ },
+ {
+  "topic": "6.6",
+  "unit": 6,
+  "summary": "Energy and angular momentum tell you how a satellite can move. In a circular orbit nothing about them changes. In an ellipse the total energy and <i>L</i> stay constant while <i>K</i> and <i>U</i><sub>G</sub> trade. Exam questions compare two points of an orbit, ask what is constant and why, and ask you to derive the escape velocity.",
+  "mustKnow": [
+   "The central object is so massive that we treat it as at rest, so the satellite has all the <i>K</i>. <i>U</i><sub>G</sub> = −<i>GMm</i>/<i>r</i> belongs to the pair (<i>M</i>: central object, <i>m</i>: satellite). It is zero infinitely far apart and negative everywhere else, and it goes up as <i>r</i> grows.",
+   "Circular orbit: gravity is always at a right angle to the motion, so it does no work and <i>K</i> is constant. <i>r</i> is constant, so <i>U</i><sub>G</sub>, the total energy <i>E</i> and <i>L</i> are too.",
+   "For a circular orbit, gravity is the inward force: <i>GMm</i>/<i>r</i><sup>2</sup> = <i>mv</i><sup>2</sup>/<i>r</i>. So <i>v</i> = √(<i>GM</i>/<i>r</i>), <i>K</i> = <i>GMm</i>/(2<i>r</i>) and <i>E</i> = −<i>GMm</i>/(2<i>r</i>). In a bigger circle a satellite is slower and has less <i>K</i>, but the total energy is higher (less negative).",
+   "Elliptical orbit: <i>E</i> = <i>K</i> + <i>U</i><sub>G</sub> is constant, because nothing outside the satellite–planet system does work on it. Moving in, <i>U</i><sub>G</sub> drops and <i>K</i> grows. The satellite is fastest at its closest point and slowest at its farthest.",
+   "Gravity’s line of action goes through the central object, so it has no torque about it, and <i>L</i> = <i>rmv</i> sin <i>θ</i> is constant. At the closest and farthest points <i>θ</i> = 90°, so <i>r</i><sub>1</sub><i>v</i><sub>1</sub> = <i>r</i><sub>2</sub><i>v</i><sub>2</sub>. At other points, use energy.",
+   "Escape velocity gives <i>E</i> = 0: ½<i>mv</i><sup>2</sup> − <i>GMm</i>/<i>r</i> = 0, so <i>v</i><sub>esc</sub> = √(2<i>GM</i>/<i>r</i>), whatever the object’s mass. With only gravity acting, it keeps moving away, and its speed falls to zero only infinitely far away. If <i>E</i> is negative, it cannot escape.",
+   "Example: a 1,000 kg satellite moves at 8.0 km/s at its closest point, 9,000 km from the planet’s center, where <i>U</i><sub>G</sub> = −40 GJ (1 GJ = 10<sup>9</sup> J). <i>K</i> = ½(1,000 kg)(8,000 m/s)<sup>2</sup> = 32 GJ, so <i>E</i> = −8 GJ. The farthest point is 4 times as far, at 36,000 km, so <i>v</i> = 2.0 km/s there. Then <i>K</i> = 2 GJ and <i>U</i><sub>G</sub> = −10 GJ, and the total is −8 GJ again.",
+   "Example: a planet has <i>M</i> = 3.0 × 10<sup>24</sup> kg and radius 5.0 × 10<sup>6</sup> m. From its surface, <i>v</i><sub>esc</sub><sup>2</sup> = 2(6.67 × 10<sup>−11</sup>)(3.0 × 10<sup>24</sup>)/(5.0 × 10<sup>6</sup>) = 8.0 × 10<sup>7</sup> m<sup>2</sup>/s<sup>2</sup>, so <i>v</i><sub>esc</sub> = 8.9 × 10<sup>3</sup> m/s. A circular orbit just above the surface (no air) needs <i>v</i><sub>esc</sub>/√2 = 6.3 × 10<sup>3</sup> m/s."
+  ],
+  "formulas": [
+   "<i>U</i><sub>G</sub> = −<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i> (the pair’s potential energy; <i>r</i> is center to center; on the equation sheet)",
+   "<i>E</i> = ½<i>mv</i><sup>2</sup> − <i>GMm</i>/<i>r</i> = constant (any orbit, with gravity from the central object as the only force)",
+   "<i>K</i> = <i>GMm</i>/(2<i>r</i>) and <i>E</i> = −<i>GMm</i>/(2<i>r</i>) (circular orbits only)",
+   "<i>L</i> = <i>rmv</i> sin <i>θ</i> = constant (about the central object, for any orbit; the sheet gives <i>L</i> = <i>rmv</i> sin <i>θ</i>)",
+   "<i>r</i><sub>1</sub><i>v</i><sub>1</sub> = <i>r</i><sub>2</sub><i>v</i><sub>2</sub> (the closest and farthest points only)",
+   "<i>v</i><sub>esc</sub> = √(2<i>GM</i>/<i>r</i>) (gravity only; not on the equation sheet, so derive it from <i>E</i> = 0)"
+  ],
+  "traps": [
+   "Saying <i>U</i><sub>G</sub> is greatest at the closest point. Fix: gravity’s force is greatest there, but <i>U</i><sub>G</sub> is lowest: −40 GJ is less than −10 GJ.",
+   "Using <i>mg</i>Δ<i>y</i> for an orbit. Fix: <i>g</i> changes with distance, so use −<i>GMm</i>/<i>r</i>.",
+   "Using the height above the ground as <i>r</i>. Fix: <i>r</i> starts at the planet’s center, so add the planet’s radius.",
+   "Using <i>r</i><sub>1</sub><i>v</i><sub>1</sub> = <i>r</i><sub>2</sub><i>v</i><sub>2</sub> at any two points. Fix: it needs the velocity at a right angle to <i>r</i>. Elsewhere, keep sin <i>θ</i> or use energy.",
+   "Saying <i>L</i> changes because the satellite speeds up. Fix: <i>r</i> gets smaller as <i>v</i> gets bigger, and gravity has no torque about the central object, so <i>L</i> stays the same.",
+   "Saying a heavier rocket needs a higher escape velocity. Fix: <i>m</i> cancels, so the speed is the same. It does need more kinetic energy."
+  ],
+  "tip": "“Is it constant?” needs a reason. For <i>E</i>: “No outside force does work on the satellite–planet system.” For <i>L</i>: “Gravity points at the planet’s center, so it has no torque about it.” When you sketch energies against distance, draw the total first as a flat line, then <i>U</i><sub>G</sub> rising toward zero, then <i>K</i> as the gap between them. Start an escape derivation with <i>K</i> + <i>U</i><sub>G</sub> = 0, and say why the total is zero."
+ }
+]

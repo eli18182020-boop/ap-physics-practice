@@ -1,0 +1,99 @@
+{
+ "unit": 6,
+ "title": "Energy and Momentum of Rotating Systems",
+ "weight": "5–8%",
+ "overview": "<p>Something that turns has kinetic energy, ½<i>Iω</i><sup>2</sup>, and angular momentum, <i>L</i> = <i>Iω</i>. A torque that acts through an angle does work and changes the energy; a torque that acts for a time changes <i>L</i>. So the energy and momentum ideas of Units 3 and 4 work again, for wheels, spinning skaters, objects that roll down ramps, and satellites.</p>",
+ "topics": [
+  {
+   "id": "6.1",
+   "name": "Rotational Kinetic Energy",
+   "points": [
+    "A wheel on a fixed axle has kinetic energy even though its center of mass is at rest, because its other parts are moving. That energy is <i>K</i><sub>rot</sub> = ½<i>Iω</i><sup>2</sup> (the sheet just calls it <i>K</i>), in joules when <i>ω</i> is in rad/s. With <i>I</i> = 0.50 kg·m<sup>2</sup> and <i>ω</i> = 6.0 rad/s, it is 9.0 J.",
+    "It is a scalar and never negative, so the direction of turning does not matter. <i>ω</i> is squared: twice the <i>ω</i> gives 4 times the energy, but twice the <i>I</i> gives only twice.",
+    "One small object on a circle has <i>I</i> = <i>mr</i><sup>2</sup> and <i>v</i> = <i>rω</i>, so ½<i>Iω</i><sup>2</sup> and ½<i>mv</i><sup>2</sup> are the same energy, written two ways. Count it once. Parts that turn together share one <i>ω</i>, so you can add their <i>I</i>’s.",
+    "Something that moves along and spins has two parts: <i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>. A 0.20 kg flying disc with <i>I</i><sub>cm</sub> = 0.0010 kg·m<sup>2</sup> moves at 10 m/s and spins at 60 rad/s: 10 J + 1.8 J = 11.8 J.",
+    "About a fixed axis, such as a hinge or an axle, ½<i>Iω</i><sup>2</sup> with <i>I</i> about <b>that</b> axis is already the total. Do not add ½<i>Mv</i><sub>cm</sub><sup>2</sup>. A rod with <i>I</i> = 2.0 kg·m<sup>2</sup> about its hinge, turning at 4.0 rad/s, has 16 J in all.",
+    "A falling block that turns a wheel shares its energy with the wheel: <i>mgh</i> = ½<i>mv</i><sup>2</sup> + ½<i>Iω</i><sup>2</sup>, with <i>ω</i> = <i>v</i>/<i>r</i> (from rest, no friction). So it ends up slower than a block you just drop, and a bigger <i>I</i> makes it slower still."
+   ]
+  },
+  {
+   "id": "6.2",
+   "name": "Torque and Work",
+   "points": [
+    "A torque that acts while something turns does work: <i>W</i> = <i>τ</i>Δ<i>θ</i>, for a constant torque, with the angle in radians. A steady 5.0 N·m for 2 full turns (12.6 rad) does 63 J of work.",
+    "It is <i>W</i> = <i>Fd</i> again. Pull a string off a wheel: <i>d</i> = <i>r</i>Δ<i>θ</i> and <i>τ</i> = <i>rF</i>, so <i>Fd</i> = <i>Fr</i>Δ<i>θ</i> = <i>τ</i>Δ<i>θ</i>. That is one amount of work, written two ways. Do not add them.",
+    "Direction sets the sign. If the torque acts the way the object turns, its work is + and energy goes in. If it acts against the turning, as a brake does, its work is − and energy comes out. If nothing turns, the work is zero.",
+    "With several torques, find the work of each and add. For a rigid object on a fixed axis, Σ<i>W</i> = ½<i>Iω</i><sup>2</sup> − ½<i>Iω</i><sub>0</sub><sup>2</sup>. A rope does +50 J and friction does −14 J on a wheel that starts at rest, with <i>I</i> = 2.0 kg·m<sup>2</sup>: 36 J = ½<i>Iω</i><sup>2</sup>, so <i>ω</i> = 6.0 rad/s.",
+    "If the torque changes, its work is the area under a graph of torque against angle. If + is the way the object turns, area below the axis is negative. The area under the <b>net</b> torque is Δ<i>K</i>, so add the starting <i>K</i> to get the final one.",
+    "A wheel that coasts to a stop against a constant friction torque <i>τ</i><sub>f</sub> turns through Δ<i>θ</i> = <i>Iω</i><sub>0</sub><sup>2</sup>/(2<i>τ</i><sub>f</sub>). Start it twice as fast, and it turns 4 times as far."
+   ]
+  },
+  {
+   "id": "6.3",
+   "name": "Angular Momentum and Angular Impulse",
+   "points": [
+    "Angular momentum <i>L</i> is momentum for turning. A rigid object has <i>L</i> = <i>Iω</i> about its axis, in kg·m<sup>2</sup>/s. Choose clockwise or counterclockwise as +; <i>L</i> has the same sign as <i>ω</i>. A wheel with <i>I</i> = 0.50 kg·m<sup>2</sup> at +8.0 rad/s has +4.0 kg·m<sup>2</sup>/s.",
+    "A small object has <i>L</i> = <i>rmv</i> sin <i>θ</i> about a point. <i>r</i> goes from the point to the object, and <i>θ</i> is between that line and the velocity. The object does not have to go in a circle: a ball that flies straight has it too. Another point gives another <i>L</i>, so always name the point.",
+    "<i>r</i> sin <i>θ</i> is <i>r</i><sub>⊥</sub>, the shortest distance from the point to the path, so <i>L</i> = <i>mvr</i><sub>⊥</sub>. At constant velocity it never changes. A 2.0 kg puck at 3.0 m/s whose path passes 0.50 m from a post has 3.0 kg·m<sup>2</sup>/s about the post all the way. If the path goes through the point, <i>L</i> = 0.",
+    "Angular impulse is torque × time, in N·m·s, with the direction of the torque. For the net external torque it equals the change in angular momentum: Δ<i>L</i> = <i>τ</i>Δ<i>t</i>. A net torque of 3.0 N·m for 4.0 s changes <i>L</i> by 12 kg·m<sup>2</sup>/s, whatever <i>I</i> is.",
+    "Δ<i>L</i> = <i>L</i> − <i>L</i><sub>0</sub>, with signs. From +3 to −2 kg·m<sup>2</sup>/s is a change of −5, not −1. With constant <i>I</i>, <i>τ</i><sub>net</sub> = Δ<i>L</i>/Δ<i>t</i> = <i>I</i>Δ<i>ω</i>/Δ<i>t</i> = <i>Iα</i>, Newton’s second law for rotation.",
+    "Graphs: the slope of <i>L</i>–<i>t</i> is the net torque. The area under a torque–time graph is the angular impulse, and for the net external torque that is Δ<i>L</i>. Add <i>L</i><sub>0</sub> to get the final <i>L</i>."
+   ]
+  },
+  {
+   "id": "6.4",
+   "name": "Conservation of Angular Momentum",
+   "points": [
+    "Two objects that turn each other, such as two disks that rub, exert equal and opposite torques for the same time. So one gains exactly the angular momentum that the other loses: Δ<i>L</i><sub>A</sub> = −Δ<i>L</i><sub>B</sub>.",
+    "A system’s total <i>L</i> is every part’s <i>L</i> about one axis, added with signs. With no net external torque, total before = total after. A disk with <i>I</i> = 1.0 kg·m<sup>2</sup> that is not turning drops onto a 3.0 kg·m<sup>2</sup> disk at 4.0 rad/s: 12 kg·m<sup>2</sup>/s = (4.0 kg·m<sup>2</sup>)<i>ω</i>, so both turn at 3.0 rad/s.",
+    "If a system changes shape, <i>I</i><sub>0</sub><i>ω</i><sub>0</sub> = <i>Iω</i>. A skater who pulls in to half the <i>I</i> spins twice as fast. Her <i>L</i> stays the same, but her <i>K</i> doubles, because her muscles do work. With <i>L</i> fixed, <i>K</i> = <i>L</i><sup>2</sup>/(2<i>I</i>).",
+    "A child or a lump of clay that lands on something brings <i>rmv</i> sin <i>θ</i> about the axle, then adds <i>mr</i><sup>2</sup> to the <i>I</i>. If it bounces off instead, it still has its own <i>L</i> afterward. If it heads straight for the axle, it brings 0.",
+    "The push from a fixed axle has no torque about that axle. So <i>L</i> about the axle can stay the same even though the linear momentum does not. The total <i>K</i> goes down when things collide and stick.",
+    "Angular momentum is always conserved: never made or destroyed, only passed along. But <b>your system’s</b> <i>L</i> is constant only if the net external torque on it is zero. If not, it changes by <i>τ</i>Δ<i>t</i>. A wheel slowed by axle friction passes its <i>L</i> to Earth."
+   ]
+  },
+  {
+   "id": "6.5",
+   "name": "Rolling",
+   "points": [
+    "Rolling without slipping ties the motion of the center to the turning: Δ<i>x</i><sub>cm</sub> = <i>r</i>Δ<i>θ</i>, <i>v</i><sub>cm</sub> = <i>rω</i> and <i>a</i><sub>cm</sub> = <i>rα</i>, in radians. In one full turn, the center moves 2π<i>r</i>. The sheet gives only the first one for rolling.",
+    "The spot that touches the ground is at rest for an instant: moving forward at <i>v</i><sub>cm</sub> and turning backward at <i>rω</i> cancel there. The top moves at 2<i>v</i><sub>cm</sub>. So any friction is static and dissipates no energy, and mechanical energy stays constant.",
+    "<i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>. If <i>I</i><sub>cm</sub> is a number times <i>Mr</i><sup>2</sup>, the spinning part is that number times the moving part, whatever the mass or radius: ½ for a solid disk, 1 for a hoop. A 2.0 kg disk that rolls at 4.0 m/s has 16 J + 8.0 J = 24 J.",
+    "Down a ramp from rest, <i>Mgh</i> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>, so <i>v</i><sub>cm</sub> = √{2<i>gh</i>/[1 + <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>)]}. The smallest number wins: solid sphere, then disk, then hoop. Mass and radius cancel. A block that slides without friction beats them all.",
+    "On a ramp, static friction points <b>up</b> the slope, whether the object rolls up or down. It has the only torque about the center: gravity acts at the center, and the normal force points right through it.",
+    "If it slips, <i>v</i><sub>cm</sub> = <i>rω</i> does not hold, and kinetic friction dissipates energy. A ball sent off sliding without spin slows down while friction makes it spin faster. A spinning wheel set on the floor turns more slowly while friction speeds it up along the floor. Both go on until <i>v</i><sub>cm</sub> = <i>rω</i>. The exam asks for this in words only."
+   ]
+  },
+  {
+   "id": "6.6",
+   "name": "Motion of Orbiting Satellites",
+   "points": [
+    "A satellite has so little mass that we treat the planet or star it orbits as at rest. The satellite has all the kinetic energy. The potential energy belongs to the pair: <i>U</i><sub>G</sub> = −<i>GMm</i>/<i>r</i> (<i>M</i> for the planet or star, <i>m</i> for the satellite). It is zero when they are infinitely far apart. Do not use <i>mg</i>Δ<i>y</i>, because <i>g</i> changes with <i>r</i>.",
+    "Circular orbit: <i>K</i>, <i>U</i><sub>G</sub>, the total energy <i>E</i> and <i>L</i> are all constant. <i>K</i> is half the size of <i>U</i><sub>G</sub>, so <i>E</i> = −<i>GMm</i>/(2<i>r</i>). If <i>U</i><sub>G</sub> is −8 GJ (1 GJ = 10<sup>9</sup> J), then <i>K</i> = 4 GJ and <i>E</i> = −4 GJ.",
+    "Elliptical orbit: <i>E</i> and <i>L</i> are constant, but <i>K</i> and <i>U</i><sub>G</sub> change. At the closest point the satellite is fastest, with the most <i>K</i> and the lowest <i>U</i><sub>G</sub>. At the farthest point it is slowest.",
+    "Gravity pulls straight toward the central object, so it has no torque about it. That is why <i>L</i> is constant. At the closest and farthest points only, the velocity is at a right angle to <i>r</i>, so <i>r</i><sub>1</sub><i>v</i><sub>1</sub> = <i>r</i><sub>2</sub><i>v</i><sub>2</sub>: 4 times as far, a quarter of the speed.",
+    "Escape velocity makes the total energy zero: ½<i>mv</i><sup>2</sup> − <i>GMm</i>/<i>r</i> = 0, so <i>v</i><sub>esc</sub> = √(2<i>GM</i>/<i>r</i>). The object’s own mass cancels. At Earth’s surface it is about 11 km/s. It is √2 times the speed of a circular orbit at the same <i>r</i>.",
+    "The sign of <i>E</i> decides. Negative: it cannot get away. Zero: it just escapes, and its speed falls to 0 only infinitely far away. Positive: it escapes with speed left over. Measure <i>r</i> from the planet’s center, so add its radius to any height."
+   ]
+  }
+ ],
+ "examTypes": [
+  "Compare two objects given the same <i>ω</i>, the same work or the same angular impulse. Which has more <i>K</i>, more <i>L</i> or more <i>ω</i>, and why?",
+  "Energy with a part that turns: a falling block and a wheel, a pulley with mass, a rod that swings down from a hinge. Derive the final <i>v</i> or <i>ω</i>, then say what a bigger <i>I</i> would change.",
+  "Graphs: work from the area under torque against angle, Δ<i>L</i> from the area under net torque against time, net torque from the slope of <i>L</i>–<i>t</i>. Then find the new <i>ω</i>, or sketch one graph from the other.",
+  "Rotational collisions: a disk dropped on a disk, or clay, a ball or a child that hits a rod, a door or a merry-go-round. Find <i>ω</i> afterward, then check what happened to the total <i>K</i>.",
+  "“Is its angular momentum constant?” Name the system and the axis, look for a net external torque, and say where the angular momentum goes. For a skater, say what <i>I</i>, <i>ω</i> and <i>K</i> each do.",
+  "Rolling: race a hoop, a disk and a sphere down a ramp, derive the speed at the bottom, give the direction of friction, or describe in words what happens while something slips.",
+  "Satellites: compare <i>K</i>, <i>U</i><sub>G</sub>, <i>E</i> and <i>L</i> at two points of an orbit, sketch the energies against distance, or derive the escape velocity.",
+  "Labs: Δ<i>θ</i> against <i>ω</i><sub>0</sub><sup>2</sup> for a wheel that coasts to a stop (slope <i>I</i>/(2<i>τ</i><sub>f</sub>)), <i>L</i> after against <i>L</i> before for a dropped disk (slope 1), or <i>v</i><sub>cm</sub><sup>2</sup> against <i>h</i> for a disk on a ramp (the slope gives <i>I</i><sub>cm</sub>/(<i>Mr</i><sup>2</sup>))."
+ ],
+ "traps": [
+  "Adding ½<i>Mv</i><sub>cm</sub><sup>2</sup> to ½<i>Iω</i><sup>2</sup> for something on a fixed hinge or axle. With <i>I</i> about that axis, ½<i>Iω</i><sup>2</sup> is already the total; use two terms for something that also moves along, such as a rolling ball.",
+  "Saying a skater’s kinetic energy stays the same when she pulls in her arms. Only her <i>L</i> does; her <i>K</i> grows, because her muscles do work.",
+  "Adding a runner’s <i>mv</i> to a merry-go-round’s <i>Iω</i>, or giving her no <i>L</i> because she runs straight. Use <i>rmv</i> sin <i>θ</i> about the axle.",
+  "Writing “angular momentum is conserved, so it is constant” without naming a system. It is constant only for a system with no net external torque about your axis.",
+  "Using <i>Mgh</i> = ½<i>Mv</i><sup>2</sup> for something that rolls. Add ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>, or your speed comes out too big.",
+  "Using <i>v</i><sub>cm</sub> = <i>rω</i> while something slips. It holds only when the contact point does not slide; a car with locked wheels has <i>ω</i> = 0 but still moves.",
+  "Saying <i>U</i><sub>G</sub> is greatest where a satellite is closest, because gravity is strongest there. <i>U</i><sub>G</sub> is lowest (most negative) there, and <i>K</i> is greatest."
+ ]
+}
