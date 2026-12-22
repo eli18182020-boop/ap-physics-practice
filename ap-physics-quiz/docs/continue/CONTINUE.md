@@ -1,30 +1,21 @@
-# Where the AP Physics 1 lessons stand (saved December 22, 2026, 04:20 UTC)
-
-Work was paused on purpose because the owner was about to run out of usage. Nothing is half-published.
+# Where the AP Physics 1 lessons stand (updated December 22, 2026)
 
 ## Done and live
-- Live site version `1797912668-9b50`: quick lessons (version 3) 1.1–1.5, 2.1, 2.2, 2.3; Unit 1 study guide; the
-  equation sheet matched to the official printed one. The repository holds exactly what is live, plus this folder.
-
-## Drafts in `drafts/` (not live)
-| Lesson | State |
-| --- | --- |
-| 2.4 | complete, passes the checker; its independent review was nearly done (most fixes are in) but not signed off |
-| 2.5 | complete, passes the checker; not reviewed |
-| 2.6 | complete, passes the checker; not reviewed; at 2,811 words the core should lose about 400 |
+- Quick lessons (version 3) 1.1–1.5 and 2.1–2.6; the Unit 1 study guide; the equation sheet matched to the official
+  printed one. The repository holds exactly what is live, plus this folder. Unfinished lessons, when there are any, are
+  saved in `drafts/` here.
 
 ## Next, in this order (the owner's order: finish Unit 2, then Unit 3, then 4–8)
-1. Review 2.4, 2.5 and 2.6, then publish them.
-2. Write and review 2.7, 2.8, 2.9, then the Unit 2 study guide.
-3. For each of Units 3–8: check its outline in `docs/TOPICS.md` against College Board's course document (Units 1–2 are
+1. Write and review 2.7, 2.8, 2.9, then the Unit 2 study guide.
+2. For each of Units 3–8: check its outline in `docs/TOPICS.md` against College Board's course document (Units 1–2 are
    checked, 3–8 are not), write and review its lessons, then its guide, review cards and formula entries.
-4. Practice questions for Units 3–8 (`questions-workflow.js`, then `merge-questions.js`). Use g = 10 m/s².
+3. Practice questions for Units 3–8 (`questions-workflow.js`, then `merge-questions.js`). Use g = 10 m/s².
 Publish in small batches as reviews finish. The owner pays in usage: run one workflow at a time.
 
 ## How to restart
 - Format: `docs/LESSONS_GUIDE.md`, "Version 3". Model lessons: `data/lessons/1.2.json` and `2.2.json`.
 - `scripts/quick-lessons-workflow.js` is the writer-and-reviewer workflow. Arguments for the next run:
-  `{"topics": ["2.4","2.5","2.6","2.7","2.8","2.9"], "written": ["2.4","2.5","2.6"], "guides": [2], "feedback": "..."}`,
+  `{"topics": ["2.7","2.8","2.9"], "written": [], "guides": [2], "feedback": "..."}` (`written`: complete drafts that only need a review),
   then the same per unit with `"scope": [3]`, `"guides": [3]` and so on.
 - The scripts expect the scratch folder of the original session (`S` in each file): `S/phys` is a working copy of this app
   (put the drafts in its `data/lessons/`), `S/conv` the browser tests (they are in `tools/` here as `browser-*.js`),

@@ -4,19 +4,19 @@
  "title": "Newton’s Second Law",
  "v": 3,
  "minutes": 20,
- "intro": "<p>Push an empty shopping cart, and it takes off. Push a full one just as hard, and it barely gets going.</p><p>Force and mass both matter. One short equation says exactly how. You’ll see where it comes from, then use it on ramps, in elevators and on pulleys.</p>",
+ "intro": "<p>Push an empty shopping cart, and it takes off. Push a full one just as hard, and it barely gets going.</p><p>Force and mass both matter. One short equation says exactly how, on floors and ramps, in elevators and over pulleys.</p>",
  "goals": [
-  "Predict how the acceleration changes with net force and mass.",
+  "Predict how net force and mass change an acceleration.",
   "Turn a free-body diagram into Σ<i>F</i> = <i>ma</i>, on a floor or a ramp.",
   "Work out what a scale reads in an elevator.",
-  "Find the acceleration and the tension when a string joins two objects, even over a pulley."
+  "Find the acceleration and the tension when a string joins two objects."
  ],
  "before": [
   "1.3",
-  "1.5",
   "2.1",
   "2.2",
-  "2.3"
+  "2.3",
+  "2.4"
  ],
  "sections": [
   {
@@ -198,7 +198,7 @@
     },
     {
      "kind": "text",
-     "html": "<p>Forces that don’t cancel are <b>unbalanced</b>. Add them as vectors, and what is left is the <b>net force</b>, Σ<i>F</i>. The Greek letter Σ (sigma) means “add them all up.”</p><p>A net force changes the velocity. The acceleration, <i>a</i>, tells you how fast. Compare the carts.</p>"
+     "html": "<p>Forces that don’t cancel are <b>unbalanced</b>. Add them as vectors, and what is left is the <b>net force</b>, Σ<i>F</i>. (Σ means “add up.”)</p><p>Only a net force from outside can change an object’s velocity. The acceleration, <i>a</i>, is how quickly the velocity changes. Compare the carts.</p>"
     },
     {
      "kind": "derive",
@@ -206,15 +206,15 @@
      "start": "<p>This law comes from measuring. Use the three runs.</p>",
      "steps": [
       {
-       "text": "<p>Top and middle: double the net force. The acceleration doubles. (∝ means “is proportional to”: double one, and the other doubles.)</p>",
+       "text": "<p>Top and middle: double the net force, and the acceleration doubles. (∝ means “is proportional to.”)</p>",
        "eq": "<i>a</i> ∝ Σ<i>F</i>"
       },
       {
-       "text": "<p>Top and bottom: double the mass. The acceleration is cut in half.</p>",
+       "text": "<p>Top and bottom: double the mass, and the acceleration is cut in half.</p>",
        "eq": "<i>a</i> ∝ 1/<i>m</i>"
       },
       {
-       "text": "<p>Put the two together.</p>",
+       "text": "<p>Put them together.</p>",
        "eq": "<i>a</i> ∝ Σ<i>F</i>/<i>m</i>"
       },
       {
@@ -227,12 +227,12 @@
      "symbols": [
       {
        "sym": "<i>a</i><sub>sys</sub>",
-       "means": "acceleration of your object or system (“sys”), the same way as the net force",
+       "means": "acceleration of your object or system (“sys”)",
        "unit": "m/s<sup>2</sup>"
       },
       {
        "sym": "Σ<i>F</i> or <i>F</i><sub>net</sub>",
-       "means": "net force, from outside the system only",
+       "means": "net force, from outside only",
        "unit": "N"
       },
       {
@@ -247,7 +247,7 @@
     {
      "kind": "demo",
      "title": "Push harder, load more",
-     "intro": "<p>A cart on a frictionless track. Your push is the net force.</p>",
+     "intro": "<p>There is no friction, so your push is the net force.</p>",
      "params": [
       {
        "id": "F",
@@ -380,8 +380,7 @@
      },
      "notice": [
       "<p>Double the push, from 4 N to 8 N. The acceleration doubles.</p>",
-      "<p>Press Reset, then double the mass. The acceleration is cut in half.</p>",
-      "<p>Keep adding mass. The line gets flatter: its slope is 1/<i>m</i>.</p>"
+      "<p>Press Reset, then add mass. The line gets flatter: its slope is 1/<i>m</i>.</p>"
      ]
     },
     {
@@ -394,7 +393,7 @@
       "<i>a</i>/4"
      ],
      "answer": 2,
-     "explain": "<p><b>Twice the force doubles <i>a</i>. Four times the mass divides it by 4.</b></p><ul><li>8<i>a</i>: more mass means <em>less</em> acceleration.</li><li>2<i>a</i> forgets the mass.</li><li><i>a</i>/4 forgets the force.</li></ul>"
+     "explain": "<p><b>Twice the force doubles <i>a</i>. Four times the mass divides it by 4: 2/4 = 1/2.</b></p><ul><li>8<i>a</i>: more mass means <em>less</em> acceleration.</li><li>2<i>a</i> forgets the mass.</li><li><i>a</i>/4 forgets the force.</li></ul>"
     },
     {
      "kind": "trap",
@@ -427,7 +426,7 @@
        "type": "fbd",
        "body": "box",
        "alt": "A 10 kg box on a level floor with four forces: a push of 50 N to the right, friction of 30 N to the left, the normal force of 100 N up and gravity, 100 N, down. It accelerates to the right.",
-       "caption": "You push a 10 kg box across the floor.",
+       "caption": "You push a 10 kg box across the floor. These are all the forces on it.",
        "accel": {
         "dir": 0
        },
@@ -460,12 +459,12 @@
     },
     {
      "kind": "text",
-     "html": "<p>Multiply both sides of <i>a</i> = Σ<i>F</i>/<i>m</i> by <i>m</i>: Σ<i>F</i> = <i>ma</i>. Use it one direction at a time.</p><p><b>Left–right:</b> 50 N − 30 N = (10 kg)<i>a</i>, so <i>a</i> = 2 m/s<sup>2</sup>.</p><p><b>Up–down:</b> the box stays on the floor, so <i>a</i> = 0 that way. The two 100 N forces balance.</p>"
+     "html": "<p>Multiply both sides of <i>a</i> = Σ<i>F</i>/<i>m</i> by <i>m</i>: Σ<i>F</i> = <i>ma</i>. Use it one direction at a time.</p><p><b>Left–right:</b> push minus friction. 50 N − 30 N = 20 N = (10 kg)<i>a</i>, so <i>a</i> = 2 m/s<sup>2</sup>.</p><p><b>Up–down:</b> the box stays on the floor, so <i>a</i> = 0 that way. The two 100 N forces balance.</p>"
     },
     {
      "kind": "key",
      "title": "The same moves every time",
-     "html": "<ol><li>Draw the object’s free-body diagram.</li><li>Point + the way it accelerates.</li><li>Along that line, write Σ<i>F</i> = <i>ma</i>: forces helping minus forces against.</li><li>In a direction with no acceleration, balance the forces.</li><li>Solve.</li></ol>"
+     "html": "<ol><li>Draw the object’s free-body diagram.</li><li>Point + the way it accelerates.</li><li>Along that line, write Σ<i>F</i> = <i>ma</i>: forces helping minus forces against.</li><li>In a direction with no acceleration, the forces balance.</li></ol>"
     },
     {
      "kind": "example",
@@ -567,8 +566,8 @@
     },
     {
      "kind": "detail",
-     "title": "Small words that tell you a lot",
-     "html": "<ul><li><b>“Smooth”</b> or <b>“negligible friction”:</b> leave friction out.</li><li><b>“Light” string:</b> the same tension, <i>T</i>, all along it.</li><li><b>“From rest”:</b> <i>v</i><sub>0</sub> = 0.</li><li><b>“Magnitude”:</b> the size, with no minus sign.</li><li><b>Grams?</b> Use kilograms: 250 g = 0.250 kg.</li></ul>"
+     "title": "Words and units to know",
+     "html": "<ul><li><b>“Smooth”</b> or <b>“negligible friction”:</b> leave friction out.</li><li><b>“Light” string:</b> it pulls equally hard at both ends. That pull is the tension, <i>T</i>.</li><li><b>Grams?</b> Change to kilograms first: 250 g = 0.250 kg.</li></ul>"
     },
     {
      "kind": "setups",
@@ -578,12 +577,12 @@
      "items": [
       {
        "title": "A slanted rope on level ice",
-       "situation": "<p>A rope pulls a 10 kg sled with 50 N, 37° above level. There is no friction. Find <i>a</i> and <i>F</i><sub>N</sub>. (cos 37° = 0.80)</p>",
+       "situation": "<p>A rope pulls a 10 kg sled with 50 N, 37° above level. There is no friction. Find <i>a</i> and <i>F</i><sub>N</sub>. (cos 37° = 0.80, sin 37° = 0.60)</p>",
        "setup": [
         "left–right:  (50 N)(0.80) = (10 kg)<i>a</i>, so <i>a</i> = 4.0 m/s<sup>2</sup>",
         "up–down:  <i>F</i><sub>N</sub> + (50 N)(0.60) = 100 N, so <i>F</i><sub>N</sub> = 70 N"
        ],
-       "note": "<p>Only the level part of the pull speeds it up.</p>"
+       "note": "<p>Only the level part of the pull speeds it up. The upward part helps the ice hold the sled up.</p>"
       },
       {
        "title": "Two pulls at right angles",
@@ -646,7 +645,7 @@
         {
          "type": "xy",
          "alt": "Acceleration against net force for one cart: a straight line from zero through 2 N, 5 meters per second squared, to 4 N, 10 meters per second squared.",
-         "caption": "One cart, five pushes.",
+         "caption": "One cart. Each dot is one run.",
          "xLabel": "Net force (N)",
          "yLabel": "Acceleration (m/s²)",
          "x": {
@@ -736,7 +735,7 @@
          "k": "block",
          "id": "b",
          "on": "r",
-         "at": 0.62,
+         "at": 0.72,
          "w": 46,
          "h": 30
         },
@@ -763,12 +762,12 @@
         {
          "k": "arrow",
          "from": [
-          105.6,
-          81.711
+          129.6,
+          67.855
          ],
          "to": [
-          69.6,
-          102.496
+          93.6,
+          88.64
          ],
          "kind": "acc",
          "label": "<i>a</i>"
@@ -785,7 +784,7 @@
     {
      "kind": "derive",
      "title": "Where <i>a</i> = <i>g</i> sin <i>θ</i> comes from",
-     "start": "<p>The ramp’s angle is <i>θ</i> (the Greek letter theta). The block weighs <i>mg</i>.</p>",
+     "start": "<p>The ramp is tilted at <i>θ</i>, and the block weighs <i>mg</i>.</p>",
      "steps": [
       {
        "text": "<p>Split gravity in two (topic 2.2). The part down the slope is across from <i>θ</i>, so it takes the sine.</p>",
@@ -890,8 +889,8 @@
        ]
       },
       {
-       "text": "<p>Nothing else acts along the slope. So that part is Σ<i>F</i>.</p>",
-       "eq": "<i>mg</i> sin <i>θ</i> = <i>ma</i>"
+       "text": "<p>Nothing else acts along the slope, so that part is the whole net force.</p>",
+       "eq": "Σ<i>F</i> = <i>mg</i> sin <i>θ</i> = <i>ma</i>"
       },
       {
        "text": "<p>Divide both sides by <i>m</i>. The mass is gone.</p>",
@@ -913,17 +912,16 @@
       },
       {
        "sym": "<i>θ</i>",
-       "means": "the ramp’s angle above level",
+       "means": "the ramp’s angle",
        "unit": "degrees"
       }
      ],
-     "when": "<p>No friction and no rope, so only gravity acts along the slope.</p>",
-     "sense": "<p>Flat: sin 0° = 0, so <i>a</i> = 0. Straight down: sin 90° = 1, so <i>a</i> = <i>g</i>, free fall.</p>"
+     "when": "<p>Only gravity acts along the slope: no friction and no rope.</p>",
+     "sense": "<p>A flat ramp gives <i>a</i> = 0. A vertical one gives <i>a</i> = <i>g</i>, free fall.</p>"
     },
     {
      "kind": "setups",
      "title": "Setting up Σ<i>F</i> = <i>ma</i>",
-     "intro": "<p>Try each one before you open it.</p>",
      "items": [
       {
        "title": "Sliding down, with friction",
@@ -973,7 +971,8 @@
         "+ is down the slope:  <i>mg</i> sin <i>θ</i> − <i>f</i><sub>k</sub> = <i>ma</i>",
         "(50 N)(0.60) − 10 N = (5.0 kg)<i>a</i>",
         "<i>a</i> = 20 N/(5.0 kg) = 4.0 m/s<sup>2</sup>"
-       ]
+       ],
+       "note": "<p>It slides down, so friction points up the slope.</p>"
       },
       {
        "title": "Pulled up the ramp",
@@ -1037,7 +1036,7 @@
         "<i>T</i> − 30 N − 10 N = (5.0 kg)(2.0 m/s<sup>2</sup>)",
         "<i>T</i> = 50 N"
        ],
-       "note": "<p>It moves up, so friction now points down the slope.</p>"
+       "note": "<p>Now it slides up, so friction points down the slope.</p>"
       },
       {
        "title": "Work backward from the motion",
@@ -1046,7 +1045,7 @@
         "<i>a</i> = (0 − 20 m/s)/(5.0 s) = −4.0 m/s<sup>2</sup>",
         "Σ<i>F</i> = <i>ma</i> = (1,000 kg)(−4.0 m/s<sup>2</sup>) = −4,000 N"
        ],
-       "note": "<p>Forward is +, so the minus sign means backward.</p>"
+       "note": "<p>Forward is +, so the net force points backward.</p>"
       }
      ]
     },
@@ -1075,12 +1074,12 @@
       {
        "type": "scene",
        "alt": "Two elevators, both moving up, each with a person standing on a scale. Beside each, the forces on the person. On the left the elevator is speeding up: the scale’s push F N is longer than the weight m g, and the acceleration points up. On the right it is slowing down: F N is shorter than m g, and the acceleration points down.",
-       "caption": "Both elevators are moving <b>up</b>, with a scale on the floor. Dots: the forces on the rider.",
+       "caption": "Both elevators move <b>up</b>. Each dot shows the forces on the rider: the scale’s push up, Earth’s pull down.",
        "items": [
         {
          "k": "ceiling",
          "x1": 10,
-         "x2": 330,
+         "x2": 348,
          "y": 14
         },
         {
@@ -1188,18 +1187,18 @@
          "k": "rope",
          "pts": [
           [
-           232.0,
+           256.0,
            14
           ],
           [
-           232.0,
+           256.0,
            66
           ]
          ]
         },
         {
          "k": "rect",
-         "x": 202,
+         "x": 226,
          "y": 66,
          "w": 60,
          "h": 84,
@@ -1207,25 +1206,25 @@
         },
         {
          "k": "rect",
-         "x": 212.0,
+         "x": 236.0,
          "y": 143,
          "w": 40,
          "h": 7
         },
         {
          "k": "person",
-         "x": 232.0,
+         "x": 256.0,
          "ground": 143,
          "h": 58
         },
         {
          "k": "arrow",
          "from": [
-          188,
+          212,
           122
          ],
          "to": [
-          188,
+          212,
           88
          ],
          "kind": "vel",
@@ -1234,7 +1233,7 @@
         {
          "k": "dot",
          "id": "o202",
-         "x": 300,
+         "x": 324,
          "y": 108
         },
         {
@@ -1261,18 +1260,18 @@
         {
          "k": "arrow",
          "from": [
-          334,
+          358,
           92
          ],
          "to": [
-          334,
+          358,
           124
          ],
          "kind": "acc"
         },
         {
          "k": "text",
-         "x": 343,
+         "x": 367,
          "y": 108,
          "text": "<i>a</i>",
          "size": 13,
@@ -1280,7 +1279,7 @@
         },
         {
          "k": "text",
-         "x": 254,
+         "x": 278,
          "y": 206,
          "text": "slowing down",
          "size": 12
@@ -1292,7 +1291,7 @@
     },
     {
      "kind": "text",
-     "html": "<p>A scale doesn’t measure gravity. It shows how hard <em>it</em> pushes up on you, <i>F</i><sub>N</sub>. That is your <b>apparent weight</b>.</p><p>Earth’s pull never changes. But to speed you up, the scale must push harder than Earth pulls, so you feel heavy. Near the top you slow down, and you feel light.</p>"
+     "html": "<p>A scale doesn’t measure gravity. It shows how hard <em>it</em> pushes up on you, <i>F</i><sub>N</sub>. That is your <b>apparent weight</b>.</p><p>Earth’s pull stays the same. But to start you moving up, the scale must push harder than Earth pulls, so you feel heavy. Near the top you slow down, and you feel light.</p>"
     },
     {
      "kind": "derive",
@@ -1304,11 +1303,11 @@
        "eq": "<i>F</i><sub>N</sub> − <i>mg</i> = <i>ma</i>"
       },
       {
-       "text": "<p>Add <i>mg</i> to both sides. Then take the <i>m</i> out in front.</p>",
+       "text": "<p>Add <i>mg</i> to both sides. Then pull out the <i>m</i>.</p>",
        "eq": "<i>F</i><sub>N</sub> = <i>mg</i> + <i>ma</i> = <i>m</i>(<i>g</i> + <i>a</i>)"
       },
       {
-       "text": "<p>Try 50 kg, with <i>a</i> = +2 m/s<sup>2</sup> (speeding up), then −2 m/s<sup>2</sup> (slowing near the top).</p>",
+       "text": "<p>Try 50 kg. Speeding up, <i>a</i> = +2 m/s<sup>2</sup>. Slowing near the top, <i>a</i> = −2 m/s<sup>2</sup>.</p>",
        "eq": "(50 kg)(12 m/s<sup>2</sup>) = 600 N;  (50 kg)(8 m/s<sup>2</sup>) = 400 N"
       }
      ],
@@ -1331,13 +1330,13 @@
        "unit": "m/s<sup>2</sup>"
       }
      ],
-     "when": "<p>Standing on a level floor that moves straight up or down. Hanging from a rope? Then it is <i>T</i> = <i>m</i>(<i>g</i> + <i>a</i>).</p>",
+     "when": "<p>Any level floor moving straight up or down. (Hanging from a rope: <i>T</i> = <i>m</i>(<i>g</i> + <i>a</i>).)</p>",
      "sense": "<p>Constant velocity: <i>a</i> = 0, so it reads <i>mg</i>. Free fall: <i>a</i> = −<i>g</i>, so it reads 0.</p>"
     },
     {
      "kind": "demo",
      "title": "Ride the elevator",
-     "intro": "<p>A 50 kg person (weight 500 N) rides from one floor to another. Press Play.</p>",
+     "intro": "<p>A 50 kg rider weighs 500 N. Press Play.</p>",
      "params": [
       {
        "id": "t",
@@ -1346,7 +1345,7 @@
        "min": 0.2,
        "max": 7.8,
        "step": 0.2,
-       "value": 0.2,
+       "value": 1,
        "unit": "s"
       },
       {
@@ -1572,8 +1571,8 @@
      },
      "notice": [
       "<p>In the middle you move fastest, but the scale reads just 500 N: <i>a</i> = 0.</p>",
-      "<p>Near the end you still move up, but it reads 400 N. You are slowing down, so <i>a</i> points down.</p>",
-      "<p>Press Reset, set the trip to −1 (down) and press Play. Now you feel light first, then heavy.</p>"
+      "<p>Near the end you still move up, but it reads 400 N: you are slowing, so <i>a</i> points down.</p>",
+      "<p>Press Reset, set the trip to −1 (down) and press Play. You feel light first, then heavy.</p>"
      ]
     },
     {
@@ -1599,7 +1598,7 @@
       {
        "type": "scene",
        "alt": "Two blocks on a smooth floor joined by a string: A, 1 kg, on the left and B, 3 kg, on the right. A dashed outline surrounds both blocks and the string. One arrow leaves the outline: the 12 N pull on B to the right.",
-       "caption": "<b>Step 1.</b> The system is both blocks (dashed line). One outside pull: 12 N.",
+       "caption": "<b>Step 1.</b> The system is both blocks (dashed line). One outside force along the floor: 12 N.",
        "items": [
         {
          "k": "ground",
@@ -1717,7 +1716,7 @@
       {
        "type": "scene",
        "alt": "The same two blocks. Now the dashed outline surrounds only block A. One arrow: the string’s pull T on A, to the right.",
-       "caption": "<b>Step 2.</b> The system is A alone. One outside pull: <i>T</i>.",
+       "caption": "<b>Step 2.</b> The system is A alone. One outside force along the floor: the string’s pull, <i>T</i>.",
        "items": [
         {
          "k": "ground",
@@ -1836,41 +1835,41 @@
     },
     {
      "kind": "text",
-     "html": "<p>The string makes A and B share one acceleration. To find the tension, use the law twice.</p><ol><li><b>Both together.</b> The string’s pulls are <b>internal</b> (inside the system), so they cancel. This gives <i>a</i>.</li><li><b>One alone.</b> Now the string is outside, so its pull counts. This gives <i>T</i>.</li></ol>"
+     "html": "<p>The string doesn’t stretch, so A and B share one acceleration. Use the law twice.</p><ol><li><b>Both together.</b> The string’s pulls are <b>internal</b> (inside the system), so they cancel. This gives <i>a</i>.</li><li><b>One alone.</b> Now the string is outside, so its pull counts. This gives <i>T</i>.</li></ol>"
     },
     {
      "kind": "example",
      "title": "How hard does the string pull?",
-     "problem": "<p>Find the acceleration and the tension. The floor is smooth.</p>",
+     "problem": "<p>Find <i>a</i> and <i>T</i> for these two blocks. The floor is smooth.</p>",
      "steps": [
       "<p><b>Together:</b> <i>a</i> = Σ<i>F</i>/<i>m</i> = 12 N/(1 kg + 3 kg) = 3 m/s<sup>2</sup>.</p>",
       "<p><b>A alone:</b> only the string pulls it. <i>T</i> = <i>m</i><sub>A</sub><i>a</i> = (1 kg)(3 m/s<sup>2</sup>) = 3 N.</p>",
       "<p><b>Check with B:</b> 12 N − 3 N = 9 N = (3 kg)(3 m/s<sup>2</sup>).</p>"
      ],
-     "answer": "<p><i>a</i> = 3 m/s<sup>2</sup> and <i>T</i> = 3 N. The string moves only A, so it needs far less than 12 N.</p>"
+     "answer": "<p><i>a</i> = 3 m/s<sup>2</sup> and <i>T</i> = 3 N. The string moves only A, so 3 N is enough.</p>"
     },
     {
      "kind": "trap",
      "title": "Mistake: the wrong mass",
-     "html": "<p>The forces and the mass in Σ<i>F</i> = <i>ma</i> must belong to the <b>same</b> object. The string’s pull on A goes with A’s mass, not the total.</p>"
+     "html": "<p>In Σ<i>F</i> = <i>ma</i>, the forces and the mass must belong to the <b>same</b> object. The string’s pull on A goes with A’s mass, not the total.</p>"
     },
     {
      "kind": "check",
      "q": "<p>Now pull on A instead, to the left, with 12 N. B trails behind. What is the tension?</p>",
      "choices": [
-      "3 N, the same as before",
+      "3 N",
       "9 N",
       "12 N",
-      "4 N"
+      "6 N"
      ],
      "answer": 1,
-     "explain": "<p><b>The acceleration is still 3 m/s<sup>2</sup>, but now the string must move B:</b> <i>T</i> = (3 kg)(3 m/s<sup>2</sup>) = 9 N.</p><ul><li>3 N is enough for A, but not for B.</li><li>If B got the full 12 N, A couldn’t speed up.</li><li>4 N comes from 12/3, which leaves out A’s mass.</li></ul>"
+     "explain": "<p><b>The acceleration is still 3 m/s<sup>2</sup>, but now the string must move B:</b> <i>T</i> = (3 kg)(3 m/s<sup>2</sup>) = 9 N.</p><ul><li>3 N moved A. B has more mass.</li><li>At 12 N, the net force on A would be zero.</li><li>6 N is an even split, but the masses aren’t equal.</li></ul>"
     },
     {
      "kind": "setups",
      "title": "More blocks in a row",
      "more": true,
-     "intro": "<p>Find <i>a</i> from everything. Then cut the string you want.</p>",
+     "intro": "<p>Find <i>a</i> from everything. Then take only the blocks that one string pulls.</p>",
      "items": [
       {
        "title": "Three blocks, two strings",
@@ -1994,7 +1993,7 @@
       },
       {
        "title": "Add friction",
-       "situation": "<p>The same 1 kg and 3 kg blocks, pulled with 12 N. Now friction is 1 N on A and 3 N on B.</p>",
+       "situation": "<p>The same 1 kg and 3 kg blocks, pulled with 12 N. Now friction is 1 N on A and 3 N on B. Find <i>a</i> and <i>T</i>.</p>",
        "setup": [
         "<i>a</i> = (12 N − 1 N − 3 N)/(4 kg) = 2 m/s<sup>2</sup>",
         "A alone:  <i>T</i> − 1 N = (1 kg)(2 m/s<sup>2</sup>), so <i>T</i> = 3 N"
@@ -2013,7 +2012,7 @@
       {
        "type": "scene",
        "alt": "Two blocks hang from the ends of a string that passes over a pulley fixed to the ceiling. Block 1, 2 kg, is on the left and accelerates up. Block 2, 3 kg, is on the right and accelerates down.",
-       "caption": "Let go. The heavier side falls and pulls the lighter side up.",
+       "caption": "An <b>Atwood machine</b>: two blocks, one string, one pulley. Let go, and the heavier side pulls the lighter side up.",
        "items": [
         {
          "k": "ceiling",
@@ -2136,12 +2135,12 @@
     },
     {
      "kind": "text",
-     "html": "<p>The string doesn’t stretch, so both blocks have the same size of <i>a</i>, in opposite directions. The string is light and the pulley is <b>ideal</b> (it turns freely and has almost no mass). So <i>T</i> is the same on both sides.</p><p><b>The trick: let + follow the string.</b> Up is + for block 1, and down is + for block 2.</p>"
+     "html": "<p>The blocks share one size of <i>a</i>, in opposite directions. The string is light and the pulley is <b>ideal</b>: it turns freely and has almost no mass. So <i>T</i> is the same on both sides.</p><p><b>The trick: let + follow the string.</b> Up is + for block 1. Down is + for block 2.</p>"
     },
     {
      "kind": "derive",
-     "title": "The acceleration and the tension",
-     "start": "<p>Write Σ<i>F</i> = <i>ma</i> for each block. The small 1 and 2 say which block.</p>",
+     "title": "An Atwood machine: <i>a</i> and <i>T</i>",
+     "start": "<p>Write Σ<i>F</i> = <i>ma</i> for each block.</p>",
      "steps": [
       {
        "text": "<p>Block 1 goes up: <i>T</i> helps, its weight is against.</p>",
@@ -2200,16 +2199,16 @@
        ]
       },
       {
-       "text": "<p>Add the left sides, then the right sides. +<i>T</i> and −<i>T</i> cancel.</p>",
+       "text": "<p>Add the two equations: left sides, then right sides. +<i>T</i> and −<i>T</i> cancel.</p>",
        "eq": "<i>m</i><sub>2</sub><i>g</i> − <i>m</i><sub>1</sub><i>g</i> = (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>a</i>"
       },
       {
-       "text": "<p>Divide by the total mass. Put in 2 kg and 3 kg.</p>",
-       "eq": "<i>a</i> = (<i>m</i><sub>2</sub> − <i>m</i><sub>1</sub>)<i>g</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>) = (1 kg)(10 m/s<sup>2</sup>)/(5 kg) = 2 m/s<sup>2</sup>"
+       "text": "<p>Divide by the total mass. Then put in the numbers.</p>",
+       "eq": "<i>a</i> = (<i>m</i><sub>2</sub> − <i>m</i><sub>1</sub>)<i>g</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>) = (3 kg − 2 kg)(10 m/s<sup>2</sup>)/(5 kg) = 2 m/s<sup>2</sup>"
       },
       {
-       "text": "<p>Go back to block 1 for <i>T</i>.</p>",
-       "eq": "<i>T</i> = <i>m</i><sub>1</sub>(<i>g</i> + <i>a</i>) = (2 kg)(12 m/s<sup>2</sup>) = 24 N"
+       "text": "<p>In the first equation, add <i>m</i><sub>1</sub><i>g</i> to both sides.</p>",
+       "eq": "<i>T</i> = <i>m</i><sub>1</sub><i>g</i> + <i>m</i><sub>1</sub><i>a</i> = 20 N + 4 N = 24 N"
       }
      ],
      "result": "<i>a</i> = (<i>m</i><sub>2</sub> − <i>m</i><sub>1</sub>)<i>g</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>);  <i>T</i> = <i>m</i><sub>1</sub>(<i>g</i> + <i>a</i>)",
@@ -2236,13 +2235,13 @@
        "unit": "N"
       }
      ],
-     "when": "<p>Two hanging blocks, a light string and an ideal pulley: an <b>Atwood machine</b>.</p>",
-     "sense": "<p>Equal masses give <i>a</i> = 0. The tension, 24 N, is between the weights, 20 N and 30 N.</p>"
+     "when": "<p>Two hanging blocks, a light string and an ideal pulley.</p>",
+     "sense": "<p>Equal masses give <i>a</i> = 0. <i>T</i> (24 N) is between the two weights.</p>"
     },
     {
      "kind": "example",
      "title": "A falling block pulls a cart",
-     "problem": "<p>Let the cart go. Draw the forces on each object. Find the acceleration and the tension.</p>",
+     "problem": "<p>Let the cart go. Draw the forces on each object. Find <i>a</i> and <i>T</i>.</p>",
      "figures": [
       {
        "type": "scene",
@@ -2320,8 +2319,8 @@
      ],
      "steps": [
       "<p><b>Follow the string:</b> + is right for the cart, down for the block.</p>",
-      "<p><b>Together:</b> only the block’s weight, (2.0 kg)(10 m/s<sup>2</sup>) = 20 N, pulls along the string. <i>a</i> = 20 N/(3.0 kg + 2.0 kg) = 4.0 m/s<sup>2</sup>.</p>",
-      "<p><b>Cart alone:</b> <i>T</i> = (3.0 kg)(4.0 m/s<sup>2</sup>) = 12 N.</p>"
+      "<p><b>Together:</b> only the block’s weight, 20 N, pulls along the string. <i>a</i> = 20 N/(3.0 kg + 2.0 kg) = 4.0 m/s<sup>2</sup>.</p>",
+      "<p><b>Cart alone:</b> only the string pulls it. <i>T</i> = (3.0 kg)(4.0 m/s<sup>2</sup>) = 12 N.</p>"
      ],
      "answer": "<p><i>a</i> = 4.0 m/s<sup>2</sup> and <i>T</i> = 12 N.</p>",
      "answerFigures": [
@@ -2378,7 +2377,7 @@
     },
     {
      "kind": "check",
-     "q": "<p>Hold that cart still, and the string pulls the 2.0 kg block up with 20 N. Now let go. What happens to the tension?</p>",
+     "q": "<p>Hold that cart still. The string holds the 2.0 kg block up with 20 N. Now let go. What happens to the tension?</p>",
      "choices": [
       "It stays 20 N, the block’s weight",
       "It rises above 20 N",
@@ -2386,12 +2385,12 @@
       "It drops below 20 N, but not to 0"
      ],
      "answer": 3,
-     "explain": "<p><b>The block speeds up downward, so its weight beats the tension.</b></p><ul><li>20 N would balance the block.</li><li>More than 20 N would pull it up.</li><li>At 0, nothing would pull the cart.</li></ul>"
+     "explain": "<p><b>The block speeds up downward, so its weight beats the tension.</b></p><ul><li>20 N would balance the block.</li><li>More than 20 N would send it up.</li><li>At 0, nothing would pull the cart.</li></ul>"
     },
     {
      "kind": "exam",
      "title": "How the AP exam asks this",
-     "html": "<ul><li><b>“Derive”:</b> write <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub> first. Then put in the forces from your diagram, in letters.</li><li><b>“Draw the forces”:</b> never draw <i>ma</i> or the net force.</li><li><b>“Justify”:</b> give each link. “It slows while moving up, so <i>a</i> points down. So the net force does too, and <i>F</i><sub>N</sub> is less than <i>mg</i>.”</li><li><b>Graphs:</b> <i>a</i> against Σ<i>F</i> has slope 1/<i>m</i>.</li></ul>"
+     "html": "<ul><li><b>“Derive”:</b> start with <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>. Then put in your diagram’s forces, in letters.</li><li><b>“Draw the forces”:</b> real forces only. Never <i>ma</i>, the net force or components.</li><li><b>“Justify”:</b> give each link. “It slows while moving up, so <i>a</i> and the net force point down. So <i>F</i><sub>N</sub> is less than <i>mg</i>.”</li><li><b>Graphs:</b> <i>a</i> against Σ<i>F</i> has slope 1/<i>m</i>.</li></ul>"
     },
     {
      "kind": "demo",
@@ -2596,7 +2595,7 @@
      "steps": [
       "<p>+ follows the string: up the slope for block 1, down for block 2.</p>",
       "<p>Block 1: <i>T</i> − <i>m</i><sub>1</sub><i>g</i> sin <i>θ</i> = <i>m</i><sub>1</sub><i>a</i>. Block 2: <i>m</i><sub>2</sub><i>g</i> − <i>T</i> = <i>m</i><sub>2</sub><i>a</i>.</p>",
-      "<p>Add them, and <i>T</i> cancels: <i>m</i><sub>2</sub><i>g</i> − <i>m</i><sub>1</sub><i>g</i> sin <i>θ</i> = (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>a</i>.</p>",
+      "<p>Add them, and <i>T</i> cancels: <i>m</i><sub>2</sub><i>g</i> − <i>m</i><sub>1</sub><i>g</i> sin <i>θ</i> = (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>a</i>. Divide by the total mass.</p>",
       "<p>For (b), set <i>a</i> = 0: <i>m</i><sub>2</sub><i>g</i> = <i>m</i><sub>1</sub><i>g</i> sin <i>θ</i>.</p>"
      ],
      "answer": "<p>(a) <i>a</i> = (<i>m</i><sub>2</sub> − <i>m</i><sub>1</sub> sin <i>θ</i>)<i>g</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)</p><p>(b) <i>m</i><sub>2</sub> = <i>m</i><sub>1</sub> sin <i>θ</i>. Makes sense: a flat ramp needs no hanging weight, and a vertical one needs equal masses.</p>",
@@ -2659,7 +2658,7 @@
      "kind": "lab",
      "title": "In the lab: a cart and a hanging weight",
      "more": true,
-     "html": "<p>Test <i>a</i> = Σ<i>F</i>/<i>m</i> with the cart from the last example.</p><ul><li><b>Change:</b> the hanging weight. <b>Measure:</b> <i>a</i>, with a motion sensor.</li><li><b>Keep the total mass the same.</b> Start with small masses on the cart. Move them, one at a time, to the hanger. If you add new ones instead, two things change at once.</li><li><b>Graph</b> <i>a</i> against the hanging weight. The slope is 1/<i>m</i><sub>total</sub>. Here it is 2.0 per kg, so <i>m</i><sub>total</sub> = 1/2.0 = 0.50 kg.</li><li><b>Friction?</b> The line starts to the right of zero: a small weight can’t get the cart moving.</li></ul>"
+     "html": "<p>Test <i>a</i> = Σ<i>F</i>/<i>m</i> with a cart that a hanging weight pulls along a track.</p><ul><li><b>Change:</b> the hanging weight. <b>Measure:</b> <i>a</i>, with a motion sensor.</li><li><b>Keep the total mass the same.</b> Start with small masses on the cart. Move them, one at a time, to the hanger. If you add new ones instead, two things change at once.</li><li><b>Graph</b> <i>a</i> against the hanging weight. The slope is 1/<i>m</i><sub>total</sub>. In the graph below it is 2.0 per kg, so <i>m</i><sub>total</sub> = 1/2.0 = 0.50 kg.</li><li><b>Friction?</b> The line starts to the right of zero: a small weight can’t get the cart moving.</li></ul>"
     },
     {
      "kind": "figures",
@@ -2750,17 +2749,12 @@
  "summary": [
   "<i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>: more net force, more acceleration. More mass, less.",
   "<i>a</i> points the way the <b>net force</b> points, not always the way the object moves.",
-  "Set-up: free-body diagram, + along <i>a</i>, then forces helping minus forces against = <i>ma</i>.",
+  "Setup: free-body diagram, + along <i>a</i>, then forces helping minus forces against = <i>ma</i>.",
   "Frictionless ramp: <i>a</i> = <i>g</i> sin <i>θ</i>, for any mass.",
-  "A scale in an elevator reads <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>), with up as +.",
-  "Objects on a string: take them <b>together</b> for <i>a</i>, then <b>one alone</b> for <i>T</i>.",
-  "Over a pulley, + follows the string. <i>T</i> is the same on both sides."
+  "A scale reads <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>), up as +: more than <i>mg</i> when <i>a</i> points up, less when down.",
+  "Objects on a string, even over a pulley: + follows the string. Take them <b>together</b> for <i>a</i>, then <b>one alone</b> for <i>T</i>."
  ],
  "vocab": [
-  {
-   "term": "Newton’s second law",
-   "def": "Acceleration is net force divided by mass, and points the same way as the net force."
-  },
   {
    "term": "unbalanced forces",
    "def": "Forces that don’t cancel. They leave a net force."
@@ -2770,18 +2764,14 @@
    "def": "What a scale under you reads: the normal force on you."
   },
   {
-   "term": "ideal pulley",
-   "def": "A pulley that turns freely, with almost no mass. It doesn’t change the tension."
-  },
-  {
    "term": "Atwood machine",
    "def": "Two blocks hanging from one string over a pulley."
   }
  ],
  "recall": [
   {
-   "q": "<p>What two things decide an acceleration, and how?</p>",
-   "a": "<p>Net force and mass: <i>a</i> = Σ<i>F</i>/<i>m</i>. Double the net force: <i>a</i> doubles. Double the mass: <i>a</i> halves.</p>"
+   "q": "<p>What decides the size and direction of an acceleration?</p>",
+   "a": "<p>Size: <i>a</i> = Σ<i>F</i>/<i>m</i>. Twice the net force doubles it. Twice the mass halves it. Direction: the way the net force points.</p>"
   },
   {
    "q": "<p>How do we know that <i>a</i> = Σ<i>F</i>/<i>m</i>?</p>",
@@ -2792,24 +2782,20 @@
    "a": "<p>Point + along the acceleration. Forces helping minus forces against equals <i>ma</i>. In a direction with no acceleration, they balance.</p>"
   },
   {
-   "q": "<p>A block slides down a frictionless ramp at angle <i>θ</i>. What is <i>a</i>? Why doesn’t mass matter?</p>",
-   "a": "<p><i>a</i> = <i>g</i> sin <i>θ</i>. Set <i>mg</i> sin <i>θ</i> equal to <i>ma</i>, and <i>m</i> cancels.</p>"
+   "q": "<p>A block slides down a frictionless ramp tilted at <i>θ</i>. What is <i>a</i>? Why doesn’t mass matter?</p>",
+   "a": "<p><i>a</i> = <i>g</i> sin <i>θ</i>. The net force, <i>mg</i> sin <i>θ</i>, equals <i>ma</i>, so <i>m</i> cancels.</p>"
   },
   {
    "q": "<p>When does a scale in an elevator read more than your weight?</p>",
-   "a": "<p>When <i>a</i> points up: speeding up on the way up, or slowing on the way down. <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>), with up as +.</p>"
+   "a": "<p>When <i>a</i> points up: speeding up on the way up, or slowing on the way down. It reads <i>m</i>(<i>g</i> + <i>a</i>), with up as +.</p>"
   },
   {
-   "q": "<p>You pull two blocks joined by a string. How do you find the tension?</p>",
-   "a": "<p>Take both together to get <i>a</i>. Then take one alone, with the string’s pull on it.</p>"
+   "q": "<p>A string joins two blocks, maybe over a pulley. How do you find <i>a</i>, then the tension?</p>",
+   "a": "<p>Let + follow the string. Take both blocks together for <i>a</i>. Then take one alone, with the string’s pull on it, for <i>T</i>.</p>"
   },
   {
-   "q": "<p>Two blocks hang over an ideal pulley. How do you find <i>a</i>?</p>",
-   "a": "<p>Write Σ<i>F</i> = <i>ma</i> for each, with + along the string. Add the two, and <i>T</i> cancels.</p>"
-  },
-  {
-   "q": "<p>A hanging block speeds up downward, pulling a cart. Is the tension equal to its weight?</p>",
-   "a": "<p>No, less. The weight must beat the tension for the block to speed up.</p>"
+   "q": "<p>A hanging block speeds up downward, pulling a cart. Is the tension equal to the block’s weight?</p>",
+   "a": "<p>No, less. The block speeds up downward, so its weight beats the tension.</p>"
   }
  ]
 }

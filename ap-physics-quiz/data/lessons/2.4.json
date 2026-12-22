@@ -3,8 +3,8 @@
  "unit": 2,
  "title": "Newton’s First Law",
  "v": 3,
- "minutes": 15,
- "intro": "<p>Slide a book across a table. It stops almost right away. So it seems that a moving thing needs a push to keep moving. For nearly 2,000 years, most people thought so.</p><p>They were wrong. Here’s why, and how it helps you find unknown forces.</p>",
+ "minutes": 17,
+ "intro": "<p>Slide a book across a table. It stops almost right away. So it seems that a moving thing needs a push to keep moving. For nearly 2,000 years, most people thought so.</p><p>They were wrong. See what really happens, and use it to find unknown forces.</p>",
  "goals": [
   "Explain why a moving object doesn’t need a force to keep moving.",
   "Find an unknown force by balancing forces left–right and up–down.",
@@ -400,12 +400,12 @@
     },
     {
      "kind": "text",
-     "html": "<p>Rising doesn’t need extra pull. The cable had to beat the weight only for a moment, to get the elevator <em>started</em>. After that the forces balance, and it keeps its 3 m/s on its own.</p><p>We write the net force as Σ<i>F</i> (Σ, sigma, means “add up”). When Σ<i>F</i> = 0, the forces balance. That is <b>translational equilibrium</b> (“translational” means moving from place to place, not spinning).</p>"
+     "html": "<p>Rising doesn’t need extra pull. The cable had to beat the weight only for a moment, to get the elevator <em>started</em>. Then the pull drops back to equal the weight, and the elevator keeps its 3 m/s.</p><p>We write the net force as Σ<i>F</i> (Σ, sigma, means “add up”). When Σ<i>F</i> = 0, the forces balance. That is <b>translational equilibrium</b> (“translational” means moving from place to place, not spinning).</p>"
     },
     {
      "kind": "derive",
      "title": "Where Σ<i>F</i><sub>x</sub> = 0 and Σ<i>F</i><sub>y</sub> = 0 come from",
-     "start": "<p>Newton’s second law (topic 2.2) says <i>a</i> = Σ<i>F</i>/<i>m</i>.</p>",
+     "start": "<p>Newton’s second law (topic 2.2) says acceleration is net force divided by mass: <i>a</i> = Σ<i>F</i>/<i>m</i>.</p>",
      "steps": [
       {
        "text": "<p>If the forces balance, the net force is zero.</p>",
@@ -1287,7 +1287,7 @@
         "Σ<i>F</i><sub>x</sub> = (100 N)(0.80) − <i>f</i><sub>k</sub> = 0",
         "<i>f</i><sub>k</sub> = 80 N"
        ],
-       "note": "<p>Friction only has to match the sideways part of the pull.</p>"
+       "note": "<p>Friction only has to match the horizontal part of the pull.</p>"
       },
       {
        "title": "Find the missing pull",
@@ -1865,7 +1865,7 @@
     {
      "kind": "exam",
      "title": "How the AP exam asks this",
-     "html": "<ul><li><b>“Constant velocity” or “at rest”</b> is a clue. Write Σ<i>F</i><sub>x</sub> = 0 and Σ<i>F</i><sub>y</sub> = 0.</li><li><b>“Justify”:</b> give every link. “The velocity is constant, so <i>a</i> = 0, so the net force is zero, so <i>T</i> = <i>mg</i>.”</li><li><b>“Derive”:</b> draw the free-body diagram. Start from the sheet’s <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>, with <i>a</i> = 0.</li><li><b>“Sketch”:</b> in a balanced direction, the velocity–time graph is flat. In an unbalanced one, it slopes.</li></ul>"
+     "html": "<ul><li><b>“Constant velocity” or “at rest”</b> is a clue. Write Σ<i>F</i><sub>x</sub> = 0 and Σ<i>F</i><sub>y</sub> = 0.</li><li><b>“Justify”:</b> give every link. “The elevator’s velocity is constant, so <i>a</i> = 0, so the net force is zero, so <i>T</i> = <i>mg</i>.”</li><li><b>“Derive”:</b> draw the free-body diagram. Start from the sheet’s <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>, with <i>a</i> = 0.</li><li><b>“Sketch”:</b> in a balanced direction, the velocity–time graph is flat. In an unbalanced one, it slopes.</li></ul>"
     },
     {
      "kind": "check",
