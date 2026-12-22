@@ -1,0 +1,4100 @@
+{
+ "topic": "4.2",
+ "unit": 4,
+ "title": "Change in Momentum and Impulse",
+ "v": 3,
+ "minutes": 17,
+ "intro": "<p>Jump down from a low wall. Land with stiff legs, and it hurts. Bend your knees, and it doesn’t.</p><p>You reach the ground at the same speed both times. You end at rest both times. So why is one landing so much gentler?</p>",
+ "goals": [
+  "Find a change in momentum, with its sign, even in a bounce.",
+  "Explain why a longer stop means a smaller force.",
+  "Use impulse = change in momentum to find a force, a time or a velocity.",
+  "Read impulse from a force–time graph, and net force from a momentum–time graph."
+ ],
+ "before": [
+  "1.2",
+  "1.3",
+  "2.5",
+  "3.2",
+  "4.1"
+ ],
+ "sections": [
+  {
+   "title": "Change in momentum: final minus starting",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two rows, before and after. Before: a clay ball and a rubber ball each move right at 5 m/s toward a wall. After: the clay ball is stuck to the wall, at rest. The rubber ball moves left at 4 m/s.",
+       "items": [
+        {
+         "k": "text",
+         "x": 72,
+         "y": -6,
+         "text": "<b>before</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 258,
+         "y": -6,
+         "text": "<b>after</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "wall",
+         "x": 140,
+         "y1": 14,
+         "y2": 58,
+         "side": "right"
+        },
+        {
+         "k": "ball",
+         "x": 34,
+         "y": 36,
+         "r": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          48,
+          36
+         ],
+         "to": [
+          98,
+          36
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 72,
+         "y": 23,
+         "text": "5 m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 34,
+         "y": 58,
+         "text": "clay",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 320,
+         "y1": 14,
+         "y2": 58,
+         "side": "right"
+        },
+        {
+         "k": "ball",
+         "x": 308,
+         "y": 36,
+         "r": 12
+        },
+        {
+         "k": "text",
+         "x": 286,
+         "y": 36,
+         "text": "at rest",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "wall",
+         "x": 140,
+         "y1": 78,
+         "y2": 122,
+         "side": "right"
+        },
+        {
+         "k": "ball",
+         "x": 34,
+         "y": 100,
+         "r": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          48,
+          100
+         ],
+         "to": [
+          98,
+          100
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 72,
+         "y": 87,
+         "text": "5 m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 34,
+         "y": 122,
+         "text": "rubber",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 320,
+         "y1": 78,
+         "y2": 122,
+         "side": "right"
+        },
+        {
+         "k": "ball",
+         "x": 282,
+         "y": 100,
+         "r": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          268,
+          100
+         ],
+         "to": [
+          228,
+          100
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 248,
+         "y": 87,
+         "text": "4 m/s",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "Two 2 kg balls hit a wall. The clay sticks. The rubber ball bounces back. <b>Right is +.</b>"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Momentum is <i>p</i> = <i>mv</i>, with a sign for direction (topic 4.1). Both balls start with <i>p</i><sub>0</sub> = (2 kg)(+5 m/s) = +10 kg·m/s.</p><p>How much does each one <b>change</b>? As with velocity, subtract: final minus starting.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "Δ<i>p</i> = <i>p</i> − <i>p</i><sub>0</sub>",
+       "sheet": false,
+       "say": "<p>Δ (“delta”) means “change in.” <i>p</i> is the momentum after, and <i>p</i><sub>0</sub> is the momentum before. Keep their <b>signs</b>.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A number line of momentum. The clay ball’s arrow runs from +10 to 0: a change of −10. The rubber ball’s arrow runs from +10, past 0, to −8: a change of −18.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           290,
+           8
+          ],
+          [
+           290,
+           118
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           8
+          ],
+          [
+           170,
+           118
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           74,
+           58
+          ],
+          [
+           74,
+           118
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 298,
+         "y": 30,
+         "text": "clay",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          290,
+          30
+         ],
+         "to": [
+          170,
+          30
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 230,
+         "y": 16,
+         "text": "Δ<i>p</i> = −10",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 298,
+         "y": 78,
+         "text": "rubber",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          290,
+          78
+         ],
+         "to": [
+          74,
+          78
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 230,
+         "y": 64,
+         "text": "Δ<i>p</i> = −18",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          40,
+          118
+         ],
+         "to": [
+          330,
+          118
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 336,
+         "y": 118,
+         "text": "<i>p</i>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           74,
+           114
+          ],
+          [
+           74,
+           122
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           114
+          ],
+          [
+           170,
+           122
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           290,
+           114
+          ],
+          [
+           290,
+           122
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 74,
+         "y": 133,
+         "text": "−8",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 133,
+         "text": "0",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 290,
+         "y": 133,
+         "text": "+10",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 290,
+         "y": 148,
+         "text": "before",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "Momentum in kg·m/s. Each arrow runs from the momentum before to the momentum after."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<ul><li>Clay: it ends at rest, so <i>p</i> = 0.<br>Δ<i>p</i> = 0 − 10 = −10 kg·m/s</li><li>Rubber: it ends moving left, so <i>p</i> = (2 kg)(−4 m/s) = −8 kg·m/s.<br>Δ<i>p</i> = −8 − 10 = −18 kg·m/s</li></ul><p>The bounce is the <b>bigger</b> change. The wall stops the ball, then also sends it back. The minus signs mean both changes point left.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: subtracting the sizes",
+     "html": "<p>10 − 8 = 2 is wrong. A bounce flips the sign, so the sizes <b>add</b>: 10 + 8 = 18.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A 3 kg ball moves left at 4 m/s, hits a wall, and bounces back right at 2 m/s. Right is +. What is Δ<i>p</i>?</p>",
+     "choices": [
+      "−18 kg·m/s",
+      "−6 kg·m/s",
+      "+6 kg·m/s",
+      "+18 kg·m/s"
+     ],
+     "answer": 3,
+     "explain": "<p><b><i>p</i><sub>0</sub> = −12 and <i>p</i> = +6, so Δ<i>p</i> = 6 − (−12) = +18 kg·m/s, to the right.</b></p><ul><li>−18 is starting minus final.</li><li>−6 drops a sign: 6 − 12.</li><li>+6 is just the final momentum.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "A net force changes momentum",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A cart at 0, 1, 2 and 3 seconds. The force on it is the same each time. Its momentum arrow grows by the same amount each second: 0, 10, 20, 30.",
+       "items": [
+        {
+         "k": "text",
+         "x": 20,
+         "y": -8,
+         "text": "time",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 318,
+         "y": -8,
+         "text": "<i>p</i> (kg·m/s)",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 44,
+         "x2": 286,
+         "y": 34
+        },
+        {
+         "k": "cart",
+         "x": 104,
+         "ground": 34,
+         "w": 44
+        },
+        {
+         "k": "text",
+         "x": 20,
+         "y": 14,
+         "text": "0 s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          48,
+          14
+         ],
+         "to": [
+          82,
+          14
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 318,
+         "y": 14,
+         "text": "0",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "ground",
+         "x1": 44,
+         "x2": 286,
+         "y": 78
+        },
+        {
+         "k": "cart",
+         "x": 114,
+         "ground": 78,
+         "w": 44
+        },
+        {
+         "k": "text",
+         "x": 20,
+         "y": 58,
+         "text": "1 s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          58,
+          58
+         ],
+         "to": [
+          92,
+          58
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 318,
+         "y": 58,
+         "text": "10",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          136,
+          58
+         ],
+         "to": [
+          158,
+          58
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ground",
+         "x1": 44,
+         "x2": 286,
+         "y": 122
+        },
+        {
+         "k": "cart",
+         "x": 144,
+         "ground": 122,
+         "w": 44
+        },
+        {
+         "k": "text",
+         "x": 20,
+         "y": 102,
+         "text": "2 s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          88,
+          102
+         ],
+         "to": [
+          122,
+          102
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 318,
+         "y": 102,
+         "text": "20",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          166,
+          102
+         ],
+         "to": [
+          210,
+          102
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ground",
+         "x1": 44,
+         "x2": 286,
+         "y": 166
+        },
+        {
+         "k": "cart",
+         "x": 194,
+         "ground": 166,
+         "w": 44
+        },
+        {
+         "k": "text",
+         "x": 20,
+         "y": 146,
+         "text": "3 s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          138,
+          146
+         ],
+         "to": [
+          172,
+          146
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 318,
+         "y": 146,
+         "text": "30",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          216,
+          146
+         ],
+         "to": [
+          282,
+          146
+         ],
+         "kind": "vel"
+        }
+       ],
+       "caption": "A 5 kg cart starts from rest. Blue: the net force, 10 N the whole time. Green: its momentum."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Every second, the 10 N force adds 10 kg·m/s. A 20 N force would add 20.</p><p>So the net force is how much the momentum changes <b>each second</b>. That’s called its <b>rate of change</b>.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>F</i><sub>net</sub> = Δ<i>p</i>/Δ<i>t</i> comes from",
+     "start": "<p>Start with Newton’s second law for a constant mass, Σ<i>F</i> = <i>ma</i> (topic 2.5). Here Σ<i>F</i> is written <i>F</i><sub>net</sub>, the <b>net external force</b>: every force from outside the system, added with signs.</p>",
+     "steps": [
+      {
+       "text": "<p>Acceleration is the change in velocity ÷ the time it takes, Δ<i>t</i>.</p>",
+       "eq": "<i>F</i><sub>net</sub> = <i>m</i>Δ<i>v</i>/Δ<i>t</i>"
+      },
+      {
+       "text": "<p><i>m</i>Δ<i>v</i> is <i>mv</i> after minus <i>mv</i> before. That’s the change in momentum.</p>",
+       "eq": "<i>m</i>Δ<i>v</i> = <i>mv</i> − <i>mv</i><sub>0</sub> = Δ<i>p</i>"
+      },
+      {
+       "text": "<p>Swap it in.</p>",
+       "eq": "<i>F</i><sub>net</sub> = Δ<i>p</i>/Δ<i>t</i>"
+      }
+     ],
+     "result": "<i>F</i><sub>net</sub> = Δ<i>p</i>/Δ<i>t</i> = <i>m</i>Δ<i>v</i>/Δ<i>t</i> = <i>ma</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>net</sub>",
+       "means": "net external force on the system",
+       "unit": "N"
+      },
+      {
+       "sym": "Δ<i>p</i>",
+       "means": "change in momentum",
+       "unit": "kg·m/s"
+      },
+      {
+       "sym": "Δ<i>t</i>",
+       "means": "time the change takes",
+       "unit": "s"
+      }
+     ],
+     "when": "<p>Δ<i>p</i>/Δ<i>t</i> works for any object or system. The <i>ma</i> part needs a mass that stays constant.</p>",
+     "sense": "<p>If <i>F</i><sub>net</sub> = 0, then Δ<i>p</i> = 0. With no net force, the momentum stays the same.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Momentum against time: a straight line up from 0 to 30 in 3 s, flat at 30 until 5 s, then a steep straight line down to 10 at 6 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Momentum (kg·m/s)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 40,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           3,
+           30
+          ],
+          [
+           5,
+           30
+          ],
+          [
+           6,
+           10
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "caption": "The same cart. The push stops at 3 s. From 5 s to 6 s, it is pulled backward."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The slope of this graph is rise ÷ run, which is Δ<i>p</i>/Δ<i>t</i>. So on a momentum–time graph, <b>the slope is the net force</b>.</p><ul><li>0 to 3 s: (30 kg·m/s)/(3 s) = 10 N</li><li>3 to 5 s: flat, so 0 N</li><li>5 to 6 s: (−20 kg·m/s)/(1 s) = −20 N, backward</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>The graph shows a toy car’s momentum. When is the net force on it the <b>largest</b> in size?</p>",
+     "choices": [
+      "0 to 2 s",
+      "2 to 4 s",
+      "4 to 5 s",
+      "5 to 6 s"
+     ],
+     "answer": 2,
+     "explain": "<p><b>The line is steepest from 4 to 5 s: the slope is −8 N.</b> The minus sign only shows direction.</p><ul><li>0 to 2 s: only 4 N.</li><li>2 to 4 s: lots of momentum, but it isn’t changing, so 0 N.</li><li>5 to 6 s: at rest, so 0 N.</li></ul>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Momentum against time for a toy car: up from 0 to 8 between 0 and 2 s, flat at 8 from 2 to 4 s, down to 0 between 4 and 5 s, and flat at 0 from 5 to 6 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Momentum (kg·m/s)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           8
+          ],
+          [
+           4,
+           8
+          ],
+          [
+           5,
+           0
+          ],
+          [
+           6,
+           0
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>Sand falls straight down into a rolling cart. The track has no friction. To keep the cart at <b>constant velocity</b>, do you have to push it?</p>",
+     "choices": [
+      "No: the velocity is constant, so the net force is zero",
+      "Yes, forward: the falling sand has to gain forward momentum",
+      "Yes, backward: the extra mass speeds the cart up",
+      "No: sand that falls straight down can’t affect the cart"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The mass is growing, so <i>mv</i> grows even though <i>v</i> doesn’t. A growing momentum needs a net force: <i>F</i><sub>net</sub> = Δ<i>p</i>/Δ<i>t</i>.</b> When mass changes, the AP exam asks only for reasoning like this, not numbers.</p><ul><li>“Constant velocity, so zero force” is true only when the mass is constant.</li><li>Extra mass doesn’t speed the cart up. Without your push, it would slow down.</li><li>The sand starts with no forward momentum. The cart has to drag it along.</li></ul>",
+     "more": true,
+     "title": "Quick check: sand falls into a moving cart"
+    }
+   ]
+  },
+  {
+   "title": "Impulse: force × time",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two people landing. Left: stiff legs, a tall force arrow and a short time bar. Right: bent knees, a short force arrow and a long time bar.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 330,
+         "y": 140
+        },
+        {
+         "k": "person",
+         "x": 60,
+         "ground": 140,
+         "h": 80
+        },
+        {
+         "k": "arrow",
+         "from": [
+          104,
+          140
+         ],
+         "to": [
+          104,
+          30
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 82,
+         "y": 8,
+         "text": "<b>stiff legs</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "ball",
+         "x": 231,
+         "y": 86,
+         "r": 10
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           229,
+           96
+          ],
+          [
+           220,
+           120
+          ],
+          [
+           240,
+           126
+          ],
+          [
+           230,
+           140
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           228,
+           101
+          ],
+          [
+           249,
+           108
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          276,
+          140
+         ],
+         "to": [
+          276,
+          118
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 250,
+         "y": 8,
+         "text": "<b>bent knees</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          72,
+          166
+         ],
+         "to": [
+          92,
+          166
+         ]
+        },
+        {
+         "k": "text",
+         "x": 82,
+         "y": 182,
+         "text": "short time",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          200,
+          166
+         ],
+         "to": [
+          300,
+          166
+         ]
+        },
+        {
+         "k": "text",
+         "x": 250,
+         "y": 182,
+         "text": "long time",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "The same jump, landed two ways. Blue: the average net force during the stop."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Same person, same speed at the ground, and both end at rest. So <b>Δ<i>p</i> is the same</b>. Only the time is different.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "The impulse–momentum theorem: where <i>J</i> = <i>F</i><sub>avg</sub>Δ<i>t</i> = Δ<i>p</i> comes from",
+     "start": "<p>Start with <i>F</i><sub>net</sub> = Δ<i>p</i>/Δ<i>t</i> from the last section.</p>",
+     "steps": [
+      {
+       "text": "<p>In a real landing, the force keeps changing. Over the whole stop, Δ<i>p</i>/Δ<i>t</i> gives its average.</p>",
+       "eq": "<i>F</i><sub>avg</sub> = Δ<i>p</i>/Δ<i>t</i>"
+      },
+      {
+       "text": "<p>Multiply both sides by Δ<i>t</i>.</p>",
+       "eq": "<i>F</i><sub>avg</sub>Δ<i>t</i> = Δ<i>p</i>"
+      },
+      {
+       "text": "<p>Force × time has its own name: <b>impulse</b>, <i>J</i>.</p>",
+       "eq": "<i>J</i> = <i>F</i><sub>avg</sub>Δ<i>t</i> = Δ<i>p</i>"
+      }
+     ],
+     "result": "<i>J</i> = <i>F</i><sub>avg</sub>Δ<i>t</i> = Δ<i>p</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>J</i>",
+       "means": "impulse on the system",
+       "unit": "N·s"
+      },
+      {
+       "sym": "<i>F</i><sub>avg</sub>",
+       "means": "average net external force",
+       "unit": "N"
+      },
+      {
+       "sym": "Δ<i>t</i>",
+       "means": "time the force acts",
+       "unit": "s"
+      },
+      {
+       "sym": "Δ<i>p</i>",
+       "means": "change in the system’s momentum",
+       "unit": "kg·m/s"
+      }
+     ],
+     "when": "<p>Any object or system, if <i>F</i><sub>avg</sub> is the average <b>net external</b> force.</p>",
+     "sense": "<p>1 N is 1 kg·m/s<sup>2</sup>, so 1 N·s is 1 kg·m/s.</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>So <b>impulse</b> (average net force × time) <b>equals the change in momentum</b>. It’s a vector, and it points the way the net force points.</p><p>Now the landing makes sense. Δ<i>p</i> is fixed, so a longer Δ<i>t</i> means a smaller <i>F</i><sub>avg</sub>. Air bags and gym mats work the same way.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Stop it slowly, or bounce it",
+     "intro": "<p>A 2 kg ball moves left at 6 m/s and hits a wall. Right is +, so <i>p</i><sub>0</sub> = −12 kg·m/s.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time touching the wall",
+       "sym": "Δ<i>t</i>",
+       "min": 0.1,
+       "max": 0.5,
+       "step": 0.1,
+       "value": 0.1,
+       "unit": "s"
+      },
+      {
+       "id": "v",
+       "label": "Velocity after the hit",
+       "sym": "<i>v</i>",
+       "min": 0,
+       "max": 6,
+       "step": 3,
+       "value": 0,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "D",
+       "label": "Change in momentum",
+       "sym": "Δ<i>p</i>",
+       "expr": "2*v+12",
+       "unit": "kg·m/s",
+       "digits": 0
+      },
+      {
+       "id": "F",
+       "label": "Average force from the wall",
+       "sym": "<i>F</i><sub>avg</sub>",
+       "expr": "D/t",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three rows. Before: the ball moves left at 6 m/s. During: the wall pushes it to the right with {F|0} N for {t|1} s. After: it moves right at {v|0} m/s.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 70,
+         "y1": 4,
+         "y2": 144,
+         "side": "left"
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 24,
+         "text": "before",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 74,
+         "text": "during",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 124,
+         "text": "after",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 190,
+         "y": 24,
+         "r": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          178,
+          24
+         ],
+         "to": [
+          118,
+          24
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 212,
+         "y": 24,
+         "text": "6 m/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "ball",
+         "x": 82,
+         "y": 74,
+         "r": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          94,
+          74
+         ],
+         "to": [
+          "=94+0.8*F",
+          74
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": "=102+0.8*F",
+         "y": 74,
+         "text": "{F|0} N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "ball",
+         "x": "=if(v>0,110,82)",
+         "y": 124,
+         "r": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=if(v>0,122,94)",
+          124
+         ],
+         "to": [
+          "=if(v>0,122,94)+10*v",
+          124
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": "=if(v>0,132,102)+10*v",
+         "y": 124,
+         "text": "{v|0} m/s",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "Green: velocity. Blue: the wall’s average force."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Average force against time touching the wall, for a change in momentum of {D|0} kg·m/s. The curve falls as the time grows. At {t|1} s it is {F|0} N.",
+       "xLabel": "Time touching the wall (s)",
+       "yLabel": "Average force (N)",
+       "x": {
+        "min": 0,
+        "max": 0.6,
+        "ticks": [
+         0,
+         0.1,
+         0.2,
+         0.3,
+         0.4,
+         0.5,
+         0.6
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 250,
+        "ticks": [
+         0,
+         50,
+         100,
+         150,
+         200,
+         250
+        ]
+       },
+       "curves": [
+        {
+         "name": "average force",
+         "y": "D/x",
+         "from": "0.1",
+         "to": "0.5"
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "F",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. Δ<i>p</i> stays the same. Take 5 times as long to stop, and the force drops to one fifth: 120 N to 24 N.</p>",
+      "<p>Press Reset, then set the velocity after the hit to 6 m/s. Δ<i>p</i> doubles, so the force does too: 240 N.</p>"
+     ]
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>F</i><sub>avg</sub>Δ<i>t</i> = Δ<i>p</i>",
+     "intro": "<p>Choose which way is +. Then write momentum after − momentum before.</p>",
+     "items": [
+      {
+       "title": "Hit a baseball back",
+       "situation": "<p>A 0.15 kg ball comes in at 40 m/s. The bat sends it straight back at 40 m/s after a 0.002 s hit. What is the average force on the ball?</p>",
+       "setup": [
+        "the way the bat hits it is +",
+        "Δ<i>p</i> = (0.15 kg)(40 m/s) − (0.15 kg)(−40 m/s) = 12 kg·m/s",
+        "<i>F</i><sub>avg</sub> = (12 kg·m/s)/(0.002 s) = 6,000 N"
+       ],
+       "note": "<p>Its weight, 1.5 N, is too small to matter.</p>"
+      },
+      {
+       "title": "How long to stop?",
+       "situation": "<p>A 1,000 kg car moves at 20 m/s. Braking puts a net force of 5,000 N on it, backward. How long until it stops?</p>",
+       "setup": [
+        "forward is +",
+        "(−5,000 N)Δ<i>t</i> = 0 − (1,000 kg)(20 m/s)",
+        "Δ<i>t</i> = (−20,000 kg·m/s)/(−5,000 N) = 4 s"
+       ]
+      },
+      {
+       "title": "Get Newton’s second law back",
+       "situation": "<p>The mass is constant. Turn <i>F</i><sub>avg</sub>Δ<i>t</i> = Δ<i>p</i> into Newton’s second law.</p>",
+       "setup": [
+        "<i>F</i><sub>avg</sub>Δ<i>t</i> = <i>mv</i> − <i>mv</i><sub>0</sub> = <i>m</i>Δ<i>v</i>",
+        "<i>F</i><sub>avg</sub> = <i>m</i>Δ<i>v</i>/Δ<i>t</i> = <i>ma</i>"
+       ],
+       "note": "<p>This is how AP words it: the second law comes from the theorem.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Units and symbols",
+     "html": "<ul><li>Impulse is in N·s, the same as kg·m/s.</li><li>Slanted <i>J</i> is impulse. Upright J is the joule, a unit of energy.</li><li>Short hits are timed in milliseconds. 1 ms = 0.001 s.</li><li>Typical size: kicking a soccer ball takes about 10 N·s.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>An egg dropped on the floor breaks. Dropped from the same height onto a pillow, it doesn’t. (No bounce either time.) Compared with the floor, the pillow gives the egg …</p>",
+     "choices": [
+      "a smaller impulse and a smaller average force",
+      "the same impulse, but a smaller average force",
+      "a bigger impulse, because it acts for longer",
+      "a smaller change in momentum"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Both eggs land at the same speed and end at rest. Same Δ<i>p</i>, so the same impulse.</b> The pillow makes the stop longer, so the force is smaller.</p><ul><li>“Smaller impulse” mixes up impulse and force.</li><li>“Bigger impulse” forgets that the force is smaller.</li><li>“Smaller change”: no, both eggs lose the same speed.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: a catch, a slide, and a ball in the air",
+     "intro": "<p>Each one is <i>F</i><sub>avg</sub>Δ<i>t</i> = Δ<i>p</i>.</p>",
+     "items": [
+      {
+       "title": "Catch with a moving glove",
+       "situation": "<p>A 0.15 kg ball comes in at 20 m/s. You let your glove move back, so the stop takes 0.10 s. What is the average force on the ball?</p>",
+       "setup": [
+        "the ball’s direction is +",
+        "Δ<i>p</i> = 0 − (0.15 kg)(20 m/s) = −3.0 kg·m/s",
+        "<i>F</i><sub>avg</sub> = (−3.0 kg·m/s)/(0.10 s) = −30 N"
+       ],
+       "note": "<p>The minus sign means backward, against the motion. Hold the glove still so the stop takes 0.010 s, and it’s 300 N.</p>"
+      },
+      {
+       "title": "Slide to a stop",
+       "situation": "<p>A box of mass <i>m</i> slides across a level floor at <i>v</i><sub>0</sub>. The coefficient of kinetic friction is <i>μ</i><sub>k</sub>. How long until it stops?</p>",
+       "setup": [
+        "forward is +: net force = friction = −<i>μ</i><sub>k</sub><i>mg</i>",
+        "−<i>μ</i><sub>k</sub><i>mg</i>Δ<i>t</i> = 0 − <i>mv</i><sub>0</sub>",
+        "Δ<i>t</i> = <i>v</i><sub>0</sub>/(<i>μ</i><sub>k</sub><i>g</i>)"
+       ],
+       "note": "<p>The mass cancels. In topic 3.2, work gave you the distance of this slide. Impulse gives you the time.</p>"
+      },
+      {
+       "title": "A ball thrown straight up",
+       "situation": "<p>You throw a ball up at <i>v</i><sub>0</sub> and catch it at the same height, moving down at <i>v</i><sub>0</sub>. Ignore the air. How long is it in the air?</p>",
+       "setup": [
+        "up is +, and the net force is gravity, −<i>mg</i>",
+        "−<i>mg</i>Δ<i>t</i> = <i>m</i>(−<i>v</i><sub>0</sub>) − <i>mv</i><sub>0</sub> = −2<i>mv</i><sub>0</sub>",
+        "Δ<i>t</i> = 2<i>v</i><sub>0</sub>/<i>g</i>"
+       ],
+       "note": "<p>Topic 1.2 gives the same answer.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>You push a 1 kg cart and a 4 kg cart, each from rest. The net force and the time are the same for both. Which cart ends with more momentum?</p>",
+     "choices": [
+      "The 1 kg cart, because it ends up faster",
+      "The 4 kg cart, because it has more mass",
+      "Neither: they end with the same momentum",
+      "You can’t tell without knowing the force"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Same force × same time = same impulse, so the same Δ<i>p</i>.</b> Both start at 0, so both end the same.</p><ul><li>The light cart is faster, but it has less mass. In <i>mv</i>, these balance.</li><li>The heavy cart has more mass, but it is slower.</li><li>You don’t need the force. “The same” is enough.</li></ul><p>The light cart does get more <em>kinetic energy</em>. It moves farther while you push, so you do more work on it (topic 3.2).</p>",
+     "more": true,
+     "title": "Quick check: same push, same time, different masses"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Seen from above, a ball hits a wall at an angle. It bounces off at the same speed and the same angle. Which way does the wall’s impulse on the ball point?</p>",
+     "choices": [
+      "Along the wall, the way the ball keeps moving",
+      "Straight into the wall",
+      "There is no impulse, because the speed didn’t change",
+      "Straight out from the wall"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Only the part of the velocity toward the wall changes: it flips. So Δ<i>p</i>, and the impulse, points straight out from the wall.</b></p><ul><li>Along the wall, the velocity doesn’t change at all.</li><li>“Into the wall” is the ball’s push on the wall.</li><li>The speed is the same, but the direction isn’t. Momentum is a vector.</li></ul>",
+     "more": true,
+     "title": "Quick check: a bounce at an angle",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Seen from above: a wall on the right side. A ball comes in from the lower left at an angle, hits the wall, and leaves toward the upper left at the same angle.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 190,
+         "y1": 0,
+         "y2": 160,
+         "side": "right"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           190,
+           80
+          ],
+          [
+           60,
+           80
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 62,
+         "y": 148,
+         "r": 9
+        },
+        {
+         "k": "arrow",
+         "from": [
+          71,
+          142.6
+         ],
+         "to": [
+          121,
+          112.6
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           124,
+           110.8
+          ],
+          [
+           178,
+           80
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           178,
+           80
+          ],
+          [
+           124,
+           49.2
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 104,
+         "y": 37.8,
+         "r": 9
+        },
+        {
+         "k": "arrow",
+         "from": [
+          95,
+          32.6
+         ],
+         "to": [
+          45,
+          4.1
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 72,
+         "y": 122,
+         "text": "in",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 76,
+         "y": 8,
+         "text": "out",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "<i>F</i><sub>avg</sub> is the <i>net</i> force",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "long": 88,
+       "alt": "Free-body diagram of you while you land: the floor’s push up is twice as long as gravity’s pull down. The acceleration points up.",
+       "caption": "You, while your knees bend. You’re moving down but slowing, so you accelerate up. The floor’s push must be bigger than your weight.",
+       "accel": {
+        "dir": 90
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>N</sub>",
+         "dir": 90,
+         "size": 1200
+        },
+        {
+         "label": "<i>F</i><sub>g</sub>",
+         "dir": 270,
+         "size": 600
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Δ<i>p</i>/Δ<i>t</i> gives you the two forces together: the floor’s push <b>minus</b> your weight.</p><p>To find one force, draw them all first. Then solve for it.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Bend your knees",
+     "problem": "<p>You have a mass of 60 kg. You reach the floor moving down at 5 m/s, and your bent knees stop you in 0.5 s.</p><p>(a) What is the average net force on you?<br>(b) How hard does the floor push, on average?<br>(c) Stiff legs stop you in 0.1 s. What are both forces now?</p>",
+     "steps": [
+      "<p><b>Momentum, with up as +.</b> <i>p</i><sub>0</sub> = (60 kg)(−5 m/s) = −300 kg·m/s. At rest, <i>p</i> = 0. So Δ<i>p</i> = 0 − (−300) = +300 kg·m/s.</p>",
+      "<p><b>(a) Net force:</b> <i>F</i><sub>avg</sub> = Δ<i>p</i>/Δ<i>t</i> = (300 kg·m/s)/(0.5 s) = 600 N, up.</p>",
+      "<p><b>(b) Floor’s push:</b> your weight is (60 kg)(10 m/s<sup>2</sup>) = 600 N.<br><i>F</i><sub>N</sub> − 600 N = 600 N, so <i>F</i><sub>N</sub> = 1,200 N.</p>",
+      "<p><b>(c) Stiff legs:</b> net force = (300 kg·m/s)/(0.1 s) = 3,000 N.<br><i>F</i><sub>N</sub> = 3,000 N + 600 N = 3,600 N.</p>"
+     ],
+     "answer": "<p>(a) 600 N, up.<br>(b) 1,200 N, twice your weight.<br>(c) Net force 3,000 N, up. Floor’s push 3,600 N, six times your weight.</p>"
+    }
+   ]
+  },
+  {
+   "title": "When the force changes, use the area",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Force on a soccer ball against time. The force rises smoothly from 0 to a peak of 2,000 N at 0.005 s and drops back to 0 at 0.010 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Net force (N)",
+       "x": {
+        "min": 0,
+        "max": 0.012,
+        "ticks": [
+         0,
+         0.005,
+         0.01
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 2000,
+        "ticks": [
+         0,
+         500,
+         1000,
+         1500,
+         2000
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           0.0001,
+           2.0
+          ],
+          [
+           0.0002,
+           7.9
+          ],
+          [
+           0.0003,
+           17.7
+          ],
+          [
+           0.0004,
+           31.4
+          ],
+          [
+           0.0005,
+           48.9
+          ],
+          [
+           0.0006,
+           70.2
+          ],
+          [
+           0.0007,
+           95.2
+          ],
+          [
+           0.0008,
+           123.7
+          ],
+          [
+           0.0009,
+           155.7
+          ],
+          [
+           0.001,
+           191.0
+          ],
+          [
+           0.0011,
+           229.5
+          ],
+          [
+           0.0012,
+           271.0
+          ],
+          [
+           0.0013,
+           315.5
+          ],
+          [
+           0.0014,
+           362.6
+          ],
+          [
+           0.0015,
+           412.2
+          ],
+          [
+           0.0016,
+           464.2
+          ],
+          [
+           0.0017,
+           518.2
+          ],
+          [
+           0.0018,
+           574.2
+          ],
+          [
+           0.0019,
+           631.9
+          ],
+          [
+           0.002,
+           691.0
+          ],
+          [
+           0.0021,
+           751.3
+          ],
+          [
+           0.0022,
+           812.6
+          ],
+          [
+           0.0023,
+           874.7
+          ],
+          [
+           0.0024,
+           937.2
+          ],
+          [
+           0.0025,
+           1000.0
+          ],
+          [
+           0.0026,
+           1062.8
+          ],
+          [
+           0.0027,
+           1125.3
+          ],
+          [
+           0.0028,
+           1187.4
+          ],
+          [
+           0.0029,
+           1248.7
+          ],
+          [
+           0.003,
+           1309.0
+          ],
+          [
+           0.0031,
+           1368.1
+          ],
+          [
+           0.0032,
+           1425.8
+          ],
+          [
+           0.0033,
+           1481.8
+          ],
+          [
+           0.0034,
+           1535.8
+          ],
+          [
+           0.0035,
+           1587.8
+          ],
+          [
+           0.0036,
+           1637.4
+          ],
+          [
+           0.0037,
+           1684.5
+          ],
+          [
+           0.0038,
+           1729.0
+          ],
+          [
+           0.0039,
+           1770.5
+          ],
+          [
+           0.004,
+           1809.0
+          ],
+          [
+           0.0041,
+           1844.3
+          ],
+          [
+           0.0042,
+           1876.3
+          ],
+          [
+           0.0043,
+           1904.8
+          ],
+          [
+           0.0044,
+           1929.8
+          ],
+          [
+           0.0045,
+           1951.1
+          ],
+          [
+           0.0046,
+           1968.6
+          ],
+          [
+           0.0047,
+           1982.3
+          ],
+          [
+           0.0048,
+           1992.1
+          ],
+          [
+           0.0049,
+           1998.0
+          ],
+          [
+           0.005,
+           2000.0
+          ],
+          [
+           0.0051,
+           1998.0
+          ],
+          [
+           0.0052,
+           1992.1
+          ],
+          [
+           0.0053,
+           1982.3
+          ],
+          [
+           0.0054,
+           1968.6
+          ],
+          [
+           0.0055,
+           1951.1
+          ],
+          [
+           0.0056,
+           1929.8
+          ],
+          [
+           0.0057,
+           1904.8
+          ],
+          [
+           0.0058,
+           1876.3
+          ],
+          [
+           0.0059,
+           1844.3
+          ],
+          [
+           0.006,
+           1809.0
+          ],
+          [
+           0.0061,
+           1770.5
+          ],
+          [
+           0.0062,
+           1729.0
+          ],
+          [
+           0.0063,
+           1684.5
+          ],
+          [
+           0.0064,
+           1637.4
+          ],
+          [
+           0.0065,
+           1587.8
+          ],
+          [
+           0.0066,
+           1535.8
+          ],
+          [
+           0.0067,
+           1481.8
+          ],
+          [
+           0.0068,
+           1425.8
+          ],
+          [
+           0.0069,
+           1368.1
+          ],
+          [
+           0.007,
+           1309.0
+          ],
+          [
+           0.0071,
+           1248.7
+          ],
+          [
+           0.0072,
+           1187.4
+          ],
+          [
+           0.0073,
+           1125.3
+          ],
+          [
+           0.0074,
+           1062.8
+          ],
+          [
+           0.0075,
+           1000.0
+          ],
+          [
+           0.0076,
+           937.2
+          ],
+          [
+           0.0077,
+           874.7
+          ],
+          [
+           0.0078,
+           812.6
+          ],
+          [
+           0.0079,
+           751.3
+          ],
+          [
+           0.008,
+           691.0
+          ],
+          [
+           0.0081,
+           631.9
+          ],
+          [
+           0.0082,
+           574.2
+          ],
+          [
+           0.0083,
+           518.2
+          ],
+          [
+           0.0084,
+           464.2
+          ],
+          [
+           0.0085,
+           412.2
+          ],
+          [
+           0.0086,
+           362.6
+          ],
+          [
+           0.0087,
+           315.5
+          ],
+          [
+           0.0088,
+           271.0
+          ],
+          [
+           0.0089,
+           229.5
+          ],
+          [
+           0.009,
+           191.0
+          ],
+          [
+           0.0091,
+           155.7
+          ],
+          [
+           0.0092,
+           123.7
+          ],
+          [
+           0.0093,
+           95.2
+          ],
+          [
+           0.0094,
+           70.2
+          ],
+          [
+           0.0095,
+           48.9
+          ],
+          [
+           0.0096,
+           31.4
+          ],
+          [
+           0.0097,
+           17.7
+          ],
+          [
+           0.0098,
+           7.9
+          ],
+          [
+           0.0099,
+           2.0
+          ],
+          [
+           0.01,
+           0.0
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "caption": "The net force on a soccer ball during one kick."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>In a kick, the force shoots up, then drops. So which force do you multiply by the time? As with work (topic 3.2), the area under the graph takes care of it.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Why the area is the impulse",
+     "start": "<p>Graph the net force against <b>time</b>.</p>",
+     "steps": [
+      {
+       "text": "<p>If the force is constant, the space under the line is a rectangle. Height × width is force × time.</p>",
+       "eq": "area = <i>F</i><sub>net</sub>Δ<i>t</i> = <i>J</i>"
+      },
+      {
+       "text": "<p>If the force changes, cut the time into thin slices. In each slice the force barely changes, so the slice’s area is its impulse. Add up the slices.</p>",
+       "eq": "<i>J</i> = area under the curve",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "The kick’s force–time graph, cut into ten thin rectangles that fill the space under the curve.",
+         "items": [
+          {
+           "k": "poly",
+           "pts": [
+            [
+             52,
+             130
+            ],
+            [
+             70,
+             130
+            ],
+            [
+             70,
+             127.55
+            ],
+            [
+             52,
+             127.55
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             70,
+             130
+            ],
+            [
+             88,
+             130
+            ],
+            [
+             88,
+             109.39
+            ],
+            [
+             70,
+             109.39
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             88,
+             130
+            ],
+            [
+             106,
+             130
+            ],
+            [
+             106,
+             80.0
+            ],
+            [
+             88,
+             80.0
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             106,
+             130
+            ],
+            [
+             124,
+             130
+            ],
+            [
+             124,
+             50.61
+            ],
+            [
+             106,
+             50.61
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             124,
+             130
+            ],
+            [
+             142,
+             130
+            ],
+            [
+             142,
+             32.45
+            ],
+            [
+             124,
+             32.45
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             142,
+             130
+            ],
+            [
+             160,
+             130
+            ],
+            [
+             160,
+             32.45
+            ],
+            [
+             142,
+             32.45
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             160,
+             130
+            ],
+            [
+             178,
+             130
+            ],
+            [
+             178,
+             50.61
+            ],
+            [
+             160,
+             50.61
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             178,
+             130
+            ],
+            [
+             196,
+             130
+            ],
+            [
+             196,
+             80.0
+            ],
+            [
+             178,
+             80.0
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             196,
+             130
+            ],
+            [
+             214,
+             130
+            ],
+            [
+             214,
+             109.39
+            ],
+            [
+             196,
+             109.39
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             214,
+             130
+            ],
+            [
+             232,
+             130
+            ],
+            [
+             232,
+             127.55
+            ],
+            [
+             214,
+             127.55
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "line",
+           "from": [
+            52,
+            130
+           ],
+           "to": [
+            52,
+            12
+           ],
+           "arrow": true
+          },
+          {
+           "k": "line",
+           "from": [
+            52,
+            130
+           ],
+           "to": [
+            266,
+            130
+           ],
+           "arrow": true
+          },
+          {
+           "k": "text",
+           "x": 272,
+           "y": 130,
+           "text": "time",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 52,
+           "y": 2,
+           "text": "net force",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             52.0,
+             130.0
+            ],
+            [
+             56.5,
+             129.38
+            ],
+            [
+             61.0,
+             127.55
+            ],
+            [
+             65.5,
+             124.55
+            ],
+            [
+             70.0,
+             120.45
+            ],
+            [
+             74.5,
+             115.36
+            ],
+            [
+             79.0,
+             109.39
+            ],
+            [
+             83.5,
+             102.7
+            ],
+            [
+             88.0,
+             95.45
+            ],
+            [
+             92.5,
+             87.82
+            ],
+            [
+             97.0,
+             80.0
+            ],
+            [
+             101.5,
+             72.18
+            ],
+            [
+             106.0,
+             64.55
+            ],
+            [
+             110.5,
+             57.3
+            ],
+            [
+             115.0,
+             50.61
+            ],
+            [
+             119.5,
+             44.64
+            ],
+            [
+             124.0,
+             39.55
+            ],
+            [
+             128.5,
+             35.45
+            ],
+            [
+             133.0,
+             32.45
+            ],
+            [
+             137.5,
+             30.62
+            ],
+            [
+             142.0,
+             30.0
+            ],
+            [
+             146.5,
+             30.62
+            ],
+            [
+             151.0,
+             32.45
+            ],
+            [
+             155.5,
+             35.45
+            ],
+            [
+             160.0,
+             39.55
+            ],
+            [
+             164.5,
+             44.64
+            ],
+            [
+             169.0,
+             50.61
+            ],
+            [
+             173.5,
+             57.3
+            ],
+            [
+             178.0,
+             64.55
+            ],
+            [
+             182.5,
+             72.18
+            ],
+            [
+             187.0,
+             80.0
+            ],
+            [
+             191.5,
+             87.82
+            ],
+            [
+             196.0,
+             95.45
+            ],
+            [
+             200.5,
+             102.7
+            ],
+            [
+             205.0,
+             109.39
+            ],
+            [
+             209.5,
+             115.36
+            ],
+            [
+             214.0,
+             120.45
+            ],
+            [
+             218.5,
+             124.55
+            ],
+            [
+             223.0,
+             127.55
+            ],
+            [
+             227.5,
+             129.38
+            ],
+            [
+             232.0,
+             130.0
+            ]
+           ]
+          },
+          {
+           "k": "measure",
+           "from": [
+            52,
+            146
+           ],
+           "to": [
+            232,
+            146
+           ],
+           "label": "0.01 s"
+          }
+         ],
+         "caption": "Each thin slice is almost a rectangle."
+        }
+       ]
+      },
+      {
+       "text": "<p>Flatten the hump into a rectangle with the same width and area. Its height is the average force.</p>",
+       "eq": "<i>F</i><sub>avg</sub> = area/Δ<i>t</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "The kick’s force–time graph with its area shaded, and a dashed rectangle 1,000 N tall over the same time. Both have the same area.",
+         "items": [
+          {
+           "k": "poly",
+           "pts": [
+            [
+             52.0,
+             130.0
+            ],
+            [
+             56.5,
+             129.38
+            ],
+            [
+             61.0,
+             127.55
+            ],
+            [
+             65.5,
+             124.55
+            ],
+            [
+             70.0,
+             120.45
+            ],
+            [
+             74.5,
+             115.36
+            ],
+            [
+             79.0,
+             109.39
+            ],
+            [
+             83.5,
+             102.7
+            ],
+            [
+             88.0,
+             95.45
+            ],
+            [
+             92.5,
+             87.82
+            ],
+            [
+             97.0,
+             80.0
+            ],
+            [
+             101.5,
+             72.18
+            ],
+            [
+             106.0,
+             64.55
+            ],
+            [
+             110.5,
+             57.3
+            ],
+            [
+             115.0,
+             50.61
+            ],
+            [
+             119.5,
+             44.64
+            ],
+            [
+             124.0,
+             39.55
+            ],
+            [
+             128.5,
+             35.45
+            ],
+            [
+             133.0,
+             32.45
+            ],
+            [
+             137.5,
+             30.62
+            ],
+            [
+             142.0,
+             30.0
+            ],
+            [
+             146.5,
+             30.62
+            ],
+            [
+             151.0,
+             32.45
+            ],
+            [
+             155.5,
+             35.45
+            ],
+            [
+             160.0,
+             39.55
+            ],
+            [
+             164.5,
+             44.64
+            ],
+            [
+             169.0,
+             50.61
+            ],
+            [
+             173.5,
+             57.3
+            ],
+            [
+             178.0,
+             64.55
+            ],
+            [
+             182.5,
+             72.18
+            ],
+            [
+             187.0,
+             80.0
+            ],
+            [
+             191.5,
+             87.82
+            ],
+            [
+             196.0,
+             95.45
+            ],
+            [
+             200.5,
+             102.7
+            ],
+            [
+             205.0,
+             109.39
+            ],
+            [
+             209.5,
+             115.36
+            ],
+            [
+             214.0,
+             120.45
+            ],
+            [
+             218.5,
+             124.55
+            ],
+            [
+             223.0,
+             127.55
+            ],
+            [
+             227.5,
+             129.38
+            ],
+            [
+             232.0,
+             130.0
+            ]
+           ],
+           "fill": "fluid"
+          },
+          {
+           "k": "line",
+           "from": [
+            52,
+            130
+           ],
+           "to": [
+            52,
+            12
+           ],
+           "arrow": true
+          },
+          {
+           "k": "line",
+           "from": [
+            52,
+            130
+           ],
+           "to": [
+            266,
+            130
+           ],
+           "arrow": true
+          },
+          {
+           "k": "text",
+           "x": 272,
+           "y": 130,
+           "text": "time",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 52,
+           "y": 2,
+           "text": "net force",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             52.0,
+             130.0
+            ],
+            [
+             56.5,
+             129.38
+            ],
+            [
+             61.0,
+             127.55
+            ],
+            [
+             65.5,
+             124.55
+            ],
+            [
+             70.0,
+             120.45
+            ],
+            [
+             74.5,
+             115.36
+            ],
+            [
+             79.0,
+             109.39
+            ],
+            [
+             83.5,
+             102.7
+            ],
+            [
+             88.0,
+             95.45
+            ],
+            [
+             92.5,
+             87.82
+            ],
+            [
+             97.0,
+             80.0
+            ],
+            [
+             101.5,
+             72.18
+            ],
+            [
+             106.0,
+             64.55
+            ],
+            [
+             110.5,
+             57.3
+            ],
+            [
+             115.0,
+             50.61
+            ],
+            [
+             119.5,
+             44.64
+            ],
+            [
+             124.0,
+             39.55
+            ],
+            [
+             128.5,
+             35.45
+            ],
+            [
+             133.0,
+             32.45
+            ],
+            [
+             137.5,
+             30.62
+            ],
+            [
+             142.0,
+             30.0
+            ],
+            [
+             146.5,
+             30.62
+            ],
+            [
+             151.0,
+             32.45
+            ],
+            [
+             155.5,
+             35.45
+            ],
+            [
+             160.0,
+             39.55
+            ],
+            [
+             164.5,
+             44.64
+            ],
+            [
+             169.0,
+             50.61
+            ],
+            [
+             173.5,
+             57.3
+            ],
+            [
+             178.0,
+             64.55
+            ],
+            [
+             182.5,
+             72.18
+            ],
+            [
+             187.0,
+             80.0
+            ],
+            [
+             191.5,
+             87.82
+            ],
+            [
+             196.0,
+             95.45
+            ],
+            [
+             200.5,
+             102.7
+            ],
+            [
+             205.0,
+             109.39
+            ],
+            [
+             209.5,
+             115.36
+            ],
+            [
+             214.0,
+             120.45
+            ],
+            [
+             218.5,
+             124.55
+            ],
+            [
+             223.0,
+             127.55
+            ],
+            [
+             227.5,
+             129.38
+            ],
+            [
+             232.0,
+             130.0
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             52,
+             130
+            ],
+            [
+             52,
+             80.0
+            ],
+            [
+             232,
+             80.0
+            ],
+            [
+             232,
+             130
+            ]
+           ],
+           "dash": true
+          },
+          {
+           "k": "text",
+           "x": 240,
+           "y": 80.0,
+           "text": "<i>F</i><sub>avg</sub> = 1,000 N",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 164,
+           "y": 32.0,
+           "text": "2,000 N at the peak",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            52,
+            146
+           ],
+           "to": [
+            232,
+            146
+           ],
+           "label": "0.01 s"
+          }
+         ],
+         "caption": "The dashed rectangle has the same area as the shaded hump."
+        }
+       ]
+      }
+     ],
+     "result": "<i>J</i> = area under a graph of <i>F</i><sub>net</sub> against time",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>J</i>",
+       "means": "impulse, which equals Δ<i>p</i>",
+       "unit": "N·s"
+      },
+      {
+       "sym": "<i>F</i><sub>net</sub>",
+       "means": "net external force",
+       "unit": "N"
+      }
+     ],
+     "when": "<p>Any net force, constant or changing. Area <b>below</b> the time axis is negative impulse.</p>",
+     "sense": "<p>The hump is close to a triangle: ½(0.01 s)(2,000 N) = 10 N·s. The rectangle agrees: (1,000 N)(0.01 s) = 10 N·s.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Velocity from a force graph",
+     "problem": "<p>At 0 s, a 2 kg cart is moving right at 2 m/s. The graph shows the net force on it. Right is +. What is its velocity at 6 s?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Net force against time: flat at 6 N from 0 to 2 s, then a straight line down that crosses 0 at 4 s and reaches −6 N at 6 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Net force (N)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": -8,
+        "max": 8,
+        "ticks": [
+         -8,
+         -6,
+         -4,
+         -2,
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           6
+          ],
+          [
+           2,
+           6
+          ],
+          [
+           6,
+           -6
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Find each area.</b> Rectangle, 0 to 2 s: (6 N)(2 s) = 12 N·s.<br>Triangle, 2 to 4 s: ½(2 s)(6 N) = 6 N·s.<br>Triangle below the axis, 4 to 6 s: −½(2 s)(6 N) = −6 N·s.</p>",
+      "<p><b>Add them.</b> <i>J</i> = 12 + 6 − 6 = 12 N·s. That’s Δ<i>p</i>.</p>",
+      "<p><b>Add the start.</b> <i>p</i><sub>0</sub> = (2 kg)(2 m/s) = 4 kg·m/s. So <i>p</i> = 4 + 12 = 16 kg·m/s.</p>",
+      "<p><b>Divide by the mass.</b> <i>v</i> = <i>p</i>/<i>m</i> = (16 kg·m/s)/(2 kg) = 8 m/s.</p>"
+     ],
+     "answer": "<p>8 m/s, to the right</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: using the area as the final momentum",
+     "html": "<p>The area is only the <b>change</b>. Add the starting momentum to it.</p>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Calculate”:</b> write <i>F</i><sub>avg</sub>Δ<i>t</i> = Δ<i>p</i> first, then numbers with signs and units.</li><li><b>“Explain why padding helps”:</b> give every link. “Δ<i>p</i> is the same, but Δ<i>t</i> is longer. So <i>F</i><sub>avg</sub> = Δ<i>p</i>/Δ<i>t</i> is smaller.”</li><li><b>A graph:</b> say “impulse = area” or “net force = slope,” then show your work.</li><li><b>“Derive”:</b> start from an equation on the sheet, like <i>J</i> = Δ<i>p</i>.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "Fill in the area, build the momentum",
+     "intro": "<p>Top: the net force on a cart fades, then points backward. Bottom: the cart’s momentum. Right is +.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 6,
+       "step": 1,
+       "value": 0,
+       "unit": "s"
+      },
+      {
+       "id": "s",
+       "label": "Starting momentum",
+       "sym": "<i>p</i><sub>0</sub>",
+       "min": -8,
+       "max": 8,
+       "step": 8,
+       "value": 0,
+       "unit": "kg·m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "F",
+       "label": "Net force now",
+       "expr": "8-2*t",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "up",
+       "label": "Blue area",
+       "expr": "8*min(t,4)-min(t,4)^2",
+       "unit": "N·s",
+       "digits": 0
+      },
+      {
+       "id": "dn",
+       "label": "Gray area",
+       "expr": "0-max(t-4,0)^2",
+       "unit": "N·s",
+       "digits": 0
+      },
+      {
+       "id": "p",
+       "label": "Start + areas = momentum",
+       "sym": "<i>p</i>",
+       "expr": "s+up+dn",
+       "unit": "kg·m/s",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two graphs lined up. Top: net force falls in a straight line from 8 N, through 0 at 4 s, to −4 N at 6 s, shaded up to {t|0} s: {up|0} N·s above the axis and {dn|0} N·s below. Bottom: momentum starts at {s|0} and is {p|0} kg·m/s at {t|0} s.",
+       "items": [
+        {
+         "k": "poly",
+         "pts": [
+          [
+           46,
+           76
+          ],
+          [
+           46,
+           24.0
+          ],
+          [
+           "=46+40*(min(t,4))",
+           "=76-6.5*(8-2*min(t,4))"
+          ],
+          [
+           "=46+40*(min(t,4))",
+           76
+          ]
+         ],
+         "fill": "fluid"
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           206,
+           76
+          ],
+          [
+           "=46+40*(max(t,4))",
+           76
+          ],
+          [
+           "=46+40*(max(t,4))",
+           "=76-6.5*(8-2*max(t,4))"
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          110
+         ],
+         "to": [
+          46,
+          10
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          76
+         ],
+         "to": [
+          306,
+          76
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 312,
+         "y": 76,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 46,
+         "y": 0,
+         "text": "net force (N)",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           46,
+           24.0
+          ],
+          [
+           286,
+           102.0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           24.0
+          ],
+          [
+           50,
+           24.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 24.0,
+         "text": "8",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 76,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           102.0
+          ],
+          [
+           50,
+           102.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 102.0,
+         "text": "−4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          270
+         ],
+         "to": [
+          46,
+          146
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          236
+         ],
+         "to": [
+          306,
+          236
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 312,
+         "y": 236,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 46,
+         "y": 136,
+         "text": "momentum (kg·m/s)",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 236,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           164.0
+          ],
+          [
+           50,
+           164.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 164.0,
+         "text": "24",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           188.0
+          ],
+          [
+           50,
+           188.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 188.0,
+         "text": "16",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           212.0
+          ],
+          [
+           50,
+           212.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 212.0,
+         "text": "8",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           260.0
+          ],
+          [
+           50,
+           260.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 260.0,
+         "text": "−8",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           86,
+           73
+          ],
+          [
+           86,
+           79
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           86,
+           233
+          ],
+          [
+           86,
+           239
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 88,
+         "text": "1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 248,
+         "text": "1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           126,
+           73
+          ],
+          [
+           126,
+           79
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           126,
+           233
+          ],
+          [
+           126,
+           239
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 126,
+         "y": 88,
+         "text": "2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 126,
+         "y": 248,
+         "text": "2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           166,
+           73
+          ],
+          [
+           166,
+           79
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           166,
+           233
+          ],
+          [
+           166,
+           239
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 166,
+         "y": 88,
+         "text": "3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 166,
+         "y": 248,
+         "text": "3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           206,
+           73
+          ],
+          [
+           206,
+           79
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           206,
+           233
+          ],
+          [
+           206,
+           239
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 206,
+         "y": 88,
+         "text": "4",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 206,
+         "y": 248,
+         "text": "4",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           246,
+           73
+          ],
+          [
+           246,
+           79
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           246,
+           233
+          ],
+          [
+           246,
+           239
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 246,
+         "y": 65,
+         "text": "5",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 246,
+         "y": 248,
+         "text": "5",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           286,
+           73
+          ],
+          [
+           286,
+           79
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           286,
+           233
+          ],
+          [
+           286,
+           239
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 286,
+         "y": 65,
+         "text": "6",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 286,
+         "y": 248,
+         "text": "6",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           46.0,
+           "=236-3.0*(s+0.0)"
+          ],
+          [
+           56.0,
+           "=236-3.0*(s+1.9375)"
+          ],
+          [
+           66.0,
+           "=236-3.0*(s+3.75)"
+          ],
+          [
+           76.0,
+           "=236-3.0*(s+5.4375)"
+          ],
+          [
+           86.0,
+           "=236-3.0*(s+7.0)"
+          ],
+          [
+           96.0,
+           "=236-3.0*(s+8.4375)"
+          ],
+          [
+           106.0,
+           "=236-3.0*(s+9.75)"
+          ],
+          [
+           116.0,
+           "=236-3.0*(s+10.9375)"
+          ],
+          [
+           126.0,
+           "=236-3.0*(s+12.0)"
+          ],
+          [
+           136.0,
+           "=236-3.0*(s+12.9375)"
+          ],
+          [
+           146.0,
+           "=236-3.0*(s+13.75)"
+          ],
+          [
+           156.0,
+           "=236-3.0*(s+14.4375)"
+          ],
+          [
+           166.0,
+           "=236-3.0*(s+15.0)"
+          ],
+          [
+           176.0,
+           "=236-3.0*(s+15.4375)"
+          ],
+          [
+           186.0,
+           "=236-3.0*(s+15.75)"
+          ],
+          [
+           196.0,
+           "=236-3.0*(s+15.9375)"
+          ],
+          [
+           206.0,
+           "=236-3.0*(s+16.0)"
+          ],
+          [
+           216.0,
+           "=236-3.0*(s+15.9375)"
+          ],
+          [
+           226.0,
+           "=236-3.0*(s+15.75)"
+          ],
+          [
+           236.0,
+           "=236-3.0*(s+15.4375)"
+          ],
+          [
+           246.0,
+           "=236-3.0*(s+15.0)"
+          ],
+          [
+           256.0,
+           "=236-3.0*(s+14.4375)"
+          ],
+          [
+           266.0,
+           "=236-3.0*(s+13.75)"
+          ],
+          [
+           276.0,
+           "=236-3.0*(s+12.9375)"
+          ],
+          [
+           286.0,
+           "=236-3.0*(s+12.0)"
+          ]
+         ],
+         "smooth": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=46+40*(t)",
+           "=76-6.5*F"
+          ],
+          [
+           "=46+40*(t)",
+           122
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=46+40*(t)",
+           148
+          ],
+          [
+           "=46+40*(t)",
+           "=236-3.0*p"
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=46+40*(t)",
+           "=76-6.5*F"
+          ],
+          [
+           "=46+40*(t)",
+           "=236-3.0*p"
+          ]
+         ],
+         "labels": [
+          "",
+          ""
+         ]
+        }
+       ],
+       "caption": "Start {s|0}, blue {up|0}, gray {dn|0}. Momentum now: {p|0} kg·m/s."
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The momentum rises for 4 s, even though the force is fading. Then the force turns negative, and the momentum drops.</p>",
+      "<p>Go back to 4 s. The net force is 0, so the bottom graph is flat there: its slope is 0. This is where the momentum is <b>largest</b>.</p>",
+      "<p>Stay at 4 s and move the starting momentum. The whole bottom graph slides up or down. The blue area stays 16 N·s.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>Two carts start from rest. The net force on cart A rises to a peak of 10 N and falls back to 0, making a triangle 4 s wide. The net force on cart B is a steady 5 N for 5 s. Which cart ends with more momentum?</p>",
+     "choices": [
+      "A, because its peak force is bigger",
+      "B, because its area is bigger",
+      "A, because its force changes",
+      "They tie, because A’s average force is 5 N"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Compare areas. A: ½(4 s)(10 N) = 20 N·s. B: (5 N)(5 s) = 25 N·s.</b></p><ul><li>The peak alone doesn’t decide. It lasts only a moment.</li><li>A changing force isn’t worth more. Only the area counts.</li><li>The average forces do tie, but B’s force acts for longer.</li></ul>",
+     "more": true,
+     "title": "Quick check: a big peak or a long push?"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Draw a momentum graph from a force graph",
+     "problem": "<p>At 0 s, a cart’s momentum is −4 kg·m/s. (It’s moving left. Right is +.) The graph shows the net force on it. Draw its momentum–time graph.</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Net force against time in three flat pieces: 4 N from 0 to 3 s, 0 from 3 to 5 s, and −6 N from 5 to 6 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Net force (N)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": -8,
+        "max": 8,
+        "ticks": [
+         -8,
+         -6,
+         -4,
+         -2,
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           4
+          ],
+          [
+           3,
+           4
+          ],
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ],
+          [
+           5,
+           -6
+          ],
+          [
+           6,
+           -6
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Start the graph</b> at −4, not at 0.</p>",
+      "<p><b>0 to 3 s:</b> the area is (4 N)(3 s) = +12. The force is constant, so the slope is too. Draw a straight line from −4 up to 8 kg·m/s.</p>",
+      "<p><b>3 to 5 s:</b> no net force, so the momentum stays at 8. Draw a flat line.</p>",
+      "<p><b>5 to 6 s:</b> the area is (−6 N)(1 s) = −6. Draw a straight line from 8 down to 2 kg·m/s.</p>"
+     ],
+     "answer": "<p>The line crosses zero at 1 s. There, the cart stops for an instant and turns around.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Momentum against time: a straight line from −4 at 0 s, through 0 at 1 s, up to 8 at 3 s; flat at 8 until 5 s; then a straight line down to 2 at 6 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Momentum (kg·m/s)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": -6,
+        "max": 10,
+        "ticks": [
+         -6,
+         -4,
+         -2,
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           -4
+          ],
+          [
+           3,
+           8
+          ],
+          [
+           5,
+           8
+          ],
+          [
+           6,
+           2
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "caption": "The finished graph. Label both axes, with units."
+      }
+     ]
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: test impulse = change in momentum",
+     "html": "<ul><li><b>Set up.</b> Put a cart on a level, low-friction track. Fix a force sensor to the end of the track, with a small spring on it. The cart bounces off the spring.</li><li><b>Measure.</b> The force sensor graphs force against time. A motion sensor gives the velocity just before and just after. Find the cart’s mass with a balance.</li><li><b>Work out</b> the area under the force graph. Then work out Δ<i>p</i> = <i>mv</i> − <i>mv</i><sub>0</sub>, with signs.</li><li><b>Repeat</b> with at least five different speeds.</li><li><b>Graph</b> Δ<i>p</i> against the area. If the theorem holds, the points make a straight line through zero with a slope of 1.</li><li><b>Watch out.</b> The hit is very short, so the force sensor must take many readings each second. Point + the same way on both sensors.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Change in momentum against area under the force graph: five points close to a straight line through zero with slope 1.",
+       "xLabel": "Area under the force graph (N·s)",
+       "yLabel": "Change in momentum (kg·m/s)",
+       "x": {
+        "min": 0,
+        "max": 1.4,
+        "ticks": [
+         0,
+         0.2,
+         0.4,
+         0.6,
+         0.8,
+         1.0,
+         1.2,
+         1.4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1.4,
+        "ticks": [
+         0,
+         0.2,
+         0.4,
+         0.6,
+         0.8,
+         1.0,
+         1.2,
+         1.4
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.42,
+           0.4
+          ],
+          [
+           0.61,
+           0.6
+          ],
+          [
+           0.83,
+           0.79
+          ],
+          [
+           1.02,
+           1.0
+          ],
+          [
+           1.21,
+           1.18
+          ]
+         ],
+         "mode": "points",
+         "name": "data"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           1.3,
+           1.3
+          ]
+         ],
+         "mode": "line",
+         "name": "slope 1",
+         "dash": true
+        }
+       ],
+       "caption": "Five trials, each at a higher speed. The points lie close to a line with slope 1."
+      }
+     ],
+     "more": true,
+     "title": "Data from the impulse lab"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<b>Change in momentum:</b> Δ<i>p</i> = <i>p</i> − <i>p</i><sub>0</sub>, with signs. At the same mass and starting velocity, a bounce changes momentum more than a stop.",
+  "<b>Net external force</b> is how fast momentum changes: <i>F</i><sub>net</sub> = Δ<i>p</i>/Δ<i>t</i>. With constant mass, that is <i>ma</i>.",
+  "<b>Impulse</b> is average net force × time: <i>J</i> = <i>F</i><sub>avg</sub>Δ<i>t</i>, in N·s. It points the way the net force points.",
+  "<b>Impulse–momentum theorem:</b> <i>J</i> = Δ<i>p</i>. For the same Δ<i>p</i>, a longer time means a smaller average force.",
+  "<i>F</i><sub>avg</sub> is the <b>net</b> force. To find a floor’s push, count the weight too.",
+  "The <b>area</b> under a net force–time graph is the impulse. The <b>slope</b> of a momentum–time graph is the net force."
+ ],
+ "vocab": [
+  {
+   "term": "net external force",
+   "def": "All the forces from outside the system, added with signs."
+  },
+  {
+   "term": "rate of change",
+   "def": "How much something changes each second."
+  },
+  {
+   "term": "impulse",
+   "def": "Average net force × the time it acts. A vector, in N·s."
+  },
+  {
+   "term": "impulse–momentum theorem",
+   "def": "The impulse on a system equals its change in momentum."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>A 1 kg ball hits a wall at 3 m/s and bounces straight back at 3 m/s. What is its change in momentum?</p>",
+   "a": "<p>6 kg·m/s, away from the wall. A bounce flips the sign, so the sizes add: 3 + 3.</p>"
+  },
+  {
+   "q": "<p>What does the net external force do to an object’s momentum?</p>",
+   "a": "<p>It changes it: <i>F</i><sub>net</sub> = Δ<i>p</i>/Δ<i>t</i>. No net force, no change.</p>"
+  },
+  {
+   "q": "<p>How do you get from <i>F</i><sub>net</sub> = <i>ma</i> to <i>F</i><sub>net</sub> = Δ<i>p</i>/Δ<i>t</i>?</p>",
+   "a": "<p>Write <i>a</i> as Δ<i>v</i>/Δ<i>t</i>. With constant mass, <i>m</i>Δ<i>v</i> is Δ<i>p</i>, the change in momentum.</p>"
+  },
+  {
+   "q": "<p>What is impulse? Give its equation, unit and direction.</p>",
+   "a": "<p>Average net force × the time it acts: <i>J</i> = <i>F</i><sub>avg</sub>Δ<i>t</i>, in N·s. It points the way the net force points, and it equals Δ<i>p</i>.</p>"
+  },
+  {
+   "q": "<p>Why does an air bag lower the force on you in a crash?</p>",
+   "a": "<p>Δ<i>p</i> is the same, but the stop takes longer. <i>F</i><sub>avg</sub> = Δ<i>p</i>/Δ<i>t</i>, so the force is smaller.</p>"
+  },
+  {
+   "q": "<p>You land from a jump. Is Δ<i>p</i>/Δ<i>t</i> the floor’s push on you?</p>",
+   "a": "<p>No, it’s the net force. The floor’s push is that much <b>plus</b> your weight.</p>"
+  },
+  {
+   "q": "<p>What does the area under a net force–time graph tell you?</p>",
+   "a": "<p>The impulse, which is Δ<i>p</i>. Area below the time axis counts as negative.</p>"
+  },
+  {
+   "q": "<p>What does the slope of a momentum–time graph tell you?</p>",
+   "a": "<p>The net force. A flat part means zero net force.</p>"
+  },
+  {
+   "q": "<p>You know the impulse on a moving cart. How do you find its final momentum?</p>",
+   "a": "<p>Add it to the starting momentum: <i>p</i> = <i>p</i><sub>0</sub> + <i>J</i>. Impulse is only the change.</p>"
+  }
+ ]
+}

@@ -168,28 +168,55 @@ cos θ (for example mgv for a motor lifting a load at constant speed); the watt,
 
 ## Unit 4 — Linear Momentum (10–15%)
 
-**4.1 Linear Momentum.** Assessed: p = mv is a vector in the direction of the velocity; signs along one line; the
-momentum of a system is the vector sum of its parts; the velocity of a system's center of mass v_cm = Σp/Σm;
-comparing objects with the same momentum or the same kinetic energy (K = p²/2m). Not assessed: relativistic momentum.
+**4.1 Linear Momentum.** Assessed: p = mv for an object or a system; it is a vector that points the way the velocity
+points, so along one line its sign shows the direction; momentum is a tool for analyzing collisions and explosions; a
+collision is modeled as an interaction in which the objects push on each other far harder than the net outside force
+pushes on them; only the states before and after a collision are analyzed, so each body can be treated as an object
+with no size or inner structure (the object model); an explosion is modeled as an interaction in which internal forces
+drive the parts of a system apart (the system may be moving beforehand, not only at rest). Adding the momenta of a
+system's parts and center-of-mass velocity belong to 4.3. A consequence worth teaching, though not printed by College
+Board: K = p²/(2m) for one object, to compare objects with equal momentum or equal kinetic energy. Limits: "momentum"
+with no other word means linear momentum. Not assessed here: angular momentum (Unit 6). Not assessed:
+relativistic momentum.
 
-**4.2 Change in Momentum and Impulse.** Assessed: impulse J = F_avg Δt = Δp (impulse–momentum theorem); impulse as the
-area under a force–time graph; Newton's second law as F_net = Δp/Δt; spreading a collision over a longer time lowers the
-average force (air bags, padding, bending knees); bounces have a larger momentum change than sticking; the impulse on
-each object in an interaction is equal and opposite. Not assessed: calculus; variable-mass systems such as rockets in
-calculations.
+**4.2 Change in Momentum and Impulse.** Assessed: the net external force on an object or system is the rate at which
+its momentum changes, F_net = Δp/Δt; impulse is the average force on a system times the time that force acts, J =
+F_avg Δt (1 N·s = 1 kg·m/s), a vector in the direction of the net force; the area under a graph of net external force
+against time is the impulse delivered (area below the time axis is negative); the slope of a momentum–time graph is
+the net external force; Δp = p − p₀, final minus initial, with signs; the impulse–momentum theorem J = F_avg Δt = Δp,
+where F_avg is the average net external force; for a system of constant mass the theorem gives Newton's second law,
+F_net = Δp/Δt = mΔv/Δt = ma. Consequences worth teaching, though not printed by College Board: for the same Δp, a
+longer time means a smaller average force (air bags, padding, bending knees); for the same mass and incoming velocity,
+bouncing back changes the momentum more than stopping does. The equal and opposite impulses of an interaction belong
+to 4.3. Limits: systems whose mass changes with time (a rocket burning fuel, a cart filling with sand) only
+qualitatively. Not assessed: calculus.
 
-**4.3 Conservation of Linear Momentum.** Assessed: the total momentum of a system stays constant when the net external
-force (or impulse) on it is zero, and it changes by the net external impulse otherwise; internal forces cannot change
-a system's momentum (Newton's third law); collisions and explosions (objects pushing apart from rest) along one line;
-the center of mass of an isolated system moves at constant velocity; choosing the system so that momentum is
-conserved; two-dimensional collisions by components (x and y separately) in simple cases. Not assessed: rockets in
-calculations.
+**4.3 Conservation of Linear Momentum.** Assessed: objects that each have momentum can be treated together as a single
+system whose center of mass has one velocity, v_cm = Σp/Σm = Σmv/Σm, which is constant when there is no net external
+force; a system's total momentum is the vector sum of the momenta of its parts; with no net external force, a change
+in one part's momentum is matched by an equal and opposite change elsewhere in the system; a system's total momentum
+changes only by transfer to or from its surroundings, and that change equals the impulse it receives from outside, J =
+Δp; two interacting objects give each other equal and opposite impulses (from Newton's third law); momentum is
+conserved in every interaction, but the choice of system decides whether **that system's** momentum is constant: it is
+if the net external force is zero, and if not, momentum passes between it and its environment; a system can be chosen
+so that its total momentum is constant; finding velocities just before and just after collisions and explosions.
+Limits: calculations and reasoning in one dimension; in two dimensions only setting up the x and y equations and
+reasoning about how a change in a mass, speed or angle affects the other quantities; no question, in one or two
+dimensions, may need simultaneous equations to be solved. Not assessed: solving a two-dimensional collision for an
+unknown final velocity (AP Physics 2).
 
-**4.4 Elastic and Inelastic Collisions.** Assessed: momentum is conserved in every collision of an isolated system;
-elastic collisions also conserve total kinetic energy; inelastic collisions do not (kinetic energy becomes internal
-energy, sound, deformation); perfectly inelastic collisions (objects stick together) lose the most kinetic energy that
-momentum allows; finding final velocities and checking kinetic energy before and after; the ballistic pendulum
-(momentum in the collision, then energy in the swing). Not assessed: coefficient of restitution by name.
+**4.4 Elastic and Inelastic Collisions.** Assessed: in an elastic collision the system's total kinetic energy is the
+same before and after, although each object's own kinetic energy may change; in an inelastic collision the total
+kinetic energy goes down, because nonconservative forces turn some of it into other forms (such as thermal energy or
+sound); perfectly inelastic means that the objects stick and leave with one common velocity; telling the types apart
+by comparing the total kinetic energy before and after. Momentum is handled as in 4.3 in every type: total momentum is
+constant when the net external force on the system is zero or negligible, whether or not kinetic energy is. Limits:
+the 4.3 limits apply here too, so when the objects do not stick, give one of the two final velocities, or ask only for
+the equations or a comparison. Consequences worth teaching, though not printed by College Board: sticking together
+loses the most kinetic energy that constant momentum allows; the ballistic pendulum (momentum for the collision, then
+mechanical energy for the swing; mechanical energy is not constant through the collision itself). Not on the exam's
+list (at most a simple optional extra): shortcuts for elastic collisions along one line (equal masses swap velocities;
+the relative speed is the same before and after). Not assessed: coefficient of restitution.
 
 ## Unit 5 — Torque and Rotational Dynamics (10–15%)
 
