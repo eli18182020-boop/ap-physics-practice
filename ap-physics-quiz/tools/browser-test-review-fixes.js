@@ -103,7 +103,8 @@ function ok(c, m, x) { if (c) { pass++; console.log('PASS ' + m) } else { fail++
 
   // 7. keyboard focus stays on the practice question in a review
   {
-    const { ctx, p } = await fresh()
+    // the lesson list without 1.3, so its review is the card and practice questions whatever lessons exist
+    const { ctx, p } = await fresh({}, ctx => ctx.route('**/data/lessons/index.json', async r => { const j = await (await r.fetch()).json(); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ lessons: j.lessons.filter(l => l.topic !== '1.3') }) }) }))
     await seeded(p, () => { App.S.state.learn['1.3'] = { o: Date.now(), d: 0, c: {} } }, 'reviews-1.3')
     await p.waitForSelector('button:has-text("I have read it")'); await p.click('button:has-text("I have read it")'); await p.waitForSelector('.rv-item .choice')
     await p.focus('.rv-item .choice[data-pos="1"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(150)

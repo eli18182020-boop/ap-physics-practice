@@ -1,0 +1,4319 @@
+{
+ "topic": "1.4",
+ "unit": 1,
+ "title": "Reference Frames and Relative Motion",
+ "minutes": 80,
+ "intro": "<p>Sit in a train at a station and watch the train on the next track. When it starts to slide past your window, for a moment you cannot tell which train is moving: your eyes only tell you how the trains move <em>relative to each other</em>. Every velocity is measured relative to something, and different observers can give different, equally correct velocities for the same object.</p><p>You will convert a velocity from one observer to another by adding vectors (topic 1.1) and use the rule for walkers on trains, passing cars, planes in wind, rain seen from a car and boats crossing rivers. You will also see what all observers moving at constant velocity agree on: the acceleration.</p>",
+ "goals": [
+  "Describe an observer’s reference frame and explain why an object’s velocity depends on it.",
+  "Use Galilean addition, <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub>, with two-letter subscripts, and reverse a relative velocity with <i>v</i><sub>AB</sub> = −<i>v</i><sub>BA</sub>.",
+  "Find relative velocities along one line with signs, from numbers or position–time graphs.",
+  "Add perpendicular velocities with the Pythagorean theorem and tan <i>θ</i>: planes in a crosswind, rain seen from a car.",
+  "Solve river crossings: the crossing time, the drift, and the heading that lands a boat directly opposite.",
+  "Explain why inertial observers measure different velocities but the same acceleration.",
+  "Analyze a relative-motion experiment and justify claims, naming the frame of every velocity."
+ ],
+ "before": [
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "sections": [
+  {
+   "title": "Motion is measured relative to something",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>A passenger stands still in a train that moves east along a straight track, and an observer stands beside the track. How fast is the passenger moving? She says zero: the seats, the windows and the other passengers keep their places around her. The observer says 30.0 m/s east: she passes him with the rest of the train. Both are right, because they measure from different things.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A train car moving east (to the right) along a straight track, with a green velocity arrow above it labelled v sub TG = 30.0 m/s east. A passenger stands inside the car, labelled v sub PT = 0. An observer stands on the ground to the left of the train.",
+       "caption": "Zero relative to the train, 30.0 m/s east relative to the ground. Each answer names a different frame.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 330,
+         "y": 120
+        },
+        {
+         "k": "rect",
+         "x": 120,
+         "y": 50,
+         "w": 190,
+         "h": 56,
+         "fill": "none"
+        },
+        {
+         "k": "ball",
+         "x": 150,
+         "y": 113,
+         "r": 7
+        },
+        {
+         "k": "ball",
+         "x": 280,
+         "y": 113,
+         "r": 7
+        },
+        {
+         "k": "person",
+         "x": 225,
+         "ground": 106,
+         "h": 44
+        },
+        {
+         "k": "text",
+         "x": 128,
+         "y": 64,
+         "text": "train",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 248,
+         "y": 80,
+         "text": "<i>v</i><sub>PT</sub> = 0",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "person",
+         "x": 50,
+         "ground": 120,
+         "h": 56
+        },
+        {
+         "k": "text",
+         "x": 50,
+         "y": 140,
+         "text": "observer on the ground",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          34
+         ],
+         "dir": 0,
+         "len": 80,
+         "kind": "vel",
+         "label": "<i>v</i><sub>TG</sub> = 30.0 m/s east"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>To say how fast something moves, you need something you treat as standing still. A <b>reference frame</b> is that choice: an origin (where position is zero), axes (which way is +<i>x</i> and +<i>y</i>) and a clock, attached to an object. The <b>observer</b> is the person or instrument measuring; picture the frame as a coordinate grid the observer carries along.</p><p>When a problem names no frame, it means the ground (the <b>ground frame</b>): “a car moves at 25 m/s” means relative to the road. Position, displacement, velocity and the shape of a path depend on the frame. In this course two things do not: time (every observer’s clock runs at the same rate) and the distance between two objects at one instant. No frame is “truly at rest” (the ground turns with Earth at about 465 m/s at the equator); you only need to say which frame you use.</p>"
+    },
+    {
+     "kind": "key",
+     "html": "<p>Every velocity is a velocity <em>relative to</em> something: “20 m/s” is incomplete until you know the frame. Observers in different frames measure different velocities for the same object, and each is right. Vector addition (topic 1.1) converts one observer’s velocity into another’s.</p>",
+     "title": "The big idea"
+    },
+    {
+     "kind": "detail",
+     "html": "<p>Write each relative velocity with two subscripts, the object first, then the frame: <i>v</i><sub>PT</sub> is “the velocity of the passenger relative to the train”. Books also write <i>v</i><sub>P/T</sub> or <i>v</i><sub>P rel T</sub> (the app’s formula sheet); exam questions say it in words: “relative to the water”, “with respect to the ground”, “as seen by the driver”.</p><p>Each <i>v</i><sub>AB</sub> is a vector: along one line a number with a sign, in two dimensions a magnitude and a direction.</p>",
+     "title": "Notation: two-letter subscripts"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A bus drives north at 15 m/s relative to the road. A child sits still in a seat. Which statement about the child’s velocity is correct?</p>",
+     "choices": [
+      "It is 15 m/s north, because only the road is really at rest.",
+      "It is zero, because the child is not moving at all.",
+      "It is zero relative to the bus and 15 m/s north relative to the road; both are correct.",
+      "It is 15 m/s south relative to the bus, because the bus moves under her."
+     ],
+     "answer": 2,
+     "explain": "<p><b>Correct: both, each in its own frame.</b> <i>v</i><sub>CB</sub> = 0 and <i>v</i><sub>CR</sub> = 15 m/s north (R for road).</p><ul><li>No frame is absolutely at rest; the road frame is the usual one, not the only correct one.</li><li>“Not moving at all” names no frame.</li><li>15 m/s south is the road’s velocity relative to the bus: the subscripts are reversed.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Adding velocities: where the rule comes from",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>An airport’s moving walkway carries people along at 0.800 m/s relative to the floor. A traveler walks along it at 1.20 m/s relative to the walkway. How fast does she pass a pillar that stands on the floor? Follow 10.0 s of her trip.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "Displacements in 10.0 s on a moving walkway, drawn tip to tail. A gray arrow 8.00 m long to the right: the walkway carries the traveler 8.00 m along the floor. From its tip, a gray arrow 12.0 m long to the right: she walks 12.0 m along the walkway. Below, one arrow from the first tail to the last tip: 20.0 m along the floor.",
+       "caption": "In 10.0 s the walkway carries her 8.00 m and she walks 12.0 m along it: 20.0 m along the floor in all.",
+       "legend": false,
+       "items": [
+        {
+         "k": "text",
+         "x": 30,
+         "y": 14,
+         "text": "in 10.0 s",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          30,
+          44
+         ],
+         "to": [
+          126,
+          44
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          126,
+          44
+         ],
+         "to": [
+          270,
+          44
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 78,
+         "y": 30,
+         "text": "walkway: 8.00 m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 198,
+         "y": 30,
+         "text": "walking: 12.0 m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          30,
+          50
+         ],
+         "to": [
+          30,
+          76
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          270,
+          50
+         ],
+         "to": [
+          270,
+          76
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          30,
+          80
+         ],
+         "to": [
+          270,
+          80
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 98,
+         "text": "along the floor: 20.0 m",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The two moves add tip to tail (topic 1.1), whether they happen one after the other or at the same time: she ends 20.0 m past her start, measured on the floor. So she passes the pillar at 20.0 m ÷ 10.0 s = 2.00 m/s, exactly 1.20 m/s + 0.800 m/s. Nothing in that argument depends on walkways.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub> comes from",
+     "start": "<p>Start from positions of the traveler (A) in two frames: the walkway (B), measured from a mark on its belt, and the floor (C), measured from a pillar. Then use <i>v</i><sub>avg</sub> = Δ<i>x</i>/Δ<i>t</i> (topic 1.2).</p>",
+     "steps": [
+      {
+       "text": "<p>Measure along the walkway, its direction of motion positive. Her position seen from the pillar is the mark’s position seen from the pillar plus her position seen from the mark.</p>",
+       "eq": "<i>x</i><sub>AC</sub> = <i>x</i><sub>AB</sub> + <i>x</i><sub>BC</sub>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "Positions along a moving walkway. A pillar on the floor at the left is the origin of the floor frame C. A mark painted on the walkway’s belt is the origin of the walkway frame B. The traveler A stands farther along. Dimension lines below: x sub BC from the pillar to the mark, x sub AB from the mark to the traveler, and, under both, x sub AC from the pillar to the traveler.",
+         "caption": "Where A is, seen from C, is where B’s origin is, seen from C, plus where A is, seen from B.",
+         "legend": false,
+         "items": [
+          {
+           "k": "ground",
+           "x1": 10,
+           "x2": 330,
+           "y": 112
+          },
+          {
+           "k": "rect",
+           "x": 22,
+           "y": 52,
+           "w": 10,
+           "h": 60
+          },
+          {
+           "k": "rect",
+           "x": 60,
+           "y": 104,
+           "w": 270,
+           "h": 8,
+           "fill": "none"
+          },
+          {
+           "k": "poly",
+           "pts": [
+            [
+             130,
+             104
+            ],
+            [
+             124,
+             94
+            ],
+            [
+             136,
+             94
+            ]
+           ],
+           "fill": "obj"
+          },
+          {
+           "k": "person",
+           "x": 240,
+           "ground": 104,
+           "h": 50
+          },
+          {
+           "k": "text",
+           "x": 27,
+           "y": 40,
+           "text": "pillar (C)",
+           "anchor": "middle",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 130,
+           "y": 82,
+           "text": "mark on belt (B)",
+           "anchor": "middle",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 252,
+           "y": 62,
+           "text": "traveler (A)",
+           "anchor": "start",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            27,
+            130
+           ],
+           "to": [
+            130,
+            130
+           ],
+           "label": "<i>x</i><sub>BC</sub>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            130,
+            130
+           ],
+           "to": [
+            240,
+            130
+           ],
+           "label": "<i>x</i><sub>AB</sub>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            27,
+            178
+           ],
+           "to": [
+            240,
+            178
+           ],
+           "label": "<i>x</i><sub>AC</sub>"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>This holds at every instant. Write it at the start and at the end of a time interval and subtract (final minus initial).</p>",
+       "eq": "Δ<i>x</i><sub>AC</sub> = Δ<i>x</i><sub>AB</sub> + Δ<i>x</i><sub>BC</sub>"
+      },
+      {
+       "text": "<p>Divide every term by the same Δ<i>t</i>: every observer’s clock measures the same interval.</p>",
+       "eq": "Δ<i>x</i><sub>AC</sub>/Δ<i>t</i> = Δ<i>x</i><sub>AB</sub>/Δ<i>t</i> + Δ<i>x</i><sub>BC</sub>/Δ<i>t</i>"
+      },
+      {
+       "text": "<p>Each term is a change of position in one frame per unit time: a velocity. Over a very short interval these are the velocities at that instant, so the rule holds even while the velocities change.</p>",
+       "eq": "<i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub>"
+      },
+      {
+       "text": "<p>In two dimensions, positions add tip to tail (topic 1.1) and the same steps work for each component: the rule is a vector equation.</p>",
+       "eq": "<b><i>v</i></b><sub>AC</sub> = <b><i>v</i></b><sub>AB</sub> + <b><i>v</i></b><sub>BC</sub>"
+      }
+     ],
+     "result": "<i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i><sub>AC</sub>",
+       "means": "velocity of object A relative to frame C",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>AB</sub>",
+       "means": "velocity of A relative to frame B",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>BC</sub>",
+       "means": "velocity of frame B relative to frame C",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>This is <b>Galilean velocity addition</b>, true for any object A and frames B and C, as vectors, at speeds far below the speed of light (near it, relativity takes over; not tested). Along one line, add with signs, one positive direction for all three; at right angles, use the Pythagorean theorem (section 4). Not on the AP equation sheet.</p>",
+     "sense": "<p>Units: m/s on both sides. Limiting cases: a stopped walkway (<i>v</i><sub>BC</sub> = 0) gives <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub>; standing still on it (<i>v</i><sub>AB</sub> = 0) gives <i>v</i><sub>AC</sub> = <i>v</i><sub>BC</sub>, like the passenger of section 1.</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Make the subscripts chain.</b> In <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub> the inner letters match (<i>v</i><sub>A<b>B</b></sub> + <i>v</i><sub><b>B</b>C</sub>) and the outer letters give the left side: a quick check of any set-up. Chains can be longer: <i>v</i><sub>AD</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub> + <i>v</i><sub>CD</sub>.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>v</i><sub>AB</sub> = −<i>v</i><sub>BA</sub> comes from",
+     "start": "<p>Start from the addition rule and a plain fact: nothing moves relative to itself.</p>",
+     "steps": [
+      {
+       "text": "<p>Any object is at rest in its own frame.</p>",
+       "eq": "<i>v</i><sub>AA</sub> = 0"
+      },
+      {
+       "text": "<p>Chain from A to B and back to A; the inner letters match.</p>",
+       "eq": "<i>v</i><sub>AA</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BA</sub>"
+      },
+      {
+       "text": "<p>So the two add to zero: the same size, opposite directions.</p>",
+       "eq": "0 = <i>v</i><sub>AB</sub> + <i>v</i><sub>BA</sub>, so <i>v</i><sub>AB</sub> = −<i>v</i><sub>BA</sub>"
+      }
+     ],
+     "result": "<i>v</i><sub>AB</sub> = −<i>v</i><sub>BA</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i><sub>AB</sub>",
+       "means": "velocity of A relative to B",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>BA</sub>",
+       "means": "velocity of B relative to A",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>Always. Use it to turn a given velocity around so the subscripts chain: the ground relative to a car (G, C) is the car’s velocity relative to the ground, reversed, <i>v</i><sub>GC</sub> = −<i>v</i><sub>CG</sub>.</p>",
+     "sense": "<p>Two observers agree on how fast they move relative to each other, not on which one is moving.</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Along one line</b>, choose one positive direction, use it in <em>every</em> frame, and add with signs. Below, the traveler (P) walks with and against the walkway (W, 0.800 m/s relative to the floor F). Walking against it at exactly 0.800 m/s, she would stay in one place.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Velocity addition along one line, walking with the walkway. A green arrow 0.800 m/s long to the right (the walkway relative to the floor), then from its tip a green arrow 1.20 m/s long to the right (the person relative to the walkway). Below, the sum: one arrow 2.00 m/s long to the right.",
+       "caption": "Walking with the walkway: (+0.800) + (+1.20) = +2.00 m/s relative to the floor.",
+       "items": [
+        {
+         "k": "arrow",
+         "from": [
+          10,
+          34
+         ],
+         "to": [
+          74.0,
+          34
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          74.0,
+          34
+         ],
+         "to": [
+          170.0,
+          34
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 42.0,
+         "y": 18,
+         "text": "<i>v</i><sub>WF</sub> = 0.800",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 122.0,
+         "y": 18,
+         "text": "<i>v</i><sub>PW</sub> = 1.20",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          10,
+          38
+         ],
+         "to": [
+          10,
+          62
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          170.0,
+          38
+         ],
+         "to": [
+          170.0,
+          62
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          10,
+          66
+         ],
+         "to": [
+          170.0,
+          66
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 90.0,
+         "y": 84,
+         "text": "<i>v</i><sub>PF</sub> = 2.00 m/s",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Velocity addition along one line, walking against the walkway. A green arrow 0.800 m/s long to the right (the walkway relative to the floor); from its tip, drawn just below, a green arrow 1.20 m/s long to the left (the person relative to the walkway). Below, the sum: a short arrow 0.400 m/s long to the left.",
+       "caption": "Walking against it: (+0.800) + (−1.20) = −0.400 m/s. She still moves, slowly, opposite to the walkway’s motion.",
+       "items": [
+        {
+         "k": "arrow",
+         "from": [
+          110,
+          30
+         ],
+         "to": [
+          174.0,
+          30
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 142.0,
+         "y": 14,
+         "text": "<i>v</i><sub>WF</sub> = +0.800",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          174.0,
+          34
+         ],
+         "to": [
+          174.0,
+          44
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          174.0,
+          48
+         ],
+         "to": [
+          78.0,
+          48
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 182.0,
+         "y": 48,
+         "text": "<i>v</i><sub>PW</sub> = −1.20",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          110,
+          34
+         ],
+         "to": [
+          110,
+          74
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          78.0,
+          52
+         ],
+         "to": [
+          78.0,
+          74
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          110,
+          78
+         ],
+         "to": [
+          78.0,
+          78
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 118,
+         "y": 78,
+         "text": "<i>v</i><sub>PF</sub> = −0.400 m/s",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Planes and wind follow the same rule. A plane’s speed relative to the air is its <b>airspeed</b>, its speed relative to the ground its <b>ground speed</b>, and the wind is the air’s velocity relative to the ground. With an airspeed of 200 m/s, a <b>headwind</b> of 40 m/s (blowing against the direction of travel) gives a ground speed of 160 m/s; a <b>tailwind</b> of 40 m/s (blowing the way it travels) gives 240 m/s.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Calculation: the moving walkway",
+     "problem": "<p>An airport walkway is 48.0 m long and moves at 0.800 m/s relative to the floor. A traveler walks at 1.20 m/s relative to whatever she walks on. How long does she take to cover the walkway’s length (a) standing on it, (b) walking along it in its direction, (c) walking on the floor beside it? (d) How long does a child take who walks the wrong way along it at 1.20 m/s relative to it?</p>",
+     "steps": [
+      "<p>The 48.0 m is measured on the floor (the walkway’s ends are fixed to the building), so use velocities relative to the floor, the walkway’s direction positive: <i>v</i><sub>PF</sub> = <i>v</i><sub>PW</sub> + <i>v</i><sub>WF</sub>, with <i>v</i><sub>WF</sub> = +0.800 m/s. Then time = distance ÷ speed.</p>",
+      "<p>(a) <i>v</i><sub>PF</sub> = 0 + 0.800 m/s: <i>t</i> = (48.0 m)/(0.800 m/s) = 60.0 s. (b) <i>v</i><sub>PF</sub> = (+1.20 m/s) + (+0.800 m/s) = +2.00 m/s: <i>t</i> = 24.0 s. (c) On the floor: <i>t</i> = (48.0 m)/(1.20 m/s) = 40.0 s.</p>",
+      "<p>(d) <i>v</i><sub>PF</sub> = (−1.20 m/s) + (+0.800 m/s) = −0.400 m/s, so <i>t</i> = (48.0 m)/(0.400 m/s) = 120 s.</p>",
+      "<p>Check: m ÷ (m/s) = s. Walking on the moving walkway (b) is quicker than either alone (a) or (c).</p>"
+     ],
+     "answer": "<p>(a) 60.0 s; (b) 24.0 s; (c) 40.0 s; (d) 120 s.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A train moves east at 25.0 m/s relative to the ground. A passenger walks toward the back of the train at 2.00 m/s relative to the train. What is the passenger’s velocity relative to the ground?</p>",
+     "choices": [
+      "27.0 m/s east",
+      "2.00 m/s west",
+      "23.0 m/s west",
+      "23.0 m/s east"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Correct: 23.0 m/s east.</b> East positive: <i>v</i><sub>PG</sub> = <i>v</i><sub>PT</sub> + <i>v</i><sub>TG</sub> = (−2.00 m/s) + (+25.0 m/s) = +23.0 m/s.</p><ul><li>27.0 m/s adds the speeds, as if she walked toward the front.</li><li>2.00 m/s west is her velocity relative to the train.</li><li>23.0 m/s west has the right size but the wrong direction: the train carries her east much faster than she walks west.</li></ul>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: mixing up which velocity is relative to what",
+     "html": "<p>Using the water’s velocity relative to the boat when you need the boat’s relative to the water, or adding velocities whose subscripts do not chain (<i>v</i><sub>BW</sub> + <i>v</i><sub>GW</sub>), gives wrong answers. Fix: write every given velocity with two subscripts <em>before</em> calculating, make the inner letters match, and reverse any velocity that is the wrong way round (<i>v</i><sub>GW</sub> = −<i>v</i><sub>WG</sub>).</p>"
+    }
+   ]
+  },
+  {
+   "title": "One moving object seen from another",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>A car drives east at 25.0 m/s on a straight highway, 100 m behind a truck doing 15.0 m/s east (both relative to the road). How fast does the truck driver see the car coming, and how long until the car catches up?</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A straight road seen from the side. Car A on the left with a green velocity arrow of 25.0 m/s to the right; truck B farther along with a shorter green arrow, 15.0 m/s to the right. A dimension line marks the 100 m gap from the front of the car to the back of the truck.",
+       "caption": "Both velocities are relative to the road. How fast does the gap close, and when does the car reach the truck?",
+       "legend": false,
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 330,
+         "y": 100
+        },
+        {
+         "k": "cart",
+         "id": "A",
+         "x": 60,
+         "ground": 100,
+         "w": 50,
+         "h": 20,
+         "label": "A"
+        },
+        {
+         "k": "cart",
+         "id": "B",
+         "x": 245,
+         "ground": 100,
+         "w": 70,
+         "h": 30,
+         "label": "B"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          40,
+          56
+         ],
+         "dir": 0,
+         "len": 75,
+         "kind": "vel",
+         "label": "<i>v</i><sub>AG</sub> = 25.0 m/s"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          222,
+          46
+         ],
+         "dir": 0,
+         "len": 45,
+         "kind": "vel",
+         "label": "<i>v</i><sub>BG</sub> = 15.0 m/s"
+        },
+        {
+         "k": "measure",
+         "from": [
+          85,
+          120
+         ],
+         "to": [
+          210,
+          120
+         ],
+         "label": "100 m"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>From the truck, the road slides backward at 15.0 m/s and the car creeps up at only 10.0 m/s: the truck’s own motion is taken away. Both velocities are known relative to the ground, so put the ground in the middle of the chain.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>v</i><sub>AB</sub> = <i>v</i><sub>AG</sub> − <i>v</i><sub>BG</sub> comes from",
+     "start": "<p>Start from the addition rule with the ground (G) in the middle of the chain: both known velocities are relative to the ground.</p>",
+     "steps": [
+      {
+       "text": "<p>Chain from A to the ground to B; the inner letters match.</p>",
+       "eq": "<i>v</i><sub>AB</sub> = <i>v</i><sub>AG</sub> + <i>v</i><sub>GB</sub>"
+      },
+      {
+       "text": "<p><i>v</i><sub>GB</sub> is the ground relative to B, the wrong way round. Reverse it: <i>v</i><sub>GB</sub> = −<i>v</i><sub>BG</sub>.</p>",
+       "eq": "<i>v</i><sub>AB</sub> = <i>v</i><sub>AG</sub> + (−<i>v</i><sub>BG</sub>) = <i>v</i><sub>AG</sub> − <i>v</i><sub>BG</sub>"
+      },
+      {
+       "text": "<p>The car and the truck, east positive.</p>",
+       "eq": "<i>v</i><sub>AB</sub> = (+25.0 m/s) − (+15.0 m/s) = +10.0 m/s"
+      },
+      {
+       "text": "<p>On a position–time graph (topic 1.3), A’s position relative to B is <i>x</i><sub>A</sub> − <i>x</i><sub>B</sub>, both measured from one origin. Each second <i>x</i><sub>A</sub> grows by <i>v</i><sub>AG</sub> and <i>x</i><sub>B</sub> by <i>v</i><sub>BG</sub>, so the difference grows by <i>v</i><sub>AG</sub> − <i>v</i><sub>BG</sub>: its slope is the relative velocity.</p>",
+       "eq": "slope of (<i>x</i><sub>A</sub> − <i>x</i><sub>B</sub>) = <i>v</i><sub>AG</sub> − <i>v</i><sub>BG</sub> = <i>v</i><sub>AB</sub>"
+      }
+     ],
+     "result": "<i>v</i><sub>AB</sub> = <i>v</i><sub>AG</sub> − <i>v</i><sub>BG</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i><sub>AB</sub>",
+       "means": "velocity of A relative to B",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>AG</sub>, <i>v</i><sub>BG</sub>",
+       "means": "velocities of A and of B relative to the ground (or any one shared frame)",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>Whenever both velocities are relative to the same frame (the ground or any other); if they are not, chain them into one frame first. Along one line, subtract with signs; in two dimensions, subtract as vectors (section 4).</p>",
+     "sense": "<p>Units: m/s. Equal velocities give <i>v</i><sub>AB</sub> = 0: one plane can refuel another because, flying side by side, they are at rest relative to each other. B parked: <i>v</i><sub>AB</sub> = <i>v</i><sub>AG</sub>. Swapping A and B flips the sign.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where the time to close a gap, <i>t</i> = <i>D</i>/<i>v</i><sub>close</sub>, comes from",
+     "start": "<p>Start in the frame of the object being approached, B: there B stands still and A comes at it with the relative velocity. Choosing the frame that makes a problem simple is often the quickest route.</p>",
+     "steps": [
+      {
+       "text": "<p>In B’s frame, A moves at |<i>v</i><sub>AB</sub>| toward a target that stays put, so the gap shrinks at that rate, the <b>closing speed</b>. The gap <i>D</i> is the same in every frame (section 1).</p>",
+       "eq": "<i>v</i><sub>close</sub> = |<i>v</i><sub>AB</sub>| = |<i>v</i><sub>AG</sub> − <i>v</i><sub>BG</sub>|"
+      },
+      {
+       "text": "<p>At constant velocities, time = distance ÷ speed (<i>v</i><sub>avg</sub> = Δ<i>x</i>/Δ<i>t</i>, rearranged).</p>",
+       "eq": "<i>t</i> = <i>D</i>/<i>v</i><sub>close</sub>"
+      },
+      {
+       "text": "<p>Same direction, with A the faster one, behind: the speeds subtract. Toward each other, one velocity is negative, so the speeds add.</p>",
+       "eq": "same way: <i>v</i><sub>close</sub> = <i>v</i><sub>A</sub> − <i>v</i><sub>B</sub>;  head-on: <i>v</i><sub>close</sub> = <i>v</i><sub>A</sub> + <i>v</i><sub>B</sub>"
+      },
+      {
+       "text": "<p>The car and the truck; the car’s position then is where they meet.</p>",
+       "eq": "<i>t</i> = (100 m)/(10.0 m/s) = 10.0 s;  <i>x</i> = (25.0 m/s)(10.0 s) = 250 m"
+      }
+     ],
+     "result": "<i>t</i> = <i>D</i>/<i>v</i><sub>close</sub>,  <i>v</i><sub>close</sub> = <i>v</i><sub>A</sub> − <i>v</i><sub>B</sub> (same way) or <i>v</i><sub>A</sub> + <i>v</i><sub>B</sub> (head-on)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>t</i>",
+       "means": "time until the objects meet",
+       "unit": "s"
+      },
+      {
+       "sym": "<i>D</i>",
+       "means": "gap between them at the start",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>v</i><sub>close</sub>",
+       "means": "closing speed: the rate at which the gap shrinks",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>A</sub>, <i>v</i><sub>B</sub>",
+       "means": "speeds of the two objects relative to the ground (going the same way, A is the faster one, behind)",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>Both velocities constant and along one line, <i>D</i> measured at the start. If the one behind is slower, they never meet. If either object speeds up or slows down, write each one’s position with the constant-acceleration equations (topic 1.2) and set the positions equal.</p>",
+     "sense": "<p>Units: m ÷ (m/s) = s. Equal speeds in the same direction: <i>v</i><sub>close</sub> = 0 and the gap never closes. Double the gap and the time doubles; double the closing speed and it halves.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up relative velocity along one line",
+     "intro": "<p>Write every given velocity with two subscripts and a sign (one positive direction for all), find the unknown, and chain so the inner letters match.</p>",
+     "items": [
+      {
+       "title": "A headwind, in km/h",
+       "situation": "<p>A jet’s airspeed is 900 km/h and it flies into a 108 km/h headwind. Find its ground speed in m/s and the time to cover 1320 km over the ground.</p>",
+       "setup": [
+        "900 km/h ÷ 3.6 = 250 m/s;  108 km/h ÷ 3.6 = 30.0 m/s",
+        "direction of flight +:  <i>v</i><sub>PG</sub> = <i>v</i><sub>PA</sub> + <i>v</i><sub>AG</sub> = (+250 m/s) + (−30.0 m/s) = +220 m/s",
+        "<i>t</i> = (1.32 × 10<sup>6</sup> m)/(220 m/s) = 6.00 × 10<sup>3</sup> s = 100 min"
+       ],
+       "note": "<p>Divide km/h by 3.6 (1 km/h = 1000 m ÷ 3600 s). The headwind gets the minus sign. A distance over the ground needs the ground speed.</p>"
+      },
+      {
+       "title": "Downstream and upstream: find the current",
+       "situation": "<p>A motorboat runs at one engine setting both ways along a river. Relative to the bank it goes 6.0 m/s <b>downstream</b> (the way the water flows) and 2.0 m/s <b>upstream</b> (against it). Find its speed relative to the water, <i>v</i>, and the speed of the <b>current</b> (the water relative to the bank), <i>u</i>.</p>",
+       "setup": [
+        "downstream:  <i>v</i> + <i>u</i> = 6.0 m/s",
+        "upstream:  <i>v</i> − <i>u</i> = 2.0 m/s",
+        "add: 2<i>v</i> = 8.0 m/s, so <i>v</i> = 4.0 m/s;  subtract: 2<i>u</i> = 4.0 m/s, so <i>u</i> = 2.0 m/s"
+       ],
+       "note": "<p>Here an unknown is a frame’s velocity. Two unknowns need two equations.</p>"
+      },
+      {
+       "title": "Symbolic: out and back in a wind",
+       "situation": "<p>A small plane with airspeed <i>v</i> flies a distance <i>L</i> straight into a headwind of speed <i>u</i>, then straight back with the wind behind it. Compare the round-trip time with the time in still air.</p>",
+       "setup": [
+        "out: <i>t</i><sub>1</sub> = <i>L</i>/(<i>v</i> − <i>u</i>);  back: <i>t</i><sub>2</sub> = <i>L</i>/(<i>v</i> + <i>u</i>)",
+        "<i>t</i> = <i>L</i>[(<i>v</i> + <i>u</i>) + (<i>v</i> − <i>u</i>)]/[(<i>v</i> − <i>u</i>)(<i>v</i> + <i>u</i>)] = 2<i>L</i><i>v</i>/(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>)",
+        "still air: 2<i>L</i>/<i>v</i>;  ratio = <i>v</i><sup>2</sup>/(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>), more than 1"
+       ],
+       "note": "<p>Common denominator: (<i>v</i> − <i>u</i>)(<i>v</i> + <i>u</i>) = <i>v</i><sup>2</sup> − <i>u</i><sup>2</sup> (the middle terms cancel). The slow leg costs more time than the fast leg saves. Check: <i>u</i> = 0 gives 2<i>L</i>/<i>v</i>.</p>"
+      },
+      {
+       "title": "Velocities relative to different frames",
+       "situation": "<p>A passenger walks toward the front of a train at 1.5 m/s relative to the train; the train moves at 20.0 m/s. A car drives alongside, the same way, at 25.0 m/s. Find the passenger’s velocity relative to the car.</p>",
+       "setup": [
+        "not 1.5 m/s − 25.0 m/s: the 1.5 m/s is relative to the train, the 25.0 m/s to the ground",
+        "into one frame first:  <i>v</i><sub>PG</sub> = <i>v</i><sub>PT</sub> + <i>v</i><sub>TG</sub> = (+1.5 m/s) + (+20.0 m/s) = +21.5 m/s",
+        "<i>v</i><sub>PC</sub> = <i>v</i><sub>PG</sub> − <i>v</i><sub>CG</sub> = (+21.5 m/s) − (+25.0 m/s) = −3.5 m/s"
+       ],
+       "note": "<p>Or chain in one line: <i>v</i><sub>PC</sub> = <i>v</i><sub>PT</sub> + <i>v</i><sub>TG</sub> + <i>v</i><sub>GC</sub>. From the car, the passenger drifts backward at 3.5 m/s.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Graph: two vehicles on a position–time graph",
+     "problem": "<p>The graph shows the positions of car A and truck B from the start of this section, east positive. (a) Find each vehicle’s velocity relative to the ground. (b) Find <i>v</i><sub>AB</sub> and <i>v</i><sub>BA</sub>. (c) When and where does the car reach the truck? (d) Sketch <i>x</i><sub>AB</sub> = <i>x</i><sub>A</sub> − <i>x</i><sub>B</sub>, the position of A relative to B, against time.</p>",
+     "steps": [
+      "<p>(a) Slopes (topic 1.3): <i>v</i><sub>AG</sub> = 375 m ÷ 15.0 s = +25.0 m/s and <i>v</i><sub>BG</sub> = (325 m − 100 m) ÷ 15.0 s = +15.0 m/s, both constant (straight lines).</p>",
+      "<p>(b) <i>v</i><sub>AB</sub> = (+25.0 m/s) − (+15.0 m/s) = +10.0 m/s: the car moves 10.0 m/s east relative to the truck. Swapping, <i>v</i><sub>BA</sub> = −10.0 m/s: from the car, the truck seems to come back toward it at 10.0 m/s.</p>",
+      "<p>(c) As derived above: 10.0 s, at 250 m. Check with the truck: 100 m + (15.0 m/s)(10.0 s) = 250 m, where the lines cross.</p>",
+      "<p>(d) <i>x</i><sub>AB</sub> starts at −100 m and changes at +10.0 m/s: a straight line through zero at 10.0 s, reaching +50 m at 15.0 s. This is the position–time graph in the truck’s frame; its slope is the velocity relative to the truck.</p>"
+     ],
+     "answer": "<p>(a) +25.0 m/s and +15.0 m/s; (b) <i>v</i><sub>AB</sub> = +10.0 m/s, <i>v</i><sub>BA</sub> = −10.0 m/s; (c) at 10.0 s, at 250 m; (d) a straight line of slope +10.0 m/s crossing zero at 10.0 s.</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Position against time for two vehicles on a straight road. Car A: a straight line from 0 m at 0 s to 375 m at 15 s. Truck B (dashed): a straight line from 100 m at 0 s to 325 m at 15 s. The lines cross at 10 s and 250 m.",
+       "caption": "Both lines are straight: constant velocities. The steeper line (car A) is the faster vehicle.",
+       "xLabel": "Time (s)",
+       "yLabel": "Position (m)",
+       "x": {
+        "min": 0,
+        "max": 15,
+        "ticks": [
+         0,
+         5,
+         10,
+         15
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 400,
+        "ticks": [
+         0,
+         100,
+         200,
+         300,
+         400
+        ]
+       },
+       "series": [
+        {
+         "name": "car A",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           15,
+           375
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "truck B",
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           15,
+           325
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "The position of car A relative to truck B against time: a straight line from −100 m at 0 s, crossing zero at 10 s, to +50 m at 15 s. Its slope is +10 m/s.",
+       "caption": "Answer to (d): the position of A relative to B. Its slope, +10.0 m/s, is the velocity of A relative to B; it crosses zero when the car passes the truck.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>x</i><sub>AB</sub> = <i>x</i><sub>A</sub> − <i>x</i><sub>B</sub> (m)",
+       "x": {
+        "min": 0,
+        "max": 15,
+        "ticks": [
+         0,
+         5,
+         10,
+         15
+        ]
+       },
+       "y": {
+        "min": -100,
+        "max": 50,
+        "ticks": [
+         -100,
+         -50,
+         0,
+         50
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           -100
+          ],
+          [
+           15,
+           50
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 10,
+         "y": 0,
+         "text": "A passes B"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>Two trains move toward each other on parallel straight tracks, one at 30.0 m/s east and the other at 20.0 m/s west, relative to the ground. When their fronts are 2.00 km apart, how long is it until the fronts pass each other?</p>",
+     "choices": [
+      "200 s",
+      "40.0 s",
+      "66.7 s",
+      "100 s"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Correct: 40.0 s.</b> The closing speed is 30.0 + 20.0 = 50.0 m/s, so 2000 m ÷ 50.0 m/s = 40.0 s.</p><ul><li>200 s uses the difference of the speeds, right only if they moved the same way.</li><li>66.7 s uses only the first train’s speed, as if the second stood still.</li><li>100 s uses only the second train’s speed.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "title": "Two vehicles on one road",
+     "intro": "<p>Car A starts at the origin; truck B starts a distance <i>D</i> (its head start) farther along. Both move east at constant velocities relative to the road; the dots mark where they are at the time on the slider. Move the sliders, or press Play to run the clock.</p>",
+     "params": [
+      {
+       "id": "vA",
+       "label": "Car A, relative to the road",
+       "sym": "<i>v</i><sub>AG</sub>",
+       "min": 0,
+       "max": 30,
+       "step": 1,
+       "value": 25,
+       "unit": "m/s"
+      },
+      {
+       "id": "vB",
+       "label": "Truck B, relative to the road",
+       "sym": "<i>v</i><sub>BG</sub>",
+       "min": 0,
+       "max": 30,
+       "step": 1,
+       "value": 15,
+       "unit": "m/s"
+      },
+      {
+       "id": "D",
+       "label": "Truck’s head start",
+       "sym": "<i>D</i>",
+       "min": 0,
+       "max": 200,
+       "step": 10,
+       "value": 100,
+       "unit": "m"
+      },
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 20,
+       "step": 0.5,
+       "value": 0,
+       "unit": "s"
+      }
+     ],
+     "values": [
+      {
+       "id": "vAB",
+       "label": "Car relative to the truck",
+       "sym": "<i>v</i><sub>AB</sub> = <i>v</i><sub>AG</sub> − <i>v</i><sub>BG</sub>",
+       "expr": "vA - vB",
+       "unit": "m/s",
+       "digits": 0
+      },
+      {
+       "id": "xA",
+       "label": "xA",
+       "expr": "vA*t",
+       "hide": true
+      },
+      {
+       "id": "xB",
+       "label": "xB",
+       "expr": "D + vB*t",
+       "hide": true
+      },
+      {
+       "id": "xAB",
+       "label": "Car’s position relative to the truck",
+       "sym": "<i>x</i><sub>A</sub> − <i>x</i><sub>B</sub>",
+       "expr": "xA - xB",
+       "unit": "m",
+       "digits": 0
+      },
+      {
+       "id": "tm",
+       "label": "Car reaches the truck at",
+       "sym": "<i>t</i> = <i>D</i>/<i>v</i><sub>AB</sub>",
+       "expr": "if(vAB > 0, D/vAB, 0/0)",
+       "unit": "s",
+       "digits": 1
+      },
+      {
+       "id": "xm",
+       "label": "xm",
+       "expr": "vA*tm",
+       "hide": true
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Positions against time in the ground frame: car A from 0 m at {vA} m/s, truck B from {D} m at {vB} m/s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Position (m)",
+       "x": {
+        "min": 0,
+        "max": 20,
+        "ticks": [
+         0,
+         5,
+         10,
+         15,
+         20
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 800,
+        "ticks": [
+         0,
+         200,
+         400,
+         600,
+         800
+        ]
+       },
+       "curves": [
+        {
+         "name": "car A",
+         "y": "vA*s",
+         "var": "s"
+        },
+        {
+         "name": "truck B",
+         "y": "D + vB*s",
+         "var": "s",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "xA"
+        },
+        {
+         "x": "t",
+         "y": "xB"
+        },
+        {
+         "x": "if(tm <= 20, tm, 0/0)",
+         "y": "xm",
+         "text": "meet"
+        }
+       ]
+      },
+      {
+       "alt": "Position of car A relative to truck B against time: a straight line from −{D} m with slope {vAB} m/s.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>x</i><sub>A</sub> − <i>x</i><sub>B</sub> (m)",
+       "x": {
+        "min": 0,
+        "max": 20,
+        "ticks": [
+         0,
+         5,
+         10,
+         15,
+         20
+        ]
+       },
+       "y": {
+        "min": -300,
+        "max": 300,
+        "ticks": [
+         -300,
+         -150,
+         0,
+         150,
+         300
+        ]
+       },
+       "curves": [
+        {
+         "name": "car A seen from the truck",
+         "y": "vAB*s - D",
+         "var": "s",
+         "from": "0",
+         "to": "min(20, if(vAB > 0, (300 + D)/vAB, if(vAB < 0, (D - 300)/vAB, 20)))"
+        },
+        {
+         "name": "truck B, at rest in its own frame",
+         "y": "0",
+         "var": "s",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "if(abs(xAB) <= 300, t, 0/0)",
+         "y": "xAB",
+         "text": "now"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A road with car A at {xA|0} m and truck B at {xB|0} m from the origin.",
+       "caption": "The road at the time on the slider (positions to scale).",
+       "legend": false,
+       "items": [
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 340,
+         "y": 40
+        },
+        {
+         "k": "cart",
+         "x": "=25 + 0.38*xA",
+         "ground": 40,
+         "w": 26,
+         "h": 12,
+         "label": "A"
+        },
+        {
+         "k": "cart",
+         "x": "=25 + 0.38*min(xB, 800)",
+         "ground": 40,
+         "w": 34,
+         "h": 18,
+         "label": "B"
+        },
+        {
+         "k": "text",
+         "x": 25,
+         "y": 62,
+         "text": "0",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 101,
+         "y": 62,
+         "text": "200",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 177,
+         "y": 62,
+         "text": "400",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 253,
+         "y": 62,
+         "text": "600",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 329,
+         "y": 62,
+         "text": "800 m",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>Where the lines cross, the car reaches the truck: at the starting settings, 10.0 s and 250 m.</p>",
+      "<p>The lower graph is the car seen from the truck: it starts at −<i>D</i>, its slope is the difference of the slopes above, and it crosses zero when the car passes the truck.</p>",
+      "<p>Make the velocities equal: the lines above are parallel, the line below is flat, and the car never gains. Make the truck faster: the gap grows and the meeting readout goes blank.</p>"
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Typical speeds and units",
+     "html": "<p><b>Typical values:</b> walking 1.4 m/s; airport walkways and escalators about 0.5–0.8 m/s; river currents 0.5–3 m/s; a highway car 30 m/s; a jet’s airspeed about 250 m/s, with high-altitude winds often 30–70 m/s; large raindrops fall at about 9 m/s, drizzle at about 2 m/s.</p><p><b>Units:</b> put every velocity in one equation in the same unit (km/h ÷ 3.6 = m/s; 1 knot, used by boats and planes, ≈ 0.514 m/s). Time = distance ÷ speed: m ÷ (m/s) = s.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Velocities at right angles: a plane in a crosswind",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>A pilot keeps her plane pointed due north (its <b>heading</b>, the direction it points) at 120 m/s relative to the air, while the whole mass of air moves east at 50.0 m/s: a <b>crosswind</b>, blowing at right angles to the heading. Which way does the plane actually travel over the ground, and how fast?</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "Map view. A small plane points straight up the page (north); its green velocity arrow relative to the air, 120 m/s, points north along a dashed heading line. Gray arrows on the right show the wind carrying the air east at 50.0 m/s. A dashed path with an arrowhead leaves the plane tilted to the right of the heading line: the path over the ground. Small N and E arrows show the directions.",
+       "caption": "The plane points north, but the moving air carries it east as well. Its path over the ground tilts east of its heading.",
+       "legend": false,
+       "items": [
+        {
+         "k": "text",
+         "x": 336,
+         "y": 14,
+         "text": "seen from above",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          110,
+          160
+         ],
+         "to": [
+          110,
+          28
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          110,
+          178
+         ],
+         "to": [
+          166.9,
+          41.4
+         ],
+         "dash": true,
+         "arrow": true
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           110,
+           160
+          ],
+          [
+           113,
+           170
+          ],
+          [
+           128,
+           177
+          ],
+          [
+           113,
+           176
+          ],
+          [
+           114,
+           186
+          ],
+          [
+           106,
+           186
+          ],
+          [
+           107,
+           176
+          ],
+          [
+           92,
+           177
+          ],
+          [
+           107,
+           170
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          96,
+          158
+         ],
+         "dir": 90,
+         "len": 70,
+         "kind": "vel",
+         "label": "<i>v</i><sub>PA</sub> = 120 m/s"
+        },
+        {
+         "k": "text",
+         "x": 104,
+         "y": 24,
+         "text": "heading",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 174.9,
+         "y": 45.4,
+         "text": "path over the ground",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          232,
+          96
+         ],
+         "to": [
+          282,
+          96
+         ],
+         "kind": "mute",
+         "label": "wind"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          232,
+          128
+         ],
+         "to": [
+          282,
+          128
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 257,
+         "y": 150,
+         "text": "<i>v</i><sub>AG</sub> = 50.0 m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          300,
+          196
+         ],
+         "dir": 90,
+         "len": 22,
+         "kind": "mute",
+         "label": "N"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          300,
+          196
+         ],
+         "dir": 0,
+         "len": 22,
+         "kind": "mute",
+         "label": "E"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A plane’s (or boat’s) velocity relative to the air (or water) points along its heading. The wind carries the air, and the plane in it, sideways: each second the plane moves 120 m north through the air while the air moves 50.0 m east. So the plane does not travel along its heading, and it moves faster than 120 m/s.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>v</i><sub>AC</sub> = √(<i>v</i><sub>AB</sub><sup>2</sup> + <i>v</i><sub>BC</sub><sup>2</sup>) and tan <i>θ</i> = <i>v</i><sub>BC</sub>/<i>v</i><sub>AB</sub> come from",
+     "start": "<p>Start from the addition rule for the plane (P), the air (A) and the ground (G), <b><i>v</i></b><sub>PG</sub> = <b><i>v</i></b><sub>PA</sub> + <b><i>v</i></b><sub>AG</sub>, with the two velocities on the right perpendicular.</p>",
+     "steps": [
+      {
+       "text": "<p>Add tip to tail (topic 1.1): <i>v</i><sub>PA</sub> north, then <i>v</i><sub>AG</sub> east from its tip. The sum runs from the first tail to the last tip.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "Tip-to-tail drawing. A green arrow points north: the plane relative to the air. From its tip a green arrow points east: the air relative to the ground. A third green arrow runs from the first tail to the last tip: the plane relative to the ground. A small square marks the right angle between the first two; an arc at the tail marks the angle theta between the heading and the sum.",
+         "caption": "The two velocities meet at a right angle, so their sum is the hypotenuse of a right triangle (the side across from the right angle).",
+         "legend": false,
+         "items": [
+          {
+           "k": "arrow",
+           "from": [
+            90,
+            176
+           ],
+           "to": [
+            90,
+            56.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            90,
+            56.0
+           ],
+           "to": [
+            140.0,
+            56.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            90,
+            176
+           ],
+           "to": [
+            140.0,
+            56.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             90,
+             66.0
+            ],
+            [
+             100,
+             66.0
+            ],
+            [
+             100,
+             56.0
+            ]
+           ],
+           "muted": true
+          },
+          {
+           "k": "angle",
+           "x": 90,
+           "y": 176,
+           "r": 54,
+           "from": 67.38,
+           "to": 90
+          },
+          {
+           "k": "text",
+           "x": 118,
+           "y": 136,
+           "text": "<i>θ</i>",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 82,
+           "y": 116.0,
+           "text": "<i>v</i><sub>PA</sub> (heading)",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 115.0,
+           "y": 42.0,
+           "text": "<i>v</i><sub>AG</sub> (wind)",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 133.0,
+           "y": 100.0,
+           "text": "<i>v</i><sub>PG</sub> (hypotenuse)",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            250,
+            186
+           ],
+           "dir": 90,
+           "len": 22,
+           "kind": "mute",
+           "label": "N"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            250,
+            186
+           ],
+           "dir": 0,
+           "len": 22,
+           "kind": "mute",
+           "label": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>The arrows meet at a right angle, so they are the legs of a right triangle and the sum is its <b>hypotenuse</b>, the side across from the right angle. Use the Pythagorean theorem (<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup> on the sheet, shown in topic 1.1).</p>",
+       "eq": "<i>v</i><sub>PG</sub><sup>2</sup> = <i>v</i><sub>PA</sub><sup>2</sup> + <i>v</i><sub>AG</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Take the positive square root: a speed is never negative.</p>",
+       "eq": "<i>v</i><sub>PG</sub> = √(<i>v</i><sub>PA</sub><sup>2</sup> + <i>v</i><sub>AG</sub><sup>2</sup>)"
+      },
+      {
+       "text": "<p>Direction: the angle <i>θ</i> between the heading and the actual motion. The wind is the side opposite <i>θ</i>, the heading the side next to it, and tangent is opposite over adjacent.</p>",
+       "eq": "tan <i>θ</i> = <i>v</i><sub>AG</sub>/<i>v</i><sub>PA</sub>"
+      },
+      {
+       "text": "<p>With the numbers: 120 m/s north and 50.0 m/s east.</p>",
+       "eq": "<i>v</i><sub>PG</sub> = √(120<sup>2</sup> + 50.0<sup>2</sup>) m/s = 130 m/s,  <i>θ</i> = tan<sup>−1</sup>(50.0/120) = 22.6° east of north",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "The same tip-to-tail triangle with numbers: 120 m/s north, then 50.0 m/s east; the sum, 130 m/s, runs from the first tail to the last tip at 22.6 degrees east of north.",
+         "caption": "Heading north in a 50.0 m/s east wind: <i>v</i><sub>PG</sub> = 130 m/s at 22.6° east of north.",
+         "legend": false,
+         "items": [
+          {
+           "k": "arrow",
+           "from": [
+            90,
+            176
+           ],
+           "to": [
+            90,
+            56.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            90,
+            56.0
+           ],
+           "to": [
+            140.0,
+            56.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            90,
+            176
+           ],
+           "to": [
+            140.0,
+            56.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             90,
+             66.0
+            ],
+            [
+             100,
+             66.0
+            ],
+            [
+             100,
+             56.0
+            ]
+           ],
+           "muted": true
+          },
+          {
+           "k": "angle",
+           "x": 90,
+           "y": 176,
+           "r": 54,
+           "from": 67.38,
+           "to": 90
+          },
+          {
+           "k": "text",
+           "x": 118,
+           "y": 136,
+           "text": "22.6°",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 82,
+           "y": 116.0,
+           "text": "<i>v</i><sub>PA</sub> = 120 m/s",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 115.0,
+           "y": 42.0,
+           "text": "<i>v</i><sub>AG</sub> = 50.0 m/s",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 133.0,
+           "y": 100.0,
+           "text": "<i>v</i><sub>PG</sub> = 130 m/s",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            250,
+            186
+           ],
+           "dir": 90,
+           "len": 22,
+           "kind": "mute",
+           "label": "N"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            250,
+            186
+           ],
+           "dir": 0,
+           "len": 22,
+           "kind": "mute",
+           "label": "E"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "result": "<i>v</i><sub>AC</sub> = √(<i>v</i><sub>AB</sub><sup>2</sup> + <i>v</i><sub>BC</sub><sup>2</sup>),  tan <i>θ</i> = <i>v</i><sub>BC</sub>/<i>v</i><sub>AB</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i><sub>AC</sub>",
+       "means": "speed of A relative to C: the size of the sum",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>AB</sub>, <i>v</i><sub>BC</sub>",
+       "means": "the two perpendicular speeds being added",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "angle of the sum, measured from <i>v</i><sub>AB</sub> toward <i>v</i><sub>BC</sub>",
+       "unit": "°"
+      }
+     ],
+     "when": "<p>Only when <i>v</i><sub>AB</sub> and <i>v</i><sub>BC</sub> are perpendicular: a heading at right angles to a wind or current, rain falling straight down seen from a car. Along one line, add with signs; at any other angle, add components (topic 1.1). The sheet prints the right-triangle rules, not this form.</p>",
+     "sense": "<p>Units: m/s. No wind: <i>v</i><sub>PG</sub> = <i>v</i><sub>PA</sub> and <i>θ</i> = 0. The result lies between the larger speed and the sum (130 m/s is between 120 m/s and 170 m/s). Proportional reasoning: double the crosswind to 100 m/s and the ground speed becomes only √(120<sup>2</sup> + 100<sup>2</sup>) m/s = 156 m/s.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: adding perpendicular velocities as plain numbers",
+     "html": "<p>“120 m/s north plus 50.0 m/s east is 170 m/s” is wrong: plain numbers add only along one line. A related slip is treating the heading as the direction of motion: “heading north” is the direction of <i>v</i><sub>PA</sub> only, while the plane moves over the ground along <i>v</i><sub>PG</sub>.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A plane heads due north at 90.0 m/s relative to the air. A wind blows toward the east at 25.0 m/s. Relative to the ground, the plane moves</p>",
+     "choices": [
+      "due north at 90.0 m/s, because a wind at right angles has no effect",
+      "east of north, at a speed between 90.0 m/s and 115 m/s",
+      "east of north at 115 m/s",
+      "west of north, at less than 90.0 m/s"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Correct.</b> <i>v</i><sub>PG</sub> = √(90.0<sup>2</sup> + 25.0<sup>2</sup>) m/s = 93.4 m/s, at tan<sup>−1</sup>(25.0/90.0) = 15.5° east of north.</p><ul><li>“No effect” forgets that the wind carries the air, and the plane with it, east.</li><li>115 m/s adds the magnitudes.</li><li>Nothing carries the plane west: the wind carries it east, and the speed grows.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Rain seen from a moving car",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>On a calm day rain falls straight down relative to the ground. Yet from a moving car, the streaks the drops leave on the side windows slant, and the rain seems to come at you from the front. Why, and by how much?</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Ground frame. A car on a level road moves to the right, with a green velocity arrow above it labelled v sub CG = 12.0 m/s. Three green arrows point straight down above the road: raindrops falling at v sub RG = 9.00 m/s.",
+       "caption": "Ground frame: the rain falls straight down at 9.00 m/s; the car drives forward (right) at 12.0 m/s.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 250,
+         "y": 130
+        },
+        {
+         "k": "cart",
+         "id": "car",
+         "x": 170,
+         "ground": 130,
+         "w": 70,
+         "h": 26,
+         "label": "car"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          70
+         ],
+         "dir": 0,
+         "len": 44,
+         "kind": "vel",
+         "label": "<i>v</i><sub>CG</sub> = 12.0 m/s"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          30,
+          12
+         ],
+         "dir": 270,
+         "len": 40,
+         "kind": "vel",
+         "label": "<i>v</i><sub>RG</sub> = 9.00 m/s"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          30,
+          62
+         ],
+         "dir": 270,
+         "len": 40,
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          100,
+          30
+         ],
+         "dir": 270,
+         "len": 40,
+         "kind": "vel"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Relative to the car, the ground and everything on it slide backward at the car’s speed. The rain keeps its downward velocity and, seen from the car, gains that backward part too: two perpendicular parts, the same triangle as the plane in the crosswind.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Why rain slants: tan <i>θ</i> = <i>v</i><sub>car</sub>/<i>v</i><sub>rain</sub>",
+     "start": "<p>Start from the addition rule for the rain (R), the car (C) and the ground (G). You want the rain relative to the car.</p>",
+     "steps": [
+      {
+       "text": "<p>Chain through the ground; the inner letters match.</p>",
+       "eq": "<i>v</i><sub>RC</sub> = <i>v</i><sub>RG</sub> + <i>v</i><sub>GC</sub>"
+      },
+      {
+       "text": "<p>The ground relative to the car is the car’s velocity reversed: backward, at the car’s speed.</p>",
+       "eq": "<i>v</i><sub>GC</sub> = −<i>v</i><sub>CG</sub>"
+      },
+      {
+       "text": "<p>Tip to tail: straight down, then backward. They are perpendicular, so section 4’s triangle applies, with legs <i>v</i><sub>rain</sub> (the size of <i>v</i><sub>RG</sub>) and <i>v</i><sub>car</sub> (the size of <i>v</i><sub>CG</sub>).</p>",
+       "eq": "<i>v</i><sub>RC</sub> = √(<i>v</i><sub>rain</sub><sup>2</sup> + <i>v</i><sub>car</sub><sup>2</sup>)",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Vector diagram for the rain relative to the car. A green arrow 9.00 units long points straight down (rain relative to the ground). From its tip a green arrow 12.0 units long points left, backward (the ground relative to the car). The resultant runs from the first tail to the last tip, down and to the left: 15.0 m/s at 53.1° from the vertical.",
+         "caption": "Car frame: <i>v</i><sub>RC</sub> = <i>v</i><sub>RG</sub> + <i>v</i><sub>GC</sub> = 15.0 m/s, slanting 53.1° from the vertical toward the back of the car.",
+         "items": [
+          {
+           "k": "arrow",
+           "from": [
+            150,
+            20
+           ],
+           "to": [
+            150,
+            92
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            150,
+            92
+           ],
+           "to": [
+            54,
+            92
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            150,
+            20
+           ],
+           "to": [
+            54,
+            92
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "angle",
+           "x": 150,
+           "y": 20,
+           "r": 30,
+           "from": 216.9,
+           "to": 270,
+           "label": "53.1°"
+          },
+          {
+           "k": "text",
+           "x": 160,
+           "y": 56.0,
+           "text": "<i>v</i><sub>RG</sub> = 9.00 m/s",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 102,
+           "y": 107,
+           "text": "<i>v</i><sub>GC</sub> = 12.0 m/s backward",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 84.0,
+           "y": 36,
+           "text": "<i>v</i><sub>RC</sub> = 15.0 m/s",
+           "anchor": "end",
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Slant from the vertical: the car’s speed is the side opposite <i>θ</i>, the rain’s speed the side next to it.</p>",
+       "eq": "tan <i>θ</i> = <i>v</i><sub>car</sub>/<i>v</i><sub>rain</sub>"
+      },
+      {
+       "text": "<p>Rain at 9.00 m/s, car at 12.0 m/s.</p>",
+       "eq": "<i>v</i><sub>RC</sub> = √(9.00<sup>2</sup> + 12.0<sup>2</sup>) m/s = 15.0 m/s,  <i>θ</i> = tan<sup>−1</sup>(12.0/9.00) = 53.1° from the vertical"
+      }
+     ],
+     "result": "tan <i>θ</i> = <i>v</i><sub>car</sub>/<i>v</i><sub>rain</sub>,  <i>v</i><sub>RC</sub> = √(<i>v</i><sub>rain</sub><sup>2</sup> + <i>v</i><sub>car</sub><sup>2</sup>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>θ</i>",
+       "means": "slant of the rain from the vertical, seen from the car (the drops move toward the back)",
+       "unit": "°"
+      },
+      {
+       "sym": "<i>v</i><sub>car</sub>",
+       "means": "car’s speed relative to the ground",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>rain</sub>",
+       "means": "rain’s falling speed relative to the ground",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>RC</sub>",
+       "means": "speed of the rain relative to the car",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>Rain falling straight down relative to the ground (no wind), car moving horizontally. With wind, first find the rain’s whole velocity relative to the ground, then add <i>v</i><sub>GC</sub>.</p>",
+     "sense": "<p>Parked car: <i>θ</i> = 0, vertical streaks; <i>v</i><sub>car</sub> = <i>v</i><sub>rain</sub> gives 45°. A faster car gives a larger angle, approaching but never reaching 90°. tan <i>θ</i> is a ratio of speeds, with no unit. It is also why you tilt an umbrella forward when you walk in the rain.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Rain falls straight down with no wind. A car waits at a red light, and the rain streaks on its side windows are vertical. The light turns green and the car speeds up. What happens to the streaks?</p>",
+     "choices": [
+      "They stay vertical: the rain still falls straight down relative to the ground.",
+      "They slant, with the drops moving down and toward the front of the car.",
+      "They slant at one fixed angle, whatever the speed.",
+      "They slant, with the drops moving down and toward the back, and slant more as the car speeds up."
+     ],
+     "answer": 3,
+     "explain": "<p><b>Correct.</b> <i>v</i><sub>RC</sub> = <i>v</i><sub>RG</sub> + <i>v</i><sub>GC</sub>: a fixed downward part plus a backward part equal to the car’s speed, which grows.</p><ul><li>The streaks show motion relative to the car, not the ground.</li><li>The ground, and so the rain, moves backward relative to the car.</li><li>A fixed angle ignores the growing backward part.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up velocities at right angles",
+     "intro": "<p>Draw the velocities tip to tail with their subscripts. If they are perpendicular, the sum is the hypotenuse; decide which side is unknown, then use the Pythagorean theorem and sin, cos or tan.</p>",
+     "items": [
+      {
+       "title": "Graphical: a scale drawing",
+       "situation": "<p>A drone flies east at 16 m/s relative to the air while the wind blows north at 12 m/s. Find its velocity relative to the ground with a ruler and a protractor, using the scale 1.0 cm = 4.0 m/s.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "A scale drawing. A green arrow 4.0 cm long points east; from its tip a green arrow 3.0 cm long points north. A third arrow runs from the first tail to the last tip. Ruler ticks every 1.0 cm along each arrow: 4 spaces, 3 spaces, and 5 spaces on the third arrow, which measures 5.0 cm. An arc at the tail marks 37 degrees. A scale bar shows 1.0 cm = 4.0 m/s.",
+         "caption": "Scale 1.0 cm = 4.0 m/s. The resultant measures 5.0 cm, so 20 m/s, at 37° north of east.",
+         "legend": false,
+         "items": [
+          {
+           "k": "line",
+           "from": [
+            140,
+            145
+           ],
+           "to": [
+            140,
+            155
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            170,
+            145
+           ],
+           "to": [
+            170,
+            155
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            200,
+            145
+           ],
+           "to": [
+            200,
+            155
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            225,
+            120
+           ],
+           "to": [
+            235,
+            120
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            225,
+            90
+           ],
+           "to": [
+            235,
+            90
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            131.0,
+            128.0
+           ],
+           "to": [
+            137.0,
+            136.0
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            155.0,
+            110.0
+           ],
+           "to": [
+            161.0,
+            118.0
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            179.0,
+            92.0
+           ],
+           "to": [
+            185.0,
+            100.0
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            203.0,
+            74.0
+           ],
+           "to": [
+            209.0,
+            82.0
+           ]
+          },
+          {
+           "k": "arrow",
+           "from": [
+            110,
+            150
+           ],
+           "to": [
+            230,
+            150
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            230,
+            150
+           ],
+           "to": [
+            230,
+            60
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            110,
+            150
+           ],
+           "to": [
+            230,
+            60
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "angle",
+           "x": 110,
+           "y": 150,
+           "r": 40,
+           "from": 0,
+           "to": 36.87,
+           "label": "37°"
+          },
+          {
+           "k": "text",
+           "x": 170,
+           "y": 170,
+           "text": "4.0 cm (16 m/s east)",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 240,
+           "y": 97.0,
+           "text": "3.0 cm",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 240,
+           "y": 113.0,
+           "text": "(12 m/s north)",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 158,
+           "y": 91.0,
+           "text": "measures 5.0 cm",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            20,
+            30
+           ],
+           "to": [
+            50,
+            30
+           ],
+           "label": "1.0 cm = 4.0 m/s"
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "east arrow: (16 m/s) ÷ (4.0 m/s per cm) = 4.0 cm;  north arrow from its tip: (12 m/s) ÷ (4.0 m/s per cm) = 3.0 cm",
+        "the resultant, first tail to last tip, measures 5.0 cm:  (5.0 cm)(4.0 m/s per cm) = 20 m/s",
+        "the protractor at the tail reads 37° from east:  20 m/s at 37° north of east"
+       ],
+       "note": "<p>Measure, then convert back with the scale; a drawing is good to about two significant figures. Check: √(16<sup>2</sup> + 12<sup>2</sup>) m/s = 20 m/s, tan<sup>−1</sup>(12/16) = 36.9°.</p>"
+      },
+      {
+       "title": "Two objects: a truck seen from a car",
+       "situation": "<p>At a crossroads a car drives north at 24.0 m/s and a truck drives east at 10.0 m/s, both relative to the ground. Find the truck’s velocity relative to the car.</p>",
+       "setup": [
+        "<i>v</i><sub>TC</sub> = <i>v</i><sub>TG</sub> + <i>v</i><sub>GC</sub> = <i>v</i><sub>TG</sub> + (−<i>v</i><sub>CG</sub>) = 10.0 m/s east + 24.0 m/s south",
+        "|<i>v</i><sub>TC</sub>| = √(10.0<sup>2</sup> + 24.0<sup>2</sup>) m/s = 26.0 m/s",
+        "tan <i>θ</i> = 24.0/10.0,  <i>θ</i> = 67.4° south of east"
+       ],
+       "note": "<p>Chain through the ground, as in section 3, and reverse the car’s velocity: it points south, perpendicular to the truck’s, so the right triangle applies. From the car, the truck moves east and backward at once.</p>"
+      },
+      {
+       "title": "The rain’s speed from the streaks",
+       "situation": "<p>Driving at 15.0 m/s on a calm day, you see rain streaks on the side windows at 60.0° from the vertical. How fast is the rain falling, and how fast does it hit the car?</p>",
+       "setup": [
+        "tan 60.0° = <i>v</i><sub>car</sub>/<i>v</i><sub>rain</sub>",
+        "<i>v</i><sub>rain</sub> = (15.0 m/s)/tan 60.0° = (15.0 m/s)/1.732 = 8.66 m/s",
+        "<i>v</i><sub>RC</sub> = (15.0 m/s)/sin 60.0° = (15.0 m/s)/0.8660 = 17.3 m/s"
+       ],
+       "note": "<p>The speed relative to the car is the hypotenuse. Check: √(8.66<sup>2</sup> + 15.0<sup>2</sup>) m/s = 17.3 m/s.</p>"
+      },
+      {
+       "title": "When the velocities are not perpendicular",
+       "situation": "<p>A plane heads due north at 100 m/s relative to the air while the wind blows at 40.0 m/s toward the northeast (45° east of north). A student writes √(100<sup>2</sup> + 40.0<sup>2</sup>). Why is that wrong, and what is the ground velocity?</p>",
+       "setup": [
+        "the two velocities are 45° apart, not 90°: the Pythagorean form does not apply",
+        "wind components (topic 1.1): east (40.0 m/s) sin 45° = 28.28 m/s;  north (40.0 m/s) cos 45° = 28.28 m/s",
+        "<i>v</i><sub>PG</sub>:  east 28.28 m/s;  north 100 m/s + 28.28 m/s = 128.28 m/s",
+        "|<i>v</i><sub>PG</sub>| = √(28.28<sup>2</sup> + 128.28<sup>2</sup>) m/s = 131 m/s at tan<sup>−1</sup>(28.28/128.28) = 12.4° east of north"
+       ],
+       "note": "<p>Split every velocity into components, add them, then rebuild the vector. AP questions keep relative velocities along one line or at right angles; this is the fallback.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "demo",
+     "title": "Rain seen from a moving car",
+     "intro": "<p>Rain falls straight down relative to the ground; there is no wind. Change the car’s speed and the rain’s speed, or press Play to speed the car up.</p>",
+     "params": [
+      {
+       "id": "vc",
+       "label": "Car’s speed",
+       "sym": "<i>v</i><sub>car</sub>",
+       "min": 0,
+       "max": 30,
+       "step": 1,
+       "value": 12,
+       "unit": "m/s"
+      },
+      {
+       "id": "vr",
+       "label": "Rain’s falling speed",
+       "sym": "<i>v</i><sub>rain</sub>",
+       "min": 2,
+       "max": 12,
+       "step": 0.5,
+       "value": 9,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "vrc",
+       "label": "Rain’s speed relative to the car",
+       "sym": "<i>v</i><sub>RC</sub> = √(<i>v</i><sub>rain</sub><sup>2</sup> + <i>v</i><sub>car</sub><sup>2</sup>)",
+       "expr": "hypot(vr, vc)",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "th",
+       "label": "Slant from the vertical",
+       "sym": "<i>θ</i> = tan<sup>−1</sup>(<i>v</i><sub>car</sub>/<i>v</i><sub>rain</sub>)",
+       "expr": "atand(vc/vr)",
+       "unit": "°",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Slant of the streaks against the car’s speed, for rain falling at {vr|1} m/s; now {th|1} degrees at {vc|0} m/s.",
+       "xLabel": "Car’s speed (m/s)",
+       "yLabel": "Slant from vertical (°)",
+       "x": {
+        "min": 0,
+        "max": 30,
+        "ticks": [
+         0,
+         10,
+         20,
+         30
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 90,
+        "ticks": [
+         0,
+         30,
+         60,
+         90
+        ]
+       },
+       "curves": [
+        {
+         "name": "slant",
+         "y": "atand(s/vr)",
+         "var": "s"
+        }
+       ],
+       "points": [
+        {
+         "x": "vc",
+         "y": "th",
+         "text": "now"
+        }
+       ]
+      },
+      {
+       "alt": "Speed of the rain relative to the car against the car’s speed, with the rain’s falling speed {vr|1} m/s as a dashed line.",
+       "xLabel": "Car’s speed (m/s)",
+       "yLabel": "Rain’s speed rel. car (m/s)",
+       "x": {
+        "min": 0,
+        "max": 30,
+        "ticks": [
+         0,
+         10,
+         20,
+         30
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 35,
+        "ticks": [
+         0,
+         10,
+         20,
+         30
+        ]
+       },
+       "curves": [
+        {
+         "name": "<i>v</i><sub>RC</sub>",
+         "y": "hypot(vr, s)",
+         "var": "s"
+        },
+        {
+         "name": "falling speed",
+         "y": "vr",
+         "var": "s",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "vc",
+         "y": "vrc",
+         "text": "now"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "Tip-to-tail drawing: the rain’s velocity relative to the ground, {vr|1} m/s straight down, then the ground’s velocity relative to the car, {vc|0} m/s backward; the rain’s velocity relative to the car runs from the first tail to the last tip, {vrc|1} m/s at {th|1} degrees from the vertical. Below, the car drives to the right.",
+       "caption": "Seen from the car, the rain moves down and toward the back. The car drives to the right.",
+       "legend": false,
+       "items": [
+        {
+         "k": "arrow",
+         "from": [
+          250,
+          20
+         ],
+         "to": [
+          250,
+          "=20 + 5*vr"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          250,
+          "=20 + 5*vr"
+         ],
+         "to": [
+          "=250 - 5*vc",
+          "=20 + 5*vr"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          250,
+          20
+         ],
+         "to": [
+          "=250 - 5*vc",
+          "=20 + 5*vr"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "angle",
+         "x": 250,
+         "y": 20,
+         "r": 26,
+         "from": "=270 - max(th, 1)",
+         "to": 270,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "text",
+         "x": 258,
+         "y": "=20 + 2.5*vr",
+         "text": "<i>v</i><sub>RG</sub> = {vr|1} m/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": "=250 - 2.5*vc",
+         "y": "=36 + 5*vr",
+         "text": "<i>v</i><sub>GC</sub> = {vc|0} m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": "=242 - 2.5*vc",
+         "y": "=10 + 2.5*vr",
+         "text": "<i>v</i><sub>RC</sub> = {vrc|1} m/s",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 340,
+         "y": 150
+        },
+        {
+         "k": "cart",
+         "x": 60,
+         "ground": 150,
+         "w": 56,
+         "h": 18,
+         "label": "car"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          96,
+          130
+         ],
+         "to": [
+          "=96 + 2*vc",
+          130
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": "=104 + 2*vc",
+         "y": 130,
+         "text": "<i>v</i><sub>CG</sub> = {vc|0} m/s",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "vc",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>The slant is 0° for a parked car (vertical streaks) and 45° when the car’s speed equals the rain’s; then it grows more and more slowly toward 90°, which it never reaches.</p>",
+      "<p>The rain always hits a moving car faster than it falls. At low car speeds the extra is small (the lower curve starts flat), because the backward part is perpendicular to the fall.</p>",
+      "<p>Lower the rain’s speed, as in a drizzle: the same car speed gives a bigger slant.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Crossing a river: pointing straight across",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>A boat leaves one bank of a river 80.0 m wide and points straight across. Its engine drives it at 2.50 m/s relative to the water, and the current flows at 1.50 m/s. How long does it take to cross, and where does it land?</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A river seen from above, flowing to the right, between a near bank at the bottom and a far bank at the top, 80.0 m apart. A boat starts on the near bank and points straight across; its green arrow, its velocity relative to the water, points straight up. Its path over the ground is a dashed line slanting to the right that reaches the far bank 48.0 m downstream of the point directly opposite the start.",
+       "caption": "The boat points straight across, but the current carries it downstream: it lands 48.0 m below the point directly opposite its start.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 0,
+         "x2": 310,
+         "y": 30
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 310,
+         "y": 190
+        },
+        {
+         "k": "line",
+         "from": [
+          90,
+          120
+         ],
+         "to": [
+          90,
+          30
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           90,
+           190
+          ],
+          [
+           186,
+           30
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "block",
+         "id": "boat",
+         "x": 90,
+         "y": 178,
+         "w": 14,
+         "h": 24
+        },
+        {
+         "k": "arrow",
+         "from": [
+          90,
+          164
+         ],
+         "dir": 90,
+         "len": 50,
+         "kind": "vel",
+         "label": "<i>v</i><sub>BW</sub>"
+        },
+        {
+         "k": "dot",
+         "x": 186,
+         "y": 30
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228,
+          70
+         ],
+         "to": [
+          278,
+          70
+         ],
+         "kind": "mute",
+         "label": "current"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228,
+          150
+         ],
+         "to": [
+          278,
+          150
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "measure",
+         "from": [
+          24,
+          190
+         ],
+         "to": [
+          24,
+          30
+         ],
+         "label": "80.0 m"
+        },
+        {
+         "k": "measure",
+         "from": [
+          90,
+          12
+         ],
+         "to": [
+          186,
+          12
+         ],
+         "label": "48.0 m"
+        },
+        {
+         "k": "text",
+         "x": 200,
+         "y": 112,
+         "text": "path over the ground",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A river is a moving frame: its water moves downstream relative to the ground with the current’s velocity, <i>v</i><sub>WG</sub>. The engine gives the boat a velocity <i>v</i><sub>BW</sub> relative to the water, along its heading. People on the bank see <i>v</i><sub>BG</sub> = <i>v</i><sub>BW</sub> + <i>v</i><sub>WG</sub>.</p><p>The key: split the motion into the part <b>across</b> the river and the part <b>along</b> it. Perpendicular parts are independent (components add separately, topic 1.1), and the current lies entirely along the river, so it adds nothing across. In the water’s frame the boat crosses exactly as on a still lake.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>t</i><sub>cross</sub> = <i>w</i>/<i>v</i><sub>across</sub> and the drift come from",
+     "start": "<p>Start from <b><i>v</i></b><sub>BG</sub> = <b><i>v</i></b><sub>BW</sub> + <b><i>v</i></b><sub>WG</sub> (boat B, water W, ground G), split into parts across the river (perpendicular to the banks) and along it.</p>",
+     "steps": [
+      {
+       "text": "<p>Across: the current runs along the banks, so it has no across part. Only the boat’s own velocity carries it across; pointed straight across, all of it does.</p>",
+       "eq": "<i>v</i><sub>across</sub> = <i>v</i><sub>BW</sub> = <i>v</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Vector diagram, tip to tail. A green arrow 2.50 units long points straight across the river (up): the boat relative to the water. From its tip a green arrow 1.50 units long points downstream (right): the water relative to the ground. The resultant, 2.92 m/s, runs from the first tail to the last tip, 31.0° downstream from straight across.",
+         "caption": "<i>v</i><sub>BG</sub> = <i>v</i><sub>BW</sub> + <i>v</i><sub>WG</sub>: 2.92 m/s at 31.0° downstream from straight across.",
+         "items": [
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            130
+           ],
+           "to": [
+            70,
+            30.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            30.0
+           ],
+           "to": [
+            130.0,
+            30.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            130
+           ],
+           "to": [
+            130.0,
+            30.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "angle",
+           "x": 70,
+           "y": 130,
+           "r": 32,
+           "from": 59.0,
+           "to": 90
+          },
+          {
+           "k": "text",
+           "x": 62,
+           "y": 80.0,
+           "text": "<i>v</i><sub>BW</sub> = 2.50 m/s",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 100.0,
+           "y": 16.0,
+           "text": "<i>v</i><sub>WG</sub> = 1.50 m/s",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 118.0,
+           "y": 94.0,
+           "text": "<i>v</i><sub>BG</sub> = 2.92 m/s",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 92,
+           "y": 112,
+           "text": "31.0°",
+           "anchor": "start",
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>That across part never changes, so the boat covers the width <i>w</i> at a steady rate. Rearrange <i>v</i><sub>avg</sub> = Δ<i>x</i>/Δ<i>t</i> for the time.</p>",
+       "eq": "<i>t</i><sub>cross</sub> = <i>w</i>/<i>v</i><sub>across</sub> = <i>w</i>/<i>v</i>"
+      },
+      {
+       "text": "<p>Along: pointed straight across, the boat moves along the river only with the current, <i>u</i>, for the whole crossing. That distance is the <b>drift</b>, measured from the point directly opposite the start.</p>",
+       "eq": "drift = <i>u</i><i>t</i><sub>cross</sub> = <i>u</i><i>w</i>/<i>v</i>"
+      },
+      {
+       "text": "<p>With <i>w</i> = 80.0 m, <i>v</i> = 2.50 m/s and <i>u</i> = 1.50 m/s:</p>",
+       "eq": "<i>t</i><sub>cross</sub> = (80.0 m)/(2.50 m/s) = 32.0 s;  drift = (1.50 m/s)(32.0 s) = 48.0 m"
+      }
+     ],
+     "result": "<i>t</i><sub>cross</sub> = <i>w</i>/<i>v</i><sub>across</sub>,  drift = <i>v</i><sub>along</sub><i>t</i><sub>cross</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>w</i>",
+       "means": "width of the river",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>v</i><sub>across</sub>",
+       "means": "part of the boat’s ground velocity perpendicular to the banks (<i>v</i> when pointed straight across)",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>along</sub>",
+       "means": "part parallel to the banks, relative to the ground (<i>u</i> when pointed straight across)",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>t</i><sub>cross</sub>",
+       "means": "time to cross",
+       "unit": "s"
+      },
+      {
+       "sym": "drift",
+       "means": "distance downstream of the point directly opposite the start",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>A steady current, the same everywhere, between straight, parallel banks. Pointed straight across: <i>t</i><sub>cross</sub> = <i>w</i>/<i>v</i> and drift = <i>u</i><i>w</i>/<i>v</i>. Pointed at an angle, find the across and along parts first (section 7). Never divide the width by the ground speed: that speed is along the slanted path.</p>",
+     "sense": "<p>Units: m ÷ (m/s) = s and (m/s)(s) = m. No current: no drift. Double the current and only the drift doubles; double the width and both double; double the boat’s speed and both halve.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A boat points straight across a river 60.0 m wide. It moves at 3.00 m/s relative to the water, the current flows at 2.25 m/s, and the boat’s speed relative to the ground is 3.75 m/s. How long does the crossing take?</p>",
+     "choices": [
+      "16.0 s",
+      "20.0 s",
+      "26.7 s",
+      "11.4 s"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Correct: 20.0 s.</b> The current has no across part, so pointed straight across the boat crosses at its 3.00 m/s relative to the water: <i>t</i> = (60.0 m)/(3.00 m/s) = 20.0 s.</p><ul><li>16.0 s divides the width by the ground speed, but 3.75 m/s is along the slanted path, (3.75 m/s)(20.0 s) = 75.0 m long.</li><li>26.7 s divides by the current, which carries the boat along the river, not across.</li><li>11.4 s adds perpendicular speeds as plain numbers.</li></ul>"
+    },
+    {
+     "kind": "detail",
+     "title": "Reading river and wind questions",
+     "html": "<ul><li><b>Upstream</b> is where the water comes from, <b>downstream</b> where it goes.</li><li>A “west wind” comes <em>from</em> the west and blows toward the east; “a wind blowing east” also goes toward the east.</li><li>An angle “from straight across” and the angle “from the bank” add to 90°.</li><li>“Relative to the water” or “in still water” gives <i>v</i><sub>BW</sub>; “as seen from the shore” means relative to the ground.</li><li>“Points” or “heads” straight across gives the heading: <i>v</i><sub>BW</sub> is perpendicular to the banks and the boat drifts. “Travels straight across” or “lands directly opposite” gives the path: <i>v</i><sub>BG</sub> is perpendicular to the banks, so the boat must point upstream (section 7).</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Landing directly opposite: pointing upstream",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>Now the boat must land at a dock directly opposite its start. Pointed straight across, it lands 48.0 m too far downstream. Which way must it point, and what does that cost?</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same river seen from above, flowing to the right. The boat starts on the near bank and points upstream (up and to the left), 36.9° from straight across; its green arrow, its velocity relative to the water, points that way. Its path over the ground is a dashed line straight across to the point directly opposite the start.",
+       "caption": "To land at the point directly opposite, the boat points partly upstream, 36.9° from straight across here.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 0,
+         "x2": 310,
+         "y": 30
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 310,
+         "y": 190
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           90,
+           190
+          ],
+          [
+           90,
+           30
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "block",
+         "id": "boat",
+         "x": 90,
+         "y": 178,
+         "w": 14,
+         "h": 24,
+         "rot": 36.87
+        },
+        {
+         "k": "arrow",
+         "from": [
+          81.6,
+          168.4
+         ],
+         "dir": 126.87,
+         "len": 58,
+         "kind": "vel",
+         "label": "<i>v</i><sub>BW</sub>"
+        },
+        {
+         "k": "angle",
+         "x": 90,
+         "y": 178,
+         "r": 50,
+         "from": 90,
+         "to": 126.87,
+         "label": "36.9°"
+        },
+        {
+         "k": "dot",
+         "x": 90,
+         "y": 30
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228,
+          70
+         ],
+         "to": [
+          278,
+          70
+         ],
+         "kind": "mute",
+         "label": "current"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228,
+          150
+         ],
+         "to": [
+          278,
+          150
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "measure",
+         "from": [
+          24,
+          190
+         ],
+         "to": [
+          24,
+          30
+         ],
+         "label": "80.0 m"
+        },
+        {
+         "k": "text",
+         "x": 100,
+         "y": 60,
+         "text": "path over the ground",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>It must point partly <b>upstream</b>, toward where the water comes from, so that the upstream part of its velocity relative to the water cancels the current. Whatever is left of its velocity then points straight across. The price: part of the boat’s speed goes into fighting the current, so less is left for crossing.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where sin <i>θ</i> = <i>u</i>/<i>v</i> and <i>t</i> = <i>w</i>/√(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>) come from",
+     "start": "<p>Start from <b><i>v</i></b><sub>BG</sub> = <b><i>v</i></b><sub>BW</sub> + <b><i>v</i></b><sub>WG</sub> in components: +<i>x</i> downstream, +<i>y</i> straight across. The boat (speed <i>v</i> relative to the water) points at <i>θ</i> upstream from straight across; the current has speed <i>u</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Components (topic 1.1): <i>v</i> is the hypotenuse. The side next to <i>θ</i>, <i>v</i> cos <i>θ</i> (cos = adjacent/hypotenuse), points across; the side opposite, <i>v</i> sin <i>θ</i> (sin = opposite/hypotenuse), points upstream, the −<i>x</i> direction. The current is all along +<i>x</i>.</p>",
+       "eq": "<b><i>v</i></b><sub>BW</sub> = (−<i>v</i> sin <i>θ</i>, <i>v</i> cos <i>θ</i>),  <b><i>v</i></b><sub>WG</sub> = (<i>u</i>, 0)"
+      },
+      {
+       "text": "<p>Landing directly opposite means no motion along the river relative to the ground: the <i>x</i> components add to zero.</p>",
+       "eq": "<i>u</i> − <i>v</i> sin <i>θ</i> = 0, so sin <i>θ</i> = <i>u</i>/<i>v</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Vector diagram, tip to tail. A green arrow 2.50 units long points up and to the left, 36.9° upstream from straight across: the boat relative to the water. From its tip a green arrow 1.50 units long points downstream (right): the current. The resultant points straight across: 2.00 m/s.",
+         "caption": "The current cancels the upstream part of <i>v</i><sub>BW</sub>; what is left, 2.00 m/s, points straight across.",
+         "items": [
+          {
+           "k": "arrow",
+           "from": [
+            120,
+            130
+           ],
+           "to": [
+            60.0,
+            50.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            60.0,
+            50.0
+           ],
+           "to": [
+            120,
+            50.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            120,
+            130
+           ],
+           "to": [
+            120,
+            50.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "angle",
+           "x": 120,
+           "y": 130,
+           "r": 30,
+           "from": 90,
+           "to": 126.87
+          },
+          {
+           "k": "text",
+           "x": 76.0,
+           "y": 96.0,
+           "text": "<i>v</i><sub>BW</sub> = 2.50 m/s",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 90.0,
+           "y": 36.0,
+           "text": "<i>v</i><sub>WG</sub> = 1.50 m/s",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 130,
+           "y": 90.0,
+           "text": "<i>v</i><sub>BG</sub> = 2.00 m/s",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 98,
+           "y": 118,
+           "text": "36.9°",
+           "anchor": "end",
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>The ground velocity is then all across. In the triangle (picture), <i>v</i> is the hypotenuse and <i>u</i> one leg, so the Pythagorean theorem gives the other leg.</p>",
+       "eq": "<i>v</i><sub>across</sub> = <i>v</i> cos <i>θ</i> = √(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>)"
+      },
+      {
+       "text": "<p>Time = width ÷ across speed, as in section 6.</p>",
+       "eq": "<i>t</i> = <i>w</i>/√(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>)"
+      },
+      {
+       "text": "<p>Numbers: <i>v</i> = 2.50 m/s, <i>u</i> = 1.50 m/s, <i>w</i> = 80.0 m.</p>",
+       "eq": "sin <i>θ</i> = 1.50/2.50 = 0.600, <i>θ</i> = 36.9°;  <i>v</i><sub>across</sub> = √(2.50<sup>2</sup> − 1.50<sup>2</sup>) m/s = 2.00 m/s;  <i>t</i> = (80.0 m)/(2.00 m/s) = 40.0 s"
+      },
+      {
+       "text": "<p>Straight across took 32.0 s. Since √(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>) is less than <i>v</i>, landing opposite always takes longer, here 1.25 times as long.</p>",
+       "eq": "<i>t</i><sub>opposite</sub>/<i>t</i><sub>straight</sub> = <i>v</i>/√(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>)"
+      }
+     ],
+     "result": "sin <i>θ</i> = <i>u</i>/<i>v</i>,  <i>t</i> = <i>w</i>/√(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>θ</i>",
+       "means": "heading upstream, measured from straight across (from the bank it is 90° − <i>θ</i>)",
+       "unit": "°"
+      },
+      {
+       "sym": "<i>u</i>",
+       "means": "speed of the current relative to the ground",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "boat’s speed relative to the water",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>w</i>",
+       "means": "width of the river",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>t</i>",
+       "means": "time to cross",
+       "unit": "s"
+      }
+     ],
+     "when": "<p>Only if the boat is faster than the current (<i>v</i> greater than <i>u</i>); otherwise sin <i>θ</i> would exceed 1 and the boat must land downstream. The same triangle gives a plane’s heading in a crosswind.</p>",
+     "sense": "<p>Units: m ÷ (m/s) = s. No current: <i>θ</i> = 0 and <i>t</i> = <i>w</i>/<i>v</i>. As <i>u</i> approaches <i>v</i>, <i>θ</i> approaches 90° (pointing straight upstream) and the time grows without limit.</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Shortest time or shortest path?</b> Straight across is quickest: all of the boat’s speed goes across. Pointing upstream gives the shortest path (just the width) but takes longer. “Cross as quickly as possible” and “land directly across” have different answers.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up a river crossing",
+     "intro": "<p>Split the boat’s velocity into across and along parts first. The across part sets the time; the along part, relative to the ground, sets the drift.</p>",
+     "items": [
+      {
+       "title": "Straight across, with the current in km/h",
+       "situation": "<p>A river is 240 m wide and its current flows at 4.5 km/h. A boat moves at 3.00 m/s relative to the water and points straight across. Find the crossing time and the drift.</p>",
+       "setup": [
+        "<i>u</i> = (4.5 km/h) ÷ 3.6 = 1.25 m/s",
+        "<i>t</i> = <i>w</i>/<i>v</i> = (240 m)/(3.00 m/s) = 80.0 s",
+        "drift = <i>u</i><i>t</i> = (1.25 m/s)(80.0 s) = 100 m downstream"
+       ],
+       "note": "<p>Convert first. The current does not enter the time.</p>"
+      },
+      {
+       "title": "Working backward from the landing point",
+       "situation": "<p>In a river 60.0 m wide with a 0.800 m/s current, a kayak pointed straight across lands 24.0 m downstream of the point opposite its start. How fast does it move relative to the water?</p>",
+       "setup": [
+        "drift = <i>u</i><i>t</i>:  <i>t</i> = (24.0 m)/(0.800 m/s) = 30.0 s",
+        "<i>t</i> = <i>w</i>/<i>v</i>:  <i>v</i> = (60.0 m)/(30.0 s) = 2.00 m/s"
+       ],
+       "note": "<p>The drift and the current give the time; the width and the time give the speed.</p>"
+      },
+      {
+       "title": "When landing opposite is impossible",
+       "situation": "<p>A swimmer swims at 1.5 m/s relative to the water across a river 30 m wide with a 2.0 m/s current. Can she land directly opposite? If not, what is her quickest crossing?</p>",
+       "setup": [
+        "sin <i>θ</i> = <i>u</i>/<i>v</i> = 2.0/1.5 = 1.33: no angle has a sine above 1",
+        "quickest: point straight across,  <i>t</i> = (30 m)/(1.5 m/s) = 20 s",
+        "she lands (2.0 m/s)(20 s) = 40 m downstream"
+       ],
+       "note": "<p>When the current is faster, every heading ends downstream. Straight across still gives the least time: all of her speed goes across.</p>"
+      },
+      {
+       "title": "The same triangle in the air",
+       "situation": "<p>A plane with an airspeed of 120 m/s must travel due north over the ground while a 50.0 m/s wind blows east. Find its heading, its ground speed, and the time to fly 300 km north.</p>",
+       "setup": [
+        "sin <i>θ</i> = 50.0/120 = 0.4167,  <i>θ</i> = 24.6° west of north",
+        "<i>v</i><sub>PG</sub> = √(120<sup>2</sup> − 50.0<sup>2</sup>) m/s = 109.1 m/s north",
+        "<i>t</i> = (3.00 × 10<sup>5</sup> m)/(109.1 m/s) = 2.75 × 10<sup>3</sup> s = 45.8 min"
+       ],
+       "note": "<p>Point partly into the wind (west of north): the westward part of the velocity relative to the air cancels the wind, and less is left for going north.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Reasoning: three boats, no numbers",
+     "problem": "<p>Three identical boats leave the same point, each at speed <i>v</i> relative to the water, which flows at speed <i>u</i> (less than <i>v</i>). A points straight across, B points 30° upstream from straight across, and C points 30° downstream. (a) Rank the crossing times. (b) Which boat lands farthest downstream? (c) If the current speeds up, which times change?</p>",
+     "steps": [
+      "<p>The time depends only on each boat’s across part, <i>t</i> = <i>w</i>/<i>v</i><sub>across</sub>; the current adds nothing across.</p>",
+      "<p>A’s across part is all of <i>v</i>; B’s and C’s are each <i>v</i> cos 30° ≈ 0.87<i>v</i>, equal because both headings are 30° from straight across. (a) A crosses first; B and C take equal, longer times.</p>",
+      "<p>(b) C’s along part, <i>u</i> + <i>v</i> sin 30°, is the largest (B’s, <i>u</i> − <i>v</i> sin 30°, the smallest), and C is in the water longer than A, so C lands farthest downstream.</p>",
+      "<p>(c) None: the current has no across part. Only the landing points move downstream.</p>"
+     ],
+     "answer": "<p>(a) <i>t</i><sub>A</sub> is the shortest; <i>t</i><sub>B</sub> = <i>t</i><sub>C</sub>. (b) Boat C. (c) None of the times change.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three green arrows of equal length start from the same point on the near bank: A points straight across, B points 30° upstream (up and to the left), C points 30° downstream (up and to the right). A dashed horizontal line through the tips of B and C shows they reach the same height, lower than the tip of A. An arrow on the right shows the current flowing to the right.",
+       "caption": "Velocities relative to the water. B and C have the same across part (tips at the same height), smaller than A’s.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 40,
+         "x2": 300,
+         "y": 158
+        },
+        {
+         "k": "line",
+         "from": [
+          96,
+          80.71796769724492
+         ],
+         "to": [
+          204,
+          80.71796769724492
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "dot",
+         "x": 150,
+         "y": 150
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          150
+         ],
+         "dir": 90,
+         "len": 80,
+         "kind": "vel",
+         "label": "A"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          150
+         ],
+         "dir": 120,
+         "len": 80,
+         "kind": "vel",
+         "label": "B"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          150
+         ],
+         "dir": 60,
+         "len": 80,
+         "kind": "vel",
+         "label": "C"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          236,
+          126
+         ],
+         "to": [
+          286,
+          126
+         ],
+         "kind": "mute",
+         "label": "current"
+        },
+        {
+         "k": "text",
+         "x": 66,
+         "y": 126,
+         "text": "upstream",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A boat lands directly opposite its start by pointing upstream. On a day when the current is faster (but still slower than the boat), the driver again lands directly opposite. Compared with the first day, she must point</p>",
+     "choices": [
+      "more upstream, and the crossing takes longer",
+      "more upstream, and the crossing takes the same time",
+      "less upstream, because the current now carries her faster",
+      "the same way, and the crossing takes longer"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Correct.</b> sin <i>θ</i> = <i>u</i>/<i>v</i> grows with <i>u</i>, and the across part, √(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>), shrinks, so the time grows.</p><ul><li>“The same time” would need the same across part, but pointing more upstream leaves less of <i>v</i> going across.</li><li>Pointing less upstream lets the stronger current carry her downstream.</li><li>The old heading cancels only the old current.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "title": "Crossing a river: heading, time and drift",
+     "intro": "<p>A boat crosses a river 80 m wide. Choose its speed relative to the water, the current, and its heading, measured from straight across (positive upstream, negative downstream). Press Play to swing the heading from downstream to upstream.</p>",
+     "params": [
+      {
+       "id": "th",
+       "label": "Heading from straight across (+ upstream)",
+       "sym": "<i>θ</i>",
+       "min": -30,
+       "max": 60,
+       "step": 1,
+       "value": 0,
+       "unit": "°"
+      },
+      {
+       "id": "v",
+       "label": "Boat’s speed relative to the water",
+       "sym": "<i>v</i>",
+       "min": 2,
+       "max": 5,
+       "step": 0.25,
+       "value": 2.5,
+       "unit": "m/s"
+      },
+      {
+       "id": "u",
+       "label": "Current",
+       "sym": "<i>u</i>",
+       "min": 0,
+       "max": 3,
+       "step": 0.25,
+       "value": 1.5,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "vac",
+       "label": "Across part",
+       "sym": "<i>v</i> cos <i>θ</i>",
+       "expr": "v*cosd(th)",
+       "unit": "m/s",
+       "digits": 2
+      },
+      {
+       "id": "val",
+       "label": "Along part, relative to the ground (+ downstream)",
+       "sym": "<i>u</i> − <i>v</i> sin <i>θ</i>",
+       "expr": "u - v*sind(th)",
+       "unit": "m/s",
+       "digits": 2
+      },
+      {
+       "id": "tc",
+       "label": "Crossing time",
+       "sym": "<i>t</i> = <i>w</i>/(<i>v</i> cos <i>θ</i>)",
+       "expr": "80/vac",
+       "unit": "s",
+       "digits": 1
+      },
+      {
+       "id": "dr",
+       "label": "Drift (+ downstream)",
+       "expr": "val*tc",
+       "unit": "m",
+       "digits": 1
+      },
+      {
+       "id": "vg",
+       "label": "Speed relative to the ground",
+       "sym": "<i>v</i><sub>BG</sub>",
+       "expr": "hypot(vac, val)",
+       "unit": "m/s",
+       "digits": 2
+      },
+      {
+       "id": "thop",
+       "label": "Heading that lands opposite",
+       "sym": "sin<sup>−1</sup>(<i>u</i>/<i>v</i>)",
+       "expr": "if(u < v, asind(u/v), 0/0)",
+       "unit": "°",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Crossing time against heading for v = {v} m/s: smallest, {80/v|1} s, at 0 degrees; now {tc|1} s at {th|0} degrees.",
+       "xLabel": "Heading from straight across (°)",
+       "yLabel": "Crossing time (s)",
+       "x": {
+        "min": -30,
+        "max": 60,
+        "ticks": [
+         -30,
+         0,
+         30,
+         60
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 80,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80
+        ]
+       },
+       "curves": [
+        {
+         "name": "time",
+         "y": "80/(v*cosd(s))",
+         "var": "s"
+        }
+       ],
+       "points": [
+        {
+         "x": "th",
+         "y": "tc",
+         "text": "now"
+        }
+       ]
+      },
+      {
+       "alt": "Drift against heading for v = {v} m/s and u = {u} m/s; now {dr|0} m at {th|0} degrees.",
+       "xLabel": "Heading from straight across (°)",
+       "yLabel": "Drift (m)",
+       "x": {
+        "min": -30,
+        "max": 60,
+        "ticks": [
+         -30,
+         0,
+         30,
+         60
+        ]
+       },
+       "y": {
+        "min": -150,
+        "max": 200,
+        "ticks": [
+         -100,
+         0,
+         100,
+         200
+        ]
+       },
+       "curves": [
+        {
+         "name": "drift",
+         "y": "(u - v*sind(s))*80/(v*cosd(s))",
+         "var": "s"
+        }
+       ],
+       "points": [
+        {
+         "x": "th",
+         "y": "dr",
+         "text": "now"
+        },
+        {
+         "x": "if(thop <= 60, thop, 0/0)",
+         "y": "0",
+         "text": "lands opposite"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "The river from above, 80 m wide, flowing to the right. The boat starts on the near bank, pointing {th|0} degrees from straight across; its dashed path over the ground reaches the far bank {dr|0} m from the point directly opposite (positive downstream).",
+       "caption": "Seen from above, to scale. The dashed line straight up marks the point directly opposite the start.",
+       "legend": false,
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 0,
+         "x2": 345,
+         "y": 40
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 345,
+         "y": 120
+        },
+        {
+         "k": "line",
+         "from": [
+          150,
+          120
+         ],
+         "to": [
+          150,
+          40
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          150,
+          120
+         ],
+         "to": [
+          "=150 + dr",
+          40
+         ],
+         "dash": true,
+         "arrow": true
+        },
+        {
+         "k": "block",
+         "x": 150,
+         "y": 112,
+         "w": 8,
+         "h": 16,
+         "rot": "=th"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          103
+         ],
+         "dir": "=90 + th",
+         "len": "=10*v",
+         "kind": "vel",
+         "label": "<i>v</i><sub>BW</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          270,
+          104
+         ],
+         "to": [
+          318,
+          104
+         ],
+         "kind": "mute",
+         "label": "current"
+        },
+        {
+         "k": "measure",
+         "from": [
+          16,
+          120
+         ],
+         "to": [
+          16,
+          40
+         ],
+         "label": "80 m"
+        },
+        {
+         "k": "measure",
+         "from": [
+          150,
+          24
+         ],
+         "to": [
+          "=150 + if(abs(dr) < 1, 1, dr)",
+          24
+         ],
+         "label": "drift {dr|0} m"
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "alt": "Tip-to-tail drawing: the boat’s velocity relative to the water, {v} m/s at {th|0} degrees from straight across, then the current, {u} m/s downstream; their sum, the velocity relative to the ground, is {vg|2} m/s.",
+       "caption": "The velocities, tip to tail. The ground velocity points along the dashed path above.",
+       "legend": false,
+       "items": [
+        {
+         "k": "arrow",
+         "from": [
+          170,
+          140
+         ],
+         "to": [
+          "=170 - 20*v*sind(th)",
+          "=140 - 20*v*cosd(th)"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=170 - 20*v*sind(th)",
+          "=140 - 20*v*cosd(th)"
+         ],
+         "to": [
+          "=170 - 20*v*sind(th) + 20*u",
+          "=140 - 20*v*cosd(th)"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          170,
+          140
+         ],
+         "to": [
+          "=170 + 20*val",
+          "=140 - 20*vac"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": "=160 - 10*v*sind(th)",
+         "y": "=140 - 10*v*cosd(th)",
+         "text": "<i>v</i><sub>BW</sub>",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": "=180 + 10*val",
+         "y": "=140 - 10*vac",
+         "text": "<i>v</i><sub>BG</sub>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": "=170 - 20*v*sind(th) + 10*u",
+         "y": "=126 - 20*v*cosd(th)",
+         "text": "<i>v</i><sub>WG</sub> = {u|2} m/s",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "th",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>The crossing time is smallest at 0° (straight across), where the across part, <i>v</i> cos <i>θ</i>, is largest.</p>",
+      "<p>Change only the current: the time graph does not move; the drift graph shifts. The current never changes the crossing time.</p>",
+      "<p>With <i>v</i> = 2.5 m/s and <i>u</i> = 1.5 m/s, set the heading to 37°: the drift is almost zero and the time about 40 s, against 32 s straight across (zero drift exactly at 36.9°).</p>",
+      "<p>Make the current faster than the boat: the “lands opposite” readout goes blank, because sin <i>θ</i> = <i>u</i>/<i>v</i> would exceed 1. Every heading lands downstream.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What steadily moving observers agree on: acceleration",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>Relative to the ground, a car speeds up from 10.0 m/s to 16.0 m/s east in 3.00 s. A bus drives alongside at a steady 12.0 m/s east, and a passenger on the bus measures the car’s velocity too. Do the two observers agree on the car’s acceleration?</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Velocity of a car against time in two frames. Ground frame (solid): a straight line from 10.0 m/s at 0 s to 16.0 m/s at 3.00 s. Bus frame (dashed): a parallel straight line from −2.0 m/s at 0 s to 4.0 m/s at 3.00 s. The lines are 12.0 m/s apart and have the same slope.",
+       "caption": "Changing to the bus’s frame moves the whole graph down by 12.0 m/s. The slope, 2.00 m/s<sup>2</sup>, does not change.",
+       "xLabel": "Time (s)",
+       "yLabel": "Car’s velocity (m/s)",
+       "x": {
+        "min": 0,
+        "max": 3,
+        "ticks": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "y": {
+        "min": -4,
+        "max": 20,
+        "ticks": [
+         -4,
+         0,
+         4,
+         8,
+         12,
+         16,
+         20
+        ]
+       },
+       "series": [
+        {
+         "name": "ground frame",
+         "pts": [
+          [
+           0,
+           10
+          ],
+          [
+           3,
+           16
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "bus frame",
+         "pts": [
+          [
+           0,
+           -2
+          ],
+          [
+           3,
+           4
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>In the bus’s frame the car’s velocity goes from −2.0 m/s to +4.0 m/s: every value is 12.0 m/s lower, but the change, 6.0 m/s in 3.00 s, is the same: (16.0 − 10.0) m/s ÷ 3.00 s = (4.0 − (−2.0)) m/s ÷ 3.00 s = 2.00 m/s<sup>2</sup>. A frame moving at constant velocity shifts every velocity by the same amount, and a shift does not change a change. The displacements, the areas under the lines (topic 1.3), do differ: ½(10.0 + 16.0)(3.00) m = 39.0 m on the ground, ½(−2.0 + 4.0)(3.00) m = 3.0 m relative to the bus. A frame that moves at constant velocity relative to the ground (no speeding up, slowing down or turning) is an <b>inertial reference frame</b>; the ground is close enough to inertial for this course.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>a</i><sub>AC</sub> = <i>a</i><sub>AB</sub> comes from",
+     "start": "<p>Start from the addition rule, which holds at every instant: <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub>. Frame B (the bus) moves at constant velocity relative to frame C (the ground).</p>",
+     "steps": [
+      {
+       "text": "<p>Write the rule at the start and at the end of a time interval Δ<i>t</i>, and subtract.</p>",
+       "eq": "Δ<i>v</i><sub>AC</sub> = Δ<i>v</i><sub>AB</sub> + Δ<i>v</i><sub>BC</sub>"
+      },
+      {
+       "text": "<p>B’s velocity relative to C does not change.</p>",
+       "eq": "Δ<i>v</i><sub>BC</sub> = 0, so Δ<i>v</i><sub>AC</sub> = Δ<i>v</i><sub>AB</sub>"
+      },
+      {
+       "text": "<p>Divide by the same Δ<i>t</i>; acceleration is Δ<i>v</i>/Δ<i>t</i> (topic 1.2).</p>",
+       "eq": "<i>a</i><sub>AC</sub> = <i>a</i><sub>AB</sub>"
+      },
+      {
+       "text": "<p>If B itself speeds up, slows down or turns, Δ<i>v</i><sub>BC</sub> is not zero and the frame’s acceleration adds in.</p>",
+       "eq": "<i>a</i><sub>AC</sub> = <i>a</i><sub>AB</sub> + <i>a</i><sub>BC</sub>"
+      }
+     ],
+     "result": "<i>a</i><sub>AC</sub> = <i>a</i><sub>AB</sub>  (B moving at constant velocity relative to C)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>a</i><sub>AC</sub>",
+       "means": "acceleration of object A measured in frame C",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>a</i><sub>AB</sub>",
+       "means": "acceleration of A measured in frame B",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>a</i><sub>BC</sub>",
+       "means": "acceleration of frame B relative to C (zero when B moves at constant velocity relative to C)",
+       "unit": "m/s<sup>2</sup>"
+      }
+     ],
+     "when": "<p>For two frames moving at constant velocity relative to each other, such as two inertial frames: the ground, a train cruising on a straight track, a plane in steady level flight. If the observer’s frame accelerates, <i>a</i><sub>AC</sub> = <i>a</i><sub>AB</sub> + <i>a</i><sub>BC</sub>.</p>",
+     "sense": "<p>Units: m/s<sup>2</sup>. Changing to another inertial frame slides a velocity–time graph up or down by <i>v</i><sub>BC</sub>: the slope (acceleration) stays; the heights (velocities) and the area (displacement) change.</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>One motion, two paths.</b> A passenger on a train moving at constant velocity holds out a ball and lets go. Relative to the train, the ball starts at rest and falls straight down with acceleration <i>g</i>, landing directly below her hand. Relative to the ground, it starts with the train’s forward velocity and keeps it, because its only acceleration is <i>g</i>, straight down (topic 1.2).</p><p>Why a curve? Forward, the ball moves equal distances in equal times; downward, it falls ½<i>g</i><i>t</i><sup>2</sup> from rest, so twice the time means four times the drop. The drop grows as the square of the forward distance: a parabola (topic 1.5). The observers agree on the acceleration, the fall time and the landing spot; they disagree about the velocity and the path.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Train frame. Five dots, equal times apart, show a released ball falling straight down to the floor of the train, the gaps between dots growing as it speeds up. An orange arrow labelled g points down.",
+       "caption": "Seen by the passenger: the ball falls straight down and lands below her hand.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 120,
+         "y": 170
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           50,
+           20
+          ],
+          [
+           50,
+           29
+          ],
+          [
+           50,
+           56
+          ],
+          [
+           50,
+           101
+          ],
+          [
+           50,
+           164
+          ]
+         ],
+         "r": 3.5
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 20,
+         "text": "released",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          90,
+          70
+         ],
+         "dir": 270,
+         "len": 34,
+         "kind": "acc",
+         "label": "<i>g</i>"
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Ground frame. Five dots, equal times apart, show the same ball moving to the right by equal steps (the train’s velocity) while falling by growing steps, so it follows a curve forward and down. A dashed curve joins the dots. An arrow under the floor shows the train moving to the right.",
+       "caption": "Seen from the ground: the ball keeps the train’s forward velocity while it falls, so its path curves forward. It still lands below the hand, which has moved on with the train.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 175,
+         "y": 170
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           20,
+           20
+          ],
+          [
+           50,
+           29
+          ],
+          [
+           80,
+           56
+          ],
+          [
+           110,
+           101
+          ],
+          [
+           140,
+           164
+          ]
+         ],
+         "smooth": true,
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           20,
+           20
+          ],
+          [
+           50,
+           29
+          ],
+          [
+           80,
+           56
+          ],
+          [
+           110,
+           101
+          ],
+          [
+           140,
+           164
+          ]
+         ],
+         "r": 3.5
+        },
+        {
+         "k": "text",
+         "x": 30,
+         "y": 8,
+         "text": "released",
+         "anchor": "start",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          40,
+          192
+         ],
+         "to": [
+          120,
+          192
+         ],
+         "kind": "mute",
+         "label": "train"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A student rides a cart along a level floor at a constant 2.0 m/s. She throws a ball straight up relative to herself and keeps riding at the same velocity. Air resistance is negligible. Where does the ball come down?</p>",
+     "choices": [
+      "Behind her, because the cart moves forward while the ball is in the air",
+      "In front of her, because the ball was moving forward when she threw it",
+      "Back in her hand",
+      "Farther behind her the higher she throws it"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Correct: back in her hand.</b> Her frame is inertial, so in it the ball goes straight up and down. In the ground frame the ball keeps the cart’s 2.0 m/s forward the whole time, so it keeps pace with her.</p><ul><li>“Behind” forgets that the ball shares the cart’s forward velocity.</li><li>“In front” gives the ball more forward velocity than the cart has.</li><li>In her frame the ball has no sideways velocity, however long it stays up.</li></ul>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: thinking a dropped ball falls behind",
+     "html": "<p>A ball dropped in a train moving at constant velocity lands directly below the release point, not behind it: it keeps the train’s forward velocity. It lands behind only if the train speeds up while the ball falls, and ahead if the train slows down.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up what different observers measure",
+     "intro": "<p>Velocities and displacements change from frame to frame; accelerations and times do not, between inertial frames.</p>",
+     "items": [
+      {
+       "title": "Dropped in a moving train",
+       "situation": "<p>A passenger in a train moving at a steady 20.0 m/s drops a ball from 1.25 m above the floor (<i>g</i> = 9.8 m/s<sup>2</sup>). Find the time to land and the ball’s speed just before landing, in the train’s frame and in the ground frame.</p>",
+       "setup": [
+        "both frames: <i>a</i> = 9.8 m/s<sup>2</sup> down, starting with no vertical velocity:  1.25 m = ½(9.8 m/s<sup>2</sup>)<i>t</i><sup>2</sup>",
+        "<i>t</i> = √(2(1.25 m)/(9.8 m/s<sup>2</sup>)) = 0.5051 s;  vertical speed = (9.8 m/s<sup>2</sup>)(0.5051 s) = 4.950 m/s",
+        "train frame: 4.95 m/s straight down;  ground frame: √(20.0<sup>2</sup> + 4.950<sup>2</sup>) m/s = 20.6 m/s"
+       ],
+       "note": "<p>Same fall time and acceleration for both observers; different velocities. In the ground frame the forward and downward parts are perpendicular, so they combine as in section 4.</p>"
+      },
+      {
+       "title": "Symbolic: a ball tossed up from a moving cart",
+       "situation": "<p>A student on a cart rolling at constant speed <i>u</i> tosses a ball straight up at speed <i>v</i><sub>0</sub> relative to herself. Find the ball’s speed at release and at the top of its flight, relative to her and relative to the ground.</p>",
+       "setup": [
+        "relative to her:  <i>v</i><sub>0</sub> at release, 0 at the top",
+        "relative to the ground:  √(<i>u</i><sup>2</sup> + <i>v</i><sub>0</sub><sup>2</sup>) at release,  <i>u</i> at the top"
+       ],
+       "note": "<p>At the top only the vertical part has run out; the ball keeps the cart’s forward velocity.</p>"
+      },
+      {
+       "title": "When the frame accelerates",
+       "situation": "<p>A bus moving forward brakes at 2.5 m/s<sup>2</sup>. A hockey puck sits on its smooth floor; nothing pushes it forward or backward, so relative to the ground it keeps its velocity. Find the puck’s acceleration relative to the bus.</p>",
+       "setup": [
+        "forward +:  <i>a</i><sub>puck,G</sub> = 0,  <i>a</i><sub>bus,G</sub> = −2.5 m/s<sup>2</sup>",
+        "<i>a</i><sub>AC</sub> = <i>a</i><sub>AB</sub> does not apply; use <i>a</i><sub>puck,G</sub> = <i>a</i><sub>puck,bus</sub> + <i>a</i><sub>bus,G</sub>",
+        "<i>a</i><sub>puck,bus</sub> = 0 − (−2.5 m/s<sup>2</sup>) = +2.5 m/s<sup>2</sup>, forward"
+       ],
+       "note": "<p>Inside the braking bus the puck speeds up toward the front with nothing pushing it, which is why motion is described from inertial frames (Newton’s first law, topic 2.4).</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "In the lab",
+   "blocks": [
+    {
+     "kind": "lab",
+     "title": "Testing velocity addition with a buggy on a moving sheet",
+     "html": "<p><b>Along one line.</b> Time a constant-velocity buggy (a battery-powered toy car with a steady speed) over 1.00 m on a still sheet of paper: <i>v</i><sub>BP</sub>. Then a partner pulls the paper at a steady, measured speed <i>v</i><sub>PF</sub>, with or against the buggy, and you measure <i>v</i><sub>BF</sub> relative to the floor. Prediction: <i>v</i><sub>BF</sub> = <i>v</i><sub>BP</sub> + <i>v</i><sub>PF</sub>, so <i>v</i><sub>BF</sub> against <i>v</i><sub>PF</sub> (negative against the buggy) is a straight line of slope 1 and intercept <i>v</i><sub>BP</sub>.</p><p><b>A river crossing.</b> The buggy drives straight across the paper (the “river”, 0.900 m wide) while the paper is pulled sideways at different speeds <i>u</i>. Measure the crossing time and the drift. Independent variable: <i>u</i>. Dependent: drift and time. Controlled: the same buggy, batteries, aim (checked with a square) and width.</p><p><b>Graphs.</b> Crossing time against <i>u</i> is flat. Drift against <i>u</i> is a straight line through the origin (drift = <i>u</i><i>t</i><sub>cross</sub>) whose slope is the crossing time, <i>w</i>/<i>v</i><sub>BP</sub>. Below, the best-fit slope is 3.00 s (the measured times average 3.02 s) and the intercept is practically zero, so <i>v</i><sub>BP</sub> = 0.900 m ÷ 3.00 s = 0.300 m/s.</p><p><b>Sources of error:</b> paper pulled unevenly, a buggy aimed off square, weakening batteries, and about 0.2 s of reaction time in hand timing; repeat and average.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "River-crossing lab data: paper speed, crossing time and drift for five runs.",
+       "caption": "A buggy crossing a 0.900 m wide sheet pulled sideways at different speeds (each value the average of three runs).",
+       "headers": [
+        "Paper speed <i>u</i> (m/s)",
+        "Crossing time (s)",
+        "Drift (m)"
+       ],
+       "rows": [
+        [
+         "0",
+         "3.04",
+         "0.00"
+        ],
+        [
+         "0.050",
+         "2.98",
+         "0.16"
+        ],
+        [
+         "0.100",
+         "3.06",
+         "0.30"
+        ],
+        [
+         "0.150",
+         "3.00",
+         "0.44"
+        ],
+        [
+         "0.200",
+         "3.02",
+         "0.61"
+        ]
+       ]
+      },
+      {
+       "type": "xy",
+       "alt": "Drift against paper speed: five points close to a straight line through the origin, from 0 m at 0 m/s to about 0.60 m at 0.200 m/s. The best-fit line has a slope of 3.00 s.",
+       "caption": "Drift against paper speed is a straight line through the origin. Its slope, 3.00 s, is the crossing time.",
+       "xLabel": "Paper speed <i>u</i> (m/s)",
+       "yLabel": "Drift (m)",
+       "x": {
+        "min": 0,
+        "max": 0.25,
+        "ticks": [
+         0,
+         0.05,
+         0.1,
+         0.15,
+         0.2,
+         0.25
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 0.8,
+        "ticks": [
+         0,
+         0.2,
+         0.4,
+         0.6,
+         0.8
+        ]
+       },
+       "series": [
+        {
+         "name": "data",
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           0.05,
+           0.16
+          ],
+          [
+           0.1,
+           0.3
+          ],
+          [
+           0.15,
+           0.44
+          ],
+          [
+           0.2,
+           0.61
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best fit, slope 3.00 s",
+         "pts": [
+          [
+           0,
+           0.002
+          ],
+          [
+           0.25,
+           0.752
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>In the river-crossing lab, the graph of drift against the paper’s speed is a straight line through the origin. What does its slope represent?</p>",
+     "choices": [
+      "The buggy’s speed relative to the paper",
+      "The buggy’s speed relative to the floor",
+      "The width of the paper divided by the paper’s speed",
+      "The crossing time, which is the same for every paper speed"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Correct: the crossing time.</b> Drift = <i>u</i><i>t</i><sub>cross</sub>, so the slope is <i>t</i><sub>cross</sub> (m ÷ (m/s) = s); the line is straight because that time does not depend on <i>u</i>.</p><ul><li>The speed relative to the paper is the width divided by the slope.</li><li>The speed relative to the floor changes from run to run.</li><li><i>w</i>/<i>u</i> changes with <i>u</i>, so it is not a slope.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Relative motion on the AP exam",
+   "blocks": [
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<p><b>Multiple choice:</b> relative velocities along one line (signs, closing speeds, catch-up times, position–time graphs); perpendicular cases (planes, rain, rivers) whose wrong choices add magnitudes; symbolic crossing times; proportional reasoning (“the current doubles, so ...”); round trips in a wind; and what two observers see (a dropped ball’s path, each one’s measured speed, accelerations).</p><p><b>Free response</b>, for full credit:</p><ul><li>Name the frame of every velocity in words (“relative to the water”) and say what your subscripts stand for.</li><li>Draw the vector diagram: velocities tip to tail, labelled with subscripts and values, the resultant from the first tail to the last tip, the angle marked with an arc and described (“36.9° upstream from straight across”).</li><li>“Calculate”: start from <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub>, substitute with signs and units, give a magnitude and a direction. “Derive”: start from the vector equation or <i>v</i><sub>avg</sub> = Δ<i>x</i>/Δ<i>t</i>, write components, simplify to the given symbols.</li><li>“Justify”: claim, evidence, reasoning, using the independence of perpendicular motions or the fact that inertial observers agree on accelerations. Check limiting cases (no current, no wind).</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "Free response: justify a claim about crossing time",
+     "problem": "<p>Two students cross a river in identical kayaks, paddling at the same speed relative to the water and pointing straight across. On Monday the current is 0.5 m/s; on Tuesday it is 1.5 m/s. One student claims Tuesday’s crossing takes longer “because the kayak has to fight a stronger current.” Is the claim correct? Justify your answer.</p>",
+     "steps": [
+      "<p><b>Claim:</b> no; the crossing takes the same time on both days.</p>",
+      "<p><b>Evidence:</b> <i>v</i><sub>KG</sub> = <i>v</i><sub>KW</sub> + <i>v</i><sub>WG</sub> (K kayak, W water, G ground). Pointing straight across, <i>v</i><sub>KW</sub> is entirely across the river and the current entirely along it (sketch them tip to tail).</p>",
+      "<p><b>Reasoning:</b> perpendicular motions are independent. On both days the across part of <i>v</i><sub>KG</sub> is the kayak’s speed relative to the water, so <i>t</i> = <i>w</i>/<i>v</i><sub>KW</sub> is the same. The stronger current only increases the along part, so on Tuesday the kayak lands three times as far downstream.</p>",
+      "<p>Points are lost for “the current has no effect” (it changes the landing point) and for a claim without a reason tied to the across component.</p>"
+     ],
+     "answer": "<p>Wrong: the time is the same, because only the across component sets it and the current has none; the drift triples.</p>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "A reference frame is an origin, axes and a clock attached to an observer. Velocities and paths depend on it; time and the distance between two objects do not. With no frame named, use the ground.",
+  "Two subscripts, object then frame: <i>v</i><sub>BW</sub> is the boat relative to the water. Swapping reverses the vector: <i>v</i><sub>AB</sub> = −<i>v</i><sub>BA</sub>.",
+  "Galilean addition, <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub>, comes from adding positions and dividing by the same time. The inner letters match; it is a vector equation, not on the sheet. Along one line, use one positive direction for all.",
+  "One object relative to another: <i>v</i><sub>AB</sub> = <i>v</i><sub>AG</sub> − <i>v</i><sub>BG</sub>, the difference of the slopes on a position–time graph. Time to close a gap: <i>D</i>/<i>v</i><sub>close</sub>. Chain velocities given in different frames into one frame first.",
+  "Perpendicular velocities: magnitude √(<i>v</i><sub>1</sub><sup>2</sup> + <i>v</i><sub>2</sub><sup>2</sup>), direction from tan <i>θ</i> (rain seen from a car: tan <i>θ</i> = <i>v</i><sub>car</sub>/<i>v</i><sub>rain</sub>). Never add the magnitudes; at other angles, use components.",
+  "The heading is the direction of the velocity relative to the air or water, not the direction of motion over the ground.",
+  "River: <i>t</i><sub>cross</sub> = <i>w</i>/<i>v</i><sub>across</sub>. Straight across is quickest, <i>w</i>/<i>v</i>, with drift <i>u</i><i>w</i>/<i>v</i>. To land directly opposite, point upstream at sin <i>θ</i> = <i>u</i>/<i>v</i> (needs <i>v</i> greater than <i>u</i>); the crossing takes <i>w</i>/√(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>).",
+  "Inertial frames measure different velocities but the same acceleration: a ball dropped in a steady train falls straight down for the passenger and along a forward parabola for the ground observer.",
+  "Lab: drift against current speed is a straight line through the origin whose slope is the crossing time."
+ ],
+ "vocab": [
+  {
+   "term": "reference frame",
+   "def": "An origin, axes and a clock attached to an object, from which positions and velocities are measured."
+  },
+  {
+   "term": "observer",
+   "def": "The person or instrument making the measurements; its frame moves with it."
+  },
+  {
+   "term": "ground frame",
+   "def": "The frame attached to the ground; the one meant when no frame is named."
+  },
+  {
+   "term": "relative velocity",
+   "def": "An object’s velocity measured in a particular frame, such as <i>v</i><sub>BW</sub>."
+  },
+  {
+   "term": "Galilean velocity addition",
+   "def": "The rule <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub> for converting a velocity between frames."
+  },
+  {
+   "term": "inertial reference frame",
+   "def": "A frame that does not accelerate (constant velocity relative to the ground); all such frames measure the same acceleration."
+  },
+  {
+   "term": "closing speed",
+   "def": "The rate at which the gap between two objects shrinks."
+  },
+  {
+   "term": "airspeed, ground speed",
+   "def": "A plane’s speed relative to the air; its (or a boat’s) speed relative to the ground."
+  },
+  {
+   "term": "heading",
+   "def": "The direction a plane or boat points: the direction of its velocity relative to the air or water."
+  },
+  {
+   "term": "headwind, tailwind",
+   "def": "Wind blowing against the direction of travel; wind blowing in the direction of travel."
+  },
+  {
+   "term": "crosswind",
+   "def": "Wind at right angles to a plane’s heading."
+  },
+  {
+   "term": "current",
+   "def": "The velocity of a river’s water relative to the ground, pointing downstream."
+  },
+  {
+   "term": "drift",
+   "def": "How far downstream of the point directly opposite its start a boat lands."
+  },
+  {
+   "term": "upstream, downstream",
+   "def": "Upstream: toward where a river’s water comes from. Downstream: the way it flows."
+  },
+  {
+   "term": "hypotenuse",
+   "def": "The side of a right triangle across from the right angle; the sum of two perpendicular velocities."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What is a reference frame, and which frame does a problem mean when it names none?</p>",
+   "a": "<p>An origin, axes and a clock attached to an observer, from which positions and velocities are measured. With no frame named, the ground.</p>"
+  },
+  {
+   "q": "<p>Where does <i>v</i><sub>AC</sub> = <i>v</i><sub>AB</sub> + <i>v</i><sub>BC</sub> come from?</p>",
+   "a": "<p>Positions add: A’s position relative to C is A’s relative to B plus B’s relative to C, <i>x</i><sub>AC</sub> = <i>x</i><sub>AB</sub> + <i>x</i><sub>BC</sub>. Take the changes over the same Δ<i>t</i> (every observer shares the clock) and divide: the velocities add, as vectors.</p>"
+  },
+  {
+   "q": "<p>Sign and subscript rules: how do you set up a relative-velocity problem along one line?</p>",
+   "a": "<p>Two subscripts on every velocity, object then frame, chained so the inner letters match. One positive direction for every frame. Turn a velocity around with <i>v</i><sub>AB</sub> = −<i>v</i><sub>BA</sub>.</p>"
+  },
+  {
+   "q": "<p>Two cars’ velocities are known relative to the ground. How do you get one relative to the other, and the time to close a gap <i>D</i>?</p>",
+   "a": "<p><i>v</i><sub>AB</sub> = <i>v</i><sub>AG</sub> − <i>v</i><sub>BG</sub>: same direction, the speeds subtract; head-on, they add. Then <i>t</i> = <i>D</i>/<i>v</i><sub>close</sub>, with <i>v</i><sub>close</sub> = |<i>v</i><sub>AB</sub>|.</p>"
+  },
+  {
+   "q": "<p>On a position–time graph of two objects, what do the slopes, their difference, and the crossing point mean?</p>",
+   "a": "<p>Each slope is a velocity relative to the ground; the difference is the relative velocity (the slope of <i>x</i><sub>A</sub> − <i>x</i><sub>B</sub>); where the lines cross, the objects are side by side.</p>"
+  },
+  {
+   "q": "<p>You switch to another inertial frame. What happens to a velocity–time graph, its slope, and the area under it?</p>",
+   "a": "<p>The graph shifts up or down by the frame’s velocity. The slope (acceleration) stays; the heights (velocities) and the area (displacement) change.</p>"
+  },
+  {
+   "q": "<p>A plane heads north at <i>v</i> relative to the air; a crosswind <i>u</i> blows east. Ground speed and direction?</p>",
+   "a": "<p>√(<i>v</i><sup>2</sup> + <i>u</i><sup>2</sup>) at tan<sup>−1</sup>(<i>u</i>/<i>v</i>) east of north: the hypotenuse of the tip-to-tail triangle. Never <i>v</i> + <i>u</i>.</p>"
+  },
+  {
+   "q": "<p>Rain falls straight down at <i>v</i><sub>rain</sub>. How does it look from a car moving at <i>v</i><sub>car</sub>?</p>",
+   "a": "<p>Slanted toward the back at tan <i>θ</i> = <i>v</i><sub>car</sub>/<i>v</i><sub>rain</sub> from the vertical, hitting at √(<i>v</i><sub>rain</sub><sup>2</sup> + <i>v</i><sub>car</sub><sup>2</sup>): <i>v</i><sub>RC</sub> = <i>v</i><sub>RG</sub> + <i>v</i><sub>GC</sub>, and the ground moves backward relative to the car.</p>"
+  },
+  {
+   "q": "<p>A boat (speed <i>v</i> relative to the water) points straight across a river of width <i>w</i> with current <i>u</i>. Time and drift? Does the current change the time?</p>",
+   "a": "<p><i>t</i> = <i>w</i>/<i>v</i>, drift = <i>u</i><i>w</i>/<i>v</i>. The current has no across part, so it changes only where the boat lands.</p>"
+  },
+  {
+   "q": "<p>A boat (speed <i>v</i> relative to the water) must <em>travel</em> straight across a river of width <i>w</i> with current <i>u</i>, landing directly opposite. How must it point, how long does it take, and how is that different from <em>heading</em> straight across?</p>",
+   "a": "<p>Point upstream at sin <i>θ</i> = <i>u</i>/<i>v</i> from straight across. The across part is then √(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>), so <i>t</i> = <i>w</i>/√(<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>), longer than the <i>w</i>/<i>v</i> of heading straight across, which drifts downstream. “Heads” describes the velocity relative to the water; “travels”, relative to the ground.</p>"
+  },
+  {
+   "q": "<p>What do you do when the usual formulas do not apply: a current faster than the boat, other angles, or velocities in different frames?</p>",
+   "a": "<p>Faster current: no heading lands opposite; point straight across for the least time and accept the drift. Other angles: add components (topic 1.1). Different frames: chain into one frame first.</p>"
+  },
+  {
+   "q": "<p>Do observers in different frames agree on an acceleration? What do a passenger on a steady train and someone on the ground see when she drops a ball?</p>",
+   "a": "<p>Yes, between inertial frames: <i>a</i><sub>AC</sub> = <i>a</i><sub>AB</sub>. She sees it fall straight down; the ground observer, a forward parabola; both measure <i>g</i> and the same fall time. An accelerating frame adds <i>a</i><sub>BC</sub>.</p>"
+  },
+  {
+   "q": "<p>In the river-crossing lab, what is the slope of drift against current speed, and why is the line straight?</p>",
+   "a": "<p>The crossing time, <i>w</i>/<i>v</i><sub>BP</sub> (width ÷ the buggy’s speed relative to the paper): drift = <i>u</i><i>t</i><sub>cross</sub> for a paper speed <i>u</i>, and that time does not depend on <i>u</i>.</p>"
+  },
+  {
+   "q": "<p>How do you change km/h to m/s? Typical speeds of a walker, a walkway, a river current, a raindrop?</p>",
+   "a": "<p>Divide by 3.6. Walking about 1.4 m/s; walkways about 0.5–0.8 m/s; currents 0.5–3 m/s; large raindrops about 9 m/s.</p>"
+  }
+ ],
+ "v": 2
+}
