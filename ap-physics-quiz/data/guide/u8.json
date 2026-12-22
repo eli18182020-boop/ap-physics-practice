@@ -1,0 +1,75 @@
+{
+ "unit": 8,
+ "title": "Fluids",
+ "weight": "10–15%",
+ "overview": "<p>A fluid is anything that flows, a liquid or a gas, and its density <i>ρ</i> is in almost every equation of this unit. The laws are ones you already know. Balanced forces explain why pressure grows with depth and why some things float; conservation of mass and of energy explain how fast a fluid moves in a pipe and what its pressure is there.</p>",
+ "topics": [
+  {
+   "id": "8.1",
+   "name": "Internal Structure and Density",
+   "points": [
+    "A fluid has no fixed shape of its own. Liquids and gases are both fluids. In a solid, each particle is locked in place by its neighbors. In a liquid, the particles stay close but slide past each other. In a gas, they are far apart and hardly pull on each other.",
+    "Density is mass ÷ volume: <i>ρ</i> = <i>m</i>/<i>V</i>, in kg/m<sup>3</sup>. It depends on the material, not the amount. Half a block has half the mass <b>and</b> half the volume, so its density is the same.",
+    "Water is 1,000 kg/m<sup>3</sup>, which is 1 g/cm<sup>3</sup>. To go from g/cm<sup>3</sup> to kg/m<sup>3</sup>, multiply by 1,000. The equation sheet prints no densities, so the question gives them. A volume <i>V</i> of fluid has mass <i>ρV</i> and weight <i>ρVg</i>.",
+    "Graph mass (vertical) against volume (horizontal): the slope is the density. If the container was on the scale too, the line starts higher, but its slope is the same.",
+    "Hollow or mixed? Average density = total mass/total volume. Count all the space it takes up, air and all. A capped steel bottle of 0.30 kg that takes up 0.0012 m<sup>3</sup> averages 250 kg/m<sup>3</sup>, though steel itself is about 7,800 kg/m<sup>3</sup>.",
+    "An ideal fluid is incompressible (its density never changes) and has no viscosity (no friction inside it). Treat every fluid as ideal unless the question says otherwise."
+   ]
+  },
+  {
+   "id": "8.2",
+   "name": "Pressure",
+   "points": [
+    "Pressure is force ÷ area: <i>P</i> = <i>F</i><sub>⊥</sub>/<i>A</i>, in pascals (1 Pa = 1 N/m<sup>2</sup>). Only the part of the force perpendicular to the surface counts. The same force on a smaller area makes more pressure. Pressure is a scalar: it has no direction.",
+    "A fluid’s particles keep hitting every surface they touch. Together, the hits make a steady push straight into the surface, <i>F</i> = <i>PA</i>. So a fluid pushes on an object from every side, even up on its bottom.",
+    "In a fluid at rest, deeper fluid holds up more weight: <i>P</i> = <i>P</i><sub>0</sub> + <i>ρgh</i>. <i>P</i><sub>0</sub> is the pressure at the surface, 1.0 × 10<sup>5</sup> Pa if it is open to the air near sea level. <i>h</i> is the depth, measured straight down from that surface.",
+    "Gauge pressure is only the extra part, <i>ρgh</i>. Absolute pressure is all of it, <i>P</i><sub>0</sub> + <i>ρgh</i>. At 2 m deep in water, that is 20,000 Pa and 120,000 Pa. Twice the depth doubles the gauge pressure, but not the absolute pressure.",
+    "In one connected fluid at rest, every point at the same level has the same pressure. The container’s shape and the amount of fluid do not matter. With layers of different fluids, add <i>ρgh</i> for each layer.",
+    "Absolute pressure against depth is a straight line that starts at <i>P</i><sub>0</sub> and has slope <i>ρg</i>. The net force on a window or a lid is the pressure difference times the area. Squeezing an incompressible fluid harder raises its pressure, but does not change its volume or density."
+   ]
+  },
+  {
+   "id": "8.3",
+   "name": "Fluids and Newton’s Laws",
+   "points": [
+    "Newton’s laws work for any piece of a fluid. If the forces on it balance, its velocity stays the same. If they do not, its velocity changes. Water that speeds up along a level pipe has more pressure behind it than in front.",
+    "The buoyant force <i>F</i><sub>b</sub> is the net push of all the fluid’s particles on an object. It points up, because the object’s bottom is deeper than its top, so the pressure there is greater.",
+    "<i>F</i><sub>b</sub> equals the weight of the displaced fluid: <i>F</i><sub>b</sub> = <i>ρVg</i>. <i>ρ</i> is the <b>fluid’s</b> density, and <i>V</i> is the volume of the part of the object below the surface. In water, 0.001 m<sup>3</sup> (1 liter) below the surface gives 10 N. Once the object is fully under, going deeper does not change <i>F</i><sub>b</sub>.",
+    "Floating at rest, <i>F</i><sub>b</sub> = <i>mg</i>. The fraction under is <i>ρ</i><sub>obj</sub>/<i>ρ</i><sub>fluid</sub>: wood of 600 kg/m<sup>3</sup> floats in water with 0.6 of its volume under. Add a load, and it sits lower and displaces more, so <i>F</i><sub>b</sub> grows.",
+    "Let go of an object fully under, and <i>a</i> = (<i>F</i><sub>b</sub> − <i>mg</i>)/<i>m</i>, with up as +. Less dense than the fluid: it rises. Denser: it sinks. The same density: it stays. For a hollow object, use its average density.",
+    "Free-body diagram: the full weight <i>mg</i> down, <b>one</b> <i>F</i><sub>b</sub> up, then any string or floor. At rest and fully under: hanging from a string, <i>T</i> = <i>mg</i> − <i>F</i><sub>b</sub>; tied to the bottom, <i>T</i> = <i>F</i><sub>b</sub> − <i>mg</i>; resting on the bottom with fluid under it, <i>F</i><sub>N</sub> = <i>mg</i> − <i>F</i><sub>b</sub>."
+   ]
+  },
+  {
+   "id": "8.4",
+   "name": "Fluids and Conservation Laws",
+   "points": [
+    "When a pipe is full, fluid leaves it at the same rate as fluid enters. The rate is <i>V</i>/<i>t</i> = <i>Av</i>, in m<sup>3</sup>/s: the pipe’s cross-sectional area times the fluid’s speed. It is not on the equation sheet. <i>V</i> is volume; <i>v</i> is speed.",
+    "Continuity: <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>. A narrower pipe means faster flow. The area goes with the square of the radius, so half the radius is a quarter of the area and 4 times the speed: 2 m/s becomes 8 m/s.",
+    "Bernoulli’s equation: <i>P</i><sub>1</sub> + <i>ρgy</i><sub>1</sub> + ½<i>ρv</i><sub>1</sub><sup>2</sup> = <i>P</i><sub>2</sub> + <i>ρgy</i><sub>2</sub> + ½<i>ρv</i><sub>2</sub><sup>2</sup>. It is conservation of mechanical energy for each cubic meter of an ideal fluid in steady flow. Each term is in Pa, which is the same as J/m<sup>3</sup>, and the three terms have the same total at both points.",
+    "At the same height, the fluid has less pressure where it flows faster. The higher pressure behind it is what speeds it up into the narrow part. If water speeds up from 2 m/s to 8 m/s in a level pipe, its pressure drops by ½(1,000 kg/m<sup>3</sup>)(64 − 4) m<sup>2</sup>/s<sup>2</sup> = 30,000 Pa.",
+    "Torricelli’s theorem: fluid leaves a hole at <i>v</i> = √(2<i>g</i>Δ<i>y</i>), with Δ<i>y</i> from the fluid’s top surface down to the hole. A hole 0.80 m down gives 4.0 m/s, as if the water had been dropped 0.80 m from rest. <i>ρ</i> cancels. It needs a wide, open tank, and it is not on the equation sheet.",
+    "Once it is out in the air, the water is a projectile (topic 1.5). If that hole is 0.45 m above the ground, the water leaves level at 4.0 m/s, falls for 0.30 s and lands 1.2 m away."
+   ]
+  }
+ ],
+ "examTypes": [
+  "Rank densities, or find one from the slope of a graph of mass against volume. Find the average density of a hollow or mixed object.",
+  "Compare the pressure at several points, or at the bottoms of containers with different shapes. Tell gauge pressure from absolute pressure.",
+  "Labs and graphs: <i>P</i> against depth (slope <i>ρg</i>, starts at <i>P</i><sub>0</sub>), <i>F</i><sub>b</sub> against the volume under (slope <i>ρg</i>), or <i>v</i><sup>2</sup> against Δ<i>y</i> (slope 2<i>g</i>).",
+  "Draw the forces on an object that floats, hangs from a string, is tied down or was just let go. Then find <i>T</i>, <i>F</i><sub>N</sub> or <i>a</i> from Σ<i>F</i> = <i>ma</i>.",
+  "Compare buoyant forces: same size but different mass, floating against sunk, deeper, in another liquid, or with a load added. Say why.",
+  "Find an object’s volume and density from two scale readings, one in air and one with the object fully under water.",
+  "A pipe that gets narrower or goes up. Rank the speeds with continuity first, then the pressures with Bernoulli’s equation.",
+  "A tank with a hole. Derive <i>v</i> = √(2<i>g</i>Δ<i>y</i>) from conservation of energy, then find where the water lands."
+ ],
+ "traps": [
+  "Putting the object’s density into <i>F</i><sub>b</sub> = <i>ρVg</i>. Use the fluid’s density, and only the volume below the surface.",
+  "Saying heavy things sink. Compare densities, not weights: a steel ship is mostly air inside, so its average density is less than water’s.",
+  "Saying the buoyant force grows with depth. Once the object is fully under, the pressures on its top and bottom rise by the same amount, so <i>F</i><sub>b</sub> stays the same.",
+  "Doubling the absolute pressure when the depth doubles. Only <i>ρgh</i> doubles; <i>P</i><sub>0</sub> stays the same.",
+  "Drawing the pressure forces on the top and bottom <b>and</b> <i>F</i><sub>b</sub>, or a smaller <i>mg</i>. <i>F</i><sub>b</sub> already counts those pushes, and the object’s weight does not change in a fluid.",
+  "Saying the pressure is higher in the narrow part because the fluid is squeezed. At the same height, the fluid is faster there, so its pressure is lower.",
+  "Saying half the radius gives twice the speed. The area goes with the radius squared, so it is 4 times the speed."
+ ]
+}

@@ -19,6 +19,7 @@ const TOPICS = [
   ['8.1', 8, 'Internal Structure and Density'], ['8.2', 8, 'Pressure'], ['8.3', 8, "Fluids and Newton's Laws"], ['8.4', 8, 'Fluids and Conservation Laws'],
 ]
 const N = 12
+const NOTES = args && args.notes ? '\nAlso, from earlier runs:\n' + args.notes + '\n' : ''
 
 function writePrompt(id, unit, name) {
   const pre = 'p' + id.replace('.', '')
@@ -33,7 +34,7 @@ Write exactly ${N} questions for topic ${id} as a JSON array in S/t6/${id}/mcq.j
 - difficulty: 1 (one idea applied directly), 2, or 3 (several steps or a strong trap); about 4 / 5 / 3 of each
 - stem (rich text), optional figures (in the stem: xy graphs, tables, scenes, bars; never type "svg"), choices (4, inline markup), answer (position from 0; spread the right answers evenly over 0–3), ordered: true when the choices must keep their order (numeric order, or choices that refer to each other)
 - rationales (one per choice: the right one says why it is right; each wrong one names the specific mistake that leads to it), why (the key idea, 1–3 sentences), solution (<ol><li>…</li></ol>, a short ordered method whose first step walks through the Picture it drawing), takeaway (one "Remember" sentence of at most about 28 words), trap: true when a wrong choice is a classic misconception
-- explainFigures: the Picture it drawings for the explanation (1–3: a scene of the situation, plus an energy or momentum bar chart, a free-body or force diagram, a graph, as the topic needs), drawn with fbd, scene, bars, xy or table, agreeing with the right answer and its numbers.
+- explainFigures: the Picture it drawings for the explanation (1–3: a scene of the situation, plus an energy or momentum bar chart, a free-body or force diagram, a graph, as the topic needs), drawn with fbd, scene, bars, xy or table, agreeing with the right answer and its numbers. The student is often on a phone, where about 330 units fit across the screen: keep every drawing at most 340 units wide (the picture viewer's file size and the svg viewBox show it), and give two side-by-side bodies two separate figures when they would be wider.
 Text: only p br sub sup i b em strong ul ol li tags; italic variables, real minus sign −, units after a space; no Markdown, LaTeX, ^ or _.
 
 Content rules: conceptual first, the way the AP exam asks: proportional reasoning ("if the mass doubles"), symbolic answers, choosing or reading graphs and bar charts, ranking, experimental design (what to graph for a straight line, what the slope means), claim and reasoning, plus a few calculations with clean numbers that work without a calculator where possible (always g = 10 m/s², and say so in the stem when g is needed for a number). Cover the topic's assessed points broadly, with the classic misconceptions as wrong choices. Every question must have exactly one right answer under AP Physics 1 conventions, with no ambiguity: state what is frictionless, light, rigid, at rest or constant, which way is +, and what the system is whenever it matters.
@@ -43,7 +44,7 @@ Then:
 1. node P/tools/check-questions.js P S/t6/${id}/mcq.json --figures S/t6/${id}/figs.json   (fix until 0 problems)
 2. node S/conv/dgcheck.js S/t6/${id}/figs.json   and   node S/conv/dgview.js P S/t6/${id}/figs.json S/t6/${id}/view   (fix every PROBLEM and LOOK line; open a few PNGs with the Read tool)
 3. Solve every question yourself again from scratch with python3 for the numbers, and make sure each answer key is right.
-Edit nothing in P. Return the answer key.`
+Edit nothing in P.${NOTES} Return the answer key.`
 }
 
 function solvePrompt(id, name) {
@@ -57,7 +58,7 @@ function fixPrompt(id, name, disputes) {
   return `You settle disagreements on AP Physics 1 practice questions for topic ${id} "${name}" in ${S}/t6/${id}/mcq.json (format checked by node ${P}/tools/check-questions.js ${P} FILE).
 An independent checker solved the questions without the key. These questions need a decision:
 ${disputes}
-For each one, work out the physics carefully (python3 for numbers). Then either confirm the key (if the checker is wrong, make the stem clearer so the same misreading cannot happen), or fix the key, choices, rationales, solution and figures, or rewrite the question so it has exactly one right answer. Keep the id, topic and format. Re-run check-questions.js and S/conv/dgcheck.js on the figures afterwards until there are 0 problems. Edit only that file. Return what you decided for each.`
+For each one, work out the physics carefully (python3 for numbers). Then either confirm the key (if the checker is wrong, make the stem clearer so the same misreading cannot happen), or fix the key, choices, rationales, solution and figures, or rewrite the question so it has exactly one right answer. Keep the id, topic and format. Re-run check-questions.js and S/conv/dgcheck.js on the figures afterwards until there are 0 problems. Edit only that file. For each question return what you decided and the position (from 0) of the right choice as the file has it now.`
 }
 
 function frqPrompt(unit) {
@@ -66,7 +67,7 @@ function frqPrompt(unit) {
 The app folder is P=${P}, scratch S=${S}; use absolute paths. Read P/data/frq.json (the format and the four AP-style questions with ids A–D: copy their structure, rubric style and model answers), P/docs/TOPICS.md (Unit ${unit}), P/docs/DIAGRAMS.md (figures; use fbd, scene, bars, xy or table, never svg), and the Unit ${unit} lessons in P/data/lessons/ if they exist.
 Write S/t6/frq-u${unit}.json: a JSON array of 2 questions in the format of frq.json, ids "U${unit}A" and "U${unit}B", "kind": "long", "unit": ${unit}, "topics" listing only topics from ${ids} (ideas from earlier units may be used, but list only Unit ${unit} topics), in the lessons' plain wording and with g = 10 m/s², each part with label, prompt, points, topic (one of the question's topics), rubric (one line per point: {"pts": 1, "criterion": ...}), model, optional figures and modelFigures, and optional pads. Use two different official types from: Mathematical Routines, Translation Between Representations, Experimental Design and Analysis, Qualitative/Quantitative Translation (unit 3: MR and TBR; unit 4: QQT and EDA; unit 5: TBR and MR; unit 6: QQT and MR; unit 7: EDA and TBR; unit 8: MR and QQT). 10–12 points each, 3–5 parts, one-point rubric criteria, a model answer per part, modelFigures where a drawing helps, and drawing pads ("pads", ids like "U${unit}A-a1", unique) where the student must draw: kind "dot" for force diagrams, "axes" with "xl" and "yl" axis labels for graphs, "grid" for bar charts and free sketches. Derive / justify / sketch parts like the real exam. Check every number with python3 and check the figures with node S/conv/dgcheck.js on a file {"id": [figures]}.
 Then run node S/t6/merge.js --dry --frq (it checks every free-response file in S/t6) and fix until it reports no problems for your file.
-Edit nothing in P. Return a short summary.`
+Edit nothing in P.${NOTES} Return a short summary.`
 }
 
 function frqCheckPrompt(unit) {
@@ -75,17 +76,16 @@ function frqCheckPrompt(unit) {
 
 const KEY = { type: 'object', properties: { key: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, answer: { type: 'number' } }, required: ['id', 'answer'] } }, problems: { type: 'number' } }, required: ['key'] }
 const SOLVE = { type: 'object', properties: { answers: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, answer: { type: 'number' }, confidence: { type: 'string' }, reason: { type: 'string' }, flag: { type: 'string' } }, required: ['id', 'answer', 'confidence', 'reason'] } } }, required: ['answers'] }
-const FIX = { type: 'object', properties: { decisions: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, decision: { type: 'string' } }, required: ['id', 'decision'] } } }, required: ['decisions'] }
+const FIX = { type: 'object', properties: { decisions: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, answer: { type: 'number' }, decision: { type: 'string' } }, required: ['id', 'answer', 'decision'] } } }, required: ['decisions'] }
 const NOTE = { type: 'object', properties: { notes: { type: 'string' } }, required: ['notes'] }
 
 const A = typeof args === 'string' ? JSON.parse(args) : (args || {})
-const units = A.units || []
-if (!units.length) throw new Error('give args.units, for example {"units": [3]}')
+// {"units": [3]} does a whole unit; {"topics": ["3.1", "3.2"], "frq": [3]} does part of one; "notes" adds what earlier runs taught
+const units = A.units || [], some = A.topics || [], frqs = units.concat(A.frq || [])
+if (!units.length && !some.length && !frqs.length) throw new Error('give args.units, args.topics or args.frq')
 const tasks = []
-for (const u of units) {
-  TOPICS.filter(t => t[1] === u).forEach(t => tasks.push({ kind: 'mcq', id: t[0], unit: u, name: t[2] }))
-  tasks.push({ kind: 'frq', unit: u })
-}
+TOPICS.filter(t => units.indexOf(t[1]) >= 0 || some.indexOf(t[0]) >= 0).forEach(t => tasks.push({ kind: 'mcq', id: t[0], unit: t[1], name: t[2] }))
+frqs.forEach(u => tasks.push({ kind: 'frq', unit: u }))
 const results = []
 let next = 0
 async function lane() {
@@ -106,9 +106,8 @@ async function lane() {
       let still = null
       if (f) {
         const ids = disputes.map(a => a.id).concat(missing)
-        const k2 = await agent(`Read S/t6/${t.id}/mcq.json (S=${S}) and return only the answer key (position from 0) of these questions as the file has them now: ${ids.join(', ')}. Change nothing.`, { label: 'key ' + t.id, phase: 'Questions', schema: KEY })
         const s2 = await agent(solvePrompt(t.id, t.name) + ' Solve only these questions: ' + ids.join(', ') + '.', { label: 'solve again ' + t.id, phase: 'Questions', schema: SOLVE })
-        const now = {}; ((k2 && k2.key) || []).forEach(k => { now[k.id] = k.answer })
+        const now = {}; f.decisions.forEach(k => { now[k.id] = k.answer })
         still = ids.filter(id => { const a = ((s2 && s2.answers) || []).find(x => x.id === id); return !a || a.answer !== now[id] || (a.flag && a.flag.trim()) }).map(id => ({ id, key: now[id], checker: ((s2 && s2.answers) || []).find(x => x.id === id) || null }))
       }
       results.push({ kind: 'mcq', id: t.id, key: w && w.key, disputes: disputes.length, missing: missing.length, fix: f, still })

@@ -113,7 +113,10 @@
       ['<i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>', 'kinetic energy of something that moves along and spins'],
       ['<i>v</i><sub>esc</sub> = √(2<i>GM</i> ÷ <i>r</i>)', 'escape velocity, from <i>K</i> + <i>U</i><sub>G</sub> = 0; be ready to derive it'],
       ['<i>ma</i><sub>x</sub> = −<i>k</i>Δ<i>x</i>', 'the rule for simple harmonic motion; Δ<i>x</i> is measured from equilibrium'],
-      ['<i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kx</i><sup>2</sup>', 'energy of a block oscillating on a spring, with no friction; <i>x</i> is measured from equilibrium']
+      ['<i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kx</i><sup>2</sup>', 'energy of a block oscillating on a spring, with no friction; <i>x</i> is measured from equilibrium'],
+      ['<i>V</i><sub>under</sub> ÷ <i>V</i><sub>obj</sub> = <i>ρ</i><sub>obj</sub> ÷ <i>ρ</i><sub>fluid</sub>', 'how much of an object that floats at rest is below the surface; comes from <i>F</i><sub>b</sub> = <i>mg</i>'],
+      ['<i>V</i> ÷ <i>t</i> = <i>Av</i>', 'volume of fluid that passes each second; <i>A</i> = cross-sectional area of the flow, <i>v</i> = its speed'],
+      ['<i>v</i> = √(2<i>g</i>Δ<i>y</i>)', 'Torricelli’s theorem: speed of a fluid leaving a hole Δ<i>y</i> below the surface of a wide, open tank; be ready to derive it']
     ] }
   ]
   g.Ref = { sheet: sheet }

@@ -1,0 +1,2966 @@
+{
+ "topic": "8.4",
+ "unit": 8,
+ "title": "Fluids and Conservation Laws",
+ "v": 3,
+ "minutes": 20,
+ "intro": "<p>Put your thumb over part of a hose’s end, and the water shoots out faster. You didn’t turn up the faucet. So where does the extra speed come from?</p><p>Two ideas you know explain it: mass can’t disappear, and neither can energy.</p>",
+ "goals": [
+  "Find how much fluid flows each second: <i>V</i>/<i>t</i> = <i>Av</i>.",
+  "Use <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub> to find a speed.",
+  "Explain why the pressure is lower where a fluid is faster.",
+  "Use Bernoulli’s equation to find a pressure or a speed.",
+  "Derive <i>v</i> = √(2<i>g</i>Δ<i>y</i>) for water leaving a hole."
+ ],
+ "before": [
+  "1.5",
+  "2.5",
+  "3.2",
+  "3.4",
+  "8.1",
+  "8.2"
+ ],
+ "sections": [
+  {
+   "title": "How much water flows each second?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A level pipe full of water that flows right with speed v. A dashed line marks your spot. The water that has passed it in a time t makes a cylinder of length d, whose round end has area A.",
+       "caption": "The water that passes your spot in a time <i>t</i>.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           10,
+           44
+          ],
+          [
+           330,
+           44
+          ],
+          [
+           330,
+           96
+          ],
+          [
+           10,
+           96
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           10,
+           44
+          ],
+          [
+           330,
+           44
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           10,
+           96
+          ],
+          [
+           330,
+           96
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           100.0,
+           70.0
+          ],
+          [
+           99.7,
+           76.7
+          ],
+          [
+           98.7,
+           83.0
+          ],
+          [
+           97.1,
+           88.4
+          ],
+          [
+           95.0,
+           92.5
+          ],
+          [
+           92.6,
+           95.1
+          ],
+          [
+           90.0,
+           96.0
+          ],
+          [
+           87.4,
+           95.1
+          ],
+          [
+           85.0,
+           92.5
+          ],
+          [
+           82.9,
+           88.4
+          ],
+          [
+           81.3,
+           83.0
+          ],
+          [
+           80.3,
+           76.7
+          ],
+          [
+           80.0,
+           70.0
+          ],
+          [
+           80.3,
+           63.3
+          ],
+          [
+           81.3,
+           57.0
+          ],
+          [
+           82.9,
+           51.6
+          ],
+          [
+           85.0,
+           47.5
+          ],
+          [
+           87.4,
+           44.9
+          ],
+          [
+           90.0,
+           44.0
+          ],
+          [
+           92.6,
+           44.9
+          ],
+          [
+           95.0,
+           47.5
+          ],
+          [
+           97.1,
+           51.6
+          ],
+          [
+           98.7,
+           57.0
+          ],
+          [
+           99.7,
+           63.3
+          ],
+          [
+           100.0,
+           70.0
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           250.0,
+           70.0
+          ],
+          [
+           249.7,
+           76.7
+          ],
+          [
+           248.7,
+           83.0
+          ],
+          [
+           247.1,
+           88.4
+          ],
+          [
+           245.0,
+           92.5
+          ],
+          [
+           242.6,
+           95.1
+          ],
+          [
+           240.0,
+           96.0
+          ],
+          [
+           237.4,
+           95.1
+          ],
+          [
+           235.0,
+           92.5
+          ],
+          [
+           232.9,
+           88.4
+          ],
+          [
+           231.3,
+           83.0
+          ],
+          [
+           230.3,
+           76.7
+          ],
+          [
+           230.0,
+           70.0
+          ],
+          [
+           230.3,
+           63.3
+          ],
+          [
+           231.3,
+           57.0
+          ],
+          [
+           232.9,
+           51.6
+          ],
+          [
+           235.0,
+           47.5
+          ],
+          [
+           237.4,
+           44.9
+          ],
+          [
+           240.0,
+           44.0
+          ],
+          [
+           242.6,
+           44.9
+          ],
+          [
+           245.0,
+           47.5
+          ],
+          [
+           247.1,
+           51.6
+          ],
+          [
+           248.7,
+           57.0
+          ],
+          [
+           249.7,
+           63.3
+          ],
+          [
+           250.0,
+           70.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 90,
+         "y": 30,
+         "text": "your spot",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 240,
+         "y": 30,
+         "text": "after a time <i>t</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 240,
+         "y": 70,
+         "text": "<i>A</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          258,
+          70
+         ],
+         "to": [
+          306,
+          70
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 313,
+         "y": 70,
+         "text": "<i>v</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "measure",
+         "from": [
+          90,
+          112
+         ],
+         "to": [
+          240,
+          112
+         ]
+        },
+        {
+         "k": "text",
+         "x": 165,
+         "y": 126,
+         "text": "length <i>d</i>",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Pick a spot on a full pipe, and watch the water that passes it. After a time <i>t</i>, that water fills a cylinder of volume <i>V</i>.</p><p>So <i>V</i>/<i>t</i> is the <b>flow rate</b>: how much volume passes each second.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>V</i>/<i>t</i> = <i>Av</i> comes from",
+     "start": "<p>The water moves with speed <i>v</i>. Cut straight across the pipe, and <i>A</i> is the area of the opening: its <b>cross-sectional area</b>.</p>",
+     "steps": [
+      {
+       "text": "<p>The cylinder’s length is how far the water moved: speed × time.</p>",
+       "eq": "<i>d</i> = <i>vt</i>"
+      },
+      {
+       "text": "<p>Its volume is area × length.</p>",
+       "eq": "<i>V</i> = <i>Ad</i> = <i>Avt</i>"
+      },
+      {
+       "text": "<p>Divide both sides by <i>t</i>.</p>",
+       "eq": "<i>V</i>/<i>t</i> = <i>Av</i>"
+      }
+     ],
+     "result": "<i>V</i>/<i>t</i> = <i>Av</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>V</i>",
+       "means": "volume that passes",
+       "unit": "m<sup>3</sup>"
+      },
+      {
+       "sym": "<i>t</i>",
+       "means": "time it takes",
+       "unit": "s"
+      },
+      {
+       "sym": "<i>A</i>",
+       "means": "cross-sectional area of the flow",
+       "unit": "m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "the fluid’s speed",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>The fluid fills the pipe and moves at a steady speed.</p>",
+     "sense": "<p>Twice the area or the speed gives twice the flow.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Units and letters",
+     "html": "<ul><li>Capital <i>V</i> is volume; small <i>v</i> is speed.</li><li>1 L = 0.001 m<sup>3</sup>, and 1 cm<sup>2</sup> = 0.0001 m<sup>2</sup>.</li><li>The pipe we’ll follow: <i>A</i> = 5 cm<sup>2</sup> = 0.0005 m<sup>2</sup> and <i>v</i> = 2 m/s. So <i>Av</i> = 0.001 m<sup>3</sup>/s, or 1 liter each second.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Narrow means faster",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pipe with an area of 5 square centimeters narrows to 2.5 square centimeters. One liter of water, marked by dashed lines, is 2 m long in the wide part and moves at 2 m/s. In the narrow part it is 4 m long and moves at 4 m/s.",
+       "caption": "The same liter of water, before and after the pipe narrows. (Not to scale.)",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           0,
+           36
+          ],
+          [
+           104,
+           36
+          ],
+          [
+           126,
+           43
+          ],
+          [
+           300,
+           43
+          ],
+          [
+           300,
+           77
+          ],
+          [
+           126,
+           77
+          ],
+          [
+           104,
+           84
+          ],
+          [
+           0,
+           84
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           36
+          ],
+          [
+           104,
+           36
+          ],
+          [
+           126,
+           43
+          ],
+          [
+           300,
+           43
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           84
+          ],
+          [
+           104,
+           84
+          ],
+          [
+           126,
+           77
+          ],
+          [
+           300,
+           77
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           16,
+           39
+          ],
+          [
+           66,
+           39
+          ],
+          [
+           66,
+           81
+          ],
+          [
+           16,
+           81
+          ],
+          [
+           16,
+           39
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 60,
+         "text": "1 L",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          66,
+          60
+         ],
+         "to": [
+          88,
+          60
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           140,
+           46
+          ],
+          [
+           240,
+           46
+          ],
+          [
+           240,
+           74
+          ],
+          [
+           140,
+           74
+          ],
+          [
+           140,
+           46
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 60,
+         "text": "1 L",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          240,
+          60
+         ],
+         "to": [
+          284,
+          60
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 37,
+         "y": 22,
+         "text": "area 5 cm<sup>2</sup>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 29,
+         "text": "area 2.5 cm<sup>2</sup>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 78,
+         "y": 22,
+         "text": "2 m/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 29,
+         "text": "4 m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          16,
+          98
+         ],
+         "to": [
+          66,
+          98
+         ]
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 112,
+         "text": "2 m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          140,
+          98
+         ],
+         "to": [
+          240,
+          98
+         ]
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 112,
+         "text": "4 m",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Each second, 1 liter goes into our pipe. It’s already full, and water is <b>incompressible</b>: it can’t be squashed (topic 8.1). So 1 liter must come out too.</p><p>In the narrow part, half the area makes a liter twice as long. To get past in one second, it has to move twice as fast.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub> comes from",
+     "start": "<p>Mass can’t disappear, so what goes in at spot 1 must come out at spot 2.</p>",
+     "steps": [
+      {
+       "text": "<p>Mass is density × volume. <i>ρ</i> (“rho”) is density, and <i>Av</i> is the volume each second.</p>",
+       "eq": "mass each second = <i>ρAv</i>"
+      },
+      {
+       "text": "<p>This <b>mass flow rate</b> is the same at both spots.</p>",
+       "eq": "<i>ρA</i><sub>1</sub><i>v</i><sub>1</sub> = <i>ρA</i><sub>2</sub><i>v</i><sub>2</sub>"
+      },
+      {
+       "text": "<p>So is the density. Divide both sides by <i>ρ</i>, and you have the <b>continuity equation</b>.</p>",
+       "eq": "<i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>"
+      }
+     ],
+     "result": "<i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>A</i><sub>1</sub>, <i>A</i><sub>2</sub>",
+       "means": "cross-sectional area at each spot",
+       "unit": "m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>v</i><sub>1</sub>, <i>v</i><sub>2</sub>",
+       "means": "speed at each spot",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>An incompressible fluid fills the pipe, with no leaks or branches between the spots.</p>",
+     "sense": "<p>Our pipe: (5 cm<sup>2</sup>)(2 m/s) = (2.5 cm<sup>2</sup>)(4 m/s).</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: does less water get through the narrow part?",
+     "q": "<p>A pipe narrows to half its area. How much water passes through the narrow part each second, compared with the wide part?</p>",
+     "choices": [
+      "Half as much, because it’s narrower",
+      "Twice as much, because the water is faster",
+      "The same amount",
+      "One-fourth as much"
+     ],
+     "answer": 2,
+     "explain": "<p><b>All the water that goes in has to come out. Half the area and twice the speed give the same <i>Av</i>.</b></p><ul><li>Half as much: that forgets the higher speed.</li><li>Twice as much: that forgets the smaller area.</li><li>One-fourth: that makes the water slow down.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up flow rate and continuity",
+     "intro": "<p>Use our 5 cm<sup>2</sup> pipe, with water at 2 m/s.</p>",
+     "items": [
+      {
+       "title": "A thumb over a hose",
+       "situation": "<p>Your thumb leaves a gap of 1 cm<sup>2</sup>. The flow stays the same. How fast is the water?</p>",
+       "setup": [
+        "(5 cm<sup>2</sup>)(2 m/s) = (1 cm<sup>2</sup>)<i>v</i><sub>2</sub>",
+        "<i>v</i><sub>2</sub> = 10 m/s"
+       ],
+       "note": "<p>One-fifth the area, five times the speed. (cm<sup>2</sup> on both sides is fine.)</p>"
+      },
+      {
+       "title": "Half the radius",
+       "situation": "<p>A round pipe narrows to half its radius. How does the speed change?</p>",
+       "setup": [
+        "<i>A</i> = π<i>r</i><sup>2</sup>, so <i>A</i><sub>2</sub> = ¼<i>A</i><sub>1</sub>",
+        "<i>A</i><sub>1</sub><i>v</i><sub>1</sub> = ¼<i>A</i><sub>1</sub><i>v</i><sub>2</sub>",
+        "<i>v</i><sub>2</sub> = 4<i>v</i><sub>1</sub>"
+       ],
+       "note": "<p>Not twice: area goes with the radius <em>squared</em>.</p>"
+      },
+      {
+       "title": "Fill a bucket",
+       "situation": "<p>Our pipe fills a 10-liter bucket (0.010 m<sup>3</sup>). How long does that take?</p>",
+       "setup": [
+        "<i>V</i>/<i>t</i> = <i>Av</i>",
+        "<i>t</i> = <i>V</i>/(<i>Av</i>)",
+        "<i>t</i> = (0.010 m<sup>3</sup>)/(0.001 m<sup>3</sup>/s) = 10 s"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: why a stream from a faucet gets thinner",
+     "q": "<p>Water runs smoothly from a faucet and falls. Why does the stream get thinner on the way down?</p>",
+     "choices": [
+      "Air squeezes it",
+      "Gravity speeds it up, so the same flow needs less area",
+      "Some of its mass is lost on the way",
+      "It slows down, so it needs less room"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Each second, the same volume passes every height. As <i>v</i> grows, <i>A</i> must shrink.</b></p><ul><li>Water can’t be squeezed into less volume.</li><li>No water leaves the stream.</li><li>Falling water speeds up. And slower water would need <em>more</em> area.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: a pipe that splits, a nozzle in letters, mass flow",
+     "items": [
+      {
+       "title": "One pipe becomes two",
+       "situation": "<p>Our pipe (5 cm<sup>2</sup>, 2 m/s) splits into two equal branches of 4 cm<sup>2</sup> each. How fast is the water in each branch?</p>",
+       "setup": [
+        "(5 cm<sup>2</sup>)(2 m/s) = (4 cm<sup>2</sup>)<i>v</i> + (4 cm<sup>2</sup>)<i>v</i>",
+        "10 = 8<i>v</i>",
+        "<i>v</i> = 1.25 m/s"
+       ],
+       "note": "<p>Add the flow in both branches. Together they have more area than the pipe, so it slows down.</p>"
+      },
+      {
+       "title": "Letters only",
+       "situation": "<p>A nozzle’s opening has one-third of the hose’s area. The speed in the hose is <i>v</i>. Find the speed <i>v</i><sub>2</sub> at the opening.</p>",
+       "setup": [
+        "<i>Av</i> = (<i>A</i>/3)<i>v</i><sub>2</sub>",
+        "<i>v</i><sub>2</sub> = 3<i>v</i>"
+       ]
+      },
+      {
+       "title": "Mass each second",
+       "situation": "<p>How much mass flows through our pipe each second?</p>",
+       "setup": [
+        "<i>ρAv</i> = (1,000 kg/m<sup>3</sup>)(0.0005 m<sup>2</sup>)(2 m/s)",
+        "<i>ρAv</i> = 1 kg/s"
+       ],
+       "note": "<p>That’s right: 1 liter of water is 1 kg.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What speeds the water up?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A level pipe narrows from left to right. A small piece of water is just entering the narrow part. The push on it from behind is a long force arrow to the right. The push from in front is a shorter force arrow to the left. The water’s velocity arrow is short in the wide part and long in the narrow part.",
+       "caption": "The small dashed box is one piece of water, on its way in.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           0,
+           26
+          ],
+          [
+           122,
+           26
+          ],
+          [
+           170,
+           39
+          ],
+          [
+           304,
+           39
+          ],
+          [
+           304,
+           73
+          ],
+          [
+           170,
+           73
+          ],
+          [
+           122,
+           86
+          ],
+          [
+           0,
+           86
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           26
+          ],
+          [
+           122,
+           26
+          ],
+          [
+           170,
+           39
+          ],
+          [
+           304,
+           39
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           86
+          ],
+          [
+           122,
+           86
+          ],
+          [
+           170,
+           73
+          ],
+          [
+           304,
+           73
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           136,
+           47
+          ],
+          [
+           160,
+           47
+          ],
+          [
+           160,
+           65
+          ],
+          [
+           136,
+           65
+          ],
+          [
+           136,
+           47
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          84,
+          56
+         ],
+         "to": [
+          136,
+          56
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          190,
+          56
+         ],
+         "to": [
+          160,
+          56
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          16,
+          56
+         ],
+         "to": [
+          40,
+          56
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          230,
+          56
+         ],
+         "to": [
+          278,
+          56
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 12,
+         "text": "slower, higher pressure",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 25,
+         "text": "faster, lower pressure",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 82,
+         "y": 99,
+         "text": "push from behind",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 226,
+         "y": 86,
+         "text": "push from in front",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The small piece of water is speeding up. That takes a net force (topic 2.5). The pipe is level, so only the water around it can push it along.</p><p>So the push from behind must be bigger than the push from in front. That means the pressure is higher behind it, in the wide part.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Pressure pushes fluids along",
+     "html": "<p>At the same height, a difference in pressure pushes a fluid from high pressure toward low. That’s what makes it flow: squeeze a bottle, and water shoots out.</p><p>So in a level pipe, <b>the pressure is lower where the fluid is faster.</b></p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “narrow means higher pressure”",
+     "html": "<p>A narrow part seems to squeeze the water harder. But a higher pressure ahead would slow the water down, and it speeds up.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>An ideal fluid (no friction inside it) flows through this level pipe. X and Z are equally wide. Compare the pressures.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A level pipe seen from the side. The fluid flows right through a wide part X, then a narrow part Y, then a part Z as wide as X.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           0,
+           20
+          ],
+          [
+           100,
+           20
+          ],
+          [
+           130,
+           34
+          ],
+          [
+           210,
+           34
+          ],
+          [
+           240,
+           20
+          ],
+          [
+           340,
+           20
+          ],
+          [
+           340,
+           76
+          ],
+          [
+           240,
+           76
+          ],
+          [
+           210,
+           62
+          ],
+          [
+           130,
+           62
+          ],
+          [
+           100,
+           76
+          ],
+          [
+           0,
+           76
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           20
+          ],
+          [
+           100,
+           20
+          ],
+          [
+           130,
+           34
+          ],
+          [
+           210,
+           34
+          ],
+          [
+           240,
+           20
+          ],
+          [
+           340,
+           20
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           76
+          ],
+          [
+           100,
+           76
+          ],
+          [
+           130,
+           62
+          ],
+          [
+           210,
+           62
+          ],
+          [
+           240,
+           76
+          ],
+          [
+           340,
+           76
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 56,
+         "y": 48,
+         "text": "<b>X</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 48,
+         "text": "<b>Y</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 284,
+         "y": 48,
+         "text": "<b>Z</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          80,
+          94
+         ],
+         "to": [
+          130,
+          94
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 137,
+         "y": 94,
+         "text": "flow",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "X highest, then Y, then Z",
+      "Y highest, X and Z equal",
+      "All three equal",
+      "X and Z equal, Y lowest"
+     ],
+     "answer": 3,
+     "explain": "<p><b>It’s fastest in Y, so the pressure is lowest there. X and Z have equal areas, so equal speeds and pressures.</b></p><ul><li>X, Y, Z: pressure isn’t used up. It rises again where the fluid slows down.</li><li>Y highest: that’s the mistake above.</li><li>All equal: only if the width never changed.</li></ul>"
+    },
+    {
+     "kind": "detail",
+     "more": true,
+     "title": "When a pressure difference doesn’t make a flow",
+     "html": "<p>The pressure at the bottom of a pool is higher than at the top. Why doesn’t the water flow up?</p><p>In still water, the extra pressure below just holds up the weight of the water above (topic 8.2). The forces balance, so nothing starts to move. That’s why the rule above says “at the same height.”</p>"
+    }
+   ]
+  },
+  {
+   "title": "Bernoulli’s equation: follow the energy",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pipe that narrows as it climbs to the right. At spot 1, low and wide, the water is slow, at height y1 above a dashed zero line. At spot 2, high and narrow, it is fast, at height y2. The same volume V is marked at both spots: short and wide at 1, long and thin at 2.",
+       "caption": "A volume <i>V</i> goes in at spot 1. The same volume comes out at spot 2.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           24,
+           128
+          ],
+          [
+           106,
+           128
+          ],
+          [
+           166,
+           48.4
+          ],
+          [
+           314,
+           48.4
+          ],
+          [
+           314,
+           79.6
+          ],
+          [
+           176,
+           79.6
+          ],
+          [
+           116,
+           172
+          ],
+          [
+           24,
+           172
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           24,
+           128
+          ],
+          [
+           106,
+           128
+          ],
+          [
+           166,
+           48.4
+          ],
+          [
+           314,
+           48.4
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           24,
+           172
+          ],
+          [
+           116,
+           172
+          ],
+          [
+           176,
+           79.6
+          ],
+          [
+           314,
+           79.6
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           34,
+           131
+          ],
+          [
+           70,
+           131
+          ],
+          [
+           70,
+           169
+          ],
+          [
+           34,
+           169
+          ],
+          [
+           34,
+           131
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 150,
+         "text": "<i>V</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          70,
+          150
+         ],
+         "to": [
+          88,
+          150
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 92,
+         "y": 150,
+         "text": "<i>v</i><sub>1</sub>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           184,
+           51.4
+          ],
+          [
+           256,
+           51.4
+          ],
+          [
+           256,
+           76.6
+          ],
+          [
+           184,
+           76.6
+          ],
+          [
+           184,
+           51.4
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 220,
+         "y": 64,
+         "text": "<i>V</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          256,
+          64
+         ],
+         "to": [
+          292,
+          64
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 296,
+         "y": 64,
+         "text": "<i>v</i><sub>2</sub>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 114,
+         "text": "<b>1</b>: pressure <i>P</i><sub>1</sub>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 232,
+         "y": 34,
+         "text": "<b>2</b>: pressure <i>P</i><sub>2</sub>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           4,
+           206
+          ],
+          [
+           336,
+           206
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 218,
+         "text": "height 0",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          12,
+          206
+         ],
+         "to": [
+          12,
+          150
+         ]
+        },
+        {
+         "k": "text",
+         "x": 5,
+         "y": 178,
+         "text": "<i>y</i><sub>1</sub>",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          328,
+          206
+         ],
+         "to": [
+          328,
+          64
+         ]
+        },
+        {
+         "k": "text",
+         "x": 336,
+         "y": 136,
+         "text": "<i>y</i><sub>2</sub>",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Now the pipe climbs, and the flow is <b>steady</b>: at each spot, the speed never changes. So the water in between always looks the same. It’s as if one volume <i>V</i> jumped from 1 to 2.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where Bernoulli’s equation comes from",
+     "start": "<p>Our system is this water and Earth. With no friction (an ideal fluid), work done on it changes only <i>K</i> and <i>U</i><sub>g</sub> (topic 3.4).</p>",
+     "steps": [
+      {
+       "text": "<p>The water behind pushes <i>V</i> a distance <i>d</i><sub>1</sub>. Work is force × distance, force is pressure × area, and <i>A</i><sub>1</sub><i>d</i><sub>1</sub> is the volume.</p>",
+       "eq": "<i>W</i><sub>1</sub> = (<i>P</i><sub>1</sub><i>A</i><sub>1</sub>)<i>d</i><sub>1</sub> = <i>P</i><sub>1</sub><i>V</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "The start of the pipe. The water behind pushes on the back of a volume V with force P1 A1, to the right, and moves it a distance d1.",
+         "items": [
+          {
+           "k": "poly",
+           "fill": "fluid",
+           "pts": [
+            [
+             0,
+             20
+            ],
+            [
+             250,
+             20
+            ],
+            [
+             250,
+             64
+            ],
+            [
+             0,
+             64
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             0,
+             20
+            ],
+            [
+             250,
+             20
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             0,
+             64
+            ],
+            [
+             250,
+             64
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             23
+            ],
+            [
+             180,
+             23
+            ],
+            [
+             180,
+             61
+            ],
+            [
+             110,
+             61
+            ],
+            [
+             110,
+             23
+            ]
+           ],
+           "dash": true
+          },
+          {
+           "k": "text",
+           "x": 145,
+           "y": 42,
+           "text": "<i>V</i>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            56,
+            42
+           ],
+           "to": [
+            110,
+            42
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 48,
+           "y": 42,
+           "text": "<i>P</i><sub>1</sub> <i>A</i><sub>1</sub>",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            110,
+            80
+           ],
+           "to": [
+            180,
+            80
+           ]
+          },
+          {
+           "k": "text",
+           "x": 145,
+           "y": 94,
+           "text": "<i>d</i><sub>1</sub>",
+           "anchor": "middle",
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>At spot 2, the water ahead pushes back on <i>V</i>, so its work is negative.</p>",
+       "eq": "total work = <i>P</i><sub>1</sub><i>V</i> − <i>P</i><sub>2</sub><i>V</i>"
+      },
+      {
+       "text": "<p>That work equals the change in <i>K</i> plus the change in <i>U</i><sub>g</sub>. (<i>V</i> has mass <i>m</i>.)</p>",
+       "eq": "<i>P</i><sub>1</sub><i>V</i> − <i>P</i><sub>2</sub><i>V</i> = (½<i>mv</i><sub>2</sub><sup>2</sup> − ½<i>mv</i><sub>1</sub><sup>2</sup>) + (<i>mgy</i><sub>2</sub> − <i>mgy</i><sub>1</sub>)"
+      },
+      {
+       "text": "<p>Divide every term by <i>V</i>. Mass ÷ volume is density, so each <i>m</i> becomes <i>ρ</i>.</p>",
+       "eq": "<i>P</i><sub>1</sub> − <i>P</i><sub>2</sub> = ½<i>ρv</i><sub>2</sub><sup>2</sup> − ½<i>ρv</i><sub>1</sub><sup>2</sup> + <i>ρgy</i><sub>2</sub> − <i>ρgy</i><sub>1</sub>"
+      },
+      {
+       "text": "<p>Gather spot 1 on the left, spot 2 on the right.</p>",
+       "eq": "<i>P</i><sub>1</sub> + <i>ρgy</i><sub>1</sub> + ½<i>ρv</i><sub>1</sub><sup>2</sup> = <i>P</i><sub>2</sub> + <i>ρgy</i><sub>2</sub> + ½<i>ρv</i><sub>2</sub><sup>2</sup>"
+      }
+     ],
+     "result": "<i>P</i><sub>1</sub> + <i>ρgy</i><sub>1</sub> + ½<i>ρv</i><sub>1</sub><sup>2</sup> = <i>P</i><sub>2</sub> + <i>ρgy</i><sub>2</sub> + ½<i>ρv</i><sub>2</sub><sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>P</i>",
+       "means": "pressure at each spot",
+       "unit": "Pa"
+      },
+      {
+       "sym": "<i>ρ</i>",
+       "means": "the fluid’s density",
+       "unit": "kg/m<sup>3</sup>"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "acceleration due to gravity",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>y</i>",
+       "means": "height above the zero you choose",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "speed at each spot",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>A steady flow of an ideal fluid. Use gauge pressure at both spots, or absolute at both (topic 8.2).</p>",
+     "sense": "<p>At equal heights, a bigger <i>v</i> needs a smaller <i>P</i>.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "One total, three parts",
+     "html": "<p>Each term is energy per cubic meter (1 Pa = 1 J/m<sup>3</sup>):</p><ul><li><i>P</i>: work done by pressure, pushing the fluid along</li><li><i>ρgy</i>: gravitational potential energy</li><li>½<i>ρv</i><sup>2</sup>: kinetic energy</li></ul><p>The total stays the same along the flow. If one part grows, another must shrink.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Higher and narrower",
+     "problem": "<p>Water (1,000 kg/m<sup>3</sup>) moves at 2 m/s. Its gauge pressure (the extra above the air’s) is 20,000 Pa. Then, as pictured above, the pipe climbs 0.4 m and narrows to half its area. Find the pressure there.</p>",
+     "steps": [
+      "<p>Half the area, so twice the speed: <i>v</i><sub>2</sub> = 4 m/s.</p>",
+      "<p><b>Spot 1.</b> Call this height 0.<br>½<i>ρv</i><sub>1</sub><sup>2</sup> = ½(1,000 kg/m<sup>3</sup>)(2 m/s)<sup>2</sup> = 2,000 Pa.<br>Total: 20,000 Pa + 2,000 Pa = 22,000 Pa.</p>",
+      "<p><b>Spot 2.</b> <i>ρgy</i><sub>2</sub> = (1,000 kg/m<sup>3</sup>)(10 m/s<sup>2</sup>)(0.4 m) = 4,000 Pa.<br>½<i>ρv</i><sub>2</sub><sup>2</sup> = ½(1,000 kg/m<sup>3</sup>)(4 m/s)<sup>2</sup> = 8,000 Pa.</p>",
+      "<p>The totals match: 22,000 Pa = <i>P</i><sub>2</sub> + 4,000 Pa + 8,000 Pa.</p>"
+     ],
+     "answer": "<p><i>P</i><sub>2</sub> = 10,000 Pa (gauge). The pressure dropped to pay for height and speed.</p>",
+     "answerFigures": [
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar chart, each block 2,000 Pa. Spot 1: P 10 blocks, rho g y 0, one half rho v squared 1 block. Spot 2: P 5 blocks, rho g y 2, one half rho v squared 4 blocks. Both spots total 11 blocks.",
+       "caption": "Each block is 2,000 Pa. Both sides have 11 blocks.",
+       "groups": [
+        {
+         "title": "Spot 1",
+         "bars": [
+          {
+           "label": "<i>P</i>",
+           "value": 10
+          },
+          {
+           "label": "<i>ρgy</i>",
+           "value": 0
+          },
+          {
+           "label": "½<i>ρv</i><sup>2</sup>",
+           "value": 1
+          }
+         ]
+        },
+        {
+         "title": "Spot 2",
+         "bars": [
+          {
+           "label": "<i>P</i>",
+           "value": 5
+          },
+          {
+           "label": "<i>ρgy</i>",
+           "value": 2
+          },
+          {
+           "label": "½<i>ρv</i><sup>2</sup>",
+           "value": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "demo",
+     "title": "Narrow it, lift it",
+     "intro": "<p>The same pipe, starting at 20 kPa (20,000 Pa) and 2 m/s. Change its far end.</p>",
+     "params": [
+      {
+       "id": "s",
+       "label": "Start area ÷ end area",
+       "min": 1,
+       "max": 3,
+       "step": 0.5,
+       "value": 1,
+       "unit": ""
+      },
+      {
+       "id": "y",
+       "label": "How much higher the end is",
+       "sym": "<i>y</i><sub>2</sub>",
+       "min": 0,
+       "max": 0.4,
+       "step": 0.1,
+       "value": 0,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "v2",
+       "label": "Speed at the end",
+       "sym": "<i>v</i><sub>2</sub>",
+       "expr": "2*s",
+       "unit": "m/s",
+       "digits": 0
+      },
+      {
+       "id": "K2",
+       "label": "kinetic part",
+       "expr": "0.5*v2^2",
+       "hide": true
+      },
+      {
+       "id": "U2",
+       "label": "height part",
+       "expr": "10*y",
+       "hide": true
+      },
+      {
+       "id": "P2",
+       "label": "Gauge pressure at the end",
+       "sym": "<i>P</i><sub>2</sub>",
+       "expr": "22-K2-U2",
+       "unit": "kPa",
+       "digits": 1
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pipe seen from the side. The start is wide and low, with water at 2 m/s. The end has {s|1} times less area and is {y|1} m higher. The water there moves at {v2|0} m/s.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           16
+          ],
+          [
+           0,
+           16
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           326,
+           160
+          ],
+          [
+           326,
+           160
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           10,
+           96
+          ],
+          [
+           110,
+           96
+          ],
+          [
+           160,
+           "=(120-150*y)-(24/sqrt(s))"
+          ],
+          [
+           312,
+           "=(120-150*y)-(24/sqrt(s))"
+          ],
+          [
+           312,
+           "=(120-150*y)+(24/sqrt(s))"
+          ],
+          [
+           160,
+           "=(120-150*y)+(24/sqrt(s))"
+          ],
+          [
+           110,
+           144
+          ],
+          [
+           10,
+           144
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           10,
+           96
+          ],
+          [
+           110,
+           96
+          ],
+          [
+           160,
+           "=(120-150*y)-(24/sqrt(s))"
+          ],
+          [
+           312,
+           "=(120-150*y)-(24/sqrt(s))"
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           10,
+           144
+          ],
+          [
+           110,
+           144
+          ],
+          [
+           160,
+           "=(120-150*y)+(24/sqrt(s))"
+          ],
+          [
+           312,
+           "=(120-150*y)+(24/sqrt(s))"
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          36,
+          120
+         ],
+         "to": [
+          60,
+          120
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          190,
+          "=(120-150*y)"
+         ],
+         "to": [
+          "=190+12*v2",
+          "=(120-150*y)"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 82,
+         "text": "<b>1</b>: 2 m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 232,
+         "y": "=(120-150*y)-(24/sqrt(s))-12",
+         "text": "<b>2</b>: {v2|0} m/s",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      },
+      {
+       "type": "bars",
+       "values": true,
+       "alt": "Bars in kPa. Spot 1: P 20, rho g y 0, one half rho v squared 2. Spot 2: P {P2|1}, rho g y {U2|1}, one half rho v squared {K2|1}. Both add up to 22.",
+       "caption": "In kPa. Both sides always add up to 22 kPa.",
+       "groups": [
+        {
+         "title": "Spot 1",
+         "bars": [
+          {
+           "label": "<i>P</i>",
+           "value": 20
+          },
+          {
+           "label": "<i>ρgy</i>",
+           "value": 0
+          },
+          {
+           "label": "½<i>ρv</i><sup>2</sup>",
+           "value": 2
+          }
+         ]
+        },
+        {
+         "title": "Spot 2",
+         "bars": [
+          {
+           "label": "<i>P</i>",
+           "value": "=P2"
+          },
+          {
+           "label": "<i>ρgy</i>",
+           "value": "=U2"
+          },
+          {
+           "label": "½<i>ρv</i><sup>2</sup>",
+           "value": "=K2"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "s",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The end narrows. ½<i>ρv</i><sup>2</sup> grows, and <i>P</i> shrinks by the same amount.</p>",
+      "<p>Press Reset, then lift the end to 0.4 m. Same speed, but pressure pays for the height.</p>",
+      "<p>Now set the area slider to 2. That’s the example: 10 kPa.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A pipe of constant width carries water up a hill. What happens to the water’s speed and pressure?</p>",
+     "choices": [
+      "Same speed, lower pressure",
+      "Lower speed, same pressure",
+      "Both drop",
+      "Both stay the same"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Same area, so the same speed. <i>ρgy</i> grows, so <i>P</i> must shrink.</b></p><ul><li>A lower speed fits a ball thrown up. Slower water would pile up in the pipe.</li><li>Both stay the same: then the total would grow.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: still water, a speed from two pressures, water in a building",
+     "intro": "<p>Cross out what’s zero or equal first.</p>",
+     "items": [
+      {
+       "title": "Water at rest",
+       "situation": "<p>Nothing moves in a pool. Spot 1 is at the surface, and spot 2 is a depth <i>h</i> below it. What does Bernoulli’s equation say?</p>",
+       "setup": [
+        "<i>v</i><sub>1</sub> = <i>v</i><sub>2</sub> = 0, <i>y</i><sub>1</sub> − <i>y</i><sub>2</sub> = <i>h</i>",
+        "<i>P</i><sub>0</sub> + <i>ρgy</i><sub>1</sub> = <i>P</i><sub>2</sub> + <i>ρgy</i><sub>2</sub>",
+        "<i>P</i><sub>2</sub> = <i>P</i><sub>0</sub> + <i>ρgh</i>"
+       ],
+       "note": "<p>It turns into the equation from topic 8.2.</p>"
+      },
+      {
+       "title": "Find a speed",
+       "situation": "<p>In a level pipe, water at 2 m/s has a gauge pressure of 20,000 Pa. In a narrow part it’s 14,000 Pa. How fast is the water there?</p>",
+       "setup": [
+        "<i>ρgy</i> is the same at both spots, so leave it out",
+        "20,000 Pa + 2,000 Pa = 14,000 Pa + ½(1,000 kg/m<sup>3</sup>)<i>v</i><sub>2</sub><sup>2</sup>",
+        "<i>v</i><sub>2</sub><sup>2</sup> = 16 m<sup>2</sup>/s<sup>2</sup>",
+        "<i>v</i><sub>2</sub> = 4 m/s"
+       ],
+       "note": "<p>The 2,000 Pa is ½<i>ρv</i><sub>1</sub><sup>2</sup>.</p>"
+      },
+      {
+       "title": "Water in a building",
+       "situation": "<p>Water flows up a pipe of constant width, from the basement to a shower 8 m higher. The gauge pressure in the basement is 200,000 Pa. What is it at the shower?</p>",
+       "setup": [
+        "same width, so the ½<i>ρv</i><sup>2</sup> terms are equal: leave them out",
+        "200,000 Pa = <i>P</i><sub>2</sub> + (1,000 kg/m<sup>3</sup>)(10 m/s<sup>2</sup>)(8 m)",
+        "<i>P</i><sub>2</sub> = 120,000 Pa"
+       ],
+       "note": "<p>That’s why tall buildings need pumps.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Find the speed from the pressure drop, in letters",
+     "problem": "<p>A level pipe narrows to half its area. The pressure drops from <i>P</i><sub>1</sub> to <i>P</i><sub>2</sub>. Derive the speed <i>v</i><sub>1</sub> in the wide part. The fluid’s density is <i>ρ</i>.</p>",
+     "steps": [
+      "<p><i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub> gives <i>v</i><sub>2</sub> = 2<i>v</i><sub>1</sub>.</p>",
+      "<p>Same height, so leave out <i>ρgy</i>:<br><i>P</i><sub>1</sub> + ½<i>ρv</i><sub>1</sub><sup>2</sup> = <i>P</i><sub>2</sub> + ½<i>ρ</i>(2<i>v</i><sub>1</sub>)<sup>2</sup>.</p>",
+      "<p>Move the pressures to the left and the speeds to the right. (2<i>v</i><sub>1</sub>)<sup>2</sup> is 4<i>v</i><sub>1</sub><sup>2</sup>, so<br><i>P</i><sub>1</sub> − <i>P</i><sub>2</sub> = ½<i>ρ</i>(4<i>v</i><sub>1</sub><sup>2</sup> − <i>v</i><sub>1</sub><sup>2</sup>) = (3/2)<i>ρv</i><sub>1</sub><sup>2</sup>.</p>",
+      "<p>Multiply by 2, divide by 3<i>ρ</i>, then take the square root.</p>"
+     ],
+     "answer": "<p><i>v</i><sub>1</sub> = √(2(<i>P</i><sub>1</sub> − <i>P</i><sub>2</sub>)/(3<i>ρ</i>))</p><p>Check with our level pipe: a 6,000 Pa drop gives √(12,000/3,000) = 2 m/s.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Water from a hole: Torricelli’s theorem",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wide open tank of water stands on the floor. Water leaves a small hole in its side with speed v, horizontal at first, then curves down to the floor. The hole is a height delta y below the surface. Spot 1 is at the surface and spot 2 is just outside the hole.",
+       "caption": "Spot 1 is the surface. Spot 2 is just outside the hole. Air touches the water at both.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 20,
+         "y": 30,
+         "w": 130,
+         "h": 150.0
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           16
+          ],
+          [
+           20,
+           180.0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           16
+          ],
+          [
+           150,
+           80.0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           88.0
+          ],
+          [
+           150,
+           180.0
+          ]
+         ]
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 318,
+         "y": 180.0
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150.0,
+           84.0
+          ],
+          [
+           164.4,
+           85.0
+          ],
+          [
+           178.8,
+           87.8
+          ],
+          [
+           193.2,
+           92.6
+          ],
+          [
+           207.6,
+           99.4
+          ],
+          [
+           222.0,
+           108.0
+          ],
+          [
+           236.4,
+           118.6
+          ],
+          [
+           250.8,
+           131.0
+          ],
+          [
+           265.2,
+           145.4
+          ],
+          [
+           279.6,
+           161.8
+          ],
+          [
+           294.0,
+           180.0
+          ]
+         ],
+         "smooth": true
+        },
+        {
+         "k": "text",
+         "x": 85,
+         "y": 18,
+         "text": "<b>1</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 157,
+         "y": 70.0,
+         "text": "<b>2</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          152,
+          84.0
+         ],
+         "to": [
+          200,
+          84.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 207,
+         "y": 82.0,
+         "text": "<i>v</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           84.0
+          ],
+          [
+           146,
+           84.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          74,
+          30
+         ],
+         "to": [
+          74,
+          84.0
+         ]
+        },
+        {
+         "k": "text",
+         "x": 66,
+         "y": 57.0,
+         "text": "Δ<i>y</i>",
+         "anchor": "end",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Follow the energy. At the surface, the water has height but almost no speed. At the hole, that height has become speed.</p><p>How fast? That depends on Δ<i>y</i> (“delta <i>y</i>”), how far the hole is below the surface.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>v</i> = √(2<i>g</i>Δ<i>y</i>) comes from",
+     "start": "<p>Use Bernoulli’s equation from the surface to just outside the hole.</p>",
+     "steps": [
+      {
+       "text": "<p>Air touches the water at both spots, so <i>P</i><sub>1</sub> = <i>P</i><sub>2</sub>. They cancel.</p>",
+       "eq": "<i>ρgy</i><sub>1</sub> + ½<i>ρv</i><sub>1</sub><sup>2</sup> = <i>ρgy</i><sub>2</sub> + ½<i>ρv</i><sub>2</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>The tank is wide, so its surface hardly moves: <i>v</i><sub>1</sub> ≈ 0.</p>",
+       "eq": "<i>ρgy</i><sub>1</sub> = <i>ρgy</i><sub>2</sub> + ½<i>ρv</i><sub>2</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Divide every term by <i>ρ</i>.</p>",
+       "eq": "<i>gy</i><sub>1</sub> = <i>gy</i><sub>2</sub> + ½<i>v</i><sub>2</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Subtract <i>gy</i><sub>2</sub> from both sides. The height difference is Δ<i>y</i>.</p>",
+       "eq": "<i>g</i>(<i>y</i><sub>1</sub> − <i>y</i><sub>2</sub>) = <i>g</i>Δ<i>y</i> = ½<i>v</i><sub>2</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Multiply by 2 and take the square root.</p>",
+       "eq": "<i>v</i> = √(2<i>g</i>Δ<i>y</i>)"
+      }
+     ],
+     "result": "<i>v</i> = √(2<i>g</i>Δ<i>y</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i>",
+       "means": "speed at the hole (<i>v</i><sub>2</sub>)",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "acceleration due to gravity",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "Δ<i>y</i>",
+       "means": "height of the surface above the hole",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>An ideal fluid in a tank much wider than its hole, with surface and hole both open to the air.</p>",
+     "sense": "<p>It’s the speed of a ball dropped through Δ<i>y</i> (topic 3.4).</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Where does the water land?",
+     "problem": "<p>A hole in a wide, open tank is 0.45 m below the surface and 0.80 m above the floor. The water comes out horizontally. How far away does it land?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The tank with numbers: the hole is 0.45 m below the surface and 0.80 m above the floor. The stream lands an unknown distance D from the tank.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 20,
+         "y": 30,
+         "w": 130,
+         "h": 150.0
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           16
+          ],
+          [
+           20,
+           180.0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           16
+          ],
+          [
+           150,
+           80.0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           88.0
+          ],
+          [
+           150,
+           180.0
+          ]
+         ]
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 318,
+         "y": 180.0
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150.0,
+           84.0
+          ],
+          [
+           164.4,
+           85.0
+          ],
+          [
+           178.8,
+           87.8
+          ],
+          [
+           193.2,
+           92.6
+          ],
+          [
+           207.6,
+           99.4
+          ],
+          [
+           222.0,
+           108.0
+          ],
+          [
+           236.4,
+           118.6
+          ],
+          [
+           250.8,
+           131.0
+          ],
+          [
+           265.2,
+           145.4
+          ],
+          [
+           279.6,
+           161.8
+          ],
+          [
+           294.0,
+           180.0
+          ]
+         ],
+         "smooth": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           84.0
+          ],
+          [
+           146,
+           84.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          74,
+          30
+         ],
+         "to": [
+          74,
+          84.0
+         ]
+        },
+        {
+         "k": "text",
+         "x": 66,
+         "y": 57.0,
+         "text": "0.45 m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          74,
+          84.0
+         ],
+         "to": [
+          74,
+          180.0
+         ]
+        },
+        {
+         "k": "text",
+         "x": 66,
+         "y": 132.0,
+         "text": "0.80 m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          150,
+          200.0
+         ],
+         "to": [
+          294.0,
+          200.0
+         ]
+        },
+        {
+         "k": "text",
+         "x": 222.0,
+         "y": 214.0,
+         "text": "<i>D</i> = ?",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Use the depth below the surface, not the height above the floor: <i>v</i> = √(2(10 m/s<sup>2</sup>)(0.45 m)) = 3.0 m/s.</p>",
+      "<p>Now it’s a projectile (topic 1.5). Falling gives the time: 0.80 m = ½(10 m/s<sup>2</sup>)<i>t</i><sup>2</sup>, so <i>t</i> = 0.40 s.</p>",
+      "<p>Sideways, the speed stays the same: <i>D</i> = (3.0 m/s)(0.40 s) = 1.2 m.</p>"
+     ],
+     "answer": "<p>1.2 m from the tank.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Move the hole",
+     "intro": "<p>The same tank: 1.25 m of water.</p>",
+     "params": [
+      {
+       "id": "d",
+       "label": "Depth of the hole below the surface",
+       "sym": "Δ<i>y</i>",
+       "min": 0.05,
+       "max": 1.2,
+       "step": 0.05,
+       "value": 0.45,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "v",
+       "label": "Speed at the hole",
+       "sym": "<i>v</i>",
+       "expr": "sqrt(20*d)",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "D",
+       "label": "Where it lands",
+       "sym": "<i>D</i>",
+       "expr": "v*sqrt((1.25-d)/5)",
+       "unit": "m",
+       "digits": 2
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A tank with water 1.25 m deep. Water leaves a hole {d|2} m below the surface at {v|1} m/s, curves down and lands {D|2} m from the tank.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           10
+          ],
+          [
+           0,
+           10
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           330,
+           204
+          ],
+          [
+           330,
+           204
+          ]
+         ]
+        },
+        {
+         "k": "fluid",
+         "x": 20,
+         "y": 30,
+         "w": 130,
+         "h": 150
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           20,
+           16
+          ],
+          [
+           20,
+           180
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           16
+          ],
+          [
+           150,
+           "=26+120*d"
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           "=min(180,34+120*d)"
+          ],
+          [
+           150,
+           180
+          ]
+         ]
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 330,
+         "y": 180
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=150+120*D*0/10",
+           "=30+120*(d+(1.25-d)*(0/10)^2)"
+          ],
+          [
+           "=150+120*D*1/10",
+           "=30+120*(d+(1.25-d)*(1/10)^2)"
+          ],
+          [
+           "=150+120*D*2/10",
+           "=30+120*(d+(1.25-d)*(2/10)^2)"
+          ],
+          [
+           "=150+120*D*3/10",
+           "=30+120*(d+(1.25-d)*(3/10)^2)"
+          ],
+          [
+           "=150+120*D*4/10",
+           "=30+120*(d+(1.25-d)*(4/10)^2)"
+          ],
+          [
+           "=150+120*D*5/10",
+           "=30+120*(d+(1.25-d)*(5/10)^2)"
+          ],
+          [
+           "=150+120*D*6/10",
+           "=30+120*(d+(1.25-d)*(6/10)^2)"
+          ],
+          [
+           "=150+120*D*7/10",
+           "=30+120*(d+(1.25-d)*(7/10)^2)"
+          ],
+          [
+           "=150+120*D*8/10",
+           "=30+120*(d+(1.25-d)*(8/10)^2)"
+          ],
+          [
+           "=150+120*D*9/10",
+           "=30+120*(d+(1.25-d)*(9/10)^2)"
+          ],
+          [
+           "=150+120*D*10/10",
+           "=30+120*(d+(1.25-d)*(10/10)^2)"
+          ]
+         ],
+         "smooth": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          152,
+          "=30+120*d"
+         ],
+         "to": [
+          "=152+12*v",
+          "=30+120*d"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "measure",
+         "from": [
+          80,
+          30
+         ],
+         "to": [
+          80,
+          "=30+120*d"
+         ]
+        },
+        {
+         "k": "text",
+         "x": 72,
+         "y": "=30+max(10,60*d)",
+         "text": "{d|2} m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          150,
+          200
+         ],
+         "to": [
+          "=150+120*D",
+          200
+         ]
+        },
+        {
+         "k": "text",
+         "x": "=150+60*D",
+         "y": 214,
+         "text": "{D|2} m",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "d",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>Press Play. The deeper the hole, the faster the water leaves.</p>",
+      "<p>Drag to 0.20 m, then 0.80 m. Four times the depth, twice the speed: that’s the square root.</p>",
+      "<p>Now go back to 0.45 m. Same landing spot! That water is slower, but has more time to fall.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>Two wide, open tanks each have a hole 0.5 m below the surface. One holds water, the other oil (less dense). Both are ideal. Which comes out faster?</p>",
+     "choices": [
+      "Water, because its pressure is higher",
+      "They’re equally fast",
+      "Oil, because it’s easier to move",
+      "The one with the bigger hole"
+     ],
+     "answer": 1,
+     "explain": "<p><b>There’s no <i>ρ</i> in <i>v</i> = √(2<i>g</i>Δ<i>y</i>).</b></p><ul><li>Water is pushed harder, but has more mass to move. Oil is the opposite.</li><li>A bigger hole lets out more liquid, not faster liquid.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Justify why the pressure is lower”:</b> “Narrower, so faster (continuity). Same height and faster, so lower pressure (Bernoulli).”</li><li><b>“Derive”:</b> name two spots, write Bernoulli’s equation, and say why terms cancel.</li><li><b>“Rank”:</b> areas first, then speeds, then pressures (at one height).</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "title": "The same speed straight from energy",
+     "start": "<p>A bit of water of mass <i>m</i> leaves the hole, and the level drops a little. It’s as if that mass had come from the surface. So the water–Earth system loses <i>mg</i>Δ<i>y</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Energy is conserved, so the potential energy lost becomes kinetic energy.</p>",
+       "eq": "<i>mg</i>Δ<i>y</i> = ½<i>mv</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Divide both sides by <i>m</i>.</p>",
+       "eq": "<i>g</i>Δ<i>y</i> = ½<i>v</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Multiply by 2 and take the square root.</p>",
+       "eq": "<i>v</i> = √(2<i>g</i>Δ<i>y</i>)"
+      }
+     ],
+     "result": "<i>v</i> = √(2<i>g</i>Δ<i>y</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i>",
+       "means": "speed at the hole",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "acceleration due to gravity",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "Δ<i>y</i>",
+       "means": "height of the surface above the hole",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Ideal fluid, wide tank, surface and hole both open to the air.</p>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "A sealed tank with extra pressure",
+     "problem": "<p>A wide tank of water is sealed. The air inside it has a gauge pressure of 30,000 Pa. A hole is 2 m below the surface. How fast does the water come out?</p>",
+     "steps": [
+      "<p>The pressures don’t cancel, so go back to Bernoulli. Use gauge pressure, with height 0 at the hole.</p>",
+      "<p>Surface: 30,000 Pa + (1,000 kg/m<sup>3</sup>)(10 m/s<sup>2</sup>)(2 m) + 0 = 50,000 Pa.</p>",
+      "<p>Hole: outside air means 0 gauge, and the height is 0. Only ½<i>ρv</i><sup>2</sup> is left.</p>",
+      "<p>50,000 Pa = ½(1,000 kg/m<sup>3</sup>)<i>v</i><sup>2</sup>, so <i>v</i><sup>2</sup> = 100 m<sup>2</sup>/s<sup>2</sup>.</p>"
+     ],
+     "answer": "<p>10 m/s. Torricelli’s theorem would give only 6.3 m/s. It leaves out the extra pressure.</p>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: test Torricelli and find <i>g</i>",
+     "html": "<ul><li><b>Measure:</b> make a small hole in the side of a tall, wide bottle, a height <i>H</i> above the table. For five or more water levels, measure Δ<i>y</i> and the distance <i>D</i> where the stream lands.</li><li><b>Work out <i>v</i>:</b> the fall time is <i>t</i> = √(2<i>H</i>/<i>g</i>), and <i>v</i> = <i>D</i>/<i>t</i>.</li><li><b>Graph:</b> <i>v</i><sup>2</sup> (vertical) against Δ<i>y</i> (horizontal). <i>v</i><sup>2</sup> = 2<i>g</i>Δ<i>y</i>, so you get a straight line with slope 2<i>g</i>.</li><li><b>In the graph below:</b> slope = (10 m<sup>2</sup>/s<sup>2</sup>)/(0.50 m) = 20 m/s<sup>2</sup> = 2<i>g</i>.</li><li><b>Watch out:</b> read <i>D</i> before the level drops. Real water has some friction, so <i>v</i> comes out a little low.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "more": true,
+     "title": "Data from the bottle: <i>v</i><sup>2</sup> against depth",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Speed squared against depth of the hole: five points close to a straight line from zero with slope 20 m/s squared.",
+       "xLabel": "Depth of the hole, Δy (m)",
+       "yLabel": "v² (m²/s²)",
+       "x": {
+        "min": 0,
+        "max": 0.6,
+        "ticks": [
+         0,
+         0.1,
+         0.2,
+         0.3,
+         0.4,
+         0.5,
+         0.6
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 12,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10,
+         12
+        ]
+       },
+       "series": [
+        {
+         "name": "data",
+         "pts": [
+          [
+           0.1,
+           2.1
+          ],
+          [
+           0.2,
+           3.9
+          ],
+          [
+           0.3,
+           6.2
+          ],
+          [
+           0.4,
+           7.9
+          ],
+          [
+           0.5,
+           9.9
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best-fit line",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.55,
+           11
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "caption": "The line goes through (0, 0) and (0.50, 10)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<b>Flow rate:</b> <i>V</i>/<i>t</i> = <i>Av</i>, the volume that passes each second, in m<sup>3</sup>/s.",
+  "<b>Continuity:</b> what goes in must come out, so <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>. Half the area, twice the speed.",
+  "A pressure difference makes a fluid flow. At one height in a flow, faster means lower pressure.",
+  "<b>Bernoulli:</b> <i>P</i> + <i>ρgy</i> + ½<i>ρv</i><sup>2</sup> stays the same along a steady flow of an ideal fluid.",
+  "<b>Torricelli:</b> water leaves a hole at <i>v</i> = √(2<i>g</i>Δ<i>y</i>), as if it had fallen from the surface."
+ ],
+ "vocab": [
+  {
+   "term": "flow rate (<i>V</i>/<i>t</i>)",
+   "def": "The volume of fluid that passes each second."
+  },
+  {
+   "term": "mass flow rate (<i>ρAv</i>)",
+   "def": "The mass of fluid that passes each second."
+  },
+  {
+   "term": "cross-sectional area",
+   "def": "The area of a pipe’s opening, cut straight across."
+  },
+  {
+   "term": "continuity equation",
+   "def": "<i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>: conservation of mass."
+  },
+  {
+   "term": "steady flow",
+   "def": "The speed at each spot never changes."
+  },
+  {
+   "term": "ideal fluid",
+   "def": "A fluid that can’t be squashed and has no friction inside it."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>Water moves at speed <i>v</i> through a pipe of area <i>A</i>. What volume passes each second?</p>",
+   "a": "<p><i>Av</i>. In a time <i>t</i>, a cylinder of length <i>vt</i> passes.</p>"
+  },
+  {
+   "q": "<p>Why does water speed up where a pipe narrows?</p>",
+   "a": "<p>The same mass must pass every second, so less area needs more speed: <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>.</p>"
+  },
+  {
+   "q": "<p>A round pipe narrows to half its radius. How does the speed change?</p>",
+   "a": "<p>4 times as fast: the area is one-fourth.</p>"
+  },
+  {
+   "q": "<p>A level pipe narrows. Where is the pressure lower? Explain with forces.</p>",
+   "a": "<p>In the narrow part. Water speeds up going in, so the pressure behind it must be higher than ahead.</p>"
+  },
+  {
+   "q": "<p>What does Bernoulli’s equation say, and when does it work?</p>",
+   "a": "<p><i>P</i> + <i>ρgy</i> + ½<i>ρv</i><sup>2</sup> is the same all along the flow: energy is conserved. It needs an ideal fluid in steady flow.</p>"
+  },
+  {
+   "q": "<p>A pipe of constant width carries water uphill. What happens to its speed and pressure?</p>",
+   "a": "<p>Same area, so same speed. The pressure drops, because <i>ρgy</i> grows.</p>"
+  },
+  {
+   "q": "<p>How fast does water leave a hole Δ<i>y</i> below the surface of a wide, open tank? Where does that come from?</p>",
+   "a": "<p><i>v</i> = √(2<i>g</i>Δ<i>y</i>). Use Bernoulli from the surface to the hole: pressures cancel, and the surface hardly moves.</p>"
+  }
+ ]
+}

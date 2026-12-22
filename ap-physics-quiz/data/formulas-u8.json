@@ -1,0 +1,461 @@
+[
+ {
+  "t": "8.1",
+  "name": "Density",
+  "sheet": true,
+  "f": "<i>ρ</i> = <i>m</i> / <i>V</i>",
+  "sym": "<i>ρ</i> = density (kg/m<sup>3</sup>), <i>m</i> = mass (kg), <i>V</i> = volume (m<sup>3</sup>)",
+  "use": "Any sample of a solid, a liquid or a gas.",
+  "trap": "A smaller piece is not less dense. <i>m</i> and <i>V</i> shrink by the same factor. Also, <i>ρ</i> is not <i>p</i> (momentum)."
+ },
+ {
+  "t": "8.1",
+  "name": "Mass or volume from a density",
+  "sheet": false,
+  "f": "<i>m</i> = <i>ρV</i>, <i>V</i> = <i>m</i> / <i>ρ</i>",
+  "sym": "<i>ρ</i> in kg/m<sup>3</sup>, <i>m</i> in kg, <i>V</i> in m<sup>3</sup>",
+  "use": "You know what the material is and need its mass or how much space it takes up.",
+  "trap": "Make the units match. With <i>ρ</i> in kg/m<sup>3</sup>, the volume must be in m<sup>3</sup>: 1 liter = 0.001 m<sup>3</sup>."
+ },
+ {
+  "t": "8.1",
+  "name": "Changing density units",
+  "sheet": false,
+  "f": "1 g/cm<sup>3</sup> = 1,000 kg/m<sup>3</sup>",
+  "sym": "so water is 1 g/cm<sup>3</sup> = 1,000 kg/m<sup>3</sup>, and 2.7 g/cm<sup>3</sup> = 2,700 kg/m<sup>3</sup>",
+  "use": "A question gives grams and centimeters. Multiply by 1,000 to get kg/m<sup>3</sup>; divide by 1,000 to go back.",
+  "trap": "1 m<sup>3</sup> is 1,000,000 cm<sup>3</sup>, not 100 cm<sup>3</sup>."
+ },
+ {
+  "t": "8.1",
+  "name": "Slope of a mass–volume graph",
+  "sheet": false,
+  "f": "slope of <i>m</i> against <i>V</i> = <i>ρ</i>",
+  "sym": "Δ<i>m</i> ÷ Δ<i>V</i>, in kg ÷ m<sup>3</sup> = kg/m<sup>3</sup>",
+  "use": "Labs that find a density from several samples. Steeper means denser.",
+  "trap": "Do not divide one mass by one volume if the container was on the scale too. The line then starts above zero, but its slope is still <i>ρ</i>."
+ },
+ {
+  "t": "8.1",
+  "name": "Average density",
+  "sheet": false,
+  "f": "<i>ρ</i><sub>avg</sub> = total mass / total volume",
+  "sym": "total mass in kg; total volume in m<sup>3</sup>, with any air inside counted",
+  "use": "Hollow or mixed objects: a bottle, a ship, two liquids in one jug.",
+  "trap": "It is not halfway between the two densities unless the two volumes are equal."
+ },
+ {
+  "t": "8.1",
+  "name": "Same material, different size",
+  "sheet": false,
+  "f": "<i>m</i><sub>2</sub> / <i>m</i><sub>1</sub> = <i>V</i><sub>2</sub> / <i>V</i><sub>1</sub>",
+  "sym": "<i>m</i><sub>1</sub>, <i>V</i><sub>1</sub> = mass and volume of one sample; <i>m</i><sub>2</sub>, <i>V</i><sub>2</sub> = the other",
+  "use": "Comparing two samples of one material without knowing <i>ρ</i>.",
+  "trap": "A cube twice as wide is also twice as deep and twice as tall. It has 8 times the volume, so 8 times the mass."
+ },
+ {
+  "t": "8.1",
+  "name": "Volume of an odd-shaped object",
+  "sheet": false,
+  "f": "<i>V</i> = level with the object − level without it",
+  "sym": "levels read from a measuring cup or cylinder; 1 mL = 1 cm<sup>3</sup>",
+  "use": "An object that sinks and is fully under water. Then use <i>ρ</i> = <i>m</i>/<i>V</i>.",
+  "trap": "It does not work for a floating object: only the part below the surface pushes water aside."
+ },
+ {
+  "t": "8.1",
+  "name": "Weight of a volume of fluid",
+  "sheet": false,
+  "f": "<i>F</i><sub>g</sub> = <i>ρVg</i>",
+  "sym": "<i>ρ</i> = density of the fluid (kg/m<sup>3</sup>), <i>V</i> = its volume (m<sup>3</sup>), <i>g</i> = 10 m/s<sup>2</sup>, <i>F</i><sub>g</sub> in N",
+  "use": "The first step to <i>P</i> = <i>P</i><sub>0</sub> + <i>ρgh</i> and to <i>F</i><sub>b</sub> = <i>ρVg</i>.",
+  "trap": "<i>ρV</i> alone is a mass in kg. Multiply by <i>g</i> to get a weight in N."
+ },
+ {
+  "t": "8.2",
+  "name": "Pressure",
+  "sheet": true,
+  "f": "<i>P</i> = <i>F</i><sub>⊥</sub> / <i>A</i>",
+  "sym": "<i>P</i> = pressure (Pa = N/m<sup>2</sup>), <i>F</i><sub>⊥</sub> = the part of the force perpendicular to the surface (N), <i>A</i> = area it is spread over (m<sup>2</sup>)",
+  "use": "Any force spread over a surface.",
+  "trap": "Change the area to m<sup>2</sup> first: 1 cm<sup>2</sup> = 0.0001 m<sup>2</sup>. <i>P</i> here is pressure, not power."
+ },
+ {
+  "t": "8.2",
+  "name": "The part of a push that counts",
+  "sheet": false,
+  "f": "<i>F</i><sub>⊥</sub> = <i>F</i> cos <i>θ</i>",
+  "sym": "<i>F</i> = the whole push (N), <i>θ</i> = angle between the push and a line perpendicular to the surface",
+  "use": "A slanted push on a surface. Find <i>F</i><sub>⊥</sub>, then divide by the area.",
+  "trap": "If the angle is measured from the surface itself, use sin instead of cos."
+ },
+ {
+  "t": "8.2",
+  "name": "Force from a pressure",
+  "sheet": false,
+  "f": "<i>F</i> = <i>PA</i>",
+  "sym": "<i>F</i> = push on the surface (N), <i>P</i> = pressure (Pa), <i>A</i> = area (m<sup>2</sup>)",
+  "use": "The push of a fluid on a surface, if the pressure is the same all over it: a level surface, or a small one.",
+  "trap": "The same pressure does not mean the same force. The push always points straight into the surface, not always down."
+ },
+ {
+  "t": "8.2",
+  "name": "Forces on a column of fluid",
+  "sheet": false,
+  "f": "<i>PA</i> = <i>P</i><sub>0</sub><i>A</i> + (<i>ρAh</i>)<i>g</i>",
+  "sym": "<i>A</i> = area of the column’s base (m<sup>2</sup>), <i>h</i> = its height (m), <i>ρAh</i> = its mass (kg)",
+  "use": "Deriving <i>P</i> = <i>P</i><sub>0</sub> + <i>ρgh</i>. The column is at rest, so the push up balances the push down plus its weight.",
+  "trap": "Do not leave out the push of the air on top, <i>P</i><sub>0</sub><i>A</i>."
+ },
+ {
+  "t": "8.2",
+  "name": "Absolute pressure at a depth",
+  "sheet": true,
+  "f": "<i>P</i> = <i>P</i><sub>0</sub> + <i>ρgh</i>",
+  "sym": "<i>P</i><sub>0</sub> = pressure at the surface (Pa), <i>ρ</i> = fluid’s density (kg/m<sup>3</sup>), <i>h</i> = depth below that surface (m), <i>g</i> = 10 m/s<sup>2</sup>",
+  "use": "A fluid at rest with the same density all the way down.",
+  "trap": "Measure <i>h</i> straight down from the surface, not up from the bottom and not along a slanted tube."
+ },
+ {
+  "t": "8.2",
+  "name": "Gauge pressure",
+  "sheet": true,
+  "f": "<i>P</i><sub>gauge</sub> = <i>ρgh</i>",
+  "sym": "<i>P</i><sub>gauge</sub> = pressure above <i>P</i><sub>0</sub> (Pa), <i>ρ</i> in kg/m<sup>3</sup>, <i>h</i> = depth (m)",
+  "use": "Only the fluid’s part. In water, each meter of depth adds 10,000 Pa.",
+  "trap": "If a question says “absolute,” add <i>P</i><sub>0</sub>. Only the gauge pressure doubles when the depth doubles."
+ },
+ {
+  "t": "8.2",
+  "name": "Gauge and absolute pressure",
+  "sheet": false,
+  "f": "<i>P</i><sub>gauge</sub> = <i>P</i> − <i>P</i><sub>0</sub>",
+  "sym": "<i>P</i> = absolute pressure (Pa), <i>P</i><sub>0</sub> = the reference pressure, often the air’s (Pa)",
+  "use": "Changing one into the other. It works for a tire gauge too.",
+  "trap": "A gauge reading of 0 does not mean there is no air. It means the pressure is the same as outside."
+ },
+ {
+  "t": "8.2",
+  "name": "Atmospheric pressure",
+  "sheet": true,
+  "f": "1 atm = 1.0 × 10<sup>5</sup> Pa",
+  "sym": "1 Pa = 1 N/m<sup>2</sup>; 1 kPa = 1,000 Pa",
+  "use": "<i>P</i><sub>0</sub>, when the fluid’s surface is open to the air near sea level.",
+  "trap": "It is 100,000 Pa, as much as 10 m of water adds. It is not small enough to ignore in an absolute pressure."
+ },
+ {
+  "t": "8.2",
+  "name": "Pressure difference between two depths",
+  "sheet": false,
+  "f": "<i>P</i><sub>2</sub> − <i>P</i><sub>1</sub> = <i>ρg</i>(<i>h</i><sub>2</sub> − <i>h</i><sub>1</sub>)",
+  "sym": "<i>h</i><sub>1</sub>, <i>h</i><sub>2</sub> = the two depths (m), <i>P</i><sub>1</sub>, <i>P</i><sub>2</sub> = the pressures there (Pa)",
+  "use": "Two points in one fluid at rest, such as the top and the bottom of a box. You do not need <i>P</i><sub>0</sub>.",
+  "trap": "Use the difference in depth, not either depth alone."
+ },
+ {
+  "t": "8.2",
+  "name": "Same level, same pressure",
+  "sheet": false,
+  "f": "<i>P</i><sub>A</sub> = <i>P</i><sub>B</sub>",
+  "sym": "A and B are two points at the same level; both pressures in Pa",
+  "use": "One connected fluid at rest. The shape of the container and the amount of fluid do not matter.",
+  "trap": "It must be the <b>same</b> fluid all the way from A to B, and it must be at rest."
+ },
+ {
+  "t": "8.2",
+  "name": "Layers of fluids",
+  "sheet": false,
+  "f": "<i>P</i><sub>gauge</sub> = <i>ρ</i><sub>1</sub><i>gh</i><sub>1</sub> + <i>ρ</i><sub>2</sub><i>gh</i><sub>2</sub>",
+  "sym": "<i>ρ</i><sub>1</sub>, <i>h</i><sub>1</sub> = density and thickness of the top layer; <i>ρ</i><sub>2</sub>, <i>h</i><sub>2</sub> = of the layer below it",
+  "use": "The pressure at the bottom of oil on top of water. Add <i>P</i><sub>0</sub> for the absolute pressure.",
+  "trap": "Each layer uses its own density and its own thickness, not the total depth."
+ },
+ {
+  "t": "8.2",
+  "name": "Net force on a window or a lid",
+  "sheet": false,
+  "f": "<i>F</i><sub>net</sub> = (<i>P</i><sub>1</sub> − <i>P</i><sub>2</sub>)<i>A</i>",
+  "sym": "<i>P</i><sub>1</sub>, <i>P</i><sub>2</sub> = pressures on the two sides (Pa), <i>A</i> = area (m<sup>2</sup>)",
+  "use": "A surface with fluid on one side and air, or another fluid, on the other. It points away from the higher pressure.",
+  "trap": "Use the same kind of pressure on both sides. If the other side is air at <i>P</i><sub>0</sub>, the net force is just <i>ρghA</i>."
+ },
+ {
+  "t": "8.2",
+  "name": "Slope of a pressure–depth graph",
+  "sheet": false,
+  "f": "slope of <i>P</i> against <i>h</i> = <i>ρg</i>",
+  "sym": "in Pa/m; the line starts at <i>P</i><sub>0</sub> for absolute pressure, and at 0 for gauge pressure",
+  "use": "Finding a liquid’s density with a pressure sensor: <i>ρ</i> = slope ÷ <i>g</i>.",
+  "trap": "The slope is not the density yet. Divide it by <i>g</i>."
+ },
+ {
+  "t": "8.2",
+  "name": "How high the air can push a liquid",
+  "sheet": false,
+  "f": "<i>h</i> = (<i>P</i><sub>air</sub> − <i>P</i><sub>top</sub>) / (<i>ρg</i>)",
+  "sym": "<i>P</i><sub>air</sub> = air’s pressure on the open surface (Pa), <i>P</i><sub>top</sub> = pressure on top of the liquid in the tube (Pa), <i>h</i> = how high it stands (m)",
+  "use": "A straw, or a barometer, where <i>P</i><sub>top</sub> = 0. It is just <i>P</i> = <i>P</i><sub>0</sub> + <i>ρgh</i>.",
+  "trap": "You do not pull the liquid up. The air outside pushes it up."
+ },
+ {
+  "t": "8.2",
+  "name": "Hydraulic lift",
+  "sheet": false,
+  "f": "<i>F</i><sub>1</sub> / <i>A</i><sub>1</sub> = <i>F</i><sub>2</sub> / <i>A</i><sub>2</sub>",
+  "sym": "<i>F</i><sub>1</sub>, <i>F</i><sub>2</sub> = forces on the two pistons (N), <i>A</i><sub>1</sub>, <i>A</i><sub>2</sub> = their areas (m<sup>2</sup>)",
+  "use": "An extra that is not on the exam’s list. Two pistons at the same level on one connected liquid at rest.",
+  "trap": "More force is not free energy. The small piston has to move much farther than the big one."
+ },
+ {
+  "t": "8.3",
+  "name": "Buoyant force",
+  "sheet": true,
+  "f": "<i>F</i><sub>b</sub> = <i>ρVg</i>",
+  "sym": "<i>F</i><sub>b</sub> = buoyant force (N), <i>ρ</i> = density of the <b>fluid</b> (kg/m<sup>3</sup>), <i>V</i> = volume of fluid displaced, the same as the volume below the surface (m<sup>3</sup>), <i>g</i> = 10 m/s<sup>2</sup>",
+  "use": "Any object in a fluid at rest, whether it floats, hangs or sinks. The fluid must be able to get under it.",
+  "trap": "Do not use the object’s density, or the whole volume of a floating object. Depth does not matter once it is fully under."
+ },
+ {
+  "t": "8.3",
+  "name": "Buoyant force from pressure",
+  "sheet": false,
+  "f": "<i>F</i><sub>b</sub> = (<i>P</i><sub>bottom</sub> − <i>P</i><sub>top</sub>)<i>A</i>",
+  "sym": "<i>P</i><sub>bottom</sub>, <i>P</i><sub>top</sub> = pressures on the bottom and the top of the block (Pa), <i>A</i> = area of its top or bottom (m<sup>2</sup>)",
+  "use": "A block with straight sides and a level top and bottom, fully under. It shows why the force is up.",
+  "trap": "These pushes <b>are</b> the buoyant force. Do not add them to <i>ρVg</i>."
+ },
+ {
+  "t": "8.3",
+  "name": "Floating at rest",
+  "sheet": false,
+  "f": "<i>F</i><sub>b</sub> = <i>mg</i>",
+  "sym": "<i>F</i><sub>b</sub> = buoyant force (N), <i>mg</i> = weight of everything that floats, load and all (N)",
+  "use": "Anything that floats at rest with nothing else pushing or pulling on it.",
+  "trap": "It does not hold for an object that is held under, hangs from a string, or is rising or sinking."
+ },
+ {
+  "t": "8.3",
+  "name": "Fraction under water",
+  "sheet": false,
+  "f": "<i>V</i><sub>under</sub> / <i>V</i><sub>obj</sub> = <i>ρ</i><sub>obj</sub> / <i>ρ</i><sub>fluid</sub>",
+  "sym": "<i>V</i><sub>under</sub> = volume below the surface, <i>V</i><sub>obj</sub> = whole volume (m<sup>3</sup>), <i>ρ</i><sub>obj</sub>, <i>ρ</i><sub>fluid</sub> = densities (kg/m<sup>3</sup>)",
+  "use": "An object that floats at rest. Wood of 600 kg/m<sup>3</sup> has 0.6 of its volume under in water.",
+  "trap": "This is the part <b>below</b> the surface. The part you can see is 1 minus this."
+ },
+ {
+  "t": "8.3",
+  "name": "Will it rise or sink?",
+  "sheet": false,
+  "f": "<i>ρ</i><sub>obj</sub> &lt; <i>ρ</i><sub>fluid</sub>: rises; <i>ρ</i><sub>obj</sub> = <i>ρ</i><sub>fluid</sub>: stays; <i>ρ</i><sub>obj</sub> &gt; <i>ρ</i><sub>fluid</sub>: sinks",
+  "sym": "<i>ρ</i><sub>obj</sub> = the object’s average density, <i>ρ</i><sub>fluid</sub> = the fluid’s density (kg/m<sup>3</sup>)",
+  "use": "An object let go fully under, with nothing else touching it.",
+  "trap": "Compare densities, not weights. A heavy ship floats, and a light nail sinks."
+ },
+ {
+  "t": "8.3",
+  "name": "Acceleration in a fluid",
+  "sheet": false,
+  "f": "<i>a</i> = (<i>F</i><sub>b</sub> − <i>mg</i>) / <i>m</i>",
+  "sym": "<i>a</i> = acceleration, up is + (m/s<sup>2</sup>), <i>F</i><sub>b</sub> = buoyant force (N), <i>m</i> = the object’s mass (kg)",
+  "use": "The moment you let go of an object, or its string snaps. Drag is ignored.",
+  "trap": "Divide by the object’s own mass, not the mass of the fluid it displaces. A minus means down."
+ },
+ {
+  "t": "8.3",
+  "name": "Acceleration from the densities",
+  "sheet": false,
+  "f": "<i>a</i> = (<i>ρ</i><sub>fluid</sub> − <i>ρ</i><sub>obj</sub>)<i>g</i> / <i>ρ</i><sub>obj</sub>",
+  "sym": "<i>ρ</i><sub>fluid</sub>, <i>ρ</i><sub>obj</sub> = densities (kg/m<sup>3</sup>), <i>a</i> in m/s<sup>2</sup>, up is +",
+  "use": "An object let go fully under, when you know no mass or volume. <i>V</i> cancels.",
+  "trap": "It works only when the object is fully under. Divide by the object’s density, not the fluid’s."
+ },
+ {
+  "t": "8.3",
+  "name": "Hanging from a string in a fluid",
+  "sheet": false,
+  "f": "<i>T</i> = <i>mg</i> − <i>F</i><sub>b</sub>",
+  "sym": "<i>T</i> = the string’s pull, or the reading of a spring scale: the apparent weight (N)",
+  "use": "An object at rest on a string from above that does not touch the bottom.",
+  "trap": "The weight is still <i>mg</i>. The scale reads less because the fluid holds up part of it."
+ },
+ {
+  "t": "8.3",
+  "name": "Tied to the bottom",
+  "sheet": false,
+  "f": "<i>T</i> = <i>F</i><sub>b</sub> − <i>mg</i>",
+  "sym": "<i>T</i> = the string’s pull down on the object (N)",
+  "use": "An object less dense than the fluid, held under at rest by a string from below.",
+  "trap": "A string can only pull, so this one pulls down. <i>F</i><sub>b</sub> balances <i>mg</i> and <i>T</i> together."
+ },
+ {
+  "t": "8.3",
+  "name": "Resting on the bottom",
+  "sheet": false,
+  "f": "<i>F</i><sub>N</sub> = <i>mg</i> − <i>F</i><sub>b</sub>",
+  "sym": "<i>F</i><sub>N</sub> = the bottom’s push up (N)",
+  "use": "A denser object at rest on the bottom, with some fluid under it.",
+  "trap": "<i>F</i><sub>N</sub> is not <i>mg</i>. If the object is sealed to the bottom so no fluid gets under it, <i>F</i><sub>b</sub> = <i>ρVg</i> does not work."
+ },
+ {
+  "t": "8.3",
+  "name": "Buoyant force from two scale readings",
+  "sheet": false,
+  "f": "<i>F</i><sub>b</sub> = reading in air − reading in the fluid",
+  "sym": "both readings in N, from a spring scale that holds the object",
+  "use": "Measuring <i>F</i><sub>b</sub> in a lab. Then <i>V</i> = <i>F</i><sub>b</sub>/(<i>ρ</i><sub>fluid</sub><i>g</i>) gives the object’s volume.",
+  "trap": "That <i>V</i> is the object’s whole volume only if the object is fully under."
+ },
+ {
+  "t": "8.3",
+  "name": "Density from two scale readings",
+  "sheet": false,
+  "f": "<i>ρ</i><sub>obj</sub> = <i>ρ</i><sub>fluid</sub> × (weight in air) / <i>F</i><sub>b</sub>",
+  "sym": "<i>F</i><sub>b</sub> = reading in air − reading in the fluid (N)",
+  "use": "An odd-shaped object, fully under. 8.1 N in air and 5.1 N in water gives 1,000 × 8.1/3.0 = 2,700 kg/m<sup>3</sup>.",
+  "trap": "Divide by the <b>difference</b> of the readings, not by the reading in the fluid."
+ },
+ {
+  "t": "8.3",
+  "name": "Heaviest load on a raft",
+  "sheet": false,
+  "f": "load = <i>ρ</i><sub>fluid</sub><i>V</i><sub>raft</sub><i>g</i> − <i>m</i><sub>raft</sub><i>g</i>",
+  "sym": "load in N, <i>V</i><sub>raft</sub> = the raft’s whole volume (m<sup>3</sup>), <i>m</i><sub>raft</sub> = its mass (kg)",
+  "use": "The raft’s top is just level with the water, so <i>F</i><sub>b</sub> is as big as it can get.",
+  "trap": "Subtract the raft’s own weight. The answer is a weight in N; divide by <i>g</i> for a mass in kg."
+ },
+ {
+  "t": "8.3",
+  "name": "Scale under a container",
+  "sheet": false,
+  "f": "change in reading = <i>F</i><sub>b</sub>",
+  "sym": "the reading goes up by the buoyant force (N)",
+  "use": "An object held from outside, by a string or a hand, is lowered into the fluid. It does not touch the bottom, and nothing spills.",
+  "trap": "It is not the object’s whole weight, unless you let go and it floats or rests on the bottom."
+ },
+ {
+  "t": "8.3",
+  "name": "Slope of a buoyant force–volume graph",
+  "sheet": false,
+  "f": "slope of <i>F</i><sub>b</sub> against <i>V</i> = <i>ρg</i>",
+  "sym": "<i>V</i> = volume below the surface (m<sup>3</sup>); slope in N/m<sup>3</sup>, 10,000 for water",
+  "use": "A lab that lowers a cylinder into a liquid step by step. <i>ρ</i> = slope ÷ <i>g</i>.",
+  "trap": "<i>V</i> is only the volume below the surface. Once the whole object is under, <i>V</i> cannot grow anymore, so going deeper adds nothing."
+ },
+ {
+  "t": "8.4",
+  "name": "Volume flow rate",
+  "sheet": false,
+  "f": "<i>V</i> / <i>t</i> = <i>Av</i>",
+  "sym": "<i>V</i> = volume that passes (m<sup>3</sup>) in time <i>t</i> (s), <i>A</i> = cross-sectional area of the flow (m<sup>2</sup>), <i>v</i> = fluid’s speed (m/s)",
+  "use": "How much fluid comes out each second, or how long it takes to fill something.",
+  "trap": "Capital <i>V</i> is volume and small <i>v</i> is speed. 1 liter each second is 0.001 m<sup>3</sup>/s."
+ },
+ {
+  "t": "8.4",
+  "name": "Mass flow rate",
+  "sheet": false,
+  "f": "<i>m</i> / <i>t</i> = <i>ρAv</i>",
+  "sym": "in kg/s, with <i>ρ</i> in kg/m<sup>3</sup>, <i>A</i> in m<sup>2</sup> and <i>v</i> in m/s",
+  "use": "Explaining continuity: the mass that enters each second also leaves each second.",
+  "trap": "It is the volume flow rate times <i>ρ</i>, not times <i>g</i>."
+ },
+ {
+  "t": "8.4",
+  "name": "Continuity equation",
+  "sheet": true,
+  "f": "<i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>",
+  "sym": "<i>A</i><sub>1</sub>, <i>A</i><sub>2</sub> = areas at two places (m<sup>2</sup>), <i>v</i><sub>1</sub>, <i>v</i><sub>2</sub> = the fluid’s speeds there (m/s)",
+  "use": "An incompressible fluid that fills its pipe. It is conservation of mass.",
+  "trap": "A narrow place has a higher speed, but not a higher flow rate. <i>Av</i> is the same at both."
+ },
+ {
+  "t": "8.4",
+  "name": "Speed from the radius",
+  "sheet": false,
+  "f": "<i>v</i><sub>2</sub> = <i>v</i><sub>1</sub>(<i>r</i><sub>1</sub> / <i>r</i><sub>2</sub>)<sup>2</sup>",
+  "sym": "<i>r</i><sub>1</sub>, <i>r</i><sub>2</sub> = radii of a round pipe; diameters work too, if you use them for both",
+  "use": "Round pipes and hoses, because <i>A</i> = π<i>r</i><sup>2</sup>.",
+  "trap": "Do not forget the square. Half the radius gives 4 times the speed, not twice."
+ },
+ {
+  "t": "8.4",
+  "name": "Bernoulli’s equation",
+  "sheet": true,
+  "f": "<i>P</i><sub>1</sub> + <i>ρgy</i><sub>1</sub> + ½<i>ρv</i><sub>1</sub><sup>2</sup> = <i>P</i><sub>2</sub> + <i>ρgy</i><sub>2</sub> + ½<i>ρv</i><sub>2</sub><sup>2</sup>",
+  "sym": "<i>P</i> = pressure (Pa), <i>ρ</i> = fluid’s density (kg/m<sup>3</sup>), <i>y</i> = height (m), <i>v</i> = speed (m/s), <i>g</i> = 10 m/s<sup>2</sup>",
+  "use": "Two points in the steady flow of an ideal fluid. It is conservation of mechanical energy.",
+  "trap": "Use absolute pressure on both sides, or gauge pressure on both sides. <i>y</i> is a height, up is +; it is not a depth."
+ },
+ {
+  "t": "8.4",
+  "name": "Energy in each cubic meter",
+  "sheet": false,
+  "f": "½<i>ρv</i><sup>2</sup> = <i>K</i> / <i>V</i>, <i>ρgy</i> = <i>U</i><sub>g</sub> / <i>V</i>",
+  "sym": "<i>K</i>, <i>U</i><sub>g</sub> = energies of a piece of fluid (J), <i>V</i> = its volume (m<sup>3</sup>); 1 J/m<sup>3</sup> = 1 Pa",
+  "use": "Bar charts, or saying in words what Bernoulli’s equation means.",
+  "trap": "<i>K</i> alone does not stay the same, and neither does <i>P</i>. Only the total of the three terms does."
+ },
+ {
+  "t": "8.4",
+  "name": "Bernoulli at one height",
+  "sheet": false,
+  "f": "<i>P</i><sub>1</sub> − <i>P</i><sub>2</sub> = ½<i>ρ</i>(<i>v</i><sub>2</sub><sup>2</sup> − <i>v</i><sub>1</sub><sup>2</sup>)",
+  "sym": "<i>P</i><sub>1</sub>, <i>v</i><sub>1</sub> = pressure and speed at one point; <i>P</i><sub>2</sub>, <i>v</i><sub>2</sub> = at the other",
+  "use": "A level pipe that changes width. Get <i>v</i><sub>2</sub> from continuity first.",
+  "trap": "Square each speed, then subtract. (<i>v</i><sub>2</sub> − <i>v</i><sub>1</sub>)<sup>2</sup> is a different number. The faster point has the lower pressure."
+ },
+ {
+  "t": "8.4",
+  "name": "Bernoulli at one speed",
+  "sheet": false,
+  "f": "<i>P</i><sub>1</sub> − <i>P</i><sub>2</sub> = <i>ρg</i>(<i>y</i><sub>2</sub> − <i>y</i><sub>1</sub>)",
+  "sym": "<i>y</i><sub>1</sub>, <i>y</i><sub>2</sub> = heights of the two points (m)",
+  "use": "A full pipe of constant width that goes up or down, or a fluid at rest. At rest, it is the same as <i>P</i> = <i>P</i><sub>0</sub> + <i>ρgh</i>.",
+  "trap": "The higher point has the <b>lower</b> pressure. The speed does not drop on the way up, because <i>Av</i> stays the same."
+ },
+ {
+  "t": "8.4",
+  "name": "Torricelli’s theorem",
+  "sheet": false,
+  "f": "<i>v</i> = √(2<i>g</i>Δ<i>y</i>)",
+  "sym": "<i>v</i> = speed of the fluid as it leaves the hole (m/s), Δ<i>y</i> = height from the hole up to the fluid’s top surface (m)",
+  "use": "A small hole in a wide tank that is open to the air.",
+  "trap": "Δ<i>y</i> is not the hole’s height above the ground. For a sealed tank with extra pressure on top, use Bernoulli’s equation."
+ },
+ {
+  "t": "8.4",
+  "name": "Energy at a hole in a tank",
+  "sheet": false,
+  "f": "<i>ρg</i>Δ<i>y</i> = ½<i>ρv</i><sup>2</sup>",
+  "sym": "<i>ρg</i>Δ<i>y</i> and ½<i>ρv</i><sup>2</sup> in Pa, the same as J/m<sup>3</sup>",
+  "use": "Deriving Torricelli’s theorem. <i>P</i> is the same at the surface and the hole, and the surface hardly moves, so those terms drop out.",
+  "trap": "Say why each term drops out. <i>ρ</i> cancels, so a denser liquid does not leave faster."
+ },
+ {
+  "t": "8.4",
+  "name": "Slope of a v²–height graph",
+  "sheet": false,
+  "f": "slope of <i>v</i><sup>2</sup> against Δ<i>y</i> = 2<i>g</i>",
+  "sym": "in m<sup>2</sup>/s<sup>2</sup> ÷ m = m/s<sup>2</sup>; the slope should be about 20 m/s<sup>2</sup>",
+  "use": "A lab that tests Torricelli’s theorem with a hole at different depths below the surface.",
+  "trap": "<i>v</i> against Δ<i>y</i> is a curve. Square the speeds before you graph."
+ },
+ {
+  "t": "8.4",
+  "name": "Speed of a falling stream",
+  "sheet": false,
+  "f": "<i>v</i><sub>2</sub><sup>2</sup> = <i>v</i><sub>1</sub><sup>2</sup> + 2<i>g</i>Δ<i>y</i>",
+  "sym": "<i>v</i><sub>1</sub> = speed at the top (m/s), <i>v</i><sub>2</sub> = speed after falling Δ<i>y</i> (m)",
+  "use": "Water from a faucet. The air’s pressure is the same all the way down, so <i>P</i> drops out.",
+  "trap": "The stream also gets narrower: <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>. The flow rate stays the same."
+ },
+ {
+  "t": "8.4",
+  "name": "Where the stream lands",
+  "sheet": false,
+  "f": "<i>x</i> = <i>vt</i>, with <i>t</i> = √(2<i>y</i> / <i>g</i>)",
+  "sym": "<i>v</i> = speed as the fluid leaves, level (m/s), <i>y</i> = height of the hole above the ground (m), <i>t</i> = time to fall (s)",
+  "use": "A hole in the side of a tank or a level hose. The water is a projectile (topic 1.5).",
+  "trap": "Two different heights: use the depth below the surface for <i>v</i>, and the height above the ground for <i>t</i>."
+ }
+]
