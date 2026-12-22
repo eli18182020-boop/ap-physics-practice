@@ -365,7 +365,7 @@
     // a falling ball’s velocity value sits just past the arrow tip (or a little lower), in a gap left in the dashed path
     var gapV = !rising && o.mode === 'v', tyV = Yb + 9 + Lv, gapEnd = tyV + (Yb - Yt < 24 ? 42 : 28)   // lower when its acceleration label is pushed down by the top of the path
     if (gapV) pts[pts.length - 1] = [xd, tyV]
-    // the launch level and the ball's level, labelled at the right; kept at least 15 apart
+    // the launch level and the ball's level, labeled at the right; kept at least 15 apart
     var yL = Y0, yB = Yb
     if (o.mode === 'y' && Math.abs(yB - yL) < 15) { var mid2 = (yL + yB) / 2, sg = yB > yL ? 1 : -1; yL = mid2 - sg * 7.5; yB = mid2 + sg * 7.5 }
     // the launch level is marked to the right of the down column; a falling ball's time label sits just above it
@@ -511,7 +511,7 @@
       tPath([[last[0], O[1] - 3], [last[0], O[1] + 3]], { muted: true }), tText([last[0], O[1] + 14], h.sig(t2n, 3), { size: 11, muted: true }),
       tText([O[0] - 6, last[1]], o.xLab, { anchor: 'end', size: 11, muted: true }),
       tText([M[0] + 16, M[1] + 16], 'slope = ½<i>a</i>', { anchor: 'start' }), tText([M[0] + 16, M[1] + 31], '= ' + h.sig(o.k, 3) + ' ' + MS2, { anchor: 'start' })]
-    var f2 = figScene('Graph of position x in metres against time squared. The ' + (n + 1) + ' data points lie on a straight line through the origin, ending at ' + bare(o.xLab) + ' m at ' + h.sig(t2n, 3) + ' s². The slope is one half of a: ' + h.sig(o.k, 3) + ' m/s².',
+    var f2 = figScene('Graph of position x in meters against time squared. The ' + (n + 1) + ' data points lie on a straight line through the origin, ending at ' + bare(o.xLab) + ' m at ' + h.sig(t2n, 3) + ' s². The slope is one half of a: ' + h.sig(o.k, 3) + ' m/s².',
       'Plotted against <i>t</i><sup>2</sup>, the data lie on a straight line through the origin. Its slope, ' + h.sig(o.k, 3) + ' ' + MS2 + ', is ½<i>a</i>, so <i>a</i> = ' + h.sig(o.a, 3) + ' ' + MS2 + '.', items2, { legend: false })
     return { figs: [f1, f2], look: 'The first sketch in Picture it shows the data as a motion diagram: equal times between dots, with gaps that keep growing, so the ' + obj + ' speeds up from rest with a constant acceleration. The second sketch plots <i>x</i> against <i>t</i><sup>2</sup>: the points lie on a straight line through the origin, and its slope is ½<i>a</i>.' }
   }
@@ -543,8 +543,8 @@
     items.push(tPath([[xa, T2[1] - 4], [xa, top]], DASH), boat(xa, ya, phi / D2R), tText([xa + 14, ya + 4], n, { anchor: 'start' }), { k: 'dot', x: xa, y: top },
       tArrow(P, T1, 'mute'), tArrow(T1, T2, 'mute'), tArrow(P, T2, 'vel'),
       sideText(mid(P, T1), awayFrom(P, T1, T2), vbL), tText([T1[0] - 6, T1[1]], vcL, { anchor: 'end' }), tText([xa + 8, (P[1] + T2[1]) / 2], acL, { anchor: 'start' }))
-    f = figScene('View from above of a river ' + h.fix(o.W, 0) + ' m wide. The ' + n + ' is aimed partly upstream. Tip to tail: a grey arrow for its velocity relative to the water, ' + sp(o.vb) + ', up and upstream; from its tip a grey arrow for the current, ' + sp(o.vc) + ', downstream, ending straight across from the start. The green arrow, the velocity relative to the ground, points straight across: ' + across + '.',
-      'Seen from above. Tip to tail, the ' + n + '’s ' + sp(o.vb) + ' relative to the water (grey, aimed upstream) plus the current’s ' + sp(o.vc) + ' (grey) gives ' + across + ' straight across (green).', items)
+    f = figScene('View from above of a river ' + h.fix(o.W, 0) + ' m wide. The ' + n + ' is aimed partly upstream. Tip to tail: a gray arrow for its velocity relative to the water, ' + sp(o.vb) + ', up and upstream; from its tip a gray arrow for the current, ' + sp(o.vc) + ', downstream, ending straight across from the start. The green arrow, the velocity relative to the ground, points straight across: ' + across + '.',
+      'Seen from above. Tip to tail, the ' + n + '’s ' + sp(o.vb) + ' relative to the water (gray, aimed upstream) plus the current’s ' + sp(o.vc) + ' (gray) gives ' + across + ' straight across (green).', items)
     return { figs: [f], look: 'The sketch in Picture it adds the two velocities tip to tail, as seen from above: the ' + n + '’s ' + sp(o.vb) + ' relative to the water is the long side of a right triangle, the current’s ' + sp(o.vc) + ' is one short side, and the green velocity relative to the ground, straight across the river, is the other short side.' }
   }
 
@@ -659,7 +659,7 @@
       look = 'The sketch in Picture it shows the ' + obj + ' launched horizontally at ' + o.ut + ' from ' + o.Ht + ' up. In flight gravity is the only force on it (free-body diagram), and it points straight down, so it changes only the vertical motion' + (o.mode === 'range' ? ': the dots, at equal times, are equally spaced sideways while the drops between them grow.' : '.')
       if (o.mode === 'speed') {
         var kv = 130 / Math.max(o.u, o.vy), A = [30 + o.u * kv, 20], B = [A[0], 20 + o.vy * kv]
-        figs.push(figScene('The velocity just before landing, to scale: a grey arrow ' + bare(o.ut) + ' horizontally, then from its tip a grey arrow ' + sp(o.vy) + ' straight down. The green arrow from the start of the first to the tip of the second is the velocity, ' + sp(o.vimp) + '.',
+        figs.push(figScene('The velocity just before landing, to scale: a gray arrow ' + bare(o.ut) + ' horizontally, then from its tip a gray arrow ' + sp(o.vy) + ' straight down. The green arrow from the start of the first to the tip of the second is the velocity, ' + sp(o.vimp) + '.',
           'Just before landing, to scale: <i>v</i><sub><i>x</i></sub> is still ' + o.ut + ' and <i>v</i><sub><i>y</i></sub> has grown to ' + sp(o.vy) + '. They are perpendicular, so the speed is the long side: ' + sp(o.vimp) + '.',
           [tArrow([30, 20], A, 'mute'), tArrow(A, B, 'mute'), tArrow([30, 20], B, 'vel'),
             sideText(mid([30, 20], A), [0, -1], '<i>v</i><sub><i>x</i></sub> = ' + o.ut, { gap: 9 }), sideText(mid(A, B), [1, 0], '<i>v</i><sub><i>y</i></sub> = ' + sp(o.vy)),
@@ -694,7 +694,7 @@
     return { figs: figs, look: look }
   }
 
-  /** A velocity split into its parts, to scale (k px per m/s), with its corner at O: grey v_x, then grey v_y from its
+  /** A velocity split into its parts, to scale (k px per m/s), with its corner at O: gray v_x, then gray v_y from its
       tip, and the green velocity from O. Labels sit outside the triangle. */
   function velTriangle(O, k, vx, vy, labX, labY, labV, items) {
     var A = [O[0] + vx * k, O[1]], B = [A[0], O[1] - vy * k]
@@ -745,7 +745,7 @@
           'The horizontal velocity stays ' + sp(o.vx) + ' all the way, so in ' + h.sig(o.T, 3) + ' s ' + o.who + ' goes ' + m(o.R) + '. The acceleration <i>g</i> (orange) points down the whole time.', items))
         look = 'The second sketch in Picture it splits the launch velocity into its parts, ' + sp(o.vy0) + ' up and ' + sp(o.vx) + ' sideways. Gravity, the only force in flight (free-body diagram), points straight down, so the vertical part alone sets how long ' + o.who + ' stays in the air, and the unchanging horizontal part sets how far it goes in that time.'
       }
-      figs.push(figScene('The launch velocity split into its parts, to scale: a grey arrow ' + sp(o.vx) + ' sideways, then from its tip a grey arrow ' + sp(o.vy0) + ' up. The green arrow from the start of the first to the tip of the second is the launch velocity, ' + h.fix(o.v0, 1) + ' m/s at ' + o.th + '° above the horizontal.',
+      figs.push(figScene('The launch velocity split into its parts, to scale: a gray arrow ' + sp(o.vx) + ' sideways, then from its tip a gray arrow ' + sp(o.vy0) + ' up. The green arrow from the start of the first to the tip of the second is the launch velocity, ' + h.fix(o.v0, 1) + ' m/s at ' + o.th + '° above the horizontal.',
         'To scale: <i>v</i><sub><i>x</i></sub> = ' + h.fix(o.v0, 1) + ' cos ' + o.th + '° = ' + sp(o.vx) + ' and <i>v</i><sub><i>y</i>0</sub> = ' + h.fix(o.v0, 1) + ' sin ' + o.th + '° = ' + sp(o.vy0) + '.', tri, { legend: false }))
     } else {
       // the velocity arrow is drawn to the same scale as the launch arrow (46 units for v0), so near landing it is
@@ -788,7 +788,7 @@
       if (Math.abs(tv.y - ty0.y) < 16) O2[0] += Math.max(0, ty0.x + textW(vy0L, 11) / 2 + 12 - (tv.x - textW(vL, 11) / 2))
       velTriangle(O2, kv, o.vx, o.vy, vxL, vyL, vL, tri)
       tri.push(tText([22, base], 'at launch', { anchor: 'end', size: 11, muted: true }), tText([O2[0] - 8, base], 'at ' + o.tT + ' s', { anchor: 'end', size: 11, muted: true }))
-      figs.push(figScene('Two velocity triangles to the same scale. At launch: a grey arrow ' + sp(o.vx) + ' sideways, a grey arrow ' + sp(o.vy0) + ' up, and the green velocity ' + h.fix(o.v0, 1) + ' m/s. At ' + o.tT + ' s: the same ' + sp(o.vx) + ' sideways, a grey arrow ' + sp(Math.abs(o.vy)) + ' ' + (o.vy < 0 ? 'down' : 'up') + ', and the green velocity ' + sp(sp1) + '.',
+      figs.push(figScene('Two velocity triangles to the same scale. At launch: a gray arrow ' + sp(o.vx) + ' sideways, a gray arrow ' + sp(o.vy0) + ' up, and the green velocity ' + h.fix(o.v0, 1) + ' m/s. At ' + o.tT + ' s: the same ' + sp(o.vx) + ' sideways, a gray arrow ' + sp(Math.abs(o.vy)) + ' ' + (o.vy < 0 ? 'down' : 'up') + ', and the green velocity ' + sp(sp1) + '.',
         'Same scale. <i>v</i><sub><i>x</i></sub> is ' + sp(o.vx) + ' in both; only <i>v</i><sub><i>y</i></sub> changes, from ' + sp(o.vy0) + ' to ' + h.sig(o.vy, 3) + ' m/s. The speed is the long side: ' + sp(sp1) + ' at ' + o.tT + ' s.', tri, { legend: false }))
       look = 'The first sketch in Picture it shows ' + o.who + ' at ' + o.tT + ' s. Gravity, the only force in flight (free-body diagram), points straight down, so it changes only the vertical part of the velocity; the second sketch draws both parts at launch and at ' + o.tT + ' s to the same scale.'
     }
@@ -806,12 +806,12 @@
     title: 'Three-leg trip: total distance and magnitude of displacement',
     make: function (h) {
       var who = h.pick([
-        { n: 'A delivery robot in a warehouse', verb: 'rolls', u: 'm', lo: 12, hi: 60, st: 1, dp: 0, unitWord: 'metre' },
-        { n: 'A hiker', verb: 'walks', u: 'km', lo: 0.6, hi: 4.0, st: 0.1, dp: 1, unitWord: 'kilometre' },
-        { n: 'A survey drone flying at constant altitude', verb: 'flies', u: 'm', lo: 120, hi: 800, st: 10, dp: 0, unitWord: 'metre' },
-        { n: 'A dog walker in a city with a square street grid', verb: 'walks', u: 'm', lo: 100, hi: 500, st: 20, dp: 0, unitWord: 'metre' },
-        { n: 'A sailboat', verb: 'sails', u: 'km', lo: 1.0, hi: 6.0, st: 0.2, dp: 1, unitWord: 'kilometre' },
-        { n: 'A student crossing a large campus', verb: 'walks', u: 'm', lo: 40, hi: 300, st: 5, dp: 0, unitWord: 'metre' }
+        { n: 'A delivery robot in a warehouse', verb: 'rolls', u: 'm', lo: 12, hi: 60, st: 1, dp: 0, unitWord: 'meter' },
+        { n: 'A hiker', verb: 'walks', u: 'km', lo: 0.6, hi: 4.0, st: 0.1, dp: 1, unitWord: 'kilometer' },
+        { n: 'A survey drone flying at constant altitude', verb: 'flies', u: 'm', lo: 120, hi: 800, st: 10, dp: 0, unitWord: 'meter' },
+        { n: 'A dog walker in a city with a square street grid', verb: 'walks', u: 'm', lo: 100, hi: 500, st: 20, dp: 0, unitWord: 'meter' },
+        { n: 'A sailboat', verb: 'sails', u: 'km', lo: 1.0, hi: 6.0, st: 0.2, dp: 1, unitWord: 'kilometer' },
+        { n: 'A student crossing a large campus', verb: 'walks', u: 'm', lo: 40, hi: 300, st: 5, dp: 0, unitWord: 'meter' }
       ])
       var iA = h.int(0, 3), iB = (iA + (h.chance(0.5) ? 1 : 3)) % 4, backA = h.chance(0.5)
       var L1 = h.step(who.lo, who.hi, who.st), L2 = h.step(who.lo, who.hi, who.st), L3 = h.step(who.lo, who.hi, who.st)
@@ -1171,7 +1171,7 @@
         { text: ch(xt, xnM / tn), why: 'For constant acceleration ' + h.v('x') + ' grows with ' + h.v('t') + '<sup>2</sup>, so ' + xt + ' is a curve, not a line. The slope from the origin to the last point, ' + h.sig(xnM, 3) + ' ÷ ' + tf(tn) + ', is an average velocity in m/s, not an acceleration.' },
         { text: ch(xt2, 2 * xnM / tn), why: 'Divides by ' + h.v('t') + ' instead of ' + h.v('t') + '<sup>2</sup> for the last data point. 2' + h.v('x') + '/' + h.v('t') + ' = ' + h.sig(2 * xnM / tn, 3) + ' is the ' + ctx.obj + '’s final speed in m/s, not its acceleration.' }
       ]
-      if (cm) wrong.push({ text: ch(xt2, 2 * k * 100), why: 'Right graph and right factor of 2, but it leaves the positions in centimetres. ' + xnTxt + ' is ' + h.fix(xnM, 3) + ' m, so the acceleration in ' + MS2 + ' is 100 times smaller.' })
+      if (cm) wrong.push({ text: ch(xt2, 2 * k * 100), why: 'Right graph and right factor of 2, but it leaves the positions in centimeters. ' + xnTxt + ' is ' + h.fix(xnM, 3) + ' m, so the acceleration in ' + MS2 + ' is 100 times smaller.' })
       var X = linFigs(h, { ctx: ctx, tau: tau, n: n, c: c, cm: cm, a: a, k: k, tf: tf, xnTxt: xnTxt, xLab: cm ? h.fix(xnM, 3) : xf(xn), tn: tn })
       return {
         explainFigures: X.figs,

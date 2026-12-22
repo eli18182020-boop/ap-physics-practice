@@ -915,7 +915,7 @@
       var MY = 90, MX0 = 20, MW = 300, xEnd = xAt(t3), mPts = [], mLabs = [], nq = Math.round(tq / tu), nEnd = Math.round(t3 / tu)
       function mpx(t) { var f = xAt(t) / xEnd; return q1(dir > 0 ? MX0 + f * MW : MX0 + MW - f * MW) }
       var xq = mpx(tq)
-      for (var n = 0; n <= nEnd; n++) {   // the first and last dots are labelled only where their labels clear the one at tq
+      for (var n = 0; n <= nEnd; n++) {   // the first and last dots are labeled only where their labels clear the one at tq
         var far = Math.abs(mpx(n * tu) - xq) >= 48
         mPts.push([mpx(n * tu), MY]); mLabs.push(n === nq ? 't = ' + ts(tq) : n === 0 && far ? 't = 0' : n === nEnd && far ? 't = ' + ts(t3) : '')
       }

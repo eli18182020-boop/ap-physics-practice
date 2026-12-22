@@ -37,7 +37,7 @@ const MIN = { sections: 5, maxSections: 10, examples: 3, checks: 4, figures: 4, 
 const MIN2 = { maxSections: 12, maxWords: 11000, derives: 1, setups: 1, setupItems: 3, demos: 1, recall: 8, maxRecall: 16 }
 // version 3 lessons are quick lessons: a short core (one idea, one picture, one short derivation at a time), with anything
 // extra marked "more": true, which the page keeps closed under "Go deeper". Counts and limits are for the core.
-const MIN3 = { sections: 3, maxSections: 6, words: 1200, aim: 2600, maxWords: 3000, maxMore: 6000, minutes: 25, intro: 90, text: 90, steps: 5, stepWords: 45, setupItems: 3, maxSetupItems: 6, maxGrade: 9, maxSentence: 17,
+const MIN3 = { sections: 3, maxSections: 6, words: 1200, aim: 2400, maxWords: 3000, maxMore: 6000, minutes: 25, intro: 90, text: 90, steps: 5, stepWords: 45, setupItems: 3, maxSetupItems: 6, maxGrade: 9, maxSentence: 17,
   min: { examples: 2, checks: 3, figures: 3, traps: 1, details: 1, exams: 1, derives: 1, setups: 1, demos: 1 }, max: { examples: 3, checks: 5, traps: 3, details: 2, exams: 1, derives: 5, setups: 2, demos: 2 },
   summary: [4, 8], vocab: [3, 10], recall: [6, 10], goals: [3, 5] }
 let Expr = null
@@ -168,6 +168,7 @@ function lessonCheck(file, topicId) {
           else b.steps.forEach((st, k) => { markup(w + ' step ' + (k + 1), st, false, errs); wc += words(st) })
           markup(w + ' answer', b.answer, false, errs); wc += words(b.answer || '')
           if (b.figures) addFigs(w, b.figures)
+          if (b.answerFigures) addFigs(w + ' answer', b.answerFigures)
           break
         case 'check':
           n.checks++

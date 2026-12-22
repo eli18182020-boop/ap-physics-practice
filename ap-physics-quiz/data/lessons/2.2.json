@@ -1,0 +1,3526 @@
+{
+ "topic": "2.2",
+ "unit": 2,
+ "title": "Forces and Free-Body Diagrams",
+ "v": 3,
+ "minutes": 20,
+ "intro": "<p>Set a book on a table. Earth pulls it down, yet it just sits there. Something must be holding it up. What? How hard does it push?</p><p>Here you find every force on an object and draw them all on one simple picture, a <b>free-body diagram</b>. Almost every problem in Unit 2 starts there.</p>",
+ "goals": [
+  "Name the object that causes each force.",
+  "Say which way gravity, normal, tension and friction forces point.",
+  "Draw and label a free-body diagram the way the AP exam wants it.",
+  "Make the arrow lengths match the acceleration.",
+  "Find the normal force on a floor, with a slanted rope, and on a ramp."
+ ],
+ "before": [
+  "1.1",
+  "1.2",
+  "1.5",
+  "2.1"
+ ],
+ "sections": [
+  {
+   "title": "Every force comes from another object",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A person on the left pushes a box to the right across a floor at a steady speed. A green velocity arrow above the box points right.",
+       "caption": "What you see: a box pushed across a floor at a steady speed.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 300,
+         "y": 140
+        },
+        {
+         "k": "person",
+         "x": 52,
+         "ground": 140,
+         "h": 64,
+         "arms": "right"
+        },
+        {
+         "k": "block",
+         "id": "b",
+         "x": 104,
+         "ground": 140,
+         "w": 56,
+         "h": 52,
+         "label": "box"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          70
+         ],
+         "to": [
+          195,
+          70
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 156,
+         "text": "floor",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "legend": false
+      },
+      {
+       "type": "scene",
+       "alt": "The same box alone on the floor with four force arrows: the hand’s push ending on the left side, friction pointing left from the bottom of the left side and equal in length to the push, an upward normal force and a downward gravitational force of equal length.",
+       "caption": "The forces on the box. Three things cause them: your hand (<i>F</i><sub>hand</sub>), the floor (it pushes up, <i>F</i><sub>N</sub>, and rubs backward, <i>f</i><sub>k</sub>) and Earth (<i>F</i><sub>g</sub>).",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 260,
+         "y": 140
+        },
+        {
+         "k": "block",
+         "id": "b",
+         "x": 140,
+         "ground": 140,
+         "w": 56,
+         "h": 52,
+         "label": "box"
+        },
+        {
+         "k": "forces",
+         "on": "b",
+         "accel": 0,
+         "long": 56,
+         "list": [
+          {
+           "label": "<i>F</i><sub>hand</sub>",
+           "dir": 0,
+           "size": 0.5,
+           "push": true,
+           "shift": -10
+          },
+          {
+           "label": "<i>f</i><sub>k</sub>",
+           "dir": 180,
+           "size": 0.5,
+           "shift": -14
+          },
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 90,
+           "size": 1
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        }
+       ],
+       "legend": false
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A <b>force</b> is a push or a pull that one object exerts (puts) on another. It is an <b>interaction</b>: it always takes two objects. So for every force, ask: <b>“What is causing this?”</b> No object, no force.</p><p>A force has a size (in newtons, N) and a direction, so it is a vector. We draw it as an arrow.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "How to find every force",
+     "html": "<ol><li><b>Gravity:</b> Earth pulls down on everything.</li><li><b>Contact forces:</b> each thing <em>touching</em> the object pushes or pulls on it. Up close, these are electric forces between the atoms of the two objects.</li></ol><p>No touching, no contact force.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A ball has left your hand and is flying up and to the right. Ignore air resistance. Which forces act on it now?</p>",
+     "choices": [
+      "Gravity and the force of the throw",
+      "Gravity only",
+      "The force of the throw, until it runs out at the top",
+      "Gravity and a forward “force of motion”"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Nothing touches the ball, so only gravity is left.</b></p><ul><li>The throw ended when the ball left your hand.</li><li>A force is not stored in the ball, so it cannot run out.</li><li>No object causes a “force of motion”. The ball simply keeps moving.</li></ul>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>Add up all the forces on an object as vectors and you get the <b>net force</b>. An object can never put a net force on itself. Pull up on your shoelaces and you stay put: the laces pull your hands down just as hard. Only <em>other</em> objects can change how you move.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Which way each force points",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A lamp hangs at rest from a vertical cord tied to the ceiling. Two arrows on the lamp: the tension up along the cord and the gravitational force down, equal in length.",
+       "caption": "A cord can only pull. The tension <i>T</i> on the lamp points along the cord, away from the lamp.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 60,
+         "x2": 200,
+         "y": 20
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           130,
+           20
+          ],
+          [
+           130,
+           86
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "id": "L",
+         "x": 130,
+         "y": 100,
+         "r": 14
+        },
+        {
+         "k": "forces",
+         "on": "L",
+         "accel": 0,
+         "long": 50,
+         "list": [
+          {
+           "label": "<i>T</i>",
+           "dir": 90,
+           "size": 1,
+           "shift": 0
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "x": 140,
+         "y": 36,
+         "text": "cord",
+         "size": 12,
+         "muted": true,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 152,
+         "y": 104,
+         "text": "lamp",
+         "size": 12,
+         "muted": true,
+         "anchor": "start"
+        }
+       ],
+       "legend": false
+      },
+      {
+       "type": "scene",
+       "alt": "A box at rest on a ramp that rises to the right at 30 degrees. Three arrows on the box: gravity straight down, the normal force perpendicular to the ramp surface pointing up and to the left, and static friction pointing up along the slope.",
+       "caption": "A box at rest on a ramp. The normal force <i>F</i><sub>N</sub> points straight out from the ramp, not straight up. Friction <i>f</i><sub>s</sub> points along the ramp.",
+       "items": [
+        {
+         "k": "incline",
+         "id": "r",
+         "x": 10,
+         "y": 170,
+         "w": 250,
+         "angle": 30
+        },
+        {
+         "k": "block",
+         "id": "b",
+         "on": "r",
+         "at": 0.64,
+         "w": 48,
+         "h": 32,
+         "label": "box"
+        },
+        {
+         "k": "forces",
+         "on": "b",
+         "accel": 0,
+         "long": 56,
+         "list": [
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          },
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 120,
+           "size": 0.866
+          },
+          {
+           "label": "<i>f</i><sub>s</sub>",
+           "dir": 30,
+           "size": 0.5
+          }
+         ]
+        }
+       ],
+       "legend": false
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>“Normal”</b> means perpendicular: at a right angle to the surface. On a floor that is straight up. On a ramp it tilts with the ramp.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Table of the forces of this unit: for each one, its symbol, what causes it and its direction.",
+       "caption": "Ignore air resistance unless a problem brings it up.",
+       "headers": [
+        "Force",
+        "Caused by",
+        "Direction"
+       ],
+       "rows": [
+        [
+         "<b>gravity</b>, or weight, <i>F</i><sub>g</sub>",
+         "Earth",
+         "straight down, always"
+        ],
+        [
+         "<b>normal</b>, <i>F</i><sub>N</sub>",
+         "a surface",
+         "straight out from the surface; it can only push"
+        ],
+        [
+         "<b>tension</b>, <i>T</i>",
+         "a rope, string or cord",
+         "along the rope, away from the object; it can only pull"
+        ],
+        [
+         "<b>friction</b>, <i>f</i><sub>k</sub> or <i>f</i><sub>s</sub>",
+         "a surface",
+         "along the surface, against sliding"
+        ],
+        [
+         "<b>applied</b>, <i>F</i><sub>app</sub> or <i>F</i><sub>hand</sub>",
+         "a hand, a stick, …",
+         "the way it pushes or pulls"
+        ],
+        [
+         "<b>spring</b>, <i>F</i><sub>s</sub>",
+         "a spring",
+         "along the spring (topic 2.8)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Friction, symbols and units",
+     "html": "<ul><li><b>Kinetic</b> friction, <i>f</i><sub>k</sub>: the object slides.</li><li><b>Static</b> friction, <i>f</i><sub>s</sub>: it does not slide. The force points against the way it <em>would</em> slide.</li><li>The equation sheet calls friction <i>F</i><sub>f</sub>.</li><li>1 N = 1 kg·m/s<sup>2</sup>. A small apple weighs about 1 N.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A box rests on a ramp. Which way does the ramp’s normal force on the box point?</p>",
+     "choices": [
+      "Straight up, opposite gravity",
+      "Up along the slope",
+      "Straight out from the ramp’s surface",
+      "Straight down, into the ramp"
+     ],
+     "answer": 2,
+     "explain": "<p><b>“Normal” means perpendicular, and a surface can only push away from itself.</b></p><ul><li>Straight up is right only on a level surface.</li><li>A push along the surface is friction.</li><li>Straight down is gravity’s direction.</li></ul>",
+     "more": true,
+     "title": "Quick check: the normal force on a ramp"
+    }
+   ]
+  },
+  {
+   "title": "Draw it: the free-body diagram",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A person on the right drags a box to the right with a horizontal rope across a rough floor at constant velocity. Arrows on the box: tension to the right, friction to the left of equal length, the normal force up and gravity down, equal in length.",
+       "caption": "The real scene: a box is dragged to the right at a steady speed.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 320,
+         "y": 140
+        },
+        {
+         "k": "block",
+         "id": "b",
+         "x": 95,
+         "ground": 140,
+         "w": 56,
+         "h": 52,
+         "label": "box"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           123,
+           96.5
+          ],
+          [
+           250.2,
+           96.5
+          ]
+         ]
+        },
+        {
+         "k": "person",
+         "x": 272,
+         "ground": 140,
+         "h": 64,
+         "arms": "left"
+        },
+        {
+         "k": "forces",
+         "on": "b",
+         "accel": 0,
+         "long": 50,
+         "list": [
+          {
+           "label": "<i>T</i>",
+           "dir": 0,
+           "size": 0.45,
+           "shift": -17.5
+          },
+          {
+           "label": "<i>f</i><sub>k</sub>",
+           "dir": 180,
+           "size": 0.45,
+           "shift": -6
+          },
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 90,
+           "size": 1
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        }
+       ],
+       "legend": false
+      },
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the box as a dot: tension to the right labeled rope, friction to the left labeled floor, normal force up labeled floor, gravity down labeled Earth. Up and down arrows are equal; left and right arrows are equal.",
+       "caption": "Its free-body diagram: the box becomes a dot, and each arrow gets a label.",
+       "accel": 0,
+       "forces": [
+        {
+         "label": "<i>T</i> (rope)",
+         "dir": 0,
+         "size": 0.45
+        },
+        {
+         "label": "<i>f</i><sub>k</sub> (floor)",
+         "dir": 180,
+         "size": 0.45
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> (floor)",
+         "dir": 90,
+         "size": 1
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> (Earth)",
+         "dir": 270,
+         "size": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A <b>free-body diagram</b> shows one object and every force <em>on</em> it.</p><ol><li>Draw a <b>dot</b> for the object.</li><li>Draw gravity, straight down.</li><li>Add the forces from each thing touching it.</li><li>Start every arrow <b>on the dot</b> and point it the way the force acts, even for a push.</li><li><b>Label</b> each arrow with its type and what causes it, like “<i>T</i> (rope)”.</li></ol>"
+    },
+    {
+     "kind": "example",
+     "title": "Two quick diagrams",
+     "problem": "<p>Draw each one on paper, then open the answers.</p><ul><li>(a) A hockey puck glides at a steady speed on frictionless ice.</li><li>(b) A book lies on a table while a hand presses straight down on it.</li></ul>",
+     "steps": [
+      "<p><b>The puck.</b> Earth pulls down and the ice pushes up.</p>",
+      "<p>Nothing touches it from behind, so there is no forward force.</p>",
+      "<p><b>The book.</b> Earth pulls down, the hand pushes down, and the table pushes up.</p>"
+     ],
+     "answer": "<p>(a) Two forces. (b) Three.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of a hockey puck gliding at constant velocity on frictionless ice: normal force up and gravity down, equal. No horizontal force.",
+       "caption": "Answer (a), the puck. Nothing pushes it forward.",
+       "accel": 0,
+       "forces": [
+        {
+         "label": "<i>F</i><sub>N</sub> (ice)",
+         "dir": 90,
+         "size": 1
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> (Earth)",
+         "dir": 270,
+         "size": 1
+        }
+       ]
+      },
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of a book at rest on a table while a hand pushes down on it: the hand’s push down, gravity down, and a normal force up as long as the two downward arrows together.",
+       "caption": "Answer (b), the book. Arrows in the same direction go side by side.",
+       "accel": 0,
+       "forces": [
+        {
+         "label": "<i>F</i><sub>hand</sub> (hand)",
+         "dir": 270,
+         "size": 0.5
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> (Earth)",
+         "dir": 270,
+         "size": 1
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> (table)",
+         "dir": 90,
+         "size": 1.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>One dot can also stand for a system</b> (topic 2.1), such as two stacked boxes. Put the dot at its center of mass. Draw only forces from <em>outside</em> (its <b>environment</b>): Earth’s pull and the floor’s push. Leave out the boxes’ pushes on each other.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>You give a block a quick push and let go. It slides <b>up</b> a rough ramp. Which forces act on it now?</p>",
+     "choices": [
+      "Gravity, a normal force straight out from the ramp, and friction down the slope",
+      "The same three, plus your push up the slope",
+      "The same three, but friction points up the slope",
+      "The same three, but the normal force points straight up"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Only Earth and the ramp act on it, and friction points against the sliding.</b></p><ul><li>Your push ended when you let go.</li><li>The block slides up, so friction points down.</li><li>The normal force tilts with the ramp.</li></ul>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: extra arrows",
+     "html": "<p>Never draw the net force, <i>ma</i>, the velocity, a “centripetal force” (topic 2.9) or a force’s components (its split-up parts) as arrows. Draw only real pushes and pulls.</p>"
+    }
+   ]
+  },
+  {
+   "title": "How long to draw each arrow",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of a box moving right at a steady speed: tension right and friction left are equal; normal force up and gravity down are equal.",
+       "caption": "<b>Steady speed.</b> <i>a</i> = 0, so <i>T</i> and <i>f</i><sub>k</sub> match.",
+       "accel": 0,
+       "forces": [
+        {
+         "label": "<i>T</i> (rope)",
+         "dir": 0,
+         "size": 0.55
+        },
+        {
+         "label": "<i>f</i><sub>k</sub> (floor)",
+         "dir": 180,
+         "size": 0.55
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> (floor)",
+         "dir": 90,
+         "size": 1
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> (Earth)",
+         "dir": 270,
+         "size": 1
+        }
+       ],
+       "long": 70
+      },
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of a box moving right and speeding up: tension right is longer than friction left; normal force up and gravity down are equal. The acceleration points right.",
+       "caption": "<b>Speeding up.</b> <i>a</i> points right, so <i>T</i> is longer.",
+       "accel": {
+        "dir": 0
+       },
+       "forces": [
+        {
+         "label": "<i>T</i> (rope)",
+         "dir": 0,
+         "size": 0.9
+        },
+        {
+         "label": "<i>f</i><sub>k</sub> (floor)",
+         "dir": 180,
+         "size": 0.55
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> (floor)",
+         "dir": 90,
+         "size": 1
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> (Earth)",
+         "dir": 270,
+         "size": 1
+        }
+       ],
+       "long": 70
+      },
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of a box moving right and slowing down: friction left is longer than tension right; normal force up and gravity down are equal. The acceleration points left.",
+       "caption": "<b>Slowing down.</b> <i>a</i> points left, so <i>f</i><sub>k</sub> is longer.",
+       "accel": {
+        "dir": 180
+       },
+       "forces": [
+        {
+         "label": "<i>T</i> (rope)",
+         "dir": 0,
+         "size": 0.27
+        },
+        {
+         "label": "<i>f</i><sub>k</sub> (floor)",
+         "dir": 180,
+         "size": 0.55
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> (floor)",
+         "dir": 90,
+         "size": 1
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> (Earth)",
+         "dir": 270,
+         "size": 1
+        }
+       ],
+       "long": 70
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A longer arrow means a stronger force. This box moves <b>right</b> every time, but the arrows differ. Velocity does not decide which side wins. Acceleration does.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub> = <i>F</i><sub>net</sub>/<i>m</i><sub>sys</sub>",
+       "say": "<p>Newton’s second law (more in topic 2.5). Σ<i>F</i> means “add up all the forces”: the net force. “sys” is the object or system you chose. The acceleration points the same way as the net force.</p>",
+       "sheet": true
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "Lengths follow the acceleration",
+     "html": "<ul><li><b>At rest or at constant velocity</b> (a steady speed in a straight line): opposite arrows balance.</li><li><b>Accelerating:</b> the side the acceleration points to wins.</li></ul><p>Check left–right and up–down separately.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "How long is the gravity arrow? <i>F</i><sub>g</sub> = <i>mg</i>",
+     "start": "<p>Drop a ball. Ignore air resistance.</p>",
+     "steps": [
+      {
+       "text": "<p>In the air, only gravity acts on it. So gravity <em>is</em> the net force.</p>",
+       "eq": "<i>F</i><sub>net</sub> = <i>F</i><sub>g</sub>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of a falling ball: a single arrow, the gravitational force, straight down. Its acceleration, g, also points down.",
+         "caption": "One arrow only.",
+         "accel": {
+          "dir": 270,
+          "label": "<i>a</i> = <i>g</i>"
+         },
+         "forces": [
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ],
+         "long": 60
+        }
+       ]
+      },
+      {
+       "text": "<p>Every falling object speeds up at the same rate, <i>g</i> (topic 1.2).</p>",
+       "eq": "<i>a</i> = <i>g</i>"
+      },
+      {
+       "text": "<p>Put both into <i>a</i> = <i>F</i><sub>net</sub>/<i>m</i>.</p>",
+       "eq": "<i>g</i> = <i>F</i><sub>g</sub>/<i>m</i>"
+      },
+      {
+       "text": "<p>Multiply both sides by <i>m</i>.</p>",
+       "eq": "<i>F</i><sub>g</sub> = <i>mg</i>"
+      }
+     ],
+     "result": "<i>F</i><sub>g</sub> = <i>mg</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>g</sub>",
+       "means": "weight: Earth’s pull on the object, straight down",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of the object",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "10 m/s<sup>2</sup>, the same as 10 N/kg (9.8 is more exact)",
+       "unit": "N/kg"
+      }
+     ],
+     "when": "<p>Any object near Earth’s surface. Earth pulls just as hard when the ball sits still.</p>",
+     "sense": "<p>Twice the mass, twice the weight. A 2 kg book weighs 20 N.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Mass is not weight",
+     "html": "<ul><li><b>Mass</b> (kg) is how much matter there is, the same everywhere.</li><li><b>Weight</b> (N) is a pull. On the Moon it is smaller.</li><li>Change grams to kilograms first: 500 g = 0.500 kg.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Your elevator is moving <b>down</b> and <b>slowing</b> to a stop. How does the floor’s push on you, <i>F</i><sub>N</sub>, compare with your weight?</p>",
+     "choices": [
+      "Smaller, because you are moving down",
+      "Equal, because you stand still on the floor",
+      "Larger, because your acceleration points up",
+      "Zero, because you move with the floor"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Moving down but slowing means <i>a</i> points up, so the up arrow wins.</b></p><ul><li>The direction you move does not decide it.</li><li>You and the floor are slowing down, so <i>a</i> is not zero.</li><li>Zero would mean free fall.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "An elevator car moving upward, drawn as a rectangle hanging from a cable, with a box on its floor. A green velocity arrow beside the car points up.",
+       "caption": "A 20.0 kg box rides up in an elevator. How hard does the floor push on it?",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 80,
+         "x2": 220,
+         "y": 14
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           150,
+           14
+          ],
+          [
+           150,
+           40
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 100,
+         "y": 40,
+         "w": 100,
+         "h": 110,
+         "fill": "none"
+        },
+        {
+         "k": "block",
+         "x": 150,
+         "ground": 150,
+         "w": 44,
+         "h": 32,
+         "label": "box"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          226,
+          120
+         ],
+         "to": [
+          226,
+          70
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        }
+       ],
+       "legend": false
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "derive",
+     "title": "The normal force in an elevator: <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>)",
+     "start": "<p>Two forces act on the box: <i>F</i><sub>N</sub> up and <i>mg</i> down. Call up positive.</p>",
+     "steps": [
+      {
+       "text": "<p>The net force is up minus down.</p>",
+       "eq": "<i>F</i><sub>net</sub> = <i>F</i><sub>N</sub> − <i>mg</i>"
+      },
+      {
+       "text": "<p>Newton’s second law, with both sides multiplied by <i>m</i>, says the net force is <i>ma</i>. Here <i>a</i> is + for up and − for down.</p>",
+       "eq": "<i>F</i><sub>N</sub> − <i>mg</i> = <i>ma</i>"
+      },
+      {
+       "text": "<p>Solve for <i>F</i><sub>N</sub>.</p>",
+       "eq": "<i>F</i><sub>N</sub> = <i>mg</i> + <i>ma</i> = <i>m</i>(<i>g</i> + <i>a</i>)"
+      },
+      {
+       "text": "<p>Try the 20.0 kg box with <i>a</i> = 0, then 2.5 m/s<sup>2</sup> up, then 2.5 m/s<sup>2</sup> down.</p>",
+       "eq": "(20.0 kg)(10 m/s<sup>2</sup>) = 200 N;  (20.0 kg)(12.5 m/s<sup>2</sup>) = 250 N;  (20.0 kg)(7.5 m/s<sup>2</sup>) = 150 N",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram: normal force 200 N up and gravity 200 N down, equal; a = 0.",
+         "caption": "Steady speed, up or down.",
+         "accel": 0,
+         "forces": [
+          {
+           "label": "<i>F</i><sub>N</sub> = 200 N",
+           "dir": 90,
+           "size": 200
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> = 200 N",
+           "dir": 270,
+           "size": 200
+          }
+         ],
+         "long": 78
+        },
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram: normal force 250 N up, longer than gravity 200 N down; acceleration up.",
+         "caption": "Moving up and speeding up.",
+         "accel": {
+          "dir": 90
+         },
+         "forces": [
+          {
+           "label": "<i>F</i><sub>N</sub> = 250 N",
+           "dir": 90,
+           "size": 250
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> = 200 N",
+           "dir": 270,
+           "size": 200
+          }
+         ],
+         "long": 97.5
+        },
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram: normal force 150 N up, shorter than gravity 200 N down; acceleration down.",
+         "caption": "Moving up and slowing down.",
+         "accel": {
+          "dir": 270
+         },
+         "forces": [
+          {
+           "label": "<i>F</i><sub>N</sub> = 150 N",
+           "dir": 90,
+           "size": 150
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> = 200 N",
+           "dir": 270,
+           "size": 200
+          }
+         ],
+         "long": 78
+        }
+       ]
+      }
+     ],
+     "result": "<i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>), with <i>a</i> positive when it points up",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>N</sub>",
+       "means": "the floor’s push, which is what a scale under the object reads",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of the object",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>a</i>",
+       "means": "the elevator’s acceleration: + up, − down",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "free-fall acceleration, 10 m/s<sup>2</sup>",
+       "unit": "m/s<sup>2</sup>"
+      }
+     ],
+     "when": "<p>An object on the level floor of an elevator, with no other up or down forces.</p>",
+     "sense": "<p><i>a</i> = 0 gives <i>F</i><sub>N</sub> = <i>mg</i>. In free fall, <i>a</i> = −<i>g</i> gives <i>F</i><sub>N</sub> = 0: the floor stops pushing.</p>",
+     "more": true
+    },
+    {
+     "kind": "demo",
+     "title": "Ride the elevator",
+     "intro": "<p>A box rides in an elevator. Set its mass and its acceleration (+ up, − down), or press Play.</p>",
+     "params": [
+      {
+       "id": "m",
+       "label": "Mass of the box",
+       "sym": "<i>m</i>",
+       "min": 20,
+       "max": 40,
+       "step": 1,
+       "value": 20,
+       "unit": "kg"
+      },
+      {
+       "id": "a",
+       "label": "Acceleration (+ up, − down)",
+       "sym": "<i>a</i>",
+       "min": -6,
+       "max": 5,
+       "step": 0.5,
+       "value": 2.5,
+       "unit": "m/s²"
+      }
+     ],
+     "values": [
+      {
+       "id": "Fg",
+       "label": "Weight",
+       "sym": "<i>F</i><sub>g</sub> = <i>mg</i>",
+       "expr": "m*10",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "FN",
+       "label": "Normal force (what a scale would read)",
+       "sym": "<i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>)",
+       "expr": "m*(10 + a)",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "Fn",
+       "label": "Net force, + up",
+       "sym": "<i>F</i><sub>N</sub> − <i>F</i><sub>g</sub>",
+       "expr": "FN - Fg",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "r",
+       "label": "Normal force ÷ weight",
+       "sym": "<i>F</i><sub>N</sub>/<i>F</i><sub>g</sub>",
+       "expr": "FN/Fg",
+       "digits": 2
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Normal force against the elevator’s acceleration for a {m|0} kg box: a straight line of slope {m|0} kg that crosses the weight line, {Fg|0} N, at zero acceleration. The current acceleration, {a|1} m/s², gives {FN|0} N.",
+       "xLabel": "Acceleration <i>a</i>, + up (m/s²)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": -10,
+        "max": 5
+       },
+       "y": {
+        "min": 0,
+        "max": 600
+       },
+       "curves": [
+        {
+         "name": "normal force",
+         "y": "m*(10 + x)",
+         "from": "-10"
+        },
+        {
+         "name": "weight",
+         "y": "m*10",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "a",
+         "y": "FN",
+         "text": "now"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "long": "=0.24*max(FN, Fg)",
+       "alt": "Free-body diagram of the box: the normal force, {FN|0} N, up and the weight, {Fg|0} N, down. The acceleration is {a|1} m/s² (positive is up).",
+       "caption": "Up: <i>F</i><sub>N</sub> = {FN|0} N. Down: <i>F</i><sub>g</sub> = {Fg|0} N. Net force: {Fn|0} N (+ up).",
+       "accel": {
+        "dir": "=if(a > 0, 90, 270)",
+        "zero": "=abs(a) < 0.25"
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>N</sub> = {FN|0} N",
+         "dir": 90,
+         "size": "=FN"
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = {Fg|0} N",
+         "dir": 270,
+         "size": "=Fg"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "a",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>At <i>a</i> = 0 the arrows are equal: a steady speed looks just like standing still.</p>",
+      "<p>When <i>a</i> is up, <i>F</i><sub>N</sub> is longer than <i>F</i><sub>g</sub>. When <i>a</i> is down, it is shorter. The weight never changes.</p>",
+      "<p>The graph is a straight line with slope <i>m</i>. It reaches zero at <i>a</i> = −10 m/s<sup>2</sup>, which is free fall.</p>"
+     ],
+     "more": true
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>F</i><sub>g</sub> = <i>mg</i>",
+     "intro": "<p>Mass in kilograms, weight in newtons, always straight down.</p>",
+     "items": [
+      {
+       "title": "Grams first",
+       "situation": "<p>A can of soup has a mass of 250 g. Find its weight.</p>",
+       "setup": [
+        "<i>m</i> = 0.250 kg",
+        "<i>F</i><sub>g</sub> = (0.250 kg)(10 N/kg) = 2.5 N, down"
+       ],
+       "note": "<p>If you left the mass as 250, you would get 2,500 N, the weight of a small horse.</p>"
+      },
+      {
+       "title": "From weight back to mass",
+       "situation": "<p>A crate weighs 500 N. What is its mass?</p>",
+       "setup": [
+        "<i>m</i> = <i>F</i><sub>g</sub>/<i>g</i> = (500 N)/(10 N/kg) = 50 kg"
+       ],
+       "note": "<p>Units check: N ÷ (N/kg) = kg.</p>"
+      },
+      {
+       "title": "On the Moon",
+       "situation": "<p>An astronaut has a mass of 60 kg. On the Moon <i>g</i> = 1.6 N/kg. Find her mass and her weight there.</p>",
+       "setup": [
+        "mass: still 60 kg",
+        "<i>F</i><sub>g</sub> = (60 kg)(1.6 N/kg) = 96 N"
+       ],
+       "note": "<p>On Earth she weighs (60 kg)(10 N/kg) = 600 N. Her mass did not change; the pull did.</p>"
+      },
+      {
+       "title": "Is <i>a</i> always <i>g</i>?",
+       "situation": "<p>A 0.50 kg book rests on a table. Is its weight <i>mg</i>? Is its acceleration <i>g</i>?</p>",
+       "setup": [
+        "weight: (0.50 kg)(10 N/kg) = 5.0 N, so yes",
+        "acceleration: 0, so no"
+       ],
+       "note": "<p><i>F</i><sub>g</sub> = <i>mg</i> always gives Earth’s pull. The acceleration is <i>g</i> only when gravity is the only force.</p>"
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "A braking car",
+     "problem": "<p>A 1,200 kg car moves right on a level road. It brakes, without skidding, and slows down at 5.0 m/s<sup>2</sup>. Ignore air resistance. Find each force and compare the arrow lengths.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A car on a level road. A green velocity arrow above it points right; an orange acceleration arrow points left.",
+       "caption": "Moving right, slowing down: the acceleration points left.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 300,
+         "y": 125
+        },
+        {
+         "k": "cart",
+         "x": 150,
+         "ground": 125,
+         "w": 80,
+         "h": 30,
+         "label": "car"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          165,
+          60
+         ],
+         "to": [
+          225,
+          60
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          135,
+          60
+         ],
+         "to": [
+          95,
+          60
+         ],
+         "kind": "acc",
+         "label": "<i>a</i> = 5.0 m/s<sup>2</sup>"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Earth pulls down. The road pushes up (<i>F</i><sub>N</sub>) and also backward along itself. The tires do not skid, so that is static friction, <i>f</i><sub>s</sub>.</p>",
+      "<p>Up–down: no acceleration, so <i>F</i><sub>N</sub> = <i>F</i><sub>g</sub> = <i>mg</i> = (1,200 kg)(10 m/s<sup>2</sup>) = 12,000 N.</p>",
+      "<p>Left–right: slowing down while moving right means <i>a</i> points left. Friction is the only force that way, so <i>f</i><sub>s</sub> = <i>ma</i> = (1,200 kg)(5.0 m/s<sup>2</sup>) = 6,000 N.</p>",
+      "<p>Compare: 6,000 N is half of 12,000 N, so the friction arrow is half as long as the weight arrow.</p>"
+     ],
+     "answer": "<p><i>F</i><sub>N</sub> = <i>F</i><sub>g</sub> = 1.2 × 10<sup>4</sup> N; <i>f</i><sub>s</sub> = 6.0 × 10<sup>3</sup> N, to the left.</p>",
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of a braking car moving right: normal force 12,000 N up, gravity 12,000 N down, and static friction 6,000 N to the left, half as long as the vertical arrows. The acceleration points left.",
+       "caption": "The braking car: friction is half as long as the weight.",
+       "accel": {
+        "dir": 180
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>N</sub> = 12,000 N",
+         "dir": 90,
+         "size": 12000
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 12,000 N",
+         "dir": 270,
+         "size": 12000
+        },
+        {
+         "label": "<i>f</i><sub>s</sub> = 6,000 N",
+         "dir": 180,
+         "size": 6000
+        }
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Weight measured with a spring scale against mass for five masses from 0.100 kg to 0.500 kg. The points lie on a straight line through the origin with slope 10 newtons per kilogram.",
+       "caption": "Weight against mass. Slope = (5.0 N)/(0.500 kg) = 10 N/kg = <i>g</i>.",
+       "xLabel": "Mass <i>m</i> (kg)",
+       "yLabel": "Weight <i>F</i><sub>g</sub> (N)",
+       "x": {
+        "min": 0,
+        "max": 0.6
+       },
+       "y": {
+        "min": 0,
+        "max": 6
+       },
+       "series": [
+        {
+         "name": "measured",
+         "pts": [
+          [
+           0.1,
+           0.99
+          ],
+          [
+           0.2,
+           2.02
+          ],
+          [
+           0.3,
+           2.97
+          ],
+          [
+           0.4,
+           4.02
+          ],
+          [
+           0.5,
+           4.99
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best-fit line",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.55,
+           5.5
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "lab",
+     "title": "Weight against mass",
+     "html": "<p>Set a spring scale to zero, then hang known masses from it and read each weight. Plot weight against mass. The points fall on a straight line through the origin, so weight is proportional to mass. The slope is <i>g</i>.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "The normal force is not always the weight",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A thin board rests on two bricks with a box in its middle. The board bends down under the box; a dashed straight line shows where the board was before the box was set on it. Arrows on the box: the board’s upward push and Earth’s downward pull, equal in length.",
+       "caption": "The board bends until its push balances the box’s weight. A table bends too, just far too little to see.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 310,
+         "y": 150
+        },
+        {
+         "k": "rect",
+         "x": 18,
+         "y": 106,
+         "w": 30,
+         "h": 44
+        },
+        {
+         "k": "rect",
+         "x": 262,
+         "y": 106,
+         "w": 30,
+         "h": 44
+        },
+        {
+         "k": "line",
+         "from": [
+          24,
+          106
+         ],
+         "to": [
+          286,
+          106
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           24,
+           106
+          ],
+          [
+           155,
+           136
+          ],
+          [
+           286,
+           106
+          ]
+         ],
+         "smooth": true
+        },
+        {
+         "k": "block",
+         "id": "b",
+         "x": 155,
+         "ground": 121,
+         "w": 46,
+         "h": 30,
+         "label": "box"
+        },
+        {
+         "k": "forces",
+         "on": "b",
+         "accel": 0,
+         "long": 42,
+         "list": [
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 90,
+           "size": 1
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 92,
+         "text": "unbent",
+         "size": 11,
+         "muted": true
+        }
+       ],
+       "legend": false
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>How does a table know how hard to push? It bends a tiny bit. A heavier load bends it more, so it pushes back harder. The normal force is <b>as big as it needs to be</b>. With no acceleration up or down, find it by balancing the up and down arrows.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A child on the right pulls a sled to the right across level snow with a rope that rises at 30 degrees above level. A green velocity arrow points right.",
+       "caption": "A rope pulls a 10 kg sled over level snow at a steady speed. It pulls with 50 N, at 30° above level. (The exam says “above the horizontal”.)",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 310,
+         "y": 150
+        },
+        {
+         "k": "block",
+         "id": "s",
+         "x": 80,
+         "ground": 150,
+         "w": 70,
+         "h": 26,
+         "label": "sled"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           115,
+           132
+          ],
+          [
+           192.18,
+           87.44
+          ]
+         ]
+        },
+        {
+         "k": "person",
+         "x": 214.18,
+         "ground": 150,
+         "h": 92,
+         "arms": "left",
+         "reach": 22
+        },
+        {
+         "k": "angle",
+         "x": 115,
+         "y": 132,
+         "r": 32,
+         "from": 0,
+         "to": 30,
+         "label": "30°"
+        },
+        {
+         "k": "line",
+         "from": [
+          115,
+          132
+         ],
+         "to": [
+          166,
+          132
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 142,
+         "y": 96,
+         "text": "50 N",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          56,
+          106
+         ],
+         "to": [
+          100,
+          106
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        }
+       ],
+       "legend": false
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "The normal force with a slanted rope",
+     "start": "<p>This sled weighs <i>mg</i> = (10 kg)(10 N/kg) = 100 N. Does the snow hold up all of it? Call the rope’s pull <i>F</i> and its angle <i>θ</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>The rope drags the sled forward and also lifts it a little. Split <i>F</i> into those two parts, its <b>components</b> (topic 1.5).</p>",
+       "eq": "upward part = <i>F</i> sin <i>θ</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "A right triangle: the pull F rises to the right at angle theta as the longest side; its level side is F cos theta and its upright side is F sin theta, with a small square at the right angle.",
+         "caption": "The pull <i>F</i> split in two. The upward part is across from <i>θ</i>, so it is <i>F</i> sin <i>θ</i>.",
+         "items": [
+          {
+           "k": "arrow",
+           "from": [
+            30,
+            110
+           ],
+           "to": [
+            142.583,
+            45.0
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            30,
+            110
+           ],
+           "to": [
+            142.583,
+            110
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            142.583,
+            110
+           ],
+           "to": [
+            142.583,
+            45.0
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "text",
+           "x": 78,
+           "y": 64,
+           "text": "<i>F</i>",
+           "anchor": "end",
+           "size": 13
+          },
+          {
+           "k": "text",
+           "x": 90,
+           "y": 126,
+           "text": "<i>F</i> cos <i>θ</i> (forward)",
+           "anchor": "middle",
+           "size": 13
+          },
+          {
+           "k": "text",
+           "x": 152.583,
+           "y": 82,
+           "text": "<i>F</i> sin <i>θ</i> (up)",
+           "anchor": "start",
+           "size": 13
+          },
+          {
+           "k": "angle",
+           "x": 30,
+           "y": 110,
+           "r": 34,
+           "from": 0,
+           "to": 30,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             133.583,
+             110
+            ],
+            [
+             133.583,
+             101
+            ],
+            [
+             142.583,
+             101
+            ]
+           ],
+           "muted": true
+          }
+         ],
+         "legend": false
+        }
+       ]
+      },
+      {
+       "text": "<p>The sled does not move up or down. So the up and down forces balance.</p>",
+       "eq": "<i>F</i><sub>N</sub> + <i>F</i> sin <i>θ</i> = <i>mg</i>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of the sled as a dot: the rope’s pull F up and to the right at 30 degrees, friction to the left, the normal force up, and gravity down, longer than the normal force.",
+         "caption": "Up: <i>F</i><sub>N</sub> and part of <i>F</i>. Down: <i>mg</i>.",
+         "accel": 0,
+         "forces": [
+          {
+           "label": "<i>F</i> (rope)",
+           "dir": 30,
+           "size": 50
+          },
+          {
+           "label": "<i>f</i><sub>k</sub> (snow)",
+           "dir": 180,
+           "size": 43.301
+          },
+          {
+           "label": "<i>F</i><sub>N</sub> (snow)",
+           "dir": 90,
+           "size": 75
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> = <i>mg</i> (Earth)",
+           "dir": 270,
+           "size": 100
+          }
+         ],
+         "long": 90
+        }
+       ]
+      },
+      {
+       "text": "<p>Solve for <i>F</i><sub>N</sub>. The rope carries some of the weight.</p>",
+       "eq": "<i>F</i><sub>N</sub> = <i>mg</i> − <i>F</i> sin <i>θ</i>"
+      },
+      {
+       "text": "<p>Put in the numbers. sin 30° = 0.50.</p>",
+       "eq": "<i>F</i><sub>N</sub> = 100 N − (50 N)(0.50) = 75 N"
+      },
+      {
+       "text": "<p>What if you <em>push</em> down at the same angle? Your push adds to the load.</p>",
+       "eq": "<i>F</i><sub>N</sub> = <i>mg</i> + <i>F</i> sin <i>θ</i>"
+      }
+     ],
+     "result": "slanted pull up: <i>F</i><sub>N</sub> = <i>mg</i> − <i>F</i> sin <i>θ</i>;  slanted push down: <i>F</i><sub>N</sub> = <i>mg</i> + <i>F</i> sin <i>θ</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>N</sub>",
+       "means": "the push from the ground",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>mg</i>",
+       "means": "weight of the object",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>F</i>",
+       "means": "the slanted pull or push",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "its angle from level",
+       "unit": "degrees"
+      }
+     ],
+     "when": "<p>A level surface, with no acceleration and no other forces up or down. If <i>F</i><sub>N</sub> comes out negative, the object has lifted off and <i>F</i><sub>N</sub> is really 0.</p>",
+     "sense": "<p>A level pull (<i>θ</i> = 0) lifts nothing, so <i>F</i><sub>N</sub> = <i>mg</i>.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Pull harder, pull steeper",
+     "intro": "<p>A rope pulls a 10 kg sled (weight 100 N) over frictionless ice.</p>",
+     "params": [
+      {
+       "id": "F",
+       "label": "Pull",
+       "sym": "<i>F</i>",
+       "min": 30,
+       "max": 80,
+       "step": 10,
+       "value": 50,
+       "unit": "N"
+      },
+      {
+       "id": "th",
+       "label": "Angle above level",
+       "sym": "<i>θ</i>",
+       "min": 0,
+       "max": 80,
+       "step": 5,
+       "value": 30,
+       "unit": "°"
+      }
+     ],
+     "values": [
+      {
+       "id": "Fy",
+       "label": "Upward part of the pull",
+       "sym": "<i>F</i> sin <i>θ</i>",
+       "expr": "F*sind(th)",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "FN",
+       "label": "Normal force",
+       "sym": "<i>mg</i> − <i>F</i> sin <i>θ</i>",
+       "expr": "100 - Fy",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Normal force and the upward part of the pull against the rope angle, for a pull of {F|0} N. The normal force starts at 100 N at 0 degrees and falls as the upward part rises from 0. At {th|0} degrees they are {FN|0} N and {Fy|0} N.",
+       "xLabel": "Rope angle <i>θ</i> (°)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": 0,
+        "max": 90
+       },
+       "y": {
+        "min": 0,
+        "max": 100
+       },
+       "curves": [
+        {
+         "name": "normal force",
+         "var": "q",
+         "y": "100 - F*sind(q)"
+        },
+        {
+         "name": "upward part of the pull",
+         "var": "q",
+         "y": "F*sind(q)",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "th",
+         "y": "FN",
+         "text": ""
+        },
+        {
+         "x": "th",
+         "y": "Fy",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "long": 100,
+       "alt": "Free-body diagram of the sled: the pull {F|0} N at {th|0} degrees above level, the normal force {FN|0} N up and the weight 100 N down. The acceleration points right.",
+       "caption": "Up: {FN|0} N from the ice and {Fy|0} N from the rope. Down: 100 N.",
+       "accel": {
+        "dir": 0
+       },
+       "forces": [
+        {
+         "label": "<i>F</i> = {F|0} N",
+         "dir": "=th",
+         "size": "=F"
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> = {FN|0} N",
+         "dir": 90,
+         "size": "=FN"
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 100 N",
+         "dir": 270,
+         "size": 100
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "th",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Raise the angle. The rope lifts more and the ice pushes less. Together they always make 100 N.</p>",
+      "<p>At 0°, <i>F</i><sub>N</sub> stays 100 N however hard you pull.</p>"
+     ]
+    },
+    {
+     "kind": "setups",
+     "title": "Finding the normal force",
+     "intro": "<p>How big is <i>F</i><sub>N</sub> each time? Draw it, then balance up and down.</p>",
+     "items": [
+      {
+       "title": "A downward push at an angle",
+       "situation": "<p>You push a 15 kg lawn mower at a steady speed. The push is 80 N, aimed 30° below level.</p>",
+       "setup": [
+        "<i>mg</i> = (15 kg)(10 N/kg) = 150 N",
+        "<i>F</i><sub>N</sub> = <i>mg</i> + <i>F</i> sin <i>θ</i>",
+        "<i>F</i><sub>N</sub> = 150 N + (80 N)(0.50) = 190 N"
+       ]
+      },
+      {
+       "title": "Against a ceiling",
+       "situation": "<p>A hand pushes up with 15 N on a book that weighs 5 N, holding it against a ceiling.</p>",
+       "setup": [
+        "up = down:  15 N = 5 N + <i>F</i><sub>N</sub>",
+        "<i>F</i><sub>N</sub> = 10 N, pointing down"
+       ],
+       "note": "<p>A surface pushes away from itself, so a ceiling pushes <em>down</em>.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "A person standing on the floor holds a book up against the ceiling with both hands.",
+         "caption": "The hands press the book against the ceiling.",
+         "items": [
+          {
+           "k": "ceiling",
+           "x1": 20,
+           "x2": 200,
+           "y": 20
+          },
+          {
+           "k": "ground",
+           "x1": 20,
+           "x2": 200,
+           "y": 160
+          },
+          {
+           "k": "block",
+           "x": 110,
+           "y": 29,
+           "w": 64,
+           "h": 18,
+           "label": "book"
+          },
+          {
+           "k": "person",
+           "x": 110,
+           "ground": 160,
+           "h": 108,
+           "arms": "up",
+           "reach": 47
+          }
+         ],
+         "legend": false
+        }
+       ]
+      },
+      {
+       "title": "Two boxes as one system",
+       "situation": "<p>A 3.0 kg box sits on a 5.0 kg box. Find the floor’s push.</p>",
+       "setup": [
+        "<i>m</i> = 3.0 kg + 5.0 kg = 8.0 kg",
+        "<i>F</i><sub>N</sub> = <i>mg</i> = (8.0 kg)(10 N/kg) = 80 N"
+       ],
+       "note": "<p>Only forces from outside the system count.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "setups",
+     "title": "More normal forces",
+     "items": [
+      {
+       "title": "A hand presses down",
+       "situation": "<p>A 2.0 kg book lies on a table. A hand presses straight down on it with 15 N.</p>",
+       "setup": [
+        "<i>F</i><sub>N</sub> = <i>mg</i> + <i>F</i><sub>hand</sub>",
+        "<i>F</i><sub>N</sub> = 20 N + 15 N = 35 N"
+       ],
+       "note": "<p>The table holds up the book <em>and</em> the push.</p>"
+      },
+      {
+       "title": "A hand pulls up",
+       "situation": "<p>A 500 g bag sits on a table. A hand pulls straight up on it with 3.0 N, and it stays on the table.</p>",
+       "setup": [
+        "<i>mg</i> = (0.500 kg)(10 N/kg) = 5.0 N",
+        "<i>F</i><sub>N</sub> + 3.0 N = 5.0 N, so <i>F</i><sub>N</sub> = 2.0 N"
+       ],
+       "note": "<p>Pull with 5.0 N and <i>F</i><sub>N</sub> drops to zero: the bag is about to lift off.</p>"
+      },
+      {
+       "title": "Held against a wall",
+       "situation": "<p>You press a 0.80 kg book against a wall with a level push of 30 N. It stays still. Find <i>F</i><sub>N</sub> and the friction force.</p>",
+       "setup": [
+        "left–right:  <i>F</i><sub>N</sub> = <i>F</i><sub>hand</sub> = 30 N",
+        "up–down:  <i>f</i><sub>s</sub> = <i>mg</i> = (0.80 kg)(10 N/kg) = 8.0 N, up"
+       ],
+       "note": "<p>Here the normal force is sideways and has nothing to do with the weight. Friction holds the book up.</p>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of a book held against a wall on its right: the hand’s push 30 N to the right, the wall’s normal force to the left, static friction up, and gravity 8.0 N down.",
+         "caption": "The book, pressed against a wall on its right.",
+         "accel": 0,
+         "forces": [
+          {
+           "label": "<i>F</i><sub>hand</sub>",
+           "dir": 0,
+           "size": 30
+          },
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 180,
+           "size": 30
+          },
+          {
+           "label": "<i>f</i><sub>s</sub>",
+           "dir": 90,
+           "size": 8
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 8
+          }
+         ],
+         "long": 80
+        }
+       ]
+      },
+      {
+       "title": "The boxes one at a time",
+       "situation": "<p>A 3.0 kg box sits on a 5.0 kg box on the floor. Find every force on each box.</p>",
+       "setup": [
+        "top box:  <i>F</i><sub>N</sub> = <i>mg</i> = 30 N, from the lower box",
+        "lower box, down:  50 N from Earth + 30 N from the top box",
+        "lower box, up:  <i>F</i><sub>N</sub> = 80 N, from the floor"
+       ],
+       "note": "<p>The lower box feels the top box’s <em>push</em>, not its weight. The top box’s weight acts on the top box.</p>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of the top box: the lower box pushes up with 30 N and gravity pulls down with 30 N, equal.",
+         "caption": "The top box.",
+         "accel": 0,
+         "forces": [
+          {
+           "label": "<i>F</i><sub>N</sub> = 30 N (lower box)",
+           "dir": 90,
+           "size": 30
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> = 30 N (Earth)",
+           "dir": 270,
+           "size": 30
+          }
+         ],
+         "long": 50
+        },
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of the lower box: the floor pushes up with 80 N; gravity, 50 N, and the top box’s push, 30 N, both point down.",
+         "caption": "The lower box.",
+         "accel": 0,
+         "forces": [
+          {
+           "label": "<i>F</i><sub>N</sub> = 80 N (floor)",
+           "dir": 90,
+           "size": 80
+          },
+          {
+           "label": "50 N (Earth)",
+           "dir": 270,
+           "size": 50
+          },
+          {
+           "label": "30 N (top box)",
+           "dir": 270,
+           "size": 30
+          }
+         ],
+         "long": 90
+        }
+       ]
+      },
+      {
+       "title": "When the box lifts off",
+       "situation": "<p>A rope pulls a 2.0 kg box with 30 N at 60° above level (sin 60° = 0.87). Find <i>F</i><sub>N</sub>.</p>",
+       "setup": [
+        "upward part: (30 N)(0.87) = 26 N",
+        "weight: 20 N, so the rope wins and the box rises",
+        "<i>F</i><sub>N</sub> = 0, not 20 N − 26 N = −6 N"
+       ],
+       "note": "<p>A surface can only push. A negative answer tells you the box is no longer touching the floor.</p>"
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "check",
+     "q": "<p>You move a wagon over level ground with a force <i>F</i>. First you <b>pull</b> at an angle above level. Then you <b>push</b> with the same <i>F</i>, at the same angle below level. When is the normal force larger?</p>",
+     "choices": [
+      "Pulling, because you are in front of it",
+      "Pushing, because part of the push points down",
+      "The same: it is always <i>mg</i> on level ground",
+      "The same, because <i>F</i> and the angle are the same"
+     ],
+     "answer": 1,
+     "explain": "<p><b>A push aimed downward presses the wagon into the ground.</b></p><ul><li>Front or back does not matter. The up or down part does.</li><li><i>F</i><sub>N</sub> = <i>mg</i> only when nothing else pushes or pulls up or down.</li><li>The sizes match, but one lifts and the other presses.</li></ul>",
+     "more": true,
+     "title": "Quick check: push or pull a wagon?"
+    },
+    {
+     "kind": "example",
+     "title": "Free response: a box pulled at an angle",
+     "problem": "<p>A student pulls a box of mass <i>m</i> over a level floor at constant velocity. The rope is at angle <i>θ</i> above level. The friction force on the box has size <i>f</i>.</p><p>(a) Draw and label the forces on the box. (b) Derive an expression for the rope’s tension <i>T</i> in terms of <i>f</i> and <i>θ</i>. (c) Derive an expression for the normal force in terms of <i>m</i>, <i>g</i>, <i>f</i> and <i>θ</i>. (d) The student lowers the rope until it is level and keeps the speed constant. Does the normal force increase, decrease or stay the same? Justify.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A student on the right pulls a box to the right across a level floor with a rope at angle theta above the horizontal.",
+       "caption": "The box moves right at constant velocity.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 330,
+         "y": 150
+        },
+        {
+         "k": "block",
+         "id": "s",
+         "x": 80,
+         "ground": 150,
+         "w": 70,
+         "h": 26,
+         "label": "box"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           115,
+           132
+          ],
+          [
+           192.18,
+           87.44
+          ]
+         ]
+        },
+        {
+         "k": "person",
+         "x": 214.18,
+         "ground": 150,
+         "h": 92,
+         "arms": "left",
+         "reach": 22
+        },
+        {
+         "k": "angle",
+         "x": 115,
+         "y": 132,
+         "r": 30,
+         "from": 0,
+         "to": 30,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "line",
+         "from": [
+          115,
+          132
+         ],
+         "to": [
+          160,
+          132
+         ],
+         "dash": true,
+         "muted": true
+        }
+       ],
+       "legend": false
+      }
+     ],
+     "steps": [
+      "<p>(a) Four arrows start on the dot: <i>F</i><sub>g</sub> down, <i>F</i><sub>N</sub> up, <i>T</i> at <i>θ</i> above level, <i>f</i> backward. <i>F</i><sub>N</sub> is shorter than <i>F</i><sub>g</sub>, because the rope lifts a little.</p>",
+      "<p>(b) Left–right, no acceleration: <i>T</i> cos <i>θ</i> = <i>f</i>, so <i>T</i> = <i>f</i>/cos <i>θ</i>.</p>",
+      "<p>(c) Up–down, no acceleration: <i>F</i><sub>N</sub> + <i>T</i> sin <i>θ</i> = <i>mg</i>. Put in <i>T</i>: <i>F</i><sub>N</sub> = <i>mg</i> − <i>f</i> sin <i>θ</i>/cos <i>θ</i> = <i>mg</i> − <i>f</i> tan <i>θ</i>.</p>",
+      "<p>(d) It increases. A level rope has no upward part, so <i>F</i><sub>N</sub> and <i>F</i><sub>g</sub> are the only up and down forces. They must balance, so <i>F</i><sub>N</sub> = <i>mg</i>. Before, it was less than <i>mg</i>.</p>"
+     ],
+     "answer": "<p>(a) See the diagram below. (b) <i>T</i> = <i>f</i>/cos <i>θ</i>. (c) <i>F</i><sub>N</sub> = <i>mg</i> − <i>f</i> tan <i>θ</i>. (d) It increases, to <i>mg</i>.</p>",
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the box: tension T up and to the right at angle theta above the horizontal, friction f to the left, the normal force up, gravity down, longer than the normal force.",
+       "caption": "The diagram for (a): forces only, no components.",
+       "accel": 0,
+       "forces": [
+        {
+         "label": "<i>T</i> (rope)",
+         "dir": 30,
+         "size": 0.4
+        },
+        {
+         "label": "<i>f</i> (floor)",
+         "dir": 180,
+         "size": 0.346
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> (floor)",
+         "dir": 90,
+         "size": 0.8
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> (Earth)",
+         "dir": 270,
+         "size": 1
+        }
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A sign hangs at rest from two strings tied to the ceiling. Each string makes an angle theta above level, marked against dashed level lines.",
+       "caption": "A sign of weight <i>W</i> hangs from two strings, each at <i>θ</i> above level. How hard does each string pull?",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 20,
+         "x2": 320,
+         "y": 22
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           40,
+           22
+          ],
+          [
+           140,
+           79.735
+          ]
+         ]
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           300,
+           22
+          ],
+          [
+           200,
+           79.735
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "id": "sg",
+         "x": 140,
+         "y": 79.735,
+         "w": 60,
+         "h": 36,
+         "label": "SALE"
+        },
+        {
+         "k": "angle",
+         "x": 140,
+         "y": 79.735,
+         "r": 24,
+         "from": 150,
+         "to": 180,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "angle",
+         "x": 200,
+         "y": 79.735,
+         "r": 24,
+         "from": 0,
+         "to": 30,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "line",
+         "from": [
+          100,
+          79.735
+         ],
+         "to": [
+          140,
+          79.735
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          200,
+          79.735
+         ],
+         "to": [
+          240,
+          79.735
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 64,
+         "y": 60,
+         "text": "string 1",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 276,
+         "y": 60,
+         "text": "string 2",
+         "size": 11,
+         "muted": true
+        }
+       ],
+       "legend": false
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "derive",
+     "title": "A sign on two strings: <i>T</i> = <i>W</i>/(2 sin <i>θ</i>)",
+     "start": "<p>The sign is at rest and both strings are at the same angle, so they pull equally hard. Call each pull <i>T</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Split each pull into a sideways part and an upward part.</p>",
+       "eq": "sideways: <i>T</i> cos <i>θ</i>;  up: <i>T</i> sin <i>θ</i>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of the hanging sign as a dot: two equal tensions, one up and to the left at 30 degrees above level, one up and to the right at 30 degrees above level, and the weight W straight down.",
+         "caption": "The sign. Each string is at <i>θ</i> above level.",
+         "accel": 0,
+         "forces": [
+          {
+           "label": "<i>T</i> (string 1)",
+           "dir": 150,
+           "size": 1
+          },
+          {
+           "label": "<i>T</i> (string 2)",
+           "dir": 30,
+           "size": 1
+          },
+          {
+           "label": "<i>W</i> (Earth)",
+           "dir": 270,
+           "size": 1
+          }
+         ],
+         "long": 80
+        }
+       ]
+      },
+      {
+       "text": "<p>One string pulls left and the other pulls right, so the sideways parts cancel.</p>"
+      },
+      {
+       "text": "<p>The two upward parts together hold up the weight.</p>",
+       "eq": "2<i>T</i> sin <i>θ</i> = <i>W</i>"
+      },
+      {
+       "text": "<p>Solve for <i>T</i>.</p>",
+       "eq": "<i>T</i> = <i>W</i>/(2 sin <i>θ</i>)"
+      }
+     ],
+     "result": "<i>T</i> = <i>W</i>/(2 sin <i>θ</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>T</i>",
+       "means": "tension in each string",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>W</i>",
+       "means": "weight of the hanging object, <i>mg</i>",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "angle of each string above level",
+       "unit": "degrees"
+      }
+     ],
+     "when": "<p>Two strings at the same angle, holding something at rest. With different angles, balance left–right and up–down yourself.</p>",
+     "sense": "<p>Straight up (<i>θ</i> = 90°), each string holds half the weight. At 30°, sin <i>θ</i> = 0.50, so each pulls with the whole weight <i>W</i>.</p>",
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Tension in each of two symmetric strings, divided by the weight, against the string angle above the horizontal: about 5.7 at 5 degrees, falling steeply to 1 at 30 degrees and leveling off at 0.5 at 90 degrees.",
+       "caption": "Tension compared with weight. The flatter the strings, the harder they pull.",
+       "xLabel": "String angle <i>θ</i> above level (°)",
+       "yLabel": "Tension ÷ weight, <i>T</i>/<i>W</i>",
+       "x": {
+        "min": 0,
+        "max": 90
+       },
+       "y": {
+        "min": 0,
+        "max": 6
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           5,
+           5.737
+          ],
+          [
+           5.5,
+           5.217
+          ],
+          [
+           6,
+           4.783
+          ],
+          [
+           6.5,
+           4.417
+          ],
+          [
+           7,
+           4.103
+          ],
+          [
+           8,
+           3.593
+          ],
+          [
+           9,
+           3.196
+          ],
+          [
+           10,
+           2.879
+          ],
+          [
+           12,
+           2.405
+          ],
+          [
+           14,
+           2.067
+          ],
+          [
+           17,
+           1.71
+          ],
+          [
+           20,
+           1.462
+          ],
+          [
+           25,
+           1.183
+          ],
+          [
+           30,
+           1.0
+          ],
+          [
+           40,
+           0.778
+          ],
+          [
+           50,
+           0.653
+          ],
+          [
+           60,
+           0.577
+          ],
+          [
+           70,
+           0.532
+          ],
+          [
+           80,
+           0.508
+          ],
+          [
+           90,
+           0.5
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 30,
+         "y": 1,
+         "text": "30°"
+        }
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "setups",
+     "title": "More hanging objects",
+     "intro": "<p>Split every slanted rope. Balance left–right, then up–down.</p>",
+     "items": [
+      {
+       "title": "Two different angles",
+       "situation": "<p>A 10 kg box (<i>mg</i> = 100 N) hangs from strings at 30° and 60° above level. Find both tensions.</p>",
+       "setup": [
+        "left–right:  <i>T</i><sub>1</sub> cos 30° = <i>T</i><sub>2</sub> cos 60°, so <i>T</i><sub>2</sub> = (0.866/0.500)<i>T</i><sub>1</sub> = 1.732<i>T</i><sub>1</sub>",
+        "up–down:  0.500<i>T</i><sub>1</sub> + 0.866<i>T</i><sub>2</sub> = 100 N",
+        "0.500<i>T</i><sub>1</sub> + (0.866)(1.732<i>T</i><sub>1</sub>) = 2.00<i>T</i><sub>1</sub> = 100 N",
+        "<i>T</i><sub>1</sub> = 50 N and <i>T</i><sub>2</sub> = 1.732(50 N) = 87 N"
+       ],
+       "note": "<p>The steeper string pulls harder and does most of the lifting.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "A box hangs from two strings that meet at its top. String 1 rises to the left at 30 degrees, string 2 rises to the right at 60 degrees.",
+         "caption": "Different angles, so different tensions.",
+         "items": [
+          {
+           "k": "ceiling",
+           "x1": 0,
+           "x2": 250,
+           "y": 20
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             165,
+             110
+            ],
+            [
+             9.115,
+             20
+            ]
+           ]
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             165,
+             110
+            ],
+            [
+             216.962,
+             20
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            110,
+            110
+           ],
+           "to": [
+            215,
+            110
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "block",
+           "x": 165,
+           "y": 125,
+           "w": 56,
+           "h": 30,
+           "label": "10 kg"
+          },
+          {
+           "k": "angle",
+           "x": 165,
+           "y": 110,
+           "r": 34,
+           "from": 150,
+           "to": 180,
+           "label": "30°"
+          },
+          {
+           "k": "angle",
+           "x": 165,
+           "y": 110,
+           "r": 22,
+           "from": 0,
+           "to": 60,
+           "label": "60°"
+          },
+          {
+           "k": "text",
+           "x": 84,
+           "y": 46,
+           "text": "<i>T</i><sub>1</sub>",
+           "size": 13
+          },
+          {
+           "k": "text",
+           "x": 214,
+           "y": 50,
+           "text": "<i>T</i><sub>2</sub>",
+           "size": 13
+          }
+         ],
+         "legend": false
+        }
+       ]
+      },
+      {
+       "title": "How flat before it breaks?",
+       "situation": "<p>A 60 N sign hangs from two strings at equal angles. Each string breaks at 50 N. What is the smallest safe angle?</p>",
+       "setup": [
+        "50 N = (60 N)/(2 sin <i>θ</i>)",
+        "sin <i>θ</i> = 60/100 = 0.60, so <i>θ</i> = 37°"
+       ],
+       "note": "<p>Flatter strings pull harder, so any smaller angle breaks them.</p>"
+      },
+      {
+       "title": "One string is level",
+       "situation": "<p>A 40 N lamp hangs from a knot. A level string and a string at 53° above level hold the knot. Find both tensions (sin 53° = 0.80, cos 53° = 0.60).</p>",
+       "setup": [
+        "up–down:  <i>T</i><sub>2</sub>(0.80) = 40 N, so <i>T</i><sub>2</sub> = 50 N",
+        "left–right:  <i>T</i><sub>1</sub> = <i>T</i><sub>2</sub>(0.60) = 30 N"
+       ],
+       "note": "<p><i>W</i>/(2 sin <i>θ</i>) does not work here, because the angles differ. A level string lifts nothing.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "A lamp hangs on a cord from a knot. A level string runs from the knot to a wall on the left; a second string rises from the knot to the ceiling at 53 degrees above level.",
+         "caption": "The knot is at rest, so its forces balance.",
+         "items": [
+          {
+           "k": "wall",
+           "x": 10,
+           "y1": 20,
+           "y2": 150,
+           "side": "left"
+          },
+          {
+           "k": "ceiling",
+           "x1": 10,
+           "x2": 230,
+           "y": 20
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             10,
+             90
+            ],
+            [
+             120,
+             90
+            ]
+           ]
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             120,
+             90
+            ],
+            [
+             172.749,
+             20
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            120,
+            90
+           ],
+           "to": [
+            180,
+            90
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "angle",
+           "x": 120,
+           "y": 90,
+           "r": 24,
+           "from": 0,
+           "to": 53,
+           "label": "53°"
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             120,
+             90
+            ],
+            [
+             120,
+             118
+            ]
+           ]
+          },
+          {
+           "k": "ball",
+           "x": 120,
+           "y": 130,
+           "r": 12
+          },
+          {
+           "k": "text",
+           "x": 140,
+           "y": 131,
+           "text": "40 N",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 62,
+           "y": 78,
+           "text": "<i>T</i><sub>1</sub>",
+           "size": 13
+          },
+          {
+           "k": "text",
+           "x": 136,
+           "y": 42,
+           "text": "<i>T</i><sub>2</sub>",
+           "size": 13
+          }
+         ],
+         "legend": false
+        }
+       ]
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Ramps: tilt your axes",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A block on a frictionless ramp that rises to the right at angle theta, held still by a rope that runs up along the ramp to a peg. Arrows on the block: tension up the slope along the rope, the normal force straight out from the ramp, and gravity straight down.",
+       "caption": "A rope holds a block still on a frictionless ramp. How hard does it pull, and how hard does the ramp push?",
+       "items": [
+        {
+         "k": "incline",
+         "id": "r",
+         "x": 20,
+         "y": 190,
+         "w": 225.167,
+         "angle": 30
+        },
+        {
+         "k": "block",
+         "id": "b",
+         "on": "r",
+         "at": 0.42,
+         "w": 44,
+         "h": 30
+        },
+        {
+         "k": "block",
+         "on": "r",
+         "at": 0.95,
+         "w": 8,
+         "h": 30
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           126.123,
+           111.41
+          ],
+          [
+           222.944,
+           55.51
+          ]
+         ]
+        },
+        {
+         "k": "forces",
+         "on": "b",
+         "accel": 0,
+         "long": 64,
+         "list": [
+          {
+           "label": "<i>T</i>",
+           "dir": 30,
+           "size": 0.5
+          },
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 120,
+           "size": 0.866
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        }
+       ],
+       "legend": false
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Point one axis along the acceleration.</b> Cut the rope and the block speeds up along the slope. So tilt your axes: +<i>x</i> up the slope, +<i>y</i> straight out from it. Now <i>T</i> and <i>F</i><sub>N</sub> each lie on an axis, and only gravity needs splitting.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Splitting gravity on a ramp",
+     "start": "<p>Gravity is <i>mg</i>, straight down. The ramp is tilted at <i>θ</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Find <i>θ</i> twice in the picture. The second <i>θ</i> is between gravity and the line straight into the ramp.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "A block on a ramp tilted at theta. Tilted axes at the block: +x up along the slope, +y straight out from the slope. A gravity arrow points straight down. A dashed line continues the +y axis into the ramp; the angle between it and gravity is marked theta.",
+         "caption": "On a flat floor, gravity points straight into the floor. Tilt the floor by <i>θ</i>, and the “straight in” line (dashed) turns by <i>θ</i> too.",
+         "items": [
+          {
+           "k": "incline",
+           "id": "r",
+           "x": 10,
+           "y": 180,
+           "w": 260,
+           "angle": 30
+          },
+          {
+           "k": "block",
+           "id": "b",
+           "on": "r",
+           "at": 0.5,
+           "w": 40,
+           "h": 30
+          },
+          {
+           "k": "line",
+           "from": [
+            132.5,
+            91.954
+           ],
+           "to": [
+            193.122,
+            56.954
+           ],
+           "arrow": true
+          },
+          {
+           "k": "text",
+           "x": 203.514,
+           "y": 46.954,
+           "text": "+<i>x</i>",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "from": [
+            132.5,
+            91.954
+           ],
+           "to": [
+            101.5,
+            38.261
+           ],
+           "arrow": true
+          },
+          {
+           "k": "text",
+           "x": 95.5,
+           "y": 27.868,
+           "text": "+<i>y</i>",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "from": [
+            132.5,
+            91.954
+           ],
+           "to": [
+            160.5,
+            140.452
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "arrow",
+           "from": [
+            132.5,
+            91.954
+           ],
+           "to": [
+            132.5,
+            149.954
+           ],
+           "kind": "force",
+           "label": "<i>F</i><sub>g</sub>"
+          },
+          {
+           "k": "angle",
+           "x": 132.5,
+           "y": 91.954,
+           "r": 36,
+           "from": 270,
+           "to": 300,
+           "label": "<i>θ</i>"
+          }
+         ],
+         "legend": false
+        }
+       ]
+      },
+      {
+       "text": "<p>Draw <i>mg</i> as the longest side of a right triangle. The part into the ramp is next to <i>θ</i>, so it takes the cosine.</p>",
+       "eq": "into the ramp: <i>mg</i> cos <i>θ</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "alt": "A right triangle of forces: the gravity arrow mg straight down is the hypotenuse. From its tail a dashed component runs into the slope, perpendicular to it, with length mg cos theta; from there a dashed component runs down the slope, with length mg sin theta, ending at the tip of mg. The angle theta is at the tail, between mg and the perpendicular component; a small square marks the right angle.",
+         "caption": "Next to <i>θ</i>: <i>mg</i> cos <i>θ</i>. Across from <i>θ</i>: <i>mg</i> sin <i>θ</i>.",
+         "items": [
+          {
+           "k": "arrow",
+           "from": [
+            110,
+            16
+           ],
+           "to": [
+            110,
+            166
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            110,
+            16
+           ],
+           "to": [
+            174.952,
+            128.5
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            174.952,
+            128.5
+           ],
+           "to": [
+            110,
+            166
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "text",
+           "x": 100,
+           "y": 98.5,
+           "text": "<i>mg</i>",
+           "anchor": "end",
+           "size": 13
+          },
+          {
+           "k": "text",
+           "x": 156.476,
+           "y": 68.25,
+           "text": "<i>mg</i> cos <i>θ</i>",
+           "anchor": "start",
+           "size": 13
+          },
+          {
+           "k": "text",
+           "x": 154.476,
+           "y": 163.25,
+           "text": "<i>mg</i> sin <i>θ</i>",
+           "anchor": "start",
+           "size": 13
+          },
+          {
+           "k": "angle",
+           "x": 110,
+           "y": 16,
+           "r": 34,
+           "from": 270,
+           "to": 300,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             169.952,
+             119.84
+            ],
+            [
+             161.292,
+             124.84
+            ],
+            [
+             166.292,
+             133.5
+            ]
+           ],
+           "muted": true
+          }
+         ],
+         "legend": false
+        }
+       ]
+      },
+      {
+       "text": "<p>The part down the slope is across from <i>θ</i>, so it takes the sine.</p>",
+       "eq": "down the slope: <i>mg</i> sin <i>θ</i>"
+      },
+      {
+       "text": "<p>The block never moves into or off the ramp. So <i>F</i><sub>N</sub> balances the part into it.</p>",
+       "eq": "<i>F</i><sub>N</sub> = <i>mg</i> cos <i>θ</i>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of the block as a dot, with tilted axes beside it: tension up the slope, the normal force straight out from the slope, and gravity straight down.",
+         "caption": "On the diagram, gravity stays one arrow. Its components belong only in your equations.",
+         "accel": 0,
+         "forces": [
+          {
+           "label": "<i>T</i> (rope)",
+           "dir": 30,
+           "size": 0.5
+          },
+          {
+           "label": "<i>F</i><sub>N</sub> (ramp)",
+           "dir": 120,
+           "size": 0.866
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> (Earth)",
+           "dir": 270,
+           "size": 1
+          }
+         ],
+         "tilt": 30,
+         "axes": true
+        }
+       ]
+      },
+      {
+       "text": "<p>Held still, the block does not slide. So the rope balances the part down the slope.</p>",
+       "eq": "<i>T</i> = <i>mg</i> sin <i>θ</i>"
+      }
+     ],
+     "result": "down the slope: <i>mg</i> sin <i>θ</i>;  into the ramp: <i>mg</i> cos <i>θ</i> = <i>F</i><sub>N</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>mg</i>",
+       "means": "weight of the block",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "angle of the ramp above level",
+       "unit": "degrees"
+      },
+      {
+       "sym": "<i>F</i><sub>N</sub>",
+       "means": "normal force from the ramp",
+       "unit": "N"
+      }
+     ],
+     "when": "<p>Any straight ramp. <i>F</i><sub>N</sub> = <i>mg</i> cos <i>θ</i> works only if nothing else pushes into the ramp or pulls away from it.</p>",
+     "sense": "<p>Flat ramp: sin 0 = 0 and cos 0 = 1, so nothing pulls it along and <i>F</i><sub>N</sub> = <i>mg</i>, like a floor.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "A block on a 37° ramp",
+     "problem": "<p>A rope along the slope holds a 5.0 kg block still on a frictionless 37° ramp. Find the tension and the normal force. (sin 37° = 0.60, cos 37° = 0.80)</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A 5.0 kg block on a frictionless ramp that rises to the right at 37 degrees, held still by a rope that runs up along the ramp to a peg.",
+       "caption": "The block is at rest.",
+       "items": [
+        {
+         "k": "incline",
+         "id": "r",
+         "x": 20,
+         "y": 180,
+         "w": 183.686,
+         "angle": 37,
+         "label": "37°"
+        },
+        {
+         "k": "block",
+         "id": "b",
+         "on": "r",
+         "at": 0.45,
+         "w": 50,
+         "h": 30,
+         "label": "5.0 kg"
+        },
+        {
+         "k": "block",
+         "on": "r",
+         "at": 0.95,
+         "w": 8,
+         "h": 30
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           113.597,
+           90.687
+          ],
+          [
+           182.28,
+           38.931
+          ]
+         ]
+        }
+       ],
+       "legend": false
+      }
+     ],
+     "steps": [
+      "<p>Weight: <i>mg</i> = (5.0 kg)(10 N/kg) = 50 N.</p>",
+      "<p>Along the slope: <i>T</i> = <i>mg</i> sin <i>θ</i> = (50 N)(0.60) = 30 N.</p>",
+      "<p>Straight out from the slope: <i>F</i><sub>N</sub> = <i>mg</i> cos <i>θ</i> = (50 N)(0.80) = 40 N.</p>"
+     ],
+     "answer": "<p><i>T</i> = 30 N, up the slope. <i>F</i><sub>N</sub> = 40 N, straight out from the ramp.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Tilt the ramp",
+     "intro": "<p>A rope holds a 5 kg block (weight 50 N) on a frictionless ramp.</p>",
+     "params": [
+      {
+       "id": "th",
+       "label": "Ramp angle",
+       "sym": "<i>θ</i>",
+       "min": 10,
+       "max": 80,
+       "step": 5,
+       "value": 30,
+       "unit": "°"
+      }
+     ],
+     "values": [
+      {
+       "id": "par",
+       "label": "Down the slope = rope’s pull",
+       "sym": "<i>mg</i> sin <i>θ</i>",
+       "expr": "50*sind(th)",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "per",
+       "label": "Into the ramp = normal force",
+       "sym": "<i>mg</i> cos <i>θ</i>",
+       "expr": "50*cosd(th)",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "The part of gravity down the slope and the part into the ramp, against the ramp angle from 0 to 90 degrees. The first rises from 0 to 50 N, the second falls from 50 N to 0, and they cross at 45 degrees. At {th|0} degrees they are {par|0} N and {per|0} N.",
+       "xLabel": "Ramp angle <i>θ</i> (°)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": 0,
+        "max": 90
+       },
+       "y": {
+        "min": 0,
+        "max": 50
+       },
+       "curves": [
+        {
+         "name": "down the slope",
+         "var": "q",
+         "y": "50*sind(q)"
+        },
+        {
+         "name": "into the ramp",
+         "var": "q",
+         "y": "50*cosd(q)",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "th",
+         "y": "par",
+         "text": ""
+        },
+        {
+         "x": "th",
+         "y": "per",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A block on a ramp tilted {th|0} degrees, held by a rope tied to a peg near the top. Arrows on the block: the rope’s pull {par|0} N up the slope, the normal force {per|0} N straight out from the ramp, and the weight 50 N straight down.",
+       "caption": "Rope: {par|0} N. Ramp: {per|0} N. Earth: 50 N.",
+       "items": [
+        {
+         "k": "incline",
+         "id": "r",
+         "x": 20,
+         "y": 250,
+         "w": "=240*cosd(th)",
+         "angle": "=th"
+        },
+        {
+         "k": "block",
+         "id": "b",
+         "on": "r",
+         "at": 0.3,
+         "w": 44,
+         "h": 30
+        },
+        {
+         "k": "block",
+         "on": "r",
+         "at": 0.95,
+         "w": 8,
+         "h": 30
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           "=20 + 94*cosd(th) - 15*sind(th)",
+           "=250 - 94*sind(th) - 15*cosd(th)"
+          ],
+          [
+           "=20 + 224*cosd(th) - 15*sind(th)",
+           "=250 - 224*sind(th) - 15*cosd(th)"
+          ]
+         ]
+        },
+        {
+         "k": "forces",
+         "on": "b",
+         "accel": 0,
+         "long": 104,
+         "list": [
+          {
+           "label": "<i>T</i>",
+           "dir": "=th",
+           "size": "=par"
+          },
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": "=th + 90",
+           "size": "=per"
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 50
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "th",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>A steeper ramp: more of gravity pulls down the slope, and less presses into the ramp.</p>",
+      "<p>At 45° the two parts are equal, 35 N each.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A student says the part of gravity <em>down</em> a gentle 20° ramp is <i>mg</i> cos 20° = 0.94<i>mg</i>. What is wrong?</p>",
+     "choices": [
+      "Nothing",
+      "It should be bigger than <i>mg</i>",
+      "It should be exactly half of <i>mg</i>",
+      "It should be small on a gentle ramp"
+     ],
+     "answer": 3,
+     "explain": "<p><b>A nearly flat ramp is almost a floor, so this part must be small:</b> <i>mg</i> sin 20° = 0.34<i>mg</i>.</p><ul><li><i>mg</i> cos 20° is the part <em>into</em> the ramp.</li><li>A part is never bigger than the whole.</li><li>Half needs a 30° ramp.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Draw and label the forces (not components).”</b> One straight arrow per force, starting on the dot.</li><li><b>Every force, no extras.</b> A net force or <i>ma</i> arrow loses points.</li><li><b>Same direction?</b> Draw them side by side, never overlapping.</li><li><b>Lengths:</b> balanced arrows look equal; bigger forces look longer.</li><li><b>“Derive”:</b> start from <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub> along each axis.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "Cut the rope: <i>a</i> = <i>g</i> sin <i>θ</i>",
+     "start": "<p>The ramp has no friction, and the rope is gone. Take + down the slope, the way the block speeds up.</p>",
+     "steps": [
+      {
+       "text": "<p>Only one part of gravity acts along the slope, so it is the net force.</p>",
+       "eq": "<i>F</i><sub>net</sub> = <i>mg</i> sin <i>θ</i>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of a block sliding on a frictionless ramp: the normal force straight out from the slope and gravity straight down. The acceleration points down the slope.",
+         "caption": "Two forces, and the acceleration points down the slope.",
+         "accel": {
+          "dir": 210
+         },
+         "forces": [
+          {
+           "label": "<i>F</i><sub>N</sub> (ramp)",
+           "dir": 120,
+           "size": 0.866
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> (Earth)",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Use Newton’s second law. The mass cancels.</p>",
+       "eq": "<i>a</i> = <i>F</i><sub>net</sub>/<i>m</i> = <i>mg</i> sin <i>θ</i>/<i>m</i> = <i>g</i> sin <i>θ</i>"
+      }
+     ],
+     "result": "<i>a</i> = <i>g</i> sin <i>θ</i>, down the slope",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>a</i>",
+       "means": "acceleration along the slope",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "free-fall acceleration, 10 m/s<sup>2</sup>",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "angle of the ramp above level",
+       "unit": "degrees"
+      }
+     ],
+     "when": "<p>No friction and no rope, sliding up or down. Topic 2.5 does the other cases.</p>",
+     "sense": "<p>Flat ramp: <i>a</i> = 0. As the ramp nears vertical, <i>a</i> nears <i>g</i>, which is free fall. A heavy block and a light block slide the same way.</p>",
+     "more": true
+    },
+    {
+     "kind": "setups",
+     "title": "More ramps",
+     "intro": "<p>Tilt the axes, split what is slanted, then treat each axis on its own.</p>",
+     "items": [
+      {
+       "title": "No angle given",
+       "situation": "<p>A ramp is 5.0 m long and rises 3.0 m. A 50 kg crate sits on it. Find the two parts of gravity.</p>",
+       "setup": [
+        "sin <i>θ</i> = (3.0 m)/(5.0 m) = 0.60, so cos <i>θ</i> = 0.80",
+        "down the slope: (500 N)(0.60) = 300 N",
+        "into the ramp: (500 N)(0.80) = 400 N"
+       ],
+       "note": "<p>The ramp is the longest side, so sine is height over length. A 3-4-5 triangle gives the cosine: 4/5.</p>"
+      },
+      {
+       "title": "Friction holds it",
+       "situation": "<p>A 12 kg box sits still on a rough 20° ramp (sin 20° = 0.342). How big is the friction force?</p>",
+       "setup": [
+        "<i>f</i><sub>s</sub> = <i>mg</i> sin <i>θ</i> = (120 N)(0.342) = 41 N, up the slope"
+       ],
+       "note": "<p>Friction does the job the rope did. It points against the way the box would slide.</p>"
+      },
+      {
+       "title": "Sliding up",
+       "situation": "<p>After a push, a puck slides <em>up</em> a frictionless 20° ramp. Take + up the slope. Find its acceleration.</p>",
+       "setup": [
+        "only gravity’s part acts along the slope, and it points down it",
+        "<i>a</i> = −<i>g</i> sin <i>θ</i> = −(10 m/s<sup>2</sup>)(0.342) = −3.4 m/s<sup>2</sup>"
+       ],
+       "note": "<p>No force points up the slope, because the push is over. The minus sign means it slows down on the way up.</p>"
+      },
+      {
+       "title": "When <i>F</i><sub>N</sub> = <i>mg</i> cos <i>θ</i> fails",
+       "situation": "<p>You hold a 10 kg box still on a frictionless 30° ramp by pushing <em>level</em>, toward the slope. Find your push and <i>F</i><sub>N</sub>.</p>",
+       "setup": [
+        "along: <i>F</i><sub>app</sub> cos 30° = <i>mg</i> sin 30°, so <i>F</i><sub>app</sub> = (50.0 N)/0.866 = 57.7 N",
+        "into the ramp: <i>F</i><sub>N</sub> = <i>mg</i> cos 30° + <i>F</i><sub>app</sub> sin 30°",
+        "<i>F</i><sub>N</sub> = 86.6 N + 28.9 N = 115.5 N, about 120 N"
+       ],
+       "note": "<p>Part of your push goes into the ramp, so <i>F</i><sub>N</sub> is bigger than <i>mg</i> cos <i>θ</i>. Balancing the arrows always works, even when the shortcut does not.</p>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of a box held on a frictionless 30 degree ramp by a level push to the right: the push, the normal force straight out from the ramp, and gravity 100 N straight down.",
+         "caption": "A level push on a ramp.",
+         "accel": 0,
+         "forces": [
+          {
+           "label": "<i>F</i><sub>app</sub>",
+           "dir": 0,
+           "size": 57.735
+          },
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 120,
+           "size": 115.47
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> = 100 N",
+           "dir": 270,
+           "size": 100
+          }
+         ],
+         "tilt": 30,
+         "axes": true
+        }
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "check",
+     "q": "<p>Four boxes of the same weight <i>W</i> are at rest. Box 1 sits on a floor. Box 2 is on a floor with a hand pushing down on it with <i>W</i>/2. Box 3 is on a floor with a rope pulling up on it with <i>W</i>/2. Box 4 is on a frictionless 60° ramp, held by a rope along the slope. Rank the normal forces, smallest first. (cos 60° = 0.50)</p>",
+     "choices": [
+      "3, then 4, then 1, then 2",
+      "4, then 1, 2 and 3 tied",
+      "3, then 1 and 4 tied, then 2",
+      "3 and 4 tied, then 1, then 2"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Box 1: <i>W</i>. Box 2: <i>W</i> + <i>W</i>/2 = 1.5<i>W</i>. Box 3: <i>W</i> − <i>W</i>/2 = 0.5<i>W</i>. Box 4: <i>W</i> cos 60° = 0.5<i>W</i>.</b></p><ul><li>Boxes 3 and 4 tie exactly.</li><li>Pushing down or pulling up changes the normal force, so 1, 2 and 3 are not equal.</li><li>On a ramp <i>F</i><sub>N</sub> is less than <i>W</i>, so box 4 cannot tie with box 1.</li></ul>",
+     "more": true,
+     "title": "Quick check: rank four normal forces"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Rope tension needed to hold a cart on a frictionless ramp, plotted against the sine of the ramp angle for five angles from 10 to 50 degrees. The points lie on a straight line through the origin with slope 5.0 newtons.",
+       "caption": "Tension against sin <i>θ</i>: a straight line with slope <i>mg</i> = 5.0 N.",
+       "xLabel": "sin <i>θ</i>",
+       "yLabel": "Tension <i>T</i> (N)",
+       "x": {
+        "min": 0,
+        "max": 1
+       },
+       "y": {
+        "min": 0,
+        "max": 5
+       },
+       "series": [
+        {
+         "name": "measured",
+         "pts": [
+          [
+           0.174,
+           0.88
+          ],
+          [
+           0.342,
+           1.69
+          ],
+          [
+           0.5,
+           2.52
+          ],
+          [
+           0.643,
+           3.2
+          ],
+          [
+           0.766,
+           3.84
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best-fit line",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.9,
+           4.5
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "lab",
+     "title": "Tension on a ramp",
+     "html": "<p>Hold a low-friction cart still with a force sensor that pulls along the ramp. Record the tension <i>T</i> at several ramp angles.</p><p><i>T</i> against <i>θ</i> is a curve. Because <i>T</i> = <i>mg</i> sin <i>θ</i>, plot <i>T</i> against <b>sin <i>θ</i></b> instead: now it is a straight line through the origin with slope <i>mg</i>. Here the slope is 5.0 N, so <i>m</i> = (5.0 N)/(10 N/kg) = 0.50 kg.</p><p>Watch out for a rope that is not along the slope, for friction in the wheels, and for a sensor that was not set to zero.</p>",
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Every <b>force</b> comes from another object: gravity from Earth, plus each thing <b>touching</b> your object.",
+  "Gravity points straight down, <i>F</i><sub>N</sub> straight out from the surface, tension along the rope, friction along the surface.",
+  "<b>Free-body diagram:</b> a dot and one labeled arrow per force. No components, no net force.",
+  "At rest or at constant velocity, opposite arrows balance. Otherwise the side the <b>acceleration</b> points to wins.",
+  "Weight is <i>F</i><sub>g</sub> = <i>mg</i>, with <i>g</i> = 10 N/kg.",
+  "<i>F</i><sub>N</sub> is as big as it needs to be: smaller with an upward pull, bigger with a downward push.",
+  "On a ramp, tilt the axes: <i>mg</i> sin <i>θ</i> down the slope, <i>mg</i> cos <i>θ</i> into it."
+ ],
+ "vocab": [
+  {
+   "term": "force",
+   "def": "A push or pull on one object by another, in newtons (N)."
+  },
+  {
+   "term": "contact force",
+   "def": "A force that acts only while two objects touch."
+  },
+  {
+   "term": "net force, <i>F</i><sub>net</sub>",
+   "def": "All the forces on an object added as vectors."
+  },
+  {
+   "term": "weight, <i>F</i><sub>g</sub>",
+   "def": "Earth’s pull on an object, <i>mg</i>."
+  },
+  {
+   "term": "normal force, <i>F</i><sub>N</sub>",
+   "def": "A surface’s push, straight out from the surface."
+  },
+  {
+   "term": "tension, <i>T</i>",
+   "def": "A rope’s pull, along the rope."
+  },
+  {
+   "term": "friction",
+   "def": "A surface’s push along itself: kinetic if the object slides, static if it does not."
+  },
+  {
+   "term": "free-body diagram",
+   "def": "A dot with a labeled arrow for each force on one object or system."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>How do you find every force on an object, and check that each one is real?</p>",
+   "a": "<p>Gravity, then the forces from each thing touching it. For each one, name the object that causes it.</p>"
+  },
+  {
+   "q": "<p>Which way do gravity, the normal force, tension and friction point?</p>",
+   "a": "<p>Gravity: straight down. Normal: straight out from the surface. Tension: along the rope, away from the object. Friction: along the surface, against sliding.</p>"
+  },
+  {
+   "q": "<p>What are the rules for the arrows on a free-body diagram?</p>",
+   "a": "<p>One labeled arrow per force, starting on the dot. Same direction: side by side. Never the net force, <i>ma</i>, velocity or components.</p>"
+  },
+  {
+   "q": "<p>On a free-body diagram, does velocity or acceleration decide the arrow lengths?</p>",
+   "a": "<p>Acceleration. If it is zero, opposite arrows balance. If not, the side it points to wins.</p>"
+  },
+  {
+   "q": "<p>Where does <i>F</i><sub>g</sub> = <i>mg</i> come from?</p>",
+   "a": "<p>In free fall, gravity is the only force and <i>a</i> = <i>g</i>. So <i>a</i> = <i>F</i><sub>net</sub>/<i>m</i> becomes <i>g</i> = <i>F</i><sub>g</sub>/<i>m</i>.</p>"
+  },
+  {
+   "q": "<p>A rope pulls a box over a level floor, slanting up at <i>θ</i>. What is the normal force? Why?</p>",
+   "a": "<p><i>F</i><sub>N</sub> = <i>mg</i> − <i>F</i> sin <i>θ</i>, where <i>F</i> is the pull. The rope holds up part of the weight.</p>"
+  },
+  {
+   "q": "<p>On a ramp at angle <i>θ</i>, how do you point the axes? What are the two parts of gravity?</p>",
+   "a": "<p>One axis along the slope. Down the slope: <i>mg</i> sin <i>θ</i>. Into the ramp: <i>mg</i> cos <i>θ</i>. Check: on a flat ramp sin 0 = 0, so nothing pulls it along.</p>"
+  }
+ ]
+}

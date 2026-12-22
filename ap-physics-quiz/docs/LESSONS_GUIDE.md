@@ -18,7 +18,8 @@ right away: summarized enough to get the point across, while still explaining ex
 the foundations, and helping them picture it. So a quick lesson keeps the version 2 idea (picture, idea, where the
 equation comes from, how it gets set up, a demonstration, a check) and drops the length.
 
-**The core** is what the page shows: 15–20 minutes, about 2,000–2,600 words in all (3,000 is the limit), 3–6 sections.
+**The core** is what the page shows: 15–20 minutes, about 1,800–2,300 words in all, 3–6 sections. Only a
+topic with three or more equations to derive needs more, and 3,000 is the limit. Shorter is better.
 Everything on the topic's "Assessed" line is in the core, once.
 
 **Go deeper** is everything else worth having: mark a block `"more": true` and the page keeps it in a closed box at the
@@ -42,6 +43,7 @@ checked blocks (up to 6,000 words).
 - Say each thing once. No "as we saw", no restating the figure in words, no lists of every special case.
 - No text block over 90 words, and never two text blocks in a row: put a picture, an equation or a question between.
 - Numbers that are easy to follow in your head (g = 10 m/s², masses like 2 kg and 5 kg), so the idea is what stands out.
+- American spelling, as College Board writes it: labeled, gray, meter, center, traveled, modeled.
 - Explanations of checks: one sentence on why the answer is right, then a few words for each wrong choice.
 
 ### Counts for the core
@@ -117,7 +119,7 @@ checked blocks (up to 6,000 words).
 | `figures` | `figures` (1–3) | Drawings: `fbd`, `scene`, `bars` (see `docs/DIAGRAMS.md`), `xy` graphs and `table`s (below). Never `svg`. |
 | `key` | `title?`, `html` | The one or two ideas everything else rests on. One or two per lesson. |
 | `equation` | `items: [{ eq, say, sheet }]` | Each relationship: `eq` (inline markup), `say` (meaning of every symbol, units, when it applies and when it does not), `sheet` (true if it is on the AP Physics 1 equation sheet in that form). |
-| `example` | `title`, `problem`, `figures?`, `steps`, `answer` | A worked example: `steps` are 3–8 items, each one move with the reason for it (choose a system, draw the diagram, pick the equation, substitute with units, check the answer makes sense). |
+| `example` | `title`, `problem`, `figures?`, `steps`, `answer`, `answerFigures?` | A worked example (`answerFigures` appear only with the answer: use them for the finished free-body diagram or graph the student is asked to draw): `steps` are 3–8 items, each one move with the reason for it (choose a system, draw the diagram, pick the equation, substitute with units, check the answer makes sense). |
 | `check` | `q`, `choices` (4), `answer` (0-based index), `explain`, `figures?` | A quick question the student answers before reading on. `explain` says why the answer is right and what mistake leads to each wrong choice. |
 | `trap` | `title?`, `html` | A common mistake: what students do, why it is wrong, how to avoid it. |
 | `detail` | `title?`, `html` | The small things: units and conversions, sign conventions, notation, vocabulary, typical sizes, rounding, what the equation sheet calls a symbol. |

@@ -121,7 +121,7 @@
    "Giving \"the\" velocity of an object without a frame. Fix: name the frame; a passenger sitting on a train has zero velocity relative to the train and the train's velocity relative to the ground.",
    "Thinking that observers in different frames measure different accelerations. Fix: frames moving at constant velocity relative to each other agree on accelerations; only the velocities differ."
   ],
-  "tip": "In justifications, name the frame for every velocity (\"relative to the water\", \"relative to the ground\") and sketch a vector triangle labelled with two-letter subscripts. For crossing-time questions, argue that the motions across and along the river are independent, so only the across component sets the time."
+  "tip": "In justifications, name the frame for every velocity (\"relative to the water\", \"relative to the ground\") and sketch a vector triangle labeled with two-letter subscripts. For crossing-time questions, argue that the motions across and along the river are independent, so only the across component sets the time."
  },
  {
   "topic": "1.5",
@@ -214,7 +214,7 @@
    "Keeping a force on an object from something no longer touching it, like the throw on a ball in flight. Fix: after release only gravity and any touching surfaces act; the object keeps moving because of inertia, not a force.",
    "Arrows of equal length when the object accelerates, or unequal lengths when it moves at constant velocity. Fix: check the lengths against the acceleration; the forces must add to <i>m</i><i>a</i> in its direction and to zero perpendicular to it."
   ],
-  "tip": "On a free-body question, draw only forces, each starting at the dot and labelled with a standard symbol (<i>F</i><sub>g</sub>, <i>F</i><sub>N</sub>, <i>F</i><sub>T</sub>, <i>f</i><sub>k</sub>) and its source, and make the lengths fit the stated motion. Then write Σ<i>F</i> = <i>m</i><i>a</i> for each axis directly from the diagram, so every term matches an arrow."
+  "tip": "On a free-body question, draw only forces, each starting at the dot and labeled with a standard symbol (<i>F</i><sub>g</sub>, <i>F</i><sub>N</sub>, <i>F</i><sub>T</sub>, <i>f</i><sub>k</sub>) and its source, and make the lengths fit the stated motion. Then write Σ<i>F</i> = <i>m</i><i>a</i> for each axis directly from the diagram, so every term matches an arrow."
  },
  {
   "topic": "2.3",

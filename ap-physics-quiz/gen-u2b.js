@@ -313,7 +313,7 @@
         { v: GM * k / (hm * hm), why: 'This uses the altitude, ' + hT + ', as ' + h.v('r') + '. The distance in Newton’s law of gravitation is between centers, so add the radius: ' + h.v('r') + ' = ' + rT + '.' },
         { v: GM * k / (R * R), why: 'This uses the radius alone as ' + h.v('r') + ', which gives the surface value. At an altitude of ' + hT + ' the distance from the center is ' + rT + ', so the ' + noun + ' is weaker.' },
         { v: GM * k / (R * R + hm * hm), why: 'This squares the radius and the altitude separately and adds them. Add the distances first, then square: ' + h.v('r') + '<sup>2</sup> = (' + h.v('R') + ' + ' + h.v('h') + ')<sup>2</sup> = (' + rS + ')<sup>2</sup>.' },
-        { v: GM * k / (rkm * rkm), why: 'This leaves ' + h.v('r') + ' in kilometres. With ' + h.v('G') + ' in N·m<sup>2</sup>/kg<sup>2</sup>, distances must be in metres: ' + rT + ' = ' + rS + '.' }
+        { v: GM * k / (rkm * rkm), why: 'This leaves ' + h.v('r') + ' in kilometers. With ' + h.v('G') + ' in N·m<sup>2</sup>/kg<sup>2</sup>, distances must be in meters: ' + rT + ' = ' + rS + '.' }
       ]
       if (diam) wrong.push({ v: GM * k / Math.pow(2 * R + hm, 2), why: 'This adds the altitude to the diameter. The distance from the center is the radius plus the altitude: ' + h.fix(B.Rkm, 0) + ' km + ' + hT + ' = ' + rT + '.' })
       if (field) {
@@ -341,7 +341,7 @@
         wrong: wrong.map(function (w) { return { text: U(w.v), v: w.v, why: w.why } }),
         solution: look(lookO) + '<p>' + rWhy + '</p><p>' + calc + '.</p><p>' + extra + '</p>',
         takeaway: field ? 'The field ' + h.v('g') + ' = ' + h.v('G') + h.v('M') + '/' + h.v('r') + '<sup>2</sup> depends on the planet and the distance from its center, not on the object placed there.'
-          : 'In Newton’s law of gravitation r is measured from the center: add the altitude to the radius, convert to metres, then square.'
+          : 'In Newton’s law of gravitation r is measured from the center: add the altitude to the radius, convert to meters, then square.'
       }
     }
   })
@@ -723,7 +723,7 @@
   })
 
   // ===============================================================================================================
-  // Figures for the spring lab questions. Lengths are drawn to scale, PX pixels per centimetre.
+  // Figures for the spring lab questions. Lengths are drawn to scale, PX pixels per centimeter.
   var LXS = '<i>x</i>'
   /** One spring drawn twice from the same ceiling: with nothing attached and with a mass hanging at rest. A dashed line marks
       where the end sat with nothing attached, and the stretch x is measured from it. o: { L0, L, x, W, mTag, L0T, xT, val, ... } */
@@ -808,10 +808,10 @@
         var xmT = h.sig(xm, 3) + ' m'
         var wrong = [
           { v: W / (L / 100), why: 'This divides the weight by the spring’s whole length, ' + cm(L) + '. Hooke’s law uses the stretch beyond the natural length: ' + xS + ' = ' + cm(L) + ' − ' + cm(L0) + ' = ' + cm(xc) + '.' },
-          { v: W / xc, why: 'This leaves the stretch in centimetres, which gives N/cm. Convert first: ' + cm(xc) + ' = ' + xmT + ', then ' + kS + ' = ' + N(W) + ' ÷ ' + xmT + '.' },
+          { v: W / xc, why: 'This leaves the stretch in centimeters, which gives N/cm. Convert first: ' + cm(xc) + ' = ' + xmT + ', then ' + kS + ' = ' + N(W) + ' ÷ ' + xmT + '.' },
           { v: mk / xm, why: 'This divides the mass, ' + h.sig(mk, 3) + ' kg, by the stretch. The spring force balances the weight, ' + mgS + ' = ' + N(W) + ', so use the weight in newtons.' },
           { v: mg * gv / xm, why: 'This uses the mass in grams. Convert first: ' + h.fix(mg, 0) + ' g = ' + h.sig(mk, 3) + ' kg, so the weight is ' + N(W) + '.' },
-          { v: W / (xc / 1000), why: 'This converts centimetres to metres by dividing by 1000. There are 100 cm in a metre, so ' + cm(xc) + ' = ' + xmT + '.' },
+          { v: W / (xc / 1000), why: 'This converts centimeters to meters by dividing by 1000. There are 100 cm in a meter, so ' + cm(xc) + ' = ' + xmT + '.' },
           { v: W / (L0 / 100), why: 'This divides by the natural length, ' + cm(L0) + '. The spring force depends on how far the spring is stretched beyond its natural length, which is ' + cm(xc) + '.' }
         ]
         var mgT = h.fix(mg, 0) + ' g'
@@ -827,7 +827,7 @@
           wrong: wrong.map(function (w) { return { text: K(w.v), v: w.v, why: w.why } }),
           solution: look('In the sketch, the same spring is drawn with nothing attached and with the ' + mgT + ' mass hanging at rest, to one scale. The stretch ' + xS + ' runs from the dashed line, where the end sat with nothing attached, to the end of the loaded spring; it is not the whole length. In the free-body diagram the spring force balances gravity, ' + N(W) + ' each.') +
             '<p>The mass hangs at rest, so the spring force balances its weight: ' + kS + xS + ' = ' + mgS + ' = ' + h.sig(mk, 3) + ' kg × ' + gStr(gv) + ' ' + MS2 + ' = ' + N(W) + '.</p><p>' + xS + ' is the stretch beyond the natural length: ' + cm(L) + ' − ' + cm(L0) + ' = ' + cm(xc) + ' = ' + xmT + '.</p><p>' + kS + ' = ' + mgS + ' ÷ ' + xS + ' = ' + N(W) + ' ÷ ' + xmT + ' = ' + K(k) + '.</p>',
-          takeaway: 'In Hooke’s law x is the stretch beyond the natural length, in metres; for a mass hanging at rest, kx = mg.'
+          takeaway: 'In Hooke’s law x is the stretch beyond the natural length, in meters; for a mass hanging at rest, kx = mg.'
         }
       }
 
@@ -843,9 +843,9 @@
           { v: W2 / (L2 / 100), why: 'This treats the whole length, ' + cm(L2) + ', as the stretch caused by the whole ' + h.fix(m2, 0) + ' g mass. The natural length is not given, so use only the changes between the two measurements.' },
           { v: W2 / dLm, why: 'This pairs the whole weight of the ' + h.fix(m2, 0) + ' g mass with the change in length. The extra ' + cm(dL) + ' was caused only by the added ' + h.fix(dm, 0) + ' g, whose weight is ' + N(Wd) + '.' },
           { v: Wd / (L2 / 100), why: 'This uses the added weight but divides by the whole length, ' + cm(L2) + '. The added mass stretched the spring by only ' + cm(L2) + ' − ' + cm(L1) + ' = ' + cm(dL) + '.' },
-          { v: Wd / dL, why: 'This leaves the change in length in centimetres, which gives N/cm. Convert first: ' + cm(dL) + ' = ' + dLmT + '.' },
+          { v: Wd / dL, why: 'This leaves the change in length in centimeters, which gives N/cm. Convert first: ' + cm(dL) + ' = ' + dLmT + '.' },
           { v: dm * gv / dLm, why: 'This uses the added mass in grams. Convert first: ' + h.fix(dm, 0) + ' g = ' + h.sig(dm / 1000, 3) + ' kg, whose weight is ' + N(Wd) + '.' },
-          { v: Wd / (dL / 1000), why: 'This converts centimetres to metres by dividing by 1000. There are 100 cm in a metre, so ' + cm(dL) + ' = ' + dLmT + '.' },
+          { v: Wd / (dL / 1000), why: 'This converts centimeters to meters by dividing by 1000. There are 100 cm in a meter, so ' + cm(dL) + ' = ' + dLmT + '.' },
           { v: W1 / (L1 / 100), why: 'This uses only the first measurement and treats ' + cm(L1) + ' as the stretch. That length includes the spring’s natural length, which is not given, so compare the two measurements instead.' }
         ]
         var t1 = h.fix(m1, 0) + ' g', t2 = h.fix(m2, 0) + ' g'
@@ -861,7 +861,7 @@
           wrong: wrong2.map(function (w) { return { text: K(w.v), v: w.v, why: w.why } }),
           solution: look('In the sketch, the spring holds each mass at rest, drawn to one scale. The ' + t2 + ' mass hangs ' + cm(dL) + ' lower than the ' + t1 + ' mass (Δ' + xS + ', measured from the dashed line). In the free-body diagram of the ' + t2 + ' mass the spring force balances its weight, ' + N(W2) + '; for the ' + t1 + ' mass both forces are ' + N(W1) + '.') +
             '<p>The natural length is not given, so work with changes. Hooke’s law holds for each load, so the change in spring force equals ' + kS + ' times the change in length: Δ' + h.v('F') + ' = ' + kS + 'Δ' + xS + '.</p><p>Δ' + h.v('F') + ' = Δ' + h.v('m') + h.v('g') + ' = ' + h.sig(dm / 1000, 3) + ' kg × ' + gStr(gv) + ' ' + MS2 + ' = ' + N(Wd) + '. Δ' + xS + ' = ' + cm(L2) + ' − ' + cm(L1) + ' = ' + cm(dL) + ' = ' + dLmT + '.</p><p>' + kS + ' = ' + N(Wd) + ' ÷ ' + dLmT + ' = ' + K(k2) + '.</p>',
-          takeaway: 'When the natural length is unknown, use changes: k = (change in force) ÷ (change in length), with the length in metres.'
+          takeaway: 'When the natural length is unknown, use changes: k = (change in force) ÷ (change in length), with the length in meters.'
         }
       }
 
@@ -872,14 +872,14 @@
       for (var i = 0; i <= xmax; i += 4) xt.push(i)
       for (var j = 0; j <= ymax; j += ystep) yt.push(j)
       var dLgm = dLg / 100, dLgT = h.sig(dLgm, 3) + ' m'
-      var fig = { type: 'xy', alt: 'Graph of applied force in newtons against spring length in centimetres. A straight line starts at 0 N at a length of ' + L0g + ' cm and rises steadily to ' + Fe + ' N at a length of ' + Le + ' cm, passing through ' + h.clean(Fe / 2) + ' N at ' + (L0g + dLg / 2) + ' cm.',
+      var fig = { type: 'xy', alt: 'Graph of applied force in newtons against spring length in centimeters. A straight line starts at 0 N at a length of ' + L0g + ' cm and rises steadily to ' + Fe + ' N at a length of ' + Le + ' cm, passing through ' + h.clean(Fe / 2) + ' N at ' + (L0g + dLg / 2) + ' cm.',
         xLabel: 'Spring length (cm)', yLabel: 'Applied force (N)', x: { min: 0, max: xmax, ticks: xt }, y: { min: 0, max: ymax, ticks: yt },
         series: [{ pts: [[L0g, 0], [L0g + dLg / 2, Fe / 2], [Le, Fe]], mode: 'line points' }], grid: true }
       var wrong3 = [
         { v: Fe / (Le / 100), why: 'This divides a force by the whole length read from the axis, as if the line went through the origin. The force is zero at ' + L0g + ' cm, the natural length, so use the slope: Δ' + h.v('F') + ' ÷ Δ' + xS + '.' },
-        { v: kg / 100, why: 'This is the slope in newtons per centimetre. Convert the run to metres first: ' + dLg + ' cm = ' + dLgT + ', so ' + kS + ' = ' + Fe + ' N ÷ ' + dLgT + '.' },
+        { v: kg / 100, why: 'This is the slope in newtons per centimeter. Convert the run to meters first: ' + dLg + ' cm = ' + dLgT + ', so ' + kS + ' = ' + Fe + ' N ÷ ' + dLgT + '.' },
         { v: dLgm / Fe, why: 'This is run over rise, Δ' + xS + ' ÷ Δ' + h.v('F') + '. The spring constant is force per unit stretch, so it is rise (force) over run (length).' },
-        { v: kg * 10, why: 'This converts centimetres to metres by dividing by 1000. There are 100 cm in a metre, so the ' + dLg + ' cm run is ' + dLgT + '.' },
+        { v: kg * 10, why: 'This converts centimeters to meters by dividing by 1000. There are 100 cm in a meter, so the ' + dLg + ' cm run is ' + dLgT + '.' },
         { v: Fe / (L0g / 100), why: 'This divides by the natural length, the point where the line meets the length axis. The stretch that needs ' + Fe + ' N is ' + Le + ' cm − ' + L0g + ' cm = ' + dLg + ' cm.' }
       ]
       var figs3 = pullSpringFigs({ L0: L0g, Le: Le, dL: dLg, Fe: Fe,
@@ -976,8 +976,8 @@
           { v: us * W / k, why: 'This uses the static coefficient. The ' + ob + ' is already sliding, so the friction the spring must balance is kinetic: ' + fkTxt + '.' },
           { v: W / k, why: 'This sets the spring force equal to the ' + ob + '’s weight. The spring pulls horizontally, so it balances the horizontal force, kinetic friction, not the weight.' },
           { v: uk * m / k, why: 'This uses the mass, ' + mT + ', in place of the weight. The normal force is ' + mgS + ' = ' + N(W) + ', so friction is ' + N(fk) + '.' },
-          { v: x / 100, why: 'This solves ' + kS + xS + ' = ' + muK + mgS + ' correctly but leaves the answer in metres: ' + h.sig(x, 3) + ' m is ' + C(x) + ', not ' + h.sig(x, 3) + ' cm.' },
-          { v: x * 10, why: 'This converts metres to centimetres by multiplying by 1000. There are 100 cm in a metre, so ' + h.sig(x, 3) + ' m = ' + C(x) + '.' }
+          { v: x / 100, why: 'This solves ' + kS + xS + ' = ' + muK + mgS + ' correctly but leaves the answer in meters: ' + h.sig(x, 3) + ' m is ' + C(x) + ', not ' + h.sig(x, 3) + ' cm.' },
+          { v: x * 10, why: 'This converts meters to centimeters by multiplying by 1000. There are 100 cm in a meter, so ' + h.sig(x, 3) + ' m = ' + C(x) + '.' }
         ]
         var figsD = dragFigs({ tag: ob, onTable: O[2] !== 'floor', Fs: Fs, fk: fk, W: W, acc: acc, val: N,
           sceneAlt: 'A student drags ' + art(mT) + ' ' + mT + ' ' + O[0] + ' to the right across a level ' + O[2] + ' with a horizontal spring. On the ' + ob + ': the spring force forward, kinetic friction backward along the surface, the normal force up and gravity down. ' + (acc ? 'Its velocity and acceleration point forward.' : 'Its velocity points forward and is constant.'),
@@ -1020,8 +1020,8 @@
             { text: C(Wr * c / kr), v: Wr * c / kr, why: 'This uses cos ' + th + ' for the component along the ramp. With ' + th + ' measured from the horizontal, the along-ramp component of gravity is ' + mgS + ' sin ' + th + '; ' + mgS + ' cos ' + th + ' is balanced by the normal force.' },
             { text: C(Wr / (kr * s)), v: Wr / (kr * s), why: 'This divides by sin ' + th + ' instead of multiplying. The along-ramp component of gravity is smaller than the weight: ' + kS + xS + ' = ' + mgS + ' sin ' + th + '.' },
             { text: C(mr * s / kr), v: mr * s / kr, why: 'This uses the mass, ' + mrT + ', in place of the weight. The along-ramp component of gravity is ' + mgS + ' sin ' + th + ' = ' + N(Wr * s) + '.' },
-            { text: C(xr / 100), v: xr / 100, why: 'This solves ' + kS + xS + ' = ' + mgS + ' sin ' + th + ' correctly but leaves the answer in metres: ' + h.sig(xr, 3) + ' m is ' + C(xr) + '.' },
-            { text: C(xr * 10), v: xr * 10, why: 'This converts metres to centimetres by multiplying by 1000. There are 100 cm in a metre, so ' + h.sig(xr, 3) + ' m = ' + C(xr) + '.' }
+            { text: C(xr / 100), v: xr / 100, why: 'This solves ' + kS + xS + ' = ' + mgS + ' sin ' + th + ' correctly but leaves the answer in meters: ' + h.sig(xr, 3) + ' m is ' + C(xr) + '.' },
+            { text: C(xr * 10), v: xr * 10, why: 'This converts meters to centimeters by multiplying by 1000. There are 100 cm in a meter, so ' + h.sig(xr, 3) + ' m = ' + C(xr) + '.' }
           ],
           solution: look('In the sketch, the spring pulls the ' + obr + ' up the slope and the ramp pushes perpendicular to its surface; there is no friction. In the free-body diagram the spring force, ' + N(Wr * s) + ', balances the dashed ' + mgS + ' sin ' + th + ' along the slope, and the normal force, ' + N(Wr * c) + ', balances ' + mgS + ' cos ' + th + '.') +
             '<p>Forces on the ' + obr + ': gravity ' + mgS + ' (down), the normal force (perpendicular to the ramp) and the spring force ' + kS + xS + ' (up the ramp). Tilt the axes to match the ramp.</p><p>Along the ramp, gravity’s component is ' + mgS + ' sin ' + th + ' = ' + mrT + ' × ' + gStr(gv) + ' ' + MS2 + ' × sin ' + aT + ' = ' + N(Wr * s) + '. The ' + obr + ' is at rest, so ' + kS + xS + ' = ' + N(Wr * s) + ' and ' + xS + ' = ' + N(Wr * s) + ' ÷ ' + krT + ' = ' + h.sig(xr, 3) + ' m = ' + C(xr) + '.</p>',
@@ -1056,7 +1056,7 @@
           { text: C(Wp / (2 * kp)), v: Wp / (2 * kp), why: 'This splits the weight between the two ends of the spring. Each end is pulled with the full ' + mgS + ' = ' + N(Wp) + ', and that is the spring force.' },
           { text: C(mk / kp), v: mk / kp, why: 'This uses the mass, ' + h.sig(mk, 3) + ' kg, in place of the weight. The string pulls with ' + mgS + ' = ' + N(Wp) + '.' },
           { text: C(mg * gv / kp), v: mg * gv / kp, why: 'This uses the mass in grams. Convert first: ' + mgT + ' = ' + h.sig(mk, 3) + ' kg, so the weight is ' + N(Wp) + '.' },
-          { text: C(xp * 10), v: xp * 10, why: 'This converts metres to centimetres by multiplying by 1000. There are 100 cm in a metre, so ' + h.sig(xp, 3) + ' m = ' + C(xp) + '.' }
+          { text: C(xp * 10), v: xp * 10, why: 'This converts meters to centimeters by multiplying by 1000. There are 100 cm in a meter, so ' + h.sig(xp, 3) + ' m = ' + C(xp) + '.' }
         ],
         solution: look('In the sketch, ' + (wall ? 'the string pulls the spring with the tension that holds up the ' + mgT + ' mass, ' + N(Wp) + ', and the wall holds the other end.' : 'each string pulls the spring with the tension that holds up one ' + mgT + ' mass, ' + N(Wp) + '.') + ' The free-body diagrams show a hanging mass (tension up, gravity down, equal) and the light spring, pulled with ' + N(Wp) + ' at each end.') +
           '<p>' + (wall ? 'The hanging mass is at rest, so the tension in the string equals its weight: ' : 'Each hanging mass is at rest, so the tension in its string equals its weight: ') + mgS + ' = ' + h.sig(mk, 3) + ' kg × ' + gStr(gv) + ' ' + MS2 + ' = ' + N(Wp) + '.</p><p>The spring is pulled with ' + N(Wp) + ' at one end and ' + (wall ? 'held by the wall with ' + N(Wp) + ' at the other' : N(Wp) + ' at the other') + '. A spring pulled with ' + h.v('F') + ' at each end has spring force ' + h.v('F') + ' (not 2' + h.v('F') + '), just like a spring scale.</p><p>' + xS + ' = ' + N(Wp) + ' ÷ ' + kpT + ' = ' + h.sig(xp, 3) + ' m = ' + C(xp) + '.</p>',
@@ -1161,7 +1161,7 @@
           { v: mu / 4, why: 'This uses π' + rS + ' for the distance around the circle. The circumference is 2π' + rS + ' (or π times the diameter), so ' + vS + ' = 2π' + rS + '/' + h.v('T') + ' = ' + vT + '.' },
           { v: mu / (Nrev * Nrev), why: 'This uses the total time, ' + tT + ', as the period. The period is the time for one revolution: ' + h.v('T') + ' = ' + tT + ' ÷ ' + Nrev + ' = ' + Tt + '.' },
           { v: mu * gv, why: 'This sets ' + muS + ' equal to ' + v2r + ', the centripetal acceleration. Friction ' + muS + mS + gS + ' must supply ' + mS + v2r + ', so ' + muS + ' = ' + vS + '<sup>2</sup>/(' + gS + rS + ').' },
-          { v: mu * 100, why: 'This leaves ' + rS + ' in centimetres. In SI units ' + rS + ' = ' + rmT + ', which gives ' + vS + ' = ' + vT + ' and a much smaller ' + muS + '.' },
+          { v: mu * 100, why: 'This leaves ' + rS + ' in centimeters. In SI units ' + rS + ' = ' + rmT + ', which gives ' + vS + ' = ' + vT + ' and a much smaller ' + muS + '.' },
           { v: v2 / (gv * rm), why: 'This uses ' + vS + ' instead of ' + vS + '<sup>2</sup> in the centripetal acceleration. The centripetal acceleration is ' + v2r + ', so ' + muS + ' = ' + vS + '<sup>2</sup>/(' + gS + rS + ').' }
         ]
         var figsT = turnFigs({ tag: ob, rc: rc, mu: mu, vL: eq(LV, vT), rL: eq('<i>r</i>', h.fix(rc, 0) + ' cm'),
@@ -1176,7 +1176,7 @@
           wrong: wrongT.map(function (w) { return { text: M(w.v), v: w.v, why: w.why } }),
           solution: look('In the top view, the ' + ob + ' rides around the dashed circle; its velocity is along the circle, but static friction from the turntable and the acceleration point toward the center. In the side-view free-body diagram ' + LN + ' and ' + LG + ' cancel, so friction is the whole net force, ' + mS + v2r + '.') +
             '<p>Period: ' + h.v('T') + ' = ' + tT + ' ÷ ' + Nrev + ' = ' + Tt + '. Speed: ' + vS + ' = 2π' + rS + '/' + h.v('T') + ' = 2π × ' + rmT + ' ÷ ' + Tt + ' = ' + vT + '.</p><p>Static friction is the only horizontal force on the ' + ob + ', so it supplies the centripetal force ' + mS + v2r + '. To keep the ' + ob + ' in place this must not exceed ' + muS + mS + gS + ', so ' + muS + ' ≥ ' + vS + '<sup>2</sup>/(' + gS + rS + ') = (' + vT + ')<sup>2</sup> ÷ (' + gStr(gv) + ' ' + MS2 + ' × ' + rmT + ') = ' + M(mu) + '.</p>',
-          takeaway: 'For an object riding on a turntable, static friction supplies mv<sup>2</sup>/r; find v from 2πr/T with r in metres, and the mass cancels.'
+          takeaway: 'For an object riding on a turntable, static friction supplies mv<sup>2</sup>/r; find v from 2πr/T with r in meters, and the mass cancels.'
         }
       }
 

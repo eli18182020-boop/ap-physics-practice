@@ -12,7 +12,7 @@ momentum, impulse, torque, rotation, rolling, angular momentum, simple harmonic 
 springs are Hooke's law only. Questions in a later unit may use anything from earlier units.
 
 Conventions: **g ≈ 10 m/s²**, the value the AP exam and the student's class use (9.8 and 9.81 are also accepted on the
-exam), in all new lessons, examples and questions; older questions that use 9.8 say so. State the value in every
+exam, and the equation sheet prints 9.8), in all new lessons, examples and questions; older questions that use 9.8 say so. State the value in every
 calculation question. Air resistance is negligible, strings and pulleys are ideal, and frames are inertial unless
 stated.
 

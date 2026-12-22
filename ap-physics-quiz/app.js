@@ -707,7 +707,7 @@
       App.rerender()
     })
   }
-  /** A labelled bar list: rows = [{label, sub, frac (0–1 or null), text, note}] */
+  /** A labeled bar list: rows = [{label, sub, frac (0–1 or null), text, note}] */
   App.unitBars = function (rows) {
     return h('table', { class: 'bars' }, h('tbody', null, rows.map(function (r) {
       return h('tr', { title: r.label + (r.sub ? ' · ' + r.sub : '') + ': ' + r.text + (r.note ? ' (' + r.note + ')' : '') },

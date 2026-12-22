@@ -238,7 +238,7 @@
     })
     tips.forEach(function (t) { if (t.f.label) bd.place(t.f.label, tipSpots(t.x, t.y, t.u[0], t.u[1], t.f.label), { size: o.size || 13 }) })
   }
-  /** The acceleration, drawn apart from the forces: an arrow labelled a, or "a = 0". */
+  /** The acceleration, drawn apart from the forces: an arrow labeled a, or "a = 0". */
   function drawAccel(bd, acc, x, y) {
     if (acc === undefined || acc === null || acc === 'skip') return
     if (acc === 0 || acc.zero) { bd.place(acc.label || '<i>a</i> = 0', [[x + 26, y]], { size: 13, cls: 'dg-ta' }); return }

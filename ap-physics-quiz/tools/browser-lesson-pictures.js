@@ -40,6 +40,13 @@ const lessonText = () => fs.readFileSync(path.join(lessonDir, id + '.json'), 'ut
     if (await all.count()) await all.first().click()
     await p.waitForTimeout(150); await shot(d, 'derive-' + (i + 1))
   }
+  // worked examples: the whole solution shown
+  const exs = p.locator('.lesson .lx-ex')
+  for (let i = 0, n = await exs.count(); i < n; i++) {
+    const d = exs.nth(i), all = d.locator('button:has-text("Show the whole solution")')
+    if (await all.count()) await all.first().click()
+    await p.waitForTimeout(100); await shot(d, 'example-' + (i + 1))
+  }
   // setups: every answer shown
   const sets = p.locator('.lesson .lx-setups-box')
   for (let i = 0, n = await sets.count(); i < n; i++) {

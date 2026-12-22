@@ -275,7 +275,7 @@
 
   function example(b) {
     var steps = b.steps || [], shown = 0
-    var ol = h('ol', { class: 'lx-steps' }), ans = h('div', { class: 'lx-answer', hidden: true }, h('p', { class: 'lx-call-k', text: 'Answer' }), h('div', { class: 'lx-text', rich: b.answer }))
+    var ol = h('ol', { class: 'lx-steps' }), ans = h('div', { class: 'lx-answer', hidden: true }, h('p', { class: 'lx-call-k', text: 'Answer' }), h('div', { class: 'lx-text', rich: b.answer }), b.answerFigures && b.answerFigures.length ? figs(b.answerFigures) : null)
     var live = h('p', { class: 'sr-only', 'aria-live': 'polite' })
     var nextBtn = UI.btn('Show the first step', { kind: 'primary', cls: 'btn-sm', iconEnd: 'right', onclick: function () { reveal(1) } })
     var allBtn = UI.btn('Show the whole solution', { cls: 'btn-sm', onclick: function () { reveal(steps.length) } })
