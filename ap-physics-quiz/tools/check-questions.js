@@ -68,6 +68,11 @@ qs.forEach((q, n) => {
   else q.rationales.forEach((r, i) => markup(w + ' rationale ' + (i + 1), r))
   ;['why', 'solution', 'takeaway'].forEach(k => markup(w + ' ' + k, q[k]))
   if (q.takeaway && q.takeaway.replace(/<[^>]*>/g, '').split(/\s+/).length > 34) errs.push(w + ': takeaway is longer than about 28 words')
+  // The app mixes the choices the next time a question comes up, so the text may not name a choice by its place.
+  if (!q.ordered) ['why', 'solution', 'takeaway'].map(k => [k, q[k]]).concat((q.rationales || []).map((r, i) => ['rationale ' + (i + 1), r])).forEach(([k, s]) => {
+    const m = String(s || '').replace(/<[^>]*>/g, ' ').match(/\b(first|second|third|fourth|last)( two| three)? (choices?|options?|answers?)\b|\b(choices?|options?) [A-D1-4]\b/i)
+    if (m) errs.push(w + ' ' + k + ': “' + m[0] + '” depends on the order of the choices, which the app mixes; say what the choice claims, or set ordered: true')
+  })
   if (q.figures) figs(w + ' figure', q.figures)
   if (!q.explainFigures || !q.explainFigures.length) errs.push(w + ': needs explainFigures (Picture it)')
   else figs(w + ' explain figure', q.explainFigures)

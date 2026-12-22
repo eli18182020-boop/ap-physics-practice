@@ -9,6 +9,8 @@
 
 ## Next, in this order
 1. Practice questions for Units 5–8, in course order, starting with Unit 5 (see the last section here).
+   Topics 5.1–5.3 are written, solved blind and read: they wait in `drafts/mcq-5.1.json` to `mcq-5.3.json` (copy each to
+   `S/t6/TOPIC/mcq.json`, then merge). They are not on the site yet.
 2. Optional: about 25 wide diagrams still have small words on a phone (most of all the force pairs in 2.3);
    `tools/browser-phone-text-size.js` lists them.
 Publish in small batches as reviews finish. The owner pays in usage: run one workflow at a time.

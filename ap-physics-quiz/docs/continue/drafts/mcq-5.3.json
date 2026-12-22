@@ -1,0 +1,5516 @@
+[
+ {
+  "id": "p53a",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "concept",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>The picture shows one panel of a revolving door, seen from above. The panel turns about an axis at its left end, and it is 1.0 m wide.</p><p>Ana pushes on the outer edge with 200 N, straight toward the axis. Ben pushes with 50 N at a right angle to the panel, 0.50 m from the axis. Counterclockwise is +.</p><p>Whose push has the bigger torque about the axis?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "One panel of a revolving door seen from above, with its axis at the left end. The panel is 1.0 m wide. Ana’s 200 N push acts on the right edge and points left along the panel. Ben’s 50 N push acts 0.50 m from the axis, at a right angle to the panel.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        30,
+        65
+       ],
+       [
+        210,
+        65
+       ],
+       [
+        210,
+        75
+       ],
+       [
+        30,
+        75
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 30,
+      "y": 70,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       282.0,
+       70
+      ],
+      "to": [
+       210,
+       70
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 248,
+      "y": 56,
+      "text": "Ana: 200 N",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       120,
+       93.0
+      ],
+      "to": [
+       120,
+       75
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 128,
+      "y": 90,
+      "text": "Ben: 50 N",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 30,
+      "y": 52,
+      "text": "axis",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        30,
+        80
+       ],
+       [
+        30,
+        142
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        210,
+        80
+       ],
+       [
+        210,
+        142
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        120,
+        100
+       ],
+       [
+        120,
+        118
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       30,
+       112
+      ],
+      "to": [
+       120,
+       112
+      ]
+     },
+     {
+      "k": "text",
+      "x": 75,
+      "y": 123,
+      "text": "0.50 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "measure",
+      "from": [
+       30,
+       136
+      ],
+      "to": [
+       210,
+       136
+      ]
+     },
+     {
+      "k": "text",
+      "x": 120,
+      "y": 149,
+      "text": "1.0 m",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "Ana’s, because she pushes 4 times as hard.",
+   "Ana’s, because she pushes farther from the axis.",
+   "Ben’s, because Ana’s push points straight at the axis.",
+   "Ben’s, because a push close to the axis turns a door more easily."
+  ],
+  "answer": 2,
+  "rationales": [
+   "Looks only at the size of the push. Torque also depends on where the force points. A push aimed at the axis can’t turn anything, however hard it is.",
+   "Looks only at the distance. A long distance helps only if some of the push is at a right angle to it. None of Ana’s push is.",
+   "Correct. Ana’s line of action goes through the axis, so her lever arm is zero, and so is her torque. Ben’s torque is (0.50 m)(50 N) = 25 N·m.",
+   "Picks the right person for the wrong reason. A push close to the axis has a <em>shorter</em> lever arm, so it makes less torque. If Ben moved to the outer edge, his torque would double."
+  ],
+  "why": "A force makes a torque only if it has a lever arm. When its line of action goes through the axis, the lever arm is zero, and so is the torque.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The dashed line is Ana’s push, stretched into a long line. That is her line of action, and it goes right through the axis.</li><li>To compare torques, use <i>τ</i> = <i>r</i><sub>⊥</sub><i>F</i>. The lever arm <i>r</i><sub>⊥</sub> is the shortest distance from the axis to the line of action.</li><li>Ana: her line goes through the axis, so <i>r</i><sub>⊥</sub> = 0. Her torque is (0)(200 N) = 0. She only presses the panel against its post.</li><li>Ben: he pushes at a right angle, so his lever arm is the whole 0.50 m. His torque is (0.50 m)(50 N) = 25 N·m. It turns the panel counterclockwise, so it is +25 N·m.</li><li>Ben’s torque is bigger, even though his push is smaller and closer to the axis.</li></ol>",
+  "takeaway": "Before you compare torques, stretch each force into a line. If the line goes through the axis, that force makes no torque.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The same door panel. A dashed line runs along Ana’s push and goes through the axis. Ben’s push is at a right angle to the panel, and his lever arm is 0.50 m.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        30,
+        65
+       ],
+       [
+        210,
+        65
+       ],
+       [
+        210,
+        75
+       ],
+       [
+        30,
+        75
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 30,
+      "y": 70,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        4,
+        70
+       ],
+       [
+        320,
+        70
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "arrow",
+      "from": [
+       282.0,
+       70
+      ],
+      "to": [
+       210,
+       70
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 248,
+      "y": 56,
+      "text": "Ana: 200 N",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       120,
+       93.0
+      ],
+      "to": [
+       120,
+       75
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 128,
+      "y": 90,
+      "text": "Ben: 50 N",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        30,
+        80
+       ],
+       [
+        30,
+        136
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        120,
+        100
+       ],
+       [
+        120,
+        136
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       30,
+       128
+      ],
+      "to": [
+       120,
+       128
+      ]
+     },
+     {
+      "k": "text",
+      "x": 75,
+      "y": 142,
+      "text": "0.50 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 100,
+      "y": 54,
+      "text": "Ana’s line of action",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ],
+    "caption": "Dashed: Ana’s line of action goes through the axis. Ben’s lever arm is 0.50 m."
+   }
+  ]
+ },
+ {
+  "id": "p53b",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "scale",
+  "difficulty": 1,
+  "ordered": true,
+  "stem": "<p>You turn a crank to lift a bucket out of a well. You push on the end of the crank with force <i>F</i>, at a right angle to it. The end is a distance <i>r</i> from the crank’s axis. Your push has torque <i>τ</i> about that axis.</p><p>Later, the crank is replaced with one that is 3 times as long. You push on its end, again at a right angle, but only half as hard. Both pushes turn the crank counterclockwise, which is +.</p><p>What is the torque of your push now?</p>",
+  "choices": [
+   "<i>τ</i>/6",
+   "2<i>τ</i>/3",
+   "3<i>τ</i>/2",
+   "6<i>τ</i>"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Divides by 3 for the longer crank. But a longer distance from the axis makes the torque <em>bigger</em>, so multiply by 3.",
+   "Turns both factors upside down: ⅓ × 2. Three times the distance means 3 times the torque, and half the force means half the torque.",
+   "Correct. At a right angle, <i>τ</i> = <i>r</i><i>F</i>. The distance is 3 times as big and the force is ½ as big, so the torque is 3 × ½ = 3/2 as big.",
+   "Multiplies by 2 for the force. You push half as hard, not twice as hard, so that factor is ½."
+  ],
+  "why": "At a right angle, torque is distance × force. Each one changes the torque by its own factor, so multiply the two factors.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The second crank is 3 times as long, and the second push arrow is half as long.</li><li>Both pushes are at a right angle to the crank. So all of the force counts, and <i>τ</i> = <i>r</i><i>F</i>.</li><li>Put in the new distance and the new force: (3<i>r</i>)(<i>F</i>/2).</li><li>Move the numbers to the front: (3/2)<i>r</i><i>F</i>. And <i>r</i><i>F</i> is the old torque, <i>τ</i>. So the new torque is 3<i>τ</i>/2.</li><li>This makes sense. The longer crank helps more than the weaker push hurts.</li></ol>",
+  "takeaway": "At a right angle, torque is <i>r</i><i>F</i>. To see how it changes, multiply the factor for the distance by the factor for the force.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two cranks, each with its axis at the left end. The first is r long, with force F at its end, at a right angle. The second is 3r long, with force F over 2 at its end, at a right angle.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        40,
+        75
+       ],
+       [
+        113,
+        75
+       ],
+       [
+        113,
+        85
+       ],
+       [
+        40,
+        85
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        52.0,
+        80.0
+       ],
+       [
+        51.7,
+        82.7
+       ],
+       [
+        50.8,
+        85.2
+       ],
+       [
+        49.4,
+        87.5
+       ],
+       [
+        47.5,
+        89.4
+       ],
+       [
+        45.2,
+        90.8
+       ],
+       [
+        42.7,
+        91.7
+       ],
+       [
+        40.0,
+        92.0
+       ],
+       [
+        37.3,
+        91.7
+       ],
+       [
+        34.8,
+        90.8
+       ],
+       [
+        32.5,
+        89.4
+       ],
+       [
+        30.6,
+        87.5
+       ],
+       [
+        29.2,
+        85.2
+       ],
+       [
+        28.3,
+        82.7
+       ],
+       [
+        28.0,
+        80.0
+       ],
+       [
+        28.3,
+        77.3
+       ],
+       [
+        29.2,
+        74.8
+       ],
+       [
+        30.6,
+        72.5
+       ],
+       [
+        32.5,
+        70.6
+       ],
+       [
+        34.8,
+        69.2
+       ],
+       [
+        37.3,
+        68.3
+       ],
+       [
+        40.0,
+        68.0
+       ],
+       [
+        42.7,
+        68.3
+       ],
+       [
+        45.2,
+        69.2
+       ],
+       [
+        47.5,
+        70.6
+       ],
+       [
+        49.4,
+        72.5
+       ],
+       [
+        50.8,
+        74.8
+       ],
+       [
+        51.7,
+        77.3
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 40,
+      "y": 80,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       110,
+       75
+      ],
+      "to": [
+       110,
+       15
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 119,
+      "y": 39.0,
+      "text": "<i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        94
+       ],
+       [
+        40,
+        110
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        110,
+        88
+       ],
+       [
+        110,
+        110
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       40,
+       104
+      ],
+      "to": [
+       110,
+       104
+      ]
+     },
+     {
+      "k": "text",
+      "x": 75.0,
+      "y": 117,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        40,
+        175
+       ],
+       [
+        253,
+        175
+       ],
+       [
+        253,
+        185
+       ],
+       [
+        40,
+        185
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        52.0,
+        180.0
+       ],
+       [
+        51.7,
+        182.7
+       ],
+       [
+        50.8,
+        185.2
+       ],
+       [
+        49.4,
+        187.5
+       ],
+       [
+        47.5,
+        189.4
+       ],
+       [
+        45.2,
+        190.8
+       ],
+       [
+        42.7,
+        191.7
+       ],
+       [
+        40.0,
+        192.0
+       ],
+       [
+        37.3,
+        191.7
+       ],
+       [
+        34.8,
+        190.8
+       ],
+       [
+        32.5,
+        189.4
+       ],
+       [
+        30.6,
+        187.5
+       ],
+       [
+        29.2,
+        185.2
+       ],
+       [
+        28.3,
+        182.7
+       ],
+       [
+        28.0,
+        180.0
+       ],
+       [
+        28.3,
+        177.3
+       ],
+       [
+        29.2,
+        174.8
+       ],
+       [
+        30.6,
+        172.5
+       ],
+       [
+        32.5,
+        170.6
+       ],
+       [
+        34.8,
+        169.2
+       ],
+       [
+        37.3,
+        168.3
+       ],
+       [
+        40.0,
+        168.0
+       ],
+       [
+        42.7,
+        168.3
+       ],
+       [
+        45.2,
+        169.2
+       ],
+       [
+        47.5,
+        170.6
+       ],
+       [
+        49.4,
+        172.5
+       ],
+       [
+        50.8,
+        174.8
+       ],
+       [
+        51.7,
+        177.3
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 40,
+      "y": 180,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       250,
+       175
+      ],
+      "to": [
+       250,
+       145
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 259,
+      "y": 157.0,
+      "text": "<i>F</i>/2",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        194
+       ],
+       [
+        40,
+        210
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        250,
+        188
+       ],
+       [
+        250,
+        210
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       40,
+       204
+      ],
+      "to": [
+       250,
+       204
+      ]
+     },
+     {
+      "k": "text",
+      "x": 145.0,
+      "y": 217,
+      "text": "3<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ],
+    "caption": "Top: the first crank. Bottom: 3 times the distance, half the force."
+   }
+  ]
+ },
+ {
+  "id": "p53c",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "graph",
+  "difficulty": 2,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>A long farm gate turns about a hinge at one end. You push on it at different distances <i>r</i> from the hinge, in two ways. Push 1 is always at a right angle to the gate. Push 2 is just as hard as push 1, but it always makes an angle <i>θ</i> with the gate.</p><p>The graph shows the torque of each push about the hinge. Both pushes turn the gate counterclockwise, which is +. What is <i>θ</i>?</p><p>(sin 30° = 0.50, sin 45° = 0.71, sin 60° = 0.87)</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph of torque against distance from the hinge. Two straight lines start at zero. The line for push 1 is steeper than the line for push 2.",
+    "xLabel": "Distance from the hinge, <i>r</i> (m)",
+    "yLabel": "Torque (N·m)",
+    "grid": true,
+    "x": {
+     "min": 0,
+     "max": 2,
+     "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 80,
+     "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+     ]
+    },
+    "series": [
+     {
+      "name": "push 1",
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        80
+       ]
+      ]
+     },
+     {
+      "name": "push 2",
+      "mode": "line",
+      "dash": true,
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        40
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "30°",
+   "45°",
+   "60°",
+   "It can’t be found without the size of the pushes."
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. At every distance, push 2 has half the torque of push 1. The distance and the force are the same, so sin <i>θ</i> must be 0.50, and <i>θ</i> = 30°.",
+   "Takes half of 90° because the torque is half. But torque follows sin <i>θ</i>, not <i>θ</i> itself. At 45°, push 2 would still have 0.71 of the torque of push 1.",
+   "Uses cosine, because cos 60° = 0.50. But the part of the push at a right angle to the gate is across from <i>θ</i>, so it takes the sine.",
+   "You don’t need the size. The two pushes are equally hard, so <i>F</i> cancels when you compare their torques at the same distance."
+  ],
+  "why": "The slope of a torque–distance graph is <i>F</i> sin <i>θ</i>, the part of the force that turns the gate. With the same <i>F</i>, half the slope means sin <i>θ</i> = ½.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The two pushes are equally long arrows at the same distance from the hinge. But only the dashed part of push 2, at a right angle to the gate, turns the gate.</li><li>A slanted force has torque <i>τ</i> = <i>r</i><i>F</i> sin <i>θ</i>. For push 1, <i>θ</i> is 90° and sin 90° = 1, so its torque is just <i>r</i><i>F</i>.</li><li>Read both lines at the same distance. At <i>r</i> = 2.0 m, push 1 has 80 N·m and push 2 has 40 N·m. That is half.</li><li>Both have the same <i>r</i> and the same <i>F</i>. So the only reason for the half is the sine: sin <i>θ</i> = 40/80 = 0.50.</li><li>From the list, sin 30° = 0.50, so <i>θ</i> = 30°.</li></ol>",
+  "takeaway": "On a graph of torque against distance, the slope is <i>F</i> sin <i>θ</i>. For equal forces, half the slope means half the sine, not half the angle.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The gate twice, seen from above, with its hinge at the left end. Push 1 is at a right angle to the gate. Push 2 is equally long, at 30 degrees to the gate. Its part at a right angle to the gate is half as long as the push.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        30,
+        75
+       ],
+       [
+        250,
+        75
+       ],
+       [
+        250,
+        85
+       ],
+       [
+        30,
+        85
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 30,
+      "y": 80,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       190,
+       75
+      ],
+      "to": [
+       190,
+       15
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 198,
+      "y": 30,
+      "text": "push 1: <i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        182,
+        75
+       ],
+       [
+        182,
+        67
+       ],
+       [
+        190,
+        67
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        30,
+        165
+       ],
+       [
+        250,
+        165
+       ],
+       [
+        250,
+        175
+       ],
+       [
+        30,
+        175
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 30,
+      "y": 170,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       190,
+       165
+      ],
+      "to": [
+       242.0,
+       135.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 250,
+      "y": 128,
+      "text": "push 2: <i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        190,
+        165
+       ],
+       [
+        190,
+        137
+       ]
+      ],
+      "dash": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        190,
+        135
+       ],
+       [
+        238,
+        135
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 183,
+      "y": 149,
+      "text": "<i>F</i> sin <i>θ</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "angle",
+      "x": 190,
+      "y": 165,
+      "r": 30,
+      "from": 0,
+      "to": 30
+     },
+     {
+      "k": "text",
+      "x": 230,
+      "y": 154,
+      "text": "<i>θ</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        30,
+        180
+       ],
+       [
+        30,
+        206
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        190,
+        180
+       ],
+       [
+        190,
+        206
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       30,
+       200
+      ],
+      "to": [
+       190,
+       200
+      ]
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 212,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ],
+    "caption": "Seen from above. Both pushes have size <i>F</i>. Only the part at a right angle to the gate turns it."
+   },
+   {
+    "type": "xy",
+    "alt": "The same graph with both lines marked at 2.0 m: 80 N·m for push 1 and 40 N·m for push 2.",
+    "caption": "At the same distance, push 2 has half the torque.",
+    "xLabel": "Distance from the hinge, <i>r</i> (m)",
+    "yLabel": "Torque (N·m)",
+    "grid": true,
+    "x": {
+     "min": 0,
+     "max": 2.5,
+     "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 100,
+     "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+     ]
+    },
+    "series": [
+     {
+      "name": "push 1",
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        2.5,
+        100
+       ]
+      ]
+     },
+     {
+      "name": "push 2",
+      "mode": "line",
+      "dash": true,
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        2.5,
+        50
+       ]
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "x": 2,
+      "y": 80,
+      "text": "80 N·m"
+     },
+     {
+      "x": 2,
+      "y": 40,
+      "text": "40 N·m"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p53d",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "concept",
+  "difficulty": 1,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>A desk lamp hangs from a stiff, light, bent arm. The arm can turn about an axis at point <i>P</i>, at its bottom. From <i>P</i> it goes straight up 0.40 m and then level to the right 0.30 m. The straight-line distance from <i>P</i> to the lamp is 0.50 m. Counterclockwise is +.</p><p>How long is the lever arm of the lamp’s weight about <i>P</i>?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A bent lamp arm. From the axis P at the bottom it goes straight up 0.40 m, then level to the right 0.30 m to the lamp. A dashed straight line from P to the lamp is labeled 0.50 m. The lamp’s weight points straight down.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        64,
+        196
+       ],
+       [
+        116,
+        196
+       ],
+       [
+        116,
+        204
+       ],
+       [
+        64,
+        204
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        86,
+        66
+       ],
+       [
+        94,
+        66
+       ],
+       [
+        94,
+        194
+       ],
+       [
+        86,
+        194
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        86,
+        66
+       ],
+       [
+        184,
+        66
+       ],
+       [
+        184,
+        74
+       ],
+       [
+        86,
+        74
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        173,
+        74
+       ],
+       [
+        187,
+        74
+       ],
+       [
+        198,
+        94
+       ],
+       [
+        162,
+        94
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 90,
+      "y": 190,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       180,
+       94
+      ],
+      "to": [
+       180,
+       134
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 188,
+      "y": 120,
+      "text": "weight",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "measure",
+      "from": [
+       54,
+       190
+      ],
+      "to": [
+       54,
+       70
+      ]
+     },
+     {
+      "k": "text",
+      "x": 48,
+      "y": 130.0,
+      "text": "0.40 m",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "measure",
+      "from": [
+       90,
+       52
+      ],
+      "to": [
+       180,
+       52
+      ]
+     },
+     {
+      "k": "text",
+      "x": 135.0,
+      "y": 39,
+      "text": "0.30 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        90,
+        190
+       ],
+       [
+        180,
+        70
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 144.0,
+      "y": 150.0,
+      "text": "0.50 m",
+      "anchor": "start",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 78,
+      "y": 184,
+      "text": "<i>P</i>",
+      "anchor": "end",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "0.30 m",
+   "0.40 m",
+   "0.50 m",
+   "0.70 m"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The weight’s line of action is straight up and down. The shortest distance from <i>P</i> to that line is level, and it is 0.30 m.",
+   "This is the height of the lamp above <i>P</i>. It would be the lever arm of a <em>level</em> force on the lamp. The weight points straight down.",
+   "This is <i>r</i>, the distance from the axis to the place where the force acts. The lever arm is the distance to the force’s <em>line of action</em>, and here it is shorter.",
+   "Adds up the length of the arm. The shape of the arm doesn’t matter. Only the distance from the axis to the line of action does."
+  ],
+  "why": "The lever arm is the shortest distance from the axis to the force’s line of action. For a weight, that line is straight up and down, so the lever arm is a level distance.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The dashed line is the weight stretched both ways into a long line. That is its line of action.</li><li>The lever arm is the shortest distance from the axis to that line. The shortest way to a line meets it at a right angle.</li><li>The line is straight up and down, so the shortest way from <i>P</i> is level. The sketch shows it at the bottom.</li><li>The lamp is 0.30 m to the right of <i>P</i>, so the lever arm is 0.30 m. The height of the lamp doesn’t matter for its weight.</li></ol>",
+  "takeaway": "The lever arm of a weight is always the level distance from the axis to the vertical line through the object’s center of mass.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The lamp arm again. A dashed vertical line runs along the lamp’s weight, down to the level of P. The level distance from P to that line is the lever arm, 0.30 m, and it meets the line at a right angle.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        64,
+        196
+       ],
+       [
+        116,
+        196
+       ],
+       [
+        116,
+        204
+       ],
+       [
+        64,
+        204
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        86,
+        66
+       ],
+       [
+        94,
+        66
+       ],
+       [
+        94,
+        194
+       ],
+       [
+        86,
+        194
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        86,
+        66
+       ],
+       [
+        184,
+        66
+       ],
+       [
+        184,
+        74
+       ],
+       [
+        86,
+        74
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        173,
+        74
+       ],
+       [
+        187,
+        74
+       ],
+       [
+        198,
+        94
+       ],
+       [
+        162,
+        94
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 90,
+      "y": 190,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       180,
+       94
+      ],
+      "to": [
+       180,
+       134
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 188,
+      "y": 120,
+      "text": "weight",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        180,
+        40
+       ],
+       [
+        180,
+        90
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        180,
+        136
+       ],
+       [
+        180,
+        226
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        90,
+        206
+       ],
+       [
+        90,
+        226
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       90,
+       220
+      ],
+      "to": [
+       180,
+       220
+      ]
+     },
+     {
+      "k": "text",
+      "x": 135.0,
+      "y": 233,
+      "text": "<i>r</i><sub>⊥</sub> = 0.30 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 188,
+      "y": 176,
+      "text": "line of action",
+      "anchor": "start",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        98,
+        190
+       ],
+       [
+        180,
+        190
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        172,
+        190
+       ],
+       [
+        172,
+        182
+       ],
+       [
+        180,
+        182
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 78,
+      "y": 182,
+      "text": "<i>P</i>",
+      "anchor": "end",
+      "size": 12
+     }
+    ],
+    "caption": "The lever arm runs level from <i>P</i> to the weight’s line of action."
+   }
+  ]
+ },
+ {
+  "id": "p53e",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "forces",
+  "difficulty": 2,
+  "ordered": true,
+  "stem": "<p>A uniform plank, 3.0 m long, lies level across a log. The log touches the plank 1.0 m from its left end. Nia stands on the left end, and everything is at rest. The axis is where the log touches the plank, and counterclockwise is +.</p><p>Nia pushes down on the plank with 200 N. The plank’s weight is 400 N. The log pushes up on the plank with 600 N.</p><p>Which force diagram of the plank is right? The small circle is the axis.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Diagram 1: all three forces start at one dot, 600 N up, 200 N down and 400 N down. Diagram 2: 200 N down at the plank’s left end, and both 600 N up and 400 N down at the axis.",
+    "items": [
+     {
+      "k": "text",
+      "x": 4,
+      "y": 10,
+      "text": "<b>Diagram 1</b>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "dot",
+      "x": 150,
+      "y": 66
+     },
+     {
+      "k": "arrow",
+      "from": [
+       150,
+       66
+      ],
+      "to": [
+       150,
+       12.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       144,
+       66
+      ],
+      "to": [
+       144,
+       84.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       156,
+       66
+      ],
+      "to": [
+       156,
+       102.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 158,
+      "y": 26,
+      "text": "600 N",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 136,
+      "y": 80,
+      "text": "200 N",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 164,
+      "y": 92,
+      "text": "400 N",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 4,
+      "y": 140,
+      "text": "<b>Diagram 2</b>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        60,
+        192
+       ],
+       [
+        240,
+        192
+       ],
+       [
+        240,
+        200
+       ],
+       [
+        60,
+        200
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 120,
+      "y": 196,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       62,
+       196
+      ],
+      "to": [
+       62,
+       214.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 54,
+      "y": 210,
+      "text": "200 N",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       120,
+       196
+      ],
+      "to": [
+       120,
+       232.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 128,
+      "y": 224,
+      "text": "400 N",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       120,
+       196
+      ],
+      "to": [
+       120,
+       142.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 128,
+      "y": 156,
+      "text": "600 N",
+      "anchor": "start",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Diagram 3: 200 N down at the plank’s left end and 400 N down at its middle, with no upward force. Diagram 4: 200 N down at the left end, 600 N up at the axis and 400 N down at the middle.",
+    "items": [
+     {
+      "k": "text",
+      "x": 4,
+      "y": 10,
+      "text": "<b>Diagram 3</b>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        60,
+        62
+       ],
+       [
+        240,
+        62
+       ],
+       [
+        240,
+        70
+       ],
+       [
+        60,
+        70
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 120,
+      "y": 66,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       62,
+       66
+      ],
+      "to": [
+       62,
+       84.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 54,
+      "y": 80,
+      "text": "200 N",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       150,
+       66
+      ],
+      "to": [
+       150,
+       102.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 158,
+      "y": 94,
+      "text": "400 N",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 4,
+      "y": 140,
+      "text": "<b>Diagram 4</b>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        60,
+        192
+       ],
+       [
+        240,
+        192
+       ],
+       [
+        240,
+        200
+       ],
+       [
+        60,
+        200
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 120,
+      "y": 196,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       62,
+       196
+      ],
+      "to": [
+       62,
+       214.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 54,
+      "y": 210,
+      "text": "200 N",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       150,
+       196
+      ],
+      "to": [
+       150,
+       232.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 158,
+      "y": 224,
+      "text": "400 N",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       120,
+       196
+      ],
+      "to": [
+       120,
+       142.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 128,
+      "y": 156,
+      "text": "600 N",
+      "anchor": "start",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "Diagram 1",
+   "Diagram 2",
+   "Diagram 3",
+   "Diagram 4"
+  ],
+  "answer": 3,
+  "rationales": [
+   "This is a free-body diagram. Its sizes and directions are right, but one dot hides where each force acts. A force diagram must show the places, because torque depends on them.",
+   "Draws the plank’s weight at the log. Gravity acts at the plank’s center of mass. The plank is uniform, so that is its middle, no matter where the log is.",
+   "Leaves out the log’s push because it acts at the axis. Its torque <em>is</em> zero there. But it is still a force on the plank, so it belongs on the diagram.",
+   "Correct. It has all three forces, with lengths that match their sizes. Each arrow starts where its force acts: Nia’s end, the log, and the middle of the plank."
+  ],
+  "why": "A force diagram shows every force on the object, and each arrow starts where its force acts. The weight of a uniform plank acts at its middle.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. Three things pull or push on the plank: Nia, the log and Earth.</li><li>Nia pushes down where she stands, at the left end. The arrow for 200 N starts there.</li><li>The log pushes up where it touches the plank, 1.0 m from the left end. The arrow for 600 N starts there. It acts at the axis, so it makes no torque, but you still draw it.</li><li>Earth pulls down at the center of mass. A uniform plank has it in the middle, 1.5 m from the left end. That is 0.5 m to the right of the log. The arrow for 400 N starts there.</li><li>The second sketch shows all three. The arrows’ lengths match 200, 400 and 600.</li></ol>",
+  "takeaway": "In a force diagram, draw every force where it acts, even one at the axis. A uniform object’s weight goes at its middle.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A person stands on the left end of a level plank. The plank lies on a log 1.0 m from its left end. The middle of the plank is 0.5 m to the right of the log.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 20,
+      "x2": 300,
+      "y": 130
+     },
+     {
+      "k": "ball",
+      "x": 120,
+      "y": 112,
+      "r": 18,
+      "label": "log"
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        60,
+        86
+       ],
+       [
+        240,
+        86
+       ],
+       [
+        240,
+        94
+       ],
+       [
+        60,
+        94
+       ]
+      ]
+     },
+     {
+      "k": "person",
+      "id": "n",
+      "x": 65,
+      "ground": 86,
+      "h": 60
+     },
+     {
+      "k": "text",
+      "x": 82,
+      "y": 48,
+      "text": "Nia",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "dot",
+      "x": 150,
+      "y": 90
+     },
+     {
+      "k": "text",
+      "x": 152,
+      "y": 72,
+      "text": "middle of the plank",
+      "anchor": "start",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        60,
+        138
+       ],
+       [
+        60,
+        162
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        120,
+        138
+       ],
+       [
+        120,
+        162
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        150,
+        138
+       ],
+       [
+        150,
+        162
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       60,
+       156
+      ],
+      "to": [
+       120,
+       156
+      ]
+     },
+     {
+      "k": "text",
+      "x": 90,
+      "y": 169,
+      "text": "1.0 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "measure",
+      "from": [
+       120,
+       156
+      ],
+      "to": [
+       150,
+       156
+      ]
+     },
+     {
+      "k": "text",
+      "x": 156,
+      "y": 156,
+      "text": "0.5 m",
+      "anchor": "start",
+      "size": 12
+     }
+    ],
+    "caption": "The log is not under the plank’s middle."
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Force diagram of the plank. Nia’s push, 200 N, points down at the left end. The log’s push, 600 N, points up at the axis. The weight, 400 N, points down at the middle of the plank.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        70,
+        66
+       ],
+       [
+        250,
+        66
+       ],
+       [
+        250,
+        74
+       ],
+       [
+        70,
+        74
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 130,
+      "y": 70,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       72,
+       70
+      ],
+      "to": [
+       72,
+       88
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 64,
+      "y": 86,
+      "text": "Nia: 200 N",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       130,
+       70
+      ],
+      "to": [
+       130,
+       16
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 138,
+      "y": 28,
+      "text": "log: 600 N",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       160,
+       70
+      ],
+      "to": [
+       160,
+       106
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 168,
+      "y": 98,
+      "text": "weight: 400 N",
+      "anchor": "start",
+      "size": 12
+     }
+    ],
+    "caption": "The force diagram. Each arrow starts where its force acts."
+   }
+  ]
+ },
+ {
+  "id": "p53f",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "calc",
+  "difficulty": 3,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>The tailgate of a pickup truck is a uniform 20 kg panel, 0.60 m from its hinge to its outer edge. You pull it up with a strap. At the moment shown, the tailgate is level. The strap pulls on its outer edge with 250 N, at 30° to the tailgate.</p><p>The axis is the hinge, at the left. Counterclockwise is +. Use <i>g</i> = 10 m/s<sup>2</sup>, sin 30° = 0.50 and cos 30° = 0.87. What is the net torque on the tailgate about the hinge?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Side view of a truck’s level tailgate, hinged to the truck at its left end. It is 0.60 m long. A strap runs from its right edge up and to the left, at 30 degrees to the tailgate.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        18,
+        26
+       ],
+       [
+        64,
+        26
+       ],
+       [
+        64,
+        160
+       ],
+       [
+        18,
+        160
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 41,
+      "y": 90,
+      "text": "truck",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        64,
+        34.5
+       ],
+       [
+        268,
+        146
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        70,
+        145
+       ],
+       [
+        270,
+        145
+       ],
+       [
+        270,
+        155
+       ],
+       [
+        70,
+        155
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 70,
+      "y": 150,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 188,
+      "y": 64,
+      "text": "strap",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "angle",
+      "x": 270,
+      "y": 150,
+      "r": 46,
+      "from": 150,
+      "to": 180
+     },
+     {
+      "k": "text",
+      "x": 208,
+      "y": 133,
+      "text": "30°",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        160
+       ],
+       [
+        70,
+        184
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        270,
+        160
+       ],
+       [
+        270,
+        184
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       70,
+       178
+      ],
+      "to": [
+       270,
+       178
+      ]
+     },
+     {
+      "k": "text",
+      "x": 170.0,
+      "y": 191,
+      "text": "0.60 m",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "−45 N·m",
+   "+15 N·m",
+   "+90 N·m",
+   "+135 N·m"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Puts the weight at the outer edge: 75 − (0.60 m)(200 N) = −45. The tailgate is uniform, so its weight acts at the middle, 0.30 m from the hinge.",
+   "Correct. The strap makes +(0.60 m)(250 N)(0.50) = +75 N·m. The weight makes −(0.30 m)(200 N) = −60 N·m. They add to +15 N·m.",
+   "Uses the strap’s whole pull: (0.60 m)(250 N) − 60 = +90. The strap is slanted, so only half of its pull is at a right angle to the tailgate.",
+   "Adds the two sizes, 75 + 60, as if both turned the tailgate the same way. The weight turns it clockwise, so its torque is negative."
+  ],
+  "why": "Find each torque with its own lever arm and its own sign, all about the same axis. Then add them. Only the part of the strap’s pull at a right angle to the tailgate counts.",
+  "solution": "<ol><li>Look at the force diagram in Picture it. The strap pulls at the outer edge, 0.60 m from the hinge. The weight acts at the middle, 0.30 m from the hinge. The hinge pushes too, but right at the axis, so its torque is zero. It isn’t drawn.</li><li>Strap: only the part at a right angle to the tailgate turns it. That is (250 N)(sin 30°) = 125 N. It would turn the tailgate counterclockwise, so its torque is +(0.60 m)(125 N) = +75 N·m.</li><li>Weight: (20 kg)(10 m/s<sup>2</sup>) = 200 N, straight down. That is at a right angle to the level tailgate. It would turn the tailgate clockwise, so its torque is −(0.30 m)(200 N) = −60 N·m.</li><li>Add them: Σ<i>τ</i> = +75 − 60 = +15 N·m. The net torque is counterclockwise, so the strap is winning.</li></ol>",
+  "takeaway": "For a net torque, take each force one at a time: its place, its part at a right angle, and its sign. Then add.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Force diagram of the level tailgate, with its hinge at the left. The strap’s 250 N pull starts at the right edge and points up and to the left, at 30 degrees to the tailgate. The 200 N weight starts at the middle and points straight down. The middle is 0.30 m from the hinge and the edge is 0.60 m from it.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        70,
+        145
+       ],
+       [
+        270,
+        145
+       ],
+       [
+        270,
+        155
+       ],
+       [
+        70,
+        155
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 70,
+      "y": 150,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       268,
+       148
+      ],
+      "to": [
+       190.1,
+       103.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 238,
+      "y": 100,
+      "text": "strap: 250 N",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "angle",
+      "x": 268,
+      "y": 148,
+      "r": 40,
+      "from": 150,
+      "to": 180
+     },
+     {
+      "k": "text",
+      "x": 214,
+      "y": 133,
+      "text": "30°",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       170.0,
+       150
+      ],
+      "to": [
+       170.0,
+       222.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 178.0,
+      "y": 194,
+      "text": "weight: 200 N",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        160
+       ],
+       [
+        70,
+        276
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        170.0,
+        226
+       ],
+       [
+        170.0,
+        250
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        270,
+        160
+       ],
+       [
+        270,
+        276
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       70,
+       242
+      ],
+      "to": [
+       170.0,
+       242
+      ]
+     },
+     {
+      "k": "text",
+      "x": 120.0,
+      "y": 231,
+      "text": "0.30 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "measure",
+      "from": [
+       70,
+       270
+      ],
+      "to": [
+       270,
+       270
+      ]
+     },
+     {
+      "k": "text",
+      "x": 170.0,
+      "y": 283,
+      "text": "0.60 m",
+      "anchor": "middle",
+      "size": 12
+     }
+    ],
+    "caption": "Force diagram of the tailgate. The hinge’s push is not drawn, because its direction isn’t known and its torque is zero."
+   },
+   {
+    "type": "bars",
+    "values": true,
+    "alt": "Bar chart of torques in newton-meters. Strap: plus 75. Weight: minus 60. Net: plus 15.",
+    "caption": "Torques about the hinge, in N·m. Counterclockwise is +.",
+    "groups": [
+     {
+      "title": "Each torque",
+      "bars": [
+       {
+        "label": "strap",
+        "value": 75,
+        "text": "+75"
+       },
+       {
+        "label": "weight",
+        "value": -60,
+        "text": "−60"
+       }
+      ]
+     },
+     {
+      "title": "Net",
+      "bars": [
+       {
+        "label": "Σ<i>τ</i>",
+        "value": 15,
+        "text": "+15"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p53g",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "setup",
+  "difficulty": 2,
+  "trap": true,
+  "stem": "<p>A crew lowers a uniform flagpole of mass <i>M</i> and length <i>L</i>. The pole turns about a hinge at its bottom end. At one moment it leans to the right, at an angle <i>φ</i> from <em>vertical</em>. The axis is the hinge, and counterclockwise is +.</p><p>What is the size of gravity’s torque on the pole about the hinge?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A flagpole hinged at its bottom end leans to the right. The angle phi is between the pole and a dashed vertical line. The pole has mass M and length L.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 10,
+      "x2": 230,
+      "y": 216
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        62.9,
+        212.0
+       ],
+       [
+        183.3,
+        40.0
+       ],
+       [
+        177.6,
+        36.0
+       ],
+       [
+        57.1,
+        208.0
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 60,
+      "y": 210,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        60,
+        202
+       ],
+       [
+        60,
+        60
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        96.7,
+        157.6
+       ],
+       [
+        94.0,
+        155.8
+       ],
+       [
+        91.2,
+        154.1
+       ],
+       [
+        88.3,
+        152.6
+       ],
+       [
+        85.3,
+        151.2
+       ],
+       [
+        82.3,
+        150.0
+       ],
+       [
+        79.2,
+        149.0
+       ],
+       [
+        76.1,
+        148.1
+       ],
+       [
+        72.9,
+        147.3
+       ],
+       [
+        69.7,
+        146.7
+       ],
+       [
+        66.5,
+        146.3
+       ],
+       [
+        63.3,
+        146.1
+       ],
+       [
+        60.0,
+        146.0
+       ]
+      ],
+      "smooth": true
+     },
+     {
+      "k": "text",
+      "x": 82.9,
+      "y": 135.6,
+      "text": "<i>φ</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 132.2,
+      "y": 132.0,
+      "text": "<i>M</i>, <i>L</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 70,
+      "y": 232,
+      "text": "hinge",
+      "anchor": "start",
+      "size": 12,
+      "muted": true
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "<i>M</i><i>g</i><i>L</i> sin <i>φ</i>",
+   "½<i>M</i><i>g</i><i>L</i> cos <i>φ</i>",
+   "½<i>M</i><i>g</i><i>L</i> sin <i>φ</i>",
+   "½<i>M</i><i>g</i><i>L</i>"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Puts the whole weight at the top of the pole. The pole is uniform, so its weight acts at the middle, <i>L</i>/2 from the hinge.",
+   "Uses cosine, which fits an angle measured from <em>level</em>. Here <i>φ</i> is measured from vertical. Test it: a pole that stands straight up (<i>φ</i> = 0) would get the biggest torque, but it should get none.",
+   "Correct. The weight acts at <i>L</i>/2, and the level distance from the hinge to its line of action is (<i>L</i>/2) sin <i>φ</i>. Multiply by <i>M</i><i>g</i>.",
+   "Leaves out the angle. This is the torque only when the pole is level. Until then, the lever arm is shorter than <i>L</i>/2."
+  ],
+  "why": "Gravity’s torque is the weight times its lever arm. The lever arm is the level distance from the hinge to the line through the pole’s middle, which is across from <i>φ</i>.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The weight <i>M</i><i>g</i> pulls straight down on the middle of the pole, <i>L</i>/2 from the hinge.</li><li>The weight’s line of action is vertical. So the lever arm <i>r</i><sub>⊥</sub> is the level distance from the hinge to that line.</li><li>Find it with the right triangle in the sketch. Its longest side is the lower half of the pole, <i>L</i>/2. The level side <i>r</i><sub>⊥</sub> is across from <i>φ</i>, so it takes the sine: <i>r</i><sub>⊥</sub> = (<i>L</i>/2) sin <i>φ</i>.</li><li>Torque is lever arm × force: <i>τ</i> = (<i>L</i>/2)(sin <i>φ</i>)(<i>M</i><i>g</i>) = ½<i>M</i><i>g</i><i>L</i> sin <i>φ</i>.</li><li>Check with easy angles. Straight up, <i>φ</i> = 0 and sin 0° = 0: no torque. Level, <i>φ</i> = 90° and sin 90° = 1: the most torque, ½<i>M</i><i>g</i><i>L</i>. Both make sense.</li></ol>",
+  "takeaway": "Don’t memorize “sine” or “cosine” for gravity’s torque. Find the level distance to the weight, then test your answer with the object straight up and level.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The leaning pole. Its weight M g points straight down from its middle. A vertical dashed line runs through the middle. The level distance from the vertical line at the hinge to this line is the lever arm. It is the side across from the angle phi in a right triangle whose longest side is half of the pole.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 10,
+      "x2": 230,
+      "y": 216
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        62.9,
+        212.0
+       ],
+       [
+        183.3,
+        40.0
+       ],
+       [
+        177.6,
+        36.0
+       ],
+       [
+        57.1,
+        208.0
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 60,
+      "y": 210,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        60,
+        202
+       ],
+       [
+        60,
+        50
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        88.7,
+        169.0
+       ],
+       [
+        86.6,
+        167.6
+       ],
+       [
+        84.4,
+        166.3
+       ],
+       [
+        82.1,
+        165.2
+       ],
+       [
+        79.8,
+        164.1
+       ],
+       [
+        77.4,
+        163.1
+       ],
+       [
+        75.0,
+        162.3
+       ],
+       [
+        72.6,
+        161.6
+       ],
+       [
+        70.1,
+        161.0
+       ],
+       [
+        67.6,
+        160.6
+       ],
+       [
+        65.1,
+        160.3
+       ],
+       [
+        62.5,
+        160.1
+       ],
+       [
+        60.0,
+        160.0
+       ]
+      ],
+      "smooth": true
+     },
+     {
+      "k": "text",
+      "x": 78.9,
+      "y": 149.9,
+      "text": "<i>φ</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       120.2,
+       124.0
+      ],
+      "to": [
+       120.2,
+       170.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 128.2,
+      "y": 160.0,
+      "text": "<i>M</i><i>g</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        120.2,
+        90.0
+       ],
+       [
+        120.2,
+        124.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        120.2,
+        172.0
+       ],
+       [
+        120.2,
+        212
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 90,
+      "y": 184,
+      "text": "<i>L</i>/2",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 188.5,
+      "y": 56.0,
+      "text": "length <i>L</i>",
+      "anchor": "start",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        60,
+        124.0
+       ],
+       [
+        120.2,
+        124.0
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 90.1,
+      "y": 112.0,
+      "text": "<i>r</i><sub>⊥</sub>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        60,
+        132.0
+       ],
+       [
+        68,
+        132.0
+       ],
+       [
+        68,
+        124.0
+       ]
+      ]
+     }
+    ],
+    "caption": "The weight acts at the middle of the pole. Its lever arm <i>r</i><sub>⊥</sub> is level, across from <i>φ</i>."
+   }
+  ]
+ },
+ {
+  "id": "p53h",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "setup",
+  "difficulty": 2,
+  "stem": "<p>A light bar is fixed to an axle. A sensor on the axle reads the torque <i>τ</i> about the axle, the axis. A machine pulls on the bar with a force of constant size <i>F</i>, which you don’t know. For each trial you change <em>both</em> the distance <i>r</i> from the axis to the pull and the angle <i>θ</i> between the pull and the bar. All the pulls are counterclockwise, which is +.</p><p>You want a straight-line graph whose slope equals <i>F</i>. What should you graph?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A bar on an axle with a torque sensor at its left end. A pull F acts on the bar at distance r from the axis. The angle theta is between the pull and the bar.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        60.0,
+        110.0
+       ],
+       [
+        59.5,
+        114.5
+       ],
+       [
+        58.0,
+        118.7
+       ],
+       [
+        55.6,
+        122.5
+       ],
+       [
+        52.5,
+        125.6
+       ],
+       [
+        48.7,
+        128.0
+       ],
+       [
+        44.5,
+        129.5
+       ],
+       [
+        40.0,
+        130.0
+       ],
+       [
+        35.5,
+        129.5
+       ],
+       [
+        31.3,
+        128.0
+       ],
+       [
+        27.5,
+        125.6
+       ],
+       [
+        24.4,
+        122.5
+       ],
+       [
+        22.0,
+        118.7
+       ],
+       [
+        20.5,
+        114.5
+       ],
+       [
+        20.0,
+        110.0
+       ],
+       [
+        20.5,
+        105.5
+       ],
+       [
+        22.0,
+        101.3
+       ],
+       [
+        24.4,
+        97.5
+       ],
+       [
+        27.5,
+        94.4
+       ],
+       [
+        31.3,
+        92.0
+       ],
+       [
+        35.5,
+        90.5
+       ],
+       [
+        40.0,
+        90.0
+       ],
+       [
+        44.5,
+        90.5
+       ],
+       [
+        48.7,
+        92.0
+       ],
+       [
+        52.5,
+        94.4
+       ],
+       [
+        55.6,
+        97.5
+       ],
+       [
+        58.0,
+        101.3
+       ],
+       [
+        59.5,
+        105.5
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        40.0,
+        115.0
+       ],
+       [
+        260.0,
+        115.0
+       ],
+       [
+        260.0,
+        105.0
+       ],
+       [
+        40.0,
+        105.0
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 40,
+      "y": 110,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       210,
+       110
+      ],
+      "to": [
+       271.3,
+       58.6
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 244,
+      "y": 48,
+      "text": "<i>F</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        266,
+        110
+       ],
+       [
+        302,
+        110
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "angle",
+      "x": 210,
+      "y": 110,
+      "r": 34,
+      "from": 0,
+      "to": 40
+     },
+     {
+      "k": "text",
+      "x": 256,
+      "y": 93,
+      "text": "<i>θ</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        134
+       ],
+       [
+        40,
+        154
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        210,
+        120
+       ],
+       [
+        210,
+        154
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       40,
+       148
+      ],
+      "to": [
+       210,
+       148
+      ]
+     },
+     {
+      "k": "text",
+      "x": 125.0,
+      "y": 161,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 40,
+      "y": 78,
+      "text": "torque sensor",
+      "anchor": "start",
+      "size": 12,
+      "muted": true
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "<i>τ</i> on the vertical axis and <i>r</i> on the horizontal axis",
+   "<i>τ</i> on the vertical axis and <i>θ</i> on the horizontal axis",
+   "<i>r</i> sin <i>θ</i> on the vertical axis and <i>τ</i> on the horizontal axis",
+   "<i>τ</i> on the vertical axis and <i>r</i> sin <i>θ</i> on the horizontal axis"
+  ],
+  "answer": 3,
+  "rationales": [
+   "This works only if <i>θ</i> stays the same in every trial. Here <i>θ</i> changes too, so two trials with the same <i>r</i> can have different torques. The points won’t fall on one line.",
+   "Torque follows sin <i>θ</i>, not <i>θ</i>, so even at one distance this graph is a curve. And here <i>r</i> changes too, which scatters the points.",
+   "This does make a straight line, but it is flipped. Its slope is (<i>r</i> sin <i>θ</i>)/<i>τ</i> = 1/<i>F</i>, not <i>F</i>.",
+   "Correct. <i>τ</i> = <i>F</i>(<i>r</i> sin <i>θ</i>) has the form “vertical = slope × horizontal”. The slope is <i>F</i>, and the line goes through zero."
+  ],
+  "why": "To get a straight line, write the equation as vertical = slope × horizontal. In <i>τ</i> = <i>F</i>(<i>r</i> sin <i>θ</i>), the constant <i>F</i> is the slope, and everything that changes goes on the horizontal axis.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. The pull has size <i>F</i>, acts at distance <i>r</i>, and makes the angle <i>θ</i> with the bar. So its torque is <i>τ</i> = <i>r</i><i>F</i> sin <i>θ</i>.</li><li>Sort the letters. <i>F</i> is the same in every trial. <i>τ</i>, <i>r</i> and <i>θ</i> change.</li><li>Put the constant by itself: <i>τ</i> = <i>F</i>(<i>r</i> sin <i>θ</i>). Compare with a line through zero: vertical = slope × horizontal.</li><li>So <i>τ</i> goes on the vertical axis, and <i>r</i> sin <i>θ</i> goes on the horizontal axis. The slope is <i>F</i>.</li><li>The graph in Picture it shows made-up data for a 20 N pull. The best-fit line rises 10 N·m over 0.50 m, so its slope is (10 N·m)/(0.50 m) = 20 N.</li></ol>",
+  "takeaway": "Write the equation as vertical = slope × horizontal. Put what you control on the horizontal axis, all in one group, and leave the constant as the slope.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The bar on its axle, with the lever arm drawn. A dashed line runs along the pull, and the lever arm goes from the axis to that line and meets it at a right angle. It is r sine theta long.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        56.0,
+        110.0
+       ],
+       [
+        55.6,
+        113.6
+       ],
+       [
+        54.4,
+        116.9
+       ],
+       [
+        52.5,
+        120.0
+       ],
+       [
+        50.0,
+        122.5
+       ],
+       [
+        46.9,
+        124.4
+       ],
+       [
+        43.6,
+        125.6
+       ],
+       [
+        40.0,
+        126.0
+       ],
+       [
+        36.4,
+        125.6
+       ],
+       [
+        33.1,
+        124.4
+       ],
+       [
+        30.0,
+        122.5
+       ],
+       [
+        27.5,
+        120.0
+       ],
+       [
+        25.6,
+        116.9
+       ],
+       [
+        24.4,
+        113.6
+       ],
+       [
+        24.0,
+        110.0
+       ],
+       [
+        24.4,
+        106.4
+       ],
+       [
+        25.6,
+        103.1
+       ],
+       [
+        27.5,
+        100.0
+       ],
+       [
+        30.0,
+        97.5
+       ],
+       [
+        33.1,
+        95.6
+       ],
+       [
+        36.4,
+        94.4
+       ],
+       [
+        40.0,
+        94.0
+       ],
+       [
+        43.6,
+        94.4
+       ],
+       [
+        46.9,
+        95.6
+       ],
+       [
+        50.0,
+        97.5
+       ],
+       [
+        52.5,
+        100.0
+       ],
+       [
+        54.4,
+        103.1
+       ],
+       [
+        55.6,
+        106.4
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        40.0,
+        115.0
+       ],
+       [
+        250.0,
+        115.0
+       ],
+       [
+        250.0,
+        105.0
+       ],
+       [
+        40.0,
+        105.0
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 40,
+      "y": 110,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        93.4,
+        207.8
+       ],
+       [
+        210,
+        110
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "arrow",
+      "from": [
+       210,
+       110
+      ],
+      "to": [
+       271.3,
+       58.6
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 244,
+      "y": 48,
+      "text": "<i>F</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        110
+       ],
+       [
+        110.2,
+        193.7
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 67.1,
+      "y": 161.9,
+      "text": "<i>r</i><sub>⊥</sub>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        116.4,
+        188.6
+       ],
+       [
+        111.2,
+        182.4
+       ],
+       [
+        105.1,
+        187.6
+       ]
+      ]
+     },
+     {
+      "k": "angle",
+      "x": 210,
+      "y": 110,
+      "r": 40,
+      "from": 180,
+      "to": 220
+     },
+     {
+      "k": "text",
+      "x": 158,
+      "y": 128,
+      "text": "<i>θ</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 140,
+      "y": 96,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ],
+    "caption": "The lever arm <i>r</i><sub>⊥</sub> = <i>r</i> sin <i>θ</i> is what goes on the horizontal axis."
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of torque against r sine theta. Five data points lie close to a straight best-fit line from zero to 10 N·m at 0.50 m.",
+    "caption": "Made-up data for a 20 N pull. The slope is the force.",
+    "xLabel": "<i>r</i> sin <i>θ</i> (m)",
+    "yLabel": "Torque (N·m)",
+    "grid": true,
+    "x": {
+     "min": 0,
+     "max": 0.6,
+     "ticks": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 12,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    "series": [
+     {
+      "name": "data",
+      "mode": "points",
+      "pts": [
+       [
+        0.1,
+        2.2
+       ],
+       [
+        0.2,
+        3.8
+       ],
+       [
+        0.32,
+        6.5
+       ],
+       [
+        0.4,
+        7.8
+       ],
+       [
+        0.5,
+        10.1
+       ]
+      ]
+     },
+     {
+      "name": "best fit",
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6,
+        12
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p53i",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "vector",
+  "difficulty": 2,
+  "trap": true,
+  "stem": "<p>A square board with sides of length <i>s</i> lies on a level, frictionless table. The picture shows it from above. The board can turn about a pin at corner <i>P</i>, the axis. Counterclockwise is +.</p><p>You pull on the board in three ways, one at a time. The three pulls, A, B and C, are equally hard. Pull C points straight away from <i>P</i>, along the dashed diagonal.</p><p>Rank the sizes of the torques of the three pulls about <i>P</i>.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A square board seen from above, with a pin P at its bottom left corner. Pull A starts at the bottom right corner and points straight down the page. Pull B starts at the top right corner and points right, in line with the top side. Pull C starts at the top right corner and points up and to the right, along the diagonal from P. The arrows are equally long.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        70,
+        80
+       ],
+       [
+        190,
+        80
+       ],
+       [
+        190,
+        200
+       ],
+       [
+        70,
+        200
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 70,
+      "y": 200,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       190,
+       200
+      ],
+      "to": [
+       190,
+       260
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       190,
+       80
+      ],
+      "to": [
+       250,
+       80
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       190,
+       80
+      ],
+      "to": [
+       232.4,
+       37.6
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 198,
+      "y": 246,
+      "text": "<b>A</b>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 258,
+      "y": 80,
+      "text": "<b>B</b>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 240.0,
+      "y": 30.0,
+      "text": "<b>C</b>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 62,
+      "y": 212,
+      "text": "<i>P</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 130.0,
+      "y": 212,
+      "text": "<i>s</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 61,
+      "y": 140.0,
+      "text": "<i>s</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        200
+       ],
+       [
+        190,
+        80
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "B &gt; A &gt; C",
+   "A = B &gt; C",
+   "B = C &gt; A",
+   "A &gt; B &gt; C"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Compares the distances to the corners. B does act farther from <i>P</i> than A. But B is slanted to the line from <i>P</i>, so only part of it turns the board. The two effects cancel exactly.",
+   "Correct. The lines of action of A and B are each a distance <i>s</i> from <i>P</i>, so both torques are <i>s</i><i>F</i>. C’s line goes through <i>P</i>, so its torque is zero.",
+   "Looks only at how far away each pull acts. B and C act at the same corner, but C points straight away from <i>P</i>. It can’t turn the board at all.",
+   "Sees that B is slanted, but forgets that B acts farther away. Its part at a right angle is smaller, and its distance is larger by the same factor. The torques come out equal."
+  ],
+  "why": "Torque is force × lever arm. For equal forces, just compare the distances from the axis to the lines of action. Where along its line a force acts doesn’t matter.",
+  "solution": "<ol><li>Look at the sketch in Picture it. Each pull is stretched into a dashed line, its line of action.</li><li>The torque of each pull is <i>τ</i> = <i>r</i><sub>⊥</sub><i>F</i>. The forces are equal, so the longest lever arm wins.</li><li>A’s line runs along the right side of the board. The shortest way there from <i>P</i> is along the bottom side, so <i>r</i><sub>⊥</sub> = <i>s</i>.</li><li>B’s line runs along the top side. The shortest way there from <i>P</i> is up the left side, so <i>r</i><sub>⊥</sub> = <i>s</i> again.</li><li>C’s line goes through <i>P</i>, so <i>r</i><sub>⊥</sub> = 0 and there is no torque.</li><li>So A = B &gt; C. A and B would both turn the board clockwise, so with signs both torques are −<i>s</i><i>F</i>.</li></ol>",
+  "takeaway": "For equal forces, rank the lever arms, not the distances to the points where the forces act.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The board with each pull’s line of action dashed. A’s line runs along the right side, and its lever arm is the bottom side, s. B’s line runs along the top side, and its lever arm is the left side, s. C’s line runs along the diagonal through P.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "ramp",
+      "pts": [
+       [
+        70,
+        80
+       ],
+       [
+        190,
+        80
+       ],
+       [
+        190,
+        200
+       ],
+       [
+        70,
+        200
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 70,
+      "y": 200,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        190,
+        46
+       ],
+       [
+        190,
+        200
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        44,
+        80
+       ],
+       [
+        190,
+        80
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        200
+       ],
+       [
+        190,
+        80
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "arrow",
+      "from": [
+       190,
+       200
+      ],
+      "to": [
+       190,
+       260
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       190,
+       80
+      ],
+      "to": [
+       250,
+       80
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       190,
+       80
+      ],
+      "to": [
+       232.4,
+       37.6
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 198,
+      "y": 246,
+      "text": "<b>A</b>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 258,
+      "y": 80,
+      "text": "<b>B</b>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 240.0,
+      "y": 30.0,
+      "text": "<b>C</b>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "measure",
+      "from": [
+       70,
+       224
+      ],
+      "to": [
+       190,
+       224
+      ]
+     },
+     {
+      "k": "text",
+      "x": 122.0,
+      "y": 238,
+      "text": "<i>r</i><sub>⊥</sub> for A: <i>s</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "measure",
+      "from": [
+       52,
+       200
+      ],
+      "to": [
+       52,
+       80
+      ]
+     },
+     {
+      "k": "text",
+      "x": 46,
+      "y": 132.0,
+      "text": "<i>r</i><sub>⊥</sub> for B:",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 46,
+      "y": 148.0,
+      "text": "<i>s</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 62,
+      "y": 212,
+      "text": "<i>P</i>",
+      "anchor": "end",
+      "size": 12
+     }
+    ],
+    "caption": "Dashed: the three lines of action. A and B have equal lever arms, and C’s is zero."
+   }
+  ]
+ },
+ {
+  "id": "p53j",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "scale",
+  "difficulty": 3,
+  "ordered": true,
+  "stem": "<p>A stuck wheel nut needs a certain torque before it turns. A mechanic gets that torque by pulling with force <i>F</i> on her wrench, at a right angle to the handle. She pulls at a distance <i>r</i> from the center of the nut, the axis.</p><p>The next nut is just as tight, but there is less space. She slides a pipe over the handle, so she can pull at 1.5<i>r</i> from the axis. There is only room to pull at 30° to the handle. Both pulls are counterclockwise, which is +. (sin 30° = 0.50, cos 30° = 0.87)</p><p>How hard must she pull to get the same torque?</p>",
+  "choices": [
+   "2<i>F</i>/3",
+   "4<i>F</i>/3",
+   "2<i>F</i>",
+   "3<i>F</i>"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Counts only the longer handle: <i>F</i> ÷ 1.5. But at 30°, only half of her pull is at a right angle to the handle, so she must pull twice as hard as that.",
+   "Correct. The pipe multiplies the torque by 1.5, and the angle multiplies it by 0.50. Together that is 0.75, or ¾. To make up for ¾, she needs 4/3 of the force.",
+   "Counts only the angle: <i>F</i> ÷ 0.50. The pipe helps too. It makes the distance 1.5 times as long, so she needs less than 2<i>F</i>.",
+   "Counts the angle correctly but turns the pipe around: 2 × 1.5. A longer handle means she needs <em>less</em> force, so divide by 1.5."
+  ],
+  "why": "Torque is <i>r</i><i>F</i> sin <i>θ</i>. The longer handle helps and the bad angle hurts. The force must make up for both changes together.",
+  "solution": "<ol><li>Look at the two sketches in Picture it. The second handle is longer. But the pull is slanted, so its lever arm is shorter than the first one.</li><li>First nut: the pull is at a right angle, so the torque is <i>τ</i> = <i>r</i><i>F</i>.</li><li>Second nut: call the new force <i>F</i>′. A slanted pull has torque <i>r</i><i>F</i> sin <i>θ</i>, and here that is (1.5<i>r</i>)(<i>F</i>′)(0.50) = 0.75<i>r</i><i>F</i>′.</li><li>The torques must match: 0.75<i>r</i><i>F</i>′ = <i>r</i><i>F</i>. Cancel <i>r</i>. Then <i>F</i>′ = <i>F</i>/0.75 = <i>F</i>/(3/4) = 4<i>F</i>/3.</li><li>So she must pull <em>harder</em>, even with the pipe. The angle cost her more than the pipe gave her.</li></ol>",
+  "takeaway": "A longer handle helps only if you pull well across it. Compare lever arms, <i>r</i> sin <i>θ</i>, and the force changes the opposite way.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "First nut: a wrench with its axis at the center of the nut. The pull F acts at distance r, at a right angle to the handle.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        30.0,
+        85.0
+       ],
+       [
+        134.0,
+        85.0
+       ],
+       [
+        134.0,
+        75.0
+       ],
+       [
+        30.0,
+        75.0
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        45.0,
+        80.0
+       ],
+       [
+        44.6,
+        83.3
+       ],
+       [
+        43.5,
+        86.5
+       ],
+       [
+        41.7,
+        89.4
+       ],
+       [
+        39.4,
+        91.7
+       ],
+       [
+        36.5,
+        93.5
+       ],
+       [
+        33.3,
+        94.6
+       ],
+       [
+        30.0,
+        95.0
+       ],
+       [
+        26.7,
+        94.6
+       ],
+       [
+        23.5,
+        93.5
+       ],
+       [
+        20.6,
+        91.7
+       ],
+       [
+        18.3,
+        89.4
+       ],
+       [
+        16.5,
+        86.5
+       ],
+       [
+        15.4,
+        83.3
+       ],
+       [
+        15.0,
+        80.0
+       ],
+       [
+        15.4,
+        76.7
+       ],
+       [
+        16.5,
+        73.5
+       ],
+       [
+        18.3,
+        70.6
+       ],
+       [
+        20.6,
+        68.3
+       ],
+       [
+        23.5,
+        66.5
+       ],
+       [
+        26.7,
+        65.4
+       ],
+       [
+        30.0,
+        65.0
+       ],
+       [
+        33.3,
+        65.4
+       ],
+       [
+        36.5,
+        66.5
+       ],
+       [
+        39.4,
+        68.3
+       ],
+       [
+        41.7,
+        70.6
+       ],
+       [
+        43.5,
+        73.5
+       ],
+       [
+        44.6,
+        76.7
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        38.0,
+        80.0
+       ],
+       [
+        34.0,
+        86.9
+       ],
+       [
+        26.0,
+        86.9
+       ],
+       [
+        22.0,
+        80.0
+       ],
+       [
+        26.0,
+        73.1
+       ],
+       [
+        34.0,
+        73.1
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 30,
+      "y": 80,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       130,
+       80
+      ],
+      "to": [
+       130,
+       20
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 138,
+      "y": 32,
+      "text": "<i>F</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        30,
+        98
+       ],
+       [
+        30,
+        116
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        130,
+        88
+       ],
+       [
+        130,
+        116
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       30,
+       110
+      ],
+      "to": [
+       130,
+       110
+      ]
+     },
+     {
+      "k": "text",
+      "x": 80,
+      "y": 123,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ],
+    "caption": "First nut: the lever arm is <i>r</i>."
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Second nut: a pipe makes the handle longer. The pull, four thirds of F, acts at 1.5 r and makes 30 degrees with the handle. The lever arm runs from the axis to the dashed line of action and meets it at a right angle. It is 0.75 r long.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        30.0,
+        95.0
+       ],
+       [
+        186.0,
+        95.0
+       ],
+       [
+        186.0,
+        85.0
+       ],
+       [
+        30.0,
+        85.0
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        90,
+        82
+       ],
+       [
+        186,
+        82
+       ],
+       [
+        186,
+        98
+       ],
+       [
+        90,
+        98
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        45.0,
+        90.0
+       ],
+       [
+        44.6,
+        93.3
+       ],
+       [
+        43.5,
+        96.5
+       ],
+       [
+        41.7,
+        99.4
+       ],
+       [
+        39.4,
+        101.7
+       ],
+       [
+        36.5,
+        103.5
+       ],
+       [
+        33.3,
+        104.6
+       ],
+       [
+        30.0,
+        105.0
+       ],
+       [
+        26.7,
+        104.6
+       ],
+       [
+        23.5,
+        103.5
+       ],
+       [
+        20.6,
+        101.7
+       ],
+       [
+        18.3,
+        99.4
+       ],
+       [
+        16.5,
+        96.5
+       ],
+       [
+        15.4,
+        93.3
+       ],
+       [
+        15.0,
+        90.0
+       ],
+       [
+        15.4,
+        86.7
+       ],
+       [
+        16.5,
+        83.5
+       ],
+       [
+        18.3,
+        80.6
+       ],
+       [
+        20.6,
+        78.3
+       ],
+       [
+        23.5,
+        76.5
+       ],
+       [
+        26.7,
+        75.4
+       ],
+       [
+        30.0,
+        75.0
+       ],
+       [
+        33.3,
+        75.4
+       ],
+       [
+        36.5,
+        76.5
+       ],
+       [
+        39.4,
+        78.3
+       ],
+       [
+        41.7,
+        80.6
+       ],
+       [
+        43.5,
+        83.5
+       ],
+       [
+        44.6,
+        86.7
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        38.0,
+        90.0
+       ],
+       [
+        34.0,
+        96.9
+       ],
+       [
+        26.0,
+        96.9
+       ],
+       [
+        22.0,
+        90.0
+       ],
+       [
+        26.0,
+        83.1
+       ],
+       [
+        34.0,
+        83.1
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 30,
+      "y": 90,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        50.2,
+        165.0
+       ],
+       [
+        180,
+        90
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "arrow",
+      "from": [
+       180,
+       90
+      ],
+      "to": [
+       249.3,
+       50.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 256,
+      "y": 48,
+      "text": "4<i>F</i>/3",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        190,
+        90
+       ],
+       [
+        256,
+        90
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "angle",
+      "x": 180,
+      "y": 90,
+      "r": 40,
+      "from": 0,
+      "to": 30
+     },
+     {
+      "k": "text",
+      "x": 236,
+      "y": 76,
+      "text": "30°",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        30,
+        90
+       ],
+       [
+        67.5,
+        155.0
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 40.8,
+      "y": 134,
+      "text": "0.75<i>r</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        74.4,
+        151.0
+       ],
+       [
+        70.4,
+        144.0
+       ],
+       [
+        63.5,
+        148.0
+       ]
+      ]
+     },
+     {
+      "k": "measure",
+      "from": [
+       30,
+       60
+      ],
+      "to": [
+       180,
+       60
+      ]
+     },
+     {
+      "k": "text",
+      "x": 95.0,
+      "y": 47,
+      "text": "1.5<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ],
+    "caption": "Second nut: the lever arm is only 0.75<i>r</i>, so the pull must be 4<i>F</i>/3."
+   }
+  ]
+ },
+ {
+  "id": "p53k",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "concept",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>A worker tries to open a stuck water valve. He pushes on the end of its handle with 50 N, at a right angle to the handle. The end is 0.40 m from the valve’s axis. The push is counterclockwise, which is +. The handle doesn’t move at all.</p><p>He says, “I pushed with 50 N at 0.40 m, so I gave the valve 20 joules of energy.” Which reply is right?</p>",
+  "choices": [
+   "“That’s right. A newton times a meter is a joule.”",
+   "“That’s wrong. Nothing turned, so your push made no torque and gave no energy.”",
+   "“The number is right, but the unit is wrong. You gave the valve 20 N·m of energy.”",
+   "“That’s wrong. Your push made a torque of 20 N·m, but it gave the valve no energy.”"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Mixes up torque and work. For work, the meters are how far you move <em>along</em> the force. Here the 0.40 m is the distance from the axis, at a right angle to the push.",
+   "Gets the energy right but not the torque. His push still has a torque of (0.40 m)(50 N) = 20 N·m. Something in the stuck valve makes an equal torque the other way.",
+   "Changes the unit but still calls torque energy. Torque tells how well a force turns something. It isn’t an amount of energy, and no energy went into the valve.",
+   "Correct. The torque is <i>r</i><i>F</i> = (0.40 m)(50 N) = 20 N·m. But his hand didn’t move, so he did no work and passed on no energy."
+  ],
+  "why": "Torque and work both multiply newtons by meters, but the meters mean different things. A torque is not energy, so write N·m for it and never joules.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The push is at a right angle to the 0.40 m handle.</li><li>Torque: the push is at a right angle, so <i>τ</i> = <i>r</i><i>F</i> = (0.40 m)(50 N) = 20 N·m, counterclockwise. A push can have a torque even if nothing turns.</li><li>Energy: a force passes energy to something by doing work, and work needs motion along the force. The handle didn’t move, so the work is zero.</li><li>So the 20 is a torque, not energy. That is why its unit is written N·m, not J.</li></ol>",
+  "takeaway": "Torque is not energy. Its meters are the distance from the axis, not a distance moved, so its unit is N·m, never joules.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A valve seen from the front, with its handle pointing right. The axis is at the left end. A 50 N push acts at the right end, 0.40 m from the axis, straight up. A note says that the handle does not move.",
+    "items": [
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        74.0,
+        90.0
+       ],
+       [
+        73.4,
+        95.3
+       ],
+       [
+        71.6,
+        100.4
+       ],
+       [
+        68.8,
+        105.0
+       ],
+       [
+        65.0,
+        108.8
+       ],
+       [
+        60.4,
+        111.6
+       ],
+       [
+        55.3,
+        113.4
+       ],
+       [
+        50.0,
+        114.0
+       ],
+       [
+        44.7,
+        113.4
+       ],
+       [
+        39.6,
+        111.6
+       ],
+       [
+        35.0,
+        108.8
+       ],
+       [
+        31.2,
+        105.0
+       ],
+       [
+        28.4,
+        100.4
+       ],
+       [
+        26.6,
+        95.3
+       ],
+       [
+        26.0,
+        90.0
+       ],
+       [
+        26.6,
+        84.7
+       ],
+       [
+        28.4,
+        79.6
+       ],
+       [
+        31.2,
+        75.0
+       ],
+       [
+        35.0,
+        71.2
+       ],
+       [
+        39.6,
+        68.4
+       ],
+       [
+        44.7,
+        66.6
+       ],
+       [
+        50.0,
+        66.0
+       ],
+       [
+        55.3,
+        66.6
+       ],
+       [
+        60.4,
+        68.4
+       ],
+       [
+        65.0,
+        71.2
+       ],
+       [
+        68.8,
+        75.0
+       ],
+       [
+        71.6,
+        79.6
+       ],
+       [
+        73.4,
+        84.7
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        50,
+        85
+       ],
+       [
+        230,
+        85
+       ],
+       [
+        230,
+        95
+       ],
+       [
+        50,
+        95
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 50,
+      "y": 90,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       227,
+       85
+      ],
+      "to": [
+       227,
+       25
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 219,
+      "y": 40,
+      "text": "50 N",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        219,
+        85
+       ],
+       [
+        219,
+        77
+       ],
+       [
+        227,
+        77
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        50,
+        118
+       ],
+       [
+        50,
+        140
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        227,
+        98
+       ],
+       [
+        227,
+        140
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       50,
+       134
+      ],
+      "to": [
+       227,
+       134
+      ]
+     },
+     {
+      "k": "text",
+      "x": 138,
+      "y": 147,
+      "text": "0.40 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 130,
+      "y": 70,
+      "text": "doesn’t move",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ],
+    "caption": "The 0.40 m runs from the axis to the push. Nothing moves that distance."
+   }
+  ]
+ },
+ {
+  "id": "p53l",
+  "topic": "5.3",
+  "unit": 5,
+  "skill": "graph",
+  "difficulty": 3,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>The minute hand of a tower clock is a uniform bar. One of its ends is at the center of the clock, the axis. The hand turns steadily clockwise, once every hour, as usual.</p><p>The graph shows gravity’s torque on the hand about the axis for one hour. Counterclockwise is +. Which way does the hand point at 0 minutes on the graph?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph of gravity’s torque against time for 60 minutes. It is one full smooth wave that goes below and above zero.",
+    "xLabel": "Time (min)",
+    "yLabel": "Torque (N·m)",
+    "grid": true,
+    "x": {
+     "min": 0,
+     "max": 60,
+     "ticks": [
+      0,
+      15,
+      30,
+      45,
+      60
+     ]
+    },
+    "y": {
+     "min": -100,
+     "max": 100,
+     "ticks": [
+      -100,
+      -50,
+      0,
+      50,
+      100
+     ]
+    },
+    "series": [
+     {
+      "mode": "curve",
+      "pts": [
+       [
+        0.0,
+        -100.0
+       ],
+       [
+        2.5,
+        -96.6
+       ],
+       [
+        5.0,
+        -86.6
+       ],
+       [
+        7.5,
+        -70.7
+       ],
+       [
+        10.0,
+        -50.0
+       ],
+       [
+        12.5,
+        -25.9
+       ],
+       [
+        15.0,
+        -0.0
+       ],
+       [
+        17.5,
+        25.9
+       ],
+       [
+        20.0,
+        50.0
+       ],
+       [
+        22.5,
+        70.7
+       ],
+       [
+        25.0,
+        86.6
+       ],
+       [
+        27.5,
+        96.6
+       ],
+       [
+        30.0,
+        100.0
+       ],
+       [
+        32.5,
+        96.6
+       ],
+       [
+        35.0,
+        86.6
+       ],
+       [
+        37.5,
+        70.7
+       ],
+       [
+        40.0,
+        50.0
+       ],
+       [
+        42.5,
+        25.9
+       ],
+       [
+        45.0,
+        0.0
+       ],
+       [
+        47.5,
+        -25.9
+       ],
+       [
+        50.0,
+        -50.0
+       ],
+       [
+        52.5,
+        -70.7
+       ],
+       [
+        55.0,
+        -86.6
+       ],
+       [
+        57.5,
+        -96.6
+       ],
+       [
+        60.0,
+        -100.0
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "At the 3, straight right",
+   "At the 6, straight down",
+   "At the 9, straight left",
+   "At the 12, straight up"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The graph starts at its most negative value. So gravity has its longest lever arm (the hand is level) and turns the hand clockwise (the hand is on the right).",
+   "Matches the lowest point of the graph with the lowest position of the hand. When the hand hangs straight down, its weight’s line of action goes through the axis, so the torque is zero.",
+   "Gets the size right but not the sign. When the hand points left, gravity turns it counterclockwise. That is the +100 N·m at 30 minutes.",
+   "Expects the hand to start at the top. But when it points straight up, the weight’s line of action goes through the axis, so the torque would be zero."
+  ],
+  "why": "Gravity’s torque is largest when the hand is level, and zero when it points straight up or down. The sign tells you which side the hand is on.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. The weight acts at the middle of the hand and always points straight down. Its lever arm is the level distance from the axis.</li><li>Read the graph at 0 minutes: −100 N·m. That is the largest size on the graph, with a minus sign.</li><li>Use the size. The weight never changes, so the largest torque means the longest lever arm. That happens when the hand is level: at the 3 or at the 9.</li><li>Use the sign. Minus means that gravity turns the hand clockwise. Weight on the <em>right</em> side of the axis does that. So the hand points at the 3.</li><li>Check with the rest of the graph, as in the second sketch. After 15 minutes the hand is at the 6, and the torque is 0. After 30 minutes it is at the 9, and the torque is +100 N·m. It fits.</li></ol>",
+  "takeaway": "Read two things from a torque graph. The size tells you the lever arm, and the sign tells you which way the force turns the object.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A clock with its minute hand pointing straight right, at the 3. The hand’s weight points straight down from its middle. The level distance from the center of the clock to the weight is the lever arm.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 110,
+      "y": 95,
+      "r": 74,
+      "dash": false,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        110.0,
+        97.5
+       ],
+       [
+        170.7,
+        97.5
+       ],
+       [
+        170.7,
+        92.5
+       ],
+       [
+        110.0,
+        92.5
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 110,
+      "y": 95,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 11,
+      "text": "12",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 195,
+      "y": 95,
+      "text": "3",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 179,
+      "text": "6",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 25,
+      "y": 95,
+      "text": "9",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "arrow",
+      "from": [
+       140.3,
+       95.0
+      ],
+      "to": [
+       140.3,
+       139.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 134,
+      "y": 152,
+      "text": "weight",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        110,
+        87
+       ],
+       [
+        110,
+        64
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        140.3,
+        91
+       ],
+       [
+        140.3,
+        64
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       110,
+       70
+      ],
+      "to": [
+       140.3,
+       70
+      ]
+     },
+     {
+      "k": "text",
+      "x": 125,
+      "y": 56,
+      "text": "<i>r</i><sub>⊥</sub>",
+      "anchor": "middle",
+      "size": 12
+     }
+    ],
+    "caption": "At 0 minutes: the hand is level, so the lever arm is as long as it gets."
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Four small clocks. At 0 minutes the hand points right and the torque is −100 N·m. At 15 minutes it points down and the torque is 0. At 30 minutes it points left and the torque is +100 N·m. At 45 minutes it points up and the torque is 0.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 60,
+      "y": 60,
+      "r": 34,
+      "dash": false,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        60.0,
+        62.0
+       ],
+       [
+        87.9,
+        62.0
+       ],
+       [
+        87.9,
+        58.0
+       ],
+       [
+        60.0,
+        58.0
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 60,
+      "y": 60,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       73.9,
+       60.0
+      ],
+      "to": [
+       73.9,
+       86.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 60,
+      "y": 12,
+      "text": "<b>0 min</b>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 60,
+      "y": 112,
+      "text": "torque: −100 N·m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "circle",
+      "x": 210,
+      "y": 60,
+      "r": 34,
+      "dash": false,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        208.0,
+        60.0
+       ],
+       [
+        208.0,
+        87.9
+       ],
+       [
+        212.0,
+        87.9
+       ],
+       [
+        212.0,
+        60.0
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 210,
+      "y": 60,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       210.0,
+       73.9
+      ],
+      "to": [
+       210.0,
+       99.9
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 12,
+      "text": "<b>15 min</b>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 112,
+      "text": "torque: 0",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "circle",
+      "x": 60,
+      "y": 206,
+      "r": 34,
+      "dash": false,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        60.0,
+        204.0
+       ],
+       [
+        32.1,
+        204.0
+       ],
+       [
+        32.1,
+        208.0
+       ],
+       [
+        60.0,
+        208.0
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 60,
+      "y": 206,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       46.1,
+       206.0
+      ],
+      "to": [
+       46.1,
+       232.0
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 60,
+      "y": 158,
+      "text": "<b>30 min</b>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 60,
+      "y": 258,
+      "text": "torque: +100 N·m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "circle",
+      "x": 210,
+      "y": 206,
+      "r": 34,
+      "dash": false,
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "fill": "obj",
+      "pts": [
+       [
+        212.0,
+        206.0
+       ],
+       [
+        212.0,
+        178.1
+       ],
+       [
+        208.0,
+        178.1
+       ],
+       [
+        208.0,
+        206.0
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 210,
+      "y": 206,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       210.0,
+       192.1
+      ],
+      "to": [
+       210.0,
+       218.1
+      ],
+      "kind": "force"
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 158,
+      "text": "<b>45 min</b>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 210,
+      "y": 258,
+      "text": "torque: 0",
+      "anchor": "middle",
+      "size": 12
+     }
+    ],
+    "caption": "The same weight every time. Only its lever arm and its side change."
+   }
+  ]
+ }
+]

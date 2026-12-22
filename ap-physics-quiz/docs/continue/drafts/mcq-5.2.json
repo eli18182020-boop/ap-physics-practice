@@ -1,0 +1,3215 @@
+[
+ {
+  "id": "p52a",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "concept",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>The sketch shows a rigid wiper arm on a windshield. The arm turns about the axis at its lower end. Q is at the tip of the arm, and P is halfway between the axis and Q. Counterclockwise is +.</p><p>The arm swings counterclockwise. A student says, “Q travels farther than P in the same time, so Q has the greater angular velocity.” Which reply is best?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A straight wiper arm with an axis at its lower end. Point P is halfway up the arm and point Q is at its tip. A curved arrow shows the arm turning counterclockwise.",
+    "caption": "The arm turns about the axis at its lower end.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        150,
+        140
+       ],
+       [
+        227.1,
+        48.1
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 188.6,
+      "y": 94.0,
+      "r": 9,
+      "label": "P"
+     },
+     {
+      "k": "ball",
+      "x": 227.1,
+      "y": 48.1,
+      "r": 9,
+      "label": "Q"
+     },
+     {
+      "k": "turn",
+      "x": 150,
+      "y": 140,
+      "r": 92,
+      "from": 60,
+      "to": 112,
+      "kind": "mute"
+     },
+     {
+      "k": "pivot",
+      "x": 150,
+      "y": 140,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 162,
+      "y": 144,
+      "text": "axis",
+      "anchor": "start",
+      "size": 12
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "You’re right. Traveling farther in the same time is what a greater <i>ω</i> means.",
+   "Q does have the greater linear speed. But P and Q turn through the same angle in the same time, so they have the same <i>ω</i>.",
+   "P and Q are on one rigid arm. So they have the same <i>ω</i> and also the same linear speed.",
+   "P and Q have the same linear speed. Q moves around a bigger circle, so Q has the smaller <i>ω</i>."
+  ],
+  "answer": 1,
+  "rationales": [
+   "Mixes up two kinds of “fast.” Traveling farther in the same time means a greater <em>linear speed</em>, <i>v</i>. Angular velocity is the angle turned each second, and that is the same all along the arm.",
+   "Correct. The arm is rigid, so P and Q turn through equal angles in equal times. Q is twice as far from the axis, so its path is twice as long and it moves twice as fast.",
+   "Gets <i>ω</i> right, but forgets that <i>v</i> = <i>r</i><i>ω</i> depends on <i>r</i> too. Q covers a longer path in the same time, so it must move faster.",
+   "Thinks that every point of a rigid arm moves equally fast. What the points share is <i>ω</i>. Q covers a longer path than P in the same time, so their linear speeds are different."
+  ],
+  "why": "Every point of a rigid object turns through the same angle in the same time, so every point has the same <i>ω</i>. Linear speed is <i>v</i> = <i>r</i><i>ω</i>, so the point farther from the axis moves faster.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. It shows the arm at two moments. The arm stays straight, so P and Q turn through the same angle, Δ<i>θ</i>.</li><li>Angular velocity is the angle turned ÷ the time: <i>ω</i> = Δ<i>θ</i>/Δ<i>t</i>. P and Q have the same angle and the same time, so they have the same <i>ω</i>.</li><li>Now compare the distances. An angle of 1 radian covers an arc as long as <i>r</i>. So with the angle in radians, the arc is Δ<i>s</i> = <i>r</i>Δ<i>θ</i>. Q has twice the <i>r</i>, so its arc is twice as long.</li><li>Divide both sides by the time to get <i>v</i> = <i>r</i><i>ω</i>. Q has twice the linear speed of P. The second sketch shows this.</li><li>So the student is right that Q travels farther. That makes its linear speed greater, not its angular velocity.</li></ol>",
+  "takeaway": "Points on one rigid object share the same <i>ω</i>. The point farther from the axis has the greater linear speed, because <i>v</i> = <i>r</i><i>ω</i>.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The wiper arm at two moments. At first it leans to the right, drawn dashed. Later it leans to the left. The angle between the two positions, delta theta, is the same for P and Q. The curved path of Q is twice as long as the curved path of P.",
+    "caption": "The arm at two moments. P and Q turn through the same Δ<i>θ</i>, but Q’s path is twice as long.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        150,
+        140
+       ],
+       [
+        234.9,
+        55.1
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "ball",
+      "x": 192.4,
+      "y": 97.6,
+      "r": 9,
+      "label": "P"
+     },
+     {
+      "k": "ball",
+      "x": 234.9,
+      "y": 55.1,
+      "r": 9,
+      "label": "Q"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        150,
+        140
+       ],
+       [
+        65.1,
+        55.1
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 107.6,
+      "y": 97.6,
+      "r": 9,
+      "label": "P"
+     },
+     {
+      "k": "ball",
+      "x": 65.1,
+      "y": 55.1,
+      "r": 9,
+      "label": "Q"
+     },
+     {
+      "k": "turn",
+      "x": 150,
+      "y": 140,
+      "r": 60,
+      "from": 57,
+      "to": 123,
+      "kind": "mute"
+     },
+     {
+      "k": "turn",
+      "x": 150,
+      "y": 140,
+      "r": 120,
+      "from": 51,
+      "to": 129,
+      "kind": "mute"
+     },
+     {
+      "k": "angle",
+      "x": 150,
+      "y": 140,
+      "r": 22,
+      "from": 45,
+      "to": 135,
+      "label": "Δ<i>θ</i>"
+     },
+     {
+      "k": "pivot",
+      "x": 150,
+      "y": 140,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 150,
+      "y": 155,
+      "text": "axis",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The arm at the moment it points straight up. Velocity arrows at P and Q both point left. The arrow at Q is twice as long as the arrow at P.",
+    "caption": "Halfway through the swing. Green: linear velocity. Q moves twice as fast as P.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        150,
+        140
+       ],
+       [
+        150.0,
+        20.0
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 150.0,
+      "y": 80.0,
+      "r": 9,
+      "label": "P"
+     },
+     {
+      "k": "ball",
+      "x": 150.0,
+      "y": 20.0,
+      "r": 9,
+      "label": "Q"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       141.0,
+       80.0
+      ],
+      "to": [
+       106.0,
+       80.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       141.0,
+       20.0
+      ],
+      "to": [
+       71.0,
+       20.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 100.0,
+      "y": 80.0,
+      "text": "<i>v</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 65.0,
+      "y": 20.0,
+      "text": "2<i>v</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 150,
+      "y": 140,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 162,
+      "y": 142,
+      "text": "axis",
+      "anchor": "start",
+      "size": 12
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p52b",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "setup",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>The arm of a railroad crossing gate is rigid and 6.0 m long. It turns about an axis at one end. Counterclockwise is +.</p><p>After a train passes, the arm turns from level through an angle of +60°. Which expression gives the distance that the tip of the arm travels along its path?</p>",
+  "choices": [
+   "(6.0 m)(60° × π/180°)",
+   "(6.0 m)(60)",
+   "(6.0 m)(60° × 180°/π)",
+   "(6.0 m) sin 60°"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The tip moves along an arc, Δ<i>s</i> = <i>r</i>Δ<i>θ</i>, with the angle in radians. 60° × π/180° is about 1.05 rad, so the tip travels 6.3 m.",
+   "Leaves the angle in degrees. That gives 360 m for a 6 m arm. Δ<i>s</i> = <i>r</i>Δ<i>θ</i> works only in radians, because only 1 radian covers an arc as long as <i>r</i>.",
+   "Turns the conversion upside down. 60° is close to 1 rad, but this gives about 3,400 rad. There are 180° in π rad, so multiply by π/180°.",
+   "Finds how high the tip rises, 5.2 m. That is measured straight up, not along the curved path that the tip follows."
+  ],
+  "why": "A point at a distance <i>r</i> from the axis travels an arc Δ<i>s</i> = <i>r</i>Δ<i>θ</i>. The angle must be in radians, because 1 radian is the angle whose arc is as long as <i>r</i>.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The tip moves along part of a circle. The circle’s center is the axis, and its radius is the length of the arm, <i>r</i> = 6.0 m.</li><li>The distance along an arc is Δ<i>s</i> = <i>r</i>Δ<i>θ</i>. This one isn’t on the equation sheet, so learn it.</li><li>It needs radians. One radian covers an arc as long as <i>r</i>, so <i>r</i> × the number of radians is the arc. Half a turn is 180° or π rad, so multiply the degrees by π/180°.</li><li>Put it together: Δ<i>s</i> = (6.0 m)(60° × π/180°) = (6.0 m)(1.05) = 6.3 m.</li><li>Check: 60° is a little more than 1 radian (57°). So the arc should be a little longer than the arm. 6.3 m is a little more than 6.0 m.</li></ol>",
+  "takeaway": "Δ<i>s</i> = <i>r</i>Δ<i>θ</i> gives the distance along the arc. Change degrees to radians first: multiply by π/180°.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A crossing gate arm 6.0 meters long. It starts level and turns up through 60 degrees about an axis at its left end. The tip follows a curved path, an arc of 6.3 meters. A dashed vertical line shows that the tip rises 5.2 meters.",
+    "caption": "The distance the tip travels is the curved path. The dashed line is only how high it rises.",
+    "items": [
+     {
+      "k": "ground",
+      "x1": 10,
+      "x2": 262,
+      "y": 212
+     },
+     {
+      "k": "rect",
+      "x": 32,
+      "y": 176,
+      "w": 16,
+      "h": 36
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        176
+       ],
+       [
+        190,
+        176
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        176
+       ],
+       [
+        115.0,
+        46.1
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 40,
+      "y": 176,
+      "r": 150,
+      "from": 0,
+      "to": 58,
+      "kind": "mute"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        115.0,
+        54.1
+       ],
+       [
+        115.0,
+        176
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "ball",
+      "x": 115.0,
+      "y": 46.1,
+      "r": 5
+     },
+     {
+      "k": "angle",
+      "x": 40,
+      "y": 176,
+      "r": 30,
+      "from": 0,
+      "to": 60,
+      "label": "60°"
+     },
+     {
+      "k": "pivot",
+      "x": 40,
+      "y": 176,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 24,
+      "y": 176,
+      "text": "axis",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 184.8,
+      "y": 104.3,
+      "text": "Δ<i>s</i> = 6.3 m",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 121.0,
+      "y": 118,
+      "text": "5.2 m",
+      "anchor": "start",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 62,
+      "y": 100,
+      "text": "6.0 m",
+      "anchor": "end",
+      "size": 12
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p52c",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "concept",
+  "difficulty": 1,
+  "trap": true,
+  "stem": "<p>A ceiling fan is rigid and turns about its center, the axis. Seen from below, it turns counterclockwise, which is the + direction. Its angular velocity <i>ω</i> is constant.</p><p>Look at a point at the tip of one blade. Which statement about the fan’s angular acceleration <i>α</i>, the tip’s tangential acceleration <i>a</i><sub>T</sub> and the tip’s centripetal acceleration <i>a</i><sub>c</sub> is right?</p>",
+  "choices": [
+   "<i>α</i>, <i>a</i><sub>T</sub> and <i>a</i><sub>c</sub> are all zero.",
+   "<i>α</i> is zero. <i>a</i><sub>T</sub> and <i>a</i><sub>c</sub> are not zero.",
+   "<i>α</i> and <i>a</i><sub>T</sub> are zero. <i>a</i><sub>c</sub> is not zero.",
+   "None of the three is zero."
+  ],
+  "answer": 2,
+  "rationales": [
+   "Thinks that a steady turn means no acceleration at all. The tip’s speed is constant, but its direction keeps changing. A change of direction is an acceleration too.",
+   "Thinks the tip needs a forward acceleration to keep moving. <i>a</i><sub>T</sub> = <i>r</i><i>α</i> changes the tip’s <em>speed</em>, and that speed is constant.",
+   "Correct. <i>ω</i> is constant, so <i>α</i> = 0 and <i>a</i><sub>T</sub> = <i>r</i><i>α</i> = 0. But the tip moves in a circle, so it still accelerates toward the axis: <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>.",
+   "Mixes up turning with a <em>change</em> in turning. <i>α</i> tells how fast <i>ω</i> changes. A constant <i>ω</i> means <i>α</i> = 0, however fast the fan turns."
+  ],
+  "why": "In a steady turn, <i>α</i> = 0, so nothing changes the tip’s speed and <i>a</i><sub>T</sub> = 0. The tip’s direction still changes, so <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> is not zero.",
+  "solution": "<ol><li>Look at the sketch in Picture it. It shows the same tip at two moments, a quarter turn apart. The two velocity arrows are equally long, so the speed is the same. But they point different ways.</li><li><i>α</i> is how fast <i>ω</i> changes. <i>ω</i> is constant, so <i>α</i> = 0.</li><li>The fan is rigid and turns about a fixed axis, so <i>a</i><sub>T</sub> = <i>r</i><i>α</i> works for the tip. It gives <i>a</i><sub>T</sub> = 0. That fits: the tip’s speed isn’t changing.</li><li>The tip’s direction does change, all the time. That takes an acceleration toward the axis, <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>. The tip is moving, so <i>v</i> is not zero, and <i>a</i><sub>c</sub> is not zero either.</li></ol>",
+  "takeaway": "When <i>ω</i> is constant, <i>α</i> and <i>a</i><sub>T</sub> are zero. A moving point still has <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> toward the axis, because its direction keeps changing.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A four-blade ceiling fan seen from below, turning counterclockwise. At the right, the tip’s velocity points up the page. A quarter turn later the tip is at the top and its velocity points left, with the same length. At both places an acceleration arrow points from the tip toward the axis.",
+    "caption": "Seen from below: one tip at two moments, a quarter turn apart. Green: velocity, the same length each time. Orange: <i>a</i><sub>c</sub>, toward the axis.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 130,
+      "y": 130,
+      "r": 92
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        144.0,
+        136.0
+       ],
+       [
+        222.0,
+        141.0
+       ],
+       [
+        222.0,
+        119.0
+       ],
+       [
+        144.0,
+        124.0
+       ]
+      ],
+      "fill": "ramp"
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        136.0,
+        116.0
+       ],
+       [
+        141.0,
+        38.0
+       ],
+       [
+        119.0,
+        38.0
+       ],
+       [
+        124.0,
+        116.0
+       ]
+      ],
+      "fill": "ramp"
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        116.0,
+        124.0
+       ],
+       [
+        38.0,
+        119.0
+       ],
+       [
+        38.0,
+        141.0
+       ],
+       [
+        116.0,
+        136.0
+       ]
+      ],
+      "fill": "ramp"
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        124.0,
+        144.0
+       ],
+       [
+        119.0,
+        222.0
+       ],
+       [
+        141.0,
+        222.0
+       ],
+       [
+        136.0,
+        144.0
+       ]
+      ],
+      "fill": "ramp"
+     },
+     {
+      "k": "pulley",
+      "x": 130,
+      "y": 130,
+      "r": 15
+     },
+     {
+      "k": "turn",
+      "x": 130,
+      "y": 130,
+      "r": 52,
+      "from": 200,
+      "to": 252,
+      "kind": "mute"
+     },
+     {
+      "k": "ball",
+      "x": 222,
+      "y": 130,
+      "r": 5
+     },
+     {
+      "k": "ball",
+      "x": 130,
+      "y": 38,
+      "r": 5
+     },
+     {
+      "k": "arrow",
+      "from": [
+       222,
+       124
+      ],
+      "to": [
+       222,
+       64
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       124,
+       38
+      ],
+      "to": [
+       64,
+       38
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       216,
+       130
+      ],
+      "to": [
+       172,
+       130
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       130,
+       44
+      ],
+      "to": [
+       130,
+       88
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "text",
+      "x": 230,
+      "y": 78,
+      "text": "<i>v</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 72,
+      "y": 25,
+      "text": "<i>v</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 188,
+      "y": 150,
+      "text": "<i>a</i><sub>c</sub>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 150,
+      "y": 72,
+      "text": "<i>a</i><sub>c</sub>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 234,
+      "y": 142,
+      "text": "now",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 142,
+      "y": 24,
+      "text": "a quarter turn later",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "pivot",
+      "x": 130,
+      "y": 130,
+      "style": "pin"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p52d",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "calc",
+  "difficulty": 1,
+  "ordered": true,
+  "stem": "<p>You start a lawn mower by pulling a cord that is wrapped around a pulley. The pulley turns about its center, the axis. The cord comes off the pulley at a distance of 0.050 m from the axis. It doesn’t slip or stretch. As you pull, the pulley turns counterclockwise, the + direction.</p><p>The graph shows the speed of the cord. What is the angular acceleration of the pulley?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph of the speed of the cord in meters per second against time in seconds. It is a straight line that starts at zero and slopes up.",
+    "xLabel": "Time (s)",
+    "yLabel": "Speed of the cord (m/s)",
+    "x": {
+     "min": 0,
+     "max": 0.5,
+     "ticks": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 1.5,
+     "ticks": [
+      0,
+      0.5,
+      1.0,
+      1.5
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        1.5
+       ]
+      ]
+     }
+    ],
+    "grid": true
+   }
+  ],
+  "choices": [
+   "0.15 rad/s<sup>2</sup>",
+   "3.0 rad/s<sup>2</sup>",
+   "30 rad/s<sup>2</sup>",
+   "60 rad/s<sup>2</sup>"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Multiplies by the radius: (3.0)(0.050). To go from the cord’s motion to the pulley’s turning, you divide by <i>r</i>.",
+   "Stops at the slope of the graph. 3.0 is the cord’s linear acceleration, in m/s<sup>2</sup>. You still need to divide by the radius to get the pulley’s <i>α</i>.",
+   "Divides by the pulley’s diameter, 0.10 m. <i>r</i> is the distance from the axis to where the cord leaves the pulley, 0.050 m.",
+   "Correct. The slope of the graph is the cord’s acceleration, 3.0 m/s<sup>2</sup>. The rim speeds up with the cord, so <i>α</i> = <i>a</i><sub>T</sub>/<i>r</i> = 3.0/0.050 = 60 rad/s<sup>2</sup>."
+  ],
+  "why": "The cord doesn’t slip, so the rim of the pulley speeds up just as the cord does. Then <i>a</i><sub>T</sub> = <i>r</i><i>α</i> connects the cord’s acceleration to the pulley’s angular acceleration.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The cord comes off the rim of the pulley. It doesn’t slip, so the cord and the rim always move at the same speed.</li><li>Find the cord’s acceleration. It is the slope of the speed–time graph: <i>a</i> = (1.5 m/s − 0)/(0.50 s) = 3.0 m/s<sup>2</sup>.</li><li>A point on the rim speeds up just as much, so <i>a</i><sub>T</sub> = 3.0 m/s<sup>2</sup>.</li><li>For a point on a rigid object with a fixed axis, <i>a</i><sub>T</sub> = <i>r</i><i>α</i>. Divide by <i>r</i>: <i>α</i> = (3.0 m/s<sup>2</sup>)/(0.050 m) = 60 rad/s<sup>2</sup>. It comes out in radians because <i>a</i><sub>T</sub> = <i>r</i><i>α</i> comes from Δ<i>s</i> = <i>r</i>Δ<i>θ</i>, which needs radians.</li><li>Check: after 0.50 s, <i>ω</i> = (60 rad/s<sup>2</sup>)(0.50 s) = 30 rad/s. Then the rim moves at <i>v</i> = <i>r</i><i>ω</i> = (0.050 m)(30 rad/s) = 1.5 m/s, the same as the cord.</li></ol>",
+  "takeaway": "A cord that doesn’t slip moves with the rim. To go from the cord’s acceleration to the pulley’s <i>α</i>, divide by the radius.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A round pulley with radius 0.050 meters. A cord comes off the bottom of the pulley and is pulled to the right, to a handle. The pulley turns counterclockwise and speeds up. The cord’s acceleration is 3.0 meters per second squared to the right.",
+    "caption": "Orange: acceleration. The rim and the cord speed up together.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 70,
+      "y": 64,
+      "r": 40,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        70,
+        104
+       ],
+       [
+        250,
+        104
+       ]
+      ]
+     },
+     {
+      "k": "rect",
+      "x": 250,
+      "y": 92,
+      "w": 9,
+      "h": 24
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        70,
+        64
+       ],
+       [
+        95.7,
+        33.4
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 100,
+      "y": 24,
+      "text": "0.050 m",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 70,
+      "y": 64,
+      "r": 24,
+      "from": 110,
+      "to": 300,
+      "kind": "acc"
+     },
+     {
+      "k": "text",
+      "x": 38,
+      "y": 66,
+      "text": "<i>α</i>",
+      "anchor": "middle",
+      "size": 14
+     },
+     {
+      "k": "arrow",
+      "from": [
+       160,
+       88
+      ],
+      "to": [
+       220,
+       88
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "text",
+      "x": 190,
+      "y": 72,
+      "text": "<i>a</i> = 3.0 m/s<sup>2</sup>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 254,
+      "y": 130,
+      "text": "handle",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "pivot",
+      "x": 70,
+      "y": 64,
+      "style": "pin"
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of the cord’s speed against time: a straight line from 0 to 1.5 meters per second in 0.50 seconds. The slope is 3.0 meters per second squared.",
+    "xLabel": "Time (s)",
+    "yLabel": "Speed of the cord (m/s)",
+    "x": {
+     "min": 0,
+     "max": 0.6,
+     "ticks": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 2.0,
+     "ticks": [
+      0,
+      0.5,
+      1.0,
+      1.5,
+      2.0
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        1.5
+       ]
+      ]
+     },
+     {
+      "mode": "line",
+      "dash": true,
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0.5,
+        1.5
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "The slope is the cord’s acceleration: (1.5 m/s)/(0.50 s) = 3.0 m/s<sup>2</sup>.",
+    "marks": [
+     {
+      "x": 0.5,
+      "y": 1.5,
+      "text": "0.50 s, 1.5 m/s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p52e",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "graph",
+  "difficulty": 2,
+  "trap": true,
+  "stem": "<p>Two rigid sanding disks, A and B, turn steadily counterclockwise (+). Each disk turns about its own center, its axis. The graph shows the linear speed <i>v</i> of points on each disk against their distance <i>r</i> from the axis. Each line ends at the rim of its disk.</p><p>How do the angular velocities of the two disks compare?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph of linear speed in meters per second against distance from the axis in meters, for disk A and disk B. Both are straight lines that start at zero. The line for disk A ends at a smaller distance than the line for disk B.",
+    "xLabel": "Distance from the axis, <i>r</i> (m)",
+    "yLabel": "Linear speed, <i>v</i> (m/s)",
+    "x": {
+     "min": 0,
+     "max": 0.3,
+     "ticks": [
+      0,
+      0.1,
+      0.2,
+      0.3
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 12,
+     "ticks": [
+      0,
+      4,
+      8,
+      12
+     ]
+    },
+    "series": [
+     {
+      "name": "disk A",
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1,
+        12
+       ]
+      ]
+     },
+     {
+      "name": "disk B",
+      "mode": "line",
+      "dash": true,
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.3,
+        12
+       ]
+      ]
+     }
+    ],
+    "grid": true
+   }
+  ],
+  "choices": [
+   "<i>ω</i><sub>A</sub> = <i>ω</i><sub>B</sub>",
+   "<i>ω</i><sub>A</sub> = 3<i>ω</i><sub>B</sub>",
+   "<i>ω</i><sub>B</sub> = 3<i>ω</i><sub>A</sub>",
+   "You can’t tell, because the graph doesn’t show time."
+  ],
+  "answer": 1,
+  "rationales": [
+   "Looks only at the ends of the lines. The two rims have the same linear speed, but B’s rim is 3 times as far from its axis. The same <i>v</i> at a bigger <i>r</i> means a smaller <i>ω</i>.",
+   "Correct. <i>v</i> = <i>r</i><i>ω</i>, so the slope of each line is <i>ω</i>. Disk A: (12 m/s)/(0.10 m) = 120 rad/s. Disk B: (12 m/s)/(0.30 m) = 40 rad/s. A’s is 3 times as large.",
+   "Thinks the bigger disk must turn faster. B’s line is less steep. Its rim has farther to go around at the same speed, so B turns more slowly.",
+   "Thinks you need the angle and the time to find <i>ω</i>. You can also get it from a point’s speed and distance: <i>ω</i> = <i>v</i>/<i>r</i>, the slope of the line."
+  ],
+  "why": "All points of a rigid disk share one <i>ω</i>, so <i>v</i> = <i>r</i><i>ω</i> makes a straight line through zero. Its slope, <i>v</i>/<i>r</i>, is <i>ω</i>.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The velocity arrows at the two rims are equally long, but B’s rim is 3 times as far from the axis.</li><li>Each disk is rigid and turns about a fixed axis, so <i>v</i> = <i>r</i><i>ω</i> works for every point on it. Compare it with the equation of a line, <i>y</i> = (slope)<i>x</i>. With <i>v</i> going up and <i>r</i> going across, the slope is <i>ω</i>.</li><li>Disk A: slope = (12 m/s)/(0.10 m) = 120 rad/s.</li><li>Disk B: slope = (12 m/s)/(0.30 m) = 40 rad/s.</li><li>120 is 3 times 40, so <i>ω</i><sub>A</sub> = 3<i>ω</i><sub>B</sub>. You can also compare the disks at one distance. At 0.10 m, points on A move at 12 m/s and points on B at only 4 m/s.</li></ol>",
+  "takeaway": "On a graph of linear speed against distance from the axis, the slope is <i>ω</i>. Compare the slopes, not the ends of the lines.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two disks drawn to scale. Disk A has a radius of 0.10 meters and disk B has a radius of 0.30 meters. The velocity arrows at their rims are the same length, 12 meters per second.",
+    "caption": "Drawn to scale. Both rims move at 12 m/s, but B’s rim is 3 times as far out.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 30,
+      "y": 90,
+      "r": 22,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        30,
+        90
+       ],
+       [
+        52.0,
+        90.0
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 30,
+      "y": 90,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       52.0,
+       90.0
+      ],
+      "to": [
+       52.0,
+       42.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 59.0,
+      "y": 50.0,
+      "text": "12 m/s",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 30,
+      "y": 126,
+      "text": "A: 0.10 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "circle",
+      "x": 170,
+      "y": 90,
+      "r": 66,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        170,
+        90
+       ],
+       [
+        236.0,
+        90.0
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 170,
+      "y": 90,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       236.0,
+       90.0
+      ],
+      "to": [
+       236.0,
+       42.0
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 243.0,
+      "y": 50.0,
+      "text": "12 m/s",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 170,
+      "y": 170,
+      "text": "B: 0.30 m",
+      "anchor": "middle",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "The same graph with marks at a distance of 0.10 meters. There, points on disk A move at 12 meters per second and points on disk B move at 4 meters per second.",
+    "xLabel": "Distance from the axis, <i>r</i> (m)",
+    "yLabel": "Linear speed, <i>v</i> (m/s)",
+    "x": {
+     "min": 0,
+     "max": 0.3,
+     "ticks": [
+      0,
+      0.1,
+      0.2,
+      0.3
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 16,
+     "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16
+     ]
+    },
+    "series": [
+     {
+      "name": "disk A",
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1,
+        12
+       ]
+      ]
+     },
+     {
+      "name": "disk B",
+      "mode": "line",
+      "dash": true,
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.3,
+        12
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "At the same distance, 0.10 m, points on A move 3 times as fast.",
+    "marks": [
+     {
+      "x": 0.1,
+      "y": 12,
+      "text": "A: 12 m/s"
+     },
+     {
+      "x": 0.1,
+      "y": 4,
+      "text": "B: 4 m/s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p52f",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "scale",
+  "difficulty": 2,
+  "ordered": true,
+  "stem": "<p>A roll of paper towels turns about a fixed rod, the axis. You pull the paper straight off the outside of the roll at a constant speed <i>v</i>. The paper doesn’t slip. The roll turns counterclockwise, the + direction.</p><p>When the roll is full, its angular velocity is <i>ω</i><sub>0</sub>. Later, the outside of the roll is only 1/3 as far from the axis as it was at first. You are still pulling at speed <i>v</i>. What is the roll’s angular velocity now?</p>",
+  "choices": [
+   "<i>ω</i><sub>0</sub>/3",
+   "<i>ω</i><sub>0</sub>",
+   "3<i>ω</i><sub>0</sub>",
+   "9<i>ω</i><sub>0</sub>"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Sees <i>r</i> in <i>v</i> = <i>r</i><i>ω</i> and makes <i>ω</i> shrink along with it. But it is <i>v</i> that stays the same here. If <i>r</i> gets smaller, <i>ω</i> must get larger.",
+   "Thinks the same paper speed means the same turning rate. The small roll lets out less paper in each turn, so it has to turn faster to keep up.",
+   "Correct. The paper leaves at the speed of the outside of the roll, so <i>ω</i> = <i>v</i>/<i>r</i>. With the same <i>v</i> and 1/3 of the <i>r</i>, <i>ω</i> is 3 times as large.",
+   "Uses the factor of 3 twice: once for the smaller roll and once more as if the paper moved 3 times as fast. You pull at the same speed <i>v</i> the whole time."
+  ],
+  "why": "The paper moves at the same speed as the outside of the roll, <i>v</i> = <i>r</i><i>ω</i>. When <i>v</i> is constant, <i>ω</i> and <i>r</i> are inversely proportional: 1/3 of the <i>r</i> needs 3 times the <i>ω</i>.",
+  "solution": "<ol><li>Look at the sketch in Picture it. It shows the full roll and the small roll during the same short time. You pull off the same length of paper each time.</li><li>The paper doesn’t slip, so it moves at the speed of the outside of the roll. That gives <i>v</i> = <i>r</i><i>ω</i>, with <i>r</i> the distance from the axis to where the paper leaves and <i>ω</i> in rad/s.</li><li>Solve for <i>ω</i>: <i>ω</i> = <i>v</i>/<i>r</i>. Call the full roll’s radius <i>r</i><sub>0</sub>. Then <i>ω</i><sub>0</sub> = <i>v</i>/<i>r</i><sub>0</sub>.</li><li>Now <i>r</i> is <i>r</i><sub>0</sub>/3 and <i>v</i> is the same: <i>ω</i> = <i>v</i>/(<i>r</i><sub>0</sub>/3) = 3<i>v</i>/<i>r</i><sub>0</sub> = 3<i>ω</i><sub>0</sub>.</li><li>Check with the sketch: to let out the same length of paper, the full roll turns 40° and the small roll turns 120°. That is 3 times the angle in the same time.</li></ol>",
+  "takeaway": "If paper or string comes off at a constant speed, <i>ω</i> = <i>v</i>/<i>r</i>. As the roll gets smaller, it must turn faster.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two rolls of paper towels, each turning counterclockwise, with the paper coming off the left side and moving down. The full roll has radius r zero and turns 40 degrees. The small roll has one third of that radius and turns 120 degrees in the same time. The paper moves down at the same speed v in both.",
+    "caption": "The same short time for both rolls. Each lets out the same length of paper. Gray arrows: how far each roll turns.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 90,
+      "y": 76,
+      "r": 60,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "circle",
+      "x": 90,
+      "y": 76,
+      "r": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        30,
+        76
+       ],
+       [
+        30,
+        150
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        90,
+        76
+       ],
+       [
+        124.4,
+        26.9
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 130,
+      "y": 20,
+      "text": "<i>r</i><sub>0</sub>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 90,
+      "y": 76,
+      "r": 40,
+      "from": 140,
+      "to": 180,
+      "kind": "mute"
+     },
+     {
+      "k": "text",
+      "x": 76,
+      "y": 42,
+      "text": "40°",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       30,
+       152
+      ],
+      "to": [
+       30,
+       192
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 38,
+      "y": 176,
+      "text": "<i>v</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 90,
+      "y": 76,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 98,
+      "y": 152,
+      "text": "full roll",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 250,
+      "y": 76,
+      "r": 20,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        230,
+        76
+       ],
+       [
+        230,
+        150
+       ]
+      ]
+     },
+     {
+      "k": "turn",
+      "x": 250,
+      "y": 76,
+      "r": 31,
+      "from": 60,
+      "to": 180,
+      "kind": "mute"
+     },
+     {
+      "k": "text",
+      "x": 238,
+      "y": 32,
+      "text": "120°",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        250,
+        76
+       ],
+       [
+        270,
+        76
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 276,
+      "y": 76,
+      "text": "<i>r</i><sub>0</sub>/3",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       230,
+       152
+      ],
+      "to": [
+       230,
+       192
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 238,
+      "y": 176,
+      "text": "<i>v</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 250,
+      "y": 76,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 274,
+      "y": 152,
+      "text": "small roll",
+      "anchor": "middle",
+      "size": 12,
+      "muted": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p52g",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "setup",
+  "difficulty": 2,
+  "stem": "<p>A garage door hangs from a steel cable. To open the door, a motor turns a drum, and the cable winds onto it. The drum has <em>diameter</em> <i>D</i> and turns counterclockwise (+) about its center, the axis. The cable is thin, goes on in a single layer, and doesn’t slip.</p><p>Which expression gives the number of full turns the drum makes while the door rises a height <i>h</i>?</p>",
+  "choices": [
+   "<i>h</i>/(π<i>D</i>)",
+   "<i>h</i>/(2π<i>D</i>)",
+   "2<i>h</i>/<i>D</i>",
+   "π<i>D</i>/<i>h</i>"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The drum winds on a length <i>h</i> of cable. Each full turn winds on one trip around the drum, π<i>D</i>. So the number of turns is <i>h</i> ÷ π<i>D</i>.",
+   "Uses the diameter as if it were the radius. The distance around the drum is 2π<i>r</i>, and <i>r</i> = <i>D</i>/2, so it is π<i>D</i>, not 2π<i>D</i>.",
+   "Stops one step early. This is the angle the drum turns, <i>h</i> ÷ (<i>D</i>/2), in <em>radians</em>. Divide it by 2π to get full turns.",
+   "Turns the fraction upside down. By this formula, a taller lift would need fewer turns."
+  ],
+  "why": "The cable doesn’t slip, so the length wound onto the drum equals the arc that a point on its rim travels, Δ<i>s</i> = <i>r</i>Δ<i>θ</i>. One full turn is 2π rad.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. As the drum turns, it takes in cable. The door rises by exactly the length of cable wound on, <i>h</i>.</li><li>The cable doesn’t slip, so a point on the rim travels an arc of the same length: Δ<i>s</i> = <i>h</i>.</li><li>Go from moving to turning with Δ<i>s</i> = <i>r</i>Δ<i>θ</i>. It isn’t on the equation sheet, and it gives the angle in radians. The radius is half the diameter, <i>r</i> = <i>D</i>/2, so Δ<i>θ</i> = <i>h</i>/(<i>D</i>/2) = 2<i>h</i>/<i>D</i>.</li><li>One full turn is 2π rad. So the number of turns is (2<i>h</i>/<i>D</i>)/(2π) = <i>h</i>/(π<i>D</i>).</li><li>Check with the second sketch. Each turn winds on one trip around the drum, π<i>D</i>. The number of turns is how many of those fit into <i>h</i>.</li></ol>",
+  "takeaway": "Cable wound on = the arc <i>r</i>Δ<i>θ</i>, with the angle in radians. For full turns, divide the angle by 2π. Cut a diameter in half first.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A drum of diameter D turns counterclockwise. A cable hangs from its right side and holds a garage door. The door starts at the dashed outline and rises by a height h.",
+    "caption": "The door rises as much as the cable that winds onto the drum. Dashed: where the door started.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 120,
+      "y": 46,
+      "r": 28,
+      "dash": false,
+      "muted": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        92,
+        46
+       ],
+       [
+        148,
+        46
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 84,
+      "y": 46,
+      "text": "<i>D</i>",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "pivot",
+      "x": 120,
+      "y": 46,
+      "style": "pin"
+     },
+     {
+      "k": "turn",
+      "x": 120,
+      "y": 46,
+      "r": 40,
+      "from": 60,
+      "to": 150,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 82,
+      "y": 8,
+      "text": "<i>ω</i>",
+      "anchor": "end",
+      "size": 13
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        148,
+        46
+       ],
+       [
+        148,
+        98
+       ]
+      ]
+     },
+     {
+      "k": "rect",
+      "x": 98,
+      "y": 98,
+      "w": 100,
+      "h": 50,
+      "label": "door"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        98,
+        164
+       ],
+       [
+        198,
+        164
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        98,
+        214
+       ],
+       [
+        198,
+        214
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        98,
+        164
+       ],
+       [
+        98,
+        214
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        198,
+        164
+       ],
+       [
+        198,
+        214
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        198,
+        148
+       ],
+       [
+        236,
+        148
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        198,
+        214
+       ],
+       [
+        236,
+        214
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       226,
+       148
+      ],
+      "to": [
+       226,
+       214
+      ]
+     },
+     {
+      "k": "text",
+      "x": 236,
+      "y": 181,
+      "text": "<i>h</i>",
+      "anchor": "start",
+      "size": 13
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The cable that was wound on, laid out straight, with total length h. It is divided into equal pieces. Each piece is pi D long, one full turn of the drum.",
+    "caption": "The cable laid out straight. Each full turn takes in π<i>D</i> of it. (Four turns are drawn as an example.)",
+    "items": [
+     {
+      "k": "rope",
+      "pts": [
+       [
+        20,
+        40
+       ],
+       [
+        260,
+        40
+       ]
+      ]
+     },
+     {
+      "k": "measure",
+      "from": [
+       20,
+       56
+      ],
+      "to": [
+       80,
+       56
+      ]
+     },
+     {
+      "k": "measure",
+      "from": [
+       80,
+       56
+      ],
+      "to": [
+       140,
+       56
+      ]
+     },
+     {
+      "k": "measure",
+      "from": [
+       140,
+       56
+      ],
+      "to": [
+       200,
+       56
+      ]
+     },
+     {
+      "k": "measure",
+      "from": [
+       200,
+       56
+      ],
+      "to": [
+       260,
+       56
+      ]
+     },
+     {
+      "k": "text",
+      "x": 50,
+      "y": 72,
+      "text": "π<i>D</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 72,
+      "text": "π<i>D</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 170,
+      "y": 72,
+      "text": "π<i>D</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 230,
+      "y": 72,
+      "text": "π<i>D</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "measure",
+      "from": [
+       20,
+       22
+      ],
+      "to": [
+       260,
+       22
+      ]
+     },
+     {
+      "k": "text",
+      "x": 140,
+      "y": 8,
+      "text": "<i>h</i>",
+      "anchor": "middle",
+      "size": 13
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p52h",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "graph",
+  "difficulty": 2,
+  "ordered": true,
+  "stem": "<p>A potter’s wheel is rigid and turns about its center, the axis. Counterclockwise is +. A bit of clay is stuck to the wheel, 0.25 m from the axis. The graph shows the wheel’s angular velocity.</p><p>How far does the clay travel along its circle in the first 5 s?</p>",
+  "figures": [
+   {
+    "type": "xy",
+    "alt": "Graph of the wheel’s angular velocity in radians per second against time in seconds. It starts at zero, rises in a straight line, and then stays flat.",
+    "xLabel": "Time (s)",
+    "yLabel": "Angular velocity (rad/s)",
+    "x": {
+     "min": 0,
+     "max": 5,
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 10,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        5,
+        8
+       ]
+      ]
+     }
+    ],
+    "grid": true
+   }
+  ],
+  "choices": [
+   "2.0 m",
+   "8.0 m",
+   "10 m",
+   "32 m"
+  ],
+  "answer": 1,
+  "rationales": [
+   "Finds the clay’s final <em>speed</em>, <i>r</i><i>ω</i> = (0.25 m)(8 rad/s) = 2.0 m/s. The question asks how far it travels, so you need the angle from the graph.",
+   "Correct. The area under the graph is the angle turned: 8 rad + 24 rad = 32 rad. Then Δ<i>s</i> = <i>r</i>Δ<i>θ</i> = (0.25 m)(32) = 8.0 m.",
+   "Uses 8 rad/s for the whole 5 s: (0.25 m)(8 rad/s)(5 s). The wheel needs 2 s to get up to that rate, so it turns less than that.",
+   "Finds the angle turned, 32 rad, and stops there. A radian isn’t a meter. To get the distance, multiply the angle by <i>r</i> = 0.25 m."
+  ],
+  "why": "The area under an angular velocity–time graph is the angle turned, in radians. A point at a distance <i>r</i> from the axis then travels Δ<i>s</i> = <i>r</i>Δ<i>θ</i>.",
+  "solution": "<ol><li>Look at the graph in Picture it. The dashed line splits the area into a triangle and a rectangle. The sketch shows the clay’s path, a circle of radius 0.25 m.</li><li>The area under an angular velocity–time graph is the angle turned, just as the area under a velocity–time graph is the displacement.</li><li>Triangle, 0 to 2 s: ½(2 s)(8 rad/s) = 8 rad. Rectangle, 2 s to 5 s: (3 s)(8 rad/s) = 24 rad. Together, Δ<i>θ</i> = 32 rad.</li><li>Now go from turning to moving. The clay stays 0.25 m from the axis and the angle is in radians, so Δ<i>s</i> = <i>r</i>Δ<i>θ</i> = (0.25 m)(32) = 8.0 m.</li><li>Check: 32 rad is about 5 turns. Once around the circle is 2π(0.25 m) = 1.6 m, and 5 of those is about 8 m.</li></ol>",
+  "takeaway": "Area under an angular velocity–time graph is an angle. Multiply it by the point’s distance from the axis to get how far the point travels.",
+  "explainFigures": [
+   {
+    "type": "xy",
+    "alt": "The same graph with a dashed vertical line at 2 seconds. The area to the left is a triangle, 8 radians. The area to the right is a rectangle, 24 radians.",
+    "xLabel": "Time (s)",
+    "yLabel": "Angular velocity (rad/s)",
+    "x": {
+     "min": 0,
+     "max": 5,
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 10,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        5,
+        8
+       ]
+      ]
+     },
+     {
+      "mode": "line",
+      "dash": true,
+      "pts": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "Triangle: 8 rad. Rectangle: 24 rad. Total: 32 rad."
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A potter’s wheel seen from above, turning counterclockwise. A bit of clay sits 0.25 meters from the axis and moves along a dashed circle.",
+    "caption": "Seen from above. The clay goes around about 5 times, 1.6 m each time.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 120,
+      "y": 110,
+      "r": 96,
+      "dash": false
+     },
+     {
+      "k": "circle",
+      "x": 120,
+      "y": 110,
+      "r": 76
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        120,
+        110
+       ],
+       [
+        196,
+        110
+       ]
+      ]
+     },
+     {
+      "k": "ball",
+      "x": 196,
+      "y": 110,
+      "r": 6
+     },
+     {
+      "k": "turn",
+      "x": 120,
+      "y": 110,
+      "r": 76,
+      "from": 8,
+      "to": 80,
+      "kind": "mute"
+     },
+     {
+      "k": "pivot",
+      "x": 120,
+      "y": 110,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 154,
+      "y": 122,
+      "text": "0.25 m",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 110,
+      "y": 112,
+      "text": "axis",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 206,
+      "y": 122,
+      "text": "clay",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p52i",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "graph",
+  "difficulty": 2,
+  "stem": "<p>A student tapes a phone flat on a turntable. The table turns about its center, the axis, and counterclockwise is +. The phone’s sensor is a distance <i>r</i> from the axis.</p><p>The student turns the table at several different steady rates. For each one, the phone records its angular velocity <i>ω</i> and the sensor’s acceleration toward the axis, <i>a</i><sub>c</sub>. The student wants a straight-line graph whose slope is <i>r</i>. What should the student graph?</p>",
+  "choices": [
+   "Vertical: <i>a</i><sub>c</sub><br>Horizontal: <i>ω</i>",
+   "Vertical: <i>ω</i><sup>2</sup><br>Horizontal: <i>a</i><sub>c</sub>",
+   "Vertical: <i>a</i><sub>c</sub><br>Horizontal: the angular acceleration, <i>α</i>",
+   "Vertical: <i>a</i><sub>c</sub><br>Horizontal: <i>ω</i><sup>2</sup>"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Forgets that <i>ω</i> is squared in <i>a</i><sub>c</sub> = <i>r</i><i>ω</i><sup>2</sup>. Twice the <i>ω</i> gives 4 times the <i>a</i><sub>c</sub>, so this graph is a curve that gets steeper.",
+   "Puts the two quantities the wrong way around. This graph is a straight line too, but its slope is <i>ω</i><sup>2</sup>/<i>a</i><sub>c</sub> = 1/<i>r</i>.",
+   "Uses <i>a</i><sub>T</sub> = <i>r</i><i>α</i>, which is the acceleration <em>along</em> the circle. The table turns at a steady rate each time, so <i>α</i> is zero in every trial.",
+   "Correct. Putting <i>v</i> = <i>r</i><i>ω</i> into <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> gives <i>a</i><sub>c</sub> = <i>r</i><i>ω</i><sup>2</sup>. So <i>a</i><sub>c</sub> against <i>ω</i><sup>2</sup> is a straight line through zero with slope <i>r</i>."
+  ],
+  "why": "With <i>v</i> = <i>r</i><i>ω</i>, the centripetal acceleration <i>v</i><sup>2</sup>/<i>r</i> becomes <i>r</i><i>ω</i><sup>2</sup>. That matches the equation of a line, <i>y</i> = (slope)<i>x</i>, if <i>x</i> is <i>ω</i><sup>2</sup> and the slope is <i>r</i>.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The sensor moves in a circle of radius <i>r</i> at a steady rate. So its only acceleration points toward the axis, <i>a</i><sub>c</sub>.</li><li>The equation sheet gives <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>, but the phone records <i>ω</i>, not <i>v</i>. The sensor is a point on a rigid table, so <i>v</i> = <i>r</i><i>ω</i>, with <i>ω</i> in rad/s.</li><li>Put that in: <i>a</i><sub>c</sub> = (<i>r</i><i>ω</i>)<sup>2</sup>/<i>r</i> = <i>r</i><sup>2</sup><i>ω</i><sup>2</sup>/<i>r</i> = <i>r</i><i>ω</i><sup>2</sup>.</li><li>Compare with a line through zero, <i>y</i> = (slope)<i>x</i>. If <i>a</i><sub>c</sub> goes up and <i>ω</i><sup>2</sup> goes across, the slope is <i>r</i>.</li><li>The two graphs show made-up data for <i>r</i> = 0.20 m. Against <i>ω</i>, the points curve. Against <i>ω</i><sup>2</sup>, they make a straight line. Its slope is (12.8 m/s<sup>2</sup>)/(64 rad<sup>2</sup>/s<sup>2</sup>) = 0.20 m.</li></ol>",
+  "takeaway": "To get a straight line, graph the quantity that appears in the equation. Since <i>a</i><sub>c</sub> = <i>r</i><i>ω</i><sup>2</sup>, graph <i>a</i><sub>c</sub> against <i>ω</i><sup>2</sup>. The slope is <i>r</i>.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A turntable seen from above, turning counterclockwise. A phone is taped to it. The phone’s sensor is a distance r from the axis, and an acceleration arrow points from the sensor toward the axis.",
+    "caption": "Seen from above. The dot is the phone’s sensor. Orange: its acceleration, toward the axis.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 110,
+      "y": 110,
+      "r": 96,
+      "dash": false
+     },
+     {
+      "k": "rect",
+      "x": 158,
+      "y": 84,
+      "w": 26,
+      "h": 52
+     },
+     {
+      "k": "dots",
+      "pts": [
+       [
+        171,
+        110
+       ]
+      ],
+      "r": 4
+     },
+     {
+      "k": "arrow",
+      "from": [
+       166,
+       110
+      ],
+      "to": [
+       126,
+       110
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "text",
+      "x": 142,
+      "y": 95,
+      "text": "<i>a</i><sub>c</sub>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        110,
+        110
+       ],
+       [
+        110,
+        152
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        171,
+        140
+       ],
+       [
+        171,
+        152
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       110,
+       148
+      ],
+      "to": [
+       171,
+       148
+      ]
+     },
+     {
+      "k": "text",
+      "x": 140,
+      "y": 161,
+      "text": "<i>r</i>",
+      "anchor": "middle",
+      "size": 13
+     },
+     {
+      "k": "turn",
+      "x": 110,
+      "y": 110,
+      "r": 80,
+      "from": 110,
+      "to": 170,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 74,
+      "y": 74,
+      "text": "<i>ω</i>",
+      "anchor": "middle",
+      "size": 13
+     },
+     {
+      "k": "pivot",
+      "x": 110,
+      "y": 110,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 100,
+      "y": 112,
+      "text": "axis",
+      "anchor": "end",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of centripetal acceleration against angular velocity for four trials. The points make a curve that gets steeper.",
+    "xLabel": "Angular velocity, <i>ω</i> (rad/s)",
+    "yLabel": "Centripetal acceleration (m/s²)",
+    "x": {
+     "min": 0,
+     "max": 8,
+     "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 16,
+     "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16
+     ]
+    },
+    "series": [
+     {
+      "mode": "curve",
+      "dash": true,
+      "pts": [
+       [
+        0,
+        0.0
+       ],
+       [
+        1,
+        0.2
+       ],
+       [
+        2,
+        0.8
+       ],
+       [
+        3,
+        1.8
+       ],
+       [
+        4,
+        3.2
+       ],
+       [
+        5,
+        5.0
+       ],
+       [
+        6,
+        7.2
+       ],
+       [
+        7,
+        9.8
+       ],
+       [
+        8,
+        12.8
+       ]
+      ]
+     },
+     {
+      "mode": "points",
+      "pts": [
+       [
+        2,
+        0.8
+       ],
+       [
+        4,
+        3.2
+       ],
+       [
+        6,
+        7.2
+       ],
+       [
+        8,
+        12.8
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "Against <i>ω</i>: a curve."
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of centripetal acceleration against the square of the angular velocity for the same four trials. The points make a straight line through zero with a slope of 0.20 meters.",
+    "xLabel": "<i>ω</i><sup>2</sup> (rad<sup>2</sup>/s<sup>2</sup>)",
+    "yLabel": "Centripetal acceleration (m/s²)",
+    "x": {
+     "min": 0,
+     "max": 64,
+     "ticks": [
+      0,
+      16,
+      32,
+      48,
+      64
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 16,
+     "ticks": [
+      0,
+      4,
+      8,
+      12,
+      16
+     ]
+    },
+    "series": [
+     {
+      "mode": "line",
+      "dash": true,
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        64,
+        12.8
+       ]
+      ]
+     },
+     {
+      "mode": "points",
+      "pts": [
+       [
+        4,
+        0.8
+       ],
+       [
+        16,
+        3.2
+       ],
+       [
+        36,
+        7.2
+       ],
+       [
+        64,
+        12.8
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "Against <i>ω</i><sup>2</sup>: a straight line. Its slope is <i>r</i>."
+   }
+  ]
+ },
+ {
+  "id": "p52j",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "vector",
+  "difficulty": 3,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>At a fair, a prize wheel turns clockwise about its center, the axis. Counterclockwise is +. The wheel is rigid, and it is slowing down.</p><p>The sketch shows the moment when a peg P on the rim is at the left edge of the wheel. Which arrow could show the direction of the peg’s net acceleration?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A round prize wheel turning clockwise. Peg P is at the left edge of the rim. Four arrows start at P. Arrow 1 points right and down. Arrow 2 points right and up. Arrow 3 points straight right, toward the center. Arrow 4 points straight down.",
+    "caption": "The curved arrow shows which way the wheel turns.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 140,
+      "y": 120,
+      "r": 96,
+      "dash": false
+     },
+     {
+      "k": "turn",
+      "x": 140,
+      "y": 120,
+      "r": 110,
+      "from": 60,
+      "to": 10,
+      "kind": "mute"
+     },
+     {
+      "k": "pivot",
+      "x": 140,
+      "y": 120,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 150,
+      "y": 120,
+      "text": "axis",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       50.4,
+       126.4
+      ],
+      "to": [
+       87.1,
+       163.1
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "text",
+      "x": 94.9,
+      "y": 170.9,
+      "text": "1",
+      "anchor": "middle",
+      "size": 13
+     },
+     {
+      "k": "arrow",
+      "from": [
+       50.4,
+       113.6
+      ],
+      "to": [
+       87.1,
+       76.9
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "text",
+      "x": 94.9,
+      "y": 69.1,
+      "text": "2",
+      "anchor": "middle",
+      "size": 13
+     },
+     {
+      "k": "arrow",
+      "from": [
+       53.0,
+       120.0
+      ],
+      "to": [
+       105.0,
+       120.0
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "text",
+      "x": 116.0,
+      "y": 120.0,
+      "text": "3",
+      "anchor": "middle",
+      "size": 13
+     },
+     {
+      "k": "arrow",
+      "from": [
+       44.0,
+       129.0
+      ],
+      "to": [
+       44.0,
+       181.0
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "text",
+      "x": 44.0,
+      "y": 192.0,
+      "text": "4",
+      "anchor": "middle",
+      "size": 13
+     },
+     {
+      "k": "ball",
+      "x": 44,
+      "y": 120,
+      "r": 9,
+      "label": "P"
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "Arrow 1",
+   "Arrow 2",
+   "Arrow 3",
+   "Arrow 4"
+  ],
+  "answer": 0,
+  "rationales": [
+   "Correct. The peg is moving up and slowing down, so <i>a</i><sub>T</sub> points down. It also moves in a circle, so <i>a</i><sub>c</sub> points right, toward the axis. Together they point right and down.",
+   "Points <i>a</i><sub>T</sub> the way the peg is moving, which is up. That would be right if the wheel were speeding up. It is slowing down, so <i>a</i><sub>T</sub> points backward along the circle.",
+   "Counts only <i>a</i><sub>c</sub>, toward the axis. That is enough for a steady turn. Here the peg’s speed is changing too, so there is also an <i>a</i><sub>T</sub> along the circle.",
+   "Counts only <i>a</i><sub>T</sub>, which slows the peg down. The peg also moves in a circle, so it needs an acceleration toward the axis to change its direction."
+  ],
+  "why": "A point on a wheel that is slowing down has two accelerations. <i>a</i><sub>T</sub> points backward along the circle, and <i>a</i><sub>c</sub> points toward the axis. The net acceleration is their vector sum.",
+  "solution": "<ol><li>Look at the first sketch in Picture it. The wheel turns clockwise, so at the left edge the peg is moving up. That is the green arrow.</li><li><b>Along the circle.</b> The wheel is slowing down, so the peg is losing speed. Its tangential acceleration points opposite to its velocity: down. The signs agree. <i>ω</i> is negative (clockwise), and slowing down means <i>α</i> is positive. Counterclockwise at the left edge is down.</li><li><b>Toward the axis.</b> The peg is still moving, so its direction keeps changing. That takes <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>, which points from the peg toward the axis: right.</li><li><b>Add them as vectors.</b> Down plus right gives an arrow that points right and down, as in the second sketch. That is arrow 1. Its exact angle depends on how big <i>a</i><sub>T</sub> and <i>a</i><sub>c</sub> are.</li></ol>",
+  "takeaway": "When a wheel is slowing down, <i>a</i><sub>T</sub> points against a point’s motion and <i>a</i><sub>c</sub> points toward the axis. Add both to get the net acceleration.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The prize wheel turning clockwise. At the left edge, the peg’s velocity points up. Its tangential acceleration points down and its centripetal acceleration points right, toward the axis.",
+    "caption": "Green: velocity. Orange: the two accelerations of the peg.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 140,
+      "y": 120,
+      "r": 96,
+      "dash": false
+     },
+     {
+      "k": "turn",
+      "x": 140,
+      "y": 120,
+      "r": 110,
+      "from": 60,
+      "to": 10,
+      "kind": "mute"
+     },
+     {
+      "k": "pivot",
+      "x": 140,
+      "y": 120,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 150,
+      "y": 120,
+      "text": "axis",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "ball",
+      "x": 44,
+      "y": 120,
+      "r": 9,
+      "label": "P"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       44,
+       110
+      ],
+      "to": [
+       44,
+       50
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       44,
+       130
+      ],
+      "to": [
+       44,
+       180
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       54,
+       120
+      ],
+      "to": [
+       104,
+       120
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "text",
+      "x": 36,
+      "y": 62,
+      "text": "<i>v</i>",
+      "anchor": "end",
+      "size": 13
+     },
+     {
+      "k": "text",
+      "x": 36,
+      "y": 168,
+      "text": "<i>a</i><sub>T</sub>",
+      "anchor": "end",
+      "size": 13
+     },
+     {
+      "k": "text",
+      "x": 80,
+      "y": 106,
+      "text": "<i>a</i><sub>c</sub>",
+      "anchor": "middle",
+      "size": 13
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Adding the two accelerations of the peg. a T points down and a c points right. The net acceleration is the diagonal, pointing right and down.",
+    "caption": "The net acceleration is the diagonal. Here <i>a</i><sub>T</sub> and <i>a</i><sub>c</sub> are drawn equally long, as one possible case.",
+    "items": [
+     {
+      "k": "line",
+      "pts": [
+       [
+        40,
+        110
+       ],
+       [
+        130,
+        110
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        130,
+        20
+       ],
+       [
+        130,
+        110
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "arrow",
+      "from": [
+       40,
+       20
+      ],
+      "to": [
+       130,
+       20
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       40,
+       20
+      ],
+      "to": [
+       40,
+       110
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       40,
+       20
+      ],
+      "to": [
+       130,
+       110
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "ball",
+      "x": 40,
+      "y": 20,
+      "r": 6
+     },
+     {
+      "k": "text",
+      "x": 86,
+      "y": 7,
+      "text": "<i>a</i><sub>c</sub>",
+      "anchor": "middle",
+      "size": 13
+     },
+     {
+      "k": "text",
+      "x": 32,
+      "y": 68,
+      "text": "<i>a</i><sub>T</sub>",
+      "anchor": "end",
+      "size": 13
+     },
+     {
+      "k": "text",
+      "x": 138,
+      "y": 118,
+      "text": "net <i>a</i>",
+      "anchor": "start",
+      "size": 13
+     },
+     {
+      "k": "text",
+      "x": 28,
+      "y": 20,
+      "text": "P",
+      "anchor": "end",
+      "size": 12
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p52k",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "scale",
+  "difficulty": 3,
+  "ordered": true,
+  "trap": true,
+  "stem": "<p>A bike is on a repair stand, so its rear wheel turns freely in the air. The chain runs around the front chainring (radius 2<i>r</i>) and the small rear sprocket (radius <i>r</i>). The chain doesn’t slip. The sprocket is fixed to the rear wheel (radius 7<i>r</i>), so the two turn together as one rigid object.</p><p>Seen from this side, everything turns counterclockwise, the + direction. Each part turns about its own center. You turn the pedals forward so that the chainring has angular velocity <i>ω</i><sub>0</sub>. What is the linear speed of a point on the rim of the rear wheel?</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A rear bike wheel with a small sprocket at its center. A chain runs from the sprocket to a larger chainring at the left, toward the front of the bike. A curved arrow shows the chainring turning counterclockwise at omega zero. The chainring’s radius is 2r, the sprocket’s radius is r and the wheel’s radius is 7r.",
+    "caption": "The chain joins the front chainring to the rear sprocket.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 221.5,
+      "y": 104,
+      "r": 87.5,
+      "dash": false
+     },
+     {
+      "k": "pulley",
+      "x": 221.5,
+      "y": 104,
+      "r": 12.5
+     },
+     {
+      "k": "pulley",
+      "x": 104,
+      "y": 104,
+      "r": 25.0
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        222.8,
+        91.6
+       ],
+       [
+        106.7,
+        79.1
+       ]
+      ]
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        222.8,
+        116.4
+       ],
+       [
+        106.7,
+        128.9
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 221.5,
+      "y": 104,
+      "style": "pin"
+     },
+     {
+      "k": "pivot",
+      "x": 104,
+      "y": 104,
+      "style": "pin"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        221.5,
+        104
+       ],
+       [
+        271.7,
+        32.3
+       ]
+      ]
+     },
+     {
+      "k": "text",
+      "x": 287.5,
+      "y": 64,
+      "text": "7<i>r</i>",
+      "anchor": "middle",
+      "size": 13
+     },
+     {
+      "k": "text",
+      "x": 219.5,
+      "y": 130,
+      "text": "sprocket, <i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 94,
+      "y": 146,
+      "text": "chainring, 2<i>r</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "turn",
+      "x": 104,
+      "y": 104,
+      "r": 38.0,
+      "from": 70,
+      "to": 150,
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 84,
+      "y": 52,
+      "text": "<i>ω</i><sub>0</sub>",
+      "anchor": "middle",
+      "size": 13
+     }
+    ]
+   }
+  ],
+  "choices": [
+   "2<i>r</i><i>ω</i><sub>0</sub>",
+   "3.5<i>r</i><i>ω</i><sub>0</sub>",
+   "7<i>r</i><i>ω</i><sub>0</sub>",
+   "14<i>r</i><i>ω</i><sub>0</sub>"
+  ],
+  "answer": 3,
+  "rationales": [
+   "Finds the speed of the chain and gives it to the wheel’s rim too. The chain moves with the rim of the <em>sprocket</em>. The wheel’s rim is 7 times as far from the axis, so it moves 7 times as fast.",
+   "Flips the ratio, so the sprocket turns at half of <i>ω</i><sub>0</sub>. The small sprocket has less distance around, so it must turn faster than the chainring, not slower.",
+   "Gives the rear wheel the chainring’s angular velocity. The two are not one rigid object. The chain makes them share a rim speed, so the smaller sprocket turns twice as fast.",
+   "Correct. The chain moves at 2<i>r</i><i>ω</i><sub>0</sub>. That makes the sprocket turn at 2<i>ω</i><sub>0</sub>, and the wheel turns with it. So the wheel’s rim moves at (7<i>r</i>)(2<i>ω</i><sub>0</sub>) = 14<i>r</i><i>ω</i><sub>0</sub>."
+  ],
+  "why": "Two wheels joined by a chain share the same rim speed, <i>v</i>. Two wheels fixed together share the same <i>ω</i>. Use <i>v</i> = <i>r</i><i>ω</i> for each step.",
+  "solution": "<ol><li>Look at the sketch in Picture it. Follow the motion from the chainring to the chain, to the sprocket, and to the wheel. <i>v</i> = <i>r</i><i>ω</i> works for a point on each rigid part, with <i>ω</i> in rad/s.</li><li><b>Chainring to chain.</b> The chain doesn’t slip, so it moves at the speed of the chainring’s rim: <i>v</i> = (2<i>r</i>)<i>ω</i><sub>0</sub> = 2<i>r</i><i>ω</i><sub>0</sub>.</li><li><b>Chain to sprocket.</b> The sprocket’s rim moves at the chain’s speed too. Its radius is <i>r</i>, so its angular velocity is <i>ω</i> = <i>v</i>/<i>r</i> = 2<i>r</i><i>ω</i><sub>0</sub>/<i>r</i> = 2<i>ω</i><sub>0</sub>.</li><li><b>Sprocket to wheel.</b> They are fixed together, so the wheel has the same <i>ω</i> = 2<i>ω</i><sub>0</sub>.</li><li><b>Wheel’s rim.</b> Its radius is 7<i>r</i>, so <i>v</i> = (7<i>r</i>)(2<i>ω</i><sub>0</sub>) = 14<i>r</i><i>ω</i><sub>0</sub>. That is 7 times the speed of the chain. The table shows each part.</li></ol>",
+  "takeaway": "Joined by a chain or belt: same rim speed <i>v</i>. Fixed together on one axis: same <i>ω</i>. Ask which one is shared before each step.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The bike’s rear wheel, sprocket, chain and chainring, with the chainring at the left. The top of the chain moves left at 2 r omega zero, shown by a short velocity arrow. The top of the wheel’s rim moves left at 14 r omega zero, shown by an arrow 7 times as long.",
+    "caption": "Green: velocity. The wheel’s rim moves 7 times as fast as the chain.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 221.5,
+      "y": 104,
+      "r": 87.5,
+      "dash": false
+     },
+     {
+      "k": "pulley",
+      "x": 221.5,
+      "y": 104,
+      "r": 12.5
+     },
+     {
+      "k": "pulley",
+      "x": 104,
+      "y": 104,
+      "r": 25.0
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        222.8,
+        91.6
+       ],
+       [
+        106.7,
+        79.1
+       ]
+      ]
+     },
+     {
+      "k": "rope",
+      "pts": [
+       [
+        222.8,
+        116.4
+       ],
+       [
+        106.7,
+        128.9
+       ]
+      ]
+     },
+     {
+      "k": "pivot",
+      "x": 221.5,
+      "y": 104,
+      "style": "pin"
+     },
+     {
+      "k": "pivot",
+      "x": 104,
+      "y": 104,
+      "style": "pin"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       165.5,
+       72
+      ],
+      "to": [
+       149.5,
+       72
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "text",
+      "x": 103.5,
+      "y": 54,
+      "text": "chain: 2<i>r</i><i>ω</i><sub>0</sub>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "arrow",
+      "from": [
+       221.5,
+       16.5
+      ],
+      "to": [
+       109.5,
+       16.5
+      ],
+      "kind": "vel"
+     },
+     {
+      "k": "ball",
+      "x": 221.5,
+      "y": 16.5,
+      "r": 4
+     },
+     {
+      "k": "text",
+      "x": 103.5,
+      "y": 16.5,
+      "text": "rim: 14<i>r</i><i>ω</i><sub>0</sub>",
+      "anchor": "end",
+      "size": 12
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "alt": "Table of the three parts. Chainring: radius 2r, angular velocity omega zero, rim speed 2 r omega zero. Sprocket: radius r, angular velocity 2 omega zero, rim speed 2 r omega zero. Rear wheel: radius 7r, angular velocity 2 omega zero, rim speed 14 r omega zero.",
+    "caption": "The chain gives the first two parts the same rim speed. The last two share <i>ω</i>.",
+    "headers": [
+     "Part",
+     "<i>ω</i>",
+     "Rim speed"
+    ],
+    "rows": [
+     [
+      "chainring (2<i>r</i>)",
+      "<i>ω</i><sub>0</sub>",
+      "2<i>r</i><i>ω</i><sub>0</sub>"
+     ],
+     [
+      "sprocket (<i>r</i>)",
+      "2<i>ω</i><sub>0</sub>",
+      "2<i>r</i><i>ω</i><sub>0</sub>"
+     ],
+     [
+      "wheel (7<i>r</i>)",
+      "2<i>ω</i><sub>0</sub>",
+      "14<i>r</i><i>ω</i><sub>0</sub>"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p52l",
+  "topic": "5.2",
+  "unit": 5,
+  "skill": "concept",
+  "difficulty": 3,
+  "stem": "<p>A washing machine starts to spin. Its rigid drum turns about its center, the axis. It starts from rest and speeds up with a constant angular acceleration <i>α</i>, counterclockwise (+). A sock is stuck to the wall of the drum, a distance <i>r</i> from the axis.</p><p>At first, the sock’s centripetal acceleration is zero. Then it grows. What angle has the drum turned through at the moment when the sock’s centripetal and tangential accelerations are equal in size?</p>",
+  "choices": [
+   "1 rad, for any <i>r</i> and any <i>α</i>",
+   "It depends on <i>r</i>: the farther the sock is from the axis, the smaller the angle",
+   "½ rad, for any <i>r</i> and any <i>α</i>",
+   "It depends on <i>α</i>: the larger <i>α</i> is, the larger the angle"
+  ],
+  "answer": 2,
+  "rationales": [
+   "Uses <i>ω</i><sup>2</sup> = <i>α</i>Δ<i>θ</i> and leaves out the 2. From rest with constant <i>α</i>, it is <i>ω</i><sup>2</sup> = 2<i>α</i>Δ<i>θ</i>. So when <i>ω</i><sup>2</sup> = <i>α</i>, the angle is ½ rad.",
+   "Sees <i>r</i> in <i>a</i><sub>c</sub> = <i>r</i><i>ω</i><sup>2</sup> but forgets that <i>a</i><sub>T</sub> = <i>r</i><i>α</i> has it too. A bigger <i>r</i> makes both accelerations bigger by the same factor, so <i>r</i> cancels.",
+   "Correct. The two are equal when <i>r</i><i>ω</i><sup>2</sup> = <i>r</i><i>α</i>, so <i>ω</i><sup>2</sup> = <i>α</i>. From rest, <i>ω</i><sup>2</sup> = 2<i>α</i>Δ<i>θ</i>. So 2<i>α</i>Δ<i>θ</i> = <i>α</i>, and Δ<i>θ</i> = ½ rad.",
+   "Sees that a larger <i>α</i> makes <i>a</i><sub>T</sub> larger, so <i>ω</i> has to be larger too. But a larger <i>α</i> also builds up <i>ω</i> sooner. The two effects cancel, and the angle is the same."
+  ],
+  "why": "Both accelerations are proportional to <i>r</i>, so <i>r</i> cancels and the condition is <i>ω</i><sup>2</sup> = <i>α</i>. From rest, <i>ω</i><sup>2</sup> = 2<i>α</i>Δ<i>θ</i>, so <i>α</i> cancels too.",
+  "solution": "<ol><li>Look at the sketch in Picture it. The sock starts at the dashed circle. After ½ rad (about 29°), its two acceleration arrows are equally long: <i>a</i><sub>T</sub> along the circle and <i>a</i><sub>c</sub> toward the axis.</li><li>Write the tangential acceleration. The drum is rigid and has a fixed axis, so <i>a</i><sub>T</sub> = <i>r</i><i>α</i>. It stays constant, because <i>α</i> is constant.</li><li>Write the centripetal acceleration using <i>ω</i>. Put <i>v</i> = <i>r</i><i>ω</i> into <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>: <i>a</i><sub>c</sub> = (<i>r</i><i>ω</i>)<sup>2</sup>/<i>r</i> = <i>r</i><i>ω</i><sup>2</sup>. It grows as the drum speeds up.</li><li>Set them equal: <i>r</i><i>ω</i><sup>2</sup> = <i>r</i><i>α</i>. Cancel <i>r</i>, and <i>ω</i><sup>2</sup> = <i>α</i>.</li><li>Now find the angle. <i>α</i> is constant and there is no time given, so use <i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>Δ<i>θ</i> with <i>ω</i><sub>0</sub> = 0. That gives 2<i>α</i>Δ<i>θ</i> = <i>α</i>, so Δ<i>θ</i> = ½ rad.</li><li>In the graph, <i>a</i><sub>c</sub> = <i>r</i><i>ω</i><sup>2</sup> = 2<i>r</i><i>α</i>Δ<i>θ</i> is a straight line that starts at zero. It crosses the flat line of <i>a</i><sub>T</sub> at ½ rad. The angle comes out in radians because <i>v</i> = <i>r</i><i>ω</i> and <i>a</i><sub>T</sub> = <i>r</i><i>α</i> need radians.</li></ol>",
+  "takeaway": "Both <i>a</i><sub>T</sub> = <i>r</i><i>α</i> and <i>a</i><sub>c</sub> = <i>r</i><i>ω</i><sup>2</sup> are proportional to <i>r</i>, so <i>r</i> cancels when you compare them for one point.",
+  "explainFigures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "A washing machine drum seen from the front. The sock starts at the right edge and moves counterclockwise along the wall through one half radian, about 29 degrees. There, two acceleration arrows of equal length start at the sock. One points along the circle and the other points toward the axis.",
+    "caption": "After ½ rad, <i>a</i><sub>T</sub> and <i>a</i><sub>c</sub> are equally long. Dashed: where the sock started.",
+    "items": [
+     {
+      "k": "circle",
+      "x": 110,
+      "y": 120,
+      "r": 96,
+      "dash": false
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        110,
+        120
+       ],
+       [
+        206.0,
+        120.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        110,
+        120
+       ],
+       [
+        194.2,
+        74.0
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "circle",
+      "x": 206.0,
+      "y": 120.0,
+      "r": 6
+     },
+     {
+      "k": "ball",
+      "x": 194.2,
+      "y": 74.0,
+      "r": 6
+     },
+     {
+      "k": "arrow",
+      "from": [
+       190.9,
+       67.8
+      ],
+      "to": [
+       167.9,
+       25.7
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       188.1,
+       77.3
+      ],
+      "to": [
+       146.0,
+       100.3
+      ],
+      "kind": "acc"
+     },
+     {
+      "k": "text",
+      "x": 175.9,
+      "y": 19.7,
+      "text": "<i>a</i><sub>T</sub>",
+      "anchor": "start",
+      "size": 13
+     },
+     {
+      "k": "text",
+      "x": 153.1,
+      "y": 79.2,
+      "text": "<i>a</i><sub>c</sub>",
+      "anchor": "middle",
+      "size": 13
+     },
+     {
+      "k": "angle",
+      "x": 110,
+      "y": 120,
+      "r": 30,
+      "from": 0,
+      "to": 28.6,
+      "label": "½ rad"
+     },
+     {
+      "k": "pivot",
+      "x": 110,
+      "y": 120,
+      "style": "pin"
+     },
+     {
+      "k": "text",
+      "x": 100,
+      "y": 120,
+      "text": "axis",
+      "anchor": "end",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 216.0,
+      "y": 124.0,
+      "text": "start",
+      "anchor": "start",
+      "size": 11,
+      "muted": true
+     }
+    ]
+   },
+   {
+    "type": "xy",
+    "alt": "Graph of the sock’s two accelerations, in units of r alpha, against the angle turned in radians. The tangential acceleration is flat at 1. The centripetal acceleration is a straight line from zero that reaches 1 at an angle of 0.5 radians and 2 at 1 radian.",
+    "xLabel": "Angle turned (rad)",
+    "yLabel": "Acceleration (units of <i>r</i><i>α</i>)",
+    "x": {
+     "min": 0,
+     "max": 1.0,
+     "ticks": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+     ]
+    },
+    "y": {
+     "min": 0,
+     "max": 2.0,
+     "ticks": [
+      0,
+      0.5,
+      1.0,
+      1.5,
+      2.0
+     ]
+    },
+    "series": [
+     {
+      "name": "<i>a</i><sub>T</sub>",
+      "mode": "line",
+      "pts": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "name": "<i>a</i><sub>c</sub>",
+      "mode": "line",
+      "dash": true,
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ],
+    "grid": true,
+    "caption": "In units of <i>r</i><i>α</i>. The two are equal at 0.5 rad.",
+    "marks": [
+     {
+      "x": 0.5,
+      "y": 1,
+      "text": "equal at ½ rad"
+     }
+    ]
+   }
+  ]
+ }
+]
