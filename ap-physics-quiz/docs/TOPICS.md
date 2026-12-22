@@ -220,38 +220,79 @@ the relative speed is the same before and after). Not assessed: coefficient of r
 
 ## Unit 5 — Torque and Rotational Dynamics (10–15%)
 
-**5.1 Rotational Kinematics.** Assessed: angular position, displacement θ (radians), angular velocity ω and angular
-acceleration α of a rigid object about a fixed axis; counterclockwise positive as a sign convention; the
-constant-angular-acceleration equations ω = ω₀ + αt, θ = θ₀ + ω₀t + ½αt², ω² = ω₀² + 2α(θ − θ₀); graphs of θ, ω
-and α versus time (slopes and areas as in Unit 1); converting revolutions, radians and degrees (1 rev = 2π rad), rpm.
-Not assessed: angular quantities as vectors in three dimensions.
+**5.1 Rotational Kinematics.** Assessed: a rigid system keeps its shape, but while it turns its points move in different
+directions, so it cannot be modeled as an object; when the turning does not matter and the motion of the center of mass
+describes the situation well, the system can still be treated as one object (Earth's daily spin is ignored when studying
+its orbit around the Sun); angular displacement Δθ = θ − θ₀, the angle in radians that a point of the system turns
+through about a stated axis; one direction, clockwise or counterclockwise, is chosen as positive and the other is
+negative; average angular velocity ω_avg = Δθ/Δt and average angular acceleration α_avg = Δω/Δt; θ, ω and α about one
+axis follow the same mathematics as x, v and a along one line; for constant α, ω = ω₀ + αt, θ = θ₀ + ω₀t + ½αt², ω² =
+ω₀² + 2α(θ − θ₀); graphs of θ, ω and α against time, used to find one quantity from another (slopes and areas as in Unit
+1). Consequences worth teaching, though not printed by College Board: 1 rev = 2π rad = 360°, and changing rpm to rad/s;
+the rotation speeds up when ω and α have the same sign and slows down when the signs are opposite. Limits: directions of
+rotation are only "clockwise" or "counterclockwise" about a given axis. Not assessed: angular quantities as vectors
+along the axis (the right-hand rule); calculus.
 
-**5.2 Connecting Linear and Rotational Motion.** Assessed: for a point at distance r from the axis, arc length s = rθ,
-speed v = rω and tangential acceleration a_t = rα; every point on a rigid object has the same ω and α but points
-farther out move faster; centripetal acceleration a_c = v²/r = ω²r; a string unwinding from a pulley without slipping
-moves at v = rω. Not assessed: total acceleration as a vector sum beyond qualitatively.
+**5.2 Connecting Linear and Rotational Motion.** Assessed: for a point at distance r from a fixed axis, the distance
+traveled along its arc is Δs = rΔθ (s = rθ; learn it, because the exam's equation sheet prints only the next two), its
+linear speed is v = rω and the tangential component of its acceleration is a_T = rα, with angles in radians; using these
+in both directions, from the rotation to the point's linear motion and back; all points of a rigid system have the same
+ω and the same α. Consequences worth teaching, though not printed by College Board: v and a_T are proportional to r, so
+points farther out move faster; the centripetal acceleration of 2.9 can be written a_c = v²/r = ω²r, and it is not zero
+while the point moves, even when α = 0; a string that unwinds from a pulley without slipping moves at v = rω and speeds
+up at a = rα, with r the radius where it leaves the pulley. A point's net acceleration is the vector sum of a_c and a_T,
+as in 2.9. Limits: directions of rotation are only clockwise or counterclockwise about a given axis. Not assessed here:
+rolling (Unit 6).
 
-**5.3 Torque.** Assessed: torque τ = r⊥F = rF sin θ about a chosen axis; the lever arm (perpendicular distance from the
-axis to the line of action); a force through the axis or along the radius makes zero torque; clockwise and
-counterclockwise torques and signs; comparing torques by changing where and at what angle a force is applied (doors,
-wrenches); the weight of a uniform object acts at its center. Not assessed: torque as a cross product.
+**5.3 Torque.** Assessed: only the component of a force perpendicular to the position vector, drawn from the axis to the
+point where the force is exerted, makes a torque; the lever arm r⊥ is the perpendicular distance from the axis to the
+force's line of action; the size of a torque is τ = rF⊥ = r⊥F = rF sin θ, with θ the angle between the force and the
+position vector; force diagrams, used to analyze the torques on a rigid system: like free-body diagrams they show the
+relative size and direction of every force, but each force is drawn at the place where it is exerted, so its position
+relative to the axis can be seen (not all from one dot). Consequences worth teaching, though not printed by College
+Board: a force whose line of action passes through the axis has zero torque; doors and wrenches (how the torque changes
+with the place, angle and size of the force); gravity's torque is found as if the whole weight acted at the center of
+mass, which is the middle of a uniform object; the unit is N·m, not called a joule. Limits: calculate the size of a
+torque and give it a + or − sign for its turning sense (clockwise or counterclockwise) when adding torques. Not
+assessed: the direction of a torque as a vector (the right-hand rule, cross products).
 
-**5.4 Rotational Inertia.** Assessed: rotational inertia measures how hard it is to change an object's rotation and
-depends on the mass and how far it is from the axis; I = Σmr² for point masses; rotational inertia of common shapes
-is given (hoop MR², disk ½MR², rod about its center 1/12 ML² and about an end 1/3 ML², solid sphere 2/5 MR²);
-the same object has different I about different axes; the parallel-axis theorem I = I_cm + Md². Not assessed:
-deriving I by integration; memorizing shape formulas (they are given).
+**5.4 Rotational Inertia.** Assessed: rotational inertia measures how strongly a rigid system resists changes in its
+rotation, and depends on its mass and on how that mass is spread around the axis; I = mr² for one object at
+perpendicular distance r from the axis; for several objects about the same axis, I_tot = ΣI = Σmr²; for axes in the same
+direction, I is smallest for the one through the center of mass; the parallel-axis theorem I′ = I_cm + Md², where the
+new axis is parallel to one through the center of mass and d is the distance between them; qualitatively, mass farther
+from the axis means more rotational inertia, so a hoop has more than a solid disk of the same mass and radius. Limits:
+calculate Σmr² only for five or fewer objects arranged in a plane; the rotational inertia of an extended shape is always
+given in the question. For writing those questions (never to be memorized): hoop MR² and solid disk ½MR² about the
+central axis, solid sphere 2/5 MR² about a diameter, thin rod 1/12 ML² about its center and 1/3 ML² about an end, both
+perpendicular to the rod. Caution: the parallel-axis theorem starts from I_cm; it cannot go straight from one off-center
+axis to another. Not assessed: memorizing shape formulas; deriving I by integration.
 
-**5.5 Rotational Equilibrium and Newton's First Law in Rotational Form.** Assessed: an object in rotational equilibrium
-has zero net torque and rotates at constant angular velocity (or stays at rest); static equilibrium needs both
-ΣF = 0 and Στ = 0; choosing a convenient axis (through an unknown force) for the torque equation; seesaws, beams on
-supports, hanging signs and strings at angles, ladders against walls; extended free-body (force) diagrams that show
-where each force acts. Not assessed: three-dimensional equilibrium.
+**5.5 Rotational Equilibrium and Newton's First Law in Rotational Form.** Assessed: rotational equilibrium means that
+the torques add to zero, Στ = 0, so the angular velocity is constant (zero or not); the rotational first law: a system's
+angular velocity is constant only if the net torque on it is zero; if the torques on a rigid system do not balance, its
+angular velocity must be changing; a system can be in rotational equilibrium without being in translational equilibrium
+(a falling ball that does not spin), and the other way round (a wheel on a fixed axle that is spinning up); using
+free-body diagrams and force diagrams to describe the forces and torques on an object or rigid system. Consequences
+worth teaching, though not printed by College Board: an object that stays at rest needs both ΣF = 0 and Στ = 0, and then
+the torques balance about **any** axis, so choose one through an unknown force to remove that force from the torque
+equation; seesaws and balanced meter sticks, beams and walkways on supports, hanging signs held by angled strings,
+ladders against walls. Caution: "constant ω when Στ = 0" is for a rigid system; one that changes shape (a skater pulling
+in her arms) belongs to 6.4. Limits: rotation in one plane at a time. Not assessed: analyzing rotation in several planes
+at once.
 
-**5.6 Newton's Second Law in Rotational Form.** Assessed: α = τ_net/I; a larger net torque or smaller rotational
-inertia gives a larger angular acceleration; pulleys with mass (the tensions on the two sides differ), Atwood machines
-with a massive pulley, a mass hanging from a string wound on a wheel; combining ΣF = ma for the hanging object with
-Στ = Iα for the wheel and a = rα. Not assessed: non-fixed axes except rolling (Unit 6).
+**5.6 Newton's Second Law in Rotational Form.** Assessed: the angular velocity of an object or system changes when the
+net torque on it is not zero; a rigid system's angular acceleration is directly proportional to the net torque, in the
+same direction (clockwise or counterclockwise) as that torque, and inversely proportional to the rotational inertia:
+α_sys = Στ/I_sys = τ_net/I_sys; describing a rotating rigid system completely may take two separate analyses, a linear
+one (ΣF = ma, for the center of mass) and a rotational one (Στ = Iα). Consequences worth teaching, though not printed by
+College Board: a mass hanging from a string wound on a wheel (ΣF = ma for the mass, Στ = Iα for the wheel, linked by a =
+rα; the tension is less than mg while the mass speeds up downward); a pulley with mass, including an Atwood machine (on
+a frictionless axle, the tensions on its two sides differ whenever α ≠ 0); a rod released from rest about a pivot at one
+end. Limits: take the torques and I about the same axis, either a fixed axis or one through the center of mass; pulleys
+are ideal on the exam unless the question says otherwise, so a question about a massive pulley must say that it has mass
+or give its I. Not assessed here: rolling (Unit 6), which uses this same equation about the center of mass; angular
+momentum (Unit 6).
 
 ## Unit 6 — Energy and Momentum of Rotating Systems (5–8%)
 

@@ -1,0 +1,1577 @@
+{
+ "topic": "4.4",
+ "unit": 4,
+ "title": "Elastic and Inelastic Collisions",
+ "v": 3,
+ "minutes": 15,
+ "intro": "<p>Drop a basketball, and it bounces back up. Drop a ball of wet clay, and it goes splat.</p><p>Crashes, or collisions, come in the same two styles. Some spring apart, and some stick. Momentum works the same way in both, so it can’t tell you which kind you had. Kinetic energy, <i>K</i>, can.</p>",
+ "goals": [
+  "Tell what kind of collision it was by comparing total kinetic energy.",
+  "Say where the lost kinetic energy goes.",
+  "Find how much kinetic energy is left when objects stick.",
+  "Choose momentum or energy for each part of a problem."
+ ],
+ "before": [
+  "3.1",
+  "3.2",
+  "3.3",
+  "3.4",
+  "4.1",
+  "4.3"
+ ],
+ "sections": [
+  {
+   "title": "One crash, two endings",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two carts on a level track, in three rows. Before: cart A, 2 kg, rolls right at 3 m/s toward cart B, 1 kg, at rest. After, with a springy bumper: A rolls right at 1 m/s and B rolls right at 4 m/s, apart from each other. After, with sticky clay: they are stuck together and roll right at 2 m/s.",
+       "caption": "The same crash with two kinds of bumper: a spring, or a lump of sticky clay. Green: velocity. Right is +.",
+       "items": [
+        {
+         "k": "text",
+         "x": 4,
+         "y": 36,
+         "text": "before",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 58,
+         "x2": 326,
+         "y": 56
+        },
+        {
+         "k": "cart",
+         "x": 92,
+         "ground": 56,
+         "w": 56,
+         "label": "A 2 kg"
+        },
+        {
+         "k": "cart",
+         "x": 226,
+         "ground": 56,
+         "w": 56,
+         "label": "B 1 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          71,
+          8
+         ],
+         "to": [
+          113,
+          8
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 119,
+         "y": 8,
+         "text": "3 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 226,
+         "y": 8,
+         "text": "at rest",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 122,
+         "text": "springy",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 58,
+         "x2": 326,
+         "y": 142
+        },
+        {
+         "k": "cart",
+         "x": 110,
+         "ground": 142,
+         "w": 56,
+         "label": "A 2 kg"
+        },
+        {
+         "k": "spring",
+         "from": [
+          138,
+          128
+         ],
+         "to": [
+          162,
+          128
+         ],
+         "coils": 4,
+         "width": 7
+        },
+        {
+         "k": "cart",
+         "x": 236,
+         "ground": 142,
+         "w": 56,
+         "label": "B 1 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          103,
+          94
+         ],
+         "to": [
+          117,
+          94
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 123,
+         "y": 94,
+         "text": "1 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          208,
+          94
+         ],
+         "to": [
+          264,
+          94
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 270,
+         "y": 94,
+         "text": "4 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 208,
+         "text": "clay",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 58,
+         "x2": 326,
+         "y": 228
+        },
+        {
+         "k": "cart",
+         "x": 150,
+         "ground": 228,
+         "w": 56,
+         "label": "A 2 kg"
+        },
+        {
+         "k": "rect",
+         "x": 178,
+         "y": 198,
+         "w": 5,
+         "h": 12
+        },
+        {
+         "k": "cart",
+         "x": 211,
+         "ground": 228,
+         "w": 56,
+         "label": "B 1 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          166,
+          180
+         ],
+         "to": [
+          194,
+          180
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 200,
+         "y": 180,
+         "text": "2 m/s",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>You met both crashes in topics 4.1 and 4.3. Now add up two things for each one: the momentum, <i>mv</i>, and the kinetic energy, <i>K</i> = ½<i>mv</i><sup>2</sup> (topic 3.1).</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Totals for the crash. Total momentum: 6 before, 6 after with springs, 6 after with clay, in kilogram meters per second. Kinetic energy of A: 9 J, 1 J, 4 J. Kinetic energy of B: 0, 8 J, 2 J. Total kinetic energy: 9 J, 9 J, 6 J.",
+       "caption": "Total momentum is in kg·m/s.",
+       "headers": [
+        "Quantity",
+        "Before",
+        "Springy",
+        "Clay"
+       ],
+       "rows": [
+        [
+         "Total momentum",
+         "6",
+         "6",
+         "6"
+        ],
+        [
+         "<i>K</i> of A",
+         "9 J",
+         "1 J",
+         "4 J"
+        ],
+        [
+         "<i>K</i> of B",
+         "0",
+         "8 J",
+         "2 J"
+        ],
+        [
+         "<b>Total <i>K</i></b>",
+         "<b>9 J</b>",
+         "<b>9 J</b>",
+         "<b>6 J</b>"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The total momentum is always 6, as topic 4.3 promised. But look at the last row. With the spring, the carts still have all 9 J. With clay, only 6 J is left.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Three names to know",
+     "html": "<ul><li><b>Elastic</b> collision: the total <i>K</i> is the same before and after.</li><li><b>Inelastic</b> collision: the total <i>K</i> goes down.</li><li><b>Perfectly inelastic</b> collision: an inelastic one where the objects stick. They leave with one shared velocity.</li></ul><p>In all three, the total momentum stays the same if no net external force acts on the objects.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>In the springy crash, A’s own <i>K</i> fell from 9 J to 1 J. Was it still elastic?</p>",
+     "choices": [
+      "No. Each cart must keep its own <i>K</i>.",
+      "Yes. Bouncing apart is all it takes.",
+      "Yes. B gained the 8 J that A lost.",
+      "No. A lost momentum, too."
+     ],
+     "answer": 2,
+     "explain": "<p><b>Elastic is about the <em>total</em>: 9 J before, and 1 J + 8 J = 9 J after.</b></p><ul><li>One cart can pass <i>K</i> to the other.</li><li>Bouncing apart isn’t proof. Section 3 shows why.</li><li>A’s lost momentum went to B, too.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Where does the missing <i>K</i> go?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar chart for the springy crash, each block 3 J. Before: K 3 blocks, U s 0. Most squeezed: K 2, U s 1. After: K 3, U s 0.",
+       "caption": "<b>Springy.</b> The carts and the spring. Each block is 3 J.",
+       "groups": [
+        {
+         "title": "Before",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 3
+          },
+          {
+           "label": "<i>U</i><sub>s</sub>",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "title": "Most squeezed",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 2
+          },
+          {
+           "label": "<i>U</i><sub>s</sub>",
+           "value": 1
+          }
+         ]
+        },
+        {
+         "title": "After",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 3
+          },
+          {
+           "label": "<i>U</i><sub>s</sub>",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar chart for the clay crash, each block 3 J. Before: K 3 blocks, thermal 0. Most squeezed: K 2, thermal 1. After: K 2, thermal 1.",
+       "caption": "<b>Clay.</b> The carts and the clay. Each block is 3 J. “Thermal” includes the sound.",
+       "groups": [
+        {
+         "title": "Before",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 3
+          },
+          {
+           "label": "thermal",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "title": "Most squeezed",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 2
+          },
+          {
+           "label": "thermal",
+           "value": 1
+          }
+         ]
+        },
+        {
+         "title": "After",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 2
+          },
+          {
+           "label": "thermal",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A runs into B and squeezes the bumper. A slows down and B speeds up, until their speeds match: (6 kg·m/s)/(3 kg) = 2 m/s. That’s the “most squeezed” moment. <i>K</i> is only ½(3 kg)(2 m/s)<sup>2</sup> = 6 J, with either bumper.</p><ul><li><b>The spring</b> stores the other 3 J (<i>U</i><sub>s</sub>, topic 3.3). Then it pushes the carts apart and gives it back.</li><li><b>The clay</b> never springs back. Its 3 J warms the clay (thermal energy) and makes a little sound. The carts stay at 2 m/s.</li></ul>"
+    },
+    {
+     "kind": "key",
+     "title": "Why <i>K</i> can go missing but momentum can’t",
+     "html": "<p>Energy has many forms. <b>Nonconservative forces</b>, like friction or the clay’s push (topic 3.2), turn <i>K</i> into thermal energy or sound. That energy still exists, but it doesn’t come back as <i>K</i>.</p><p>Momentum has only one form: <i>mv</i>. It can pass from A to B, but it can’t turn into something else.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: does energy disappear in a crash?",
+     "q": "<p>Two lumps of clay hit head-on and stop dead. All their <i>K</i> is gone. What does that show?</p>",
+     "choices": [
+      "Energy isn’t conserved in inelastic collisions",
+      "The <i>K</i> turned into thermal energy and sound",
+      "The <i>K</i> turned into momentum",
+      "An outside force must have taken the energy"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Energy is always conserved (topic 3.4). Here it changed form.</b> The clay is a little warmer now.</p><ul><li>Only the <em>kinetic</em> part went down, not the total energy.</li><li>Energy can’t turn into momentum. They are different quantities, with different units.</li><li>The clay’s own squashing did it. No outside force was needed.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "They bounced apart. Was it elastic?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Before: cart A, 1 kg, rolls right at 10 m/s toward cart B, 4 kg, at rest. After crash 1: A rolls left at 6 m/s and B rolls right at 4 m/s. After crash 2, with a different bumper: A rolls left at 2 m/s and B rolls right at 3 m/s.",
+       "caption": "Two new carts crash twice, with a different bumper each time. Right is +. Which crash was elastic?",
+       "items": [
+        {
+         "k": "text",
+         "x": 4,
+         "y": 36,
+         "text": "before",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 58,
+         "x2": 326,
+         "y": 56
+        },
+        {
+         "k": "cart",
+         "x": 124,
+         "ground": 56,
+         "w": 56,
+         "label": "A 1 kg"
+        },
+        {
+         "k": "cart",
+         "x": 250,
+         "ground": 56,
+         "w": 56,
+         "label": "B 4 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          94,
+          8
+         ],
+         "to": [
+          154,
+          8
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": 8,
+         "text": "+10 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 250,
+         "y": 8,
+         "text": "at rest",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 122,
+         "text": "crash 1",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 58,
+         "x2": 326,
+         "y": 142
+        },
+        {
+         "k": "cart",
+         "x": 120,
+         "ground": 142,
+         "w": 56,
+         "label": "A 1 kg"
+        },
+        {
+         "k": "cart",
+         "x": 250,
+         "ground": 142,
+         "w": 56,
+         "label": "B 4 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          138,
+          94
+         ],
+         "to": [
+          102,
+          94
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 96,
+         "y": 94,
+         "text": "−6 m/s",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          238,
+          94
+         ],
+         "to": [
+          262,
+          94
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 268,
+         "y": 94,
+         "text": "+4 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 208,
+         "text": "crash 2",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 58,
+         "x2": 326,
+         "y": 228
+        },
+        {
+         "k": "cart",
+         "x": 136,
+         "ground": 228,
+         "w": 56,
+         "label": "A 1 kg"
+        },
+        {
+         "k": "cart",
+         "x": 238,
+         "ground": 228,
+         "w": 56,
+         "label": "B 4 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          142,
+          180
+         ],
+         "to": [
+          130,
+          180
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 124,
+         "y": 180,
+         "text": "−2 m/s",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          229,
+          180
+         ],
+         "to": [
+          247,
+          180
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 253,
+         "y": 180,
+         "text": "+3 m/s",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A bounces back both times, so bouncing can’t tell you. Add up the totals, A first and then B.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Totals for the two crashes. Total momentum in kilogram meters per second: 10 before; minus 6 plus 16 is 10 after crash 1; minus 2 plus 12 is 10 after crash 2. Total kinetic energy: 50 J before; 18 plus 32 is 50 J after crash 1; 2 plus 18 is 20 J after crash 2.",
+       "caption": "Momentum is in kg·m/s. One worked out: after crash 1, B has ½(4 kg)(4 m/s)<sup>2</sup> = 32 J.",
+       "headers": [
+        "When",
+        "Total momentum",
+        "Total <i>K</i>"
+       ],
+       "rows": [
+        [
+         "Before",
+         "10",
+         "50 J"
+        ],
+        [
+         "Crash 1",
+         "−6 + 16 = 10",
+         "18 + 32 = 50 J"
+        ],
+        [
+         "Crash 2",
+         "−2 + 12 = 10",
+         "2 + 18 = 20 J"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Momentum can’t tell you either: it’s 10 every time. Only the total <i>K</i> can. Crash 1 kept all 50 J, so it was <b>elastic</b>. Crash 2 lost 30 J, so it was <b>inelastic</b>.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up “total <i>K</i> before, total <i>K</i> after”",
+     "intro": "<p>Usually, momentum gives you the missing velocity. Then compare the totals. Right is +.</p>",
+     "items": [
+      {
+       "title": "It stops dead",
+       "situation": "<p>A cart of mass <i>m</i> moves at <i>v</i><sub>0</sub> and hits a cart of mass 2<i>m</i> at rest. The first cart stops. Was that elastic?</p>",
+       "setup": [
+        "momentum: <i>mv</i><sub>0</sub> = (2<i>m</i>)<i>v</i>",
+        "divide by 2<i>m</i>: <i>v</i> = ½<i>v</i><sub>0</sub>",
+        "<i>K</i> before: ½<i>mv</i><sub>0</sub><sup>2</sup>",
+        "<i>K</i> after: ½(2<i>m</i>)(½<i>v</i><sub>0</sub>)<sup>2</sup> = ¼<i>mv</i><sub>0</sub><sup>2</sup>"
+       ],
+       "note": "<p>No. Half the <i>K</i> is gone. It was inelastic, even though they didn’t stick.</p>"
+      },
+      {
+       "title": "Head-on, and they stick",
+       "situation": "<p>Two 1 kg carts meet head-on, at +4 m/s and −4 m/s. They stick. How much <i>K</i> is lost?</p>",
+       "setup": [
+        "momentum: +4 + (−4) = 0, so <i>v</i> = 0",
+        "<i>K</i> before: 8 J + 8 J = 16 J",
+        "<i>K</i> after: 0"
+       ],
+       "note": "<p>All 16 J. The momenta cancel. The kinetic energies don’t, because <i>K</i> is never negative.</p>"
+      },
+      {
+       "title": "You’re told it’s elastic",
+       "situation": "<p>A 1 kg cart at 6 m/s hits a 2 kg cart at rest. The crash is elastic, and the 1 kg cart is left with 2 J. How fast is the 2 kg cart?</p>",
+       "setup": [
+        "<i>K</i> before: ½(1 kg)(6 m/s)<sup>2</sup> = 18 J",
+        "18 J = 2 J + ½(2 kg)<i>v</i><sup>2</sup>",
+        "<i>v</i><sup>2</sup> = 16 m<sup>2</sup>/s<sup>2</sup>, so <i>v</i> = 4 m/s"
+       ],
+       "note": "<p>“Elastic” gives you an extra equation: total <i>K</i> before = total <i>K</i> after.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: same momentum, so elastic?",
+     "q": "<p>A friend says, “The total momentum was the same before and after. So the crash was elastic.” What’s the best reply?</p>",
+     "choices": [
+      "“Right. That’s what elastic means.”",
+      "“Right, if the objects also bounced apart.”",
+      "“No. Momentum is constant only when objects stick.”",
+      "“You can’t tell yet. Compare the total <i>K</i>.”"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Total momentum stays the same in every kind of crash, so it can’t tell them apart.</b></p><ul><li>Elastic means the same total <em><i>K</i></em>.</li><li>Crash 2 bounced apart, and it was inelastic.</li><li>Sticking has nothing to do with whether momentum is constant.</li></ul>"
+    },
+    {
+     "kind": "detail",
+     "title": "Real crashes",
+     "html": "<ul><li>Almost every real crash is inelastic. A thud or a dent means lost <i>K</i>.</li><li>Steel balls, and carts with springs or magnets, come close to elastic.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More tests: a bouncing ball, two pucks, and too much <i>K</i>",
+     "intro": "<p>Same test: total <i>K</i> just before, total <i>K</i> just after.</p>",
+     "items": [
+      {
+       "title": "A ball that bounces lower",
+       "situation": "<p>A 0.20 kg ball falls from 1.0 m and bounces back up to 0.60 m. Ignore air resistance. Was the bounce elastic?</p>",
+       "setup": [
+        "just before it hits: <i>K</i> = <i>mgh</i> = (0.20 kg)(10 N/kg)(1.0 m) = 2.0 J",
+        "just after: <i>K</i> = (0.20 kg)(10 N/kg)(0.60 m) = 1.2 J"
+       ],
+       "note": "<p>No. It lost 0.8 J. (Earth is so massive that its own <i>K</i> doesn’t matter.)</p>"
+      },
+      {
+       "title": "Two pucks at angles",
+       "situation": "<p>In topic 4.3, a 1 kg puck at 5 m/s hit an identical puck at rest. They left at 4 m/s and 3 m/s, at different angles. Was that elastic?</p>",
+       "setup": [
+        "<i>K</i> before: ½(1 kg)(5 m/s)<sup>2</sup> = 12.5 J",
+        "<i>K</i> after: 8 J + 4.5 J = 12.5 J"
+       ],
+       "note": "<p>Yes. <i>K</i> has no direction, so use each whole speed. Don’t split it into <i>x</i> and <i>y</i> parts.</p>"
+      },
+      {
+       "title": "More <i>K</i> than before",
+       "situation": "<p>A 1 kg cart at +2 m/s hits a 1 kg cart at rest. They leave at −1 m/s and +3 m/s. What happened?</p>",
+       "setup": [
+        "momentum: 2 before, −1 + 3 = 2 after",
+        "<i>K</i> before: 2 J",
+        "<i>K</i> after: 0.5 J + 4.5 J = 5 J"
+       ],
+       "note": "<p>The <i>K</i> grew by 3 J. Something stored that energy, such as a squeezed spring that let go when they hit. That’s an explosion (topic 4.1), not an elastic crash.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Read a velocity graph: what kind of crash?",
+     "problem": "<p>The graph shows two carts that crash. Right is +. Cart A has a mass of 1 kg.</p><p>(a) Find cart B’s mass.<br>(b) Was the crash elastic?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Velocity against time for two carts. Cart A stays at +5 m/s until 0.4 s, drops to −1 m/s by 0.5 s and stays there. Cart B stays at −1 m/s until 0.4 s, rises to +2 m/s by 0.5 s and stays there.",
+       "caption": "The carts touch from 0.4 s to 0.5 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Velocity (m/s)",
+       "x": {
+        "min": 0,
+        "max": 0.9,
+        "ticks": [
+         0,
+         0.2,
+         0.4,
+         0.6,
+         0.8
+        ]
+       },
+       "y": {
+        "min": -2,
+        "max": 6,
+        "ticks": [
+         -2,
+         0,
+         2,
+         4,
+         6
+        ]
+       },
+       "series": [
+        {
+         "name": "cart A",
+         "mode": "line",
+         "pts": [
+          [
+           0,
+           5
+          ],
+          [
+           0.4,
+           5
+          ],
+          [
+           0.5,
+           -1
+          ],
+          [
+           0.9,
+           -1
+          ]
+         ]
+        },
+        {
+         "name": "cart B",
+         "mode": "line",
+         "dash": true,
+         "pts": [
+          [
+           0,
+           -1
+          ],
+          [
+           0.4,
+           -1
+          ],
+          [
+           0.5,
+           2
+          ],
+          [
+           0.9,
+           2
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Read the flat parts.</b> A goes from +5 to −1 m/s. B goes from −1 to +2 m/s.</p>",
+      "<p><b>Momentum:</b> A changes by (1 kg)(−1 − 5) = −6 kg·m/s. So B gains 6 kg·m/s.</p>",
+      "<p>B’s velocity went up by 3 m/s, so its mass is (6 kg·m/s)/(3 m/s) = 2 kg.</p>",
+      "<p><b><i>K</i> before:</b> 12.5 J + 1 J = 13.5 J. <b>After:</b> 0.5 J + 4 J = 4.5 J.</p>"
+     ],
+     "answer": "<p>(a) 2 kg. (b) No. It lost 9 J, so it was inelastic. The two velocities after are different, so they didn’t stick.</p>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: is this bumper elastic?",
+     "html": "<ul><li><b>Set up:</b> two carts on a level, low-friction track, with a motion sensor at each end. Start cart B at rest.</li><li><b>Measure:</b> both masses, and each velocity just before and just after the crash.</li><li><b>Change</b> cart A’s starting speed. Keep the masses and the bumper the same. Repeat each speed a few times.</li><li><b>Graph</b> the total <i>K</i> after (vertical) against the total <i>K</i> before (horizontal), with a best-fit line.</li><li><b>Read the slope:</b> it’s the share of the <i>K</i> that is left. A slope of 1 means elastic. Less than 1 means inelastic.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Sticking loses the most <i>K</i>",
+   "blocks": [
+    {
+     "kind": "demo",
+     "title": "How much <i>K</i> can a crash lose?",
+     "intro": "<p>The first two carts again, with 9 J before the crash. A springier bumper sends them apart faster. Choose how fast. The total momentum is always 6 kg·m/s.</p>",
+     "params": [
+      {
+       "id": "s",
+       "label": "How fast they move apart",
+       "sym": "<i>v</i><sub>B</sub> − <i>v</i><sub>A</sub>",
+       "min": 0,
+       "max": 3.9,
+       "step": 0.3,
+       "value": 0,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "va",
+       "label": "Velocity of A (2 kg)",
+       "sym": "<i>v</i><sub>A</sub>",
+       "expr": "2 - s/3",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "vb",
+       "label": "Velocity of B (1 kg)",
+       "sym": "<i>v</i><sub>B</sub>",
+       "expr": "2 + 2*s/3",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "Kt",
+       "label": "Total <i>K</i> after",
+       "expr": "0.5*2*va^2 + 0.5*1*vb^2",
+       "unit": "J",
+       "digits": 2
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The two carts just after the crash. A moves right at {va|1} m/s and B moves right at {vb|1} m/s. They move apart at {s|1} m/s.",
+       "caption": "A moment after the crash.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 336,
+         "y": 66
+        },
+        {
+         "k": "cart",
+         "x": "=60+25*va",
+         "ground": 66,
+         "w": 58,
+         "label": "A 2 kg"
+        },
+        {
+         "k": "cart",
+         "x": "=120+25*vb",
+         "ground": 66,
+         "w": 58,
+         "label": "B 1 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=60+25*va",
+          20
+         ],
+         "to": [
+          "=60+25*va+16*va",
+          20
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=120+25*vb",
+          20
+         ],
+         "to": [
+          "=120+25*vb+16*vb",
+          20
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": "=60+25*va",
+         "y": 4,
+         "text": "{va|1} m/s",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": "=130+25*vb",
+         "y": 4,
+         "text": "{vb|1} m/s",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Total kinetic energy after the crash against how fast the carts move apart: a curve that starts at its lowest value, 6 J, when they stick, and rises. A dashed line marks 9 J, the total before. At {s|1} m/s apart the total after is {Kt|2} J.",
+       "xLabel": "How fast they move apart (m/s)",
+       "yLabel": "Total <i>K</i> (J)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 12,
+        "ticks": [
+         0,
+         3,
+         6,
+         9,
+         12
+        ]
+       },
+       "curves": [
+        {
+         "name": "after",
+         "y": "6 + x^2/3"
+        },
+        {
+         "name": "before",
+         "y": "9",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "s",
+         "y": "Kt",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "s",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>At 0, they stick. The total is 6 J, the lowest point on the curve.</p>",
+      "<p>Slide to 3.0. The total reaches the dashed line at 9 J. All the <i>K</i> came back: elastic.</p>",
+      "<p>Go past 3.0. Now there’s more <i>K</i> than at the start, so something must have added energy.</p>"
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "The most, but not always all",
+     "html": "<p>When the carts stick, the bumper gives nothing back. So for the same start, sticking loses the most <i>K</i>.</p><p>But the 6 kg·m/s of momentum must still be there, so the carts keep moving and keep some <i>K</i>. Objects can lose all their <i>K</i> only if the total momentum is 0.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "What share of the <i>K</i> is left when they stick?",
+     "start": "<p>A hits B, which is at rest, and they stick. The total momentum <i>p</i> stays the same, so use <i>K</i> = <i>p</i><sup>2</sup>/(2<i>m</i>) (topic 4.1).</p>",
+     "steps": [
+      {
+       "text": "<p>Before, only A moves. So A has all the momentum. (A small 0 means “before.”)</p>",
+       "eq": "<i>K</i><sub>0</sub> = <i>p</i><sup>2</sup>/(2<i>m</i><sub>A</sub>)"
+      },
+      {
+       "text": "<p>After, <i>p</i> is the same, but both masses move as one object.</p>",
+       "eq": "<i>K</i> = <i>p</i><sup>2</sup>/(2(<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>))"
+      },
+      {
+       "text": "<p>Divide the second line by the first. (To divide by a fraction, flip it and multiply.)</p>",
+       "eq": "<i>K</i>/<i>K</i><sub>0</sub> = <i>p</i><sup>2</sup>/(2(<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>)) × 2<i>m</i><sub>A</sub>/<i>p</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>The <i>p</i><sup>2</sup> and the 2 cancel.</p>",
+       "eq": "<i>K</i>/<i>K</i><sub>0</sub> = <i>m</i><sub>A</sub>/(<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>)"
+      }
+     ],
+     "result": "<i>K</i>/<i>K</i><sub>0</sub> = <i>m</i><sub>A</sub>/(<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>K</i><sub>0</sub>",
+       "means": "total kinetic energy before",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>K</i>",
+       "means": "total kinetic energy after",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>m</i><sub>A</sub>",
+       "means": "mass that was moving",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>m</i><sub>B</sub>",
+       "means": "mass that was at rest",
+       "unit": "kg"
+      }
+     ],
+     "when": "<p>B starts at rest, they stick, and no net external force acts on them.</p>",
+     "sense": "<p>Our clay carts: 2/(2 + 1) = 2/3 of 9 J, which is 6 J. A heavier B leaves less.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "A car hits a parked truck",
+     "problem": "<p>A 1,000 kg car at 20 m/s hits a parked 4,000 kg truck. They lock together.</p><p>(a) How fast do they move just after?<br>(b) How much <i>K</i> is lost? Draw an energy bar chart.</p>",
+     "steps": [
+      "<p><b>Momentum first.</b> Forward is +.</p><p>(1,000 kg)(20 m/s) = (5,000 kg)<i>v</i>, so <i>v</i> = 4 m/s</p>",
+      "<p><b><i>K</i> before:</b> ½(1,000 kg)(20 m/s)<sup>2</sup> = 200,000 J</p>",
+      "<p><b><i>K</i> after:</b> ½(5,000 kg)(4 m/s)<sup>2</sup> = 40,000 J</p>",
+      "<p><b>Check the share left:</b> 40,000/200,000 = 1/5, and 1,000/5,000 = 1/5 too.</p>"
+     ],
+     "answer": "<p>(a) 4 m/s, forward. (b) 160,000 J, or 4/5 of it. Bending metal turns it into thermal energy and sound.</p>",
+     "answerFigures": [
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar chart for the car and the truck, each block 40,000 J. Before: K 5 blocks, thermal and sound 0. After: K 1, thermal and sound 4.",
+       "caption": "The car and the truck. Each block is 40,000 J.",
+       "groups": [
+        {
+         "title": "Before",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 5
+          },
+          {
+           "label": "thermal, sound",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "title": "After",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 1
+          },
+          {
+           "label": "thermal, sound",
+           "value": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A 1 kg cart at 4 m/s has 8 J. It sticks to a 3 kg cart at rest. How much <i>K</i> is left?</p>",
+     "choices": [
+      "2 J",
+      "0.5 J",
+      "6 J",
+      "8 J"
+     ],
+     "answer": 0,
+     "explain": "<p><b>1/(1 + 3) = 1/4 of the 8 J is left. Or use <i>v</i> = 1 m/s: ½(4 kg)(1 m/s)<sup>2</sup> = 2 J.</b></p><ul><li>0.5 J forgets the 3 kg cart. It’s moving too.</li><li>6 J is the part that was lost.</li><li>8 J mixes up <i>K</i> and momentum.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "beyond": true,
+     "title": "Beyond the exam: a shortcut for elastic crashes",
+     "start": "<p>This isn’t on the exam’s list, but some classes teach it. Two objects crash elastically along one line. How fast do they move apart?</p>",
+     "steps": [
+      {
+       "text": "<p>The total <i>K</i> is the same before and after.</p>",
+       "eq": "½<i>m</i><sub>A</sub><i>v</i><sub>A0</sub><sup>2</sup> + ½<i>m</i><sub>B</sub><i>v</i><sub>B0</sub><sup>2</sup> = ½<i>m</i><sub>A</sub><i>v</i><sub>A</sub><sup>2</sup> + ½<i>m</i><sub>B</sub><i>v</i><sub>B</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Multiply every term by 2, and put each object on its own side.</p>",
+       "eq": "<i>m</i><sub>A</sub>(<i>v</i><sub>A0</sub><sup>2</sup> − <i>v</i><sub>A</sub><sup>2</sup>) = <i>m</i><sub>B</sub>(<i>v</i><sub>B</sub><sup>2</sup> − <i>v</i><sub>B0</sub><sup>2</sup>)"
+      },
+      {
+       "text": "<p>The total momentum is the same. Again, put each object on its own side.</p>",
+       "eq": "<i>m</i><sub>A</sub>(<i>v</i><sub>A0</sub> − <i>v</i><sub>A</sub>) = <i>m</i><sub>B</sub>(<i>v</i><sub>B</sub> − <i>v</i><sub>B0</sub>)"
+      },
+      {
+       "text": "<p>Factor the <i>K</i> line. (From algebra: <i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>).)</p>",
+       "eq": "<i>m</i><sub>A</sub>(<i>v</i><sub>A0</sub> − <i>v</i><sub>A</sub>)(<i>v</i><sub>A0</sub> + <i>v</i><sub>A</sub>) = <i>m</i><sub>B</sub>(<i>v</i><sub>B</sub> − <i>v</i><sub>B0</sub>)(<i>v</i><sub>B</sub> + <i>v</i><sub>B0</sub>)"
+      },
+      {
+       "text": "<p>Divide that by the momentum line. Only the plus parts are left.</p>",
+       "eq": "<i>v</i><sub>A0</sub> + <i>v</i><sub>A</sub> = <i>v</i><sub>B</sub> + <i>v</i><sub>B0</sub>"
+      },
+      {
+       "text": "<p>Subtract <i>v</i><sub>A</sub> and <i>v</i><sub>B0</sub> from both sides.</p>",
+       "eq": "<i>v</i><sub>A0</sub> − <i>v</i><sub>B0</sub> = <i>v</i><sub>B</sub> − <i>v</i><sub>A</sub>"
+      }
+     ],
+     "result": "<i>v</i><sub>A0</sub> − <i>v</i><sub>B0</sub> = <i>v</i><sub>B</sub> − <i>v</i><sub>A</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i><sub>A0</sub>, <i>v</i><sub>B0</sub>",
+       "means": "velocities before, with signs",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>A</sub>, <i>v</i><sub>B</sub>",
+       "means": "velocities after, with signs",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>Only elastic crashes along one line, with no net external force.</p>",
+     "sense": "<p>They move apart as fast as they came together. Springy carts: 3 − 0 = 3 m/s before, and 4 − 1 = 3 m/s after. If the masses are equal, the two objects swap velocities.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Hit, then swing: one law for each part",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pendulum at three moments. Just before: a ball of clay flies right at 20 m/s toward a block that hangs at rest. Just after: the clay is stuck to the block, and both move right at speed v. Top of the swing: block and clay have swung up to the right and are a height h above the lowest point. A line under the first two moments says the hit; a line under the last two says the swing.",
+       "caption": "A ball of clay hits a hanging block and sticks. Then they swing up a height <i>h</i>, until they stop for an instant.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 20,
+         "x2": 330,
+         "y": 10
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           84,
+           10
+          ],
+          [
+           84,
+           100
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 84,
+         "y": 114,
+         "w": 36,
+         "h": 28
+        },
+        {
+         "k": "ball",
+         "x": 14,
+         "y": 114,
+         "r": 6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          23,
+          114
+         ],
+         "to": [
+          58,
+          114
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 30,
+         "y": 94,
+         "text": "20 m/s",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           168,
+           10
+          ],
+          [
+           168,
+           100
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 168,
+         "y": 114,
+         "w": 36,
+         "h": 28
+        },
+        {
+         "k": "ball",
+         "x": 145,
+         "y": 114,
+         "r": 6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          188,
+          114
+         ],
+         "to": [
+          212,
+          114
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 202,
+         "y": 98,
+         "text": "<i>v</i>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           252,
+           10
+          ],
+          [
+           252,
+           100
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           232,
+           114
+          ],
+          [
+           348,
+           114
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           252,
+           10
+          ],
+          [
+           312.2,
+           76.9
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 312.2,
+         "y": 90.9,
+         "w": 36,
+         "h": 28
+        },
+        {
+         "k": "ball",
+         "x": 289.2,
+         "y": 90.9,
+         "r": 6
+        },
+        {
+         "k": "measure",
+         "from": [
+          344,
+          114
+         ],
+         "to": [
+          344,
+          90.9
+         ],
+         "label": "<i>h</i>"
+        },
+        {
+         "k": "text",
+         "x": 84,
+         "y": 146,
+         "text": "just before",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 168,
+         "y": 146,
+         "text": "just after",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 302.2,
+         "y": 146,
+         "text": "top of the swing",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          84,
+          166
+         ],
+         "to": [
+          166,
+          166
+         ]
+        },
+        {
+         "k": "measure",
+         "from": [
+          170,
+          166
+         ],
+         "to": [
+          312.2,
+          166
+         ]
+        },
+        {
+         "k": "text",
+         "x": 125,
+         "y": 182,
+         "text": "the hit",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 240,
+         "y": 182,
+         "text": "the swing",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>This is a <b>ballistic pendulum</b>. People used them to measure a bullet’s speed. Split the story in two, because a different thing stays constant in each part.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "What stays constant?",
+     "html": "<ul><li><b>The hit:</b> the total momentum of clay and block. The string still hangs straight down, so nothing outside pushes sideways. (Not <i>K</i>: they stick.)</li><li><b>The swing:</b> <i>K</i> + <i>U</i><sub>g</sub> of clay, block and Earth. The string pulls at a right angle to the motion, so it does no work (topic 3.2). (Not momentum: gravity and the string pull from outside.)</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "How high does it swing?",
+     "problem": "<p>In the picture, 0.1 kg of clay at 20 m/s hits a 0.9 kg block. How high do they swing?</p>",
+     "steps": [
+      "<p><b>The hit: momentum.</b> Right is +.</p><p>(0.1 kg)(20 m/s) + 0 = (1.0 kg)<i>v</i>, so <i>v</i> = 2 m/s</p>",
+      "<p><b>The swing: energy.</b> Start just <em>after</em> the hit, at height zero. At the top, <i>K</i> = 0. Here <i>m</i> is clay plus block.</p><p>½<i>mv</i><sup>2</sup> = <i>mgh</i></p>",
+      "<p>The mass cancels. Divide both sides by <i>g</i>.</p><p><i>h</i> = <i>v</i><sup>2</sup>/(2<i>g</i>) = (2 m/s)<sup>2</sup>/(20 m/s<sup>2</sup>) = 0.2 m</p>"
+     ],
+     "answer": "<p><i>h</i> = 0.2 m</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: using energy from start to finish",
+     "html": "<p>The clay starts with ½(0.1 kg)(20 m/s)<sup>2</sup> = 20 J. Set that equal to <i>mgh</i> for the 1.0 kg pair, and you get 2 m: 10 times too high. Only 2 J is left after the hit, so use momentum first.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A block slides from rest down a frictionless ramp. On the smooth, level floor below, it hits a block at rest and they stick. What stays constant? (“Momentum” means the two blocks’ total.)</p>",
+     "choices": [
+      "<i>K</i> + <i>U</i><sub>g</sub> the whole time",
+      "<i>K</i> + <i>U</i><sub>g</sub> on the ramp, then momentum in the hit",
+      "Momentum on the ramp, then <i>K</i> + <i>U</i><sub>g</sub> in the hit",
+      "Momentum the whole time"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The ramp has no friction, so <i>K</i> + <i>U</i><sub>g</sub> is constant there. Nothing outside pushes along the floor, so momentum is constant in the hit.</b></p><ul><li>Sticking loses <i>K</i>, so <i>K</i> + <i>U</i><sub>g</sub> drops in the hit.</li><li>On the ramp, gravity speeds the block up, so its momentum grows.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Elastic or inelastic?”</b> Compare the total <i>K</i> before and after. “They bounced” isn’t a reason.</li><li><b>“Derive” or “calculate”:</b> start with momentum. Use “<i>K</i> before = <i>K</i> after” only if you’re told it’s elastic.</li><li><b>A crash, then a swing or slide:</b> write one equation for each part.</li><li><b>“Where did the energy go?”</b> Nonconservative forces turned <i>K</i> into thermal energy and sound.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "With letters: how fast was the bullet?",
+     "problem": "<p>A bullet of mass <i>m</i> hits a hanging block of mass <i>M</i> and stays inside it. They swing up a height <i>h</i>.</p><p>(a) Derive the bullet’s speed <i>v</i><sub>0</sub>.<br>(b) Find it for <i>m</i> = 0.010 kg, <i>M</i> = 1.99 kg and <i>h</i> = 0.20 m.</p>",
+     "steps": [
+      "<p><b>Work backward from the top.</b> The swing: ½(<i>m</i> + <i>M</i>)<i>v</i><sup>2</sup> = (<i>m</i> + <i>M</i>)<i>gh</i>. The mass cancels, so <i>v</i> = √(2<i>gh</i>).</p>",
+      "<p><b>The hit:</b> <i>mv</i><sub>0</sub> + 0 = (<i>m</i> + <i>M</i>)<i>v</i>. Divide by <i>m</i>: <i>v</i><sub>0</sub> = (<i>m</i> + <i>M</i>)<i>v</i>/<i>m</i>.</p>",
+      "<p><b>Put them together:</b> replace <i>v</i> with √(2<i>gh</i>).</p>",
+      "<p><b>Numbers:</b> √(2 × 10 m/s<sup>2</sup> × 0.20 m) = 2.0 m/s. The mass ratio is (2.00 kg)/(0.010 kg) = 200.</p>"
+     ],
+     "answer": "<p>(a) <i>v</i><sub>0</sub> = ((<i>m</i> + <i>M</i>)/<i>m</i>)√(2<i>gh</i>). (b) 200 × 2.0 m/s = 400 m/s.</p><p>A ruler can measure the speed of a bullet!</p>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Total momentum is the same before and after <b>every</b> kind of collision, if no net external force acts.",
+  "<b>Elastic:</b> the total <i>K</i> stays the same. One object can still pass <i>K</i> to the other.",
+  "<b>Inelastic:</b> the total <i>K</i> goes down. Nonconservative forces turn it into thermal energy and sound.",
+  "<b>Perfectly inelastic:</b> they stick and share one velocity. For the same start, this loses the most <i>K</i>.",
+  "One object hits another at rest and they stick: the share of <i>K</i> left is the moving mass ÷ the total mass.",
+  "Bouncing apart doesn’t prove a crash was elastic. Compare the totals.",
+  "A crash, then a swing: momentum for the hit, energy for the swing."
+ ],
+ "vocab": [
+  {
+   "term": "elastic collision",
+   "def": "One where the total kinetic energy is the same before and after."
+  },
+  {
+   "term": "inelastic collision",
+   "def": "One where the total kinetic energy goes down."
+  },
+  {
+   "term": "perfectly inelastic collision",
+   "def": "An inelastic collision where the objects stick and leave with one velocity."
+  },
+  {
+   "term": "ballistic pendulum",
+   "def": "A hanging block that catches a fast object and swings up. The height tells you the object’s speed."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What makes a collision elastic, inelastic or perfectly inelastic?</p>",
+   "a": "<p>Elastic: the total kinetic energy stays the same. Inelastic: it goes down. Perfectly inelastic: the objects stick. For the same start, that loses the most.</p>"
+  },
+  {
+   "q": "<p>In an inelastic collision, where does the lost kinetic energy go?</p>",
+   "a": "<p>Nonconservative forces turn it into thermal energy and sound. The total energy is still conserved.</p>"
+  },
+  {
+   "q": "<p>Two carts crash and bounce apart. How do you find out if it was elastic?</p>",
+   "a": "<p>Add up ½<i>mv</i><sup>2</sup> for both carts, before and after. Only equal totals mean elastic.</p>"
+  },
+  {
+   "q": "<p>In a crash, why can kinetic energy go missing when the total momentum can’t?</p>",
+   "a": "<p>Energy can change form. Momentum has only one form, <i>mv</i>, so it just passes between the objects.</p>"
+  },
+  {
+   "q": "<p>In an elastic collision, does each object keep its own kinetic energy?</p>",
+   "a": "<p>Not always. One can pass some to the other. Only the total stays the same.</p>"
+  },
+  {
+   "q": "<p>A cart hits an identical cart at rest, and they stick. What share of the kinetic energy is left, and why?</p>",
+   "a": "<p>Half. <i>p</i> stays the same, but the moving mass doubles. So <i>K</i> = <i>p</i><sup>2</sup>/(2<i>m</i>) is cut in half.</p>"
+  },
+  {
+   "q": "<p>Two objects crash and stick. Can they lose all their kinetic energy?</p>",
+   "a": "<p>Only if the total momentum is 0. If not, they must keep moving.</p>"
+  },
+  {
+   "q": "<p>A lump of clay hits a hanging block, sticks, and they swing up. Which law goes with which part?</p>",
+   "a": "<p>Momentum for the hit. Then energy for the swing, starting just after the hit.</p>"
+  }
+ ]
+}

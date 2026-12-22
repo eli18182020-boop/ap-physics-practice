@@ -1,0 +1,75 @@
+{
+ "unit": 4,
+ "title": "Linear Momentum",
+ "weight": "10–15%",
+ "overview": "<p>Momentum is mass × velocity, with a direction, and an impulse (a net force acting for a time) changes it. When two objects push on each other, one gains exactly the momentum the other loses, so a system with no net outside force keeps the same total. That lets you find velocities after a crash without knowing the forces, and comparing kinetic energy before and after tells you what type of collision it was.</p>",
+ "topics": [
+  {
+   "id": "4.1",
+   "name": "Linear Momentum",
+   "points": [
+    "Momentum is <i>p</i> = <i>mv</i>, in kg·m/s. Change grams to kilograms first: a 150 g baseball at 40 m/s has (0.15 kg)(40 m/s) = 6.0 kg·m/s. If parts move together, like a bike and its rider, use the total mass.",
+    "It is a vector that points the same way as the velocity. Along a line, the sign is the direction, so say which way is +. To rank momenta, compare the sizes: −10 kg·m/s is more momentum than +6 kg·m/s, just the other way.",
+    "Twice the mass or twice the speed gives 2 times <i>p</i>. For one object, a graph of <i>p</i> against <i>v</i> is a straight line through zero with slope <i>m</i>, and its <i>p</i>–<i>t</i> graph has the same shape as its <i>v</i>–<i>t</i> graph.",
+    "<i>K</i> = <i>p</i><sup>2</sup>/(2<i>m</i>), so <i>p</i> = √(2<i>mK</i>). Same momentum: the lighter object has more <i>K</i>. Same <i>K</i>: the heavier one has more momentum. With the same stopping force, equal <i>p</i> means equal stopping time and equal <i>K</i> means equal stopping distance.",
+    "Collision: the objects push on each other far harder than the net external force pushes on them. They do not have to touch (carts with magnets) or break. During the hit you can ignore friction and other small outside forces.",
+    "Explosion: internal forces push the parts of a system apart. The system may already be moving, so find its momentum before, too. For collisions and explosions, treat each body as one object and compare only just before with just after."
+   ]
+  },
+  {
+   "id": "4.2",
+   "name": "Change in Momentum and Impulse",
+   "points": [
+    "Δ<i>p</i> = <i>p</i> − <i>p</i><sub>0</sub>, final minus starting, with signs. A 2 kg ball hits a wall at +5 m/s. If it sticks, Δ<i>p</i> = −10 kg·m/s. If it bounces back at −4 m/s, Δ<i>p</i> = −18 kg·m/s. For the same mass and starting velocity, a bounce is a bigger change than a stop.",
+    "<i>F</i><sub>net</sub> = Δ<i>p</i>/Δ<i>t</i>: the net external force is how fast the momentum changes. If the mass is constant, this is <i>m</i>Δ<i>v</i>/Δ<i>t</i> = <i>ma</i>. On a <i>p</i>–<i>t</i> graph the slope is the net force, so a flat part means zero net force.",
+    "Impulse is <i>J</i> = <i>F</i><sub>avg</sub>Δ<i>t</i> = Δ<i>p</i>, in N·s (the same as kg·m/s). It points the way the net force points. A 0.15 kg ball comes in at 40 m/s and goes straight back at 40 m/s after a 0.002 s hit: <i>J</i> = 12 N·s, so <i>F</i><sub>avg</sub> = 6,000 N.",
+    "The area under a graph of net force against time is the impulse; area below the axis is negative. It gives the change, so add the start: a 2 kg cart at +2 m/s that gets +12 N·s ends with 4 + 12 = 16 kg·m/s, which is 8 m/s.",
+    "For the same Δ<i>p</i>, a longer time means a smaller average force: air bags, padding, bent knees. The impulse is the same. And the same net force for the same time gives any mass the same Δ<i>p</i>.",
+    "<i>F</i><sub>avg</sub> is the net force. A 60 kg person lands at 5 m/s and stops in 0.5 s: the net force is 600 N up, so the floor pushes with 600 N + 600 N of weight = 1,200 N. If the mass changes (sand falling into a cart, a rocket burning fuel), you only need to reason, not calculate."
+   ]
+  },
+  {
+   "id": "4.3",
+   "name": "Conservation of Linear Momentum",
+   "points": [
+    "Two objects push on each other equally hard, in opposite directions, for the same time. So their impulses are equal and opposite. If nothing else pushes on them, Δ<i>p</i><sub>A</sub> = −Δ<i>p</i><sub>B</sub>. The lighter one gets the bigger change in velocity, not the bigger change in momentum.",
+    "A system’s total momentum is every <i>mv</i> added with signs. With no net external force, total before = total after: <i>m</i><sub>A</sub><i>v</i><sub>A0</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B0</sub> = <i>m</i><sub>A</sub><i>v</i><sub>A</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B</sub>. A 1 kg cart at +4 m/s hits a 3 kg cart at rest and bounces back at −2 m/s: 4 = −2 + 3<i>v</i>, so the 3 kg cart leaves at +2 m/s.",
+    "Explosion from rest: the total is 0 and stays 0, so the parts get equal and opposite momenta and the lighter part is faster. You (50 kg with your skateboard) throw a 5 kg ball at 6 m/s: you roll back at 0.6 m/s. If the system was already moving, the total is not 0.",
+    "Momentum is conserved in every interaction, but your system’s total is constant only if the net external force on it is zero, or too small to matter. If not, it changes by the outside impulse, <i>J</i> = Δ<i>p</i>. A falling ball gains momentum; the ball–Earth system does not.",
+    "<i>v</i><sub>cm</sub> = Σ<i>p</i>/Σ<i>m</i> = Σ<i>mv</i>/Σ<i>m</i>. Only a net external force can change it. A 1 kg cart at 6 m/s heads for a 2 kg cart at rest: <i>v</i><sub>cm</sub> = 2 m/s before the crash and after it, whether they bounce or stick.",
+    "In two directions, count <i>x</i> and <i>y</i> separately: total <i>p</i><sub>x</sub> before = after, and total <i>p</i><sub>y</sub> before = after. The exam asks you to write the two equations and say what a new mass, speed or angle would change. You never have to solve them together."
+   ]
+  },
+  {
+   "id": "4.4",
+   "name": "Elastic and Inelastic Collisions",
+   "points": [
+    "Total momentum is handled the same way in every type: it is constant if the net external force is zero or negligible. Kinetic energy tells the types apart. Find the total <i>K</i> just before and just after, then compare.",
+    "Elastic: the total <i>K</i> is the same before and after, though each object’s own <i>K</i> may change. A 2 kg cart at 3 m/s hits a 1 kg cart at rest; they leave at 1 m/s and 4 m/s. Before: 9 J. After: 1 J + 8 J = 9 J.",
+    "Inelastic: the total <i>K</i> goes down. Nonconservative forces turn some of it into other forms, such as thermal energy and sound. The total energy is still conserved, and so is the momentum.",
+    "Perfectly inelastic: the objects stick and leave with one velocity, <i>v</i> = (<i>m</i><sub>A</sub><i>v</i><sub>A0</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B0</sub>)/(<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>). If the same two carts stick, <i>v</i> = 2 m/s and <i>K</i> drops from 9 J to 6 J.",
+    "Sticking loses the most <i>K</i> that constant momentum allows. That is not always all of it: the stuck objects stop only if the total momentum was zero. When an object of mass <i>m</i> hits one of mass <i>M</i> at rest and sticks, <i>m</i>/(<i>m</i> + <i>M</i>) of the <i>K</i> is left.",
+    "Ballistic pendulum: use momentum for the hit, then energy for the swing. A 0.10 kg ball at 20 m/s sticks in a hanging 1.90 kg block: <i>v</i> = 1.0 m/s, so <i>h</i> = <i>v</i><sup>2</sup>/(2<i>g</i>) = 0.050 m. Never set the ball’s starting <i>K</i> equal to <i>mgh</i>: 19 of its 20 J are lost in the hit."
+   ]
+  }
+ ],
+ "examTypes": [
+  "Rank or compare: “same momentum, twice the mass: which has more <i>K</i>?”, or the same push on two masses for the same time (equal Δ<i>p</i>) or over the same distance (equal Δ<i>K</i>).",
+  "Bounce or stop: find Δ<i>p</i> with signs, then the average force or the contact time. Explain why padding, air bags or bent knees lower the force.",
+  "Graphs: impulse from the area under a force–time graph, net force from the slope of a momentum–time graph, then a velocity; sketch one graph from the other.",
+  "Find one velocity or mass just before or just after a collision or explosion, in numbers or symbols, such as <i>v</i> = <i>m</i><i>v</i><sub>0</sub>/(<i>m</i> + <i>M</i>). In two directions, write the <i>x</i> and <i>y</i> equations and say what a change does.",
+  "“Is this system’s momentum constant?” Name the system, look for a net external force, and say where the momentum goes. The same idea tells you whether <i>v</i><sub>cm</sub> changes.",
+  "Elastic or inelastic? Compare the total <i>K</i> before and after, from numbers, a data table or a graph, and find how much <i>K</i> turned into other forms.",
+  "Two-part problems: momentum for the hit, then energy or motion equations for what comes next, such as a swing, a slide with friction or a fall off a table.",
+  "Labs: two carts with motion sensors (total momentum after against before: a straight line with slope 1), or a force sensor (Δ<i>p</i> against the area under the force–time graph: slope 1)."
+ ],
+ "traps": [
+  "Subtracting the speeds in a bounce. The velocity changes sign, so the sizes add: in at 5 m/s and back at 4 m/s is a change of 9 m/s, not 1 m/s.",
+  "Dropping the minus sign of an object that moves the other way. Pick a + direction first, then give every velocity a sign before you add.",
+  "Taking the area under a force–time graph as the final momentum. It is only the change; add the starting momentum.",
+  "Calling Δ<i>p</i>/Δ<i>t</i> the floor’s push. It is the net force. In a landing, the floor’s push is the net force plus your weight.",
+  "Saying the heavier object pushes harder, or that the lighter one’s momentum changes more. The pushes and the changes in momentum are equal in size; only the changes in velocity differ.",
+  "Writing “momentum is conserved, so it is constant” without naming a system. A ball that hits a wall has a new momentum. The total is constant only for a system with no net external force.",
+  "Thinking every collision keeps its <i>K</i>, or that an inelastic one loses momentum. Total momentum stays the same in both types; total <i>K</i> stays the same only in an elastic one."
+ ]
+}

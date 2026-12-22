@@ -97,8 +97,8 @@ function ok(c, m, x) { if (c) { pass++; console.log('PASS ' + m) } else { fail++
     }
     if (await p.locator('h1:has-text("Review done")').count()) break
     if (await p.locator('button:has-text("Show the answer")').count()) { kinds.push('recall'); await p.click('button:has-text("Show the answer")'); await p.click('button:has-text("I knew it")'); continue }
-    if (await p.locator('.rv-item .lx-choice').count()) { kinds.push('check'); await p.locator('.rv-item .lx-choice').first().click(); await p.click('.rv-item button:has-text("Next")'); continue }
-    if (await p.locator('.rv-item .choice').count()) { kinds.push('bank'); await p.locator('.rv-item .choice').first().click(); await p.click('button:has-text("Check answer")'); await p.waitForTimeout(100); await p.click('.rv-item button:has-text("Next")'); continue }
+    if (await p.locator('.rv-item .lx-choice').count()) { kinds.push('check'); await p.locator('.rv-item .lx-choice').first().click(); await p.click('.rv-item button:not(.choice):has-text("Next")'); continue }
+    if (await p.locator('.rv-item .choice').count()) { kinds.push('bank'); await p.locator('.rv-item .choice').first().click(); await p.click('button:has-text("Check answer")'); await p.waitForTimeout(100); await p.click('.rv-item button:not(.choice):has-text("Next")'); continue }
     if (await p.locator('button:has-text("I have read it")').count()) { kinds.push('note'); await p.click('button:has-text("I have read it")'); continue }
     if (await p.locator('.page.loading').count()) continue
     kinds.push('?'); break

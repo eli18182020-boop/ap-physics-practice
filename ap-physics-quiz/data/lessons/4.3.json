@@ -1,0 +1,2148 @@
+{
+ "topic": "4.3",
+ "unit": 4,
+ "title": "Conservation of Linear Momentum",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>Stand still on a skateboard and throw a heavy ball forward. You roll backward. How fast?</p><p>You don’t know how hard you pushed, or for how long. You don’t need to know. Something stays the same through the throw, and it gives you the answer.</p>",
+ "goals": [
+  "Explain why two objects that push on each other trade equal amounts of momentum.",
+  "Find velocities just before and just after collisions and explosions.",
+  "Decide whether a system’s momentum is constant, and choose a system so that it is.",
+  "Find the velocity of a system’s center of mass, and say what can change it.",
+  "Set up a collision in two directions."
+ ],
+ "before": [
+  "1.5",
+  "2.1",
+  "2.3",
+  "4.1",
+  "4.2"
+ ],
+ "sections": [
+  {
+   "title": "What one gains, the other loses",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two carts on a level track, drawn three times. Before: cart A, 2 kg, with sticky clay on its front, rolls right at 3 m/s toward cart B, 1 kg, at rest. During the crash they touch: B pushes A to the left and A pushes B to the right, with equal arrows. After: they are stuck together and roll right at 2 m/s.",
+       "caption": "A crash between two carts. The gray lump is sticky clay. Green: velocity. Blue: the push on each cart.",
+       "items": [
+        {
+         "k": "text",
+         "x": 4,
+         "y": 36,
+         "text": "before",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 54,
+         "x2": 316,
+         "y": 56
+        },
+        {
+         "k": "cart",
+         "x": 86,
+         "ground": 56,
+         "w": 56,
+         "label": "A 2 kg"
+        },
+        {
+         "k": "rect",
+         "x": 114,
+         "y": 26,
+         "w": 10,
+         "h": 12
+        },
+        {
+         "k": "cart",
+         "x": 238,
+         "ground": 56,
+         "w": 56,
+         "label": "B 1 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          66,
+          8
+         ],
+         "to": [
+          108,
+          8
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 114,
+         "y": 8,
+         "text": "3 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 8,
+         "text": "at rest",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 116,
+         "text": "during",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 54,
+         "x2": 316,
+         "y": 136
+        },
+        {
+         "k": "cart",
+         "x": 156,
+         "ground": 136,
+         "w": 56,
+         "label": "A 2 kg"
+        },
+        {
+         "k": "rect",
+         "x": 184,
+         "y": 106,
+         "w": 7,
+         "h": 12
+        },
+        {
+         "k": "cart",
+         "x": 219,
+         "ground": 136,
+         "w": 56,
+         "label": "B 1 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          128,
+          112
+         ],
+         "to": [
+          82,
+          112
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          247,
+          112
+         ],
+         "to": [
+          293,
+          112
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 104,
+         "y": 96,
+         "text": "<i>F</i><sub>B on A</sub>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 274,
+         "y": 96,
+         "text": "<i>F</i><sub>A on B</sub>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 206,
+         "text": "after",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 54,
+         "x2": 316,
+         "y": 226
+        },
+        {
+         "k": "cart",
+         "x": 206,
+         "ground": 226,
+         "w": 56,
+         "label": "A 2 kg"
+        },
+        {
+         "k": "rect",
+         "x": 234,
+         "y": 196,
+         "w": 5,
+         "h": 12
+        },
+        {
+         "k": "cart",
+         "x": 267,
+         "ground": 226,
+         "w": 56,
+         "label": "B 1 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          222,
+          178
+         ],
+         "to": [
+          250,
+          178
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 256,
+         "y": 178,
+         "text": "2 m/s",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>While the carts touch, A pushes B forward and B pushes A back. The pushes are equal and opposite (topic 2.3), and they last equally long.</p><p>Force × time is impulse, and impulse changes momentum (topic 4.2). So the carts give each other <b>equal and opposite impulses</b>. What A loses, B gains.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where conservation of momentum comes from",
+     "start": "<p>Right is +. Ignore friction. Gravity and the track’s push cancel, so only the other cart can change a cart’s momentum.</p><p>Newton’s third law: <i>F</i><sub>B on A</sub> = −<i>F</i><sub>A on B</sub>.</p>",
+     "steps": [
+      {
+       "text": "<p>Multiply both sides by Δ<i>t</i>, the time they push. (<i>F</i> is the average push.)</p>",
+       "eq": "<i>F</i><sub>B on A</sub> Δ<i>t</i> = −<i>F</i><sub>A on B</sub> Δ<i>t</i>"
+      },
+      {
+       "text": "<p>Force × time is the change in momentum, Δ<i>p</i> (topic 4.2).</p>",
+       "eq": "Δ<i>p</i><sub>A</sub> = −Δ<i>p</i><sub>B</sub>"
+      },
+      {
+       "text": "<p>A change is after minus before. A small 0 means “before.”</p>",
+       "eq": "<i>p</i><sub>A</sub> − <i>p</i><sub>A0</sub> = −(<i>p</i><sub>B</sub> − <i>p</i><sub>B0</sub>)"
+      },
+      {
+       "text": "<p>Add <i>p</i><sub>A0</sub> and <i>p</i><sub>B</sub> to both sides. Then write “before” first.</p>",
+       "eq": "<i>p</i><sub>A0</sub> + <i>p</i><sub>B0</sub> = <i>p</i><sub>A</sub> + <i>p</i><sub>B</sub>"
+      },
+      {
+       "text": "<p>Each momentum is <i>mv</i>. That gives the result.</p>"
+      }
+     ],
+     "result": "<i>m</i><sub>A</sub><i>v</i><sub>A0</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B0</sub> = <i>m</i><sub>A</sub><i>v</i><sub>A</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>m</i><sub>A</sub>, <i>m</i><sub>B</sub>",
+       "means": "masses of the two objects",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>v</i><sub>A0</sub>, <i>v</i><sub>B0</sub>",
+       "means": "velocities just before, with signs",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>v</i><sub>A</sub>, <i>v</i><sub>B</sub>",
+       "means": "velocities just after, with signs",
+       "unit": "m/s"
+      }
+     ],
+     "when": "<p>No net external force acts on the two objects together. More objects? Add more terms.</p>",
+     "sense": "<p>The picture: (2 kg)(3 m/s) = 6 kg·m/s before, (3 kg)(2 m/s) = 6 kg·m/s after.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Watch momentum move from A to B",
+     "intro": "<p>Cart A (2 kg) starts at +3 m/s. The carts stick together.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 2,
+       "step": 0.2,
+       "value": 0,
+       "unit": "s"
+      },
+      {
+       "id": "m",
+       "label": "Mass of B",
+       "sym": "<i>m</i><sub>B</sub>",
+       "min": 1,
+       "max": 3,
+       "step": 1,
+       "value": 1,
+       "unit": "kg"
+      },
+      {
+       "id": "u",
+       "label": "B’s starting velocity",
+       "sym": "<i>v</i><sub>B0</sub>",
+       "min": -3,
+       "max": 0,
+       "step": 1.5,
+       "value": 0,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "w",
+       "label": "velocity after",
+       "expr": "(6+m*u)/(2+m)",
+       "hide": true
+      },
+      {
+       "id": "f",
+       "label": "part of the crash done",
+       "expr": "clamp((t-0.8)/0.4,0,1)",
+       "hide": true
+      },
+      {
+       "id": "va",
+       "label": "vA",
+       "expr": "3+(w-3)*f",
+       "hide": true
+      },
+      {
+       "id": "vb",
+       "label": "vB",
+       "expr": "u+(w-u)*f",
+       "hide": true
+      },
+      {
+       "id": "q",
+       "label": "time in the crash",
+       "expr": "clamp(t-0.8,0,0.4)",
+       "hide": true
+      },
+      {
+       "id": "late",
+       "label": "time after",
+       "expr": "max(t-1.2,0)",
+       "hide": true
+      },
+      {
+       "id": "xa",
+       "label": "xA",
+       "expr": "98+30*(3*min(t-0.8,0)+3*q+(w-3)*q*q/0.8+w*late)",
+       "hide": true
+      },
+      {
+       "id": "xb",
+       "label": "xB",
+       "expr": "184+30*(u*min(t-0.8,0)+u*q+(w-u)*q*q/0.8+w*late)",
+       "hide": true
+      },
+      {
+       "id": "pa",
+       "label": "Momentum of A",
+       "sym": "<i>p</i><sub>A</sub>",
+       "expr": "2*va",
+       "unit": "kg·m/s",
+       "digits": 1
+      },
+      {
+       "id": "pb",
+       "label": "Momentum of B",
+       "sym": "<i>p</i><sub>B</sub>",
+       "expr": "m*vb",
+       "unit": "kg·m/s",
+       "digits": 1
+      },
+      {
+       "id": "P",
+       "label": "Total",
+       "sym": "<i>p</i><sub>A</sub> + <i>p</i><sub>B</sub>",
+       "expr": "6+m*u",
+       "unit": "kg·m/s",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Momentum against time for the two carts. At {t|1} s, A has {pa|1}, B has {pb|1} and the total is {P|1} kilogram meters per second. The total is a flat line.",
+       "xLabel": "Time (s)",
+       "yLabel": "Momentum (kg·m/s)",
+       "x": {
+        "min": 0,
+        "max": 2,
+        "ticks": [
+         0,
+         0.4,
+         0.8,
+         1.2,
+         1.6,
+         2
+        ]
+       },
+       "y": {
+        "min": -10,
+        "max": 10,
+        "ticks": [
+         -10,
+         -5,
+         0,
+         5,
+         10
+        ]
+       },
+       "curves": [
+        {
+         "name": "cart A",
+         "y": "6 + (2*w - 6)*clamp((x-0.8)/0.4,0,1)"
+        },
+        {
+         "name": "cart B",
+         "y": "m*u + (m*w - m*u)*clamp((x-0.8)/0.4,0,1)"
+        },
+        {
+         "name": "total",
+         "y": "P",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "pa"
+        },
+        {
+         "x": "t",
+         "y": "pb"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two carts on a track at {t|1} s, with a lump of clay on the front of cart A. Green arrows show their velocities.",
+       "caption": "Gray: sticky clay. The crash squashes it from 0.8 s to 1.2 s.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 340,
+         "y": 60
+        },
+        {
+         "k": "cart",
+         "x": "=xa",
+         "ground": 60,
+         "w": 44,
+         "label": "A"
+        },
+        {
+         "k": "rect",
+         "x": "=xa+22",
+         "y": 30,
+         "w": "=min(42,xb-xa-44)",
+         "h": 12
+        },
+        {
+         "k": "cart",
+         "x": "=xb",
+         "ground": 60,
+         "w": 44,
+         "label": "B"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=xa",
+          12
+         ],
+         "to": [
+          "=xa+12*va",
+          12
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=xb",
+          12
+         ],
+         "to": [
+          "=xb+12*vb",
+          12
+         ],
+         "kind": "vel"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. A’s line drops and B’s line rises by the same amount. The total stays flat.</p>",
+      "<p>Raise B’s mass to 3 kg. A now loses more, and B gains exactly that much.</p>",
+      "<p>Set B to 2 kg and −3 m/s. The total is 0, so after the crash both carts stand still.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A 3,000 kg truck hits a 1,000 kg car at rest. Which one’s momentum changes more?</p>",
+     "choices": [
+      "The car’s, because the truck pushes harder",
+      "The car’s, because it is lighter",
+      "Neither. The changes are equal and opposite.",
+      "The truck’s, because it has more mass"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Equal and opposite pushes for the same time make equal and opposite changes in momentum.</b></p><ul><li>The truck and the car push equally hard.</li><li>Being lighter gives the car a bigger change in <em>velocity</em>, not in momentum.</li><li>More mass gives the truck more momentum, not a bigger change.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "How hard do the carts push on each other?",
+     "problem": "<p>In the crash in the picture, the carts push on each other for 0.10 s. Find the average force on each cart.</p>",
+     "steps": [
+      "<p>A’s momentum goes from (2 kg)(3 m/s) = 6 kg·m/s to (2 kg)(2 m/s) = 4 kg·m/s. So Δ<i>p</i><sub>A</sub> = −2 kg·m/s.</p>",
+      "<p>Force is change in momentum ÷ time (topic 4.2): <i>F</i> = (−2 kg·m/s)/(0.10 s) = −20 N.</p>",
+      "<p>By Newton’s third law, the force on B is +20 N.</p>"
+     ],
+     "answer": "<p>20 N to the left on A, and 20 N to the right on B.</p><p>Check with B: it gains 2 kg·m/s in 0.10 s, which is +20 N.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Total before = total after",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Before: cart A, 2 kg, rolls right at 3 m/s and cart B, 1 kg, rolls left at 3 m/s, toward each other. After: they are stuck together, and their velocity is unknown.",
+       "caption": "A new crash, head-on. The carts stick together. How fast do they move, and which way?",
+       "items": [
+        {
+         "k": "text",
+         "x": 4,
+         "y": 36,
+         "text": "before",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 54,
+         "x2": 316,
+         "y": 56
+        },
+        {
+         "k": "cart",
+         "x": 100,
+         "ground": 56,
+         "w": 56,
+         "label": "A 2 kg"
+        },
+        {
+         "k": "cart",
+         "x": 258,
+         "ground": 56,
+         "w": 56,
+         "label": "B 1 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          80,
+          8
+         ],
+         "to": [
+          122,
+          8
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 128,
+         "y": 8,
+         "text": "+3 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          278,
+          8
+         ],
+         "to": [
+          236,
+          8
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 230,
+         "y": 8,
+         "text": "−3 m/s",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 106,
+         "text": "after",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 54,
+         "x2": 316,
+         "y": 126
+        },
+        {
+         "k": "cart",
+         "x": 160,
+         "ground": 126,
+         "w": 56,
+         "label": "A 2 kg"
+        },
+        {
+         "k": "cart",
+         "x": 216,
+         "ground": 126,
+         "w": 56,
+         "label": "B 1 kg"
+        },
+        {
+         "k": "text",
+         "x": 188,
+         "y": 80,
+         "text": "<i>v</i> = ?",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Treat both carts as one system. Its <b>total momentum</b> is every part’s momentum, added with signs. Right is +, so left is −.</p><ul><li>A: (2 kg)(+3 m/s) = +6 kg·m/s</li><li>B: (1 kg)(−3 m/s) = −3 kg·m/s</li><li>Total: +3 kg·m/s</li></ul><p>After, they are one 3 kg object with the same total: +3 kg·m/s = (3 kg)<i>v</i>. So <i>v</i> = +1 m/s, to the right.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "bars",
+       "values": true,
+       "alt": "Momentum bar charts for the head-on crash, in kilogram meters per second. Before: A plus 6, B minus 3, total plus 3. After: A plus 2, B plus 1, total plus 3.",
+       "caption": "Momentum in kg·m/s. A loses 4 and B gains 4, so the total bar stays the same.",
+       "groups": [
+        {
+         "title": "Before",
+         "bars": [
+          {
+           "label": "A",
+           "value": 6,
+           "text": "+6"
+          },
+          {
+           "label": "B",
+           "value": -3,
+           "text": "−3"
+          },
+          {
+           "label": "Total",
+           "value": 3,
+           "text": "+3"
+          }
+         ]
+        },
+        {
+         "title": "After",
+         "bars": [
+          {
+           "label": "A",
+           "value": 2,
+           "text": "+2"
+          },
+          {
+           "label": "B",
+           "value": 1,
+           "text": "+1"
+          },
+          {
+           "label": "Total",
+           "value": 3,
+           "text": "+3"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "When does the total stay the same?",
+     "html": "<p>When <b>no net external force</b> acts on the system. External means from outside it (topic 2.1). Outside forces that cancel are fine.</p><p>A crash is so quick that friction hardly matters (topic 4.1). So compare <b>just before</b> with <b>just after</b>.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: dropping the minus sign",
+     "html": "<p>With +3 for B, the total would be 9 and <i>v</i> would be 3 m/s. The crash wouldn’t even slow A down! Pick a + direction first, then give every velocity a sign.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up “before = after”",
+     "intro": "<p>Right is +.</p>",
+     "items": [
+      {
+       "title": "Bounce off",
+       "situation": "<p>A 1 kg cart at 4 m/s hits a 3 kg cart at rest. The 1 kg cart bounces back at 2 m/s. Find the 3 kg cart’s velocity.</p>",
+       "setup": [
+        "(1 kg)(4 m/s) + 0 = (1 kg)(−2 m/s) + (3 kg)<i>v</i>",
+        "6 kg·m/s = (3 kg)<i>v</i>  →  <i>v</i> = +2 m/s"
+       ],
+       "note": "<p>“Back” means −2. Total after: −2 + 6 = 4 kg·m/s.</p>"
+      },
+      {
+       "title": "Drop a box on a cart",
+       "situation": "<p>A 4 kg cart rolls at 3 m/s. You drop a 2 kg box straight down onto it, and it stays on. Find their speed.</p>",
+       "setup": [
+        "(4 kg)(3 m/s) + (2 kg)(0) = (4 kg + 2 kg)<i>v</i>",
+        "12 kg·m/s = (6 kg)<i>v</i>  →  <i>v</i> = 2 m/s"
+       ],
+       "note": "<p>Count only momentum along the track, where nothing outside pushes. The box falls straight down, so it brings 0.</p>"
+      },
+      {
+       "title": "Only letters",
+       "situation": "<p>A block of mass <i>m</i> slides at <i>v</i><sub>0</sub> on smooth ice. It sticks to a block of mass <i>M</i> at rest. Derive their speed <i>v</i>.</p>",
+       "setup": [
+        "<i>m</i><i>v</i><sub>0</sub> + 0 = (<i>m</i> + <i>M</i>)<i>v</i>",
+        "<i>v</i> = <i>m</i><i>v</i><sub>0</sub>/(<i>m</i> + <i>M</i>)"
+       ],
+       "note": "<p>If <i>M</i> is tiny, <i>v</i> is almost <i>v</i><sub>0</sub>. If <i>M</i> is huge, <i>v</i> is almost 0.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Units and shortcuts",
+     "html": "<ul><li>Momentum is in kg·m/s, the same as N·s.</li><li>“They stick”: add the masses and use one <i>v</i>.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: a fast ball, a missing mass, and a wall",
+     "intro": "<p>Right is +.</p>",
+     "items": [
+      {
+       "title": "Work backward",
+       "situation": "<p>A 0.10 kg ball of clay hits a 1.90 kg block at rest on smooth ice and sticks. They slide at 0.50 m/s. How fast was the ball?</p>",
+       "setup": [
+        "(0.10 kg)<i>v</i><sub>0</sub> + 0 = (2.00 kg)(0.50 m/s)",
+        "<i>v</i><sub>0</sub> = (1.0 kg·m/s)/(0.10 kg) = 10 m/s"
+       ]
+      },
+      {
+       "title": "Find a missing mass",
+       "situation": "<p>A 2 kg cart at 3 m/s hits a cart of mass <i>M</i> at rest. They stick and move at 1 m/s. Find <i>M</i>.</p>",
+       "setup": [
+        "(2 kg)(3 m/s) + 0 = (2 kg + <i>M</i>)(1 m/s)",
+        "6 kg = 2 kg + <i>M</i>  →  <i>M</i> = 4 kg"
+       ]
+      },
+      {
+       "title": "When it doesn’t work: a wall",
+       "situation": "<p>A 1 kg ball hits a wall at +3 m/s and bounces back at −3 m/s. Is the ball’s momentum the same before and after?</p>",
+       "setup": [
+        "before: +3 kg·m/s.  after: −3 kg·m/s",
+        "Δ<i>p</i> = −3 − (+3) = −6 kg·m/s"
+       ],
+       "note": "<p>No. The wall’s push is external. The wall and Earth, which it is attached to, gain +6. They are so massive that you can’t see them move.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Explosions: parts push apart",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Before: a person stands at rest on a skateboard, holding a ball. After: the ball flies to the right at 6 m/s and the person rolls to the left at an unknown speed.",
+       "caption": "You throw a ball from a skateboard. (The green arrows are not to scale.)",
+       "items": [
+        {
+         "k": "text",
+         "x": 74,
+         "y": 4,
+         "text": "before",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 8,
+         "x2": 140,
+         "y": 110
+        },
+        {
+         "k": "cart",
+         "x": 66,
+         "ground": 110,
+         "w": 60,
+         "label": "",
+         "h": 5
+        },
+        {
+         "k": "person",
+         "x": 66,
+         "ground": 93,
+         "h": 60,
+         "arms": "right",
+         "reach": 22
+        },
+        {
+         "k": "ball",
+         "x": 96,
+         "y": 52,
+         "r": 8
+        },
+        {
+         "k": "text",
+         "x": 66,
+         "y": 132,
+         "text": "everything at rest",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 254,
+         "y": 4,
+         "text": "after",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 168,
+         "x2": 340,
+         "y": 110
+        },
+        {
+         "k": "cart",
+         "x": 220,
+         "ground": 110,
+         "w": 60,
+         "label": "",
+         "h": 5
+        },
+        {
+         "k": "person",
+         "x": 220,
+         "ground": 93,
+         "h": 60,
+         "arms": "right",
+         "reach": 22
+        },
+        {
+         "k": "ball",
+         "x": 280,
+         "y": 52,
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          290,
+          52
+         ],
+         "to": [
+          332,
+          52
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 310,
+         "y": 36,
+         "text": "6 m/s",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          208,
+          70
+         ],
+         "to": [
+          182,
+          70
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 180,
+         "y": 54,
+         "text": "<i>v</i> = ?",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Your throw is an <b>explosion</b>: parts of a system push each other apart (topic 4.1).</p><p>At rest, the total momentum is 0. You and the ball push only on each other, so the total stays 0. The ball gets forward momentum, so you get the same amount backward.</p><p>Already rolling before the throw? Then the total isn’t 0, but it still stays the same.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "How fast do you roll?",
+     "problem": "<p>You and your board have a mass of 50 kg. From rest, you throw a 5 kg ball forward. It leaves at 6 m/s relative to the ground. Find your velocity just after.</p>",
+     "steps": [
+      "<p><b>System:</b> you, the board and the ball. The wheels roll freely, so nothing outside pushes along the ground.</p>",
+      "<p><b>Before:</b> everything is at rest, so the total is 0. Forward is +.</p>",
+      "<p><b>After:</b> the total must still be 0.</p><p>0 = (50 kg)<i>v</i> + (5 kg)(+6 m/s)</p>",
+      "<p>Subtract 30 kg·m/s from both sides. Then divide by 50 kg: <i>v</i> = (−30 kg·m/s)/(50 kg) = −0.6 m/s.</p>"
+     ],
+     "answer": "<p>0.6 m/s, backward.</p><p>You have 10 times the ball’s mass, so you get one tenth of its speed.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a moving rocket splits",
+     "q": "<p>A 4 kg rocket coasts through space at 3 m/s. It splits, and its 1 kg tail is left at rest. How fast is the 3 kg nose moving?</p>",
+     "choices": [
+      "3 m/s",
+      "4 m/s",
+      "12 m/s",
+      "0"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The total stays (4 kg)(3 m/s) = 12 kg·m/s. The nose carries all of it: 12 kg·m/s ÷ 3 kg = 4 m/s.</b></p><ul><li>3 m/s forgets the momentum that the tail gave up.</li><li>12 is the momentum, not the speed.</li><li>0 forgets that the rocket was already moving, so the total isn’t 0.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: which cart leaves faster?",
+     "q": "<p>A 1 kg cart and a 3 kg cart are at rest with a squeezed spring between them. You let go. How do they leave?</p>",
+     "choices": [
+      "Same speed, because the spring pushes both equally",
+      "Same size of momentum. The 1 kg cart is 3 times as fast.",
+      "The 3 kg cart has more momentum, because it has more mass",
+      "The 1 kg cart has more momentum, because it is faster"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The total was 0, so the two momenta must be equal and opposite. With a third of the mass, the 1 kg cart needs 3 times the speed.</b></p><ul><li>Equal pushes give equal momentum, not equal speed.</li><li>The last two look at only the mass or only the speed. Momentum is both, multiplied.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Your system decides",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The first crash, drawn twice at the moment the carts touch. Top: a dashed line surrounds only cart A. B’s push on A comes from outside, and A’s momentum goes from 6 to 4. Bottom: the dashed line surrounds both carts. Both pushes are inside, and the total stays 6.",
+       "caption": "The first crash again. Dashed line: your system. Blue: a push from outside it. Gray: pushes between its parts.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 8,
+         "x2": 176,
+         "y": 70
+        },
+        {
+         "k": "cart",
+         "x": 60,
+         "ground": 70,
+         "w": 56,
+         "label": "A"
+        },
+        {
+         "k": "rect",
+         "x": 88,
+         "y": 40,
+         "w": 8,
+         "h": 12
+        },
+        {
+         "k": "cart",
+         "x": 124,
+         "ground": 70,
+         "w": 56,
+         "label": "B"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          88,
+          22
+         ],
+         "to": [
+          44,
+          22
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           22,
+           8
+          ],
+          [
+           92,
+           8
+          ],
+          [
+           92,
+           80
+          ],
+          [
+           22,
+           80
+          ],
+          [
+           22,
+           8
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 20,
+         "text": "<b>System: A</b>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 40,
+         "text": "before: 6 kg·m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 58,
+         "text": "after: 4 kg·m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "ground",
+         "x1": 8,
+         "x2": 176,
+         "y": 176
+        },
+        {
+         "k": "cart",
+         "x": 60,
+         "ground": 176,
+         "w": 56,
+         "label": "A"
+        },
+        {
+         "k": "rect",
+         "x": 88,
+         "y": 146,
+         "w": 8,
+         "h": 12
+        },
+        {
+         "k": "cart",
+         "x": 124,
+         "ground": 176,
+         "w": 56,
+         "label": "B"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          88,
+          128
+         ],
+         "to": [
+          44,
+          128
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          96,
+          128
+         ],
+         "to": [
+          140,
+          128
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           22,
+           114
+          ],
+          [
+           162,
+           114
+          ],
+          [
+           162,
+           186
+          ],
+          [
+           22,
+           186
+          ],
+          [
+           22,
+           114
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 126,
+         "text": "<b>System: A and B</b>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 146,
+         "text": "before: 6 kg·m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 192,
+         "y": 164,
+         "text": "after: 6 kg·m/s",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Look at A alone. It lost 2 kg·m/s. Did that momentum disappear? No, B got it. B is outside this system, so its push is external. It carries momentum out of the system.</p><p>Now put B inside too. Both pushes are internal. Momentum moves around inside, but the total stays 6 kg·m/s.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Conserved, or constant?",
+     "html": "<p>Momentum is always <b>conserved</b>: it is never made or destroyed, only passed along.</p><p>But <b>your system’s</b> momentum is <b>constant</b> only if the net external force on it is 0. Is something outside pushing? Put it inside: choose a bigger system.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>J</i> = Δ<i>p</i>",
+       "sheet": true,
+       "say": "<p><i>J</i> is the net impulse from outside. Δ<i>p</i> is the change in the system’s total momentum. For A alone, <i>J</i> = −2 N·s. For A and B, <i>J</i> = 0.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>You drop a ball. Its momentum grows as it falls. Is momentum conserved?</p>",
+     "choices": [
+      "No. Gravity makes new momentum.",
+      "No. Momentum is conserved only in collisions.",
+      "Yes. The ball’s own momentum stays constant.",
+      "Yes. Earth gains as much momentum upward."
+     ],
+     "answer": 3,
+     "explain": "<p><b>The ball pulls Earth up as hard as Earth pulls it down. So in the ball–Earth system, the changes cancel.</b> Earth is too massive for you to notice.</p><ul><li>Gravity only passes momentum along.</li><li>Momentum is conserved in <em>every</em> interaction.</li><li>Earth’s pull on the ball alone is external, so the ball’s momentum isn’t constant.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Read a momentum graph: was there an outside push?",
+     "problem": "<p>Two blocks slide on smooth ice. They crash on a short rough patch. The graph shows each block’s momentum.</p><p>(a) Is the total momentum constant?</p><p>(b) Find the average net external force during the crash.</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Momentum against time for two blocks. Block A stays at 8 kilogram meters per second until 1.0 s, falls to 2 by 1.5 s and stays there. Block B stays at 0 until 1.0 s, rises to 4 by 1.5 s and stays there.",
+       "xLabel": "Time (s)",
+       "yLabel": "Momentum (kg·m/s)",
+       "x": {
+        "min": 0,
+        "max": 2.5,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2,
+         2.5
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "series": [
+        {
+         "name": "block A",
+         "pts": [
+          [
+           0,
+           8
+          ],
+          [
+           1,
+           8
+          ],
+          [
+           1.5,
+           2
+          ],
+          [
+           2.5,
+           2
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "block B",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           0
+          ],
+          [
+           1.5,
+           4
+          ],
+          [
+           2.5,
+           4
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Before the crash: 8 + 0 = 8 kg·m/s.</p>",
+      "<p>After the crash: 2 + 4 = 6 kg·m/s.</p>",
+      "<p>The total changed by −2 kg·m/s. The blocks’ pushes on each other can’t do that. So the impulse from outside is <i>J</i> = −2 N·s.</p>",
+      "<p>The crash lasts from 1.0 s to 1.5 s. Force is impulse ÷ time: (−2 N·s)/(0.5 s) = −4 N.</p>"
+     ],
+     "answer": "<p>(a) No. It drops from 8 to 6 kg·m/s.</p><p>(b) 4 N, backward. That is friction from the rough patch.</p>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: test it with two carts",
+     "html": "<ul><li><b>Set up:</b> two carts on a level, low-friction track, with a motion sensor at each end.</li><li><b>Measure:</b> each cart’s mass with a balance, and its velocity just before and just after they hit. Use one + direction for both sensors.</li><li><b>Repeat</b> with other masses and speeds.</li><li><b>Graph</b> total momentum after (vertical) against total momentum before (horizontal).</li><li><b>Expect</b> a straight line through zero with a slope of 1. With friction, the total after is a little smaller, so the slope is a little less than 1.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "The center of mass keeps going",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The first crash at 0, 1, 2 and 3 seconds. Cart A moves 3 m in the first second, hits cart B at 1 s, and then the pair moves 2 m each second. A dot above the carts marks how far along their center of mass is. Dimension lines show that it moves 2 m to the right every second, so the four dots lie on one straight dashed line.",
+       "caption": "The first crash, one picture each second. The carts meet at 1 s. Each dot is right above the center of mass.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           107.3,
+           8
+          ],
+          [
+           293.3,
+           194
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 28,
+         "text": "0 s",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 44,
+         "x2": 336,
+         "y": 46
+        },
+        {
+         "k": "cart",
+         "x": 66,
+         "ground": 46,
+         "w": 31,
+         "label": "A",
+         "h": 18
+        },
+        {
+         "k": "cart",
+         "x": 190,
+         "ground": 46,
+         "w": 31,
+         "label": "B",
+         "h": 18
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 90,
+         "text": "1 s",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 44,
+         "x2": 336,
+         "y": 108
+        },
+        {
+         "k": "cart",
+         "x": 159,
+         "ground": 108,
+         "w": 31,
+         "label": "A",
+         "h": 18
+        },
+        {
+         "k": "cart",
+         "x": 190,
+         "ground": 108,
+         "w": 31,
+         "label": "B",
+         "h": 18
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 152,
+         "text": "2 s",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 44,
+         "x2": 336,
+         "y": 170
+        },
+        {
+         "k": "cart",
+         "x": 221,
+         "ground": 170,
+         "w": 31,
+         "label": "A",
+         "h": 18
+        },
+        {
+         "k": "cart",
+         "x": 252,
+         "ground": 170,
+         "w": 31,
+         "label": "B",
+         "h": 18
+        },
+        {
+         "k": "text",
+         "x": 4,
+         "y": 214,
+         "text": "3 s",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 44,
+         "x2": 336,
+         "y": 232
+        },
+        {
+         "k": "cart",
+         "x": 283,
+         "ground": 232,
+         "w": 31,
+         "label": "A",
+         "h": 18
+        },
+        {
+         "k": "cart",
+         "x": 314,
+         "ground": 232,
+         "w": 31,
+         "label": "B",
+         "h": 18
+        },
+        {
+         "k": "measure",
+         "from": [
+          107.3,
+          70
+         ],
+         "to": [
+          169.3,
+          70
+         ],
+         "label": "2 m"
+        },
+        {
+         "k": "measure",
+         "from": [
+          169.3,
+          132
+         ],
+         "to": [
+          231.3,
+          132
+         ],
+         "label": "2 m"
+        },
+        {
+         "k": "measure",
+         "from": [
+          231.3,
+          194
+         ],
+         "to": [
+          293.3,
+          194
+         ],
+         "label": "2 m"
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           107.3,
+           8
+          ],
+          [
+           169.3,
+           70
+          ],
+          [
+           231.3,
+           132
+          ],
+          [
+           293.3,
+           194
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The center of mass is the average position of all the mass (topic 2.1). The crash slows A and speeds up B. But the dot moves 2 m every second, right through the crash.</p><p>That’s the whole system’s one velocity, <i>v</i><sub>cm</sub>: the velocity of its center of mass.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>v</i><sub>cm</sub> = Σ<i>p</i>/Σ<i>m</i> comes from",
+     "start": "<p>The center of mass of two objects (topic 2.1): <i>x</i><sub>cm</sub> = (<i>m</i><sub>A</sub><i>x</i><sub>A</sub> + <i>m</i><sub>B</sub><i>x</i><sub>B</sub>)/(<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>).</p>",
+     "steps": [
+      {
+       "text": "<p>In a time Δ<i>t</i>, each object moves by its own Δ<i>x</i>. So their average moves too.</p>",
+       "eq": "Δ<i>x</i><sub>cm</sub> = (<i>m</i><sub>A</sub>Δ<i>x</i><sub>A</sub> + <i>m</i><sub>B</sub>Δ<i>x</i><sub>B</sub>)/(<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>)"
+      },
+      {
+       "text": "<p>Divide both sides by Δ<i>t</i>. Each Δ<i>x</i>/Δ<i>t</i> is a velocity.</p>",
+       "eq": "<i>v</i><sub>cm</sub> = (<i>m</i><sub>A</sub><i>v</i><sub>A</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B</sub>)/(<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>)"
+      },
+      {
+       "text": "<p>The top is the total momentum, and the bottom is the total mass. Σ (“sigma”) means “add them all up.”</p>",
+       "eq": "<i>v</i><sub>cm</sub> = Σ<i>p</i>/Σ<i>m</i>"
+      }
+     ],
+     "result": "<i>v</i><sub>cm</sub> = Σ<i>p</i>/Σ<i>m</i> = Σ<i>mv</i>/Σ<i>m</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>v</i><sub>cm</sub>",
+       "means": "velocity of the center of mass",
+       "unit": "m/s"
+      },
+      {
+       "sym": "Σ<i>p</i> = Σ<i>mv</i>",
+       "means": "total momentum, with signs",
+       "unit": "kg·m/s"
+      },
+      {
+       "sym": "Σ<i>m</i>",
+       "means": "total mass",
+       "unit": "kg"
+      }
+     ],
+     "when": "<p>Any system whose total mass stays the same.</p>",
+     "sense": "<p>The first crash: (6 kg·m/s)/(3 kg) = 2 m/s, both before and after.</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>So if the total momentum is constant, <i>v</i><sub>cm</sub> is constant too. The parts can crash, stick or burst apart. Only a net force from <em>outside</em> can change <i>v</i><sub>cm</sub>.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Push the blocks apart",
+     "intro": "<p>Blocks A (1 kg) and B (3 kg) slide together on smooth ice. Right is +. At 1 s, a small spring pushes them apart.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 2,
+       "step": 0.1,
+       "value": 0,
+       "unit": "s"
+      },
+      {
+       "id": "J",
+       "label": "Spring’s impulse on each block",
+       "sym": "<i>J</i>",
+       "min": 0,
+       "max": 6,
+       "step": 3,
+       "value": 3,
+       "unit": "N·s"
+      },
+      {
+       "id": "u",
+       "label": "Starting velocity",
+       "sym": "<i>v</i><sub>0</sub>",
+       "min": 0,
+       "max": 2,
+       "step": 1,
+       "value": 1,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "va",
+       "label": "Velocity of A",
+       "sym": "<i>v</i><sub>A</sub>",
+       "expr": "if(t>=1.0001, u-J, u)",
+       "unit": "m/s",
+       "digits": 0
+      },
+      {
+       "id": "vb",
+       "label": "Velocity of B",
+       "sym": "<i>v</i><sub>B</sub>",
+       "expr": "if(t>=1.0001, u+J/3, u)",
+       "unit": "m/s",
+       "digits": 0
+      },
+      {
+       "id": "vc",
+       "label": "Velocity of the center of mass",
+       "sym": "<i>v</i><sub>cm</sub>",
+       "expr": "(1*va+3*vb)/4",
+       "unit": "m/s",
+       "digits": 0
+      },
+      {
+       "id": "xa",
+       "label": "xA",
+       "expr": "u*t-J*max(t-1,0)-0.75",
+       "hide": true
+      },
+      {
+       "id": "xb",
+       "label": "xB",
+       "expr": "u*t+J*max(t-1,0)/3+0.25",
+       "hide": true
+      },
+      {
+       "id": "xc",
+       "label": "xcm",
+       "expr": "(xa+3*xb)/4",
+       "hide": true
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Position against time for block A, block B and their center of mass. The lines for A and B bend at 1 s. The line for the center of mass is straight, with slope {vc|0} m/s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Position (m)",
+       "x": {
+        "min": 0,
+        "max": 2,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2
+        ]
+       },
+       "y": {
+        "min": -8,
+        "max": 8,
+        "ticks": [
+         -8,
+         -4,
+         0,
+         4,
+         8
+        ]
+       },
+       "curves": [
+        {
+         "name": "block A",
+         "y": "u*x-J*max(x-1,0)-0.75"
+        },
+        {
+         "name": "block B",
+         "y": "u*x+J*max(x-1,0)/3+0.25"
+        },
+        {
+         "name": "center of mass",
+         "y": "u*x",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "xa"
+        },
+        {
+         "x": "t",
+         "y": "xb"
+        },
+        {
+         "x": "t",
+         "y": "xc"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two blocks on ice at {t|1} s, with a dot above them that marks their center of mass.",
+       "caption": "The dot is right above the center of mass.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 336,
+         "y": 54
+        },
+        {
+         "k": "block",
+         "x": "=174+22*xa",
+         "ground": 54,
+         "w": 22,
+         "h": 22,
+         "label": "A"
+        },
+        {
+         "k": "block",
+         "x": "=174+22*xb",
+         "ground": 54,
+         "w": 22,
+         "h": 22,
+         "label": "B"
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=174+22*xc",
+           18
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. At 1 s, A’s and B’s lines bend apart. The center of mass’s line stays straight.</p>",
+      "<p>Change the spring’s impulse. Only A’s and B’s lines change.</p>",
+      "<p>Set the starting velocity to 0. Now the center of mass never moves.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A 1 kg cart rolls right at 6 m/s toward a 2 kg cart at rest. They bounce apart. What is <i>v</i><sub>cm</sub> after the bounce?</p>",
+     "choices": [
+      "2 m/s, right",
+      "3 m/s, right",
+      "0",
+      "You can’t tell without their new velocities"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Before: (1 kg)(6 m/s) ÷ 3 kg = 2 m/s. The bounce is internal, so it stays 2 m/s.</b></p><ul><li>3 m/s is the average of 6 and 0. It ignores the masses.</li><li>0 is only the second cart’s starting velocity.</li><li>You don’t need them. The total momentum doesn’t change.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Two directions, two equations",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two pucks on ice, seen from above. Before: puck A slides right at 5 m/s toward puck B, at rest. After: A moves at 4 m/s at an angle theta A above its old line. Dashed lines show its parts: 3.2 m/s to the right and 2.4 m/s up. B moves at 3 m/s at an angle theta B below the line. Its parts are 1.8 m/s to the right and 2.4 m/s down.",
+       "caption": "Two 1 kg pucks on smooth ice, seen from above. Dashed: the parts of each velocity, in m/s.",
+       "items": [
+        {
+         "k": "text",
+         "x": 90,
+         "y": -14,
+         "text": "before",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 14,
+         "y": 94,
+         "r": 10,
+         "label": "A"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          24,
+          94
+         ],
+         "to": [
+          139,
+          94
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 81,
+         "y": 79,
+         "text": "5 m/s",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "ball",
+         "x": 165,
+         "y": 94,
+         "r": 10,
+         "label": "B"
+        },
+        {
+         "k": "text",
+         "x": 276,
+         "y": -14,
+         "text": "after",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           240.0,
+           60.0
+          ],
+          [
+           313.6,
+           60.0
+          ],
+          [
+           313.6,
+           4.8
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           238.0,
+           130.0
+          ],
+          [
+           279.4,
+           130.0
+          ],
+          [
+           279.4,
+           185.2
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          240.0,
+          60.0
+         ],
+         "to": [
+          313.6,
+          4.8
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          238.0,
+          130.0
+         ],
+         "to": [
+          279.4,
+          185.2
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 232,
+         "y": 66,
+         "r": 10,
+         "label": "A"
+        },
+        {
+         "k": "ball",
+         "x": 232,
+         "y": 122,
+         "r": 10,
+         "label": "B"
+        },
+        {
+         "k": "angle",
+         "x": 240.0,
+         "y": 60.0,
+         "r": 26,
+         "from": 0,
+         "to": 37
+        },
+        {
+         "k": "angle",
+         "x": 238.0,
+         "y": 130.0,
+         "r": 18,
+         "from": -53,
+         "to": 0
+        },
+        {
+         "k": "text",
+         "x": 274.0,
+         "y": 50.0,
+         "text": "<i>θ</i><sub>A</sub>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 256.0,
+         "y": 144.0,
+         "text": "<i>θ</i><sub>B</sub>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 266,
+         "y": 24,
+         "text": "4 m/s",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 244,
+         "y": 166,
+         "text": "3 m/s",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 276.8,
+         "y": 71.0,
+         "text": "3.2",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 320.6,
+         "y": 32.4,
+         "text": "2.4",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 262.7,
+         "y": 120.0,
+         "text": "1.8",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 286.4,
+         "y": 157.6,
+         "text": "2.4",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Momentum has a direction. So split each velocity into parts (topic 1.5), and count each direction by itself. Each puck is 1 kg, so its momentum and velocity have the same number. Here <i>x</i> is to the right and <i>y</i> is up the picture.</p><ul><li>Along <i>x</i>, before: 5 kg·m/s. After: 3.2 + 1.8 = 5 kg·m/s.</li><li>Along <i>y</i>, before: 0. After: +2.4 − 2.4 = 0.</li></ul><p>Don’t add the speeds: 4 + 3 isn’t 5.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "The same crash with letters",
+     "problem": "<p>Now the masses are <i>m</i><sub>A</sub> and <i>m</i><sub>B</sub>. A comes in at <i>v</i><sub>0</sub>, and B is at rest. They leave at <i>v</i><sub>A</sub> and <i>v</i><sub>B</sub>, at the angles in the picture.</p><p>(a) Write the two momentum equations.</p><p>(b) Suppose B had twice the mass, but A moved exactly the same, before and after. How would B’s velocity change?</p>",
+     "steps": [
+      "<p><b>Along <i>x</i>:</b> the side next to the angle takes the cosine.</p><p><i>m</i><sub>A</sub><i>v</i><sub>0</sub> = <i>m</i><sub>A</sub><i>v</i><sub>A</sub> cos <i>θ</i><sub>A</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B</sub> cos <i>θ</i><sub>B</sub></p>",
+      "<p><b>Along <i>y</i>:</b> the side across from the angle takes the sine. B moves down, so its part is −.</p><p>0 = <i>m</i><sub>A</sub><i>v</i><sub>A</sub> sin <i>θ</i><sub>A</sub> − <i>m</i><sub>B</sub><i>v</i><sub>B</sub> sin <i>θ</i><sub>B</sub></p>",
+      "<p><b>(b)</b> A’s momentum is the same, so B’s must be too. With twice the mass, that takes half the speed.</p>"
+     ],
+     "answer": "<p>(a) The two equations above. (b) Half the speed, same direction.</p>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Calculate” or “derive”:</b> start with “total before = total after.” It isn’t on the equation sheet.</li><li><b>“Is momentum constant?”</b> Name the system. Then say whether a net external force acts on it.</li><li><b>“Justify”:</b> “equal and opposite forces, same time, so equal and opposite changes in momentum.”</li><li><b>Two directions:</b> set up both equations. You won’t have to solve them together.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "What if? Change one thing in a two-direction crash",
+     "intro": "<p>The exam likes these. You need no numbers.</p>",
+     "items": [
+      {
+       "title": "A turns more",
+       "situation": "<p>In the puck crash, A leaves at the same speed <i>v</i><sub>A</sub> but at a bigger angle <i>θ</i><sub>A</sub> (less than 90°). What happens to the <i>y</i> part of B’s momentum?</p>",
+       "setup": [
+        "<i>m</i><sub>B</sub><i>v</i><sub>B</sub> sin <i>θ</i><sub>B</sub> = <i>m</i><sub>A</sub><i>v</i><sub>A</sub> sin <i>θ</i><sub>A</sub>",
+        "bigger <i>θ</i><sub>A</sub>  →  bigger sine  →  B’s <i>y</i> part is bigger"
+       ],
+       "note": "<p>The two <i>y</i> parts must always cancel.</p>"
+      },
+      {
+       "title": "B goes straight ahead",
+       "situation": "<p>Suppose B leaves exactly along <i>x</i>. Can A still leave at an angle?</p>",
+       "setup": [
+        "B’s <i>y</i> part = 0, so A’s <i>y</i> part = 0"
+       ],
+       "note": "<p>No. A must also stay on the <i>x</i> line. One puck can’t leave sideways alone.</p>"
+      },
+      {
+       "title": "Two cars stick",
+       "situation": "<p>A car going east and an identical car going north, just as fast, crash and stick. They slide off halfway between east and north. What if the eastbound car had twice the mass?</p>",
+       "setup": [
+        "east part: 2<i>mv</i>",
+        "north part: <i>mv</i>"
+       ],
+       "note": "<p>The east part is now twice the north part. So the wreck slides off closer to east.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: which way can the other puck go?",
+     "q": "<p>Seen from above, puck A slides right and hits puck B at rest. A leaves up and to the right. Which of these is possible for B?</p>",
+     "choices": [
+      "Straight to the right",
+      "Up and to the right, like A",
+      "Down and to the right",
+      "It stays at rest"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Before, the total in the up–down direction was 0. A now has some momentum up, so B needs the same amount down.</b></p><ul><li>Straight right or at rest: nothing would cancel A’s part.</li><li>Up like A: the total would be up, not 0.</li></ul>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Two objects give each other equal and opposite impulses. What one gains, the other loses.",
+  "<b>Total momentum</b> is every part’s <i>mv</i>, added with signs.",
+  "No net external force on the system: <b>total before = total after</b>.",
+  "In an explosion from rest, the total starts at 0 and stays at 0.",
+  "Momentum is always <b>conserved</b>. A system’s momentum is <b>constant</b> only if the net external force on it is 0. If not, it changes by the impulse from outside.",
+  "<i>v</i><sub>cm</sub> = Σ<i>p</i>/Σ<i>m</i>. Only a net external force can change it.",
+  "Two directions: one equation for <i>x</i>, one for <i>y</i>."
+ ],
+ "vocab": [
+  {
+   "term": "total momentum",
+   "def": "The momentum of every part of a system, added with signs."
+  },
+  {
+   "term": "conserved",
+   "def": "Never made or destroyed, only passed along."
+  },
+  {
+   "term": "velocity of the center of mass",
+   "def": "A system’s total momentum divided by its total mass."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>Two objects crash. Why does one gain exactly the momentum that the other loses?</p>",
+   "a": "<p>Their pushes are equal and opposite and last equally long. So their impulses are equal and opposite too.</p>"
+  },
+  {
+   "q": "<p>When is a system’s total momentum the same before and after?</p>",
+   "a": "<p>When no net external force acts on it. If one does, the total changes by the impulse from outside.</p>"
+  },
+  {
+   "q": "<p>Cart A hits cart B and they stick. Write the momentum equation.</p>",
+   "a": "<p><i>m</i><sub>A</sub><i>v</i><sub>A0</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B0</sub> = (<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>)<i>v</i>. Every velocity gets a sign.</p>"
+  },
+  {
+   "q": "<p>You stand still on a skateboard and throw a ball forward. Why do you roll backward?</p>",
+   "a": "<p>The total momentum was 0 and stays 0. The ball gets forward momentum, so you get the same amount backward.</p>"
+  },
+  {
+   "q": "<p>A falling ball gains momentum. How can momentum be conserved?</p>",
+   "a": "<p>Earth gains the same amount upward. The ball’s own momentum isn’t constant, because Earth’s pull on it is external.</p>"
+  },
+  {
+   "q": "<p>How do you find the velocity of a system’s center of mass? What can change it?</p>",
+   "a": "<p><i>v</i><sub>cm</sub> = Σ<i>p</i>/Σ<i>m</i>: total momentum ÷ total mass. Only a net external force can change it.</p>"
+  },
+  {
+   "q": "<p>Two pucks hit and leave at different angles. How do you write “total before = total after”?</p>",
+   "a": "<p>Twice: once for the <i>x</i> parts of the momentum, and once for the <i>y</i> parts.</p>"
+  }
+ ]
+}

@@ -109,7 +109,7 @@ function ok(c, m, x) { if (c) { pass++; console.log('PASS ' + m) } else { fail++
     await p.waitForSelector('button:has-text("I have read it")'); await p.click('button:has-text("I have read it")'); await p.waitForSelector('.rv-item .choice')
     await p.focus('.rv-item .choice[data-pos="1"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(150)
     ok(await p.evaluate(() => document.activeElement.matches('.choice[data-pos="1"]')), 'after picking a choice, focus stays on it')
-    await p.focus('.rv-item button:has-text("Check answer")'); await p.keyboard.press('Enter'); await p.waitForTimeout(200)
+    await p.focus('.rv-item button:not(.choice):has-text("Check answer")'); await p.keyboard.press('Enter'); await p.waitForTimeout(200)
     ok(await p.evaluate(() => !!document.activeElement.closest('.verdict')), 'after checking, focus moves to the verdict', await p.evaluate(() => document.activeElement.className))
     await ctx.close()
   }
