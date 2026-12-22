@@ -1,0 +1,2881 @@
+{
+ "topic": "2.9",
+ "unit": 2,
+ "title": "Circular Motion",
+ "v": 3,
+ "minutes": 20,
+ "intro": "<p>Swing a ball on a string around your head at a steady speed. It isn’t speeding up or slowing down. Yet you have to keep pulling on the string. Why?</p><p>The answer explains how cars turn, why a roller coaster doesn’t fall out of a loop, and what keeps the Moon circling Earth.</p>",
+ "goals": [
+  "Explain why turning is accelerating, and use <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>.",
+  "Find the net acceleration when an object turns and changes speed.",
+  "Switch between period, frequency and speed.",
+  "Find what pulls an object toward the center, on flat curves, slanted strings and loops.",
+  "Derive <i>v</i> = √(<i>gr</i>) at the top of a loop, and Kepler’s third law for orbits."
+ ],
+ "before": [
+  "1.2",
+  "2.2",
+  "2.5",
+  "2.6",
+  "2.7"
+ ],
+ "sections": [
+  {
+   "title": "Turning is accelerating",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Top view of a ball on a string moving counterclockwise around a dashed circle. The string runs from the center to the ball on the right. A green velocity arrow points straight up along the edge of the circle, and a dashed straight line continues past it. An orange acceleration arrow points from the ball toward the center.",
+       "caption": "A ball on a string, seen from above. Without the string, it would go straight on (dashed).",
+       "items": [
+        {
+         "k": "circle",
+         "x": 100,
+         "y": 120,
+         "r": 78,
+         "center": true
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           100,
+           120
+          ],
+          [
+           178.0,
+           120.0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          178.0,
+          70.0
+         ],
+         "to": [
+          178.0,
+          10
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "id": "b",
+         "x": 178.0,
+         "y": 120.0,
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          178.0,
+          112.0
+         ],
+         "to": [
+          178.0,
+          66.0
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          170.0,
+          120.0
+         ],
+         "to": [
+          130.0,
+          120.0
+         ],
+         "kind": "acc",
+         "label": "<i>a</i>"
+        },
+        {
+         "k": "text",
+         "x": 92,
+         "y": 133,
+         "text": "center",
+         "size": 11,
+         "muted": true
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same ball shown at three places on the circle. At each place an equally long green velocity arrow points along the edge of the circle, in a different direction each time, and an orange acceleration arrow points to the center.",
+       "caption": "The ball at three moments. The <i>v</i> arrows are equally long, but each points a new way.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 100,
+         "y": 120,
+         "r": 78,
+         "center": true
+        },
+        {
+         "k": "ball",
+         "x": 176.815,
+         "y": 133.545,
+         "r": 7
+        },
+        {
+         "k": "arrow",
+         "from": [
+          178.031,
+          126.651
+         ],
+         "to": [
+          185.324,
+          85.289
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          169.921,
+          132.329
+         ],
+         "to": [
+          138.407,
+          126.772
+         ],
+         "kind": "acc",
+         "label": "<i>a</i>"
+        },
+        {
+         "k": "ball",
+         "x": 73.322,
+         "y": 46.704,
+         "r": 7
+        },
+        {
+         "k": "arrow",
+         "from": [
+          66.744,
+          49.098
+         ],
+         "to": [
+          27.277,
+          63.463
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          75.716,
+          53.282
+         ],
+         "to": [
+          86.661,
+          83.352
+         ],
+         "kind": "acc",
+         "label": "<i>a</i>"
+        },
+        {
+         "k": "ball",
+         "x": 49.863,
+         "y": 179.751,
+         "r": 7
+        },
+        {
+         "k": "arrow",
+         "from": [
+          55.225,
+          184.251
+         ],
+         "to": [
+          87.399,
+          211.248
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          54.363,
+          174.389
+         ],
+         "to": [
+          74.932,
+          149.876
+         ],
+         "kind": "acc",
+         "label": "<i>a</i>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Velocity has a size (the speed) and a direction. Here the speed stays the same, but the direction keeps turning. So the velocity changes, and that means the ball <b>accelerates</b>.</p><p>Which way? The string pulls the ball toward the center, so the acceleration points there too. It’s called the <b>centripetal acceleration</b>, <i>a</i><sub>c</sub>. (“Centripetal” means “toward the center”.)</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> comes from",
+     "start": "<p>Watch the ball for a very short time, Δ<i>t</i>. (Δ means “change in”.)</p>",
+     "steps": [
+      {
+       "text": "<p>The ball moves from A to B. The line from the center turns by an angle <i>θ</i> (theta). The velocity stays at a right angle to that line, so it turns by <i>θ</i> too.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A circle of radius r. The ball moves from A to B along the edge while the line from the center turns by the angle theta. A velocity arrow v at A and another at B both point along the edge, at right angles to the lines from the center.",
+         "caption": "Both <i>v</i> arrows are at a right angle to the line from the center.",
+         "items": [
+          {
+           "k": "circle",
+           "x": 70,
+           "y": 170,
+           "r": 120,
+           "from": -12,
+           "to": 82
+          },
+          {
+           "k": "dot",
+           "x": 70,
+           "y": 170
+          },
+          {
+           "k": "line",
+           "from": [
+            70,
+            170
+           ],
+           "to": [
+            188.832,
+            153.299
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            70,
+            170
+           ],
+           "to": [
+            150.296,
+            80.823
+           ]
+          },
+          {
+           "k": "ball",
+           "x": 188.832,
+           "y": 153.299,
+           "r": 5
+          },
+          {
+           "k": "ball",
+           "x": 150.296,
+           "y": 80.823,
+           "r": 5
+          },
+          {
+           "k": "text",
+           "x": 202.832,
+           "y": 159.299,
+           "text": "A",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 164.296,
+           "y": 78.823,
+           "text": "B",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            188.832,
+            153.299
+           ],
+           "to": [
+            182.43,
+            107.747
+           ],
+           "kind": "vel",
+           "label": "<i>v</i>"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            150.296,
+            80.823
+           ],
+           "to": [
+            116.111,
+            50.043
+           ],
+           "kind": "vel",
+           "label": "<i>v</i>"
+          },
+          {
+           "k": "angle",
+           "x": 70,
+           "y": 170,
+           "r": 34,
+           "from": 8,
+           "to": 48,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "text",
+           "x": 147.241,
+           "y": 171.144,
+           "text": "<i>r</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 113.192,
+           "y": 105.035,
+           "text": "<i>r</i>",
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Draw both velocities from one point. The gap between their tips is the change in velocity, Δ<i>v</i>.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Two triangles with the same shape. Left: two sides of length r from the center to A and to B, with the angle theta between them, and a short third side d from A to B. Right: the two velocity arrows of length v drawn from one point, with the same angle theta between them, and an orange arrow delta v from the tip of the first to the tip of the second.",
+         "caption": "Left: the triangle from step 1. <i>d</i> is the straight line from A to B. Right: the two velocities.",
+         "items": [
+          {
+           "k": "line",
+           "from": [
+            20,
+            160
+           ],
+           "to": [
+            148.735,
+            141.907
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            20,
+            160
+           ],
+           "to": [
+            106.987,
+            63.391
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            148.735,
+            141.907
+           ],
+           "to": [
+            106.987,
+            63.391
+           ]
+          },
+          {
+           "k": "angle",
+           "x": 20,
+           "y": 160,
+           "r": 34,
+           "from": 8,
+           "to": 48,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "text",
+           "x": 99.221,
+           "y": 160.866,
+           "text": "<i>r</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 64.53,
+           "y": 92.548,
+           "text": "<i>r</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 139.861,
+           "y": 97.649,
+           "text": "<i>d</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 158.735,
+           "y": 143.907,
+           "text": "A",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 114.987,
+           "y": 57.391,
+           "text": "B",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            300,
+            170
+           ],
+           "to": [
+            286.639,
+            74.934
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            300,
+            170
+           ],
+           "to": [
+            228.658,
+            105.763
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            286.639,
+            74.934
+           ],
+           "to": [
+            228.658,
+            105.763
+           ],
+           "kind": "acc"
+          },
+          {
+           "k": "angle",
+           "x": 300,
+           "y": 170,
+           "r": 34,
+           "from": 98,
+           "to": 138,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "text",
+           "x": 304,
+           "y": 110,
+           "text": "<i>v</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 250,
+           "y": 144,
+           "text": "<i>v</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 249.649,
+           "y": 78.349,
+           "text": "Δ<i>v</i>",
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Both triangles have two equal sides with <i>θ</i> between them. So they have the same shape, and short side over long side matches.</p>",
+       "eq": "Δ<i>v</i>/<i>v</i> = <i>d</i>/<i>r</i>"
+      },
+      {
+       "text": "<p>In a very short time, the path from A to B is almost straight. So <i>d</i> is speed times time, <i>v</i>Δ<i>t</i>.</p>",
+       "eq": "Δ<i>v</i>/<i>v</i> = <i>v</i>Δ<i>t</i>/<i>r</i>"
+      },
+      {
+       "text": "<p>Multiply both sides by <i>v</i> and divide by Δ<i>t</i>. Change in velocity over time is the acceleration.</p>",
+       "eq": "Δ<i>v</i>/Δ<i>t</i> = <i>v</i><sup>2</sup>/<i>r</i>"
+      }
+     ],
+     "result": "<i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>a</i><sub>c</sub>",
+       "means": "centripetal acceleration, toward the center",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "speed at that moment",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "radius: from the center to the object",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Any circle or part of a circle, even while the speed is changing.</p>",
+     "sense": "<p>Going faster, or around a tighter bend (small <i>r</i>), takes more acceleration.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Faster or tighter",
+     "intro": "<p>The ball on a string again, seen from above.</p>",
+     "params": [
+      {
+       "id": "v",
+       "label": "Speed",
+       "sym": "<i>v</i>",
+       "min": 2,
+       "max": 4,
+       "step": 0.5,
+       "value": 2,
+       "unit": "m/s"
+      },
+      {
+       "id": "r",
+       "label": "Radius",
+       "sym": "<i>r</i>",
+       "min": 1,
+       "max": 2,
+       "step": 0.5,
+       "value": 1,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "ac",
+       "label": "Centripetal acceleration",
+       "sym": "<i>v</i><sup>2</sup>/<i>r</i>",
+       "expr": "v^2/r",
+       "unit": "m/s²",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Centripetal acceleration against speed for a circle of radius {r|1} m: a curve that starts at zero and gets steeper. At {v|1} m/s it is {ac|1} m/s².",
+       "xLabel": "Speed <i>v</i> (m/s)",
+       "yLabel": "<i>a</i><sub>c</sub> (m/s<sup>2</sup>)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 16,
+        "ticks": [
+         0,
+         4,
+         8,
+         12,
+         16
+        ]
+       },
+       "curves": [
+        {
+         "name": "a",
+         "var": "q",
+         "y": "q^2/r"
+        }
+       ],
+       "points": [
+        {
+         "x": "v",
+         "y": "ac",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Top view of a ball on a string of length {r|1} m. The velocity arrow, {v|1} m/s, points along the edge; the acceleration arrow, {ac|1} m/s², points to the center.",
+       "caption": "<i>v</i> = {v|1} m/s, <i>a</i><sub>c</sub> = {ac|1} m/s<sup>2</sup>",
+       "items": [
+        {
+         "k": "text",
+         "x": 10,
+         "y": 10,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "text",
+         "x": 250,
+         "y": 232,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 120,
+         "r": "=55*r",
+         "center": true
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           120,
+           120
+          ],
+          [
+           "=120+55*r",
+           120
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": "=120+55*r",
+         "y": 120,
+         "r": 7
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=120+55*r",
+          113
+         ],
+         "to": [
+          "=120+55*r",
+          "=113-20*v"
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=113+55*r",
+          120
+         ],
+         "to": [
+          "=113+55*r-3*ac",
+          120
+         ],
+         "kind": "acc",
+         "label": "<i>a</i><sub>c</sub>"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "v",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Slide <i>v</i> from 2 to 4 m/s. The speed doubles, but <i>a</i><sub>c</sub> goes from 4 to 16 m/s<sup>2</sup>: <b>4 times</b> as much.</p>",
+      "<p>Now slide <i>r</i> from 1 to 2 m. The radius doubles, and <i>a</i><sub>c</sub> drops to 8 m/s<sup>2</sup>: <b>half</b> as much.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: a faster, tighter bend",
+     "q": "<p>A bike rides around a bend. On the next bend it goes twice as fast, and the radius is half as big. How does its new <i>a</i><sub>c</sub> compare with the old one?</p>",
+     "choices": [
+      "It’s the same",
+      "2 times as big",
+      "4 times as big",
+      "8 times as big"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Doubling <i>v</i> gives 2<sup>2</sup> = 4 times. Halving <i>r</i> doubles that: 8 times.</b></p><ul><li>2 times changes only <i>r</i>.</li><li>4 times changes only <i>v</i>, or forgets to square it.</li><li>The two changes don’t cancel. Both make the turn harder.</li></ul>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "What if the speed changes too?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Top view of a car at the top of a curve, moving right, with the center of the curve below it. One orange arrow points down to the center, a_c; one points forward along the path, a_tan; the net acceleration a is the diagonal of the rectangle they make, forward and in.",
+       "caption": "<b>Speeding up:</b> <i>a</i><sub>tan</sub> points forward.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 130,
+         "y": 190,
+         "r": 130,
+         "from": 48,
+         "to": 132,
+         "dash": false
+        },
+        {
+         "k": "block",
+         "x": 130,
+         "y": 60,
+         "w": 34,
+         "h": 17,
+         "label": "car"
+        },
+        {
+         "k": "dot",
+         "x": 130,
+         "y": 190
+        },
+        {
+         "k": "text",
+         "x": 140,
+         "y": 190,
+         "text": "center",
+         "size": 11,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          178,
+          60
+         ],
+         "to": [
+          178,
+          124
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          130,
+          124
+         ],
+         "to": [
+          178,
+          124
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          130,
+          69
+         ],
+         "to": [
+          130,
+          124
+         ],
+         "kind": "acc",
+         "label": "<i>a</i><sub>c</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          147,
+          60
+         ],
+         "to": [
+          178,
+          60
+         ],
+         "kind": "acc",
+         "label": "<i>a</i><sub>tan</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          137,
+          69.3
+         ],
+         "to": [
+          178,
+          124
+         ],
+         "kind": "acc",
+         "label": "<i>a</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          110,
+          34
+         ],
+         "to": [
+          154,
+          34
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same car, still moving right. The arrow a_c points down to the center, a_tan now points backward along the path, and the net acceleration a is the diagonal, backward and in.",
+       "caption": "<b>Slowing down:</b> <i>a</i><sub>tan</sub> points backward.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 130,
+         "y": 190,
+         "r": 130,
+         "from": 48,
+         "to": 132,
+         "dash": false
+        },
+        {
+         "k": "block",
+         "x": 130,
+         "y": 60,
+         "w": 34,
+         "h": 17,
+         "label": "car"
+        },
+        {
+         "k": "dot",
+         "x": 130,
+         "y": 190
+        },
+        {
+         "k": "text",
+         "x": 140,
+         "y": 190,
+         "text": "center",
+         "size": 11,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          82,
+          60
+         ],
+         "to": [
+          82,
+          124
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          130,
+          124
+         ],
+         "to": [
+          82,
+          124
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          130,
+          69
+         ],
+         "to": [
+          130,
+          124
+         ],
+         "kind": "acc",
+         "label": "<i>a</i><sub>c</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          113,
+          60
+         ],
+         "to": [
+          82,
+          60
+         ],
+         "kind": "acc",
+         "label": "<i>a</i><sub>tan</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          123,
+          69.3
+         ],
+         "to": [
+          82,
+          124
+         ],
+         "kind": "acc",
+         "label": "<i>a</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          110,
+          34
+         ],
+         "to": [
+          154,
+          34
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Turning takes <i>a</i><sub>c</sub>, toward the center. Speeding up or slowing down takes a second acceleration, <b>along the path</b>: the <b>tangential acceleration</b>, <i>a</i><sub>tan</sub>. (A tangent is a line that just touches a circle.)</p><p>Add the two as vectors to get the <b>net acceleration</b>, <i>a</i>.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>a</i><sub>tan</sub> = (change in speed)/Δ<i>t</i>",
+       "say": "<p>How fast the speed changes, in m/s<sup>2</sup>. At constant speed it’s zero.</p>",
+       "sheet": false
+      },
+      {
+       "eq": "<i>a</i> = √(<i>a</i><sub>c</sub><sup>2</sup> + <i>a</i><sub>tan</sub><sup>2</sup>)",
+       "say": "<p>The two parts meet at a right angle, so use the Pythagorean theorem.</p>",
+       "sheet": false
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Speeding up on a curve",
+     "problem": "<p>A car on a curve of radius 25 m speeds up steadily, from 10 m/s to 16 m/s in 2.0 s. What is its net acceleration at the start?</p>",
+     "steps": [
+      "<p>Turning part: <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> = (10 m/s)<sup>2</sup>/(25 m) = 4.0 m/s<sup>2</sup>, toward the center.</p>",
+      "<p>Speeding-up part: <i>a</i><sub>tan</sub> = (16 m/s − 10 m/s)/(2.0 s) = 3.0 m/s<sup>2</sup>, forward.</p>",
+      "<p>Together: <i>a</i> = √(4.0<sup>2</sup> + 3.0<sup>2</sup>) = √25 = 5.0 m/s<sup>2</sup>.</p>"
+     ],
+     "answer": "<p>5.0 m/s<sup>2</sup>, pointing forward and in, like <i>a</i> in the “Speeding up” picture.</p>"
+    }
+   ]
+  },
+  {
+   "title": "One lap: period and frequency",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A merry-go-round seen from above, turning counterclockwise. Kid A sits halfway out and kid B sits at the edge, on the same line from the center. Both velocity arrows point up; the arrow of B is twice as long as the arrow of A.",
+       "caption": "A merry-go-round, seen from above. Both kids finish each lap together. B goes twice as far, so B moves twice as fast.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 115,
+         "y": 115,
+         "r": 96,
+         "dash": false,
+         "center": true
+        },
+        {
+         "k": "circle",
+         "x": 115,
+         "y": 115,
+         "r": 48
+        },
+        {
+         "k": "line",
+         "from": [
+          115,
+          115
+         ],
+         "to": [
+          211,
+          115
+         ],
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 163,
+         "y": 115,
+         "r": 9,
+         "label": "A"
+        },
+        {
+         "k": "ball",
+         "x": 211,
+         "y": 115,
+         "r": 9,
+         "label": "B"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          163,
+          106
+         ],
+         "to": [
+          163.0,
+          76.0
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          211,
+          106
+         ],
+         "to": [
+          211.0,
+          46.0
+         ],
+         "kind": "vel",
+         "label": "2<i>v</i>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Going around at constant speed is called <b>uniform circular motion</b>. Every lap takes the same time.</p><ul><li><b>Period, <i>T</i>:</b> the time for one lap, in seconds.</li><li><b>Frequency, <i>f</i>:</b> the number of laps each second, in hertz (Hz).</li></ul>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>T</i> = 1/<i>f</i>",
+       "say": "<p>If you do 5 laps each second, one lap takes 1/5 of a second.</p>",
+       "sheet": true
+      },
+      {
+       "eq": "<i>v</i> = 2π<i>r</i>/<i>T</i>",
+       "say": "<p>Speed is distance over time. One lap is once around the circle, 2π<i>r</i>, and it takes one period. Solved for the period: <i>T</i> = 2π<i>r</i>/<i>v</i>.</p><p>Try it: kid B is 2.0 m from the center, and a lap takes 4.0 s. So <i>v</i> = 2π(2.0 m)/(4.0 s) = 3.1 m/s.</p>",
+       "sheet": false
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Letters and units",
+     "html": "<ul><li><i>T</i> now means period. So this lesson writes tension as <i>F</i><sub>T</sub>.</li><li>30 rpm (revolutions per minute) is 30 laps in 60 s. So <i>f</i> = 0.50 Hz and <i>T</i> = 2.0 s.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "A second way to get <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>",
+     "start": "<p>Follow two arrows for one whole lap: the arrow from the center to the ball, and the velocity arrow.</p>",
+     "steps": [
+      {
+       "text": "<p>The tip of the first arrow goes around a circle of radius <i>r</i> in one period. How fast that tip moves is the speed.</p>",
+       "eq": "<i>v</i> = 2π<i>r</i>/<i>T</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Left: a circle of radius r with the arrows from its center to the ball at three moments. Right: a circle of radius v, made by drawing the three velocity arrows from one point; their tips lie on the circle.",
+         "caption": "Left: arrows from the center to the ball. Right: its velocity arrows, all drawn from one point.",
+         "items": [
+          {
+           "k": "circle",
+           "x": 70,
+           "y": 75,
+           "r": 58,
+           "center": true
+          },
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            75
+           ],
+           "to": [
+            120.229,
+            46.0
+           ],
+           "kind": "mute",
+           "label": "<i>r</i>"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            75
+           ],
+           "to": [
+            19.771,
+            46.0
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            75
+           ],
+           "to": [
+            70.0,
+            133.0
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "circle",
+           "x": 230,
+           "y": 75,
+           "r": 58,
+           "center": true
+          },
+          {
+           "k": "arrow",
+           "from": [
+            230,
+            75
+           ],
+           "to": [
+            280.229,
+            46.0
+           ],
+           "kind": "vel",
+           "label": "<i>v</i>"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            230,
+            75
+           ],
+           "to": [
+            179.771,
+            46.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            230,
+            75
+           ],
+           "to": [
+            230.0,
+            133.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "text",
+           "x": 70,
+           "y": 150,
+           "text": "once around: 2π<i>r</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 230,
+           "y": 150,
+           "text": "once around: 2π<i>v</i>",
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>The tip of the velocity arrow goes around a circle of radius <i>v</i>, also in one period. How fast <em>that</em> tip moves is how fast the velocity changes: the acceleration.</p>",
+       "eq": "<i>a</i> = 2π<i>v</i>/<i>T</i>"
+      },
+      {
+       "text": "<p>Divide the second line by the first. The 2π and the <i>T</i> cancel.</p>",
+       "eq": "<i>a</i>/<i>v</i> = <i>v</i>/<i>r</i>"
+      },
+      {
+       "text": "<p>Multiply both sides by <i>v</i>.</p>",
+       "eq": "<i>a</i> = <i>v</i><sup>2</sup>/<i>r</i>"
+      }
+     ],
+     "result": "<i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>a</i><sub>c</sub>",
+       "means": "centripetal acceleration",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "speed",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "radius",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>This way uses a whole lap, so it needs constant speed.</p>",
+     "sense": "<p>Two different routes, one answer.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "What pulls it in?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Top view of a car on a flat curve, moving right, with the center of the curve below it. A green velocity arrow points along the road and a blue static friction arrow points from the car toward the center.",
+       "caption": "A car on a flat curve, seen from above. The tires don’t slide, so <b>static</b> friction from the road pulls it in.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 130,
+         "y": 190,
+         "r": 145,
+         "from": 45,
+         "to": 135,
+         "dash": false
+        },
+        {
+         "k": "circle",
+         "x": 130,
+         "y": 190,
+         "r": 115,
+         "from": 45,
+         "to": 135,
+         "dash": false
+        },
+        {
+         "k": "block",
+         "id": "c",
+         "x": 130,
+         "y": 60,
+         "w": 34,
+         "h": 17,
+         "label": "car"
+        },
+        {
+         "k": "dot",
+         "x": 130,
+         "y": 190
+        },
+        {
+         "k": "text",
+         "x": 140,
+         "y": 190,
+         "text": "center",
+         "size": 11,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          110,
+          24
+         ],
+         "to": [
+          154.0,
+          24.0
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "forces",
+         "on": "c",
+         "accel": {
+          "dir": 270,
+          "label": "<i>a</i><sub>c</sub>"
+         },
+         "long": 52,
+         "list": [
+          {
+           "label": "<i>f</i><sub>s</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "fbd",
+       "body": "dot",
+       "long": 66,
+       "alt": "Free-body diagram of the car seen from behind, as a dot: the normal force up and gravity down, equal in length, and static friction to the right, toward the center. The acceleration points right.",
+       "caption": "The same car, seen from behind. The center is to its right.",
+       "accel": {
+        "dir": 0,
+        "label": "<i>a</i><sub>c</sub>"
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>N</sub> (road)",
+         "dir": 90,
+         "size": 1
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> (Earth)",
+         "dir": 270,
+         "size": 1
+        },
+        {
+         "label": "<i>f</i><sub>s</sub> (road)",
+         "dir": 0,
+         "size": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>At constant speed the acceleration points to the center, so the <b>net force</b> does too. Something real has to pull or push the object in. Any force you know can do it:</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Table of which force points to the center: tension for a ball on a string, static friction for a car on a flat curve, the normal force from the wall for a rider against the wall of a spinning ride, gravity for the Moon.",
+       "headers": [
+        "What goes around",
+        "What pulls or pushes it in"
+       ],
+       "rows": [
+        [
+         "ball on a string",
+         "tension, <i>F</i><sub>T</sub>"
+        ],
+        [
+         "car on a flat curve",
+         "static friction, <i>f</i><sub>s</sub>"
+        ],
+        [
+         "rider against the wall of a spinning ride",
+         "the wall’s normal force, <i>F</i><sub>N</sub>"
+        ],
+        [
+         "the Moon",
+         "Earth’s gravity, <i>F</i><sub>g</sub>"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "The inward rule",
+     "html": "<p>Net force toward the center = <i>mv</i><sup>2</sup>/<i>r</i>.</p><p>That’s just Σ<i>F</i> = <i>ma</i>, with <i>v</i><sup>2</sup>/<i>r</i> for <i>a</i>. This net force is called the <b>centripetal force</b>. It’s not an extra force, so never draw it on a free-body diagram.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Which force points to the center?",
+     "items": [
+      {
+       "title": "A ball on a frictionless table",
+       "situation": "<p>A string swings a 0.50 kg ball around a circle of radius 2.0 m at 4.0 m/s. Find the tension.</p>",
+       "setup": [
+        "<i>F</i><sub>T</sub> = <i>mv</i><sup>2</sup>/<i>r</i>",
+        "<i>F</i><sub>T</sub> = (0.50)(4.0)<sup>2</sup>/2.0 = 4.0 N"
+       ],
+       "note": "<p>The table holds the ball up, so all of the tension points in.</p>"
+      },
+      {
+       "title": "Top speed on a flat curve",
+       "situation": "<p>How fast can a car take a flat curve of radius <i>r</i> without sliding? The coefficient of static friction is <i>μ</i><sub>s</sub>.</p>",
+       "setup": [
+        "up and down:  <i>F</i><sub>N</sub> = <i>mg</i>",
+        "largest friction:  <i>f</i><sub>s</sub> = <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> = <i>μ</i><sub>s</sub><i>mg</i>",
+        "inward:  <i>μ</i><sub>s</sub><i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>",
+        "<i>v</i> = √(<i>μ</i><sub>s</sub><i>gr</i>)"
+       ],
+       "note": "<p>The mass cancels. With the same tires, a truck and a small car have the same top speed.</p>"
+      },
+      {
+       "title": "Two coins on a turntable",
+       "situation": "<p>Two equal coins ride on a turntable (a spinning disk). Coin B is twice as far out as coin A. Which needs more friction?</p>",
+       "setup": [
+        "same <i>T</i>, so <i>v</i> = 2π<i>r</i>/<i>T</i> doubles for B",
+        "<i>f</i><sub>s</sub> = <i>mv</i><sup>2</sup>/<i>r</i>, with 2<i>v</i> and 2<i>r</i> for B",
+        "B needs 2<sup>2</sup>/2 = 2 times as much"
+       ],
+       "note": "<p>So if the disk speeds up, B slides first.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "A ball on a slanted string",
+     "problem": "<p>Sometimes only <b>part</b> of a force points in. This 0.40 kg ball moves in a level circle at constant speed (a <b>conical pendulum</b>). Draw the forces. Then find the tension and the speed. (sin 37° = 0.60, cos 37° = 0.80)</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A ball hangs from a string tied to a point above and moves around a level circle, drawn as a flat dashed oval. The string makes a 37 degree angle with a dashed vertical line. The radius of the circle, from the vertical line to the ball, is marked 1.2 m.",
+       "caption": "The string sweeps out a cone. The ball stays at one height.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 100,
+         "x2": 200,
+         "y": 20
+        },
+        {
+         "k": "line",
+         "from": [
+          150,
+          20
+         ],
+         "to": [
+          150,
+          116.0
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           222.0,
+           116.0
+          ],
+          [
+           219.547,
+           112.118
+          ],
+          [
+           212.354,
+           108.5
+          ],
+          [
+           200.912,
+           105.393
+          ],
+          [
+           186.0,
+           103.01
+          ],
+          [
+           168.635,
+           101.511
+          ],
+          [
+           150.0,
+           101.0
+          ],
+          [
+           131.365,
+           101.511
+          ],
+          [
+           114.0,
+           103.01
+          ],
+          [
+           99.088,
+           105.393
+          ],
+          [
+           87.646,
+           108.5
+          ],
+          [
+           80.453,
+           112.118
+          ],
+          [
+           78.0,
+           116.0
+          ],
+          [
+           80.453,
+           119.882
+          ],
+          [
+           87.646,
+           123.5
+          ],
+          [
+           99.088,
+           126.607
+          ],
+          [
+           114.0,
+           128.99
+          ],
+          [
+           131.365,
+           130.489
+          ],
+          [
+           150.0,
+           131.0
+          ],
+          [
+           168.635,
+           130.489
+          ],
+          [
+           186.0,
+           128.99
+          ],
+          [
+           200.912,
+           126.607
+          ],
+          [
+           212.354,
+           123.5
+          ],
+          [
+           219.547,
+           119.882
+          ],
+          [
+           222.0,
+           116.0
+          ]
+         ],
+         "smooth": true,
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "dot",
+         "x": 150,
+         "y": 116.0
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           150,
+           20
+          ],
+          [
+           222.0,
+           116.0
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 222.0,
+         "y": 116.0,
+         "r": 9
+        },
+        {
+         "k": "angle",
+         "x": 150,
+         "y": 20,
+         "r": 34,
+         "from": 270,
+         "to": 306.87,
+         "label": "37°"
+        },
+        {
+         "k": "measure",
+         "from": [
+          150,
+          150
+         ],
+         "to": [
+          222.0,
+          150
+         ],
+         "label": "<i>r</i> = 1.2 m"
+        },
+        {
+         "k": "text",
+         "x": 238.0,
+         "y": 114.0,
+         "text": "0.40 kg",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Two things pull on the ball: the string (<i>F</i><sub>T</sub>) and Earth, with <i>mg</i> = (0.40)(10) = 4.0 N.</p>",
+      "<p><b>Up and down:</b> the ball stays at one height, so these balance. The upward part of <i>F</i><sub>T</sub> is next to the 37° angle: cosine.<br><i>F</i><sub>T</sub> cos 37° = <i>mg</i>, so <i>F</i><sub>T</sub> = 4.0 N/0.80 = 5.0 N.</p>",
+      "<p><b>Toward the center:</b> the sideways part of <i>F</i><sub>T</sub> is across from the angle: sine.<br><i>F</i><sub>T</sub> sin 37° = (5.0 N)(0.60) = 3.0 N.</p>",
+      "<p>That part is the whole inward force: 3.0 N = <i>mv</i><sup>2</sup>/<i>r</i>.<br><i>v</i><sup>2</sup> = (3.0)(1.2)/0.40 = 9.0, so <i>v</i> = 3.0 m/s.</p>"
+     ],
+     "answer": "<p><i>F</i><sub>T</sub> = 5.0 N and <i>v</i> = 3.0 m/s.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "long": 80,
+       "alt": "Free-body diagram of the ball as a dot: the tension, 5.0 N, up and to the left along the string, 37 degrees from vertical, and gravity, 4.0 N, straight down. The acceleration points left, toward the center.",
+       "caption": "Only two forces. The center is to the left.",
+       "accel": {
+        "dir": 180,
+        "label": "<i>a</i><sub>c</sub>"
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>T</sub> = 5.0 N",
+         "dir": 126.87,
+         "size": 5
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 4.0 N",
+         "dir": 270,
+         "size": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “I get thrown outward”",
+     "html": "<p>When a car turns left, you feel thrown to the right. But nothing pushes you that way. Your body just keeps going straight, until the seat or the door pushes you <b>in</b>.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A ball on a string circles on a smooth, level table at constant speed. Gravity, the normal force and the tension act on it. Does anything else?</p>",
+     "choices": [
+      "Yes, a centripetal force",
+      "No, nothing else",
+      "Yes, an outward force",
+      "Yes, a forward force"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Only Earth, the table and the string act on the ball.</b></p><ul><li>The tension <em>is</em> the centripetal force. Don’t count it twice.</li><li>Nothing pushes the ball outward or forward.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "A puck with a hanging block, and a spinning ride",
+     "items": [
+      {
+       "title": "A puck and a hanging block",
+       "situation": "<p>A puck (mass <i>m</i>) circles on a frictionless table. Its string runs through a hole and holds up a block (mass <i>M</i>) at rest. How fast is the puck?</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Side view of a table with a hole in the middle. A puck on the table is tied to a string that runs to the hole, down through it, and holds a hanging block M below. The puck circles the hole at radius r.",
+         "items": [
+          {
+           "k": "table",
+           "x": 30,
+           "y": 70,
+           "w": 210,
+           "h": 110
+          },
+          {
+           "k": "block",
+           "x": 205,
+           "y": 63,
+           "w": 30,
+           "h": 14
+          },
+          {
+           "k": "text",
+           "x": 228,
+           "y": 60,
+           "text": "<i>m</i>",
+           "size": 12
+          },
+          {
+           "k": "rope",
+           "pts": [
+            [
+             190,
+             64
+            ],
+            [
+             135,
+             64
+            ],
+            [
+             135,
+             120
+            ]
+           ]
+          },
+          {
+           "k": "block",
+           "x": 135,
+           "y": 134,
+           "w": 36,
+           "h": 28,
+           "label": "<i>M</i>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            135,
+            40
+           ],
+           "to": [
+            205,
+            40
+           ],
+           "label": "<i>r</i>"
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "block at rest:  <i>F</i><sub>T</sub> = <i>Mg</i>",
+        "puck, inward:  <i>F</i><sub>T</sub> = <i>mv</i><sup>2</sup>/<i>r</i>",
+        "<i>v</i> = √(<i>Mgr</i>/<i>m</i>)"
+       ],
+       "note": "<p>The same tension holds up the block and turns the puck.</p>"
+      },
+      {
+       "title": "A spinning ride",
+       "situation": "<p>A ride spins like a big drum. A 50 kg rider moves at 8.0 m/s, pressed against the wall, 4.0 m from the center. How hard does the wall push?</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Side view of a tall drum spinning about a dashed vertical line through its center. A rider stands with her back against the left wall, above the floor. The radius r runs from the center line to the wall.",
+         "items": [
+          {
+           "k": "line",
+           "from": [
+            40,
+            20
+           ],
+           "to": [
+            40,
+            160
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            240,
+            20
+           ],
+           "to": [
+            240,
+            160
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            40,
+            160
+           ],
+           "to": [
+            240,
+            160
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            140,
+            12
+           ],
+           "to": [
+            140,
+            168
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "person",
+           "x": 58,
+           "ground": 130,
+           "h": 74
+          },
+          {
+           "k": "measure",
+           "from": [
+            40,
+            40
+           ],
+           "to": [
+            140,
+            40
+           ],
+           "label": "<i>r</i>"
+          },
+          {
+           "k": "text",
+           "x": 190,
+           "y": 176,
+           "text": "floor",
+           "size": 11,
+           "muted": true
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "inward:  <i>F</i><sub>N</sub> = <i>mv</i><sup>2</sup>/<i>r</i>",
+        "<i>F</i><sub>N</sub> = (50)(8.0)<sup>2</sup>/4.0 = 800 N"
+       ],
+       "note": "<p>Friction points <em>up</em> here. It only holds her up.</p>"
+      },
+      {
+       "title": "How rough must the wall be?",
+       "situation": "<p>The same rider: 50 kg, with the wall pushing on her with 800 N. What coefficient of static friction keeps her from sliding down?</p>",
+       "setup": [
+        "up and down:  <i>f</i><sub>s</sub> = <i>mg</i> = 500 N",
+        "<i>f</i><sub>s</sub> ≤ <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>,  so 500 N ≤ <i>μ</i><sub>s</sub>(800 N)",
+        "<i>μ</i><sub>s</sub> ≥ 500/800 = 0.63"
+       ],
+       "note": "<p>Spin faster, and the wall pushes harder. Then even a smoother wall will do.</p>"
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "derive",
+     "title": "Banked curves: a tilted road (not in your class yet)",
+     "start": "<p>Your class hasn’t covered this yet, but the AP exam can ask it. A <b>banked</b> road is tilted by an angle <i>θ</i>. At one special speed, a car takes the curve with no friction at all.</p>",
+     "steps": [
+      {
+       "text": "<p>Two forces act. Don’t tilt your axes this time: the car goes around a level circle, so the acceleration is level.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A car seen from behind on a road tilted at angle theta, rising to the right. Two forces on it: the normal force at a right angle to the road, up and to the left, and gravity straight down. The acceleration points level to the left, toward the center of the curve.",
+         "caption": "The car from behind. The center of the curve is to the left.",
+         "items": [
+          {
+           "k": "incline",
+           "id": "k",
+           "x": 20,
+           "y": 170,
+           "w": 220,
+           "angle": 20
+          },
+          {
+           "k": "block",
+           "id": "c",
+           "on": "k",
+           "at": 0.55,
+           "w": 46,
+           "h": 24,
+           "label": "car"
+          },
+          {
+           "k": "forces",
+           "on": "c",
+           "accel": "skip",
+           "long": 64,
+           "list": [
+            {
+             "label": "<i>F</i><sub>N</sub>",
+             "dir": 110,
+             "size": 1.064
+            },
+            {
+             "label": "<i>F</i><sub>g</sub>",
+             "dir": 270,
+             "size": 1
+            }
+           ]
+          },
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            70
+           ],
+           "to": [
+            30.0,
+            70.0
+           ],
+           "kind": "acc",
+           "label": "<i>a</i><sub>c</sub>"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>No up or down motion, so those forces balance. <i>F</i><sub>N</sub> is tilted <i>θ</i> from vertical, so its upward part takes the cosine.</p>",
+       "eq": "<i>F</i><sub>N</sub> cos <i>θ</i> = <i>mg</i>"
+      },
+      {
+       "text": "<p>The sideways part of <i>F</i><sub>N</sub> points to the center. It’s the whole inward force.</p>",
+       "eq": "<i>F</i><sub>N</sub> sin <i>θ</i> = <i>mv</i><sup>2</sup>/<i>r</i>"
+      },
+      {
+       "text": "<p>Divide the second line by the first. <i>F</i><sub>N</sub> and <i>m</i> cancel, and sine over cosine is tangent.</p>",
+       "eq": "tan <i>θ</i> = <i>v</i><sup>2</sup>/(<i>gr</i>)"
+      }
+     ],
+     "result": "tan <i>θ</i> = <i>v</i><sup>2</sup>/(<i>gr</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>θ</i>",
+       "means": "tilt of the road",
+       "unit": "degrees"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "the speed that needs no friction",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "radius of the curve",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "gravitational field strength, 10",
+       "unit": "m/s<sup>2</sup>"
+      }
+     ],
+     "when": "<p>Only at the speed where no friction is needed. Go faster, and friction must help by pointing down the slope. Go slower, and it points up the slope. With friction, the exam asks only for words, not numbers.</p>",
+     "sense": "<p>A flat road (tan 0 = 0) gives <i>v</i> = 0: without friction or a tilt, you can’t turn at all.</p>",
+     "more": true
+    },
+    {
+     "kind": "lab",
+     "title": "Test <i>F</i><sub>T</sub> = <i>mv</i><sup>2</sup>/<i>r</i> yourself",
+     "html": "<p>Whirl a 0.20 kg ball in a level circle on a low-friction table, always with <i>r</i> = 0.50 m. A force sensor in the string gives <i>F</i><sub>T</sub>. To find <i>v</i>, time 10 laps, divide by 10 to get <i>T</i>, and use <i>v</i> = 2π<i>r</i>/<i>T</i>.</p><p><i>F</i><sub>T</sub> against <i>v</i> makes a curve. Plot <i>F</i><sub>T</sub> against <i>v</i><sup>2</sup> instead, and you get a straight line. Its slope should be <i>m</i>/<i>r</i> = 0.20/0.50 = 0.40 kg/m. The line below rises 10 N over 25 m<sup>2</sup>/s<sup>2</sup>: 0.40.</p>",
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Graph of tension against speed squared: five points close to a straight line through the origin that rises to 10 N at 25 m²/s².",
+       "caption": "Tension against speed <b>squared</b>: a straight line.",
+       "xLabel": "<i>v</i><sup>2</sup> (m<sup>2</sup>/s<sup>2</sup>)",
+       "yLabel": "<i>F</i><sub>T</sub> (N)",
+       "x": {
+        "min": 0,
+        "max": 30
+       },
+       "y": {
+        "min": 0,
+        "max": 12
+       },
+       "series": [
+        {
+         "name": "measured",
+         "pts": [
+          [
+           1,
+           0.43
+          ],
+          [
+           4,
+           1.5
+          ],
+          [
+           9,
+           3.7
+          ],
+          [
+           16,
+           6.3
+          ],
+          [
+           25,
+           10.1
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best line",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           25,
+           10
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Loops: over the top",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The top of a loop, with the center below. A cart rolls upside down along the inside of the track. Both forces on it point down, toward the center: the normal force from the track and gravity.",
+       "caption": "<b>Top.</b> The center is below, so “in” is down.<br><i>F</i><sub>N</sub> + <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>",
+       "items": [
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 130,
+         "r": 100,
+         "from": 35,
+         "to": 145,
+         "dash": false
+        },
+        {
+         "k": "dot",
+         "x": 120,
+         "y": 130
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 130,
+         "text": "center",
+         "size": 11,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "block",
+         "id": "c",
+         "x": 120,
+         "y": 41,
+         "w": 40,
+         "h": 18,
+         "label": "cart"
+        },
+        {
+         "k": "forces",
+         "on": "c",
+         "accel": "skip",
+         "long": 40,
+         "list": [
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 270,
+           "size": 0.6,
+           "shift": -10
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1,
+           "shift": 10
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The bottom of a loop, with the center above. A cart rolls on the track. The normal force on it points up, toward the center, and is longer than gravity, which points down.",
+       "caption": "<b>Bottom.</b> The center is above, so “in” is up.<br><i>F</i><sub>N</sub> − <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>",
+       "items": [
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 60,
+         "r": 100,
+         "from": 215,
+         "to": 325,
+         "dash": false
+        },
+        {
+         "k": "dot",
+         "x": 120,
+         "y": 60
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 60,
+         "text": "center",
+         "size": 11,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "block",
+         "id": "c",
+         "x": 120,
+         "y": 149,
+         "w": 40,
+         "h": 18,
+         "label": "cart"
+        },
+        {
+         "k": "forces",
+         "on": "c",
+         "accel": "skip",
+         "long": 56,
+         "list": [
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 90,
+           "size": 2
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Find the center first. Forces <b>toward</b> it count as +, forces away from it as −. Set the total equal to <i>mv</i><sup>2</sup>/<i>r</i>.</p><p>At the bottom, the track must beat gravity to bend the path upward. That’s why you feel heavy there.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "The slowest speed at the top: <i>v</i> = √(<i>gr</i>)",
+     "start": "<p>Why doesn’t the cart fall out? At high speed, all of gravity’s pull goes into bending its path. How slow is too slow?</p>",
+     "steps": [
+      {
+       "text": "<p>At the top, both forces point toward the center.</p>",
+       "eq": "<i>F</i><sub>N</sub> + <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>"
+      },
+      {
+       "text": "<p>Go slower, and <i>mv</i><sup>2</sup>/<i>r</i> shrinks. <i>mg</i> can’t change, so <i>F</i><sub>N</sub> shrinks. The track can’t pull, so <i>F</i><sub>N</sub> stops at zero.</p>",
+       "eq": "<i>F</i><sub>N</sub> = 0"
+      },
+      {
+       "text": "<p>Now gravity alone bends the path. The net force isn’t zero. It’s <i>mg</i>.</p>",
+       "eq": "<i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>"
+      },
+      {
+       "text": "<p>Cancel <i>m</i>, multiply by <i>r</i>, and take the square root.</p>",
+       "eq": "<i>v</i> = √(<i>gr</i>)"
+      }
+     ],
+     "result": "<i>v</i> = √(<i>gr</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i>",
+       "means": "slowest speed at the top",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "gravitational field strength, 10",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "radius of the loop",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Only at the <b>top</b>: a cart inside a loop, a ball on a string, water in a swinging bucket.</p>",
+     "sense": "<p>A bigger loop needs more speed. The mass doesn’t matter.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "At the top of the loop",
+     "intro": "<p>A 2.5 kg cart (weight 25 N) is at the top of a loop with <i>r</i> = 2.5 m.</p>",
+     "params": [
+      {
+       "id": "v",
+       "label": "Speed at the top",
+       "sym": "<i>v</i>",
+       "min": 5,
+       "max": 10,
+       "step": 1,
+       "value": 8,
+       "unit": "m/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "need",
+       "label": "Inward force needed",
+       "sym": "<i>mv</i><sup>2</sup>/<i>r</i>",
+       "expr": "2.5*v^2/2.5",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "W",
+       "label": "Gravity gives",
+       "sym": "<i>mg</i>",
+       "expr": "25",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "N",
+       "label": "The track must add",
+       "sym": "<i>F</i><sub>N</sub>",
+       "expr": "need - W",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Inward force needed against speed at the top: a curve through 25 N at 5 m/s and 100 N at 10 m/s, with a dashed level line at the weight, 25 N. At {v|0} m/s the need is {need|0} N, so the track pushes with {N|0} N.",
+       "xLabel": "Speed at the top (m/s)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": 0,
+        "max": 10
+       },
+       "y": {
+        "min": 0,
+        "max": 120
+       },
+       "curves": [
+        {
+         "name": "inward force needed",
+         "var": "q",
+         "y": "q^2"
+        },
+        {
+         "name": "gravity",
+         "y": "25",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "v",
+         "y": "need",
+         "text": "{need|0} N"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The cart upside down at the top of the loop. Gravity, 25 N, and the push from the track, {N|0} N, both point down.",
+       "caption": "At the top, down is toward the center.",
+       "items": [
+        {
+         "k": "text",
+         "x": 20,
+         "y": 130,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 130,
+         "r": 100,
+         "from": 35,
+         "to": 145,
+         "dash": false
+        },
+        {
+         "k": "block",
+         "x": 120,
+         "y": 41,
+         "w": 40,
+         "h": 18,
+         "label": "cart"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          110,
+          50
+         ],
+         "to": [
+          110,
+          "=50+0.9*25"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          130,
+          50
+         ],
+         "to": [
+          130,
+          "=50+0.9*N"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 102,
+         "y": 66,
+         "text": "<i>F</i><sub>g</sub> = 25 N",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 140,
+         "y": "=62+0.9*N*0.7",
+         "text": "<i>F</i><sub>N</sub> = {N|0} N",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "v",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>The gap between the curve and the dashed line is <i>F</i><sub>N</sub>, the track’s push.</p>",
+      "<p>Slide <i>v</i> down to 5 m/s, which is √(<i>gr</i>) = √(10 × 2.5). The gap closes: <i>F</i><sub>N</sub> = 0. Any slower, and the cart falls off the track.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>You ride over the top of a round hill. How does the seat’s push on you compare with your weight?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A roller-coaster car at the top of a round hill, moving right. The center of the hill’s circle is below the car.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 150,
+         "r": 100,
+         "from": 48,
+         "to": 132,
+         "dash": false
+        },
+        {
+         "k": "line",
+         "from": [
+          120,
+          150
+         ],
+         "to": [
+          120,
+          50
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "dot",
+         "x": 120,
+         "y": 150
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 150,
+         "text": "center",
+         "size": 11,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "cart",
+         "x": 120,
+         "ground": 50,
+         "w": 46,
+         "h": 18
+        },
+        {
+         "k": "arrow",
+         "from": [
+          148,
+          29
+         ],
+         "to": [
+          188.0,
+          29.0
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "Smaller, because your acceleration points down",
+      "Equal, because you don’t leave the seat",
+      "Larger, because your acceleration points up",
+      "Larger, because you are moving fast"
+     ],
+     "answer": 0,
+     "explain": "<p><b>The center is below you, so the net force points down: <i>mg</i> − <i>F</i><sub>N</sub> = <i>mv</i><sup>2</sup>/<i>r</i>. Gravity wins.</b></p><ul><li>Equal forces would mean no turning.</li><li>Your acceleration points up at the <em>bottom</em> of a dip.</li><li>Going faster makes the push even smaller.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "More vertical circles: a dip, a hilltop, a bucket, a string",
+     "items": [
+      {
+       "title": "Bottom of a dip",
+       "situation": "<p>A 60 kg rider goes through the bottom of a dip at 10 m/s. The radius is 20 m. How hard does the seat push up?</p>",
+       "setup": [
+        "<i>F</i><sub>N</sub> − <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>",
+        "<i>F</i><sub>N</sub> = 600 N + (60)(10)<sup>2</sup>/20",
+        "<i>F</i><sub>N</sub> = 600 N + 300 N = 900 N"
+       ],
+       "note": "<p>That’s 1.5 times her weight.</p>"
+      },
+      {
+       "title": "Fastest over a hill",
+       "situation": "<p>How fast can a car go over a round hilltop of radius <i>r</i> and stay on the road?</p>",
+       "setup": [
+        "<i>mg</i> − <i>F</i><sub>N</sub> = <i>mv</i><sup>2</sup>/<i>r</i>",
+        "just leaving: <i>F</i><sub>N</sub> = 0",
+        "<i>v</i> = √(<i>gr</i>)"
+       ],
+       "note": "<p>The same formula as the loop, but now it’s the <em>fastest</em> speed. Any faster, and gravity can’t bend the path enough.</p>"
+      },
+      {
+       "title": "A bucket of water",
+       "situation": "<p>You swing a bucket in a vertical circle of radius 0.90 m. How slowly can the water go over the top and stay in?</p>",
+       "setup": [
+        "<i>v</i> = √(<i>gr</i>) = √(10 × 0.90)",
+        "<i>v</i> = 3.0 m/s"
+       ],
+       "note": "<p>The water does fall. The bucket just curves down along with it.</p>"
+      },
+      {
+       "title": "A ball on a string, at the bottom",
+       "situation": "<p>A ball swings through its lowest point at speed <i>v</i>. Find the tension.</p>",
+       "setup": [
+        "<i>F</i><sub>T</sub> − <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>",
+        "<i>F</i><sub>T</sub> = <i>mg</i> + <i>mv</i><sup>2</sup>/<i>r</i>"
+       ],
+       "note": "<p>More than the weight, because the path is bending upward.</p>"
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Orbits: gravity does the turning",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A satellite on a dashed circular orbit around Earth, drawn as a large ball in the middle. The gravity arrow on the satellite points straight at the center of Earth, and its velocity arrow points along the orbit.",
+       "caption": "Gravity points straight at Earth’s center. (Not to scale.)",
+       "items": [
+        {
+         "k": "circle",
+         "x": 110,
+         "y": 110,
+         "r": 92
+        },
+        {
+         "k": "ball",
+         "x": 110,
+         "y": 110,
+         "r": 30,
+         "label": "Earth"
+        },
+        {
+         "k": "ball",
+         "id": "s",
+         "x": 202,
+         "y": 110,
+         "r": 7
+        },
+        {
+         "k": "forces",
+         "on": "s",
+         "accel": "skip",
+         "long": 44,
+         "list": [
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 180,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          202,
+          103
+         ],
+         "to": [
+          202.0,
+          55.0
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "text",
+         "x": 214,
+         "y": 114,
+         "text": "satellite",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Gravity is the only force on a satellite, so it does all of the turning. The satellite really is falling. But it also moves sideways so fast that it keeps missing Earth.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "How long is one orbit? Kepler’s third law",
+     "start": "<p>A satellite (mass <i>m</i>) circles a planet (mass <i>M</i>) at a distance <i>r</i> from its center.</p>",
+     "steps": [
+      {
+       "text": "<p>The inward force is gravity (topic 2.6).</p>",
+       "eq": "<i>GMm</i>/<i>r</i><sup>2</sup> = <i>mv</i><sup>2</sup>/<i>r</i>"
+      },
+      {
+       "text": "<p>Cancel <i>m</i> (the satellite’s mass doesn’t matter), and multiply both sides by <i>r</i>.</p>",
+       "eq": "<i>v</i><sup>2</sup> = <i>GM</i>/<i>r</i>"
+      },
+      {
+       "text": "<p>We want the time for one lap. So put in <i>v</i> = 2π<i>r</i>/<i>T</i>, squared.</p>",
+       "eq": "4π<sup>2</sup><i>r</i><sup>2</sup>/<i>T</i><sup>2</sup> = <i>GM</i>/<i>r</i>"
+      },
+      {
+       "text": "<p>Solve for <i>T</i><sup>2</sup>: multiply both sides by <i>T</i><sup>2</sup> and by <i>r</i>, then divide by <i>GM</i>.</p>",
+       "eq": "<i>T</i><sup>2</sup> = 4π<sup>2</sup><i>r</i><sup>3</sup>/(<i>GM</i>)"
+      }
+     ],
+     "result": "<i>T</i><sup>2</sup> = 4π<sup>2</sup><i>r</i><sup>3</sup>/(<i>GM</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>T</i>",
+       "means": "period: time for one orbit",
+       "unit": "s"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance from the planet’s center",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>M</i>",
+       "means": "mass of the planet (or star)",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>G</i>",
+       "means": "gravitational constant",
+       "unit": "N·m<sup>2</sup>/kg<sup>2</sup>"
+      }
+     ],
+     "when": "<p>Circular orbits, with gravity as the only force.</p>",
+     "sense": "<p>Farther out, a satellite is slower (step 2) and has farther to go, so <i>T</i> is longer.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Two moons circle the same planet. The outer moon is 4 times as far from the planet’s center. How many times as long is its period?</p>",
+     "choices": [
+      "2 times",
+      "4 times",
+      "8 times",
+      "16 times"
+     ],
+     "answer": 2,
+     "explain": "<p><b><i>r</i><sup>3</sup> is 4<sup>3</sup> = 64 times as big, so <i>T</i><sup>2</sup> is too. Then <i>T</i> is √64 = 8 times as long.</b></p><ul><li>2 is √4, without the cube.</li><li>4 treats <i>T</i> like <i>r</i>.</li><li>16 is 4<sup>2</sup>, not √(4<sup>3</sup>).</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Draw the forces.”</b> An arrow labeled “centripetal force” loses points.</li><li><b>“Derive.”</b> Start from Σ<i>F</i> = <i>ma</i> toward the center. Then put in <i>v</i><sup>2</sup>/<i>r</i> for <i>a</i>.</li><li><b>“By what factor?”</b> Twice the <i>v</i> means 2<sup>2</sup> = 4 times the <i>a</i><sub>c</sub>, if <i>r</i> stays the same.</li><li><b>“What should you graph?”</b> For one circle, <i>a</i><sub>c</sub> against <i>v</i><sup>2</sup> is a straight line with slope 1/<i>r</i>.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "How long does the space station take?",
+     "problem": "<p>The space station orbits 6.8 × 10<sup>6</sup> m from Earth’s center. Earth’s mass is 6.0 × 10<sup>24</sup> kg. Find its speed and its period.</p>",
+     "steps": [
+      "<p>Speed: <i>v</i><sup>2</sup> = <i>GM</i>/<i>r</i> = (6.67 × 10<sup>−11</sup>)(6.0 × 10<sup>24</sup>)/(6.8 × 10<sup>6</sup>) = 5.89 × 10<sup>7</sup>, so <i>v</i> = 7.67 × 10<sup>3</sup> m/s.</p>",
+      "<p>One lap: <i>T</i> = 2π<i>r</i>/<i>v</i> = 2π(6.8 × 10<sup>6</sup>)/(7.67 × 10<sup>3</sup>) = 5.57 × 10<sup>3</sup> s.</p>",
+      "<p>Divide by 60: 93 minutes.</p>"
+     ],
+     "answer": "<p>About 7,700 m/s, and about 93 minutes for one lap.</p>",
+     "more": true
+    },
+    {
+     "kind": "demo",
+     "title": "Move a satellite farther out",
+     "intro": "<p>A satellite in a circular orbit around Earth. <i>R</i> is Earth’s radius.</p>",
+     "params": [
+      {
+       "id": "d",
+       "label": "Distance from Earth’s center",
+       "sym": "<i>r</i>",
+       "min": 1.2,
+       "max": 7,
+       "step": 0.2,
+       "value": 1.6,
+       "unit": "R"
+      }
+     ],
+     "values": [
+      {
+       "id": "v",
+       "label": "Speed",
+       "sym": "<i>v</i>",
+       "expr": "7.9077/sqrt(d)",
+       "unit": "km/s",
+       "digits": 2
+      },
+      {
+       "id": "P",
+       "label": "Time for one orbit",
+       "sym": "<i>T</i>",
+       "expr": "1.41257*d^1.5",
+       "unit": "h",
+       "digits": 2
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Time for one orbit against distance from Earth’s center: a curve that bends upward, from about 2 hours at 1.2 Earth radii to about 26 hours at 7. At {d|1} Earth radii it is {P|2} hours.",
+       "xLabel": "Distance from Earth’s center (in <i>R</i>)",
+       "yLabel": "Period (h)",
+       "x": {
+        "min": 0,
+        "max": 7
+       },
+       "y": {
+        "min": 0,
+        "max": 30
+       },
+       "curves": [
+        {
+         "name": "period",
+         "var": "q",
+         "y": "1.41257*q^1.5",
+         "from": "1"
+        }
+       ],
+       "points": [
+        {
+         "x": "d",
+         "y": "P",
+         "text": "{P|2} h"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A satellite circles Earth at {d|1} Earth radii from its center, with a velocity arrow for its speed of {v|2} km/s.",
+       "caption": "Speed: {v|2} km/s. One lap: {P|2} h.",
+       "items": [
+        {
+         "k": "text",
+         "x": 10,
+         "y": 10,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "text",
+         "x": 250,
+         "y": 210,
+         "text": " ",
+         "size": 2
+        },
+        {
+         "k": "circle",
+         "x": 110,
+         "y": 110,
+         "r": "=14*d"
+        },
+        {
+         "k": "ball",
+         "x": 110,
+         "y": 110,
+         "r": 14
+        },
+        {
+         "k": "ball",
+         "x": "=110+14*d",
+         "y": 110,
+         "r": 4
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=110+14*d",
+          106
+         ],
+         "to": [
+          "=110+14*d",
+          "=106-9*v"
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "d",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Go from 1.6 <i>R</i> to 6.4 <i>R</i>, 4 times as far. The speed halves, and one lap takes 8 times as long: about 23 h instead of 2.9 h.</p>",
+      "<p>Go to 6.6 <i>R</i>. One lap takes about 24 h, the same as Earth’s spin. A satellite above the equator then seems to hang still in the sky. TV satellites do this.</p>"
+     ],
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Turning is accelerating, even at constant speed: <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>, <b>toward the center</b>.",
+  "If the speed changes too, add <i>a</i><sub>tan</sub> along the path: <i>a</i> = √(<i>a</i><sub>c</sub><sup>2</sup> + <i>a</i><sub>tan</sub><sup>2</sup>).",
+  "<i>T</i> is the time for one lap: <i>T</i> = 1/<i>f</i> and <i>v</i> = 2π<i>r</i>/<i>T</i>.",
+  "Net force toward the center = <i>mv</i><sup>2</sup>/<i>r</i>, made of <b>real</b> forces or parts of them.",
+  "In a vertical circle, forces toward the center are + and forces away are −.",
+  "The slowest speed at the top of a loop is <i>v</i> = √(<i>gr</i>), where <i>F</i><sub>N</sub> = 0.",
+  "In orbit, gravity is the whole inward force: <i>T</i><sup>2</sup> = 4π<sup>2</sup><i>r</i><sup>3</sup>/(<i>GM</i>)."
+ ],
+ "vocab": [
+  {
+   "term": "centripetal acceleration, <i>a</i><sub>c</sub>",
+   "def": "The acceleration toward the center that turns an object."
+  },
+  {
+   "term": "tangential acceleration, <i>a</i><sub>tan</sub>",
+   "def": "The acceleration along the path that changes the speed."
+  },
+  {
+   "term": "centripetal force",
+   "def": "The net force toward the center, made of real forces."
+  },
+  {
+   "term": "uniform circular motion",
+   "def": "Going around a circle at constant speed."
+  },
+  {
+   "term": "period, <i>T</i>",
+   "def": "The time for one lap, in seconds."
+  },
+  {
+   "term": "frequency, <i>f</i>",
+   "def": "The number of laps each second, in hertz (Hz)."
+  },
+  {
+   "term": "Kepler’s third law",
+   "def": "For orbits around the same body, <i>T</i><sup>2</sup> is proportional to <i>r</i><sup>3</sup>."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>A car goes around a circle at constant speed. Why is it accelerating? Which way, and how much?</p>",
+   "a": "<p>Its velocity keeps changing direction. <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>, toward the center.</p>"
+  },
+  {
+   "q": "<p>Where does <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i> come from?</p>",
+   "a": "<p>In a short time Δ<i>t</i>, the radius and the velocity turn by the same angle. That makes two triangles of the same shape: Δ<i>v</i>/<i>v</i> = <i>v</i>Δ<i>t</i>/<i>r</i>. Solve for Δ<i>v</i>/Δ<i>t</i>.</p>"
+  },
+  {
+   "q": "<p>A car speeds up on a curve. What are the two parts of its acceleration, and how do you add them?</p>",
+   "a": "<p><i>v</i><sup>2</sup>/<i>r</i> toward the center, and (change in speed)/Δ<i>t</i> along the path. Use the Pythagorean theorem.</p>"
+  },
+  {
+   "q": "<p>What are period and frequency? How do you get the speed around a circle?</p>",
+   "a": "<p>Period <i>T</i>: time for one lap. Frequency <i>f</i> = 1/<i>T</i>: laps each second. <i>v</i> = 2π<i>r</i>/<i>T</i>.</p>"
+  },
+  {
+   "q": "<p>What is a “centripetal force”? Do you draw it on a free-body diagram?</p>",
+   "a": "<p>The net force toward the center, <i>mv</i><sup>2</sup>/<i>r</i>. Don’t draw it. Draw the real forces, like tension or friction.</p>"
+  },
+  {
+   "q": "<p>What pulls a car around a flat curve? What sets its top speed?</p>",
+   "a": "<p>Static friction: <i>f</i><sub>s</sub> = <i>mv</i><sup>2</sup>/<i>r</i>. It can’t be more than <i>μ</i><sub>s</sub><i>mg</i>, so the top speed is √(<i>μ</i><sub>s</sub><i>gr</i>).</p>"
+  },
+  {
+   "q": "<p>A ball on a slanted string moves in a level circle. What do the two parts of the tension do?</p>",
+   "a": "<p>The upward part balances the weight. The part toward the center is the whole inward force, <i>mv</i><sup>2</sup>/<i>r</i>.</p>"
+  },
+  {
+   "q": "<p>A cart rolls around the inside of a loop of radius <i>r</i>. What is its slowest speed at the top, and why?</p>",
+   "a": "<p><i>v</i> = √(<i>gr</i>). There <i>F</i><sub>N</sub> = 0, so gravity alone is the inward force: <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>.</p>"
+  },
+  {
+   "q": "<p>How do you get Kepler’s third law for a circular orbit?</p>",
+   "a": "<p>Set gravity, <i>GMm</i>/<i>r</i><sup>2</sup>, equal to <i>mv</i><sup>2</sup>/<i>r</i>. Put in <i>v</i> = 2π<i>r</i>/<i>T</i>. You get <i>T</i><sup>2</sup> = 4π<sup>2</sup><i>r</i><sup>3</sup>/(<i>GM</i>).</p>"
+  }
+ ]
+}

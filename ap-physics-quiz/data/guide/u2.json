@@ -1,0 +1,135 @@
+{
+ "unit": 2,
+ "title": "Force and Translational Dynamics",
+ "weight": "18–23%",
+ "overview": "<p>Unit 1 described motion; this unit explains what causes it. Pick a system, draw every force on it, and add the forces: a zero net force means constant velocity, and any other net force gives <i>a</i> = Σ<i>F</i>/<i>m</i>. Gravity, friction, springs and circular motion are then the same method with different forces.</p>",
+ "topics": [
+  {
+   "id": "2.1",
+   "name": "Systems and Center of Mass",
+   "points": [
+    "Name your system first. A force between two of its parts is internal; a force from outside is external. The pull of a string joining two blocks is internal if the system is both blocks, but external if it is one block.",
+    "Center of mass: <i>x</i><sub>cm</sub> = Σ<i>m</i><sub>i</sub><i>x</i><sub>i</sub>/Σ<i>m</i><sub>i</sub>, the average position with every kilogram counted once. Measure every <i>x</i> from one origin, keep the signs, and divide by the total mass. On a flat surface, find <i>y</i><sub>cm</sub> separately in the same way.",
+    "Two objects: <i>m</i><sub>1</sub><i>d</i><sub>1</sub> = <i>m</i><sub>2</sub><i>d</i><sub>2</sub>, where each <i>d</i> is the distance to the center of mass, so the center of mass is closer to the heavier one. 2.0 kg at <i>x</i> = 0 and 6.0 kg at <i>x</i> = 4.0 m: <i>x</i><sub>cm</sub> = 3.0 m.",
+    "A uniform, symmetric object has its center of mass where its lines of symmetry cross, even if nothing is there (a ring). For an object built from parts, put one dot at the center of each part, then average.",
+    "Only external forces count in <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>, because internal forces cancel in pairs. If the external forces add to zero, the center of mass stays at rest or keeps its velocity.",
+    "Two skaters at rest on frictionless ice who pull on a rope meet at their center of mass. A shell that bursts in the air: its center of mass stays on the same curve until a piece lands (no air resistance)."
+   ]
+  },
+  {
+   "id": "2.2",
+   "name": "Forces and Free-Body Diagrams",
+   "points": [
+    "Every force on an object comes from another object: gravity from Earth, plus the forces from each thing touching it. If you cannot name the object that causes it, it is not a force. A ball in flight has only gravity on it (no air resistance).",
+    "Directions: weight <i>F</i><sub>g</sub> = <i>mg</i> straight down (<i>g</i> = 10 N/kg in this guide); normal force <i>F</i><sub>N</sub> straight out from the surface; tension <i>T</i> along the rope, away from the object; friction along the surface.",
+    "Free-body diagram: a dot, with one straight, labeled arrow per force, starting on the dot. Forces in the same direction go side by side. Never draw components, the net force, <i>ma</i>, velocity or a “centripetal force”.",
+    "The acceleration sets the arrow lengths, not the velocity. At rest or at constant velocity, opposite forces balance. Otherwise the side the acceleration points to is longer.",
+    "<i>F</i><sub>N</sub> is as big as it needs to be, so find it from the forces perpendicular to the surface. Level floor, no vertical acceleration, force <i>F</i> at <i>θ</i> to the horizontal: <i>F</i><sub>N</sub> = <i>mg</i> − <i>F</i> sin <i>θ</i> for an upward pull, <i>mg</i> + <i>F</i> sin <i>θ</i> for a downward push. A 10 kg sled pulled with 50 N at 30° above the horizontal: <i>F</i><sub>N</sub> = 75 N.",
+    "Ramp at angle <i>θ</i>: point one axis along the slope. Gravity has a part <i>mg</i> sin <i>θ</i> down the slope and a part <i>mg</i> cos <i>θ</i> into it, so <i>F</i><sub>N</sub> = <i>mg</i> cos <i>θ</i> if nothing else pushes or pulls perpendicular to the ramp."
+   ]
+  },
+  {
+   "id": "2.3",
+   "name": "Newton’s Third Law",
+   "points": [
+    "<i>F</i><sub>A on B</sub> = −<i>F</i><sub>B on A</sub>: equal in size, opposite in direction, the same type of force, on two different objects. This is true for any masses and any motion, even while both objects speed up.",
+    "To name a partner, swap the objects and flip the direction: “Earth pulls the book down” pairs with “the book pulls Earth up”. The weight of a book and the table’s push on it are not a pair: both act on the book, and they are different types.",
+    "For one object, the pair cannot cancel, because each force acts on a different object. To predict how an object moves, add only the forces on that object.",
+    "Same force, less mass, more acceleration. Two skaters push each other with 120 N on frictionless ice: 60 kg gets 2.0 m/s<sup>2</sup>, and 80 kg gets 1.5 m/s<sup>2</sup> the other way. Inside one system the pair is internal, so it cannot change how the center of mass moves.",
+    "Touching blocks on a smooth floor: find <i>a</i> from the total mass, then take the front block alone: the push on it is its own mass times <i>a</i>. A 10 N push on 2.0 kg with 3.0 kg in front: <i>a</i> = 2.0 m/s<sup>2</sup>, and the blocks push each other with 6.0 N, not 10 N.",
+    "An ideal string (almost no mass, no stretch) has the same tension everywhere, even around an ideal pulley. Pulled with 50 N at each end, its tension is 50 N, not 100 N. In a heavy hanging chain the tension is greatest at the top."
+   ]
+  },
+  {
+   "id": "2.4",
+   "name": "Newton’s First Law",
+   "points": [
+    "Zero net force means constant velocity: at rest, or moving in a straight line at a steady speed. It takes a force to change a motion, not to keep it going.",
+    "Inertia is an object’s tendency to keep its velocity. More mass, more inertia. It is not a force: riders lurch forward when a bus brakes because they keep moving while the bus slows.",
+    "Translational equilibrium: Σ<i>F</i><sub>x</sub> = 0 and Σ<i>F</i><sub>y</sub> = 0. A crate pushed over a level floor at constant velocity with a level 150 N push has 150 N of friction on it. But <i>v</i> = 0 for an instant is not equilibrium: at the top of a throw, the net force is still <i>mg</i>.",
+    "Forces can balance in one direction but not in another. The velocity changes only along the unbalanced one: push a puck north while it slides east on frictionless ice, and its eastward velocity stays the same.",
+    "Slanted forces: split them into components, then balance each direction. A sign hanging from two ropes, each at <i>θ</i> above the horizontal: 2<i>T</i> sin <i>θ</i> = <i>mg</i>, so flatter ropes pull harder.",
+    "The first law holds in an inertial frame: the ground, or anything at constant velocity relative to it. It fails in a frame that is speeding up, slowing down or turning."
+   ]
+  },
+  {
+   "id": "2.5",
+   "name": "Newton’s Second Law",
+   "points": [
+    "<i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>, in the direction of the net force, which is not always the direction of motion. Twice the net force doubles <i>a</i>; twice the mass halves it. For a fixed mass, a graph of <i>a</i> against Σ<i>F</i> has slope 1/<i>m</i>.",
+    "Method: draw the free-body diagram and point + along the acceleration. In that direction, forces helping − forces against = <i>ma</i>. In the perpendicular direction, the forces balance.",
+    "Frictionless ramp, with nothing pushing or pulling along it: <i>a</i> = <i>g</i> sin <i>θ</i> down the slope, for any mass, whether the object is moving up or down (30°: 5.0 m/s<sup>2</sup>).",
+    "Elevator: a scale reads <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>), with up as +. It reads more than <i>mg</i> when <i>a</i> points up (speeding up on the way up, or slowing on the way down), less when <i>a</i> points down, and <i>mg</i> at constant velocity. For 60 kg and 2.0 m/s<sup>2</sup>: 720 N if <i>a</i> is up, 480 N if it is down.",
+    "Objects on one string: let + follow the string. Take them together for <i>a</i> = (net external force along the string)/(total mass), then take one alone for <i>T</i>. A 3.0 kg cart on a smooth table, pulled by a hanging 1.0 kg block: <i>a</i> = 2.5 m/s<sup>2</sup> and <i>T</i> = 7.5 N, less than the block’s 10 N weight.",
+    "Atwood machine (<i>m</i><sub>2</sub> heavier, light string, ideal pulley): <i>a</i> = (<i>m</i><sub>2</sub> − <i>m</i><sub>1</sub>)<i>g</i>/(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>), and <i>T</i> is between the two weights. For 2.0 kg and 3.0 kg: <i>a</i> = 2.0 m/s<sup>2</sup>, <i>T</i> = 24 N."
+   ]
+  },
+  {
+   "id": "2.6",
+   "name": "Gravitational Force",
+   "points": [
+    "Any two masses attract each other along the line between their centers: <i>F</i><sub>g</sub> = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup>, with <i>r</i> from center to center. The two pulls are equal, whatever the masses.",
+    "Scaling: double one mass and the pull doubles; double <i>r</i> and it drops to 1/4; triple <i>r</i> and it drops to 1/9. At a height <i>R</i> above a planet of radius <i>R</i>, <i>r</i> = 2<i>R</i>, so the pull is 1/4 of its surface value.",
+    "Field strength <i>g</i> = <i>F</i><sub>g</sub>/<i>m</i> = <i>GM</i>/<i>r</i><sup>2</sup>: the pull on each kilogram (N/kg), and also the free-fall acceleration (m/s<sup>2</sup>). The object’s own mass cancels. A planet with twice Earth’s mass and twice its radius has 2/4 of Earth’s <i>g</i>, or 5 N/kg.",
+    "Weight <i>F</i><sub>g</sub> = <i>mg</i> depends on where you are; mass does not. Near Earth’s surface <i>g</i> ≈ 10 N/kg stays constant, because climbing a few kilometers hardly changes <i>r</i>.",
+    "Apparent weight is the normal force on you, not the pull of gravity. Weightless means <i>F</i><sub>N</sub> = 0: astronauts in orbit fall together with their station, while Earth still pulls almost 90% as hard as on the ground.",
+    "Inertial mass is how hard an object is to accelerate; gravitational mass is how hard gravity pulls on it. Experiments find them equal, so without air resistance everything falls with the same <i>g</i>. Equivalence principle: in a closed room, no experiment can tell gravity from the room accelerating."
+   ]
+  },
+  {
+   "id": "2.7",
+   "name": "Kinetic and Static Friction",
+   "points": [
+    "Static friction (surfaces not sliding) is only as big as it needs to be, up to a limit: <i>f</i><sub>s</sub> ≤ <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>. Kinetic friction (sliding) has one size: <i>f</i><sub>k</sub> = <i>μ</i><sub>k</sub><i>F</i><sub>N</sub>. As you push harder, friction matches the push up to <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>, then drops to <i>μ</i><sub>k</sub><i>F</i><sub>N</sub> once the object slides.",
+    "<i>μ</i> has no unit and depends only on the two surfaces; contact area and speed do not matter. Usually <i>μ</i><sub>s</sub> is larger than <i>μ</i><sub>k</sub>, so starting an object sliding takes more force than keeping it sliding.",
+    "Does it slide? Compare the force trying to slide it with <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>. A 10 kg box on a level floor, <i>μ</i><sub>s</sub> = 0.50, <i>μ</i><sub>k</sub> = 0.30: the limit is 50 N. A level 30 N push gets 30 N of friction. A 60 N push makes it slide: <i>f</i><sub>k</sub> = 30 N, <i>a</i> = 3.0 m/s<sup>2</sup>.",
+    "Direction: against the sliding between the surfaces, or against the sliding that would happen without friction. So it can point forward: on a walking shoe, or on a box riding a truck that speeds up (it slips if <i>a</i> is above <i>μ</i><sub>s</sub><i>g</i>).",
+    "Find <i>F</i><sub>N</sub> first. A pull slanting up makes <i>F</i><sub>N</sub> and friction smaller; a push slanting down makes both bigger.",
+    "Ramp, with only gravity, <i>F</i><sub>N</sub> and friction: at rest, <i>f</i><sub>s</sub> = <i>mg</i> sin <i>θ</i> up the slope. Just about to slip: <i>μ</i><sub>s</sub> = tan <i>θ</i><sub>max</sub>, for any mass. Sliding down at constant velocity: <i>μ</i><sub>k</sub> = tan <i>θ</i>. Sliding down: <i>a</i> = <i>g</i>(sin <i>θ</i> − <i>μ</i><sub>k</sub> cos <i>θ</i>). Sliding up, friction points down the slope, so the − becomes +."
+   ]
+  },
+  {
+   "id": "2.8",
+   "name": "Spring Forces",
+   "points": [
+    "A stretched spring pulls and a squeezed one pushes, always back toward its relaxed length. Hooke’s law: <i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>. The size is <i>k</i>|Δ<i>x</i>|; the minus sign means “back”.",
+    "Δ<i>x</i> is the change from the relaxed length, in meters, not the whole length. A 10 cm spring pulled to 14 cm has Δ<i>x</i> = 0.04 m.",
+    "<i>k</i> is the stiffness, in N/m: the slope of force (vertical axis) against stretch, so the steepest line is the stiffest spring. With stretch on the vertical axis, the slope is 1/<i>k</i> and the stiffest spring has the flattest line.",
+    "A block hanging at rest still stretches its spring: <i>k</i>Δ<i>x</i> = <i>mg</i>, so twice the mass gives twice the stretch. If 0.30 kg stretches a spring 6.0 cm, <i>k</i> = (3.0 N)/(0.060 m) = 50 N/m. In an elevator, <i>k</i>Δ<i>x</i> = <i>m</i>(<i>g</i> + <i>a</i>), with up as +.",
+    "An ideal spring has almost no mass and pulls equally hard at both ends, so a spring scale between two equal hanging weights reads one weight. The force changes as the spring moves a block, so <i>a</i> is not constant: do not use the constant-acceleration equations.",
+    "Extra, not on the exam’s list: two identical springs side by side act like one of 2<i>k</i>; end to end, like ½<i>k</i>. Half of a spring has 2<i>k</i>."
+   ]
+  },
+  {
+   "id": "2.9",
+   "name": "Circular Motion",
+   "points": [
+    "Turning is accelerating, even at constant speed: <i>a</i><sub>c</sub> = <i>v</i><sup>2</sup>/<i>r</i>, toward the center (twice the speed, 4 times <i>a</i><sub>c</sub>). The velocity is along the tangent, so if the string breaks, the object goes straight on along the tangent, not outward.",
+    "If the speed changes too, there is also <i>a</i><sub>tan</sub> = (change in speed)/Δ<i>t</i> along the path; the net acceleration is √(<i>a</i><sub>c</sub><sup>2</sup> + <i>a</i><sub>tan</sub><sup>2</sup>). One lap takes the period <i>T</i> = 1/<i>f</i>, so <i>v</i> = 2π<i>r</i>/<i>T</i>.",
+    "The net force toward the center is <i>mv</i><sup>2</sup>/<i>r</i>, and real forces or parts of them supply it. Flat curve or turntable: static friction, so <i>v</i><sub>max</sub> = √(<i>μ</i><sub>s</sub><i>gr</i>) for any mass (0.80 and 50 m: 20 m/s). Conical pendulum, string at <i>θ</i> from the vertical: <i>F</i><sub>T</sub> cos <i>θ</i> = <i>mg</i> and <i>F</i><sub>T</sub> sin <i>θ</i> = <i>mv</i><sup>2</sup>/<i>r</i> (<i>F</i><sub>T</sub> is the tension).",
+    "Vertical circles, toward the center as +. Bottom: <i>F</i><sub>N</sub> − <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>. Top, inside a loop: <i>F</i><sub>N</sub> + <i>mg</i> = <i>mv</i><sup>2</sup>/<i>r</i>; at the slowest speed, √(<i>gr</i>), <i>F</i><sub>N</sub> = 0 and the net force is <i>mg</i>, not zero. Top of a hill: <i>mg</i> − <i>F</i><sub>N</sub> = <i>mv</i><sup>2</sup>/<i>r</i>, and a car leaves the road above √(<i>gr</i>). On a string, <i>F</i><sub>T</sub> replaces <i>F</i><sub>N</sub>.",
+    "Circular orbits: gravity is the whole inward force, so <i>v</i> = √(<i>GM</i>/<i>r</i>) and <i>T</i><sup>2</sup> = 4π<sup>2</sup><i>r</i><sup>3</sup>/(<i>GM</i>) (Kepler’s third law), whatever the satellite’s mass. At 4 times the <i>r</i>: half the speed, 8 times the period.",
+    "Banked curves can be on the AP exam, but your class has not covered them yet. At the one speed that needs no friction, tan <i>θ</i> = <i>v</i><sup>2</sup>/(<i>gr</i>)."
+   ]
+  }
+ ],
+ "examTypes": [
+  "Draw a free-body diagram, or choose the one with the right relative arrow lengths (ramp, slanted rope, elevator, top of a loop), then write Σ<i>F</i> = <i>ma</i> for each direction.",
+  "Third law and systems: name a force’s partner, compare the forces between unequal masses (car and truck, skaters), and say how the center of mass moves when only internal forces act.",
+  "Connected objects (blocks in contact, a cart and a hanging block, an Atwood machine, a block on a ramp): derive <i>a</i> and the tension or contact force in symbols, then check a limiting case.",
+  "Scale readings in an elevator, a spring in an elevator, and why astronauts seem weightless.",
+  "Friction: does it slide, which way does friction point, what happens at “just about to slip”; stacked boxes, slanted pulls and ramps.",
+  "Ratios: “the mass doubles, so …” for acceleration, gravity, <i>g</i> on another planet, the top speed on a curve, and the speed and period of an orbit.",
+  "What supplies the inward force: flat curves, conical pendulums, the top and bottom of loops, hills and orbits.",
+  "Labs: vary one thing and read a slope. <i>f</i><sub>k</sub> against <i>F</i><sub>N</sub> gives <i>μ</i><sub>k</sub>; force against stretch gives <i>k</i>; <i>a</i> against the hanging weight gives 1/<i>m</i><sub>total</sub> (move masses from the cart to the hanger, so the total stays the same)."
+ ],
+ "traps": [
+  "Writing <i>F</i><sub>N</sub> = <i>mg</i> every time. Find <i>F</i><sub>N</sub> from the forces perpendicular to the surface: it differs on ramps, with slanted pulls or pushes, in accelerating elevators and in vertical circles.",
+  "Using <i>f</i><sub>s</sub> = <i>μ</i><sub>s</sub><i>F</i><sub>N</sub> for anything at rest. That is only the limit, reached just before slipping; otherwise find static friction from Σ<i>F</i> = <i>ma</i>.",
+  "Setting the tension equal to the hanging weight while the system accelerates. Write Σ<i>F</i> = <i>ma</i> for the hanging block: if it accelerates downward, <i>T</i> is less than <i>mg</i>.",
+  "Saying the heavier or faster object pushes harder. The two forces of a pair are always equal; the masses make the accelerations differ.",
+  "Drawing a “force of motion”, a “centripetal force” or an outward force. Draw only forces you can trace to an object; the centripetal force is their sum toward the center.",
+  "Judging a scale reading by which way the elevator moves. Only the acceleration matters: moving down but slowing down, <i>a</i> points up and the scale reads more than <i>mg</i>.",
+  "Using the height above the surface as <i>r</i>, or forgetting to square it. Measure from the center: at height <i>R</i>, <i>r</i> = 2<i>R</i>, and the pull is 1/4, not 1/2."
+ ]
+}

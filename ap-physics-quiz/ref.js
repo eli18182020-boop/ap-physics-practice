@@ -20,7 +20,7 @@
     ] },
     { title: 'Unit 2: Force and translational dynamics', rows: [
       ['<i>a</i><sub>sys</sub> = Σ<i>F</i> ÷ <i>m</i><sub>sys</sub> = <i>F</i><sub>net</sub> ÷ <i>m</i><sub>sys</sub>', 'Newton’s second law, applied along each axis'],
-      ['|<i>F</i><sub>f</sub>| ≤ <i>μ</i>|<i>F</i><sub>N</sub>|', 'static friction: up to <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>; kinetic friction: equal to <i>μ</i><sub>k</sub><i>F</i><sub>N</sub>'],
+      ['|<i>F</i><sub>f</sub>| ≤ |<i>μF</i><sub>N</sub>|', 'static friction: up to <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>; kinetic friction: equal to <i>μ</i><sub>k</sub><i>F</i><sub>N</sub>'],
       ['<i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>', 'spring force (Hooke’s law), <i>k</i> = spring constant, Δ<i>x</i> = stretch or compression'],
       ['|<i>F</i><sub>g</sub>| = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub> ÷ <i>r</i><sup>2</sup>', 'gravitational force between two objects, <i>r</i> = center-to-center distance']
     ] },

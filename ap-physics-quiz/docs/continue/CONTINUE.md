@@ -1,22 +1,21 @@
 # Where the AP Physics 1 lessons stand (updated December 22, 2026)
 
 ## Done and live
-- Quick lessons (version 3) 1.1–1.5 and 2.1–2.6; the Unit 1 study guide; the equation sheet matched to the official
+- Quick lessons (version 3) 1.1–1.5 and 2.1–2.9 (all of Units 1 and 2); the Unit 1 and Unit 2 study guides; the equation sheet matched to the official
   printed one. The repository holds exactly what is live, plus this folder. Unfinished lessons, when there are any, are
   saved in `drafts/` here.
 
-## Next, in this order (the owner's order: finish Unit 2, then Unit 3, then 4–8)
-1. Write and review 2.7, 2.8, 2.9, then the Unit 2 study guide.
-2. For each of Units 3–8: check its outline in `docs/TOPICS.md` against College Board's course document (Units 1–2 are
+## Next, in this order (the owner's order: Unit 3, then 4–8)
+1. For each of Units 3–8: check its outline in `docs/TOPICS.md` against College Board's course document (Units 1–2 are
    checked, 3–8 are not), write and review its lessons, then its guide, review cards and formula entries.
-3. Practice questions for Units 3–8 (`questions-workflow.js`, then `merge-questions.js`). Use g = 10 m/s².
+2. Practice questions for Units 3–8 (`questions-workflow.js`, then `merge-questions.js`). Use g = 10 m/s².
 Publish in small batches as reviews finish. The owner pays in usage: run one workflow at a time.
 
 ## How to restart
 - Format: `docs/LESSONS_GUIDE.md`, "Version 3". Model lessons: `data/lessons/1.2.json` and `2.2.json`.
 - `scripts/quick-lessons-workflow.js` is the writer-and-reviewer workflow. Arguments for the next run:
-  `{"topics": ["2.7","2.8","2.9"], "written": [], "guides": [2], "feedback": "..."}` (`written`: complete drafts that only need a review),
-  then the same per unit with `"scope": [3]`, `"guides": [3]` and so on.
+  `{"topics": ["3.1","3.2","3.3","3.4","3.5"], "scope": [3], "guides": [3], "written": [], "model": "2.5 and 2.8", "feedback": "..."}`
+  (`written`: complete drafts that only need a review), then the same for each later unit.
 - The scripts expect the scratch folder of the original session (`S` in each file): `S/phys` is a working copy of this app
   (put the drafts in its `data/lessons/`), `S/conv` the browser tests (they are in `tools/` here as `browser-*.js`),
   `S/t9/ced/topics/X.Y.txt` the official text for each topic. If that folder is gone, copy this app to a new one, change

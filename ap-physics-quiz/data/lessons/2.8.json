@@ -1,0 +1,2174 @@
+{
+ "topic": "2.8",
+ "unit": 2,
+ "title": "Spring Forces",
+ "v": 3,
+ "minutes": 15,
+ "intro": "<p>Click a pen. The little spring inside pushes back on your thumb. Press farther, and it pushes back harder.</p><p>How much harder? And how do you know which way a spring will push or pull? One short rule answers both.</p>",
+ "goals": [
+  "Say which way a spring pushes or pulls.",
+  "Find a spring’s force from how far it is stretched or squeezed.",
+  "Read a spring’s stiffness from a graph.",
+  "Put a spring force on a free-body diagram and solve for an unknown."
+ ],
+ "before": [
+  "2.2",
+  "2.4",
+  "2.5"
+ ],
+ "sections": [
+  {
+   "title": "A spring pulls back or pushes back",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A block on a level floor is attached to a spring whose other end is fixed to a wall on the left. Three rows. Stretched: the end of the spring is 4 cm to the right of a dashed line, and the spring’s force on the block points left. Relaxed: the end of the spring is at the dashed line and there is no force. Squeezed: the end is 4 cm to the left of the line, and the force points right.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 8,
+         "y2": 60,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 300,
+         "y": 60
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          40.0
+         ],
+         "to": [
+          170,
+          40.0
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "id": "b60",
+         "x": 193.0,
+         "ground": 60,
+         "w": 46,
+         "h": 40,
+         "label": "block"
+        },
+        {
+         "k": "forces",
+         "on": "b60",
+         "accel": "skip",
+         "long": 60,
+         "list": [
+          {
+           "label": "<i>F</i><sub>s</sub>",
+           "dir": 180,
+           "size": 1,
+           "shift": 16
+          }
+         ]
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 98,
+         "y2": 150,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 300,
+         "y": 150
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          130.0
+         ],
+         "to": [
+          130,
+          130.0
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "id": "b150",
+         "x": 153.0,
+         "ground": 150,
+         "w": 46,
+         "h": 40,
+         "label": "block"
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 188,
+         "y2": 240,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 300,
+         "y": 240
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          220.0
+         ],
+         "to": [
+          90,
+          220.0
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "id": "b240",
+         "x": 113.0,
+         "ground": 240,
+         "w": 46,
+         "h": 40,
+         "label": "block"
+        },
+        {
+         "k": "forces",
+         "on": "b240",
+         "accel": "skip",
+         "long": 60,
+         "list": [
+          {
+           "label": "<i>F</i><sub>s</sub>",
+           "dir": 0,
+           "size": 1,
+           "shift": 0
+          }
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           130,
+           2
+          ],
+          [
+           130,
+           268
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          130,
+          78
+         ],
+         "to": [
+          170,
+          78
+         ]
+        },
+        {
+         "k": "text",
+         "x": 178,
+         "y": 79,
+         "text": "Δ<i>x</i> = +4 cm",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 178,
+         "y": 169,
+         "text": "Δ<i>x</i> = 0",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "measure",
+         "from": [
+          130,
+          258
+         ],
+         "to": [
+          90,
+          258
+         ]
+        },
+        {
+         "k": "text",
+         "x": 178,
+         "y": 259,
+         "text": "Δ<i>x</i> = −4 cm",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 40,
+         "text": "stretched",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 130,
+         "text": "relaxed",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 220,
+         "text": "squeezed",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        }
+       ],
+       "caption": "The dashed line marks where the relaxed spring ends. <i>F</i><sub>s</sub> is the spring’s force on the block (s for spring)."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Left alone, a spring sits at its <b>relaxed length</b>. It doesn’t push or pull. Stretch it, and it pulls back. Squeeze it, and it pushes back.</p><p>Δ<i>x</i> is how far its end has moved from the relaxed spot. Right is + here, so a stretch is + and a squeeze is −.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Which way?",
+     "html": "<p>The spring’s force always points back toward the relaxed spot. If nothing else pushes or pulls the block sideways, that spot is also its <b>equilibrium position</b>: the place where the forces on it balance.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>The spring is stretched, and the block is still moving <b>right</b>. Which way is the spring’s force on it?</p>",
+     "choices": [
+      "Right, the way it is moving",
+      "Right, because a stretched spring pushes outward",
+      "Left, toward the relaxed spot",
+      "Neither way, until the block turns around"
+     ],
+     "answer": 2,
+     "explain": "<p><b>A stretched spring pulls back, to the left.</b> The way the block moves doesn’t matter.</p><ul><li>A <em>squeezed</em> spring pushes outward.</li><li>The force is zero only at the relaxed spot.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "How hard? Hooke’s law",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same spring hangs from the ceiling three times. Empty, it is 10 cm long. With a 2 N weight it is 15 cm long, a stretch of 5 cm. With a 4 N weight it is 20 cm long, a stretch of 10 cm. A dashed line marks the relaxed length.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 16,
+         "x2": 320,
+         "y": 10
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           90
+          ],
+          [
+           290,
+           90
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          56,
+          10
+         ],
+         "to": [
+          56,
+          90
+         ],
+         "coils": 8,
+         "width": 9
+        },
+        {
+         "k": "text",
+         "x": 56,
+         "y": 222,
+         "text": "10 cm long",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          164,
+          10
+         ],
+         "to": [
+          164,
+          130
+         ],
+         "coils": 8,
+         "width": 9
+        },
+        {
+         "k": "block",
+         "x": 164,
+         "y": 144,
+         "w": 42,
+         "h": 28,
+         "label": "2 N"
+        },
+        {
+         "k": "measure",
+         "from": [
+          130,
+          130
+         ],
+         "to": [
+          130,
+          90
+         ],
+         "label": "5 cm"
+        },
+        {
+         "k": "text",
+         "x": 164,
+         "y": 222,
+         "text": "15 cm long",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          272,
+          10
+         ],
+         "to": [
+          272,
+          170
+         ],
+         "coils": 8,
+         "width": 9
+        },
+        {
+         "k": "block",
+         "x": 272,
+         "y": 184,
+         "w": 42,
+         "h": 28,
+         "label": "4 N"
+        },
+        {
+         "k": "measure",
+         "from": [
+          238,
+          170
+         ],
+         "to": [
+          238,
+          90
+         ],
+         "label": "10 cm"
+        },
+        {
+         "k": "text",
+         "x": 272,
+         "y": 222,
+         "text": "20 cm long",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "The same spring, three times. Each weight hangs at rest. The dashed line marks where the empty spring ends."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Twice the weight gives twice the stretch. But the whole length doesn’t double: 15 cm becomes only 20 cm. So use the <b>stretch</b>, never the whole length.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i> comes from",
+     "start": "<p><b>Hooke’s law</b> comes from measuring. At rest, the spring’s pull balances the weight. So the weight tells you the pull.</p>",
+     "steps": [
+      {
+       "text": "<p>Hang more weights and graph the pull against the stretch. The points make a straight line through zero. So the two are <b>proportional</b>: double one, and the other doubles. (∝ means “is proportional to.”)</p>",
+       "eq": "<i>F</i><sub>s</sub> ∝ Δ<i>x</i>",
+       "figures": [
+        {
+         "type": "xy",
+         "alt": "Pull of the spring against its stretch: points at 0, 2, 4, 6 and 8 newtons for stretches of 0, 0.05, 0.10, 0.15 and 0.20 meters, on a straight line through zero.",
+         "xLabel": "Stretch (m)",
+         "yLabel": "Spring’s pull (N)",
+         "x": {
+          "min": 0,
+          "max": 0.2,
+          "ticks": [
+           0,
+           0.05,
+           0.1,
+           0.15,
+           0.2
+          ]
+         },
+         "y": {
+          "min": 0,
+          "max": 8,
+          "ticks": [
+           0,
+           2,
+           4,
+           6,
+           8
+          ]
+         },
+         "series": [
+          {
+           "pts": [
+            [
+             0,
+             0
+            ],
+            [
+             0.05,
+             2
+            ],
+            [
+             0.1,
+             4
+            ],
+            [
+             0.15,
+             6
+            ],
+            [
+             0.2,
+             8
+            ]
+           ],
+           "mode": "points line"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Divide any pull by its stretch, in meters. You always get the same number: here, 40 newtons for each meter.</p>",
+       "eq": "(2 N)/(0.05 m) = (4 N)/(0.10 m) = 40 N/m"
+      },
+      {
+       "text": "<p>That number is the <b>spring constant</b>, <i>k</i>: how stiff the spring is. Multiply both sides by Δ<i>x</i> to get the size of the force.</p>",
+       "eq": "<i>k</i> = <i>F</i><sub>s</sub>/Δ<i>x</i>  →  <i>F</i><sub>s</sub> = <i>k</i>Δ<i>x</i>"
+      },
+      {
+       "text": "<p>So far, that’s only the size. The force points back, opposite to Δ<i>x</i>, and a minus sign says so.</p>",
+       "eq": "<i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>"
+      }
+     ],
+     "result": "<i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>s</sub>",
+       "means": "the spring’s force on the object",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>k</i>",
+       "means": "spring constant (stiffness)",
+       "unit": "N/m"
+      },
+      {
+       "sym": "Δ<i>x</i>",
+       "means": "stretch (+) or squeeze (−) from the relaxed length",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>An <b>ideal spring</b>: it follows this rule and has almost no mass. Treat every spring as ideal unless you’re told otherwise.</p>",
+     "sense": "<p>Stretch it right: Δ<i>x</i> is +, so <i>F</i><sub>s</sub> is −, to the left. Relaxed: both are 0.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Squeeze it, then stretch it",
+     "intro": "<p>A minus force points left. The line slopes down because the force is always opposite to Δ<i>x</i>.</p>",
+     "params": [
+      {
+       "id": "d",
+       "label": "Stretch (+) or squeeze (−)",
+       "sym": "Δ<i>x</i>",
+       "min": -10,
+       "max": 10,
+       "step": 1,
+       "value": -10,
+       "unit": "cm"
+      },
+      {
+       "id": "k",
+       "label": "Spring constant",
+       "sym": "<i>k</i>",
+       "min": 20,
+       "max": 80,
+       "step": 20,
+       "value": 40,
+       "unit": "N/m"
+      }
+     ],
+     "values": [
+      {
+       "id": "F",
+       "label": "Spring’s force on the block",
+       "sym": "<i>F</i><sub>s</sub>",
+       "expr": "0 - k*d/100",
+       "unit": "N",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Spring’s force against stretch: a straight line through zero that slopes down to the right. At {d|0} cm the force is {F|1} N.",
+       "xLabel": "Stretch Δ<i>x</i> (cm)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": -10,
+        "max": 10,
+        "ticks": [
+         -10,
+         -5,
+         0,
+         5,
+         10
+        ]
+       },
+       "y": {
+        "min": -8,
+        "max": 8,
+        "ticks": [
+         -8,
+         -4,
+         0,
+         4,
+         8
+        ]
+       },
+       "curves": [
+        {
+         "name": "force",
+         "y": "0 - k*x/100"
+        }
+       ],
+       "points": [
+        {
+         "x": "d",
+         "y": "F",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A block attached to a spring on a wall at its left. The end of the spring is {d|0} cm from its relaxed spot, marked by a dashed line. The force arrow on the block stands for {F|1} N; it points left when the spring is stretched and right when it is squeezed.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 10,
+         "y2": 74,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 300,
+         "y": 74
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           130,
+           0
+          ],
+          [
+           130,
+           92
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          52
+         ],
+         "to": [
+          "=130+4*d",
+          52
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "x": "=153+4*d",
+         "ground": 74,
+         "w": 46,
+         "h": 44
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=if(F>0, 176+4*d, 130+4*d)",
+          37
+         ],
+         "to": [
+          "=if(F>0, 176+4*d, 130+4*d)+9*F",
+          37
+         ],
+         "kind": "force"
+        }
+       ],
+       "caption": "The dashed line marks the relaxed spot. The arrow is the spring’s force on the block."
+      }
+     ],
+     "play": {
+      "param": "d",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. The push shrinks to zero at the relaxed spot, then becomes a pull to the left.</p>",
+      "<p>Set Δ<i>x</i> to 5 cm, then 10 cm. Twice the stretch, twice the force: −2 N, then −4 N.</p>",
+      "<p>Now raise <i>k</i> to 80 N/m. Twice as stiff, twice the force, and a steeper line.</p>"
+     ]
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up Hooke’s law",
+     "intro": "<p>Find the size, <i>k</i>Δ<i>x</i>. Then ask which way is back to relaxed.</p>",
+     "items": [
+      {
+       "title": "Click a pen",
+       "situation": "<p>A pen’s spring has <i>k</i> = 300 N/m. You squeeze it 5 mm. How hard does it push?</p>",
+       "setup": [
+        "5 mm = 0.005 m",
+        "<i>k</i>Δ<i>x</i> = (300 N/m)(0.005 m) = 1.5 N"
+       ],
+       "note": "<p>It pushes out, against your thumb.</p>"
+      },
+      {
+       "title": "Find <i>k</i> with a ruler",
+       "situation": "<p>A relaxed spring is 8 cm long. A 6 N pull makes it 11 cm long. Find <i>k</i>.</p>",
+       "setup": [
+        "Δ<i>x</i> = 11 cm − 8 cm = 3 cm = 0.03 m",
+        "<i>k</i> = (6 N)/(0.03 m) = 200 N/m"
+       ]
+      },
+      {
+       "title": "A spring on each side",
+       "situation": "<p>Each spring has <i>k</i> = 50 N/m and starts relaxed. You move the block 0.10 m to the right. What total force do they exert on it?</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A block sits between two walls with a spring on each side. It has been moved 0.10 m to the right of a dashed line, so the left spring is stretched and the right spring is squeezed.",
+         "items": [
+          {
+           "k": "wall",
+           "x": 20,
+           "y1": 14,
+           "y2": 74,
+           "side": "left"
+          },
+          {
+           "k": "wall",
+           "x": 300,
+           "y1": 14,
+           "y2": 74,
+           "side": "right"
+          },
+          {
+           "k": "ground",
+           "x1": 20,
+           "x2": 300,
+           "y": 74
+          },
+          {
+           "k": "spring",
+           "from": [
+            20,
+            54
+           ],
+           "to": [
+            177,
+            54
+           ],
+           "coils": 8,
+           "width": 8
+          },
+          {
+           "k": "spring",
+           "from": [
+            223,
+            54
+           ],
+           "to": [
+            300,
+            54
+           ],
+           "coils": 8,
+           "width": 8
+          },
+          {
+           "k": "block",
+           "x": 200,
+           "ground": 74,
+           "w": 46,
+           "h": 40
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             160,
+             8
+            ],
+            [
+             160,
+             96
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             200,
+             78
+            ],
+            [
+             200,
+             96
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            160,
+            92
+           ],
+           "to": [
+            200,
+            92
+           ]
+          },
+          {
+           "k": "text",
+           "x": 208,
+           "y": 93,
+           "text": "0.10 m",
+           "size": 12,
+           "anchor": "start"
+          }
+         ],
+         "caption": "The dashed line marks where the middle of the block sat when both springs were relaxed."
+        }
+       ],
+       "setup": [
+        "each force: (50 N/m)(0.10 m) = 5 N",
+        "left spring, stretched: pulls left",
+        "right spring, squeezed: pushes left",
+        "total = 10 N, left"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A relaxed spring is 20 cm long. With a 3 N weight hanging at rest, it is 26 cm long. How long is it with 6 N?</p>",
+     "choices": [
+      "12 cm",
+      "32 cm",
+      "38 cm",
+      "52 cm"
+     ],
+     "answer": 1,
+     "explain": "<p><b>3 N stretches it 6 cm, so 6 N stretches it 12 cm. Its length is 20 cm + 12 cm = 32 cm.</b></p><ul><li>12 cm is only the stretch.</li><li>38 cm adds 12 cm to 26 cm, not to the relaxed length.</li><li>52 cm doubles the whole length.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: a spring scale pulled from both ends",
+     "q": "<p>A light spring scale is pulled by two strings. Each string runs over a frictionless pulley to a 20 N weight. What does the scale read?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A spring scale lies on a table between two strings. Each string runs over a pulley at the edge of the table and holds a 20 N weight.",
+       "items": [
+        {
+         "k": "table",
+         "x": 60,
+         "y": 60,
+         "w": 200,
+         "h": 110
+        },
+        {
+         "k": "pulley",
+         "x": 48,
+         "y": 52,
+         "r": 11
+        },
+        {
+         "k": "pulley",
+         "x": 272,
+         "y": 52,
+         "r": 11
+        },
+        {
+         "k": "rect",
+         "x": 126,
+         "y": 30,
+         "w": 68,
+         "h": 22,
+         "label": "scale"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           126,
+           41
+          ],
+          [
+           48,
+           41
+          ]
+         ]
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           37,
+           52
+          ],
+          [
+           37,
+           104
+          ]
+         ]
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           194,
+           41
+          ],
+          [
+           272,
+           41
+          ]
+         ]
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           283,
+           52
+          ],
+          [
+           283,
+           104
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 37,
+         "y": 118,
+         "w": 42,
+         "h": 28,
+         "label": "20 N"
+        },
+        {
+         "k": "block",
+         "x": 283,
+         "y": 118,
+         "w": 42,
+         "h": 28,
+         "label": "20 N"
+        }
+       ],
+       "caption": "Everything is at rest."
+      }
+     ],
+     "choices": [
+      "0 N",
+      "10 N",
+      "20 N",
+      "40 N"
+     ],
+     "answer": 2,
+     "explain": "<p><b>A scale reads the pull on one end of its spring.</b> Each weight is at rest, so its string pulls with 20 N.</p><ul><li>0 N is the <em>net</em> force on the scale.</li><li>40 N adds both ends. But even a scale hooked to a wall is pulled from both ends: the wall pulls back with 20 N.</li><li>10 N splits one weight between two strings.</li></ul>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Stiff or soft? Read <i>k</i> from a graph",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "xLabel": "Stretch (m)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": 0,
+        "max": 0.2,
+        "ticks": [
+         0,
+         0.05,
+         0.1,
+         0.15,
+         0.2
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.1,
+           10
+          ]
+         ],
+         "mode": "line",
+         "name": "spring A"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.2,
+           5
+          ]
+         ],
+         "mode": "line",
+         "name": "spring B",
+         "dash": true
+        }
+       ],
+       "alt": "Force against stretch for two springs. Spring A is a steep line from zero to 10 N at 0.10 m. Spring B is a shallow line from zero to 5 N at 0.20 m.",
+       "caption": "<b>Graph 1.</b> Two springs, with force on the vertical axis."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>This graph shows only the <em>size</em> of the force, so the lines go up. Slope is rise ÷ run. Here that is force ÷ stretch, which is <i>k</i>.</p><ul><li>Spring A: (10 N)/(0.10 m) = 100 N/m. Steep, so stiff.</li><li>Spring B: (5 N)/(0.20 m) = 25 N/m. Not steep, so soft.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "xLabel": "Force (N)",
+       "yLabel": "Stretch (m)",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 0.2,
+        "ticks": [
+         0,
+         0.05,
+         0.1,
+         0.15,
+         0.2
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           10,
+           0.1
+          ]
+         ],
+         "mode": "line",
+         "name": "spring A"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           5,
+           0.2
+          ]
+         ],
+         "mode": "line",
+         "name": "spring B",
+         "dash": true
+        }
+       ],
+       "alt": "The same two springs with stretch on the vertical axis and force on the horizontal axis. Now spring B is the steep line, from zero to 0.20 m at 5 N, and spring A is the shallow line, from zero to 0.10 m at 10 N.",
+       "caption": "<b>Graph 2.</b> The same springs, with the axes swapped."
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “the steepest line is always the stiffest spring”",
+     "html": "<p>In graph 2 the slope is stretch ÷ force, which is 1/<i>k</i>. There, the steepest line is the <em>softest</em> spring. Read the axis labels first.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>The same weight hangs at rest from spring A, then from spring B. How do the stretches compare?</p>",
+     "choices": [
+      "B stretches 4 times as far",
+      "B stretches 2 times as far",
+      "They stretch the same",
+      "A stretches 4 times as far"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Δ<i>x</i> = <i>F</i><sub>s</sub>/<i>k</i>, and B’s <i>k</i> is a quarter of A’s. So B stretches 4 times as far.</b></p><ul><li>“2 times” compares the ends of the lines, where the forces are different.</li><li>The same weight means the same force, not the same stretch.</li><li>A is stiffer, so it stretches less.</li></ul>"
+    },
+    {
+     "kind": "detail",
+     "title": "Units and typical sizes",
+     "html": "<ul><li><i>k</i> is in N/m, so change centimeters to meters first.</li><li>A Slinky: about 1 N/m. A pen’s spring: a few hundred. A car’s spring: tens of thousands.</li><li>Capital <i>F</i><sub>s</sub> is a spring’s force. Small <i>f</i><sub>s</sub> is static friction.</li></ul>"
+    },
+    {
+     "kind": "lab",
+     "title": "In the lab: measure a spring’s <i>k</i>",
+     "html": "<ul><li><b>Set up.</b> Hang the spring next to a ruler. Mark where its end sits with nothing on it.</li><li><b>Change</b> the hanging weight. <b>Measure</b> the stretch from your mark, once the weight is at rest. Use at least five weights.</li><li><b>Graph</b> weight against stretch and draw the best-fit line. The slope is <i>k</i>. In the graph below: (5.0 N − 0)/(0.20 m − 0) = 25 N/m.</li><li><b>Plotted the whole length instead?</b> The slope is still <i>k</i>, but the line meets the length axis at the relaxed length, not at zero.</li><li><b>Watch out.</b> Read the ruler at eye level. Don’t hang so much that the spring stays stretched for good.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Hanging weight against stretch: five data points close to a straight best-fit line that goes from zero to 5.0 N at 0.20 m.",
+       "caption": "The best-fit line passes through zero and (0.20 m, 5.0 N).",
+       "xLabel": "Stretch (m)",
+       "yLabel": "Hanging weight (N)",
+       "x": {
+        "min": 0,
+        "max": 0.25,
+        "ticks": [
+         0,
+         0.05,
+         0.1,
+         0.15,
+         0.2,
+         0.25
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.039,
+           1
+          ],
+          [
+           0.082,
+           2
+          ],
+          [
+           0.12,
+           3
+          ],
+          [
+           0.158,
+           4
+          ],
+          [
+           0.201,
+           5
+          ]
+         ],
+         "mode": "points",
+         "name": "data"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.24,
+           6
+          ]
+         ],
+         "mode": "line",
+         "name": "best fit"
+        }
+       ]
+      }
+     ],
+     "title": "Data from the spring lab",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "A spring on a free-body diagram",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same block on the same spring at three heights. Too high: the spring is stretched a little, its upward pull is half as long as the weight, and the acceleration points down. Balanced: the pull and the weight are equally long. Too low: the pull is one and a half times as long as the weight, and the acceleration points up. A dashed line marks the relaxed length.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 16,
+         "x2": 322,
+         "y": 10
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           60
+          ],
+          [
+           296,
+           60
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          52,
+          10
+         ],
+         "to": [
+          52,
+          84.0
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "id": "h0",
+         "x": 52,
+         "y": 99.0,
+         "w": 52,
+         "h": 30
+        },
+        {
+         "k": "forces",
+         "on": "h0",
+         "accel": "skip",
+         "long": 40,
+         "list": [
+          {
+           "label": "<i>F</i><sub>s</sub>",
+           "dir": 90,
+           "size": 0.5,
+           "shift": 18
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 236,
+         "text": "too high",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          94,
+          86.0
+         ],
+         "to": [
+          94,
+          112.0
+         ],
+         "kind": "acc",
+         "label": "<i>a</i>"
+        },
+        {
+         "k": "spring",
+         "from": [
+          160,
+          10
+         ],
+         "to": [
+          160,
+          108
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "id": "h1",
+         "x": 160,
+         "y": 123,
+         "w": 52,
+         "h": 30
+        },
+        {
+         "k": "forces",
+         "on": "h1",
+         "accel": "skip",
+         "long": 40,
+         "list": [
+          {
+           "label": "<i>F</i><sub>s</sub>",
+           "dir": 90,
+           "size": 1,
+           "shift": 18
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": 236,
+         "text": "balanced",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          262,
+          10
+         ],
+         "to": [
+          262,
+          132.0
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "id": "h2",
+         "x": 262,
+         "y": 147.0,
+         "w": 52,
+         "h": 30
+        },
+        {
+         "k": "forces",
+         "on": "h2",
+         "accel": "skip",
+         "long": 60.0,
+         "list": [
+          {
+           "label": "<i>F</i><sub>s</sub>",
+           "dir": 90,
+           "size": 1.5,
+           "shift": 18
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 236,
+         "text": "too low",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          304,
+          160.0
+         ],
+         "to": [
+          304,
+          134.0
+         ],
+         "kind": "acc",
+         "label": "<i>a</i>"
+        }
+       ],
+       "caption": "One block, just after you let go of it at three heights. Orange arrows show its acceleration. The dashed line marks where the relaxed spring ends."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Two forces act on a hanging block: the spring’s pull <i>F</i><sub>s</sub> and its weight <i>F</i><sub>g</sub>.</p><ul><li><b>Too high:</b> a small stretch, so a weak pull. Gravity wins.</li><li><b>Too low:</b> a big stretch, so a strong pull. The spring wins.</li><li><b>In between,</b> they balance. This is the block’s equilibrium position. Both orange arrows point toward it.</li></ul><p>The spring is <em>not</em> relaxed there. It is stretched just enough to hold the weight.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "How far does a hanging block stretch the spring?",
+     "start": "<p>A block of mass <i>m</i> hangs at rest from a spring. Up is +.</p>",
+     "steps": [
+      {
+       "text": "<p>At rest, the forces balance (topic 2.4).</p>",
+       "eq": "<i>F</i><sub>s</sub> − <i>mg</i> = 0",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "alt": "Free-body diagram of the hanging block as a dot: the spring’s force F s up and the weight m g down, equally long.",
+         "caption": "At rest: two equal arrows.",
+         "accel": 0,
+         "long": 56,
+         "forces": [
+          {
+           "label": "<i>F</i><sub>s</sub> (spring)",
+           "dir": 90,
+           "size": 1
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> = <i>mg</i> (Earth)",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>The spring is stretched down, so it pulls up: +<i>k</i>Δ<i>x</i>. Put that in, and add <i>mg</i> to both sides.</p>",
+       "eq": "<i>k</i>Δ<i>x</i> = <i>mg</i>"
+      },
+      {
+       "text": "<p>Divide by <i>k</i>.</p>",
+       "eq": "Δ<i>x</i> = <i>mg</i>/<i>k</i>"
+      }
+     ],
+     "result": "Δ<i>x</i> = <i>mg</i>/<i>k</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "Δ<i>x</i>",
+       "means": "stretch from the relaxed length",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>mg</i>",
+       "means": "weight of the block",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>k</i>",
+       "means": "spring constant",
+       "unit": "N/m"
+      }
+     ],
+     "when": "<p>The block hangs at rest, and only the spring and gravity act on it.</p>",
+     "sense": "<p>A 0.5 kg block weighs 5 N. With <i>k</i> = 100 N/m, the stretch is (5 N)/(100 N/m) = 0.05 m, or 5 cm.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Let go of the block",
+     "problem": "<p>A 2 kg block is on a frictionless floor. Its spring has <i>k</i> = 100 N/m. You pull the block 0.10 m to the right and let go.</p><p>(a) What is its acceleration right after you let go?<br>(b) How do its acceleration and speed change on the way back to the relaxed spot?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A 2 kg block on a frictionless floor is attached to a spring on the wall at its left. The end of the spring is 0.10 m to the right of a dashed line that marks its relaxed spot.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 14,
+         "y2": 74,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 290,
+         "y": 74
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          54
+         ],
+         "to": [
+          180,
+          54
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "x": 206,
+         "ground": 74,
+         "w": 52,
+         "h": 40,
+         "label": "2 kg"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           130,
+           16
+          ],
+          [
+           130,
+           98
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           180,
+           76
+          ],
+          [
+           180,
+           98
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          130,
+          92
+         ],
+         "to": [
+          180,
+          92
+         ]
+        },
+        {
+         "k": "text",
+         "x": 188,
+         "y": 93,
+         "text": "0.10 m",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 8,
+         "text": "relaxed spot",
+         "size": 12,
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>The floor’s push balances the weight. So the spring’s force is the net force.</p>",
+      "<p><i>k</i>Δ<i>x</i> = (100 N/m)(0.10 m) = 10 N, to the left.</p>",
+      "<p><i>a</i> = Σ<i>F</i>/<i>m</i> = (10 N)/(2 kg) = 5 m/s<sup>2</sup>, to the left.</p>",
+      "<p>On the way back, Δ<i>x</i> shrinks, so the force and the acceleration shrink too. But both still point left, the way the block moves, so it keeps speeding up.</p>"
+     ],
+     "answer": "<p>(a) 5 m/s<sup>2</sup>, left. (b) The acceleration shrinks to 0 at the relaxed spot. Until then, the speed grows.</p><p><i>a</i> isn’t constant, so don’t use the constant-acceleration equations.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the block just after it is let go: the spring’s force, 10 N, to the left; the normal force, 20 N, up; the weight, 20 N, down. The acceleration points left.",
+       "caption": "Right after you let go.",
+       "accel": {
+        "dir": 180
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>s</sub> = 10 N (spring)",
+         "dir": 180,
+         "size": 10
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> = 20 N (floor)",
+         "dir": 90,
+         "size": 20
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 20 N (Earth)",
+         "dir": 270,
+         "size": 20
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "A spring on a ramp",
+     "problem": "<p>A spring holds a block of mass <i>m</i> at rest on a frictionless ramp. Draw the free-body diagram. Then derive the stretch Δ<i>x</i>, using <i>m</i>, <i>k</i>, <i>θ</i> and <i>g</i>.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A block rests on a ramp that rises to the right at angle theta. A spring runs along the ramp from the block up to a post at the top.",
+       "items": [
+        {
+         "k": "incline",
+         "id": "r",
+         "x": 10,
+         "y": 160,
+         "w": 250,
+         "angle": 30
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           240.0,
+           27.2
+          ],
+          [
+           223.0,
+           -2.2
+          ]
+         ]
+        },
+        {
+         "k": "spring",
+         "from": [
+          136.6,
+          69.6
+         ],
+         "to": [
+          232.5,
+          14.2
+         ],
+         "coils": 8,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "id": "b",
+         "on": "r",
+         "at": 0.46,
+         "w": 44,
+         "h": 30,
+         "label": "<i>m</i>"
+        },
+        {
+         "k": "text",
+         "x": 223.0,
+         "y": -11.2,
+         "text": "post",
+         "size": 12,
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Three forces: the spring pulls up the ramp, gravity pulls straight down, and the ramp pushes straight out from its surface.</p>",
+      "<p>Only part of gravity pulls down the ramp: <i>mg</i> sin <i>θ</i> (topic 2.2). The steeper the ramp, the bigger it is.</p>",
+      "<p>At rest, the forces along the ramp balance. Up the ramp is +:<br><i>k</i>Δ<i>x</i> − <i>mg</i> sin <i>θ</i> = 0</p>",
+      "<p>Add <i>mg</i> sin <i>θ</i> to both sides, then divide by <i>k</i>.</p>"
+     ],
+     "answer": "<p>Δ<i>x</i> = (<i>mg</i> sin <i>θ</i>)/<i>k</i></p><p>Check: if <i>θ</i> = 90°, the ramp is straight up and sin 90° = 1. You get <i>mg</i>/<i>k</i>, a hanging block.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the block on the ramp: the spring’s force up along the ramp, the normal force straight out from the ramp, and the weight straight down.",
+       "caption": "Draw gravity whole, not split into parts.",
+       "accel": 0,
+       "forces": [
+        {
+         "label": "<i>F</i><sub>s</sub> (spring)",
+         "dir": 30,
+         "size": 0.5
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> (ramp)",
+         "dir": 120,
+         "size": 0.8660254
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> (Earth)",
+         "dir": 270,
+         "size": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Find <i>k</i>”:</b> use the slope of the best-fit line, not one data point.</li><li><b>“Draw the forces”:</b> one arrow for the spring, labeled <i>F</i><sub>s</sub>, back toward the relaxed spot.</li><li><b>“Derive”:</b> start with Σ<i>F</i> = <i>m</i><i>a</i>. At rest, <i>a</i> = 0. Then write <i>k</i>Δ<i>x</i> for the spring’s force.</li><li><b>“Justify”:</b> say what stays the same. “<i>k</i> is the same and the force doubled, so the stretch doubled.”</li></ul>"
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: which pulls harder, a soft spring or a stiff one?",
+     "q": "<p>A 3 kg block hangs at rest from a soft spring. Then you hang it at rest from a stiff one. Which spring pulls harder on it?</p>",
+     "choices": [
+      "The stiff one, because its <i>k</i> is bigger",
+      "The soft one, because it stretches more",
+      "Neither: at equilibrium, a spring doesn’t pull",
+      "They pull equally hard, 30 N each"
+     ],
+     "answer": 3,
+     "explain": "<p><b>At rest, the pull must balance the weight: (3 kg)(10 m/s<sup>2</sup>) = 30 N.</b></p><ul><li>The soft spring stretches more and the stiff one less, but both reach 30 N.</li><li>At equilibrium the <em>net</em> force is zero, not the spring’s force.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "demo",
+     "title": "Hang a block: change its mass and the spring",
+     "intro": "<p>The block hangs at rest. Each arrow is a force on it.</p>",
+     "params": [
+      {
+       "id": "m",
+       "label": "Mass of the block",
+       "sym": "<i>m</i>",
+       "min": 0.2,
+       "max": 1,
+       "step": 0.2,
+       "value": 0.4,
+       "unit": "kg"
+      },
+      {
+       "id": "k",
+       "label": "Spring constant",
+       "sym": "<i>k</i>",
+       "min": 50,
+       "max": 200,
+       "step": 50,
+       "value": 100,
+       "unit": "N/m"
+      }
+     ],
+     "values": [
+      {
+       "id": "W",
+       "label": "Weight",
+       "sym": "<i>mg</i>",
+       "expr": "m*10",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "d",
+       "label": "Stretch",
+       "sym": "Δ<i>x</i>",
+       "expr": "100*m*10/k",
+       "unit": "cm",
+       "digits": 1
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A {m|1} kg block hangs at rest from a spring with constant {k|0} N/m. The spring is stretched {d|1} cm below the dashed line that marks its relaxed length. The spring’s pull up and the weight down are both {W|0} N.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 20,
+         "x2": 250,
+         "y": 10
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           70
+          ],
+          [
+           180,
+           70
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "spring",
+         "from": [
+          110,
+          10
+         ],
+         "to": [
+          110,
+          "=70+7*d"
+         ],
+         "coils": 8,
+         "width": 9
+        },
+        {
+         "k": "block",
+         "x": 110,
+         "y": "=86+7*d",
+         "w": 70,
+         "h": 32,
+         "label": "{m|1} kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          135,
+          "=70+7*d"
+         ],
+         "to": [
+          135,
+          "=70+7*d-5*W"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          110,
+          "=102+7*d"
+         ],
+         "to": [
+          110,
+          "=102+7*d+5*W"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "measure",
+         "from": [
+          60,
+          "=70+7*d"
+         ],
+         "to": [
+          60,
+          70
+         ]
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 82,
+         "text": "{d|1} cm",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "line",
+         "from": [
+          20,
+          296
+         ],
+         "to": [
+          250,
+          296
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 135,
+         "y": 308,
+         "text": "floor",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "Up: the spring, {W|0} N. Down: Earth, {W|0} N."
+      }
+     ],
+     "notice": [
+      "<p>Raise the mass from 0.4 to 0.8 kg. The stretch doubles, from 4.0 to 8.0 cm.</p>",
+      "<p>Now raise <i>k</i> from 100 to 200 N/m. The stretch drops back to 4.0 cm.</p>",
+      "<p>Try any setting. The two arrows always match, because the block is at rest.</p>"
+     ],
+     "more": true
+    },
+    {
+     "kind": "setups",
+     "title": "More springs: an elevator, a car, and a block let go too high",
+     "intro": "<p>Same method: draw the forces, then write Newton’s second law.</p>",
+     "items": [
+      {
+       "title": "In an elevator",
+       "situation": "<p>A 0.50 kg bag hangs from a spring with <i>k</i> = 100 N/m in an elevator. The elevator speeds up at 2.0 m/s<sup>2</sup>, upward. The bag moves along with it. How far is the spring stretched?</p>",
+       "setup": [
+        "<i>k</i>Δ<i>x</i> − <i>mg</i> = <i>m</i><i>a</i>",
+        "<i>k</i>Δ<i>x</i> = <i>m</i>(<i>g</i> + <i>a</i>) = (0.50 kg)(12 m/s<sup>2</sup>) = 6.0 N",
+        "Δ<i>x</i> = (6.0 N)/(100 N/m) = 0.060 m"
+       ],
+       "note": "<p>At rest it was 0.050 m. The spring has to pull harder than the weight to speed the bag up.</p>"
+      },
+      {
+       "title": "Four springs share the load",
+       "situation": "<p>An 80 kg driver gets into a parked car. It sinks 1.0 cm on four equal springs that share his weight. Find <i>k</i> for each one.</p>",
+       "setup": [
+        "force on each = (800 N)/4 = 200 N",
+        "<i>k</i> = (200 N)/(0.010 m) = 20,000 N/m"
+       ]
+      },
+      {
+       "title": "Let go too high",
+       "situation": "<p>A block of mass <i>m</i> on a hanging spring would balance at a stretch of <i>mg</i>/<i>k</i>. You let it go from rest at <b>half</b> that stretch. Find its acceleration.</p>",
+       "setup": [
+        "spring’s pull = <i>k</i> × ½(<i>mg</i>/<i>k</i>) = ½<i>mg</i>",
+        "down is +: <i>mg</i> − ½<i>mg</i> = <i>m</i><i>a</i>",
+        "<i>a</i> = ½<i>g</i>, down"
+       ],
+       "note": "<p>Gravity still wins there, so it moves down toward its equilibrium position.</p>"
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "derive",
+     "title": "Beyond the exam: two springs together",
+     "beyond": true,
+     "start": "<p>This isn’t on the exam’s list, but some classes teach it. Two equal springs, each with constant <i>k</i>, hold a weight <i>W</i> at rest. How stiff is the pair?</p>",
+     "steps": [
+      {
+       "text": "<p><b>Side by side,</b> each spring holds half the weight. So each one stretches half as far as a single spring would.</p>",
+       "eq": "Δ<i>x</i> = (½<i>W</i>)/<i>k</i>  →  <i>k</i><sub>pair</sub> = <i>W</i>/Δ<i>x</i> = 2<i>k</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Three ways to hold the same weight W: one spring; two springs side by side, which stretch half as much; and two springs end to end, where each spring stretches as much as the single one.",
+         "items": [
+          {
+           "k": "ceiling",
+           "x1": 10,
+           "x2": 320,
+           "y": 10
+          },
+          {
+           "k": "spring",
+           "from": [
+            50,
+            10
+           ],
+           "to": [
+            50,
+            94
+           ],
+           "coils": 7,
+           "width": 8
+          },
+          {
+           "k": "block",
+           "x": 50,
+           "y": 108,
+           "w": 40,
+           "h": 28,
+           "label": "<i>W</i>"
+          },
+          {
+           "k": "spring",
+           "from": [
+            142,
+            10
+           ],
+           "to": [
+            142,
+            79.0
+           ],
+           "coils": 7,
+           "width": 8
+          },
+          {
+           "k": "spring",
+           "from": [
+            178,
+            10
+           ],
+           "to": [
+            178,
+            79.0
+           ],
+           "coils": 7,
+           "width": 8
+          },
+          {
+           "k": "block",
+           "x": 160,
+           "y": 93.0,
+           "w": 64,
+           "h": 28,
+           "label": "<i>W</i>"
+          },
+          {
+           "k": "spring",
+           "from": [
+            272,
+            10
+           ],
+           "to": [
+            272,
+            94
+           ],
+           "coils": 7,
+           "width": 8
+          },
+          {
+           "k": "spring",
+           "from": [
+            272,
+            94
+           ],
+           "to": [
+            272,
+            178
+           ],
+           "coils": 7,
+           "width": 8
+          },
+          {
+           "k": "dot",
+           "x": 272,
+           "y": 94,
+           "r": 3
+          },
+          {
+           "k": "block",
+           "x": 272,
+           "y": 192,
+           "w": 40,
+           "h": 28,
+           "label": "<i>W</i>"
+          },
+          {
+           "k": "text",
+           "x": 50,
+           "y": 226,
+           "text": "one spring",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 160,
+           "y": 226,
+           "text": "side by side",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 272,
+           "y": 226,
+           "text": "end to end",
+           "size": 12,
+           "muted": true
+          }
+         ],
+         "caption": "The same weight each time."
+        }
+       ]
+      },
+      {
+       "text": "<p><b>End to end,</b> each spring holds the whole weight. Each one stretches by the full <i>W</i>/<i>k</i>, and the stretches add.</p>",
+       "eq": "Δ<i>x</i> = <i>W</i>/<i>k</i> + <i>W</i>/<i>k</i> = 2<i>W</i>/<i>k</i>  →  <i>k</i><sub>pair</sub> = ½<i>k</i>"
+      }
+     ],
+     "result": "side by side: <i>k</i><sub>pair</sub> = 2<i>k</i>;  end to end: <i>k</i><sub>pair</sub> = ½<i>k</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>k</i><sub>pair</sub>",
+       "means": "spring constant of the two together",
+       "unit": "N/m"
+      },
+      {
+       "sym": "<i>k</i>",
+       "means": "spring constant of each spring",
+       "unit": "N/m"
+      }
+     ],
+     "when": "<p>Two equal, light springs.</p>",
+     "sense": "<p>Run it backward: cut a spring in half, and each half has constant 2<i>k</i>. A shorter spring is stiffer.</p>",
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "A stretched spring pulls and a squeezed one pushes, always <b>back toward relaxed</b>.",
+  "<b>Hooke’s law:</b> <i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>. The size is <i>k</i>Δ<i>x</i>. The minus sign means “back.”",
+  "Δ<i>x</i> is the change from the relaxed length, in meters, not the whole length.",
+  "<i>k</i> is the stiffness, in N/m: the slope of force (vertical axis) against stretch.",
+  "A block hanging at rest: <i>k</i>Δ<i>x</i> = <i>mg</i>. Its spring is still stretched."
+ ],
+ "vocab": [
+  {
+   "term": "relaxed length",
+   "def": "A spring’s length when nothing stretches or squeezes it."
+  },
+  {
+   "term": "spring constant (<i>k</i>)",
+   "def": "A spring’s stiffness: newtons for each meter of stretch."
+  },
+  {
+   "term": "ideal spring",
+   "def": "A spring with almost no mass that follows Hooke’s law."
+  },
+  {
+   "term": "equilibrium position",
+   "def": "The place where the forces on an object balance."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>A block is attached to a spring. Which way does the spring push or pull it?</p>",
+   "a": "<p>Back toward the spot where the spring is relaxed, whichever way the block is moving.</p>"
+  },
+  {
+   "q": "<p>What is Hooke’s law? What does its minus sign mean?</p>",
+   "a": "<p><i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>. The force points opposite to the stretch or squeeze.</p>"
+  },
+  {
+   "q": "<p>How do we know that a spring’s force is proportional to its stretch?</p>",
+   "a": "<p>We measure it. A graph of force against stretch is a straight line through zero, with slope <i>k</i>.</p>"
+  },
+  {
+   "q": "<p>What is an ideal spring?</p>",
+   "a": "<p>One that follows Hooke’s law and has almost no mass.</p>"
+  },
+  {
+   "q": "<p>A relaxed spring is 10 cm long. A pull makes it 14 cm long. What Δ<i>x</i> goes into Hooke’s law?</p>",
+   "a": "<p>0.04 m: the change in length, in meters.</p>"
+  },
+  {
+   "q": "<p>A graph has one line for each of three springs. How do you spot the stiffest spring?</p>",
+   "a": "<p>Read the axes. With force on the vertical axis, it’s the steepest line. With stretch there instead, it’s the least steep.</p>"
+  },
+  {
+   "q": "<p>A block of mass <i>m</i> hangs at rest from a spring. Is the spring relaxed? What is Δ<i>x</i>?</p>",
+   "a": "<p>No. Its pull balances the weight, <i>k</i>Δ<i>x</i> = <i>mg</i>, so Δ<i>x</i> = <i>mg</i>/<i>k</i>.</p>"
+  },
+  {
+   "q": "<p>A stretched spring pulls a block over a frictionless floor, back toward the relaxed spot. What happens to the block’s acceleration and speed?</p>",
+   "a": "<p>The stretch shrinks, so the acceleration shrinks to zero. The speed keeps growing until the relaxed spot.</p>"
+  }
+ ]
+}

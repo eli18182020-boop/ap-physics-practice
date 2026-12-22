@@ -799,26 +799,117 @@
      "figures": [
       {
        "type": "scene",
-       "alt": "A person walks to the right. At the shoe, an arrow just above the ground points right, labeled friction, ground on shoe. An arrow just below the ground points left, labeled friction, shoe on ground. A green velocity arrow points right.",
-       "caption": "How you walk: your shoe pushes the ground backward, so the ground pushes you forward.",
+       "alt": "A person walks to the right, pushing off with the toe of the back shoe. At that shoe, an arrow just above the ground points right, labeled friction, ground on shoe. An arrow just below the ground points left, labeled friction, shoe on ground. A green velocity arrow points right.",
+       "caption": "How you walk: your back shoe pushes the ground backward, so the ground pushes you forward.",
        "items": [
         {
          "k": "ground",
-         "x1": 20,
-         "x2": 330,
+         "x1": 0,
+         "x2": 290,
          "y": 130
         },
         {
-         "k": "person",
-         "x": 150,
-         "ground": 130,
-         "h": 76
+         "k": "circle",
+         "x": 121,
+         "y": 47,
+         "r": 11,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           119,
+           58
+          ],
+          [
+           113,
+           92
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           113,
+           92
+          ],
+          [
+           103,
+           110
+          ],
+          [
+           83,
+           119
+          ],
+          [
+           93,
+           129
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           113,
+           92
+          ],
+          [
+           134,
+           102
+          ],
+          [
+           129,
+           117
+          ],
+          [
+           141,
+           114
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           118,
+           65
+          ],
+          [
+           104,
+           77
+          ],
+          [
+           108,
+           90
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           118,
+           65
+          ],
+          [
+           128,
+           80
+          ],
+          [
+           142,
+           76
+          ]
+         ]
         },
         {
          "k": "arrow",
          "from": [
-          166,
-          121
+          95,
+          125
          ],
          "dir": 0,
          "len": 46,
@@ -826,8 +917,8 @@
         },
         {
          "k": "text",
-         "x": 219,
-         "y": 118,
+         "x": 147,
+         "y": 122,
          "text": "friction: ground on shoe",
          "size": 12,
          "anchor": "start"
@@ -835,7 +926,7 @@
         {
          "k": "arrow",
          "from": [
-          165,
+          95,
           144
          ],
          "dir": 180,
@@ -844,7 +935,7 @@
         },
         {
          "k": "text",
-         "x": 112,
+         "x": 43,
          "y": 153,
          "text": "friction: shoe on ground",
          "size": 12,
@@ -853,11 +944,13 @@
         {
          "k": "arrow",
          "from": [
-          180,
-          66
+          158,
+          52
          ],
-         "dir": 0,
-         "len": 40,
+         "to": [
+          200,
+          52
+         ],
          "kind": "vel",
          "label": "<i>v</i>"
         }

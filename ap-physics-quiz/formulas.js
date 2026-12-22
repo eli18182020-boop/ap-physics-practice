@@ -123,7 +123,7 @@
       trap: 'At the surface <i>r</i> is the planet’s radius. Twice the radius with the same mass gives ¼ the surface <i>g</i>.' },
 
     { t: '2.7', name: 'Kinetic friction', sheet: true, f: '<i>F</i><sub>f</sub> = <i>μ</i><sub>k</sub><i>F</i><sub>N</sub>',
-      sym: '<i>μ</i><sub>k</sub> = coefficient of kinetic friction; from |<i>F</i><sub>f</sub>| ≤ <i>μ</i>|<i>F</i><sub>N</sub>| on the sheet', use: 'Whenever surfaces slide over each other. It points against the sliding.',
+      sym: '<i>μ</i><sub>k</sub> = coefficient of kinetic friction; from |<i>F</i><sub>f</sub>| ≤ |<i>μF</i><sub>N</sub>| on the sheet', use: 'Whenever surfaces slide over each other. It points against the sliding.',
       trap: 'Use the normal force, which is not always <i>mg</i>. Kinetic friction does not depend on speed or contact area.' },
     { t: '2.7', name: 'Static friction', sheet: true, f: '<i>F</i><sub>f</sub> ≤ <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>',
       sym: '<i>μ</i><sub>s</sub> = coefficient of static friction, usually larger than <i>μ</i><sub>k</sub>', use: 'Objects that are not slipping. It is only as large as needed to stop slipping, up to <i>μ</i><sub>s</sub><i>F</i><sub>N</sub>.',
