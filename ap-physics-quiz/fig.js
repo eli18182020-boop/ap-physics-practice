@@ -110,9 +110,18 @@
     }
     return d
   }
+  /** Which tick labels to print so that they do not run into each other: every one, or every 2nd, 3rd…, always with zero. */
+  function labelStep(T) {
+    var zero = 0, gap = 1e9, w = 0
+    T.forEach(function (t, i) { if (t.label === '0') zero = i; if (i) gap = Math.min(gap, Math.abs(t.p - T[i - 1].p)); w = Math.max(w, tw(t.label, 11)) })
+    var n = Math.max(1, Math.ceil((w + 5) / gap))
+    return function (i) { return (i - zero) % n === 0 }
+  }
   /** Grid, axes, tick labels and axis titles for a plot rectangle. */
   function frame(svg, c) {
-    var grid = el('g', { class: 'fg-grid' }, svg), i, p
+    var grid = el('g', { class: 'fg-grid' }, svg), i, p, W = c.W || 1e9, show = c.W ? labelStep(c.xT) : function () { return true }
+    // a long title shrinks a little, and is centered on the plot unless it would stick out of the drawing
+    function title(src, mid, room) { var w = tw(src, 12), z = Math.max(10, Math.min(12, 12 * room / w)), half = w * z / 24; return { size: r1(z), at: w * z / 12 >= room ? room / 2 : Math.min(room - half, Math.max(half, mid)) } }
     if (c.grid) {
       for (i = 0; i < c.xT.length; i++) el('line', { x1: r1(c.xT[i].p), y1: c.y0, x2: r1(c.xT[i].p), y2: c.y1 }, grid)
       for (i = 0; i < c.yT.length; i++) el('line', { x1: c.x0, y1: r1(c.yT[i].p), x2: c.x1, y2: r1(c.yT[i].p) }, grid)
@@ -122,15 +131,16 @@
     for (i = 0; i < c.xT.length; i++) {
       p = r1(c.xT[i].p)
       el('line', { x1: p, y1: c.y1, x2: p, y2: c.y1 + 4, class: 'fg-axis' }, svg)
-      if (c.xT[i].label !== '') stext(svg, c.xT[i].label, p, c.y1 + 17, { anchor: 'middle', size: 11, cls: 'fg-t fg-num' })
+      if (c.xT[i].label !== '' && show(i)) stext(svg, c.xT[i].label, p, c.y1 + 17, { anchor: 'middle', size: 11, cls: 'fg-t fg-num' })
     }
     for (i = 0; i < c.yT.length; i++) {
       p = r1(c.yT[i].p)
       el('line', { x1: c.x0 - 4, y1: p, x2: c.x0, y2: p, class: 'fg-axis' }, svg)
       if (c.yT[i].label !== '') stext(svg, c.yT[i].label, c.x0 - 7, p + 4, { anchor: 'end', size: 11, cls: 'fg-t fg-num' })
     }
-    if (c.xTitle) stext(svg, c.xTitle, (c.x0 + c.x1) / 2, c.H - 7, { anchor: 'middle', size: 12, cls: 'fg-t' })
-    if (c.yTitle) stext(svg, c.yTitle, 13, (c.y0 + c.y1) / 2, { anchor: 'middle', size: 12, cls: 'fg-t', rot: -90 })
+    var xt = c.xTitle && title(c.xTitle, (c.x0 + c.x1) / 2, W), yt = c.yTitle && title(c.yTitle, (c.y0 + c.y1) / 2, c.W ? c.H : 1e9)
+    if (xt) stext(svg, c.xTitle, xt.at, c.H - 7, { anchor: 'middle', size: xt.size, cls: 'fg-t' })
+    if (yt) stext(svg, c.yTitle, 13, yt.at, { anchor: 'middle', size: yt.size, cls: 'fg-t', rot: -90 })
   }
   function marker(parent, i, x, y, cls) {
     var c = (cls || 'fg-f' + (i % 6 + 1)) + ' fg-mark', s = 4.4
@@ -173,8 +183,38 @@
     return f
   }
 
+  /* A graph is drawn as wide as the room it gets, from 270 to 520, so its words and numbers stay readable on a phone and in a
+     narrow card (a 520-wide drawing squeezed into 260 px would print them at half size). When the room changes (a phone is
+     turned, a closed box is opened) the graph is drawn again. o.avail: the room, when the caller knows it. o.low: a lower graph. */
+  var XYMIN = 270, XYMAX = 520, watcher = null
+  function xyWidth(room) { return Math.min(XYMAX, Math.max(XYMIN, Math.round(room))) }
+  function xyWatch(f) {
+    if (!g.ResizeObserver) return
+    if (!watcher) watcher = new g.ResizeObserver(function (list) {
+      list.forEach(function (en) {
+        var t = en.target
+        if (!t.isConnected) { watcher.unobserve(t); return }
+        var w = en.contentRect.width
+        if (w > 0 && Math.abs(xyWidth(w) - t.xyW) > 12) t.xyDraw(xyWidth(w))
+      })
+    })
+    watcher.observe(f)
+  }
   R.xy = function (s, o) {
-    var W = o.compact ? 300 : 520, H = o.compact ? 215 : 330, xs = [], ys = []
+    if (o.compact) return wrap(s, xyDraw(s, 300, 215), 300)
+    function make(W) { return xyDraw(s, W, Math.round((o.low && W < 420 ? 195 : 225) + (W - XYMIN) * (o.low && W < 420 ? 0.2 : 0.42))) }
+    var W0 = o.avail > 0 ? xyWidth(o.avail) : XYMAX, svg = make(W0), f = wrap(s, svg, XYMAX)
+    f.xyW = W0
+    f.xyDraw = function (W) {
+      var now = make(W)
+      ;['role', 'aria-label', 'aria-hidden'].forEach(function (a) { if (svg.hasAttribute(a)) now.setAttribute(a, svg.getAttribute(a)) })
+      f.replaceChild(now, svg); svg = now; f.xyW = W
+    }
+    xyWatch(f)
+    return f
+  }
+  function xyDraw(s, W, H) {
+    var xs = [], ys = []
     s.series.forEach(function (q) { q.pts.forEach(function (p) { xs.push(p[0]); ys.push(p[1]) }) })
     ;(s.marks || []).forEach(function (m) { xs.push(m.x); ys.push(m.y) })
     var ax = axisOf(s.x, xs, false), ay = axisOf(s.y, ys)
@@ -187,7 +227,7 @@
     var x0 = ml, x1 = W - mr, y0 = mt, y1 = H - mb
     function X(v) { return x0 + (v - ax.lo) / (ax.hi - ax.lo) * (x1 - x0) }
     function Y(v) { return y1 - (v - ay.lo) / (ay.hi - ay.lo) * (y1 - y0) }
-    frame(svg, { x0: x0, x1: x1, y0: y0, y1: y1, H: H, grid: s.grid !== false && !ax.none && !ay.none,
+    frame(svg, { x0: x0, x1: x1, y0: y0, y1: y1, H: H, W: W, grid: s.grid !== false && !ax.none && !ay.none,
       xT: ax.ticks.map(function (t, i) { return { p: X(t), label: ax.labels[i] } }), yT: ay.ticks.map(function (t, i) { return { p: Y(t), label: ay.labels[i] } }),
       xTitle: s.xLabel, yTitle: s.yLabel })
     var id = 'fgc' + (++uid), cp = el('clipPath', { id: id }, el('defs', null, svg))
@@ -218,7 +258,7 @@
       var c = best ? best.c : cands[0]
       stext(svg, m.text, mx + c[0], my + c[1], { size: 12, cls: 'fg-tp', weight: 600, anchor: c[2] })
     })
-    return wrap(s, svg, W)
+    return svg
   }
 
   R.pes = function (s, o) {

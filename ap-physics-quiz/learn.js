@@ -470,7 +470,7 @@
         })
       }
       UI.clear(plotBox)
-      plots.forEach(function (P) { try { plotBox.appendChild(Fig.render(plotSpec(P))) } catch (e) {} })
+      plots.forEach(function (P) { try { plotBox.appendChild(Fig.render(plotSpec(P), { avail: plotBox.clientWidth, low: true })) } catch (e) {} })
       UI.clear(figBox)
       ;(b.figures || []).forEach(function (f) { try { figBox.appendChild(Fig.render(E.live(f, scope, names))) } catch (e) {} })
     }
@@ -498,7 +498,7 @@
     var box = h('div', { class: 'card lx-demo' },
       h('p', { class: 'lx-call-h' }, UI.icon('chart'), h('span', { class: 'lx-call-k', text: 'Try it' }), b.title ? h('b', { rich: b.title }) : null),
       b.intro ? h('div', { class: 'lx-text', rich: b.intro }) : null,
-      ctrls, h('div', { class: 'row lx-demo-btns' }, playBtn, resetBtn), readBox, said, plotBox, figBox,
+      h('div', { class: 'lx-demo-top lx-demo-n' + params.length }, ctrls, h('div', { class: 'row lx-demo-btns' }, playBtn, resetBtn)), readBox, said, plotBox, figBox,
       b.notice && b.notice.length ? h('div', { class: 'lx-dnote' }, h('p', { class: 'lx-call-k', text: 'What to notice' }), h('ul', { class: 'lx-list' }, b.notice.map(function (x) { return h('li', { rich: x }) }))) : null)
     draw()
     return box

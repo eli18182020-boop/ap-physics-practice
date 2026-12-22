@@ -858,6 +858,7 @@ a.learn-item:focus-visible { box-shadow: var(--ring); outline: none; }
 .lx-demo-lab { font-size: .95rem; }
 .lx-demo-ctrl input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 28px; }
 .lx-demo-ctrl output { text-align: right; font-weight: 600; }
+.lx-demo-top { display: grid; gap: 10px; }
 .lx-demo-btns { gap: 8px; }
 .lx-demo-btns:empty { display: none; }
 .lx-demo-vals { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
@@ -910,6 +911,24 @@ a.learn-item:focus-visible { box-shadow: var(--ring); outline: none; }
   .pg-row [data-k]::before { content: attr(data-k) ": "; color: var(--ink-2); font-size: .8rem; }
   .lx-demo-ctrl { grid-template-columns: 1fr 6em; }
   .lx-demo-lab { grid-column: 1 / -1; }
+}
+/* a phone: the sliders stay at the top while the graph and the moving picture scroll under them, and each readout is one line */
+@media (max-width: 560px) {
+  .lx-demo-ctrls { gap: 4px; }
+  .lx-demo-ctrl { gap: 0 14px; }
+  .lx-demo-ctrl .lx-demo-lab { grid-column: 1; }
+  .lx-demo-ctrl output { grid-row: 1; grid-column: 2; }
+  .lx-demo-ctrl input[type="range"] { grid-column: 1 / -1; }
+  .lx-demo-vals { display: grid; grid-template-columns: 1fr; gap: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); padding: 4px 12px; }
+  .lx-demo-vals:empty { display: none; }
+  .lx-demo-val { border: 0; border-radius: 0; background: none; padding: 2px 0; min-width: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .lx-demo-val dd { font-size: 1rem; white-space: nowrap; }
+}
+@media (max-width: 560px) and (min-height: 560px) {
+  .lx-demo-n1, .lx-demo-n2 { position: sticky; top: 0; z-index: 3; background: var(--surface); padding: 8px 0; box-shadow: 0 1px 0 var(--line); }
+}
+@media (max-width: 560px) and (min-height: 700px) {
+  .lx-demo-n3 { position: sticky; top: 0; z-index: 3; background: var(--surface); padding: 8px 0; box-shadow: 0 1px 0 var(--line); }
 }
 @media print {
   .learn-tabs, .lesson-links, .lx-demo-btns, .rv-banner { display: none !important; }

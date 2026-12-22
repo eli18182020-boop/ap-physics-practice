@@ -76,6 +76,34 @@ const { chromium } = require('playwright')
   // phone
   const ph = await (await b.newContext({ viewport: { width: 375, height: 800 }, deviceScaleFactor: 1 })).newPage()
   ph.on('pageerror', e => errs.push('phone pageerror: ' + e.message))
+  // graphs on a phone: words and numbers stay readable, also after the phone is turned; the sliders stay on screen
+  if (map.ready.includes('#learn-7.3')) {
+    const c2 = await b.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true }), q = await c2.newPage()
+    q.on('pageerror', e => errs.push(e.message))
+    const small = () => q.$$eval('.lesson svg.fg:not(.dg)', a => a.filter(x => x.getBoundingClientRect().width > 0).map(x => {
+      const k = x.getBoundingClientRect().width / x.viewBox.baseVal.width
+      return Math.min(...[...x.querySelectorAll('text')].map(t => parseFloat(t.getAttribute('font-size')) * k))
+    }))
+    await q.goto(base + '#learn-7.3'); await q.waitForSelector('.lesson .lx-demo', { timeout: 15000 })
+    await q.$$eval('.lesson details', d => d.forEach(n => { n.open = true })); await q.waitForTimeout(400)
+    const a1 = await small()
+    ok(a1.length > 3 && Math.min(...a1) >= 9, 'graph text is readable on a phone: smallest ' + Math.min(...a1).toFixed(1) + ' px in ' + a1.length + ' graphs')
+    const named = await q.$$eval('.lesson figure.fig-xy', a => a.every(f => { const n = f.querySelector('figcaption') ? f.querySelector('svg') : f; return n.getAttribute('role') === 'img' && n.getAttribute('aria-label') }))
+    ok(named, 'a graph that was drawn again keeps its description')
+    await q.setViewportSize({ width: 800, height: 390 }); await q.waitForTimeout(400)
+    const w1 = await q.$$eval('.lesson svg.fg:not(.dg)', a => Math.max(...a.map(x => x.viewBox.baseVal.width))), a2 = await small()
+    ok(w1 === 520 && Math.min(...a2) >= 9, 'turned sideways, the graphs are drawn wide again (' + w1 + ')')
+    await q.setViewportSize({ width: 390, height: 800 }); await q.waitForTimeout(400)
+    ok(Math.min(...await small()) >= 9, 'turned back, they are narrow and readable again')
+    await q.setViewportSize({ width: 390, height: 710 }); await q.goto(base + '#learn-7.2'); await q.waitForSelector('.lesson .lx-demo'); await q.waitForTimeout(500)
+    const st = await q.$eval('.lesson .lx-demo', x => {
+      window.scrollBy(0, x.querySelector('.lx-demo-figs').getBoundingClientRect().bottom - innerHeight + 5)
+      const t = x.querySelector('.lx-demo-top').getBoundingClientRect()
+      return { top: Math.round(t.top), bottom: Math.round(t.bottom), sliders: x.querySelectorAll('.lx-demo-top input').length }
+    })
+    ok(st.top === 0 && st.bottom > 60 && st.sliders === 3, 'on a phone the sliders stay on screen above the moving picture: ' + JSON.stringify(st))
+    await c2.close()
+  }
   // the label beside each result: printed on the exam's sheet, to know, to work out, or beyond the exam
   for (const x of ['2.5', '3.4', '4.3', '5.6'].filter(x => map.ready.includes('#learn-' + x))) {
     await p.goto(base + '#learn-' + x); await p.waitForSelector('.lesson .lx-sec', { timeout: 15000 })
