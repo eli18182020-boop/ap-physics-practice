@@ -111,7 +111,9 @@
       ['Total <i>L</i> before = total <i>L</i> after', 'angular momentum of a system about one axis, when no net external torque acts on it; if one object changes shape, <i>I</i><sub>0</sub><i>ω</i><sub>0</sub> = <i>Iω</i>'],
       ['<i>v</i><sub>cm</sub> = <i>rω</i>, <i>a</i><sub>cm</sub> = <i>rα</i>', 'speed and acceleration of the center of something that rolls without slipping'],
       ['<i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>', 'kinetic energy of something that moves along and spins'],
-      ['<i>v</i><sub>esc</sub> = √(2<i>GM</i> ÷ <i>r</i>)', 'escape velocity, from <i>K</i> + <i>U</i><sub>G</sub> = 0; be ready to derive it']
+      ['<i>v</i><sub>esc</sub> = √(2<i>GM</i> ÷ <i>r</i>)', 'escape velocity, from <i>K</i> + <i>U</i><sub>G</sub> = 0; be ready to derive it'],
+      ['<i>ma</i><sub>x</sub> = −<i>k</i>Δ<i>x</i>', 'the rule for simple harmonic motion; Δ<i>x</i> is measured from equilibrium'],
+      ['<i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kx</i><sup>2</sup>', 'energy of a block oscillating on a spring, with no friction; <i>x</i> is measured from equilibrium']
     ] }
   ]
   g.Ref = { sheet: sheet }

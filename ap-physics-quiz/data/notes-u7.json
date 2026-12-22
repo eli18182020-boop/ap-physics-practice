@@ -1,0 +1,128 @@
+[
+ {
+  "topic": "7.1",
+  "unit": 7,
+  "summary": "Simple harmonic motion (SHM) is the back-and-forth motion you get when a force pulls an object toward equilibrium, and that force is proportional to how far away the object is. Exam questions ask you to decide whether a motion is simple harmonic, and to compare force, acceleration and speed at different places.",
+  "mustKnow": [
+   "The equilibrium position is where the net force is zero. A block on a level spring has it where the spring is relaxed. A hanging block has it where the spring’s pull balances the weight. A pendulum has it straight down.",
+   "A restoring force points back toward equilibrium, opposite to the displacement Δ<i>x</i>. If Δ<i>x</i> is +, the force is −. If Δ<i>x</i> is −, the force is +.",
+   "The motion is simple harmonic when the restoring force is proportional to the displacement from equilibrium: <i>ma</i><sub>x</sub> = −<i>k</i>Δ<i>x</i>. So a graph of net force against Δ<i>x</i> is a straight line through zero with slope −<i>k</i>. For acceleration, the slope is −<i>k</i>/<i>m</i>.",
+   "SHM is one special kind of periodic motion (motion that repeats in equal times). A ball bouncing to the same height, or a block sliding back and forth in a V-shaped track, repeats too. But the force there does not grow with distance, so it is not SHM.",
+   "On the way in, the force points the way the object moves, so it speeds up. In the middle there is no net force, but the object keeps going because of its inertia. On the way out, the force points against the motion and slows it to a stop at the turning point.",
+   "A pendulum has a restoring torque about its pivot, <i>τ</i> = −<i>mg</i>ℓ sin <i>θ</i>. For small angles in radians, sin <i>θ</i> ≈ <i>θ</i>, so the torque is proportional to the angle and the swing is SHM. At 15°, <i>θ</i> = 0.262 rad and sin <i>θ</i> = 0.259: very close. A big swing still repeats, but it is not SHM.",
+   "Example: a 2.0 kg block on a level, frictionless floor is held 0.20 m to the left of equilibrium (right is +) and let go. <i>k</i> = 50 N/m. (2.0 kg)<i>a</i><sub>x</sub> = −(50 N/m)(−0.20 m) = +10 N, so <i>a</i><sub>x</sub> = +5.0 m/s<sup>2</sup>, to the right. Halfway back it is +2.5 m/s<sup>2</sup>, and in the middle it is 0.",
+   "Example: a 0.50 kg block hangs from a spring with <i>k</i> = 25 N/m (<i>g</i> = 10 m/s<sup>2</sup>). At equilibrium the stretch is (5.0 N)/(25 N/m) = 0.20 m. Pull the block 0.10 m lower: the spring pulls up with (25 N/m)(0.30 m) = 7.5 N, so the net force is 7.5 N − 5.0 N = 2.5 N, up. That is just <i>k</i> × 0.10 m."
+  ],
+  "formulas": [
+   "<i>ma</i><sub>x</sub> = −<i>k</i>Δ<i>x</i> (SHM on a spring, with Δ<i>x</i> measured from equilibrium; the equation sheet gives only <i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>)",
+   "<i>a</i><sub>x</sub> = −(<i>k</i>/<i>m</i>)Δ<i>x</i> (the acceleration at any position; it is not constant)",
+   "stretch at equilibrium = <i>mg</i>/<i>k</i> (a hanging block; it oscillates about this place)",
+   "<i>τ</i> = −<i>mg</i>ℓ sin <i>θ</i> (gravity’s torque on a pendulum about its pivot, at any angle)",
+   "<i>τ</i> ≈ −(<i>mg</i>ℓ)<i>θ</i> (small swings only, with <i>θ</i> in radians; this is why a small swing is SHM)"
+  ],
+  "traps": [
+   "Saying a motion is simple harmonic because it repeats. Fix: check the force. It must point back <b>and</b> be proportional to the displacement.",
+   "Saying <i>a</i> = 0 at a turning point because the object stops. Fix: only <i>v</i> is zero there. The object is farthest out, so the force and the acceleration are largest.",
+   "Drawing a force in the direction of motion at equilibrium. Fix: nothing pushes the object along there. It keeps moving because of its inertia.",
+   "Using <i>v</i> = <i>v</i><sub>0</sub> + <i>at</i> or the other constant-acceleration equations. Fix: in SHM the acceleration keeps changing. Use energy to find a speed (topic 7.4).",
+   "Measuring Δ<i>x</i> from the relaxed length for a hanging block in <i>ma</i> = −<i>k</i>Δ<i>x</i>. Fix: measure from the place where the block hangs at rest. Only the spring’s own force uses the stretch from the relaxed length.",
+   "Saying the net force on a pendulum bob is zero at the bottom. Fix: only the restoring torque is zero. The bob moves in a circle, so its net force points up, toward the pivot."
+  ],
+  "tip": "To justify “it is SHM”, start with the net force at a displacement Δ<i>x</i> and work until you have a negative constant × Δ<i>x</i>. Then say it: “The net force is proportional to the displacement from equilibrium and points the opposite way, so the motion is simple harmonic.” On a graph question, name the line: “straight, through zero, sloping down”."
+ },
+ {
+  "topic": "7.2",
+  "unit": 7,
+  "summary": "The period is the time for one full cycle, and the frequency is how many cycles happen each second. For a block on a spring, only the mass and the spring matter. For a pendulum with small swings, only the length and <i>g</i> matter. Exam questions change one of these and ask what happens, or use a period to measure <i>k</i> or <i>g</i>.",
+  "mustKnow": [
+   "One cycle is there <b>and</b> back. <i>T</i> is the time for one cycle, in seconds; <i>f</i> is cycles each second, in hertz (1 Hz = 1/s). They are the same fraction upside down: <i>T</i> = 1/<i>f</i>.",
+   "<i>T</i><sub>s</sub> = 2π√(<i>m</i>/<i>k</i>) for a block on an ideal spring. More mass is harder to speed up, so <i>T</i> is longer. A bigger <i>k</i> pulls harder, so <i>T</i> is shorter. It is the same for a level spring and a hanging one, and on any planet, because <i>g</i> is not in it.",
+   "<i>T</i><sub>p</sub> = 2π√(ℓ/<i>g</i>) for a simple pendulum (a small, heavy bob on a light string) with small swings. ℓ goes from the pivot to the center of the bob. A longer string makes <i>T</i> longer; stronger gravity makes it shorter.",
+   "Why mass matters on a spring but not on a pendulum: gravity pulls harder on a heavier bob, and that cancels its extra mass. A spring pulls no harder on a heavier block.",
+   "Ratios: see how many times as big the number under the root gets, then take the square root. 4 times the mass: <i>T</i> doubles and <i>f</i> is cut in half. Twice the mass: <i>T</i> is √2 ≈ 1.4 times as long. 4 times the <i>k</i>: <i>T</i> is cut in half.",
+   "Graphs: squaring gives <i>T</i><sup>2</sup> = (4π<sup>2</sup>/<i>k</i>)<i>m</i> and <i>T</i><sup>2</sup> = (4π<sup>2</sup>/<i>g</i>)ℓ. So <i>T</i><sup>2</sup> against <i>m</i> or ℓ is a straight line through zero. A <i>T</i><sup>2</sup>–<i>m</i> slope of 0.20 s<sup>2</sup>/kg means <i>k</i> = 4π<sup>2</sup>/(0.20 s<sup>2</sup>/kg) = 197 N/m.",
+   "Example: a 0.25 kg block is on a spring with <i>k</i> = 100 N/m. <i>m</i>/<i>k</i> = 0.0025 s<sup>2</sup>, and its root is 0.050 s. So <i>T</i> = 2π(0.050 s) = 0.31 s and <i>f</i> = 3.2 Hz. Add clay until the mass is 1.0 kg, 4 times as much: <i>T</i> = 0.63 s and <i>f</i> = 1.6 Hz.",
+   "Example: a pendulum has ℓ = 0.40 m. With <i>g</i> = 10 m/s<sup>2</sup>, <i>T</i> = 2π√(0.040 s<sup>2</sup>) = 2π(0.20 s) = 1.3 s. On a planet with <i>g</i> = 2.5 m/s<sup>2</sup>, a quarter as much, <i>T</i> is twice as long: 2.5 s. A block on a spring would keep the same period there."
+  ],
+  "formulas": [
+   "<i>T</i> = 1/<i>f</i> (any motion that repeats; on the equation sheet)",
+   "<i>T</i> = total time/number of full cycles (from a stopwatch)",
+   "<i>T</i><sub>s</sub> = 2π√(<i>m</i>/<i>k</i>) (block on an ideal spring, level or hanging; on the equation sheet)",
+   "<i>T</i><sub>p</sub> = 2π√(ℓ/<i>g</i>) (simple pendulum, small swings; on the equation sheet)",
+   "<i>k</i> = 4π<sup>2</sup><i>m</i>/<i>T</i><sup>2</sup> and <i>g</i> = 4π<sup>2</sup>ℓ/<i>T</i><sup>2</sup> (the same two equations, solved for <i>k</i> and <i>g</i>)",
+   "slope of <i>T</i><sup>2</sup> against <i>m</i> = 4π<sup>2</sup>/<i>k</i>; slope of <i>T</i><sup>2</sup> against ℓ = 4π<sup>2</sup>/<i>g</i> (labs)"
+  ],
+  "traps": [
+   "Counting one way as a full cycle. Fix: 1.0 s from one end to the other means <i>T</i> = 2.0 s.",
+   "Forgetting the root. Fix: 4 times the mass gives √4 = 2 times the period, not 4 times.",
+   "Saying a heavier bob swings faster or slower. Fix: there is no <i>m</i> in <i>T</i><sub>p</sub>. The mass cancels.",
+   "Saying a spring’s period changes on the Moon, or when the spring hangs. Fix: there is no <i>g</i> in <i>T</i><sub>s</sub>. Gravity only moves the equilibrium position.",
+   "Using only the string’s length for ℓ. Fix: add the bob’s radius, because ℓ goes to the center of the bob.",
+   "Mixing up <i>T</i> and <i>f</i>. Fix: if <i>T</i> goes up, <i>f</i> goes down. Three times the period means a third of the frequency."
+  ],
+  "tip": "When you justify a change in <i>T</i>, also say what stays the same: “<i>k</i> is the same and <i>m</i> is 4 times as big, so <i>T</i> is √4 = 2 times as long.” In an experiment, write that you time 10 full cycles and divide by 10. The error of your thumb on the stopwatch is then split over 10 cycles."
+ },
+ {
+  "topic": "7.3",
+  "unit": 7,
+  "summary": "SHM can be shown as an equation, as three lined-up graphs, or in words. Exam questions give you one of these and ask for another, or ask where and when position, velocity and acceleration are largest, smallest or zero. They also like to ask why a bigger swing takes no longer.",
+  "mustKnow": [
+   "The amplitude <i>A</i> is the largest distance from equilibrium. On an <i>x</i>–<i>t</i> graph it is middle line to peak, half of bottom to top. The period <i>T</i> is peak to peak. The object travels 4<i>A</i> in each period.",
+   "To write the equation, look at <i>t</i> = 0. From rest at +<i>A</i>: <i>x</i> = <i>A</i> cos(2π<i>ft</i>). In the middle, moving in the + direction: <i>x</i> = <i>A</i> sin(2π<i>ft</i>). From rest at −<i>A</i>: −<i>A</i> cos(2π<i>ft</i>). In the middle, moving in the − direction: −<i>A</i> sin(2π<i>ft</i>).",
+   "Turning points (<i>x</i> = ±<i>A</i>): <i>v</i> = 0, and the acceleration has its largest size, <i>kA</i>/<i>m</i> on a spring. It points toward equilibrium, so it is most negative at +<i>A</i> and most positive at −<i>A</i>. Equilibrium (<i>x</i> = 0): <i>a</i> = 0 and the speed is largest.",
+   "Slopes link the graphs. <i>v</i> is the slope of <i>x</i>–<i>t</i>, and <i>a</i> is the slope of <i>v</i>–<i>t</i>. Where <i>x</i> has a peak or a dip, <i>v</i> = 0. Where <i>x</i> crosses zero going down, <i>v</i> is at its minimum (most negative); going up, it is at its maximum. The <i>a</i>–<i>t</i> graph is the <i>x</i>–<i>t</i> graph upside down.",
+   "The period is the same at every amplitude. At twice the distance, the force is twice as big, so the object gains speed twice as fast. It covers twice the distance in the same time. For a pendulum, this holds only for small angles.",
+   "The free-body diagrams must agree with the graphs. For a block on a level spring, the weight and the normal force cancel everywhere. At a turning point, add the spring’s force, toward equilibrium. At equilibrium there is no spring force, even though the block is moving.",
+   "Example: a 1.0 kg block on a spring is let go from rest at <i>x</i> = +0.10 m. It first reaches <i>x</i> = −0.10 m at 0.50 s. That is half a cycle, so <i>T</i> = 1.0 s, <i>f</i> = 1.0 Hz and <i>x</i> = (0.10 m) cos(2π<i>t</i>), with <i>t</i> in seconds. At 0.125 s, <i>x</i> = (0.10 m) cos(0.785 rad) = 0.071 m.",
+   "Example: for the same block, <i>k</i> = 4π<sup>2</sup><i>m</i>/<i>T</i><sup>2</sup> = 39.5 N/m. Its largest acceleration is <i>kA</i>/<i>m</i> = (39.5 N/m)(0.10 m)/(1.0 kg) = 3.9 m/s<sup>2</sup>. That happens at 0 s (pointing in the − direction), at 0.50 s (+) and at 1.0 s (−). At 0.25 s and 0.75 s, <i>a</i> = 0 and the speed is largest."
+  ],
+  "formulas": [
+   "<i>x</i> = <i>A</i> cos(2π<i>ft</i>) (from rest at +<i>A</i> at <i>t</i> = 0; radians; on the equation sheet)",
+   "<i>x</i> = <i>A</i> sin(2π<i>ft</i>) (passes equilibrium in the + direction at <i>t</i> = 0; on the equation sheet)",
+   "<i>A</i> = ½(<i>x</i><sub>max</sub> − <i>x</i><sub>min</sub>) (the turning points are 2<i>A</i> apart)",
+   "<i>a</i><sub>max</sub> = <i>kA</i>/<i>m</i> (size, at either turning point of a block on a spring)",
+   "<i>v</i> = slope of <i>x</i>–<i>t</i>, <i>a</i> = slope of <i>v</i>–<i>t</i> (from topic 1.3)",
+   "<i>T</i> does not depend on <i>A</i> (ideal spring, or a pendulum with small swings)"
+  ],
+  "traps": [
+   "Taking the full height of the wave as the amplitude. Fix: that is 2<i>A</i>. Start at the middle line.",
+   "Using degree mode for cos(2π<i>ft</i>). Fix: 2π<i>ft</i> is in radians. In radian mode, cos(π) = −1.",
+   "Reading <i>f</i> straight from what multiplies <i>t</i>. Fix: that number is 2π<i>f</i>. In cos(4π<i>t</i>), <i>f</i> = 2 Hz.",
+   "Saying velocity and acceleration are largest at the same place. Fix: where one is largest in size, the other is zero, a quarter period away.",
+   "Saying <i>v</i> and <i>a</i> always point the same way. Fix: <i>a</i> always points toward equilibrium. When the object moves away from equilibrium, <i>v</i> points the other way and it slows down.",
+   "Treating the wave on an <i>x</i>–<i>t</i> graph as the path of the object. Fix: the block moves along one line. The graph shows where it is at each time."
+  ],
+  "tip": "To sketch <i>v</i>–<i>t</i> or <i>a</i>–<i>t</i>, mark the peaks, dips and zeros first, a quarter period apart. Then join them with a smooth wave, not a zigzag. To explain why <i>T</i> does not change with amplitude, give both halves: “It has twice as far to go, but the force on it is twice as big at each matching point, so it moves twice as fast.”"
+ },
+ {
+  "topic": "7.4",
+  "unit": 7,
+  "summary": "In SHM, energy changes back and forth between kinetic and potential, while the total stays the same. Exam questions use this to find a speed at some position, to read or draw energy graphs and bar charts, and to compare what happens when the amplitude or the mass changes.",
+  "mustKnow": [
+   "<i>E</i><sub>total</sub> = <i>U</i> + <i>K</i> belongs to a system: object and spring, or object and Earth. With no friction or air resistance it is constant, so <i>K</i> rises by exactly as much as <i>U</i> falls.",
+   "At the turning points, <i>K</i> = 0, its smallest value, and <i>U</i> is largest. At equilibrium, <i>K</i> is largest and <i>U</i> is smallest. <i>U</i> there is zero only if you choose the zero there.",
+   "For an object on a level spring, <i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup>. The equation sheet does not print it, but you can get it from <i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup> at a turning point, where <i>K</i> = 0. At any other place, ½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kx</i><sup>2</sup>.",
+   "Twice the amplitude gives 4 times the energy, twice the top speed and the same period. The mass is not in ½<i>kA</i><sup>2</sup>: a heavier block with the same <i>k</i> and <i>A</i> has the same total energy and the same largest <i>K</i>, but it is slower and its period is longer.",
+   "Graphs against position: <i>U</i> is a parabola with its lowest point at equilibrium, <i>K</i> is the same shape upside down, and the total is a flat line. Against time, <i>K</i> and <i>U</i> each peak twice in one period, and when one is at its peak, the other is at its lowest.",
+   "Pendulum: <i>U</i><sub>g</sub> of the bob–Earth system changes into <i>K</i> on the way down. From rest at a height <i>h</i> above the bottom, <i>mgh</i> = ½<i>mv</i><sub>max</sub><sup>2</sup>, so <i>v</i><sub>max</sub> = √(2<i>gh</i>), whatever the mass. A 2.0 m pendulum let go 0.050 m above its lowest point reaches 1.0 m/s (<i>g</i> = 10 m/s<sup>2</sup>).",
+   "Example: a 0.50 kg block on a level spring (<i>k</i> = 200 N/m) has <i>A</i> = 0.10 m. <i>E</i><sub>total</sub> = ½(200 N/m)(0.10 m)<sup>2</sup> = 1.0 J, so <i>v</i><sub>max</sub> = 2.0 m/s. At <i>x</i> = 0.060 m, <i>U</i> = ½(200 N/m)(0.060 m)<sup>2</sup> = 0.36 J. That leaves <i>K</i> = 0.64 J, so <i>v</i> = 1.6 m/s there.",
+   "Example: a 1.0 kg block (<i>k</i> = 100 N/m, <i>A</i> = 0.20 m) has 2.0 J and passes equilibrium at 2.0 m/s. Right there, 1.0 kg of clay drops straight down onto it and sticks. The momentum along the floor stays the same, so the speed is now 1.0 m/s and <i>K</i> = ½(2.0 kg)(1.0 m/s)<sup>2</sup> = 1.0 J. The new amplitude is only 0.14 m. If the clay lands at a turning point instead, <i>A</i> and the 2.0 J do not change. Either way, <i>T</i> goes from 0.63 s to 0.89 s."
+  ],
+  "formulas": [
+   "<i>E</i><sub>total</sub> = <i>U</i> + <i>K</i> = constant (no friction or air resistance)",
+   "<i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup> (object on a spring, with <i>A</i> measured from equilibrium; not on the equation sheet)",
+   "½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kx</i><sup>2</sup> (level spring, at any position <i>x</i> from equilibrium)",
+   "<i>v</i><sub>max</sub> = <i>A</i>√(<i>k</i>/<i>m</i>) (at equilibrium; build it from ½<i>kA</i><sup>2</sup> = ½<i>mv</i><sub>max</sub><sup>2</sup>)",
+   "<i>v</i><sub>max</sub> = √(2<i>gh</i>) (pendulum let go from rest a height <i>h</i> above its lowest point)"
+  ],
+  "traps": [
+   "Saying twice the amplitude means twice the energy. Fix: <i>A</i> is squared, so it is 4 times. Only <i>v</i><sub>max</sub> doubles.",
+   "Saying a heavier block stores more energy at the same amplitude. Fix: ½<i>kA</i><sup>2</sup> has no <i>m</i>. Same spring and same <i>A</i>, same energy.",
+   "Saying <i>K</i> is half of the total when the block is halfway out. Fix: at ½<i>A</i>, <i>U</i> is a quarter of the total, so <i>K</i> is three quarters.",
+   "Saying the block alone has potential energy. Fix: <i>U</i> belongs to the block–spring system, or to the bob–Earth system.",
+   "Drawing <i>K</i> below zero when the object moves in the − direction. Fix: <i>K</i> = ½<i>mv</i><sup>2</sup> is never negative. It peaks twice in each period.",
+   "Treating ½<i>kA</i><sup>2</sup> as the spring’s energy alone when the spring hangs. Fix: with <i>A</i> measured from equilibrium, it counts the spring’s and gravity’s energy together. The spring’s own energy uses its stretch from the relaxed length."
+  ],
+  "tip": "Name the system and two moments: “Block and spring. Start: at the turning point, all <i>U</i>. End: at equilibrium, all <i>K</i>.” Then set the energies equal. In a bar chart, every moment must have the same total height. To compare two amplitudes: “Same <i>k</i>, twice the <i>A</i>, so ½<i>kA</i><sup>2</sup> is 4 times as big. At equilibrium it is all <i>K</i>, so <i>v</i><sub>max</sub> is √4 = 2 times as big.”"
+ }
+]

@@ -1,0 +1,5251 @@
+{
+ "topic": "7.4",
+ "unit": 7,
+ "title": "Energy of Simple Harmonic Oscillators",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>Pull a block on a spring to one side and let go. It shoots past the middle, slows down and stops. Then it comes back just as fast.</p><p>When it stops, where did its motion go? And what gives it back? Follow the energy, and you can find the block’s speed anywhere on its trip.</p>",
+ "goals": [
+  "Say where the kinetic and potential energy are biggest, and where they’re zero.",
+  "Find the total energy with <i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup>.",
+  "Find a block’s speed at any place on its trip.",
+  "Predict what a bigger amplitude or a heavier block changes.",
+  "Follow the energy of a pendulum."
+ ],
+ "before": [
+  "2.8",
+  "3.1",
+  "3.3",
+  "3.4",
+  "7.1",
+  "7.2",
+  "7.3"
+ ],
+ "sections": [
+  {
+   "title": "Energy goes back and forth",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Five rows show one full trip of a block on a spring. Beside each picture are two columns of 1 joule boxes, K and U s. 1: at the far right, K has no boxes and U s has 4. 2: in the middle, K has 4 and U s has none. 3: at the far left, K has none and U s has 4. 4: in the middle again, K has 4 and U s has none. 5: back at the far right, K has none and U s has 4.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           104,
+           18
+          ],
+          [
+           104,
+           220
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 104,
+         "y": 8,
+         "text": "middle",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 222,
+         "y": 8,
+         "text": "<i>K</i>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 306,
+         "y": 8,
+         "text": "<i>U</i><sub>s</sub>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 24,
+         "y2": 52,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 166,
+         "y": 52
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          42.0
+         ],
+         "to": [
+          133.0,
+          42.0
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 148,
+         "ground": 52,
+         "w": 30,
+         "h": 20
+        },
+        {
+         "k": "text",
+         "x": -6,
+         "y": 42,
+         "text": "<b>1</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           192,
+           52
+          ],
+          [
+           252,
+           52
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           276,
+           52
+          ],
+          [
+           336,
+           52
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           276,
+           35
+          ],
+          [
+           291,
+           35
+          ],
+          [
+           291,
+           52
+          ],
+          [
+           276,
+           52
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           291,
+           35
+          ],
+          [
+           306,
+           35
+          ],
+          [
+           306,
+           52
+          ],
+          [
+           291,
+           52
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           306,
+           35
+          ],
+          [
+           321,
+           35
+          ],
+          [
+           321,
+           52
+          ],
+          [
+           306,
+           52
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           321,
+           35
+          ],
+          [
+           336,
+           35
+          ],
+          [
+           336,
+           52
+          ],
+          [
+           321,
+           52
+          ]
+         ]
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 66,
+         "y2": 94,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 166,
+         "y": 94
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          84.0
+         ],
+         "to": [
+          89.0,
+          84.0
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 104,
+         "ground": 94,
+         "w": 30,
+         "h": 20
+        },
+        {
+         "k": "text",
+         "x": -6,
+         "y": 84,
+         "text": "<b>2</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           192,
+           94
+          ],
+          [
+           252,
+           94
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           192,
+           77
+          ],
+          [
+           207,
+           77
+          ],
+          [
+           207,
+           94
+          ],
+          [
+           192,
+           94
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           207,
+           77
+          ],
+          [
+           222,
+           77
+          ],
+          [
+           222,
+           94
+          ],
+          [
+           207,
+           94
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           222,
+           77
+          ],
+          [
+           237,
+           77
+          ],
+          [
+           237,
+           94
+          ],
+          [
+           222,
+           94
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           237,
+           77
+          ],
+          [
+           252,
+           77
+          ],
+          [
+           252,
+           94
+          ],
+          [
+           237,
+           94
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           276,
+           94
+          ],
+          [
+           336,
+           94
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 108,
+         "y2": 136,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 166,
+         "y": 136
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          126.0
+         ],
+         "to": [
+          45.0,
+          126.0
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 60,
+         "ground": 136,
+         "w": 30,
+         "h": 20
+        },
+        {
+         "k": "text",
+         "x": -6,
+         "y": 126,
+         "text": "<b>3</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           192,
+           136
+          ],
+          [
+           252,
+           136
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           276,
+           136
+          ],
+          [
+           336,
+           136
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           276,
+           119
+          ],
+          [
+           291,
+           119
+          ],
+          [
+           291,
+           136
+          ],
+          [
+           276,
+           136
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           291,
+           119
+          ],
+          [
+           306,
+           119
+          ],
+          [
+           306,
+           136
+          ],
+          [
+           291,
+           136
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           306,
+           119
+          ],
+          [
+           321,
+           119
+          ],
+          [
+           321,
+           136
+          ],
+          [
+           306,
+           136
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           321,
+           119
+          ],
+          [
+           336,
+           119
+          ],
+          [
+           336,
+           136
+          ],
+          [
+           321,
+           136
+          ]
+         ]
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 150,
+         "y2": 178,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 166,
+         "y": 178
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          168.0
+         ],
+         "to": [
+          89.0,
+          168.0
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 104,
+         "ground": 178,
+         "w": 30,
+         "h": 20
+        },
+        {
+         "k": "text",
+         "x": -6,
+         "y": 168,
+         "text": "<b>4</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           192,
+           178
+          ],
+          [
+           252,
+           178
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           192,
+           161
+          ],
+          [
+           207,
+           161
+          ],
+          [
+           207,
+           178
+          ],
+          [
+           192,
+           178
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           207,
+           161
+          ],
+          [
+           222,
+           161
+          ],
+          [
+           222,
+           178
+          ],
+          [
+           207,
+           178
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           222,
+           161
+          ],
+          [
+           237,
+           161
+          ],
+          [
+           237,
+           178
+          ],
+          [
+           222,
+           178
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           237,
+           161
+          ],
+          [
+           252,
+           161
+          ],
+          [
+           252,
+           178
+          ],
+          [
+           237,
+           178
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           276,
+           178
+          ],
+          [
+           336,
+           178
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 192,
+         "y2": 220,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 166,
+         "y": 220
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          210.0
+         ],
+         "to": [
+          133.0,
+          210.0
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 148,
+         "ground": 220,
+         "w": 30,
+         "h": 20
+        },
+        {
+         "k": "text",
+         "x": -6,
+         "y": 210,
+         "text": "<b>5</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           192,
+           220
+          ],
+          [
+           252,
+           220
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           276,
+           220
+          ],
+          [
+           336,
+           220
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           276,
+           203
+          ],
+          [
+           291,
+           203
+          ],
+          [
+           291,
+           220
+          ],
+          [
+           276,
+           220
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           291,
+           203
+          ],
+          [
+           306,
+           203
+          ],
+          [
+           306,
+           220
+          ],
+          [
+           291,
+           220
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           306,
+           203
+          ],
+          [
+           321,
+           203
+          ],
+          [
+           321,
+           220
+          ],
+          [
+           306,
+           220
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           321,
+           203
+          ],
+          [
+           336,
+           203
+          ],
+          [
+           336,
+           220
+          ],
+          [
+           321,
+           220
+          ]
+         ]
+        }
+       ],
+       "caption": "One full trip. Our 2 kg block is on a frictionless floor. Its ideal spring has <i>k</i> = 200 N/m. You let go 0.20 m from the middle. Each box is 1 J."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Our system is the block and the spring. A moving block has kinetic energy, <i>K</i>. A stretched or squeezed spring stores potential energy, <i>U</i><sub>s</sub> (topics 3.1, 3.3).</p><ul><li><b>Far right (1):</b> the block stops for an instant, so <i>K</i> = 0. The stretch is biggest, and so is <i>U</i><sub>s</sub>.</li><li><b>Middle (2), the equilibrium position:</b> the spring is relaxed, so <i>U</i><sub>s</sub> = 0. It’s all <i>K</i>, so the block is fastest.</li><li><b>Far left (3):</b> it stops again, with the spring squeezed. It’s all <i>U</i><sub>s</sub>.</li></ul>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>E</i><sub>total</sub> = <i>K</i> + <i>U</i>",
+       "sheet": false,
+       "say": "<p>Topic 3.4 called this the <b>mechanical energy</b>. The floor has no friction, and the wall doesn’t move. So no energy gets in or out, and the total stays the same. <i>U</i> is all the potential energy, here just <i>U</i><sub>s</sub>. When <i>U</i> drops by 1 J, <i>K</i> grows by 1 J. So <i>K</i> is biggest where <i>U</i> is smallest, and the other way around.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>The block moves from the middle toward the <b>far left</b>. What happens to <i>K</i> and <i>U</i><sub>s</sub>?</p>",
+     "choices": [
+      "Both drop, because the block slows down",
+      "<i>K</i> drops and <i>U</i><sub>s</sub> grows",
+      "<i>K</i> drops and <i>U</i><sub>s</sub> goes below zero, because the block is on the left",
+      "<i>K</i> stays the same until the block stops"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The spring gets squeezed, so <i>U</i><sub>s</sub> grows. The total can’t change, so <i>K</i> drops by the same amount.</b></p><ul><li>If both dropped, the total would drop too.</li><li><i>U</i><sub>s</sub> is never negative. A squeezed spring stores energy, just like a stretched one.</li><li>The block slows all the way out.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "Sketch the energies against time",
+     "problem": "<p>Sketch <i>K</i>, <i>U</i><sub>s</sub> and the total against time for one full trip, from when you let go.</p>",
+     "steps": [
+      "<p>The total never changes. Draw a flat line at 4 J.</p>",
+      "<p>The five pictures are a quarter of a trip apart. <i>U</i><sub>s</sub> is 4 J, 0, 4 J, 0, 4 J.</p>",
+      "<p><i>K</i> is what’s left: 0, 4 J, 0, 4 J, 0. Join each set of points with a smooth wave.</p>"
+     ],
+     "answer": "<p>The block passes the middle twice in one trip, so <i>K</i> peaks twice. Neither energy goes below zero.</p>",
+     "answerFigures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Energy against time for one trip. U s starts at 4 J, falls to 0 at a quarter of the trip, is 4 J at half, 0 at three quarters and 4 J at the end. K does the opposite: 0, 4 J, 0, 4 J, 0. The total is a flat line at 4 J. K is drawn solid and U s dashed.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           48.0,
+           150.0
+          ],
+          [
+           51.4,
+           149.0
+          ],
+          [
+           54.8,
+           146.2
+          ],
+          [
+           58.1,
+           141.6
+          ],
+          [
+           61.5,
+           135.4
+          ],
+          [
+           64.9,
+           127.8
+          ],
+          [
+           68.2,
+           119.1
+          ],
+          [
+           71.6,
+           109.8
+          ],
+          [
+           75.0,
+           100.0
+          ],
+          [
+           78.4,
+           90.2
+          ],
+          [
+           81.8,
+           80.9
+          ],
+          [
+           85.1,
+           72.2
+          ],
+          [
+           88.5,
+           64.6
+          ],
+          [
+           91.9,
+           58.4
+          ],
+          [
+           95.2,
+           53.8
+          ],
+          [
+           98.6,
+           51.0
+          ],
+          [
+           102.0,
+           50.0
+          ],
+          [
+           105.4,
+           51.0
+          ],
+          [
+           108.8,
+           53.8
+          ],
+          [
+           112.1,
+           58.4
+          ],
+          [
+           115.5,
+           64.6
+          ],
+          [
+           118.9,
+           72.2
+          ],
+          [
+           122.2,
+           80.9
+          ],
+          [
+           125.6,
+           90.2
+          ],
+          [
+           129.0,
+           100.0
+          ],
+          [
+           132.4,
+           109.8
+          ],
+          [
+           135.8,
+           119.1
+          ],
+          [
+           139.1,
+           127.8
+          ],
+          [
+           142.5,
+           135.4
+          ],
+          [
+           145.9,
+           141.6
+          ],
+          [
+           149.2,
+           146.2
+          ],
+          [
+           152.6,
+           149.0
+          ],
+          [
+           156.0,
+           150.0
+          ],
+          [
+           159.4,
+           149.0
+          ],
+          [
+           162.8,
+           146.2
+          ],
+          [
+           166.1,
+           141.6
+          ],
+          [
+           169.5,
+           135.4
+          ],
+          [
+           172.9,
+           127.8
+          ],
+          [
+           176.2,
+           119.1
+          ],
+          [
+           179.6,
+           109.8
+          ],
+          [
+           183.0,
+           100.0
+          ],
+          [
+           186.4,
+           90.2
+          ],
+          [
+           189.8,
+           80.9
+          ],
+          [
+           193.1,
+           72.2
+          ],
+          [
+           196.5,
+           64.6
+          ],
+          [
+           199.9,
+           58.4
+          ],
+          [
+           203.2,
+           53.8
+          ],
+          [
+           206.6,
+           51.0
+          ],
+          [
+           210.0,
+           50.0
+          ],
+          [
+           213.4,
+           51.0
+          ],
+          [
+           216.8,
+           53.8
+          ],
+          [
+           220.1,
+           58.4
+          ],
+          [
+           223.5,
+           64.6
+          ],
+          [
+           226.9,
+           72.2
+          ],
+          [
+           230.2,
+           80.9
+          ],
+          [
+           233.6,
+           90.2
+          ],
+          [
+           237.0,
+           100.0
+          ],
+          [
+           240.4,
+           109.8
+          ],
+          [
+           243.8,
+           119.1
+          ],
+          [
+           247.1,
+           127.8
+          ],
+          [
+           250.5,
+           135.4
+          ],
+          [
+           253.9,
+           141.6
+          ],
+          [
+           257.2,
+           146.2
+          ],
+          [
+           260.6,
+           149.0
+          ],
+          [
+           264.0,
+           150.0
+          ]
+         ],
+         "smooth": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           48.0,
+           50.0
+          ],
+          [
+           51.4,
+           51.0
+          ],
+          [
+           54.8,
+           53.8
+          ],
+          [
+           58.1,
+           58.4
+          ],
+          [
+           61.5,
+           64.6
+          ],
+          [
+           64.9,
+           72.2
+          ],
+          [
+           68.2,
+           80.9
+          ],
+          [
+           71.6,
+           90.2
+          ],
+          [
+           75.0,
+           100.0
+          ],
+          [
+           78.4,
+           109.8
+          ],
+          [
+           81.8,
+           119.1
+          ],
+          [
+           85.1,
+           127.8
+          ],
+          [
+           88.5,
+           135.4
+          ],
+          [
+           91.9,
+           141.6
+          ],
+          [
+           95.2,
+           146.2
+          ],
+          [
+           98.6,
+           149.0
+          ],
+          [
+           102.0,
+           150.0
+          ],
+          [
+           105.4,
+           149.0
+          ],
+          [
+           108.8,
+           146.2
+          ],
+          [
+           112.1,
+           141.6
+          ],
+          [
+           115.5,
+           135.4
+          ],
+          [
+           118.9,
+           127.8
+          ],
+          [
+           122.2,
+           119.1
+          ],
+          [
+           125.6,
+           109.8
+          ],
+          [
+           129.0,
+           100.0
+          ],
+          [
+           132.4,
+           90.2
+          ],
+          [
+           135.8,
+           80.9
+          ],
+          [
+           139.1,
+           72.2
+          ],
+          [
+           142.5,
+           64.6
+          ],
+          [
+           145.9,
+           58.4
+          ],
+          [
+           149.2,
+           53.8
+          ],
+          [
+           152.6,
+           51.0
+          ],
+          [
+           156.0,
+           50.0
+          ],
+          [
+           159.4,
+           51.0
+          ],
+          [
+           162.8,
+           53.8
+          ],
+          [
+           166.1,
+           58.4
+          ],
+          [
+           169.5,
+           64.6
+          ],
+          [
+           172.9,
+           72.2
+          ],
+          [
+           176.2,
+           80.9
+          ],
+          [
+           179.6,
+           90.2
+          ],
+          [
+           183.0,
+           100.0
+          ],
+          [
+           186.4,
+           109.8
+          ],
+          [
+           189.8,
+           119.1
+          ],
+          [
+           193.1,
+           127.8
+          ],
+          [
+           196.5,
+           135.4
+          ],
+          [
+           199.9,
+           141.6
+          ],
+          [
+           203.2,
+           146.2
+          ],
+          [
+           206.6,
+           149.0
+          ],
+          [
+           210.0,
+           150.0
+          ],
+          [
+           213.4,
+           149.0
+          ],
+          [
+           216.8,
+           146.2
+          ],
+          [
+           220.1,
+           141.6
+          ],
+          [
+           223.5,
+           135.4
+          ],
+          [
+           226.9,
+           127.8
+          ],
+          [
+           230.2,
+           119.1
+          ],
+          [
+           233.6,
+           109.8
+          ],
+          [
+           237.0,
+           100.0
+          ],
+          [
+           240.4,
+           90.2
+          ],
+          [
+           243.8,
+           80.9
+          ],
+          [
+           247.1,
+           72.2
+          ],
+          [
+           250.5,
+           64.6
+          ],
+          [
+           253.9,
+           58.4
+          ],
+          [
+           257.2,
+           53.8
+          ],
+          [
+           260.6,
+           51.0
+          ],
+          [
+           264.0,
+           50.0
+          ]
+         ],
+         "smooth": true,
+         "dash": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           48,
+           50
+          ],
+          [
+           264,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           48,
+           150
+          ],
+          [
+           48,
+           34
+          ]
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           48,
+           150
+          ],
+          [
+           284,
+           150
+          ]
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 48,
+         "y": 25,
+         "text": "energy (J)",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 156.0,
+         "y": 40,
+         "text": "total",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 156.0,
+         "y": 183,
+         "text": "time (parts of one trip)",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 102.0,
+         "y": 72.5,
+         "text": "<i>K</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 210.0,
+         "y": 72.5,
+         "text": "<i>K</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 156.0,
+         "y": 73.8,
+         "text": "<i>U</i><sub>s</sub>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           44,
+           150
+          ],
+          [
+           52,
+           150
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 39,
+         "y": 150,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           44,
+           125
+          ],
+          [
+           52,
+           125
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 39,
+         "y": 125,
+         "text": "1",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           44,
+           100
+          ],
+          [
+           52,
+           100
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 39,
+         "y": 100,
+         "text": "2",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           44,
+           75
+          ],
+          [
+           52,
+           75
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 39,
+         "y": 75,
+         "text": "3",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           44,
+           50
+          ],
+          [
+           52,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 39,
+         "y": 50,
+         "text": "4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           48,
+           150
+          ],
+          [
+           48,
+           154
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 48,
+         "y": 164,
+         "text": "0",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           102.0,
+           150
+          ],
+          [
+           102.0,
+           154
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 102.0,
+         "y": 164,
+         "text": "¼",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           156.0,
+           150
+          ],
+          [
+           156.0,
+           154
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 156.0,
+         "y": 164,
+         "text": "½",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           210.0,
+           150
+          ],
+          [
+           210.0,
+           154
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 210.0,
+         "y": 164,
+         "text": "¾",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           264,
+           150
+          ],
+          [
+           264,
+           154
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 264,
+         "y": 164,
+         "text": "1",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "How much energy is there?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A block on a spring is held at rest at the far right. Its middle is a distance A to the right of a dashed line that marks the middle of its trip, where the spring is relaxed.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           130,
+           16
+          ],
+          [
+           130,
+           98
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 7,
+         "text": "middle",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 26,
+         "y2": 64,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 270,
+         "y": 64
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          49.0
+         ],
+         "to": [
+          190.0,
+          49.0
+         ],
+         "coils": 9,
+         "width": 6
+        },
+        {
+         "k": "block",
+         "x": 210,
+         "ground": 64,
+         "w": 40,
+         "h": 30
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           210,
+           66
+          ],
+          [
+           210,
+           98
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          130,
+          90
+         ],
+         "to": [
+          210,
+          90
+         ]
+        },
+        {
+         "k": "text",
+         "x": 218,
+         "y": 91,
+         "text": "<i>A</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 210,
+         "y": 22,
+         "text": "at rest",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "The far right, just as you let go."
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup> comes from",
+     "start": "<p>Count the energy where it’s easiest: at the far right. <i>x</i> is the block’s position, measured from the middle. <i>A</i> is the amplitude, the biggest <i>x</i> (topic 7.3).</p>",
+     "steps": [
+      {
+       "text": "<p>The block is at rest here, so <i>K</i> = 0.</p>",
+       "eq": "<i>E</i><sub>total</sub> = 0 + <i>U</i><sub>s</sub>"
+      },
+      {
+       "text": "<p>A spring stretched by <i>x</i> stores ½<i>kx</i><sup>2</sup> (topic 3.3). Here the stretch is <i>A</i>.</p>",
+       "eq": "<i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>The total never changes, so this is the total everywhere.</p>",
+       "eq": "<i>K</i> + <i>U</i><sub>s</sub> = ½<i>kA</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>E</i><sub>total</sub>",
+       "means": "total energy of the block and spring",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>k</i>",
+       "means": "spring constant (stiffness)",
+       "unit": "N/m"
+      },
+      {
+       "sym": "<i>A</i>",
+       "means": "amplitude: farthest distance from equilibrium",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>An ideal spring and no friction, with <i>U</i> = 0 at equilibrium.</p>",
+     "sense": "<p>Our block: ½(200 N/m)(0.20 m)<sup>2</sup> = 4 J.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two pictures of the same block on the same spring. Let go 0.20 m from the middle, it has 4 J, drawn as a square of 2 by 2 boxes. Let go 0.40 m from the middle, it has 16 J, drawn as a square of 4 by 4 boxes.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           104,
+           14
+          ],
+          [
+           104,
+           154
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 104,
+         "y": 5,
+         "text": "middle",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 18,
+         "y2": 46,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 206,
+         "y": 46
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          36.0
+         ],
+         "to": [
+          129.0,
+          36.0
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 144.0,
+         "ground": 46,
+         "w": 30,
+         "h": 20
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           236,
+           32
+          ],
+          [
+           250,
+           32
+          ],
+          [
+           250,
+           46
+          ],
+          [
+           236,
+           46
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           236,
+           18
+          ],
+          [
+           250,
+           18
+          ],
+          [
+           250,
+           32
+          ],
+          [
+           236,
+           32
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           250,
+           32
+          ],
+          [
+           264,
+           32
+          ],
+          [
+           264,
+           46
+          ],
+          [
+           250,
+           46
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           250,
+           18
+          ],
+          [
+           264,
+           18
+          ],
+          [
+           264,
+           32
+          ],
+          [
+           250,
+           32
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 272,
+         "y": 32.0,
+         "text": "4 J",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          104,
+          59
+         ],
+         "to": [
+          144.0,
+          59
+         ]
+        },
+        {
+         "k": "text",
+         "x": 152.0,
+         "y": 60,
+         "text": "0.20 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 106,
+         "y2": 134,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 206,
+         "y": 134
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          124.0
+         ],
+         "to": [
+          169.0,
+          124.0
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 184.0,
+         "ground": 134,
+         "w": 30,
+         "h": 20
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           236,
+           120
+          ],
+          [
+           250,
+           120
+          ],
+          [
+           250,
+           134
+          ],
+          [
+           236,
+           134
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           236,
+           106
+          ],
+          [
+           250,
+           106
+          ],
+          [
+           250,
+           120
+          ],
+          [
+           236,
+           120
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           236,
+           92
+          ],
+          [
+           250,
+           92
+          ],
+          [
+           250,
+           106
+          ],
+          [
+           236,
+           106
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           236,
+           78
+          ],
+          [
+           250,
+           78
+          ],
+          [
+           250,
+           92
+          ],
+          [
+           236,
+           92
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           250,
+           120
+          ],
+          [
+           264,
+           120
+          ],
+          [
+           264,
+           134
+          ],
+          [
+           250,
+           134
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           250,
+           106
+          ],
+          [
+           264,
+           106
+          ],
+          [
+           264,
+           120
+          ],
+          [
+           250,
+           120
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           250,
+           92
+          ],
+          [
+           264,
+           92
+          ],
+          [
+           264,
+           106
+          ],
+          [
+           250,
+           106
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           250,
+           78
+          ],
+          [
+           264,
+           78
+          ],
+          [
+           264,
+           92
+          ],
+          [
+           250,
+           92
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           264,
+           120
+          ],
+          [
+           278,
+           120
+          ],
+          [
+           278,
+           134
+          ],
+          [
+           264,
+           134
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           264,
+           106
+          ],
+          [
+           278,
+           106
+          ],
+          [
+           278,
+           120
+          ],
+          [
+           264,
+           120
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           264,
+           92
+          ],
+          [
+           278,
+           92
+          ],
+          [
+           278,
+           106
+          ],
+          [
+           264,
+           106
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           264,
+           78
+          ],
+          [
+           278,
+           78
+          ],
+          [
+           278,
+           92
+          ],
+          [
+           264,
+           92
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           278,
+           120
+          ],
+          [
+           292,
+           120
+          ],
+          [
+           292,
+           134
+          ],
+          [
+           278,
+           134
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           278,
+           106
+          ],
+          [
+           292,
+           106
+          ],
+          [
+           292,
+           120
+          ],
+          [
+           278,
+           120
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           278,
+           92
+          ],
+          [
+           292,
+           92
+          ],
+          [
+           292,
+           106
+          ],
+          [
+           278,
+           106
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           278,
+           78
+          ],
+          [
+           292,
+           78
+          ],
+          [
+           292,
+           92
+          ],
+          [
+           278,
+           92
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 300,
+         "y": 106.0,
+         "text": "16 J",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          104,
+          147
+         ],
+         "to": [
+          184.0,
+          147
+         ]
+        },
+        {
+         "k": "text",
+         "x": 192.0,
+         "y": 148,
+         "text": "0.40 m",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "Same block, same spring. Each box is 1 J."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Pull twice as far, and the biggest <i>U</i><sub>s</sub> is <b>4 times</b> as big. So the total is too. Why 4? You pull twice as far <em>and</em>, on average, twice as hard: 2 × 2 = 4.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>You let our block go 0.10 m from the middle, not 0.20 m. What is the total energy now?</p>",
+     "choices": [
+      "4 J",
+      "2 J",
+      "1 J",
+      "16 J"
+     ],
+     "answer": 2,
+     "explain": "<p><b>½(200 N/m)(0.10 m)<sup>2</sup> = 1 J. Half the amplitude gives (½)<sup>2</sup> = ¼ of the energy.</b></p><ul><li>4 J: the spring is the same, but the stretch isn’t.</li><li>2 J forgets the square on <i>A</i>.</li><li>16 J is for twice as far.</li></ul>"
+    },
+    {
+     "kind": "detail",
+     "title": "Units and distances",
+     "html": "<ul><li>Change centimeters to meters <em>before</em> you square. Then N/m × m<sup>2</sup> gives joules.</li><li><i>A</i> is from the middle to one end. If the ends are 0.40 m apart, <i>A</i> = 0.20 m.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "work": true,
+     "title": "A hanging spring: what does ½<i>kA</i><sup>2</sup> count?",
+     "start": "<p>A block hangs at rest from a spring, stretched by <i>s</i>. Then it moves down a distance <i>y</i>. How much does its potential energy change? Count both kinds: the spring’s, <i>U</i><sub>s</sub>, and gravity’s, <i>U</i><sub>g</sub>.</p>",
+     "steps": [
+      {
+       "text": "<p>The stretch grows from <i>s</i> to <i>s</i> + <i>y</i>. (Δ, “delta,” means “change in.”)</p>",
+       "eq": "Δ<i>U</i><sub>s</sub> = ½<i>k</i>(<i>s</i> + <i>y</i>)<sup>2</sup> − ½<i>ks</i><sup>2</sup>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "The same spring hangs from the ceiling three times. 1: relaxed, with nothing on it. 2: a block hangs at rest, and the spring is longer by s. 3: the block is lower, and the spring is longer by y more.",
+         "caption": "The spring relaxed, with the block hanging at rest, and with the block lower.",
+         "items": [
+          {
+           "k": "ceiling",
+           "x1": 14,
+           "x2": 250,
+           "y": 16
+          },
+          {
+           "k": "spring",
+           "from": [
+            44,
+            16
+           ],
+           "to": [
+            44,
+            70
+           ],
+           "coils": 7,
+           "width": 6
+          },
+          {
+           "k": "spring",
+           "from": [
+            126,
+            16
+           ],
+           "to": [
+            126,
+            106
+           ],
+           "coils": 7,
+           "width": 6
+          },
+          {
+           "k": "block",
+           "x": 126,
+           "y": 118,
+           "w": 34,
+           "h": 24
+          },
+          {
+           "k": "spring",
+           "from": [
+            212,
+            16
+           ],
+           "to": [
+            212,
+            134
+           ],
+           "coils": 7,
+           "width": 6
+          },
+          {
+           "k": "block",
+           "x": 212,
+           "y": 146,
+           "w": 34,
+           "h": 24
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             34,
+             70
+            ],
+            [
+             112,
+             70
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             76,
+             106
+            ],
+            [
+             188,
+             106
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             162,
+             134
+            ],
+            [
+             206,
+             134
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            86,
+            70
+           ],
+           "to": [
+            86,
+            106
+           ]
+          },
+          {
+           "k": "text",
+           "x": 77,
+           "y": 88,
+           "text": "<i>s</i>",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            172,
+            106
+           ],
+           "to": [
+            172,
+            134
+           ]
+          },
+          {
+           "k": "text",
+           "x": 163,
+           "y": 120,
+           "text": "<i>y</i>",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 44,
+           "y": 174,
+           "text": "relaxed",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 126,
+           "y": 174,
+           "text": "at rest",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "text",
+           "x": 212,
+           "y": 174,
+           "text": "lower",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Multiply out: (<i>s</i> + <i>y</i>)<sup>2</sup> = <i>s</i><sup>2</sup> + 2<i>sy</i> + <i>y</i><sup>2</sup>. The ½<i>ks</i><sup>2</sup> parts cancel.</p>",
+       "eq": "Δ<i>U</i><sub>s</sub> = <i>ksy</i> + ½<i>ky</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>The block is <i>y</i> lower, so gravity’s energy drops.</p>",
+       "eq": "Δ<i>U</i><sub>g</sub> = −<i>mgy</i>"
+      },
+      {
+       "text": "<p>At rest, the spring’s pull balanced the weight: <i>ks</i> = <i>mg</i> (topic 2.8). So <i>ksy</i> and −<i>mgy</i> cancel when you add.</p>",
+       "eq": "Δ<i>U</i><sub>s</sub> + Δ<i>U</i><sub>g</sub> = ½<i>ky</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>U</i> = ½<i>ky</i><sup>2</sup>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>U</i>",
+       "means": "spring and gravity energy together, counted from the hanging equilibrium",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>k</i>",
+       "means": "spring constant",
+       "unit": "N/m"
+      },
+      {
+       "sym": "<i>y</i>",
+       "means": "distance from the hanging equilibrium",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>An ideal spring and no air resistance. The system is the block, the spring and Earth.</p>",
+     "sense": "<p>At the lowest point, <i>y</i> = <i>A</i>. So the total is ½<i>kA</i><sup>2</sup> again. But it’s spring and gravity together, not the spring’s energy alone.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Everywhere in between",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The block on its spring at x = 0.10 m, above a graph of energy against position from −0.20 m to 0.20 m. The stored energy is a curve like a bowl: 4 J at both ends, 1 J at 0.10 m and 0 in the middle. The total is a flat line at 4 J that meets the bowl at both ends. Bars split the total. In the middle it is all K. At 0.10 m it is 1 J of U s and 3 J of K. At 0.20 m it is all U s.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 16,
+         "y2": 46,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 318,
+         "y": 46
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          35.0
+         ],
+         "to": [
+          216.0,
+          35.0
+         ],
+         "coils": 8,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 233.0,
+         "ground": 46,
+         "w": 34,
+         "h": 22
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           233.0,
+           48
+          ],
+          [
+           233.0,
+           102
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           169.0,
+           102
+          ],
+          [
+           195.0,
+           102
+          ],
+          [
+           195.0,
+           202
+          ],
+          [
+           169.0,
+           202
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 152,
+         "text": "<i>K</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           220.0,
+           177.0
+          ],
+          [
+           246.0,
+           177.0
+          ],
+          [
+           246.0,
+           202.0
+          ],
+          [
+           220.0,
+           202.0
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           220.0,
+           102
+          ],
+          [
+           246.0,
+           102
+          ],
+          [
+           246.0,
+           177.0
+          ],
+          [
+           220.0,
+           177.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 234.0,
+         "y": 191.2,
+         "text": "<i>U</i><sub>s</sub>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 233.0,
+         "y": 139.5,
+         "text": "<i>K</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           271.0,
+           102.0
+          ],
+          [
+           297.0,
+           102.0
+          ],
+          [
+           297.0,
+           202.0
+          ],
+          [
+           271.0,
+           202.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 285.0,
+         "y": 167.0,
+         "text": "<i>U</i><sub>s</sub>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           80.0,
+           102.0
+          ],
+          [
+           86.4,
+           114.1
+          ],
+          [
+           92.7,
+           125.4
+          ],
+          [
+           99.1,
+           136.0
+          ],
+          [
+           105.5,
+           145.8
+          ],
+          [
+           111.9,
+           154.7
+          ],
+          [
+           118.2,
+           162.9
+          ],
+          [
+           124.6,
+           170.4
+          ],
+          [
+           131.0,
+           177.0
+          ],
+          [
+           137.4,
+           182.9
+          ],
+          [
+           143.8,
+           187.9
+          ],
+          [
+           150.1,
+           192.2
+          ],
+          [
+           156.5,
+           195.8
+          ],
+          [
+           162.9,
+           198.5
+          ],
+          [
+           169.2,
+           200.4
+          ],
+          [
+           175.6,
+           201.6
+          ],
+          [
+           182.0,
+           202.0
+          ],
+          [
+           188.4,
+           201.6
+          ],
+          [
+           194.8,
+           200.4
+          ],
+          [
+           201.1,
+           198.5
+          ],
+          [
+           207.5,
+           195.8
+          ],
+          [
+           213.9,
+           192.2
+          ],
+          [
+           220.2,
+           187.9
+          ],
+          [
+           226.6,
+           182.9
+          ],
+          [
+           233.0,
+           177.0
+          ],
+          [
+           239.4,
+           170.4
+          ],
+          [
+           245.8,
+           162.9
+          ],
+          [
+           252.1,
+           154.7
+          ],
+          [
+           258.5,
+           145.8
+          ],
+          [
+           264.9,
+           136.0
+          ],
+          [
+           271.2,
+           125.4
+          ],
+          [
+           277.6,
+           114.1
+          ],
+          [
+           284.0,
+           102.0
+          ]
+         ],
+         "smooth": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           80.0,
+           102
+          ],
+          [
+           284.0,
+           102
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           202
+          ],
+          [
+           60,
+           86
+          ]
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           202
+          ],
+          [
+           322,
+           202
+          ]
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 77,
+         "text": "energy (J)",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 328,
+         "y": 202,
+         "text": "<i>x</i> (m)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           56,
+           202
+          ],
+          [
+           64,
+           202
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 51,
+         "y": 202,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           56,
+           177
+          ],
+          [
+           64,
+           177
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 51,
+         "y": 177,
+         "text": "1",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           56,
+           152
+          ],
+          [
+           64,
+           152
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 51,
+         "y": 152,
+         "text": "2",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           56,
+           127
+          ],
+          [
+           64,
+           127
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 51,
+         "y": 127,
+         "text": "3",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           56,
+           102
+          ],
+          [
+           64,
+           102
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 51,
+         "y": 102,
+         "text": "4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           80.0,
+           202
+          ],
+          [
+           80.0,
+           206
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 80.0,
+         "y": 215,
+         "text": "−0.20",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           131.0,
+           202
+          ],
+          [
+           131.0,
+           206
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 131.0,
+         "y": 215,
+         "text": "−0.10",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           182,
+           202
+          ],
+          [
+           182,
+           206
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 215,
+         "text": "0",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           233.0,
+           202
+          ],
+          [
+           233.0,
+           206
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 233.0,
+         "y": 215,
+         "text": "0.10",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           284.0,
+           202
+          ],
+          [
+           284.0,
+           206
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 284.0,
+         "y": 215,
+         "text": "0.20",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 136,
+         "y": 92,
+         "text": "total",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "Our block at <i>x</i> = 0.10 m, above its energy graph. The curve is ½<i>kx</i><sup>2</sup>."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The curve’s height is the stored energy, <i>U</i><sub>s</sub>. The gap up to the flat line is <i>K</i>. At the ends there’s no gap, so <i>K</i> = 0 and the block turns back.</p><p>Now look at 0.10 m, halfway out. The spring stores ½(200 N/m)(0.10 m)<sup>2</sup> = 1 J. That’s a <b>quarter</b> of the total, because <i>x</i> is squared. The other 3 J is <i>K</i>.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kx</i><sup>2</sup>",
+       "sheet": false,
+       "say": "<p>Total = moving + stored, at every <i>x</i>. <i>v</i> is the block’s speed there. (Ideal spring, no friction.)</p>"
+      }
+     ]
+    },
+    {
+     "kind": "demo",
+     "title": "Slide the block, split the energy",
+     "intro": "<p>In the bar, the shaded part is <i>U</i><sub>s</sub>. The rest is <i>K</i>.</p>",
+     "params": [
+      {
+       "id": "p",
+       "label": "Position",
+       "sym": "<i>x</i>",
+       "min": -1,
+       "max": 1,
+       "step": 0.25,
+       "value": -1,
+       "unit": "× A"
+      },
+      {
+       "id": "A",
+       "label": "Amplitude",
+       "sym": "<i>A</i>",
+       "min": 0.1,
+       "max": 0.3,
+       "step": 0.1,
+       "value": 0.2,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "x",
+       "label": "Position in meters",
+       "sym": "<i>x</i>",
+       "expr": "p*A",
+       "unit": "m",
+       "digits": 3,
+       "hide": true
+      },
+      {
+       "id": "U",
+       "label": "Stored energy",
+       "sym": "<i>U</i><sub>s</sub>",
+       "expr": "100*x^2",
+       "unit": "J",
+       "digits": 2
+      },
+      {
+       "id": "Q",
+       "label": "Kinetic energy",
+       "sym": "<i>K</i>",
+       "expr": "max(0, 100*A^2 - U)",
+       "unit": "J",
+       "digits": 2
+      },
+      {
+       "id": "W",
+       "label": "Total",
+       "sym": "<i>E</i><sub>total</sub>",
+       "expr": "100*A^2",
+       "unit": "J",
+       "digits": 2
+      },
+      {
+       "id": "v",
+       "label": "Speed",
+       "sym": "<i>v</i>",
+       "expr": "sqrt(Q)",
+       "unit": "m/s",
+       "digits": 1
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The block on its spring at x = {x|3} m, above its energy graph. The bowl-shaped curve is the stored energy. The flat line is the total, {W|2} J. The bar under the block is split into {U|2} J of stored energy, shaded, and {Q|2} J of kinetic energy.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           14
+          ],
+          [
+           0,
+           14
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           346,
+           220
+          ],
+          [
+           346,
+           220
+          ]
+         ]
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 16,
+         "y2": 46,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 318,
+         "y": 46
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          35
+         ],
+         "to": [
+          "=166+340*x",
+          35
+         ],
+         "coils": 8,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": "=182+340*x",
+         "ground": 46,
+         "w": 32,
+         "h": 22
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=182+340*x",
+           48
+          ],
+          [
+           "=182+340*x",
+           "=200-11*W"
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           "=171+340*x",
+           200
+          ],
+          [
+           "=193+340*x",
+           200
+          ],
+          [
+           "=193+340*x",
+           "=200-11*max(U,0.02)"
+          ],
+          [
+           "=171+340*x",
+           "=200-11*max(U,0.02)"
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           "=171+340*x",
+           200
+          ],
+          [
+           "=193+340*x",
+           200
+          ],
+          [
+           "=193+340*x",
+           "=200-11*W"
+          ],
+          [
+           "=171+340*x",
+           "=200-11*W"
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           80.0,
+           101.0
+          ],
+          [
+           86.4,
+           113.0
+          ],
+          [
+           92.8,
+           124.2
+          ],
+          [
+           99.1,
+           134.6
+          ],
+          [
+           105.5,
+           144.3
+          ],
+          [
+           111.9,
+           153.2
+          ],
+          [
+           118.2,
+           161.3
+          ],
+          [
+           124.6,
+           168.7
+          ],
+          [
+           131.0,
+           175.2
+          ],
+          [
+           137.4,
+           181.1
+          ],
+          [
+           143.8,
+           186.1
+          ],
+          [
+           150.1,
+           190.3
+          ],
+          [
+           156.5,
+           193.8
+          ],
+          [
+           162.9,
+           196.5
+          ],
+          [
+           169.2,
+           198.5
+          ],
+          [
+           175.6,
+           199.6
+          ],
+          [
+           182.0,
+           200.0
+          ],
+          [
+           188.4,
+           199.6
+          ],
+          [
+           194.8,
+           198.5
+          ],
+          [
+           201.1,
+           196.5
+          ],
+          [
+           207.5,
+           193.8
+          ],
+          [
+           213.9,
+           190.3
+          ],
+          [
+           220.2,
+           186.1
+          ],
+          [
+           226.6,
+           181.1
+          ],
+          [
+           233.0,
+           175.2
+          ],
+          [
+           239.4,
+           168.7
+          ],
+          [
+           245.8,
+           161.3
+          ],
+          [
+           252.1,
+           153.2
+          ],
+          [
+           258.5,
+           144.3
+          ],
+          [
+           264.9,
+           134.6
+          ],
+          [
+           271.2,
+           124.2
+          ],
+          [
+           277.6,
+           113.0
+          ],
+          [
+           284.0,
+           101.0
+          ]
+         ],
+         "smooth": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=182-340*A",
+           "=200-11*W"
+          ],
+          [
+           "=182+340*A",
+           "=200-11*W"
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           200
+          ],
+          [
+           60,
+           85
+          ]
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           200
+          ],
+          [
+           312,
+           200
+          ]
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 76,
+         "text": "energy (J)",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 318,
+         "y": 200,
+         "text": "<i>x</i> (m)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           56,
+           200
+          ],
+          [
+           64,
+           200
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 51,
+         "y": 200,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           56,
+           167
+          ],
+          [
+           64,
+           167
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 51,
+         "y": 167,
+         "text": "3",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           56,
+           134
+          ],
+          [
+           64,
+           134
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 51,
+         "y": 134,
+         "text": "6",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           56,
+           101
+          ],
+          [
+           64,
+           101
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 51,
+         "y": 101,
+         "text": "9",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           80.0,
+           200
+          ],
+          [
+           80.0,
+           204
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 80.0,
+         "y": 213,
+         "text": "−0.3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           114.0,
+           200
+          ],
+          [
+           114.0,
+           204
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 114.0,
+         "y": 213,
+         "text": "−0.2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           148.0,
+           200
+          ],
+          [
+           148.0,
+           204
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 148.0,
+         "y": 213,
+         "text": "−0.1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           182,
+           200
+          ],
+          [
+           182,
+           204
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 213,
+         "text": "0",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216.0,
+           200
+          ],
+          [
+           216.0,
+           204
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 216.0,
+         "y": 213,
+         "text": "0.1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           250.0,
+           200
+          ],
+          [
+           250.0,
+           204
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 250.0,
+         "y": 213,
+         "text": "0.2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           284.0,
+           200
+          ],
+          [
+           284.0,
+           204
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 284.0,
+         "y": 213,
+         "text": "0.3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": "=198+340*A",
+         "y": "=200-11*W",
+         "text": "total",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "p",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. <i>U</i><sub>s</sub> turns into <i>K</i>, then back. The top of the bar never moves.</p>",
+      "<p>Set <i>x</i> to 0.5 × <i>A</i>. A quarter of the bar is shaded: 1 J of 4 J.</p>",
+      "<p>Now change <i>A</i>. The total changes, but the shaded part is still a quarter.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>Another block passes <i>x</i> = −⅓<i>A</i>, a third of the way to the left end. What part of its total energy is <b>kinetic</b>?</p>",
+     "choices": [
+      "1/9",
+      "1/3",
+      "2/3",
+      "8/9"
+     ],
+     "answer": 3,
+     "explain": "<p><b>The stored part is (⅓)<sup>2</sup> = 1/9. The rest, 8/9, is kinetic.</b></p><ul><li>1/9 is the stored part.</li><li>1/3 and 2/3 forget to square. <i>U</i><sub>s</sub> depends on <i>x</i><sup>2</sup>, not on <i>x</i>.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: friction shrinks the trips",
+     "q": "<p>A little friction acts on a block on a spring. After a while, its amplitude is half what it was. What part of its starting energy is left?</p>",
+     "choices": [
+      "All of it",
+      "One half",
+      "One quarter",
+      "None"
+     ],
+     "answer": 2,
+     "explain": "<p><b><i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup>. Half the <i>A</i> means ¼ of the energy.</b> The other ¾ became thermal energy.</p><ul><li>“All of it” is true only with no friction.</li><li>“One half” forgets the square.</li><li>“None”: it’s still moving, so it still has energy.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "How fast does it go?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The block at two places. Top: at the far right its speed is zero and all the energy is stored, one half k A squared. Bottom: in the middle, moving left at its top speed, v max, all the energy is kinetic, one half m v max squared.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           104,
+           16
+          ],
+          [
+           104,
+           122
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 104,
+         "y": 7,
+         "text": "middle",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 24,
+         "y2": 52,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 166,
+         "y": 52
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          42.0
+         ],
+         "to": [
+          133.0,
+          42.0
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 148,
+         "ground": 52,
+         "w": 30,
+         "h": 20
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 94,
+         "y2": 122,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 166,
+         "y": 122
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          112.0
+         ],
+         "to": [
+          89.0,
+          112.0
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 104,
+         "ground": 122,
+         "w": 30,
+         "h": 20
+        },
+        {
+         "k": "text",
+         "x": 184,
+         "y": 30,
+         "text": "<i>v</i> = 0",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 184,
+         "y": 47,
+         "text": "all <i>U</i><sub>s</sub>: ½<i>kA</i><sup>2</sup>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          104,
+          90
+         ],
+         "to": [
+          56,
+          90
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 184,
+         "y": 100,
+         "text": "<i>v</i> = <i>v</i><sub>max</sub>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 184,
+         "y": 117,
+         "text": "all <i>K</i>: ½<i>m</i><i>v</i><sub>max</sub><sup>2</sup>",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "The block at the far right, then passing the middle."
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "work": true,
+     "title": "Where <i>v</i><sub>max</sub> = <i>A</i>√(<i>k</i>/<i>m</i>) comes from",
+     "start": "<p><i>v</i><sub>max</sub> means the top speed. Compare the far right with the middle.</p>",
+     "steps": [
+      {
+       "text": "<p>At the far right it’s all stored. In the middle it’s all kinetic. Same total.</p>",
+       "eq": "½<i>kA</i><sup>2</sup> = ½<i>m</i><i>v</i><sub>max</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Multiply both sides by 2.</p>",
+       "eq": "<i>kA</i><sup>2</sup> = <i>m</i><i>v</i><sub>max</sub><sup>2</sup>"
+      },
+      {
+       "text": "<p>Divide both sides by <i>m</i>.</p>",
+       "eq": "<i>v</i><sub>max</sub><sup>2</sup> = <i>kA</i><sup>2</sup>/<i>m</i>"
+      },
+      {
+       "text": "<p>Take the square root. The root of <i>A</i><sup>2</sup> is <i>A</i>.</p>",
+       "eq": "<i>v</i><sub>max</sub> = <i>A</i>√(<i>k</i>/<i>m</i>)"
+      }
+     ],
+     "result": "<i>v</i><sub>max</sub> = <i>A</i>√(<i>k</i>/<i>m</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i><sub>max</sub>",
+       "means": "top speed, as it passes equilibrium",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>A</i>",
+       "means": "amplitude",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>k</i>",
+       "means": "spring constant",
+       "unit": "N/m"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass of the block",
+       "unit": "kg"
+      }
+     ],
+     "when": "<p>An ideal spring and no friction.</p>",
+     "sense": "<p>Our block: √(200/2) = 10 per second. Times 0.20 m, that’s 2 m/s. Twice the <i>A</i> gives twice the speed.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up the energy equation",
+     "intro": "<p>Write the total at two places, with no friction. Cross out what’s zero.</p>",
+     "items": [
+      {
+       "title": "Halfway out",
+       "situation": "<p>How fast is our block (2 kg, <i>A</i> = 0.20 m) at <i>x</i> = 0.10 m?</p>",
+       "setup": [
+        "½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kx</i><sup>2</sup>",
+        "4 J = ½(2 kg)<i>v</i><sup>2</sup> + 1 J",
+        "3 J = (1 kg)<i>v</i><sup>2</sup>",
+        "<i>v</i><sup>2</sup> = 3 m<sup>2</sup>/s<sup>2</sup>, so <i>v</i> = 1.7 m/s"
+       ]
+      },
+      {
+       "title": "Start with a push",
+       "situation": "<p>A 0.5 kg cart is at rest, attached to a relaxed spring (<i>k</i> = 50 N/m). A quick push gives it 1 m/s. How far does it go before it turns back?</p>",
+       "setup": [
+        "Middle: all <i>K</i>. Turning point: all <i>U</i><sub>s</sub>.",
+        "½(0.5 kg)(1 m/s)<sup>2</sup> = 0.25 J",
+        "0.25 J = ½(50 N/m)<i>A</i><sup>2</sup>",
+        "<i>A</i><sup>2</sup> = 0.01 m<sup>2</sup>, so <i>A</i> = 0.1 m"
+       ]
+      },
+      {
+       "title": "Read a graph",
+       "situation": "<p>This is another block’s energy graph. Find its spring constant.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Energy against position for another block. The stored energy is a bowl that is 0 at 0 m and 8 J at −0.40 m and at 0.40 m. The total is a flat line at 8 J.",
+         "items": [
+          {
+           "k": "line",
+           "pts": [
+            [
+             60.0,
+             54.0
+            ],
+            [
+             65.6,
+             65.6
+            ],
+            [
+             71.2,
+             76.5
+            ],
+            [
+             76.9,
+             86.6
+            ],
+            [
+             82.5,
+             96.0
+            ],
+            [
+             88.1,
+             104.6
+            ],
+            [
+             93.8,
+             112.5
+            ],
+            [
+             99.4,
+             119.6
+            ],
+            [
+             105.0,
+             126.0
+            ],
+            [
+             110.6,
+             131.6
+            ],
+            [
+             116.2,
+             136.5
+            ],
+            [
+             121.9,
+             140.6
+            ],
+            [
+             127.5,
+             144.0
+            ],
+            [
+             133.1,
+             146.6
+            ],
+            [
+             138.8,
+             148.5
+            ],
+            [
+             144.4,
+             149.6
+            ],
+            [
+             150.0,
+             150.0
+            ],
+            [
+             155.6,
+             149.6
+            ],
+            [
+             161.2,
+             148.5
+            ],
+            [
+             166.9,
+             146.6
+            ],
+            [
+             172.5,
+             144.0
+            ],
+            [
+             178.1,
+             140.6
+            ],
+            [
+             183.8,
+             136.5
+            ],
+            [
+             189.4,
+             131.6
+            ],
+            [
+             195.0,
+             126.0
+            ],
+            [
+             200.6,
+             119.6
+            ],
+            [
+             206.2,
+             112.5
+            ],
+            [
+             211.9,
+             104.6
+            ],
+            [
+             217.5,
+             96.0
+            ],
+            [
+             223.1,
+             86.6
+            ],
+            [
+             228.8,
+             76.5
+            ],
+            [
+             234.4,
+             65.6
+            ],
+            [
+             240.0,
+             54.0
+            ]
+           ],
+           "smooth": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             60.0,
+             54
+            ],
+            [
+             240.0,
+             54
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             44,
+             150
+            ],
+            [
+             44,
+             38
+            ]
+           ],
+           "arrow": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             44,
+             150
+            ],
+            [
+             258,
+             150
+            ]
+           ],
+           "arrow": true
+          },
+          {
+           "k": "text",
+           "x": 44,
+           "y": 28,
+           "text": "energy (J)",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 264,
+           "y": 150,
+           "text": "<i>x</i> (m)",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 150,
+           "y": 44,
+           "text": "total",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 206,
+           "y": 128,
+           "text": "<i>U</i><sub>s</sub>",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             150
+            ],
+            [
+             48,
+             150
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 35,
+           "y": 150,
+           "text": "0",
+           "anchor": "end",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             126
+            ],
+            [
+             48,
+             126
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 35,
+           "y": 126,
+           "text": "2",
+           "anchor": "end",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             102
+            ],
+            [
+             48,
+             102
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 35,
+           "y": 102,
+           "text": "4",
+           "anchor": "end",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             78
+            ],
+            [
+             48,
+             78
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 35,
+           "y": 78,
+           "text": "6",
+           "anchor": "end",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             54
+            ],
+            [
+             48,
+             54
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 35,
+           "y": 54,
+           "text": "8",
+           "anchor": "end",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             60.0,
+             150
+            ],
+            [
+             60.0,
+             154
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 60.0,
+           "y": 163,
+           "text": "−0.40",
+           "anchor": "middle",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             105.0,
+             150
+            ],
+            [
+             105.0,
+             154
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 105.0,
+           "y": 163,
+           "text": "−0.20",
+           "anchor": "middle",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             150,
+             150
+            ],
+            [
+             150,
+             154
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 150,
+           "y": 163,
+           "text": "0",
+           "anchor": "middle",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             195.0,
+             150
+            ],
+            [
+             195.0,
+             154
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 195.0,
+           "y": 163,
+           "text": "0.20",
+           "anchor": "middle",
+           "size": 11,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             240.0,
+             150
+            ],
+            [
+             240.0,
+             154
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 240.0,
+           "y": 163,
+           "text": "0.40",
+           "anchor": "middle",
+           "size": 11,
+           "muted": true
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "The curve meets the total at 0.40 m, so <i>A</i> = 0.40 m.",
+        "8 J = ½<i>k</i>(0.40 m)<sup>2</sup>",
+        "<i>k</i> = 2(8 J)/(0.16 m<sup>2</sup>) = 100 N/m"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “the spring always holds ½<i>kA</i><sup>2</sup>”",
+     "html": "<p>½<i>kA</i><sup>2</sup> is the total. The spring holds all of it only at the turning points. Anywhere else, it holds only ½<i>kx</i><sup>2</sup>.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Does a heavier block have more energy?",
+     "problem": "<p>A 2 kg block and an 8 kg block are on identical springs (<i>k</i> = 200 N/m, no friction). You let both go 0.20 m from the middle. Compare their total energies, top speeds and periods.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A 2 kg block and an 8 kg block on two identical springs, stretched to the same length. The middle of each block is 0.20 m to the right of a dashed line that marks the middle of its trip.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           120,
+           14
+          ],
+          [
+           120,
+           152
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 120,
+         "y": 5,
+         "text": "middle",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 20,
+         "y2": 54,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 250,
+         "y": 54
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          44
+         ],
+         "to": [
+          164,
+          44
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 186,
+         "ground": 54,
+         "w": 44,
+         "h": 20,
+         "label": "2 kg"
+        },
+        {
+         "k": "wall",
+         "x": 14,
+         "y1": 80,
+         "y2": 130,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 250,
+         "y": 130
+        },
+        {
+         "k": "spring",
+         "from": [
+          14,
+          108
+         ],
+         "to": [
+          164,
+          108
+         ],
+         "coils": 7,
+         "width": 5
+        },
+        {
+         "k": "block",
+         "x": 186,
+         "ground": 130,
+         "w": 44,
+         "h": 44,
+         "label": "8 kg"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           186,
+           132
+          ],
+          [
+           186,
+           152
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          120,
+          146
+         ],
+         "to": [
+          186,
+          146
+         ]
+        },
+        {
+         "k": "text",
+         "x": 194,
+         "y": 147,
+         "text": "0.20 m",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Energy:</b> ½<i>kA</i><sup>2</sup> has no <i>m</i> in it. Same spring, same <i>A</i>, so both have 4 J.</p>",
+      "<p><b>Top speed:</b> in the middle, both have <i>K</i> = 4 J. The 8 kg block has 4 times the mass, so its <i>v</i><sup>2</sup> is ¼ as big. Its <i>v</i> is half as big: 1 m/s, not 2 m/s.</p>",
+      "<p><b>Period:</b> <i>T</i> = 2π√(<i>m</i>/<i>k</i>) (topic 7.2). 4 times the mass gives √4 = 2 times the period.</p>"
+     ],
+     "answer": "<p>Same energy, half the top speed, twice the period. That fits: the same trip at half the speed takes twice as long.</p>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: an even split, a stiffer spring, only letters",
+     "items": [
+      {
+       "title": "Where are <i>K</i> and <i>U</i><sub>s</sub> equal?",
+       "situation": "<p>A block on a spring has amplitude <i>A</i>.</p>",
+       "setup": [
+        "<i>U</i><sub>s</sub> is half of the total: ½<i>kx</i><sup>2</sup> = ½ × ½<i>kA</i><sup>2</sup>",
+        "<i>x</i><sup>2</sup> = ½<i>A</i><sup>2</sup>",
+        "<i>x</i> = <i>A</i>/√2 = 0.71<i>A</i>"
+       ],
+       "note": "<p>That’s farther out than halfway. For our block, it’s 0.14 m, on either side.</p>"
+      },
+      {
+       "title": "A stiffer spring",
+       "situation": "<p>You change our spring for one with 4 times the <i>k</i>. <i>A</i> and <i>m</i> stay the same.</p>",
+       "setup": [
+        "½<i>kA</i><sup>2</sup>: 4 times the energy, 16 J",
+        "<i>A</i>√(<i>k</i>/<i>m</i>): √4 = 2 times the top speed, 4 m/s"
+       ],
+       "note": "<p>The period is cut in half, because <i>T</i> = 2π√(<i>m</i>/<i>k</i>).</p>"
+      },
+      {
+       "title": "Only letters",
+       "situation": "<p>A block of mass <i>m</i> passes equilibrium at speed <i>u</i>. How fast is it at a distance <i>d</i> from there?</p>",
+       "setup": [
+        "½<i>mu</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kd</i><sup>2</sup>",
+        "<i>v</i><sup>2</sup> = <i>u</i><sup>2</sup> − <i>kd</i><sup>2</sup>/<i>m</i>",
+        "<i>v</i> = √(<i>u</i><sup>2</sup> − <i>kd</i><sup>2</sup>/<i>m</i>)"
+       ],
+       "note": "<p>This works only if the block gets that far.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Clay lands on the moving block",
+     "problem": "<p>Our 2 kg block (<i>k</i> = 200 N/m, <i>A</i> = 0.20 m, 4 J) is sliding back and forth. A 2 kg lump of clay falls straight down and sticks to it. Find the new total energy and amplitude if it lands (a) at a turning point, (b) as the block passes the middle at 2 m/s.</p>",
+     "steps": [
+      "<p><b>(a)</b> The block is at rest for that instant. The clay isn’t moving sideways either. So nothing changes: they start from rest at 0.20 m, with 4 J.</p>",
+      "<p><b>(b)</b> The spring is relaxed, so nothing pushes sideways as the clay lands. Sideways momentum stays the same (topic 4.3): (2 kg)(2 m/s) = (4 kg)<i>v</i>, and <i>v</i> = 1 m/s.</p>",
+      "<p><i>K</i> is now ½(4 kg)(1 m/s)<sup>2</sup> = 2 J. No energy is stored here, so that’s the total.</p>",
+      "<p>2 J = ½(200 N/m)<i>A</i><sup>2</sup>, so <i>A</i><sup>2</sup> = 0.02 m<sup>2</sup> and <i>A</i> = 0.14 m.</p>"
+     ],
+     "answer": "<p>(a) 4 J and 0.20 m. (b) 2 J and 0.14 m. They stick together, so the collision turns the other 2 J into thermal energy and sound (topic 4.4). Both times the period gets longer, because there’s more mass.</p>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: test <i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup>",
+     "html": "<ul><li><b>Set up:</b> put a cart on a level, low-friction track, attached to a spring. Mark where it rests. Measure its mass. Find <i>k</i> by hanging weights from the spring (topic 2.8).</li><li><b>Change</b> <i>A</i>: let go from five or more distances. <b>Measure</b> the speed as it passes the mark, with a motion sensor or a photogate.</li><li><b>Graph</b> ½<i>m</i><i>v</i><sub>max</sub><sup>2</sup> against <i>A</i><sup>2</sup>. A straight line through zero means the energy grows with <i>A</i><sup>2</sup>. The slope should be ½<i>k</i>.</li><li><b>Slope a bit too small?</b> Friction took some energy on the way in.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "A pendulum trades energy too",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pendulum at three places. 1: let go at the right, a height h above the lowest point. 2: at the bottom, its lowest point. 3: at the far side, at the same height as the start.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 116,
+         "x2": 184,
+         "y": 10
+        },
+        {
+         "k": "circle",
+         "x": 150,
+         "y": 10,
+         "r": 150,
+         "from": 240,
+         "to": 300,
+         "muted": true
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           150,
+           10
+          ],
+          [
+           225.0,
+           139.9
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 225.0,
+         "y": 139.9,
+         "r": 10
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           150,
+           10
+          ],
+          [
+           150.0,
+           160.0
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 150.0,
+         "y": 160.0,
+         "r": 10
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           150,
+           10
+          ],
+          [
+           75.0,
+           139.9
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 75.0,
+         "y": 139.9,
+         "r": 10
+        },
+        {
+         "k": "pivot",
+         "x": 150,
+         "y": 10,
+         "style": "pin"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           237.0,
+           139.9
+          ],
+          [
+           269.0,
+           139.9
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           162.0,
+           160.0
+          ],
+          [
+           269.0,
+           160.0
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          261.0,
+          160.0
+         ],
+         "to": [
+          261.0,
+          139.9
+         ]
+        },
+        {
+         "k": "text",
+         "x": 270.0,
+         "y": 150.0,
+         "text": "<i>h</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 241.0,
+         "y": 124.9,
+         "text": "<b>1</b> let go",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 150.0,
+         "y": 180.0,
+         "text": "<b>2</b> bottom",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 59.0,
+         "y": 124.9,
+         "text": "<b>3</b> far side",
+         "anchor": "end",
+         "size": 12
+        }
+       ],
+       "caption": "The swing is drawn wide so you can see <i>h</i>."
+      },
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar charts for the bob and Earth. 1, let go: K 0, U g 4 blocks. 2, bottom: K 4 blocks, U g 0. 3, far side: K 0, U g 4 blocks.",
+       "caption": "The energy of the bob and Earth at each place.",
+       "groups": [
+        {
+         "title": "1",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 0
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 4
+          }
+         ]
+        },
+        {
+         "title": "2",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 4
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "title": "3",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 0
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A pendulum has no spring, so gravity stores the energy. The system is the bob (the ball) and Earth, and <i>U</i><sub>g</sub> = <i>mgh</i> (topic 3.3). Measure <i>h</i> from the lowest point, so <i>U</i><sub>g</sub> = 0 there.</p><p>The string pulls at a right angle to the motion, so it does no work (topic 3.2). With no air resistance, the total stays the same.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "How fast at the bottom?",
+     "problem": "<p>A 0.2 kg bob starts from rest, 0.05 m above its lowest point. There’s no air resistance.<br>(a) What is its top speed?<br>(b) Would a 0.4 kg bob be faster?</p>",
+     "steps": [
+      "<p><b>(a)</b> At the start it’s all <i>U</i><sub>g</sub>. At the bottom it’s all <i>K</i>. So <i>mgh</i> = ½<i>mv</i><sup>2</sup>.</p>",
+      "<p><i>m</i> is on both sides, so it cancels. Multiply by 2: 2<i>gh</i> = <i>v</i><sup>2</sup>.</p>",
+      "<p><i>v</i> = √(2<i>gh</i>) = √(2 × 10 m/s<sup>2</sup> × 0.05 m) = √(1 m<sup>2</sup>/s<sup>2</sup>) = 1 m/s.</p>",
+      "<p><b>(b)</b> No. The <i>m</i> canceled, so mass makes no difference.</p>"
+     ],
+     "answer": "<p>(a) 1 m/s. (b) No, the same speed. (On a spring, a heavier block gets no extra energy, so it <em>is</em> slower.)</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A pendulum starts 4 times as high above its lowest point as before. It’s still a small swing. How do the total energy and the top speed change?</p>",
+     "choices": [
+      "Energy: 4 times. Speed: 2 times.",
+      "Energy: 4 times. Speed: 4 times.",
+      "Energy: 2 times. Speed: 2 times.",
+      "Energy: 4 times. Speed: the same, because the period is the same."
+     ],
+     "answer": 0,
+     "explain": "<p><b><i>mgh</i> is 4 times as big. <i>v</i> = √(2<i>gh</i>), and √4 = 2.</b></p><ul><li>“Speed: 4 times” forgets the square root.</li><li>“Energy: 2 times” puts a root where there isn’t one.</li><li>The period is the same, but the bob goes farther, so it’s faster.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Justify”:</b> name the system first. “Nothing outside does work on the block and spring, and there’s no friction, so the total stays the same.”</li><li><b>“Draw a bar chart”:</b> same total every time. No <i>K</i> bar at a turning point.</li><li><b>“Compare”:</b> “<i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup>, so doubling <i>A</i> makes it 4 times as big.”</li><li><b>“Derive”:</b> ½<i>kA</i><sup>2</sup> isn’t on the equation sheet, but <i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup> is. Start from <i>K</i> + <i>U</i> at two places.</li></ul>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "With no friction, <i>E</i><sub>total</sub> = <i>K</i> + <i>U</i> stays the same.",
+  "<b>Turning points:</b> <i>K</i> = 0, and <i>U</i> is biggest. <b>Middle:</b> <i>U</i> is smallest (count it as 0), and <i>K</i> is biggest.",
+  "<b>Block on a spring:</b> <i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup>. Twice the <i>A</i>, 4 times the energy. Mass doesn’t matter.",
+  "<b>Anywhere:</b> ½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kx</i><sup>2</sup>. Halfway out, only ¼ is stored.",
+  "<b>Top speed:</b> set ½<i>kA</i><sup>2</sup> = ½<i>m</i><i>v</i><sub>max</sub><sup>2</sup>. With the same <i>k</i> and <i>A</i>, a heavier block is slower.",
+  "<b>Pendulum:</b> gravity stores the energy, <i>U</i><sub>g</sub> = <i>mgh</i>, measured from the lowest point."
+ ],
+ "vocab": [
+  {
+   "term": "total energy, <i>E</i><sub>total</sub>",
+   "def": "A system’s kinetic and potential energy added together: <i>K</i> + <i>U</i>. Also called mechanical energy."
+  },
+  {
+   "term": "equilibrium position",
+   "def": "The middle of the trip, where the net force is zero."
+  },
+  {
+   "term": "amplitude, <i>A</i>",
+   "def": "The farthest an object gets from its equilibrium position."
+  },
+  {
+   "term": "turning point",
+   "def": "An end of the trip, where the object stops for an instant."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>A block slides back and forth on a spring. Where is its kinetic energy biggest? Where is the spring’s energy biggest?</p>",
+   "a": "<p>Kinetic: at equilibrium (the middle), where the spring is relaxed. Spring: at the turning points, where the block stops.</p>"
+  },
+  {
+   "q": "<p>A block oscillates on a spring with no friction. Why does the mechanical energy, <i>K</i> + <i>U</i>, stay the same?</p>",
+   "a": "<p>No energy enters or leaves the block–spring system. <i>K</i> and <i>U</i> only trade.</p>"
+  },
+  {
+   "q": "<p>What is the total energy of a block oscillating on a spring? Where does the equation come from?</p>",
+   "a": "<p>½<i>kA</i><sup>2</sup>. At a turning point <i>K</i> = 0, so all the energy is in the spring, stretched by <i>A</i>.</p>"
+  },
+  {
+   "q": "<p>You double the amplitude of a block on a spring. What happens to its total energy, top speed and period?</p>",
+   "a": "<p>Energy: 4 times (<i>A</i> is squared). Top speed: 2 times. Period: the same.</p>"
+  },
+  {
+   "q": "<p>A block on a spring is halfway between the middle and a turning point. How is its energy split?</p>",
+   "a": "<p>The spring stores (½)<sup>2</sup> = ¼ of it. The other ¾ is kinetic.</p>"
+  },
+  {
+   "q": "<p>How do you find the speed of a block on a spring at any position? Where is it fastest?</p>",
+   "a": "<p>The total is the same everywhere: ½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kx</i><sup>2</sup>. Solve for <i>v</i>. It’s fastest at <i>x</i> = 0.</p>"
+  },
+  {
+   "q": "<p>A light block and a heavy block have equal springs and equal amplitudes. Which has more energy? Which is faster in the middle?</p>",
+   "a": "<p>Same energy: ½<i>kA</i><sup>2</sup> has no mass in it. The light one is faster.</p>"
+  },
+  {
+   "q": "<p>What energy trade happens in a pendulum? How fast is the bob at the bottom?</p>",
+   "a": "<p><i>U</i><sub>g</sub> of the bob and Earth turns into <i>K</i>, then back. From rest at a height <i>h</i> above the bottom, <i>v</i> = √(2<i>gh</i>).</p>"
+  }
+ ]
+}

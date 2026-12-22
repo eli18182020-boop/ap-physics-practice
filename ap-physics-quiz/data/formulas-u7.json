@@ -1,0 +1,362 @@
+[
+ {
+  "t": "7.1",
+  "name": "Simple harmonic motion on a spring",
+  "sheet": false,
+  "f": "<i>ma</i><sub>x</sub> = −<i>k</i>Δ<i>x</i>",
+  "sym": "<i>m</i> = mass (kg), <i>a</i><sub>x</sub> = acceleration (m/s<sup>2</sup>), <i>k</i> = spring constant (N/m), Δ<i>x</i> = displacement from equilibrium, with its sign (m)",
+  "use": "The test for SHM: the net force is proportional to the displacement from equilibrium and points back. The sheet gives only <i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i>.",
+  "trap": "Measure Δ<i>x</i> from equilibrium. In <i>F</i><sub>s</sub> = −<i>k</i>Δ<i>x</i> it is measured from the relaxed length. The two match on a level spring, but not on a hanging one."
+ },
+ {
+  "t": "7.1",
+  "name": "Acceleration at any position",
+  "sheet": false,
+  "f": "<i>a</i><sub>x</sub> = −(<i>k</i> / <i>m</i>)Δ<i>x</i>",
+  "sym": "<i>a</i><sub>x</sub> in m/s<sup>2</sup>, <i>k</i> in N/m, <i>m</i> in kg, Δ<i>x</i> = displacement from equilibrium (m)",
+  "use": "Finding the size and the direction of the acceleration of a block on a spring.",
+  "trap": "It is not constant, so <i>v</i> = <i>v</i><sub>0</sub> + <i>at</i> does not work. It is zero at equilibrium and largest at the turning points."
+ },
+ {
+  "t": "7.1",
+  "name": "Slope of a force–displacement graph",
+  "sheet": false,
+  "f": "slope of <i>F</i><sub>net</sub> against Δ<i>x</i> = −<i>k</i>; slope of <i>a</i><sub>x</sub> against Δ<i>x</i> = −<i>k</i> / <i>m</i>",
+  "sym": "N ÷ m = N/m; m/s<sup>2</sup> ÷ m = 1/s<sup>2</sup>",
+  "use": "Finding <i>k</i> from data, or showing that a motion is SHM: the line must be straight, go through zero and slope down.",
+  "trap": "A line that slopes down is not enough. If it is curved, the force is not proportional to Δ<i>x</i>, and the motion is not SHM."
+ },
+ {
+  "t": "7.1",
+  "name": "Equilibrium of a hanging block",
+  "sheet": false,
+  "f": "<i>s</i> = <i>mg</i> / <i>k</i>",
+  "sym": "<i>s</i> = stretch when the block hangs at rest (m), <i>mg</i> = weight (N), <i>k</i> = spring constant (N/m)",
+  "use": "Finding the place that a hanging block oscillates about.",
+  "trap": "The spring is not relaxed at equilibrium here. Measure the amplitude from this place, not from the relaxed length."
+ },
+ {
+  "t": "7.1",
+  "name": "Net force on a hanging block",
+  "sheet": false,
+  "f": "<i>ma</i><sub>y</sub> = −<i>k</i>Δ<i>y</i>",
+  "sym": "Δ<i>y</i> = displacement from the place where the block hangs at rest (m), <i>a</i><sub>y</sub> = acceleration (m/s<sup>2</sup>)",
+  "use": "Any block that bobs up and down on a spring that stays stretched. Gravity has already dropped out.",
+  "trap": "Do not add <i>mg</i> again. If you use the stretch from the relaxed length instead, then you need both forces, <i>k</i> × stretch and <i>mg</i>."
+ },
+ {
+  "t": "7.1",
+  "name": "Restoring torque on a pendulum",
+  "sheet": false,
+  "f": "<i>τ</i> = −<i>mg</i>ℓ sin <i>θ</i>",
+  "sym": "<i>τ</i> = gravity’s torque about the pivot (N·m), <i>m</i> = mass of the bob (kg), ℓ = length from the pivot to the center of the bob (m), <i>θ</i> = angle from straight down",
+  "use": "A pendulum at any angle. The string’s pull goes through the pivot, so it has no torque.",
+  "trap": "At the bottom the torque is zero, but the net force on a moving bob is not: it points up, toward the pivot."
+ },
+ {
+  "t": "7.1",
+  "name": "Small-angle rule for a pendulum",
+  "sheet": false,
+  "f": "sin <i>θ</i> ≈ <i>θ</i>, so <i>τ</i> ≈ −(<i>mg</i>ℓ)<i>θ</i>",
+  "sym": "<i>θ</i> in radians; 15° = 0.262 rad, and sin 15° = 0.259",
+  "use": "Explaining why a small swing is SHM: the torque is proportional to the angle.",
+  "trap": "It fails for big swings (at 60°, sin <i>θ</i> = 0.87 but <i>θ</i> = 1.05). It never works in degrees."
+ },
+ {
+  "t": "7.1",
+  "name": "Restoring force on a pendulum",
+  "sheet": false,
+  "f": "<i>F</i> = −<i>mg</i> sin <i>θ</i> ≈ −(<i>mg</i> / ℓ)<i>x</i>",
+  "sym": "<i>F</i> = the part of gravity along the path (N), <i>x</i> = displacement from the lowest point (m), ℓ = length (m)",
+  "use": "Small swings. <i>mg</i>/ℓ does the job of <i>k</i>, and this is how <i>T</i><sub>p</sub> comes from <i>T</i><sub>s</sub>.",
+  "trap": "It is a part of gravity, not an extra force. Do not draw it as a third force on a free-body diagram."
+ },
+ {
+  "t": "7.2",
+  "name": "Period and frequency",
+  "sheet": true,
+  "f": "<i>T</i> = 1 / <i>f</i>",
+  "sym": "<i>T</i> = period, the time for one full cycle (s); <i>f</i> = frequency, cycles each second (Hz = 1/s)",
+  "use": "Changing one into the other for anything that repeats in equal times.",
+  "trap": "One cycle is there <b>and</b> back. From one turning point to the other is only half a period."
+ },
+ {
+  "t": "7.2",
+  "name": "Period from a stopwatch",
+  "sheet": false,
+  "f": "<i>T</i> = total time / number of full cycles",
+  "sym": "time in s; for example, 20 s for 10 cycles gives <i>T</i> = 2.0 s",
+  "use": "Labs. Time 10 cycles or more, so that your reaction time matters less.",
+  "trap": "Say “zero” when you start the watch, not “one”, or you count one cycle too many."
+ },
+ {
+  "t": "7.2",
+  "name": "Period of a block on a spring",
+  "sheet": true,
+  "f": "<i>T</i><sub>s</sub> = 2π√(<i>m</i> / <i>k</i>)",
+  "sym": "<i>T</i><sub>s</sub> = period (s), <i>m</i> = mass that oscillates (kg), <i>k</i> = spring constant (N/m)",
+  "use": "An ideal spring, level or hanging, on any planet and with any amplitude.",
+  "trap": "There is no <i>g</i> and no <i>A</i> in it. If clay sticks to the block, use the total mass. Divide first, then take the root, then multiply by 2π."
+ },
+ {
+  "t": "7.2",
+  "name": "Period of a simple pendulum",
+  "sheet": true,
+  "f": "<i>T</i><sub>p</sub> = 2π√(ℓ / <i>g</i>)",
+  "sym": "<i>T</i><sub>p</sub> = period (s), ℓ = length from the pivot to the center of the bob (m), <i>g</i> = 10 m/s<sup>2</sup> on Earth",
+  "use": "A small, heavy bob on a light string, with small swings (about 15° or less).",
+  "trap": "There is no mass in it. ℓ is not just the string: add the bob’s radius."
+ },
+ {
+  "t": "7.2",
+  "name": "Frequency from m and k, or ℓ and g",
+  "sheet": false,
+  "f": "<i>f</i><sub>s</sub> = [1 / (2π)]√(<i>k</i> / <i>m</i>), <i>f</i><sub>p</sub> = [1 / (2π)]√(<i>g</i> / ℓ)",
+  "sym": "<i>f</i><sub>s</sub> = frequency on a spring, <i>f</i><sub>p</sub> = frequency of a pendulum (Hz)",
+  "use": "When a question asks for <i>f</i>. It is <i>T</i> = 1/<i>f</i> put together with <i>T</i><sub>s</sub> or <i>T</i><sub>p</sub>.",
+  "trap": "The fraction under the root flips. A stiffer spring gives a higher frequency; more mass gives a lower one."
+ },
+ {
+  "t": "7.2",
+  "name": "How the periods scale",
+  "sheet": false,
+  "f": "<i>T</i><sub>s</sub> ∝ √<i>m</i>, <i>T</i><sub>s</sub> ∝ 1 / √<i>k</i>; <i>T</i><sub>p</sub> ∝ √ℓ, <i>T</i><sub>p</sub> ∝ 1 / √<i>g</i>",
+  "sym": "∝ means “proportional to”, with everything else kept the same",
+  "use": "“What happens to the period if …?” 4 times the <i>m</i> or ℓ gives 2 times the <i>T</i>; 4 times the <i>k</i> or <i>g</i> gives half.",
+  "trap": "Take the square root of the change. Twice the mass gives √2 ≈ 1.4 times the period, not twice."
+ },
+ {
+  "t": "7.2",
+  "name": "Spring constant from a period",
+  "sheet": false,
+  "f": "<i>k</i> = 4π<sup>2</sup><i>m</i> / <i>T</i><sup>2</sup>",
+  "sym": "<i>m</i> in kg and <i>T</i> in s give <i>k</i> in N/m",
+  "use": "You know the mass and the period, often from a graph. 0.50 kg with <i>T</i> = 0.80 s gives <i>k</i> = 31 N/m.",
+  "trap": "Square the <i>T</i> and the 2π. 4π<sup>2</sup> is about 39.5."
+ },
+ {
+  "t": "7.2",
+  "name": "g from a pendulum",
+  "sheet": false,
+  "f": "<i>g</i> = 4π<sup>2</sup>ℓ / <i>T</i><sup>2</sup>",
+  "sym": "ℓ = length (m), <i>T</i> = period (s), <i>g</i> in m/s<sup>2</sup>",
+  "use": "Measuring <i>g</i> with a string and a stopwatch, here or on another planet.",
+  "trap": "Use the time for one full cycle. If you use half a cycle, your <i>g</i> comes out 4 times too big."
+ },
+ {
+  "t": "7.2",
+  "name": "Slope of a T² graph",
+  "sheet": false,
+  "f": "slope of <i>T</i><sup>2</sup> against <i>m</i> = 4π<sup>2</sup> / <i>k</i>; slope of <i>T</i><sup>2</sup> against ℓ = 4π<sup>2</sup> / <i>g</i>",
+  "sym": "slopes in s<sup>2</sup>/kg and s<sup>2</sup>/m; both lines go through zero",
+  "use": "Labs that find <i>k</i> or <i>g</i> from several trials. <i>k</i> or <i>g</i> = 4π<sup>2</sup> ÷ slope.",
+  "trap": "<i>T</i> against <i>m</i> or ℓ is a curve, so its slope is no use. Square the periods before you graph."
+ },
+ {
+  "t": "7.2",
+  "name": "Period from the hanging stretch",
+  "sheet": false,
+  "f": "<i>T</i> = 2π√(<i>s</i> / <i>g</i>)",
+  "sym": "<i>s</i> = stretch when the block hangs at rest (m), <i>g</i> = 10 m/s<sup>2</sup>; from <i>ks</i> = <i>mg</i>, so <i>m</i>/<i>k</i> = <i>s</i>/<i>g</i>",
+  "use": "You have a ruler but know neither <i>m</i> nor <i>k</i>. A stretch of 0.10 m gives <i>T</i> = 0.63 s.",
+  "trap": "It looks like a pendulum’s period, but <i>s</i> is the stretch, not the length of the spring. The period still does not depend on <i>g</i>: with a smaller <i>g</i>, <i>s</i> shrinks too."
+ },
+ {
+  "t": "7.2",
+  "name": "Angular frequency (beyond the exam)",
+  "sheet": false,
+  "f": "<i>ω</i> = 2π<i>f</i> = √(<i>k</i> / <i>m</i>)",
+  "sym": "<i>ω</i> = angular frequency (rad/s); for a pendulum, <i>ω</i> = √(<i>g</i>/ℓ)",
+  "use": "Some classes write <i>x</i> = <i>A</i> cos(<i>ωt</i>). It is the same equation. The exam does not list <i>ω</i> for this unit.",
+  "trap": "<i>ω</i> is not <i>f</i>: it is 2π times as big. It is also not how fast a pendulum is turning at some moment."
+ },
+ {
+  "t": "7.3",
+  "name": "Position, starting at a turning point",
+  "sheet": true,
+  "f": "<i>x</i> = <i>A</i> cos(2π<i>ft</i>)",
+  "sym": "<i>x</i> = displacement from equilibrium (m), <i>A</i> = amplitude (m), <i>f</i> = frequency (Hz), <i>t</i> = time (s)",
+  "use": "The object is let go from rest at <i>x</i> = +<i>A</i> at <i>t</i> = 0.",
+  "trap": "2π<i>ft</i> is in radians, so use radian mode. Whatever multiplies <i>t</i> is 2π<i>f</i>, not <i>f</i>."
+ },
+ {
+  "t": "7.3",
+  "name": "Position, starting at equilibrium",
+  "sheet": true,
+  "f": "<i>x</i> = <i>A</i> sin(2π<i>ft</i>)",
+  "sym": "<i>x</i> = displacement from equilibrium (m), <i>A</i> = amplitude (m), <i>f</i> = frequency (Hz), <i>t</i> = time (s)",
+  "use": "The object passes <i>x</i> = 0 in the + direction at <i>t</i> = 0.",
+  "trap": "Look at the graph at <i>t</i> = 0 before you choose. Starts at a peak: cos. Starts at zero and goes up: sin."
+ },
+ {
+  "t": "7.3",
+  "name": "Position, opposite starts",
+  "sheet": false,
+  "f": "<i>x</i> = −<i>A</i> cos(2π<i>ft</i>) or <i>x</i> = −<i>A</i> sin(2π<i>ft</i>)",
+  "sym": "the minus sign turns the wave upside down; <i>A</i> itself is never negative",
+  "use": "−cos: let go from rest at <i>x</i> = −<i>A</i>. −sin: passes <i>x</i> = 0 in the − direction at <i>t</i> = 0.",
+  "trap": "A hanging block that you pull <b>down</b> starts at −<i>A</i> if up is +."
+ },
+ {
+  "t": "7.3",
+  "name": "Amplitude from the turning points",
+  "sheet": false,
+  "f": "<i>A</i> = ½(<i>x</i><sub>max</sub> − <i>x</i><sub>min</sub>)",
+  "sym": "<i>x</i><sub>max</sub>, <i>x</i><sub>min</sub> = positions of the two turning points (m)",
+  "use": "Reading a graph or a ruler, above all when zero is not at equilibrium.",
+  "trap": "Bottom to top is 2<i>A</i>, not <i>A</i>."
+ },
+ {
+  "t": "7.3",
+  "name": "Distance in one period",
+  "sheet": false,
+  "f": "distance = 4<i>A</i> in each period",
+  "sym": "<i>A</i> = amplitude (m)",
+  "use": "Total distance after a number of cycles, or the average speed over full cycles, 4<i>A</i>/<i>T</i>.",
+  "trap": "The displacement after a full period is zero. For a part of a cycle, count in quarters only from a turning point or from equilibrium."
+ },
+ {
+  "t": "7.3",
+  "name": "Times between key points",
+  "sheet": false,
+  "f": "turning point to equilibrium: <i>T</i> / 4; one turning point to the other: <i>T</i> / 2",
+  "sym": "<i>T</i> = period (s)",
+  "use": "Finding <i>T</i> from part of a graph, or marking the peaks, dips and zeros of a sketch.",
+  "trap": "Equal times are not equal distances. Coming in from <i>A</i>, the first half of the distance takes <i>T</i>/6 and the second half only <i>T</i>/12."
+ },
+ {
+  "t": "7.3",
+  "name": "Largest acceleration",
+  "sheet": false,
+  "f": "<i>a</i><sub>max</sub> = <i>kA</i> / <i>m</i>",
+  "sym": "<i>a</i><sub>max</sub> = largest size of the acceleration (m/s<sup>2</sup>), <i>k</i> in N/m, <i>A</i> in m, <i>m</i> in kg",
+  "use": "A block on a spring, at either turning point. The largest net force is <i>kA</i>.",
+  "trap": "It points toward equilibrium: negative at +<i>A</i>, positive at −<i>A</i>. The velocity there is zero."
+ },
+ {
+  "t": "7.3",
+  "name": "Velocity and acceleration from graphs",
+  "sheet": false,
+  "f": "<i>v</i> = slope of <i>x</i>–<i>t</i>; <i>a</i> = slope of <i>v</i>–<i>t</i>",
+  "sym": "m ÷ s = m/s; m/s ÷ s = m/s<sup>2</sup>",
+  "use": "Sketching one graph from another. A peak or a dip of <i>x</i> gives <i>v</i> = 0; a steep place gives a large <i>v</i>.",
+  "trap": "Do not copy the shape of <i>x</i>–<i>t</i>. The <i>v</i>–<i>t</i> graph is a quarter period ahead of it, and <i>a</i>–<i>t</i> is <i>x</i>–<i>t</i> upside down."
+ },
+ {
+  "t": "7.3",
+  "name": "Period and amplitude",
+  "sheet": false,
+  "f": "<i>T</i> does not depend on <i>A</i>",
+  "sym": "<i>T</i> = period (s), <i>A</i> = amplitude (m)",
+  "use": "Any SHM: an ideal spring, or a pendulum with small swings. A graph of <i>T</i> against <i>A</i> is a flat line.",
+  "trap": "“It has farther to go” is only half the story. It is also pulled harder, so it moves faster."
+ },
+ {
+  "t": "7.3",
+  "name": "Top speed from the period (beyond the exam)",
+  "sheet": false,
+  "f": "<i>v</i><sub>max</sub> = 2π<i>A</i> / <i>T</i>",
+  "sym": "<i>v</i><sub>max</sub> = speed at equilibrium (m/s), <i>A</i> = amplitude (m), <i>T</i> = period (s)",
+  "use": "A quick check of an answer from a graph. For <i>A</i> = 0.20 m and <i>T</i> = 2.0 s, it is 0.63 m/s.",
+  "trap": "It is not the average speed, which is 4<i>A</i>/<i>T</i>. The exam does not list this one; use energy instead (topic 7.4)."
+ },
+ {
+  "t": "7.4",
+  "name": "Total energy in SHM",
+  "sheet": false,
+  "f": "<i>E</i><sub>total</sub> = <i>U</i> + <i>K</i>",
+  "sym": "<i>E</i><sub>total</sub> = energy of the system (J), <i>U</i> = its potential energy (J), <i>K</i> = kinetic energy of the object (J)",
+  "use": "Any oscillator without friction or air resistance. The total is the same at every moment.",
+  "trap": "Name the system. <i>U</i> belongs to the object and the spring together, or to the object and Earth."
+ },
+ {
+  "t": "7.4",
+  "name": "Total energy of an object on a spring",
+  "sheet": false,
+  "f": "<i>E</i><sub>total</sub> = ½<i>kA</i><sup>2</sup>",
+  "sym": "<i>k</i> = spring constant (N/m), <i>A</i> = amplitude (m); at a turning point <i>K</i> = 0, so all of it is potential",
+  "use": "Finding or comparing the energy of a block on a spring. The exam expects you to know it, but the sheet does not print it.",
+  "trap": "Square the <i>A</i>: twice the amplitude gives 4 times the energy. There is no mass in it."
+ },
+ {
+  "t": "7.4",
+  "name": "Energy at any position",
+  "sheet": false,
+  "f": "½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>kx</i><sup>2</sup>",
+  "sym": "<i>x</i> = displacement from equilibrium (m), <i>v</i> = speed there (m/s), <i>m</i> = mass (kg)",
+  "use": "A block on a level spring: find the speed at a position, or the position for a speed.",
+  "trap": "<i>v</i> is the speed at <i>x</i>, not the top speed. Square each quantity before you multiply."
+ },
+ {
+  "t": "7.4",
+  "name": "Speed at any position",
+  "sheet": false,
+  "f": "<i>v</i> = √[<i>k</i>(<i>A</i><sup>2</sup> − <i>x</i><sup>2</sup>) / <i>m</i>]",
+  "sym": "<i>A</i> = amplitude (m), <i>x</i> = displacement from equilibrium (m), <i>k</i> in N/m, <i>m</i> in kg",
+  "use": "The equation above, solved for <i>v</i>. Be ready to derive it.",
+  "trap": "Subtract the squares, not the distances: (<i>A</i> − <i>x</i>)<sup>2</sup> is wrong. Halfway out, the speed is still 87% of the top speed."
+ },
+ {
+  "t": "7.4",
+  "name": "Top speed on a spring",
+  "sheet": false,
+  "f": "½<i>kA</i><sup>2</sup> = ½<i>mv</i><sub>max</sub><sup>2</sup>, so <i>v</i><sub>max</sub> = <i>A</i>√(<i>k</i> / <i>m</i>)",
+  "sym": "<i>v</i><sub>max</sub> = speed at equilibrium (m/s), <i>A</i> = amplitude (m)",
+  "use": "The speed as the block passes equilibrium. Twice the <i>A</i> gives twice the <i>v</i><sub>max</sub>.",
+  "trap": "For a heavier block with the same <i>A</i>, the largest <i>K</i> is the same but <i>v</i><sub>max</sub> is smaller."
+ },
+ {
+  "t": "7.4",
+  "name": "Largest K and largest U",
+  "sheet": false,
+  "f": "<i>K</i><sub>max</sub> = <i>U</i><sub>max</sub> − <i>U</i><sub>min</sub>",
+  "sym": "<i>K</i><sub>max</sub> at equilibrium, <i>U</i><sub>max</sub> at the turning points (J); if <i>U</i> = 0 at equilibrium, <i>K</i><sub>max</sub> = <i>U</i><sub>max</sub> = <i>E</i><sub>total</sub>",
+  "use": "Bar charts and energy graphs: what <i>U</i> loses, <i>K</i> gains.",
+  "trap": "<i>K</i> and <i>U</i> are not largest at the same place. Where one is largest, the other is smallest."
+ },
+ {
+  "t": "7.4",
+  "name": "Potential energy share at a position",
+  "sheet": false,
+  "f": "<i>U</i> / <i>E</i><sub>total</sub> = (<i>x</i> / <i>A</i>)<sup>2</sup>",
+  "sym": "<i>x</i> = displacement from equilibrium (m), <i>A</i> = amplitude (m); <i>U</i> is ½<i>kx</i><sup>2</sup>, with <i>U</i> = 0 at equilibrium",
+  "use": "Quick ratios. At ½<i>A</i>, <i>U</i> is ¼ and <i>K</i> is ¾ of the total. <i>U</i> and <i>K</i> are equal at <i>x</i> = <i>A</i>/√2 ≈ 0.71<i>A</i>.",
+  "trap": "Halfway out does not mean half the energy. The <i>x</i> is squared."
+ },
+ {
+  "t": "7.4",
+  "name": "Top speed of a pendulum",
+  "sheet": false,
+  "f": "<i>mgh</i> = ½<i>mv</i><sub>max</sub><sup>2</sup>, so <i>v</i><sub>max</sub> = √(2<i>gh</i>)",
+  "sym": "<i>h</i> = height of the release point above the lowest point (m), <i>v</i><sub>max</sub> = speed at the bottom (m/s)",
+  "use": "A pendulum let go from rest. If you know the angle, <i>h</i> = ℓ − ℓ cos <i>θ</i>. This works for big swings too.",
+  "trap": "<i>h</i> is the change in height, not the length of the string or the arc. The mass cancels."
+ },
+ {
+  "t": "7.4",
+  "name": "Energy on a hanging spring",
+  "sheet": false,
+  "f": "½<i>kA</i><sup>2</sup> = ½<i>mv</i><sup>2</sup> + ½<i>ky</i><sup>2</sup>",
+  "sym": "<i>y</i> and <i>A</i> are measured from where the block hangs at rest (m)",
+  "use": "A block that bobs up and down. ½<i>ky</i><sup>2</sup> counts the spring’s and gravity’s potential energy together, with zero at equilibrium.",
+  "trap": "½<i>ky</i><sup>2</sup> is not the spring’s energy. That is ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>, with Δ<i>x</i> the stretch from the relaxed length. Do not add <i>mgy</i> as well."
+ },
+ {
+  "t": "7.4",
+  "name": "Clay that sticks at equilibrium",
+  "sheet": false,
+  "f": "<i>mv</i><sub>max</sub> = (<i>m</i> + <i>m</i><sub>c</sub>)<i>v</i>′, so <i>A</i>′ = <i>A</i>√[<i>m</i> / (<i>m</i> + <i>m</i><sub>c</sub>)]",
+  "sym": "<i>m</i> = block, <i>m</i><sub>c</sub> = clay dropped straight down (kg); <i>v</i>′ = speed just after (m/s), <i>A</i>′ = new amplitude (m)",
+  "use": "Clay lands as the block passes equilibrium: first momentum, then energy, ½<i>kA</i>′<sup>2</sup> = ½(<i>m</i> + <i>m</i><sub>c</sub>)<i>v</i>′<sup>2</sup>. Be ready to derive it.",
+  "trap": "<i>K</i> is lost when they stick, so do not set the energies before and after equal. At a turning point the block has no <i>K</i> to lose, so <i>A</i> and <i>E</i><sub>total</sub> stay the same."
+ },
+ {
+  "t": "7.4",
+  "name": "Slope of an energy graph",
+  "sheet": false,
+  "f": "slope of <i>v</i><sub>max</sub><sup>2</sup> against <i>A</i><sup>2</sup> = <i>k</i> / <i>m</i>",
+  "sym": "<i>v</i><sub>max</sub> in m/s and <i>A</i> in m, so the slope is in 1/s<sup>2</sup>; the line goes through zero",
+  "use": "A lab with a motion sensor and several amplitudes. Multiply the slope by <i>m</i> to get <i>k</i>. Or graph ½<i>mv</i><sub>max</sub><sup>2</sup> against <i>A</i><sup>2</sup>: that slope is ½<i>k</i>.",
+  "trap": "Friction makes <i>v</i><sub>max</sub> too small, so <i>k</i> comes out too small. Measure <i>v</i><sub>max</sub> on the first pass."
+ }
+]
