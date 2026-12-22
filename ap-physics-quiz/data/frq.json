@@ -13532,5 +13532,2525 @@
     ]
    }
   ]
+ },
+ {
+  "id": "U8A",
+  "kind": "long",
+  "type": "Mathematical Routines",
+  "points": 10,
+  "title": "A gold miner’s water cannon",
+  "topics": [
+   "8.2",
+   "8.4"
+  ],
+  "unit": 8,
+  "intro": "<p>In the 1800s, some gold miners used water cannons to wash gravel out of a cliff. A long pipe carries water down from a wide pond on a hill. The end of the pipe is level. Its wide part has a cross-sectional area <i>A</i><sub>1</sub>. Then it narrows to a nozzle. The nozzle’s opening has a smaller area, <i>A</i><sub>2</sub>. A cap can close the opening.</p><p>The pond is open to the air. Its surface is a height <i>H</i> above the center of the opening. A stream keeps the pond full, so the surface stays at that level, and the pond is so wide that the water at its surface is practically at rest. The pipe is always full. Treat the water as an ideal fluid: it’s incompressible, and there is no friction inside it or with the pipe’s walls. Its density is <i>ρ</i>.</p><p>Point <i>S</i> is on the pond’s surface. Point 1 is in the center of the pipe’s wide part. Point 2 is in the water just outside the opening, when the cap is off. Points 1 and 2 are at the same height, <i>y</i> = 0. Up is +. The air’s pressure is <i>P</i><sub>0</sub> at the pond and at the cannon.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Side view. A wide pond lies in a hollow at the top of a hill on the left. A pipe runs from the pond down the hill to a level part near the ground. Its end narrows to a nozzle, which is closed by a cap. H is the height of the pond’s surface, point S, above the center of the opening. A vertical cliff stands to the right of the nozzle.",
+    "items": [
+     {
+      "k": "poly",
+      "pts": [
+       [
+        0,
+        30
+       ],
+       [
+        12,
+        30
+       ],
+       [
+        20,
+        56
+       ],
+       [
+        80,
+        56
+       ],
+       [
+        88,
+        30
+       ],
+       [
+        98,
+        30
+       ],
+       [
+        108,
+        55
+       ],
+       [
+        186,
+        177
+       ],
+       [
+        193,
+        188
+       ],
+       [
+        340,
+        188
+       ],
+       [
+        340,
+        198
+       ],
+       [
+        0,
+        198
+       ]
+      ],
+      "fill": "ramp"
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        318,
+        96
+       ],
+       [
+        340,
+        90
+       ],
+       [
+        340,
+        188
+       ],
+       [
+        318,
+        188
+       ]
+      ],
+      "fill": "ramp"
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        14.6,
+        38
+       ],
+       [
+        85.4,
+        38
+       ],
+       [
+        80,
+        56
+       ],
+       [
+        20,
+        56
+       ]
+      ],
+      "fill": "fluid"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        14.6,
+        38
+       ],
+       [
+        85.4,
+        38
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        80,
+        47
+       ],
+       [
+        112,
+        47
+       ],
+       [
+        190,
+        169
+       ],
+       [
+        228,
+        169
+       ],
+       [
+        238,
+        170.7
+       ],
+       [
+        246,
+        170.7
+       ],
+       [
+        246,
+        175.3
+       ],
+       [
+        238,
+        175.3
+       ],
+       [
+        228,
+        177
+       ],
+       [
+        186,
+        177
+       ],
+       [
+        108,
+        55
+       ],
+       [
+        80,
+        55
+       ]
+      ],
+      "fill": "fluid"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        80,
+        47
+       ],
+       [
+        112,
+        47
+       ],
+       [
+        190,
+        169
+       ],
+       [
+        228,
+        169
+       ],
+       [
+        238,
+        170.7
+       ],
+       [
+        246,
+        170.7
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        80,
+        55
+       ],
+       [
+        108,
+        55
+       ],
+       [
+        186,
+        177
+       ],
+       [
+        228,
+        177
+       ],
+       [
+        238,
+        175.3
+       ],
+       [
+        246,
+        175.3
+       ]
+      ]
+     },
+     {
+      "k": "block",
+      "x": 248,
+      "y": 173,
+      "w": 4,
+      "h": 4.6
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        212,
+        177
+       ],
+       [
+        218,
+        177
+       ],
+       [
+        221,
+        188
+       ],
+       [
+        209,
+        188
+       ]
+      ],
+      "fill": "ramp"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        88,
+        38
+       ],
+       [
+        278,
+        38
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        252,
+        173
+       ],
+       [
+        278,
+        173
+       ]
+      ],
+      "dash": true,
+      "muted": true
+     },
+     {
+      "k": "measure",
+      "from": [
+       270,
+       38
+      ],
+      "to": [
+       270,
+       173
+      ]
+     },
+     {
+      "k": "text",
+      "x": 279,
+      "y": 105.5,
+      "text": "<i>H</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "dot",
+      "x": 50,
+      "y": 38,
+      "r": 3
+     },
+     {
+      "k": "text",
+      "x": 50,
+      "y": 26,
+      "text": "<i>S</i>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 50,
+      "y": 48,
+      "text": "pond",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 222,
+      "y": 159,
+      "text": "cannon",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 329,
+      "y": 82,
+      "text": "cliff",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     }
+    ],
+    "caption": "The pond and the cannon, with the cap on. The pipe is drawn much too wide."
+   },
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "The level end of the pipe with the cap off. The wide part, with area A 1, is on the left, with point 1 in its center. The pipe narrows to an opening with area A 2 on the right. Water leaves it to the right. Point 2 is in the water just outside the opening, at the same height as point 1.",
+    "items": [
+     {
+      "k": "poly",
+      "pts": [
+       [
+        0,
+        33
+       ],
+       [
+        130,
+        33
+       ],
+       [
+        176,
+        44.4
+       ],
+       [
+        206,
+        44.4
+       ],
+       [
+        206,
+        75.6
+       ],
+       [
+        176,
+        75.6
+       ],
+       [
+        130,
+        87
+       ],
+       [
+        0,
+        87
+       ]
+      ],
+      "fill": "fluid"
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        206,
+        44.4
+       ],
+       [
+        266,
+        44.4
+       ],
+       [
+        266,
+        75.6
+       ],
+       [
+        206,
+        75.6
+       ]
+      ],
+      "fill": "fluid"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        0,
+        33
+       ],
+       [
+        130,
+        33
+       ],
+       [
+        176,
+        44.4
+       ],
+       [
+        206,
+        44.4
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        0,
+        87
+       ],
+       [
+        130,
+        87
+       ],
+       [
+        176,
+        75.6
+       ],
+       [
+        206,
+        75.6
+       ]
+      ]
+     },
+     {
+      "k": "dot",
+      "x": 62,
+      "y": 60,
+      "r": 3
+     },
+     {
+      "k": "dot",
+      "x": 214,
+      "y": 60,
+      "r": 3
+     },
+     {
+      "k": "text",
+      "x": 74,
+      "y": 60,
+      "text": "1",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 226,
+      "y": 60,
+      "text": "2",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 98,
+      "y": 22,
+      "text": "area <i>A</i><sub>1</sub>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 204,
+      "y": 32,
+      "text": "area <i>A</i><sub>2</sub>",
+      "anchor": "middle",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 30,
+      "y": 60,
+      "text": "water",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     }
+    ],
+    "caption": "The end of the pipe, with the cap off."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 2,
+    "topic": "8.2",
+    "prompt": "<p>The cap is on, and all the water is at rest. The water touches one side of the cap, and the air touches the other side. On each side, the area is <i>A</i><sub>2</sub>. The opening is so small that the pressure is the same all over each side.</p><p>Derive an expression for the size of the net force that the water and the air exert on the cap, in terms of <i>A</i><sub>2</sub>, <i>H</i>, <i>ρ</i> and physical constants. Begin with the equation for the absolute pressure in a fluid at rest.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Uses <i>P</i> = <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>H</i> for the absolute pressure of the water at the cap, with the height <i>H</i> as the depth (also accept the gauge pressure <i>ρ</i><i>g</i><i>H</i>, if the answer says that the air’s pressure cancels)"
+     },
+     {
+      "pts": 1,
+      "criterion": "Subtracts the push of the air on the other side and uses <i>F</i> = <i>P</i><i>A</i> to get <i>F</i> = <i>ρ</i><i>g</i><i>H</i><i>A</i><sub>2</sub> (accept any correct method). (<i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>H</i>)<i>A</i><sub>2</sub> does not earn this point, because it leaves out the air’s push"
+     }
+    ],
+    "model": "<p>The water is at rest, so its pressure depends only on the depth: how far straight down it is from the pond’s surface. That’s <i>H</i>. The length of the pipe doesn’t matter.</p><p>At the cap, the water’s absolute pressure is <i>P</i> = <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>H</i>. So it pushes the cap outward with (<i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>H</i>)<i>A</i><sub>2</sub>.</p><p>The air pushes the other way with <i>P</i><sub>0</sub><i>A</i><sub>2</sub>.</p><p><i>F</i> = (<i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>H</i>)<i>A</i><sub>2</sub> − <i>P</i><sub>0</sub><i>A</i><sub>2</sub> = <i>ρ</i><i>g</i><i>H</i><i>A</i><sub>2</sub>, outward. The air’s pressure is on both sides, so it cancels.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The nozzle with its cap on. The water pushes the cap to the right with a long arrow. The air pushes the cap to the left with a much shorter arrow.",
+      "items": [
+       {
+        "k": "poly",
+        "pts": [
+         [
+          0,
+          33
+         ],
+         [
+          130,
+          33
+         ],
+         [
+          176,
+          44.4
+         ],
+         [
+          206,
+          44.4
+         ],
+         [
+          206,
+          75.6
+         ],
+         [
+          176,
+          75.6
+         ],
+         [
+          130,
+          87
+         ],
+         [
+          0,
+          87
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          33
+         ],
+         [
+          130,
+          33
+         ],
+         [
+          176,
+          44.4
+         ],
+         [
+          206,
+          44.4
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          87
+         ],
+         [
+          130,
+          87
+         ],
+         [
+          176,
+          75.6
+         ],
+         [
+          206,
+          75.6
+         ]
+        ]
+       },
+       {
+        "k": "block",
+        "x": 210,
+        "y": 60,
+        "w": 8,
+        "h": 31.2
+       },
+       {
+        "k": "arrow",
+        "from": [
+         96,
+         60
+        ],
+        "to": [
+         206,
+         60
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         234,
+         60
+        ],
+        "to": [
+         214,
+         60
+        ],
+        "kind": "force"
+       },
+       {
+        "k": "text",
+        "x": 140,
+        "y": 22,
+        "text": "water: (<i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>H</i>)<i>A</i><sub>2</sub>",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 240,
+        "y": 60,
+        "text": "air: <i>P</i><sub>0</sub><i>A</i><sub>2</sub>",
+        "anchor": "start",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 210,
+        "y": 88,
+        "text": "cap",
+        "anchor": "middle",
+        "size": 12
+       }
+      ],
+      "caption": "The pushes of the water and the air on the cap, drawn for <i>H</i> = 45 m and <i>P</i><sub>0</sub> = 1.0 × 10<sup>5</sup> Pa. The bolts that hold the cap aren’t drawn."
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "points": 3,
+    "topic": "8.4",
+    "prompt": "<p>The miners take the cap off. Water shoots out of the opening, and soon the flow is steady.</p><p>(i) Derive an expression for the speed <i>v</i><sub>2</sub> of the water at point 2, in terms of <i>H</i> and physical constants. Begin with Bernoulli’s equation.</p><p>(ii) Derive an expression for the gauge pressure <i>P</i><sub>1</sub> at point 1, in terms of <i>A</i><sub>1</sub>, <i>A</i><sub>2</sub>, <i>H</i>, <i>ρ</i> and physical constants.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Uses Bernoulli’s equation for points <i>S</i> and 2, with the same pressure at both and no speed at <i>S</i>, to get <i>v</i><sub>2</sub> = √(2<i>g</i><i>H</i>)"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Uses the continuity equation to write <i>v</i><sub>1</sub> = (<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)<i>v</i><sub>2</sub>"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Uses Bernoulli’s equation for point 1 and either <i>S</i> or 2 to get <i>P</i><sub>1</sub> = <i>ρ</i><i>g</i><i>H</i>[1 − (<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)<sup>2</sup>] (accept any equivalent form with only <i>A</i><sub>1</sub>, <i>A</i><sub>2</sub>, <i>H</i>, <i>ρ</i> and <i>g</i>, and a result that is consistent with the student’s <i>v</i><sub>1</sub> and <i>v</i><sub>2</sub>, as long as <i>v</i><sub>1</sub> isn’t zero). An answer that still has <i>v</i><sub>1</sub> or <i>v</i><sub>2</sub> in it does not earn this point, and neither does <i>ρ</i><i>g</i><i>H</i> alone, which treats the water as if it were at rest. An absolute pressure, with <i>P</i><sub>0</sub> added, does not earn this point"
+     }
+    ],
+    "model": "<p>Use gauge pressure, so a point that touches the air has <i>P</i> = 0.</p><p>(i) Compare <i>S</i> with 2, using Bernoulli’s equation.</p><p><i>P</i><sub><i>S</i></sub> + <i>ρ</i><i>g</i><i>y</i><sub><i>S</i></sub> + ½<i>ρ</i><i>v</i><sub><i>S</i></sub><sup>2</sup> = <i>P</i><sub>2</sub> + <i>ρ</i><i>g</i><i>y</i><sub>2</sub> + ½<i>ρ</i><i>v</i><sub>2</sub><sup>2</sup></p><p>Both touch the air, so both have <i>P</i> = 0. At <i>S</i>, the water is practically at rest. At 2, the height is 0.</p><p>0 + <i>ρ</i><i>g</i><i>H</i> + 0 = 0 + 0 + ½<i>ρ</i><i>v</i><sub>2</sub><sup>2</sup></p><p>Divide by <i>ρ</i>, multiply by 2 and take the square root: <i>v</i><sub>2</sub> = √(2<i>g</i><i>H</i>).</p><p>(ii) Each second, the same volume of water passes points 1 and 2. So <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>, and <i>v</i><sub>1</sub> = (<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)<i>v</i><sub>2</sub>.</p><p>Now compare 1 with 2. They’re at the same height, so leave out <i>ρ</i><i>g</i><i>y</i>.</p><p><i>P</i><sub>1</sub> + ½<i>ρ</i><i>v</i><sub>1</sub><sup>2</sup> = 0 + ½<i>ρ</i><i>v</i><sub>2</sub><sup>2</sup></p><p><i>P</i><sub>1</sub> = ½<i>ρ</i><i>v</i><sub>2</sub><sup>2</sup> − ½<i>ρ</i>(<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)<sup>2</sup><i>v</i><sub>2</sub><sup>2</sup> = ½<i>ρ</i><i>v</i><sub>2</sub><sup>2</sup>[1 − (<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)<sup>2</sup>]</p><p>Put in <i>v</i><sub>2</sub><sup>2</sup> = 2<i>g</i><i>H</i>: <i>P</i><sub>1</sub> = <i>ρ</i><i>g</i><i>H</i>[1 − (<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)<sup>2</sup>].</p><p>Check: if <i>A</i><sub>2</sub> is almost zero, the opening is nearly closed. Then <i>P</i><sub>1</sub> is almost <i>ρ</i><i>g</i><i>H</i>, the gauge pressure in water at rest. That makes sense.</p>",
+    "modelFigures": [
+     {
+      "type": "table",
+      "alt": "Table of the three terms of Bernoulli’s equation. Point S: gauge pressure 0, rho g y is rho g H, one half rho v squared is 0. Point 1: P 1, 0, one half rho v 1 squared. Point 2: 0, 0, one half rho v 2 squared.",
+      "headers": [
+       "Point",
+       "Gauge <i>P</i>",
+       "<i>ρ</i><i>g</i><i>y</i>",
+       "½<i>ρ</i><i>v</i><sup>2</sup>"
+      ],
+      "rows": [
+       [
+        "<i>S</i>",
+        "0",
+        "<i>ρ</i><i>g</i><i>H</i>",
+        "0"
+       ],
+       [
+        "1",
+        "<i>P</i><sub>1</sub>",
+        "0",
+        "½<i>ρ</i><i>v</i><sub>1</sub><sup>2</sup>"
+       ],
+       [
+        "2",
+        "0",
+        "0",
+        "½<i>ρ</i><i>v</i><sub>2</sub><sup>2</sup>"
+       ]
+      ],
+      "caption": "The three terms at each point. Every row has the same total."
+     },
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The end of the pipe with water flowing to the right. The velocity arrow in the narrow jet, v 2, is 3 times as long as the arrow in the wide part, v 1.",
+      "items": [
+       {
+        "k": "poly",
+        "pts": [
+         [
+          0,
+          33
+         ],
+         [
+          130,
+          33
+         ],
+         [
+          176,
+          44.4
+         ],
+         [
+          206,
+          44.4
+         ],
+         [
+          206,
+          75.6
+         ],
+         [
+          176,
+          75.6
+         ],
+         [
+          130,
+          87
+         ],
+         [
+          0,
+          87
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          206,
+          44.4
+         ],
+         [
+          298,
+          44.4
+         ],
+         [
+          298,
+          75.6
+         ],
+         [
+          206,
+          75.6
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          33
+         ],
+         [
+          130,
+          33
+         ],
+         [
+          176,
+          44.4
+         ],
+         [
+          206,
+          44.4
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          87
+         ],
+         [
+          130,
+          87
+         ],
+         [
+          176,
+          75.6
+         ],
+         [
+          206,
+          75.6
+         ]
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         50,
+         60
+        ],
+        "to": [
+         74,
+         60
+        ],
+        "kind": "vel"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         212,
+         60
+        ],
+        "to": [
+         284,
+         60
+        ],
+        "kind": "vel"
+       },
+       {
+        "k": "text",
+        "x": 62,
+        "y": 46,
+        "text": "<i>v</i><sub>1</sub>",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 246,
+        "y": 34,
+        "text": "<i>v</i><sub>2</sub>",
+        "anchor": "middle",
+        "size": 12
+       }
+      ],
+      "caption": "The same volume of water passes both points each second, so it’s faster where the area is smaller. (Drawn for <i>A</i><sub>1</sub> = 3<i>A</i><sub>2</sub>. A round pipe’s area goes with its diameter squared, so the wide part is only 1.7 times as wide.)"
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "points": 1,
+    "topic": "8.4",
+    "prompt": "<p>In this cannon, <i>A</i><sub>1</sub> = 3<i>A</i><sub>2</sub>. The bar chart below shows the three terms of Bernoulli’s equation at point 1 while the cap is still on: the gauge pressure <i>P</i>, <i>ρ</i><i>g</i><i>y</i> and ½<i>ρ</i><i>v</i><sup>2</sup>. Every block stands for the same number of pascals.</p><p>On the grid, draw the chart for point 1 when the cap is off and the flow is steady, to the same scale. Use the bottom line of the grid as zero, not the heavier line in the middle. Make each block one grid square tall. Label each bar. Every bar is a whole number of blocks. Write 0 where a term is zero.</p>",
+    "figures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Bar chart for point 1 with the cap on: gauge pressure P is 9 blocks, rho g y is 0 and one half rho v squared is 0.",
+      "caption": "Point 1, with the cap on. <i>P</i> is the gauge pressure.",
+      "groups": [
+       {
+        "title": "Cap on",
+        "bars": [
+         {
+          "label": "<i>P</i>",
+          "value": 9
+         },
+         {
+          "label": "<i>ρ</i><i>g</i><i>y</i>",
+          "value": 0
+         },
+         {
+          "label": "½<i>ρ</i><i>v</i><sup>2</sup>",
+          "value": 0
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "pads": [
+     {
+      "id": "U8A-c1",
+      "kind": "grid",
+      "cap": "Point 1, with the cap off"
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "<i>P</i> is 8 blocks, ½<i>ρ</i><i>v</i><sup>2</sup> is 1 block, and <i>ρ</i><i>g</i><i>y</i> is 0 (marked 0 or left empty). (If part (b) has a different expression, accept whole blocks that match it and add up to 9, as long as <i>P</i> and ½<i>ρ</i><i>v</i><sup>2</sup> are both above 0)"
+     }
+    ],
+    "model": "<p>The cap doesn’t change the pond. So the total at point 1 is still 9 blocks, the same as <i>ρ</i><i>g</i><i>H</i> at the pond’s surface. And point 1 is still at <i>y</i> = 0, so <i>ρ</i><i>g</i><i>y</i> = 0.</p><p>Put <i>A</i><sub>2</sub>/<i>A</i><sub>1</sub> = 1/3 into the expression from part (b): <i>P</i><sub>1</sub> = <i>ρ</i><i>g</i><i>H</i>(1 − 1/9) = (8/9)<i>ρ</i><i>g</i><i>H</i>. That’s 8 of the 9 blocks.</p><p>The last block is ½<i>ρ</i><i>v</i><sub>1</sub><sup>2</sup>. The water at point 1 moves at 1/3 of <i>v</i><sub>2</sub>, so this term is (1/3)<sup>2</sup> = 1/9 of what it is at point 2.</p><p>So when the water starts to move, the gauge pressure at point 1 goes down.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Bar charts for point 1. Cap on: P 9 blocks, rho g y 0, one half rho v squared 0. Cap off: P 8 blocks, rho g y 0, one half rho v squared 1 block.",
+      "caption": "Point 1. Both charts add up to 9 blocks. With the cap off, one of them is ½<i>ρ</i><i>v</i><sup>2</sup>, so <i>P</i> is one block lower.",
+      "groups": [
+       {
+        "title": "Cap on",
+        "bars": [
+         {
+          "label": "<i>P</i>",
+          "value": 9
+         },
+         {
+          "label": "<i>ρ</i><i>g</i><i>y</i>",
+          "value": 0
+         },
+         {
+          "label": "½<i>ρ</i><i>v</i><sup>2</sup>",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "Cap off",
+        "bars": [
+         {
+          "label": "<i>P</i>",
+          "value": 8
+         },
+         {
+          "label": "<i>ρ</i><i>g</i><i>y</i>",
+          "value": 0
+         },
+         {
+          "label": "½<i>ρ</i><i>v</i><sup>2</sup>",
+          "value": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "points": 2,
+    "topic": "8.4",
+    "prompt": "<p>In this mine, <i>H</i> = 45 m. The water leaves the opening moving horizontally, and then it hits a vertical cliff. The horizontal distance from the opening to the cliff is 24 m. Ignore air resistance, and use <i>g</i> = 10 m/s<sup>2</sup>.</p><p>Calculate how far below the center of the opening the water hits the cliff.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Finds the water’s speed, 30 m/s, and the time it takes to reach the cliff, (24 m)/(30 m/s) = 0.80 s (accept values that are consistent with part (b), and an answer worked out in letters)"
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses vertical motion that starts with no vertical velocity, Δ<i>y</i> = ½<i>g</i><i>t</i><sup>2</sup>, to get 3.2 m (accept a value that is consistent with the time in the first point, and a minus sign for down)"
+     }
+    ],
+    "model": "<p>First find how fast the water leaves.</p><p><i>v</i><sub>2</sub> = √(2<i>g</i><i>H</i>) = √(2 × 10 m/s<sup>2</sup> × 45 m) = √(900 m<sup>2</sup>/s<sup>2</sup>) = 30 m/s</p><p>After that, each bit of water is a projectile. Sideways, it keeps its speed, so it gets to the cliff in <i>t</i> = (24 m)/(30 m/s) = 0.80 s.</p><p>Down, it starts from rest: ½<i>g</i><i>t</i><sup>2</sup> = ½(10 m/s<sup>2</sup>)(0.80 s)<sup>2</sup> = 3.2 m.</p><p>The water hits the cliff 3.2 m below the center of the opening.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The water leaves the opening moving right at 30 meters per second and follows a curve down to the cliff. The cliff is 24 m away. The water hits it 3.2 m below the level of the opening.",
+      "items": [
+       {
+        "k": "poly",
+        "pts": [
+         [
+          270,
+          10
+         ],
+         [
+          292,
+          10
+         ],
+         [
+          292,
+          104
+         ],
+         [
+          270,
+          104
+         ]
+        ],
+        "fill": "ramp"
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          0,
+          35
+         ],
+         [
+          22,
+          35
+         ],
+         [
+          30,
+          37
+         ],
+         [
+          30,
+          43
+         ],
+         [
+          22,
+          45
+         ],
+         [
+          0,
+          45
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          35
+         ],
+         [
+          22,
+          35
+         ],
+         [
+          30,
+          37
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          45
+         ],
+         [
+          22,
+          45
+         ],
+         [
+          30,
+          43
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          30,
+          40
+         ],
+         [
+          270,
+          40
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "path",
+        "pts": [
+         [
+          30,
+          40
+         ],
+         [
+          45,
+          40.1
+         ],
+         [
+          60,
+          40.5
+         ],
+         [
+          75,
+          41.1
+         ],
+         [
+          90,
+          42
+         ],
+         [
+          105,
+          43.1
+         ],
+         [
+          120,
+          44.5
+         ],
+         [
+          135,
+          46.1
+         ],
+         [
+          150,
+          48
+         ],
+         [
+          165,
+          50.1
+         ],
+         [
+          180,
+          52.5
+         ],
+         [
+          195,
+          55.1
+         ],
+         [
+          210,
+          58
+         ],
+         [
+          225,
+          61.1
+         ],
+         [
+          240,
+          64.5
+         ],
+         [
+          255,
+          68.1
+         ],
+         [
+          270,
+          72
+         ]
+        ],
+        "smooth": true
+       },
+       {
+        "k": "arrow",
+        "from": [
+         30,
+         40
+        ],
+        "to": [
+         90,
+         40
+        ],
+        "kind": "vel"
+       },
+       {
+        "k": "text",
+        "x": 64,
+        "y": 26,
+        "text": "30 m/s",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "measure",
+        "from": [
+         30,
+         92
+        ],
+        "to": [
+         270,
+         92
+        ]
+       },
+       {
+        "k": "text",
+        "x": 150,
+        "y": 104,
+        "text": "24 m",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "measure",
+        "from": [
+         256,
+         40
+        ],
+        "to": [
+         256,
+         72
+        ]
+       },
+       {
+        "k": "text",
+        "x": 248,
+        "y": 53,
+        "text": "3.2 m",
+        "anchor": "end",
+        "size": 12
+       }
+      ],
+      "caption": "Sideways, the water keeps its 30 m/s. Down, it starts from rest and speeds up, like any falling object. (Drawn to scale.)"
+     }
+    ]
+   },
+   {
+    "label": "(e)",
+    "points": 2,
+    "topic": "8.4",
+    "prompt": "<p>The miners change the nozzle. The new opening is smaller than <i>A</i><sub>2</sub>. Nothing else changes, and the flow is steady again. One miner says, “<i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>, so a smaller opening makes the water shoot out faster.”</p><p>(i) Is the miner right that the water leaves the opening faster than before? Justify your answer.</p><p>(ii) Is the water’s speed at point 1 greater than, less than or equal to what it was before? Justify your answer.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) States that the miner is not right, because the water leaves at the same speed, with a correct reason: <i>v</i><sub>2</sub> = √(2<i>g</i><i>H</i>) has no area in it, or Bernoulli’s equation for points <i>S</i> and 2 has the same pressures and heights as before, or every cubic meter still loses <i>ρ</i><i>g</i><i>H</i> on its way down and all of it becomes ½<i>ρ</i><i>v</i><sub>2</sub><sup>2</sup>. “The same speed” with no reason does not earn this point"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) States that the speed at point 1 is less, with a correct reason: <i>v</i><sub>1</sub> = (<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)<i>v</i><sub>2</sub>, with a smaller <i>A</i><sub>2</sub> and the same <i>v</i><sub>2</sub> and <i>A</i><sub>1</sub>. Also accept: less water leaves each second, so less water passes point 1 each second, through the same area. “Equal” or “greater” does not earn this point, even if it fits a wrong answer to (i)"
+     }
+    ],
+    "model": "<p>(i) No. The water leaves at the same speed. From part (b), <i>v</i><sub>2</sub> = √(2<i>g</i><i>H</i>). There is no area in it. Every cubic meter of water comes down the same height, so it ends up with the same kinetic energy, through a big opening or a small one.</p><p>The miner’s equation is fine. <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub> is true for both nozzles. The mistake is to think that <i>v</i><sub>1</sub> stays the same.</p><p>(ii) Less. <i>v</i><sub>1</sub> = (<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)<i>v</i><sub>2</sub>. <i>A</i><sub>2</sub> is smaller, and <i>v</i><sub>2</sub> and <i>A</i><sub>1</sub> are the same. So <i>v</i><sub>1</sub> is smaller. The jet is thinner but just as fast, so less water leaves each second. Then less water moves through the pipe each second too.</p><p>(What about your thumb on a garden hose? There, the water really does come out faster. But a long, thin hose has a lot of friction. With your thumb on it, the water in the hose moves more slowly, so it loses less energy on the way. This pipe has no friction, so there is nothing to save.)</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "Two nozzles on the same pipe. Old nozzle: the water moves at 10 meters per second in the wide part and leaves at 30 meters per second. New nozzle, with half the opening’s area: 5 meters per second in the wide part, and it still leaves at 30 meters per second.",
+      "items": [
+       {
+        "k": "poly",
+        "pts": [
+         [
+          0,
+          29
+         ],
+         [
+          130,
+          29
+         ],
+         [
+          176,
+          40.4
+         ],
+         [
+          206,
+          40.4
+         ],
+         [
+          206,
+          71.6
+         ],
+         [
+          176,
+          71.6
+         ],
+         [
+          130,
+          83
+         ],
+         [
+          0,
+          83
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          206,
+          40.4
+         ],
+         [
+          298,
+          40.4
+         ],
+         [
+          298,
+          71.6
+         ],
+         [
+          206,
+          71.6
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          29
+         ],
+         [
+          130,
+          29
+         ],
+         [
+          176,
+          40.4
+         ],
+         [
+          206,
+          40.4
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          83
+         ],
+         [
+          130,
+          83
+         ],
+         [
+          176,
+          71.6
+         ],
+         [
+          206,
+          71.6
+         ]
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         50,
+         56
+        ],
+        "to": [
+         74,
+         56
+        ],
+        "kind": "vel"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         212,
+         56
+        ],
+        "to": [
+         284,
+         56
+        ],
+        "kind": "vel"
+       },
+       {
+        "k": "text",
+        "x": 62,
+        "y": 42,
+        "text": "10 m/s",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 246,
+        "y": 29.4,
+        "text": "30 m/s",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 30,
+        "y": 18,
+        "text": "old nozzle",
+        "anchor": "start",
+        "size": 12
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          0,
+          121
+         ],
+         [
+          130,
+          121
+         ],
+         [
+          176,
+          137
+         ],
+         [
+          206,
+          137
+         ],
+         [
+          206,
+          159
+         ],
+         [
+          176,
+          159
+         ],
+         [
+          130,
+          175
+         ],
+         [
+          0,
+          175
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          206,
+          137
+         ],
+         [
+          298,
+          137
+         ],
+         [
+          298,
+          159
+         ],
+         [
+          206,
+          159
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          121
+         ],
+         [
+          130,
+          121
+         ],
+         [
+          176,
+          137
+         ],
+         [
+          206,
+          137
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          175
+         ],
+         [
+          130,
+          175
+         ],
+         [
+          176,
+          159
+         ],
+         [
+          206,
+          159
+         ]
+        ]
+       },
+       {
+        "k": "arrow",
+        "from": [
+         50,
+         148
+        ],
+        "to": [
+         62,
+         148
+        ],
+        "kind": "vel"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         212,
+         148
+        ],
+        "to": [
+         284,
+         148
+        ],
+        "kind": "vel"
+       },
+       {
+        "k": "text",
+        "x": 56,
+        "y": 134,
+        "text": "5 m/s",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 246,
+        "y": 126,
+        "text": "30 m/s",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "text",
+        "x": 30,
+        "y": 110,
+        "text": "new nozzle",
+        "anchor": "start",
+        "size": 12
+       }
+      ],
+      "caption": "Here the new opening has half the area of the old one, and <i>H</i> = 45 m. The water leaves just as fast, but it’s a thinner jet. So less water moves through the pipe."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "U8B",
+  "kind": "long",
+  "type": "Qualitative/Quantitative Translation",
+  "points": 8,
+  "title": "A barge in a model canal lock",
+  "topics": [
+   "8.1",
+   "8.3"
+  ],
+  "unit": 8,
+  "intro": "<p>At a canal museum, a glass tank is a model of a lock: a short piece of canal with a gate at each end. The gates are shut, so no water gets in or out. The tank has upright walls and a flat, level floor with area <i>A</i>. The water has density <i>ρ</i><sub>w</sub>. Treat it as an ideal fluid, so it’s incompressible.</p><p>A toy barge of mass <i>M</i> floats at rest in the tank. On it are solid stone blocks with a total mass <i>m</i>. The density of the stone is <i>ρ</i><sub>s</sub>, which is greater than <i>ρ</i><sub>w</sub>.</p><p>A visitor lifts all the blocks off the barge and lowers them into the water. Now the blocks lie at rest on the floor of the tank, fully under water. The empty barge floats at rest again, and it doesn’t touch the blocks or the floor. No water spills, and no water gets into the barge.</p><p>The depth of the water, from the floor up to the surface, is <i>h</i>. Up is +. Ignore the buoyant force of the air.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Side view of a tank of water. A barge floats in it with two stone blocks on board. The depth of the water, h, goes from the floor up to the surface.",
+    "items": [
+     {
+      "k": "poly",
+      "pts": [
+       [
+        0,
+        54
+       ],
+       [
+        8,
+        54
+       ],
+       [
+        8,
+        118
+       ],
+       [
+        136,
+        118
+       ],
+       [
+        136,
+        54
+       ],
+       [
+        240,
+        54
+       ],
+       [
+        240,
+        150
+       ],
+       [
+        0,
+        150
+       ]
+      ],
+      "fill": "fluid"
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        0,
+        54
+       ],
+       [
+        8,
+        54
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        136,
+        54
+       ],
+       [
+        240,
+        54
+       ]
+      ]
+     },
+     {
+      "k": "line",
+      "pts": [
+       [
+        0,
+        14
+       ],
+       [
+        0,
+        150
+       ],
+       [
+        240,
+        150
+       ],
+       [
+        240,
+        14
+       ]
+      ]
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        8,
+        38
+       ],
+       [
+        8,
+        118
+       ],
+       [
+        136,
+        118
+       ],
+       [
+        136,
+        38
+       ],
+       [
+        132,
+        38
+       ],
+       [
+        132,
+        114
+       ],
+       [
+        12,
+        114
+       ],
+       [
+        12,
+        38
+       ]
+      ],
+      "fill": "obj"
+     },
+     {
+      "k": "block",
+      "x": 50.4,
+      "y": 90,
+      "w": 40,
+      "h": 48
+     },
+     {
+      "k": "block",
+      "x": 93.6,
+      "y": 90,
+      "w": 40,
+      "h": 48
+     },
+     {
+      "k": "measure",
+      "from": [
+       184,
+       150
+      ],
+      "to": [
+       184,
+       54
+      ]
+     },
+     {
+      "k": "text",
+      "x": 193,
+      "y": 102,
+      "text": "<i>h</i>",
+      "anchor": "start",
+      "size": 12
+     },
+     {
+      "k": "text",
+      "x": 72,
+      "y": 136,
+      "text": "water",
+      "anchor": "middle",
+      "size": 11,
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 80,
+      "y": 20.4,
+      "text": "barge with stone blocks",
+      "anchor": "middle",
+      "size": 12
+     }
+    ],
+    "caption": "At the start, the blocks are on the barge."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "points": 2,
+    "topic": "8.3",
+    "prompt": "<p>Answer this part in words, without writing equations.</p><p>When the blocks are on the floor, is the depth of the water greater than, less than or equal to what it was when they were on the barge? Justify your answer. In your justification, compare how much water is displaced because of the blocks in the two cases.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States that the depth is less when the blocks are on the floor"
+     },
+     {
+      "pts": 1,
+      "criterion": "Gives a correct reason that compares the two cases: on the barge, the blocks make the barge displace extra water that weighs as much as they do. On the floor, they displace only their own volume of water, which weighs less than they do, because stone is denser than water. (Also accept: the buoyant force on the blocks and the barge together is smaller when the floor helps hold the blocks up, so less water is displaced.) Saying only that the barge rises, or only that the blocks are denser, does not earn this point"
+     }
+    ],
+    "model": "<p>The depth is less.</p><p>On the barge, the blocks are held up by floating. The barge has to displace extra water that weighs as much as the blocks do. Stone is heavy for its size, so that takes a lot of water: more than the blocks’ own volume.</p><p>On the floor, the blocks push aside only their own volume of water. That water weighs less than the blocks, because water is less dense than stone. The floor holds up the rest of their weight.</p><p>So less water is displaced after the move. The amount of water in the tank is the same, so its surface is lower.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "Two side views of the tank. Left: the blocks are on the barge, which floats low in the water. Right: the blocks lie on the floor, and the empty barge floats much higher. The water’s surface is a little lower than before; a dashed line shows the old level.",
+      "items": [
+       {
+        "k": "poly",
+        "pts": [
+         [
+          0,
+          50
+         ],
+         [
+          5,
+          50
+         ],
+         [
+          5,
+          90
+         ],
+         [
+          85,
+          90
+         ],
+         [
+          85,
+          50
+         ],
+         [
+          150,
+          50
+         ],
+         [
+          150,
+          110
+         ],
+         [
+          0,
+          110
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          50
+         ],
+         [
+          5,
+          50
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          85,
+          50
+         ],
+         [
+          150,
+          50
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          25
+         ],
+         [
+          0,
+          110
+         ],
+         [
+          150,
+          110
+         ],
+         [
+          150,
+          25
+         ]
+        ]
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          5,
+          40
+         ],
+         [
+          5,
+          90
+         ],
+         [
+          85,
+          90
+         ],
+         [
+          85,
+          40
+         ],
+         [
+          82.5,
+          40
+         ],
+         [
+          82.5,
+          87.5
+         ],
+         [
+          7.5,
+          87.5
+         ],
+         [
+          7.5,
+          40
+         ]
+        ],
+        "fill": "obj"
+       },
+       {
+        "k": "block",
+        "x": 31.5,
+        "y": 72.5,
+        "w": 25,
+        "h": 30
+       },
+       {
+        "k": "block",
+        "x": 58.5,
+        "y": 72.5,
+        "w": 25,
+        "h": 30
+       },
+       {
+        "k": "text",
+        "x": 75,
+        "y": 124,
+        "text": "on the barge",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          176,
+          58
+         ],
+         [
+          181,
+          58
+         ],
+         [
+          181,
+          68
+         ],
+         [
+          261,
+          68
+         ],
+         [
+          261,
+          58
+         ],
+         [
+          326,
+          58
+         ],
+         [
+          326,
+          110
+         ],
+         [
+          176,
+          110
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          176,
+          58
+         ],
+         [
+          181,
+          58
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          261,
+          58
+         ],
+         [
+          326,
+          58
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          176,
+          25
+         ],
+         [
+          176,
+          110
+         ],
+         [
+          326,
+          110
+         ],
+         [
+          326,
+          25
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          176,
+          50
+         ],
+         [
+          332,
+          50
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          181,
+          18
+         ],
+         [
+          181,
+          68
+         ],
+         [
+          261,
+          68
+         ],
+         [
+          261,
+          18
+         ],
+         [
+          258.5,
+          18
+         ],
+         [
+          258.5,
+          65.5
+         ],
+         [
+          183.5,
+          65.5
+         ],
+         [
+          183.5,
+          18
+         ]
+        ],
+        "fill": "obj"
+       },
+       {
+        "k": "block",
+        "x": 279.5,
+        "y": 95,
+        "w": 25,
+        "h": 30
+       },
+       {
+        "k": "block",
+        "x": 308.5,
+        "y": 95,
+        "w": 25,
+        "h": 30
+       },
+       {
+        "k": "text",
+        "x": 251,
+        "y": 124,
+        "text": "on the floor",
+        "anchor": "middle",
+        "size": 12
+       }
+      ],
+      "caption": "Drawn for stone that is 2.5 times as dense as water. The dashed line is the old level."
+     },
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Bar chart of the water that is displaced because of the blocks. On the barge: 5 blocks of volume. On the floor: 2 blocks of volume.",
+      "caption": "The volume of water displaced because of the stone (for stone 2.5 times as dense as water).",
+      "groups": [
+       {
+        "title": "On the barge",
+        "bars": [
+         {
+          "label": "volume",
+          "value": 5
+         }
+        ]
+       },
+       {
+        "title": "On the floor",
+        "bars": [
+         {
+          "label": "volume",
+          "value": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "points": 3,
+    "topic": "8.3",
+    "prompt": "<p>(i) Before the move, the barge and the blocks displace a volume <i>V</i><sub>i</sub> of water. Derive an expression for <i>V</i><sub>i</sub> in terms of <i>M</i>, <i>m</i> and <i>ρ</i><sub>w</sub>. Begin with Newton’s second law.</p><p>(ii) The change in depth is Δ<i>h</i> = (<i>h</i> after the move) − (<i>h</i> before the move). Derive an expression for Δ<i>h</i> in terms of <i>m</i>, <i>ρ</i><sub>s</sub>, <i>ρ</i><sub>w</sub> and <i>A</i>.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Sets the buoyant force equal to the total weight, <i>ρ</i><sub>w</sub><i>V</i><sub>i</sub><i>g</i> = (<i>M</i> + <i>m</i>)<i>g</i>, to get <i>V</i><sub>i</sub> = (<i>M</i> + <i>m</i>)/<i>ρ</i><sub>w</sub>"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Finds the volume displaced after the move, <i>M</i>/<i>ρ</i><sub>w</sub> + <i>m</i>/<i>ρ</i><sub>s</sub>, or shows that the blocks’ share changes from <i>m</i>/<i>ρ</i><sub>w</sub> to <i>m</i>/<i>ρ</i><sub>s</sub>"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Divides the change in the displaced volume by <i>A</i> to get Δ<i>h</i> = (<i>m</i>/<i>A</i>)(1/<i>ρ</i><sub>s</sub> − 1/<i>ρ</i><sub>w</sub>) (accept any equivalent form, such as −<i>m</i>(<i>ρ</i><sub>s</sub> − <i>ρ</i><sub>w</sub>)/(<i>A</i><i>ρ</i><sub>s</sub><i>ρ</i><sub>w</sub>), and a result that is consistent with the student’s two volumes)"
+     }
+    ],
+    "model": "<p>(i) Newton’s second law says Σ<i>F</i> = <i>m</i><sub>total</sub><i>a</i>. The barge and the blocks are at rest, so <i>a</i> = 0 and Σ<i>F</i> = 0.</p><p><i>ρ</i><sub>w</sub><i>V</i><sub>i</sub><i>g</i> − (<i>M</i> + <i>m</i>)<i>g</i> = 0, so <i>V</i><sub>i</sub> = (<i>M</i> + <i>m</i>)/<i>ρ</i><sub>w</sub>.</p><p>(ii) After the move, the empty barge still floats, so it displaces <i>M</i>/<i>ρ</i><sub>w</sub>. The blocks are fully under, so they displace their own volume, <i>m</i>/<i>ρ</i><sub>s</sub>.</p><p><i>V</i><sub>f</sub> = <i>M</i>/<i>ρ</i><sub>w</sub> + <i>m</i>/<i>ρ</i><sub>s</sub></p><p><i>V</i><sub>f</sub> − <i>V</i><sub>i</sub> = <i>m</i>/<i>ρ</i><sub>s</sub> − <i>m</i>/<i>ρ</i><sub>w</sub>. The barge’s own mass cancels.</p><p>Now find the depth. The space below the surface is <i>A</i><i>h</i>. It’s filled by the water and by the volume that is displaced. The water’s own volume can’t change, so <i>A</i>Δ<i>h</i> = <i>V</i><sub>f</sub> − <i>V</i><sub>i</sub>.</p><p>Δ<i>h</i> = (<i>m</i>/<i>A</i>)(1/<i>ρ</i><sub>s</sub> − 1/<i>ρ</i><sub>w</sub>)</p>",
+    "modelFigures": [
+     {
+      "type": "fbd",
+      "body": "box",
+      "name": "barge + stone",
+      "w": 104,
+      "h": 34,
+      "accel": 0,
+      "long": 64,
+      "alt": "Free-body diagram of the barge with the blocks on it: the buoyant force up and gravity down, equal in length. The acceleration is zero.",
+      "caption": "The barge and the blocks, as one object, before the move. It’s at rest, so the two forces balance.",
+      "forces": [
+       {
+        "label": "<i>F</i><sub>b</sub> = <i>ρ</i><sub>w</sub><i>V</i><sub>i</sub><i>g</i>",
+        "dir": 90,
+        "size": 1
+       },
+       {
+        "label": "(<i>M</i> + <i>m</i>)<i>g</i>",
+        "dir": 270,
+        "size": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "points": 1,
+    "topic": "8.1",
+    "prompt": "<p>Does your expression from part (b)(ii) agree with your answer to part (a)? Explain how the two densities tell you.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Yes: <i>ρ</i><sub>s</sub> is greater than <i>ρ</i><sub>w</sub>, so 1/<i>ρ</i><sub>s</sub> is less than 1/<i>ρ</i><sub>w</sub>. That makes Δ<i>h</i> negative, so the depth is less. (If the student’s two answers do not agree, saying so with a correct comparison also earns this point)"
+     }
+    ],
+    "model": "<p>Yes. Stone is denser than water, so <i>ρ</i><sub>s</sub> is the bigger number, and 1/<i>ρ</i><sub>s</sub> is smaller than 1/<i>ρ</i><sub>w</sub>. The part in parentheses is negative. So Δ<i>h</i> is negative: the surface goes down, as in part (a).</p><p>Try it with numbers. Say <i>m</i> = 1.2 kg, <i>A</i> = 0.045 m<sup>2</sup>, <i>ρ</i><sub>s</sub> = 2,500 kg/m<sup>3</sup> and <i>ρ</i><sub>w</sub> = 1,000 kg/m<sup>3</sup>. Then Δ<i>h</i> = (1.2/0.045)(1/2,500 − 1/1,000) m = −0.016 m. The surface drops 1.6 cm.</p><p>And if the blocks were exactly as dense as water, the expression would give zero. They would displace the same amount in both places.</p>"
+   },
+   {
+    "label": "(d)",
+    "points": 2,
+    "topic": "8.3",
+    "prompt": "<p>The stone blocks are taken away. Now the barge floats at rest in the tank with solid wooden blocks on it. Their total mass is <i>m</i> too, but the wood is less dense than water. The visitor moves all the wooden blocks from the barge into the water, and no water spills. They float at rest and don’t touch the barge.</p><p>(i) Is the depth of the water after this move greater than, less than or equal to the depth just before it? Justify your answer.</p><p>(ii) A student puts the density of the wood into the expression from part (b)(ii) in place of <i>ρ</i><sub>s</sub>. The result says that the depth changes. Explain why the expression doesn’t work for the wooden blocks.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) States that the depth is the same, with a correct reason: the wooden blocks float in both cases, so they displace water that weighs as much as they do, on the barge and in the water (also accept: the total weight that floats is the same, so the total buoyant force and the displaced volume are the same). “The same” with no reason does not earn this point"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Explains that <i>m</i>/<i>ρ</i><sub>s</sub> is the whole volume of the blocks, or that the expression is for blocks that are fully under. The wooden blocks are only partly under, so they displace less than their whole volume (also accept: they float, so they displace <i>m</i>/<i>ρ</i><sub>w</sub>, not <i>m</i> divided by the density of the wood)"
+     }
+    ],
+    "model": "<p>(i) Equal. On the barge, the wood makes the barge displace extra water that weighs as much as the wood. In the water, the wood floats by itself. At rest, the buoyant force on it equals its weight, so again it displaces water that weighs as much as it does. The displaced volume is <i>m</i>/<i>ρ</i><sub>w</sub> both times, so the surface stays where it was.</p><p>(ii) In part (b), <i>m</i>/<i>ρ</i><sub>s</sub> is the volume of the whole block. That was right for stone, because it was fully under. A floating wooden block is partly above the surface. Only the part below the surface displaces water. So the student’s number for the displaced volume is too big, and that’s why the expression says that the surface rises.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "Two side views of the tank. Left: the wooden blocks are on the barge, which floats low. Right: the wooden blocks float beside the barge, partly under, and the empty barge floats higher. The water’s surface is at the same level in both.",
+      "items": [
+       {
+        "k": "poly",
+        "pts": [
+         [
+          0,
+          50
+         ],
+         [
+          5,
+          50
+         ],
+         [
+          5,
+          90
+         ],
+         [
+          85,
+          90
+         ],
+         [
+          85,
+          50
+         ],
+         [
+          150,
+          50
+         ],
+         [
+          150,
+          110
+         ],
+         [
+          0,
+          110
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          50
+         ],
+         [
+          5,
+          50
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          85,
+          50
+         ],
+         [
+          150,
+          50
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          0,
+          25
+         ],
+         [
+          0,
+          110
+         ],
+         [
+          150,
+          110
+         ],
+         [
+          150,
+          25
+         ]
+        ]
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          5,
+          40
+         ],
+         [
+          5,
+          90
+         ],
+         [
+          85,
+          90
+         ],
+         [
+          85,
+          40
+         ],
+         [
+          82.5,
+          40
+         ],
+         [
+          82.5,
+          87.5
+         ],
+         [
+          7.5,
+          87.5
+         ],
+         [
+          7.5,
+          40
+         ]
+        ],
+        "fill": "obj"
+       },
+       {
+        "k": "block",
+        "x": 29.8,
+        "y": 60,
+        "w": 27.5,
+        "h": 55
+       },
+       {
+        "k": "block",
+        "x": 60.2,
+        "y": 60,
+        "w": 27.5,
+        "h": 55
+       },
+       {
+        "k": "text",
+        "x": 75,
+        "y": 124,
+        "text": "on the barge",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          176,
+          50
+         ],
+         [
+          181,
+          50
+         ],
+         [
+          181,
+          60
+         ],
+         [
+          261,
+          60
+         ],
+         [
+          261,
+          50
+         ],
+         [
+          326,
+          50
+         ],
+         [
+          326,
+          110
+         ],
+         [
+          176,
+          110
+         ]
+        ],
+        "fill": "fluid"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          176,
+          50
+         ],
+         [
+          181,
+          50
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          261,
+          50
+         ],
+         [
+          326,
+          50
+         ]
+        ]
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          176,
+          25
+         ],
+         [
+          176,
+          110
+         ],
+         [
+          326,
+          110
+         ],
+         [
+          326,
+          25
+         ]
+        ]
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          181,
+          10
+         ],
+         [
+          181,
+          60
+         ],
+         [
+          261,
+          60
+         ],
+         [
+          261,
+          10
+         ],
+         [
+          258.5,
+          10
+         ],
+         [
+          258.5,
+          57.5
+         ],
+         [
+          183.5,
+          57.5
+         ],
+         [
+          183.5,
+          10
+         ]
+        ],
+        "fill": "obj"
+       },
+       {
+        "k": "block",
+        "x": 278.2,
+        "y": 66.5,
+        "w": 27.5,
+        "h": 55
+       },
+       {
+        "k": "block",
+        "x": 309.8,
+        "y": 66.5,
+        "w": 27.5,
+        "h": 55
+       },
+       {
+        "k": "text",
+        "x": 251,
+        "y": 124,
+        "text": "in the water",
+        "anchor": "middle",
+        "size": 12
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          154,
+          50
+         ],
+         [
+          172,
+          50
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       }
+      ],
+      "caption": "Drawn for wood that is 0.8 times as dense as water. The level is the same, because the same weight is floating."
+     }
+    ]
+   }
+  ]
  }
 ]

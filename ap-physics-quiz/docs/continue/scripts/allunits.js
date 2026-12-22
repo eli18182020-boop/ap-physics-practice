@@ -1,0 +1,4 @@
+const { chromium } = require('playwright')
+;(async () => { const b = await chromium.launch(), p = await b.newPage(); await p.goto(process.argv[2]); await p.waitForFunction(() => window.App && App.S && App.S.state)
+  console.log(await p.evaluate(() => { const U = [1,2,3,4,5,6,7,8], out = []
+    ;['full','half','quick'].forEach(k => { for (let s = 0; s < 3; s++) { const e = Engine.buildExam(Object.assign({ kind: k }, Engine.PRESETS[k], { units: U, byWeight: true }), Engine.emptyState(), 50 + s), c = {}; e.items.forEach(i => { const q = Engine.question(i); c[q.unit] = (c[q.unit] || 0) + 1 }); out.push(k + ' ' + e.items.length + ' q ' + JSON.stringify(c) + ' different ' + new Set(e.items.map(i => i.id)).size + ' FRQ ' + (e.frqs || []).join(',')) } }); return out.join('\n') })); await b.close() })()
