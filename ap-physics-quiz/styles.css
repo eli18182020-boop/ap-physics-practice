@@ -897,7 +897,7 @@ a.learn-item:focus-visible { box-shadow: var(--ring); outline: none; }
 .pg-tests .lx-call-k { margin-bottom: 6px; }
 .pg-feed li { gap: 14px; }
 /* review sessions */
-.rv-banner { margin: 0 0 18px; }
+.rv-banner { margin: 16px 0 0; }
 .rv-pos { margin-bottom: 6px; }
 .rv-pips { display: flex; gap: 6px; margin-bottom: 12px; }
 .rv-pips i { flex: 1 1 0; height: 6px; border-radius: 999px; background: var(--surface-2); }

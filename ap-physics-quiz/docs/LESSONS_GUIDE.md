@@ -155,6 +155,9 @@ Fractions inline: `<i>mv</i><sup>2</sup>/<i>r</i>` or "½<i>mv</i><sup>2</sup>".
   "marks": [ { "x": 4, "y": 12, "text": "A" } ] }
 ```
 
+A mark's label finds its own free spot. Where lines cross on every side, set it by hand: `"at": [14, 9, "start"]` (pixels right
+and down from the point, then `start`, `middle` or `end`).
+
 `mode` is `line` (straight segments), `curve` (smooth through the points: give 13–33 points for a sine curve),
 `points`, or `points line`. Several series get `name` (a key) and may be `dash: true`. Axis `ticks: [..]` sets the
 tick values, `ticks: "none"` hides numbers (a sketch graph).

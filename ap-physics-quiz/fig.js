@@ -255,7 +255,7 @@
         var score = Math.min(dmin, 30) - ci * 0.6
         if (!best || score > best.score) best = { score: score, c: c }
       })
-      var c = best ? best.c : cands[0]
+      var c = m.at || (best ? best.c : cands[0]) // at: [dx, dy, anchor] in pixels, for a point where lines cross on every side
       stext(svg, m.text, mx + c[0], my + c[1], { size: 12, cls: 'fg-tp', weight: 600, anchor: c[2] })
     })
     return svg

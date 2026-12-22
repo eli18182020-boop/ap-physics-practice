@@ -5715,5 +5715,1306 @@
     ]
    }
   ]
+ },
+ {
+  "id": "U4A",
+  "kind": "long",
+  "type": "Qualitative/Quantitative Translation",
+  "points": 8,
+  "title": "A probe pushed off a spaceship",
+  "topics": [
+   "4.2",
+   "4.3"
+  ],
+  "unit": 4,
+  "intro": "<p>A latch holds a small probe of mass <i>m</i> to the front of a spaceship. The ship, without the probe, has a larger mass <i>M</i>. Between them is a squeezed spring, so light that its mass does not matter. The ship’s engines are off, and everything is at rest, far from any planet or star.</p><p>Then the latch opens. The spring pushes the probe to the right and the ship to the left until it reaches its relaxed length. After that, the probe and the ship drift apart.</p><p>Right is +. The system is the probe, the ship and the spring. Nothing outside the system pushes or pulls on it, so the net external force on it is zero. Treat the probe as one object and the ship as one object.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two rows. Before: a ship of mass M and a probe of mass m on its right, at rest, with a squeezed spring between them. After: the spring is relaxed. The probe moves to the right with speed v, and the ship moves to the left.",
+    "caption": "The launch, not to scale. Green arrows show velocity.",
+    "items": [
+     {
+      "k": "text",
+      "x": 2,
+      "y": 40,
+      "text": "before",
+      "size": 12,
+      "anchor": "start",
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        81,
+        27
+       ],
+       [
+        94,
+        33
+       ],
+       [
+        94,
+        47
+       ],
+       [
+        81,
+        53
+       ]
+      ],
+      "fill": "obj"
+     },
+     {
+      "k": "block",
+      "x": 140,
+      "y": 40,
+      "w": 92,
+      "h": 36,
+      "label": "ship, <i>M</i>"
+     },
+     {
+      "k": "spring",
+      "from": [
+       186,
+       40
+      ],
+      "to": [
+       204,
+       40
+      ],
+      "coils": 5,
+      "width": 7
+     },
+     {
+      "k": "rect",
+      "x": 214,
+      "y": 15,
+      "w": 10,
+      "h": 13
+     },
+     {
+      "k": "rect",
+      "x": 214,
+      "y": 52,
+      "w": 10,
+      "h": 13
+     },
+     {
+      "k": "block",
+      "x": 219,
+      "y": 40,
+      "w": 30,
+      "h": 24,
+      "label": "<i>m</i>"
+     },
+     {
+      "k": "text",
+      "x": 244,
+      "y": 40,
+      "text": "at rest",
+      "size": 12,
+      "anchor": "start"
+     },
+     {
+      "k": "text",
+      "x": 2,
+      "y": 128,
+      "text": "after",
+      "size": 12,
+      "anchor": "start",
+      "muted": true
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        73,
+        115
+       ],
+       [
+        86,
+        121
+       ],
+       [
+        86,
+        135
+       ],
+       [
+        73,
+        141
+       ]
+      ],
+      "fill": "obj"
+     },
+     {
+      "k": "block",
+      "x": 132,
+      "y": 128,
+      "w": 92,
+      "h": 36,
+      "label": "ship, <i>M</i>"
+     },
+     {
+      "k": "spring",
+      "from": [
+       178,
+       128
+      ],
+      "to": [
+       216,
+       128
+      ],
+      "coils": 5,
+      "width": 7
+     },
+     {
+      "k": "rect",
+      "x": 257,
+      "y": 103,
+      "w": 10,
+      "h": 13
+     },
+     {
+      "k": "rect",
+      "x": 257,
+      "y": 140,
+      "w": 10,
+      "h": 13
+     },
+     {
+      "k": "block",
+      "x": 262,
+      "y": 128,
+      "w": 30,
+      "h": 24,
+      "label": "<i>m</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       279,
+       128
+      ],
+      "dir": 0,
+      "len": 38,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       132,
+       160
+      ],
+      "dir": 180,
+      "len": 24,
+      "kind": "vel"
+     }
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "topic": "4.2",
+    "points": 3,
+    "prompt": "<p>Answer both questions in words, without writing equations.</p><p>(i) After the launch, is the size of the probe’s momentum greater than, less than or equal to the size of the ship’s momentum? Justify your answer.</p><p>(ii) After the launch, is the probe’s kinetic energy greater than, less than or equal to the ship’s kinetic energy? Justify your answer. (One way is to compare how far each one moves while the spring pushes on it.)</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) States that the sizes are equal, with a correct reason. Either: the spring pushes equally hard on both for the same time, so it gives them equal and opposite impulses. Or: the total momentum starts at zero and stays zero, so the two momenta must cancel"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) States that the probe has more kinetic energy"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Gives a correct reason. Either: the pushes are the same size, but the probe has less mass, so it moves farther during the push, and the spring does more work on it. Or: the momenta are the same size, but the probe is faster, and speed counts more than mass in kinetic energy, because it is squared (accept “for the same size of momentum, less mass means more kinetic energy”). Saying only that the probe is faster does not earn this point, because the probe also has less mass"
+     }
+    ],
+    "model": "<p>(i) Equal. The spring pushes on the probe and on the ship equally hard, in opposite directions, and for the same time. So their impulses are equal and opposite. Both start at rest, so they end with momenta of the same size, in opposite directions.</p><p>(ii) Greater. The two pushes are the same size, but the probe has less mass, so it speeds up more. At every moment it is faster than the ship, so it moves farther while the spring pushes. The same force over a longer distance does more work. More work from rest means more kinetic energy.</p><p>Force and time decide the momentum. Force and distance decide the kinetic energy.</p>",
+    "modelFigures": [
+     {
+      "type": "scene",
+      "legend": false,
+      "alt": "The launch for a ship with three times the mass of the probe. Start of the push: the squeezed spring pushes the ship left and the probe right with forces of the same size, F. End of the push: the ship has moved a distance d to the left, and the probe has moved 3d to the right.",
+      "caption": "Here <i>M</i> = 3<i>m</i>. The pushes are the same size, but the probe moves 3 times as far during the push. So the spring does 3 times as much work on it.",
+      "items": [
+       {
+        "k": "text",
+        "x": 2,
+        "y": 52,
+        "text": "start",
+        "size": 12,
+        "anchor": "start",
+        "muted": true
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          71,
+          39
+         ],
+         [
+          84,
+          45
+         ],
+         [
+          84,
+          59
+         ],
+         [
+          71,
+          65
+         ]
+        ],
+        "fill": "obj"
+       },
+       {
+        "k": "block",
+        "x": 130,
+        "y": 52,
+        "w": 92,
+        "h": 36,
+        "label": "ship, <i>M</i>"
+       },
+       {
+        "k": "spring",
+        "from": [
+         176,
+         52
+        ],
+        "to": [
+         194,
+         52
+        ],
+        "coils": 5,
+        "width": 7
+       },
+       {
+        "k": "rect",
+        "x": 204,
+        "y": 27,
+        "w": 10,
+        "h": 13
+       },
+       {
+        "k": "rect",
+        "x": 204,
+        "y": 64,
+        "w": 10,
+        "h": 13
+       },
+       {
+        "k": "block",
+        "x": 209,
+        "y": 52,
+        "w": 30,
+        "h": 24,
+        "label": "<i>m</i>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         144,
+         16
+        ],
+        "dir": 180,
+        "len": 44,
+        "kind": "force",
+        "label": "<i>F</i>"
+       },
+       {
+        "k": "arrow",
+        "from": [
+         209,
+         16
+        ],
+        "dir": 0,
+        "len": 44,
+        "kind": "force",
+        "label": "<i>F</i>"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          176,
+          72
+         ],
+         [
+          176,
+          190
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          194,
+          66
+         ],
+         [
+          194,
+          190
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "text",
+        "x": 2,
+        "y": 146,
+        "text": "end",
+        "size": 12,
+        "anchor": "start",
+        "muted": true
+       },
+       {
+        "k": "poly",
+        "pts": [
+         [
+          55,
+          133
+         ],
+         [
+          68,
+          139
+         ],
+         [
+          68,
+          153
+         ],
+         [
+          55,
+          159
+         ]
+        ],
+        "fill": "obj"
+       },
+       {
+        "k": "block",
+        "x": 114,
+        "y": 146,
+        "w": 92,
+        "h": 36,
+        "label": "ship, <i>M</i>"
+       },
+       {
+        "k": "spring",
+        "from": [
+         160,
+         146
+        ],
+        "to": [
+         242,
+         146
+        ],
+        "coils": 5,
+        "width": 7
+       },
+       {
+        "k": "rect",
+        "x": 252,
+        "y": 121,
+        "w": 10,
+        "h": 13
+       },
+       {
+        "k": "rect",
+        "x": 252,
+        "y": 158,
+        "w": 10,
+        "h": 13
+       },
+       {
+        "k": "block",
+        "x": 257,
+        "y": 146,
+        "w": 30,
+        "h": 24,
+        "label": "<i>m</i>"
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          160,
+          166
+         ],
+         [
+          160,
+          190
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "line",
+        "pts": [
+         [
+          242,
+          160
+         ],
+         [
+          242,
+          190
+         ]
+        ],
+        "dash": true,
+        "muted": true
+       },
+       {
+        "k": "measure",
+        "from": [
+         160,
+         184
+        ],
+        "to": [
+         176,
+         184
+        ]
+       },
+       {
+        "k": "text",
+        "x": 168,
+        "y": 200,
+        "text": "<i>d</i>",
+        "size": 12,
+        "anchor": "middle"
+       },
+       {
+        "k": "measure",
+        "from": [
+         194,
+         184
+        ],
+        "to": [
+         242,
+         184
+        ]
+       },
+       {
+        "k": "text",
+        "x": 218,
+        "y": 200,
+        "text": "3<i>d</i>",
+        "size": 12,
+        "anchor": "middle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(b)",
+    "topic": "4.3",
+    "points": 3,
+    "prompt": "<p>After the launch, the probe’s speed is <i>v</i>.</p><p>(i) Derive an expression for the ship’s velocity <i>v</i><sub>S</sub> after the launch, with its sign, in terms of <i>m</i>, <i>M</i> and <i>v</i>. Begin with conservation of momentum.</p><p>(ii) Derive an expression for <i>K</i><sub>P</sub>/<i>K</i><sub>S</sub>, the probe’s kinetic energy divided by the ship’s kinetic energy after the launch, in terms of <i>m</i> and <i>M</i>.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Sets the total momentum before the launch, which is zero, equal to the total after: 0 = <i>m</i><i>v</i> + <i>M</i><i>v</i><sub>S</sub> (or an equivalent equation)"
+     },
+     {
+      "pts": 1,
+      "criterion": "(i) Correct result, with the minus sign: <i>v</i><sub>S</sub> = −<i>m</i><i>v</i>/<i>M</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Uses <i>K</i> = ½<i>m</i><i>v</i>² for each object, or <i>K</i> = <i>p</i>²/(2<i>m</i>) with equal sizes of momentum, to get <i>K</i><sub>P</sub>/<i>K</i><sub>S</sub> = <i>M</i>/<i>m</i>. A missing minus sign in (i) does not lose this point too"
+     }
+    ],
+    "model": "<p>(i) No net external force acts, so the total momentum stays the same. Before the launch, everything is at rest, so the total is 0.</p><p>0 = <i>m</i><i>v</i> + <i>M</i><i>v</i><sub>S</sub>, so <i>v</i><sub>S</sub> = −<i>m</i><i>v</i>/<i>M</i>. The minus sign means that the ship moves to the left.</p><p>(ii) <i>K</i><sub>P</sub> = ½<i>m</i><i>v</i>². For the ship, <i>K</i><sub>S</sub> = ½<i>M</i>(<i>m</i><i>v</i>/<i>M</i>)² = ½<i>m</i>²<i>v</i>²/<i>M</i>. The minus sign is gone, because the velocity is squared.</p><p>Divide: <i>K</i><sub>P</sub>/<i>K</i><sub>S</sub> = (½<i>m</i><i>v</i>²)/(½<i>m</i>²<i>v</i>²/<i>M</i>) = <i>M</i>/<i>m</i>.</p><p>Check: suppose <i>M</i> = 3<i>m</i>. The ship moves at <i>v</i>/3, so <i>K</i><sub>S</sub> = ½(3<i>m</i>)(<i>v</i>/3)² = ½<i>m</i><i>v</i>²/3. That is one third of <i>K</i><sub>P</sub>, so the ratio is 3. It agrees.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Momentum bar chart for the launch. Before: the probe and the ship are both 0. After: the probe is plus 3 blocks and the ship is minus 3 blocks.",
+      "caption": "Momentum, with right as +. The probe’s bar and the ship’s bar are the same size, and the total is still 0.",
+      "groups": [
+       {
+        "title": "Before",
+        "bars": [
+         {
+          "label": "probe",
+          "value": 0
+         },
+         {
+          "label": "ship",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "After",
+        "bars": [
+         {
+          "label": "probe",
+          "value": 3
+         },
+         {
+          "label": "ship",
+          "value": -3
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "topic": "4.3",
+    "points": 2,
+    "prompt": "<p>(i) Does your expression from part (b)(ii) agree with your answer to part (a)(ii)? Explain how you can tell.</p><p>(ii) Next, the same probe is launched from rest off a different ship, with a mass much larger than <i>M</i>. The spring is the same, and it is squeezed the same amount. After this launch, is the probe’s speed greater than, less than or equal to <i>v</i>? Use your expression from part (b)(ii) to justify your answer.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Compares the expression with the claim: <i>M</i> is larger than <i>m</i>, so <i>M</i>/<i>m</i> is greater than 1, and the probe has more kinetic energy. (If the two answers do not agree, saying so with a correct comparison also earns this point)"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) States that the probe’s speed is greater, because a larger <i>M</i> makes <i>K</i><sub>P</sub>/<i>K</i><sub>S</sub> larger, so the probe gets a bigger share of the same spring energy (accept any correct argument that uses the expression, such as <i>K</i><sub>P</sub> = <i>M</i>/(<i>m</i> + <i>M</i>) of the spring’s energy). Saying only that the ratio is larger does not earn this point. The answer must also use the fact that the total energy is the same"
+     }
+    ],
+    "model": "<p>(i) Yes. The ship has more mass than the probe, so <i>M</i>/<i>m</i> is greater than 1. That means <i>K</i><sub>P</sub> is greater than <i>K</i><sub>S</sub>, just as part (a) says.</p><p>(ii) Greater than <i>v</i>. The spring stores the same energy both times, and all of it becomes kinetic energy of the probe and the ship. With a larger <i>M</i>, the ratio <i>K</i><sub>P</sub>/<i>K</i><sub>S</sub> = <i>M</i>/<i>m</i> is larger. So the probe gets a bigger share of the same energy. It has the same mass and more kinetic energy, so it is faster.</p><p>Check: suppose the spring stores 8 J. With <i>M</i> = 3<i>m</i>, the ratio is 3, so the probe gets 6 J and the ship gets 2 J. With <i>M</i> = 7<i>m</i>, the ratio is 7, so the probe gets 7 J and the ship gets 1 J.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Energy bar charts. Before the launch, the spring stores 8 blocks. After the launch from a ship of mass 3m, the probe has 6 blocks of kinetic energy and the ship has 2. After the launch from a ship of mass 7m, the probe has 7 blocks and the ship has 1.",
+      "caption": "The probe, the ship and the spring. The total is always 8 blocks. The more mass the ship has, the bigger the probe’s share.",
+      "groups": [
+       {
+        "title": "Before",
+        "bars": [
+         {
+          "label": "<i>U</i><sub>s</sub>",
+          "value": 8
+         }
+        ]
+       },
+       {
+        "title": "After, <i>M</i> = 3<i>m</i>",
+        "bars": [
+         {
+          "label": "<i>K</i><sub>P</sub>",
+          "value": 6
+         },
+         {
+          "label": "<i>K</i><sub>S</sub>",
+          "value": 2
+         }
+        ]
+       },
+       {
+        "title": "After, <i>M</i> = 7<i>m</i>",
+        "bars": [
+         {
+          "label": "<i>K</i><sub>P</sub>",
+          "value": 7
+         },
+         {
+          "label": "<i>K</i><sub>S</sub>",
+          "value": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "U4B",
+  "kind": "long",
+  "type": "Experimental Design and Analysis",
+  "points": 10,
+  "title": "Finding the speed of a dart",
+  "topics": [
+   "4.1",
+   "4.3",
+   "4.4"
+  ],
+  "unit": 4,
+  "intro": "<p>A toy launcher shoots a dart of mass <i>m</i> with a sticky tip. The dart is too fast to time with a stopwatch. Students want to find <i>v</i><sub>0</sub>, the dart’s speed just before it hits something.</p><p>They shoot the dart horizontally at a cart that is at rest on a level, low-friction track. The dart sticks to a foam pad on the cart, and they roll away together. The students have a balance, metal bars that fit on the cart, and a motion sensor that measures the cart’s velocity. At one setting, the launcher gives the dart the same speed every time.</p><p>The dart, the cart and any bars on it have a total mass <i>M</i>. Treat them as one object after the hit. The way the dart flies, to the right, is +. The system is the dart, the cart and the bars. The hit is very short and friction is very small, so treat the net external force on the system along the track as zero.</p>",
+  "figures": [
+   {
+    "type": "scene",
+    "legend": false,
+    "alt": "Two rows. Before: a launcher on the left has shot a dart of mass m to the right with speed v 0. The dart flies toward the foam pad on a cart at rest on a level track. Metal bars sit on the cart, and a motion sensor stands at the right end of the track. After: the dart is stuck to the pad, and the dart, cart and bars, with total mass M, move right with velocity v.",
+    "caption": "The setup. Green arrows show velocity.",
+    "items": [
+     {
+      "k": "text",
+      "x": 2,
+      "y": -2,
+      "text": "before",
+      "size": 12,
+      "anchor": "start",
+      "muted": true
+     },
+     {
+      "k": "ground",
+      "x1": 62,
+      "x2": 336,
+      "y": 74
+     },
+     {
+      "k": "cart",
+      "x": 212,
+      "ground": 74,
+      "w": 62,
+      "h": 18,
+      "label": "cart"
+     },
+     {
+      "k": "rect",
+      "x": 181,
+      "y": 22,
+      "w": 7,
+      "h": 22
+     },
+     {
+      "k": "block",
+      "x": 222,
+      "y": 40,
+      "w": 36,
+      "h": 8
+     },
+     {
+      "k": "block",
+      "x": 222,
+      "y": 32,
+      "w": 36,
+      "h": 8
+     },
+     {
+      "k": "rect",
+      "x": 308,
+      "y": 34,
+      "w": 14,
+      "h": 40
+     },
+     {
+      "k": "rect",
+      "x": 4,
+      "y": 25,
+      "w": 44,
+      "h": 16
+     },
+     {
+      "k": "text",
+      "x": 26,
+      "y": 51,
+      "text": "launcher",
+      "size": 11,
+      "anchor": "middle",
+      "muted": true
+     },
+     {
+      "k": "rect",
+      "x": 86,
+      "y": 31,
+      "w": 22,
+      "h": 4
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        108,
+        28
+       ],
+       [
+        112,
+        28
+       ],
+       [
+        112,
+        38
+       ],
+       [
+        108,
+        38
+       ]
+      ],
+      "fill": "obj"
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        80,
+        27
+       ],
+       [
+        88,
+        31
+       ],
+       [
+        88,
+        35
+       ],
+       [
+        80,
+        39
+       ]
+      ],
+      "fill": "obj"
+     },
+     {
+      "k": "text",
+      "x": 98,
+      "y": 19,
+      "text": "<i>m</i>",
+      "size": 12,
+      "anchor": "middle"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       116,
+       33
+      ],
+      "dir": 0,
+      "len": 42,
+      "kind": "vel",
+      "label": "<i>v</i><sub>0</sub>"
+     },
+     {
+      "k": "text",
+      "x": 238,
+      "y": 10,
+      "text": "metal bars",
+      "size": 11,
+      "anchor": "middle",
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 178,
+      "y": 10,
+      "text": "foam pad",
+      "size": 11,
+      "anchor": "middle",
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 338,
+      "y": 24,
+      "text": "motion sensor",
+      "size": 11,
+      "anchor": "end",
+      "muted": true
+     },
+     {
+      "k": "text",
+      "x": 2,
+      "y": 104,
+      "text": "after",
+      "size": 12,
+      "anchor": "start",
+      "muted": true
+     },
+     {
+      "k": "ground",
+      "x1": 62,
+      "x2": 336,
+      "y": 168
+     },
+     {
+      "k": "cart",
+      "x": 224,
+      "ground": 168,
+      "w": 62,
+      "h": 18,
+      "label": "cart"
+     },
+     {
+      "k": "rect",
+      "x": 193,
+      "y": 116,
+      "w": 7,
+      "h": 22
+     },
+     {
+      "k": "block",
+      "x": 234,
+      "y": 134,
+      "w": 36,
+      "h": 8
+     },
+     {
+      "k": "block",
+      "x": 234,
+      "y": 126,
+      "w": 36,
+      "h": 8
+     },
+     {
+      "k": "rect",
+      "x": 308,
+      "y": 128,
+      "w": 14,
+      "h": 40
+     },
+     {
+      "k": "rect",
+      "x": 167,
+      "y": 125,
+      "w": 22,
+      "h": 4
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        189,
+        122
+       ],
+       [
+        193,
+        122
+       ],
+       [
+        193,
+        132
+       ],
+       [
+        189,
+        132
+       ]
+      ],
+      "fill": "obj"
+     },
+     {
+      "k": "poly",
+      "pts": [
+       [
+        161,
+        121
+       ],
+       [
+        169,
+        125
+       ],
+       [
+        169,
+        129
+       ],
+       [
+        161,
+        133
+       ]
+      ],
+      "fill": "obj"
+     },
+     {
+      "k": "arrow",
+      "from": [
+       259,
+       148
+      ],
+      "dir": 0,
+      "len": 30,
+      "kind": "vel",
+      "label": "<i>v</i>"
+     },
+     {
+      "k": "text",
+      "x": 222,
+      "y": 185,
+      "text": "total mass <i>M</i>",
+      "size": 12,
+      "anchor": "middle"
+     }
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "topic": "4.3",
+    "points": 2,
+    "prompt": "<p>Describe a procedure the students could use to collect data that will let them find <i>v</i><sub>0</sub> from a graph. Your procedure must give:</p><p>(i) what they measure, and with which tool</p><p>(ii) which quantity they change from trial to trial, how many values of it they use, and what they keep the same</p><p>(iii) how they reduce uncertainty</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Describes a procedure that gives the data: the masses from the balance (the dart’s mass <i>m</i>, and the total mass <i>M</i> or the masses that add up to it), the velocity <i>v</i> just after the hit from the motion sensor, and at least four different values of <i>M</i> made with the bars, with the same dart and the same launcher setting every time"
+     },
+     {
+      "pts": 1,
+      "criterion": "Gives one good way to reduce uncertainty: repeats the shot several times at each mass and averages the velocities (accept another step that really helps, such as making sure the track is level, or reading the velocity right after the hit, before friction slows the cart)"
+     }
+    ],
+    "model": "<p>(i) Measure the dart’s mass <i>m</i> with the balance. Then measure the mass of the cart with its bars, and add <i>m</i> to get <i>M</i>. Put the cart at rest on the track and shoot the dart at the foam pad. Use the motion sensor to read the cart’s velocity <i>v</i> just after the hit.</p><p>(ii) Add bars to the cart to change <i>M</i>, and do it again. Use at least five different values of <i>M</i>. Keep the same dart and the same launcher setting, so <i>m</i> and <i>v</i><sub>0</sub> stay the same.</p><p>(iii) Shoot three times at each <i>M</i> and average the velocities. Make sure the track is level: a cart that you nudge should keep a steady velocity.</p>"
+   },
+   {
+    "label": "(b)",
+    "topic": "4.3",
+    "points": 2,
+    "prompt": "<p>(i) Derive an expression for <i>v</i>, the velocity of the dart, the cart and the bars just after the hit, in terms of <i>m</i>, <i>M</i> and <i>v</i><sub>0</sub>. Begin with conservation of momentum.</p><p>(ii) Which two quantities should the students graph to get a straight line whose slope they can use to find <i>v</i><sub>0</sub>? Explain how your expression shows that this graph is a straight line.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "(i) Sets the dart’s momentum before the hit equal to the total momentum after it, <i>m</i><i>v</i><sub>0</sub> = <i>M</i><i>v</i>, to get <i>v</i> = <i>m</i><i>v</i><sub>0</sub>/<i>M</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "(ii) Chooses <i>v</i> against 1/<i>M</i>, because <i>v</i> = (<i>m</i><i>v</i><sub>0</sub>)(1/<i>M</i>) and <i>m</i><i>v</i><sub>0</sub> is constant (accept any equivalent pair with a matching reason, such as <i>v</i> against <i>m</i>/<i>M</i>, or 1/<i>v</i> against <i>M</i>)"
+     }
+    ],
+    "model": "<p>(i) Only the dart moves before the hit, so the total momentum is <i>m</i><i>v</i><sub>0</sub>. After the hit, everything moves together with mass <i>M</i>. No net external force acts along the track, so the total stays the same: <i>m</i><i>v</i><sub>0</sub> = <i>M</i><i>v</i>. Divide by <i>M</i>: <i>v</i> = <i>m</i><i>v</i><sub>0</sub>/<i>M</i>.</p><p>(ii) Graph <i>v</i> on the vertical axis and 1/<i>M</i> on the horizontal axis. The expression can be written <i>v</i> = (<i>m</i><i>v</i><sub>0</sub>)(1/<i>M</i>). The dart and its speed are the same every time, so <i>m</i><i>v</i><sub>0</sub> is a constant. That makes a straight line through zero with slope <i>m</i><i>v</i><sub>0</sub>.</p><p>A graph of <i>v</i> against <i>M</i> would be a curve, because <i>v</i> gets smaller as <i>M</i> gets larger, but never reaches zero.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "blocks": true,
+      "alt": "Momentum bar chart for the hit. Before: the dart has 4 blocks of momentum and the cart with its bars has 0. After: the dart, the cart and the bars together have 4 blocks.",
+      "caption": "Momentum, with right as +. All of it starts in the dart, so the total after the hit is <i>m</i><i>v</i><sub>0</sub> for any <i>M</i>.",
+      "groups": [
+       {
+        "title": "Before",
+        "bars": [
+         {
+          "label": "dart",
+          "value": 4
+         },
+         {
+          "label": "cart, bars",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "After",
+        "bars": [
+         {
+          "label": "all together",
+          "value": 4
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(c)",
+    "topic": "4.3",
+    "points": 3,
+    "prompt": "<p>The students use a dart of mass <i>m</i> = 0.020 kg. The table shows the total mass <i>M</i> and the velocity <i>v</i> just after the hit. Each velocity is an average of several shots.</p><p>Calculate the values you need for the graph you chose in part (b). Then draw the graph on the axes below, or on graph paper. Label each axis with its quantity and unit, mark an even scale that uses most of each axis, plot all five points, and draw a straight best-fit line.</p>",
+    "figures": [
+     {
+      "type": "table",
+      "alt": "Data table. Total mass M (kg) and velocity v just after the hit (m/s): 0.25 and 0.97; 0.32 and 0.73; 0.40 and 0.61; 0.50 and 0.47; 1.00 and 0.25.",
+      "headers": [
+       "<i>M</i> (kg)",
+       "<i>v</i> (m/s)"
+      ],
+      "rows": [
+       [
+        "0.25",
+        "0.97"
+       ],
+       [
+        "0.32",
+        "0.73"
+       ],
+       [
+        "0.40",
+        "0.61"
+       ],
+       [
+        "0.50",
+        "0.47"
+       ],
+       [
+        "1.00",
+        "0.25"
+       ]
+      ]
+     }
+    ],
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Labels both axes with the quantity and its unit (<i>m</i>/<i>M</i> has no unit), and marks an even scale that spreads the points over most of the axes"
+     },
+     {
+      "pts": 1,
+      "criterion": "Plots all five points correctly, with correct calculated values. For <i>v</i> against 1/<i>M</i>, these are 1/<i>M</i> = 4.0, 3.1, 2.5, 2.0 and 1.0 (in 1/kg). For <i>v</i> against <i>m</i>/<i>M</i>, they are 0.080, 0.063, 0.050, 0.040 and 0.020. For 1/<i>v</i> against <i>M</i>, they are 1/<i>v</i> = 1.03, 1.37, 1.64, 2.13 and 4.0 (in s/m). A graph of <i>v</i> against <i>M</i> does not earn this point, because it is a curve"
+     },
+     {
+      "pts": 1,
+      "criterion": "Draws one straight best-fit line that follows the trend, with points close to it on both sides. The line does not connect the points one by one"
+     }
+    ],
+    "model": "<p>Find 1/<i>M</i> for each trial. For example, 1/(0.25 kg) = 4.0 1/kg. Plot <i>v</i> against 1/<i>M</i>, and draw one straight line through the middle of the points. It passes very close to zero, as the expression in part (b) says it should.</p>",
+    "pads": [
+     {
+      "id": "U4B-c1",
+      "kind": "axes",
+      "xl": "",
+      "yl": "",
+      "cap": "Label your own axes, or use graph paper"
+     }
+    ],
+    "modelFigures": [
+     {
+      "type": "table",
+      "alt": "The data table with a column for 1/M. M (kg), 1/M (1/kg) and v (m/s): 0.25, 4.0, 0.97; 0.32, 3.1, 0.73; 0.40, 2.5, 0.61; 0.50, 2.0, 0.47; 1.00, 1.0, 0.25.",
+      "headers": [
+       "<i>M</i> (kg)",
+       "1/<i>M</i> (1/kg)",
+       "<i>v</i> (m/s)"
+      ],
+      "rows": [
+       [
+        "0.25",
+        "4.0",
+        "0.97"
+       ],
+       [
+        "0.32",
+        "3.1",
+        "0.73"
+       ],
+       [
+        "0.40",
+        "2.5",
+        "0.61"
+       ],
+       [
+        "0.50",
+        "2.0",
+        "0.47"
+       ],
+       [
+        "1.00",
+        "1.0",
+        "0.25"
+       ]
+      ]
+     },
+     {
+      "type": "xy",
+      "grid": true,
+      "alt": "Velocity v just after the hit against 1 over M. Five points at (1.0, 0.25), (2.0, 0.47), (2.5, 0.61), (3.1, 0.73) and (4.0, 0.97) lie close to a straight best-fit line through zero.",
+      "caption": "The points lie close to one straight line. A few are a little above it and a few are a little below.",
+      "xLabel": "1/<i>M</i> (1/kg)",
+      "yLabel": "Velocity <i>v</i> (m/s)",
+      "x": {
+       "min": 0,
+       "max": 5,
+       "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 1.2,
+       "ticks": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1,
+        1.2
+       ]
+      },
+      "series": [
+       {
+        "name": "data",
+        "pts": [
+         [
+          4,
+          0.97
+         ],
+         [
+          3.125,
+          0.73
+         ],
+         [
+          2.5,
+          0.61
+         ],
+         [
+          2,
+          0.47
+         ],
+         [
+          1,
+          0.25
+         ]
+        ],
+        "mode": "points"
+       },
+       {
+        "name": "best-fit line",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          4.5,
+          1.08
+         ]
+        ],
+        "mode": "line"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(d)",
+    "topic": "4.1",
+    "points": 2,
+    "prompt": "<p>Use two points on your best-fit line to calculate its slope, with its unit. Then use the slope to calculate <i>v</i><sub>0</sub>.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "Calculates the slope from two points on the line, with its unit: about 0.24 kg·m/s for <i>v</i> against 1/<i>M</i> (accept 0.22 to 0.26, and an equivalent unit such as N·s). For an equivalent graph, accept its correct slope: about 12 m/s for <i>v</i> against <i>m</i>/<i>M</i>, or about 4 1/(kg·m/s) for 1/<i>v</i> against <i>M</i>"
+     },
+     {
+      "pts": 1,
+      "criterion": "Uses slope = <i>m</i><i>v</i><sub>0</sub> (or the matching relation for an equivalent graph) to get <i>v</i><sub>0</sub> ≈ 12 m/s (accept 11 to 13 m/s, or a value that is consistent with the slope found)"
+     }
+    ],
+    "model": "<p>Take two points on the line that are far apart, such as A (0.5 1/kg, 0.12 m/s) and B (3.5 1/kg, 0.84 m/s).</p><p>slope = (0.84 − 0.12)/(3.5 − 0.5) = 0.72/3.0 = 0.24 kg·m/s</p><p>From part (b), the slope is <i>m</i><i>v</i><sub>0</sub>. That is the dart’s momentum, and kg·m/s is the unit of momentum.</p><p><i>v</i><sub>0</sub> = slope/<i>m</i> = (0.24 kg·m/s)/(0.020 kg) = 12 m/s.</p>",
+    "modelFigures": [
+     {
+      "type": "xy",
+      "grid": true,
+      "alt": "The same graph with the best-fit line and two points marked on the line, far apart: A at (0.5, 0.12) and B at (3.5, 0.84). The rise between them is 0.72 and the run is 3.0.",
+      "caption": "Pick two points on the line, not two data points. Slope = 0.72/3.0 = 0.24 kg·m/s = <i>m</i><i>v</i><sub>0</sub>.",
+      "xLabel": "1/<i>M</i> (1/kg)",
+      "yLabel": "Velocity <i>v</i> (m/s)",
+      "x": {
+       "min": 0,
+       "max": 5,
+       "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 1.2,
+       "ticks": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1,
+        1.2
+       ]
+      },
+      "series": [
+       {
+        "name": "best-fit line",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          4.5,
+          1.08
+         ]
+        ],
+        "mode": "line"
+       }
+      ],
+      "marks": [
+       {
+        "x": 0.5,
+        "y": 0.12,
+        "text": "A"
+       },
+       {
+        "x": 3.5,
+        "y": 0.84,
+        "text": "B"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "(e)",
+    "topic": "4.4",
+    "points": 1,
+    "prompt": "<p>Another student says, “I don’t need a graph. Energy is conserved, so ½<i>m</i><i>v</i><sub>0</sub>² = ½<i>M</i><i>v</i>². One trial is enough to find <i>v</i><sub>0</sub>.”</p><p>Would the value of <i>v</i><sub>0</sub> from this equation be greater than, less than or equal to the true value? Justify your answer by explaining what happens to the kinetic energy in the hit.</p>",
+    "rubric": [
+     {
+      "pts": 1,
+      "criterion": "States that the value would be less than the true value, because the dart sticks, so the collision is inelastic and some of the kinetic energy turns into other forms, such as thermal energy. The student’s equation counts only the kinetic energy that is left (accept a calculation, such as about 2.4 m/s from the 0.50 kg trial, together with that reason). Saying only that energy is not conserved does not earn this point, because the total energy is conserved"
+     }
+    ],
+    "model": "<p>Less than the true value. The dart sticks to the cart, so the collision is perfectly inelastic. Most of the dart’s kinetic energy turns into thermal energy and sound as the pad and the tip squash. The total energy is conserved, but the kinetic energy is not the same before and after. Momentum is what stays the same.</p><p>The student’s equation says that the dart had only as much kinetic energy as the cart has after the hit. The dart really had more, so it was really faster.</p><p>Check with the 0.50 kg trial: <i>v</i><sub>0</sub> = <i>v</i>√(<i>M</i>/<i>m</i>) = (0.47 m/s)√(0.50/0.020) = (0.47 m/s)(5) ≈ 2.4 m/s. That is about 5 times too small.</p>",
+    "modelFigures": [
+     {
+      "type": "bars",
+      "values": true,
+      "alt": "Energy bar chart for the 0.50 kg trial. Before the hit: kinetic energy 1.44 J, thermal energy and sound 0. After the hit: kinetic energy about 0.06 J, thermal energy and sound about 1.38 J.",
+      "caption": "The dart, the cart and the bars, with <i>M</i> = 0.50 kg, in joules. Only about 4% of the kinetic energy is left.",
+      "groups": [
+       {
+        "title": "Before",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 1.44
+         },
+         {
+          "label": "thermal, sound",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "title": "After",
+        "bars": [
+         {
+          "label": "<i>K</i>",
+          "value": 0.06
+         },
+         {
+          "label": "thermal, sound",
+          "value": 1.38
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]

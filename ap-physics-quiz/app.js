@@ -430,7 +430,7 @@
 
     // topics due for spaced review
     var dueN = App.Progress ? App.Progress.dueList().length : 0
-    if (dueN) page.appendChild(h('div', { class: 'note note-warn rv-banner' }, h('span', { text: dueN + (dueN === 1 ? ' topic you learned is' : ' topics you learned are') + ' due for a short review, so they stay with you. ' }), h('a', { href: '#reviews', text: 'Review now' })))
+    if (dueN) page.appendChild(h('div', { class: 'note note-warn rv-banner' }, h('span', { text: dueN + (dueN === 1 ? ' topic you learned is' : ' topics you learned are') + ' due for a short review, so ' + (dueN === 1 ? 'it stays' : 'they stay') + ' with you. ' }), h('a', { href: '#reviews', text: 'Review now' })))
 
     // start a test
     var modeBlurb = h('p', { text: MODES[mode].blurb })
