@@ -1,0 +1,1951 @@
+{
+ "topic": "2.4",
+ "unit": 2,
+ "title": "Newton’s First Law",
+ "v": 3,
+ "minutes": 15,
+ "intro": "<p>Slide a book across a table. It stops almost right away. So it seems that a moving thing needs a push to keep moving. For nearly 2,000 years, most people thought so.</p><p>They were wrong. Here’s why, and how it helps you find unknown forces.</p>",
+ "goals": [
+  "Explain why a moving object doesn’t need a force to keep moving.",
+  "Find an unknown force by balancing forces left–right and up–down.",
+  "Predict which part of the velocity changes when forces balance in only one direction.",
+  "Tell an inertial reference frame from one that isn’t."
+ ],
+ "before": [
+  "1.4",
+  "1.5",
+  "2.2"
+ ],
+ "sections": [
+  {
+   "title": "Moving things keep moving on their own",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three motion diagrams of the same puck, one dot each second, all starting at the same speed. On carpet the dots bunch up and it stops after 2 s. On a wood floor it goes farther and stops after 5 s. With no friction the dots stay evenly spaced and it keeps going.",
+       "caption": "The same puck, started at the same speed three times. One dot each second: closer dots, slower puck.",
+       "items": [
+        {
+         "k": "line",
+         "from": [
+          20,
+          55
+         ],
+         "to": [
+          330,
+          55
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 20,
+         "y": 20,
+         "text": "<b>carpet</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           40.0,
+           46
+          ],
+          [
+           77.5,
+           46
+          ],
+          [
+           90.0,
+           46
+          ]
+         ],
+         "labels": [
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          20,
+          115
+         ],
+         "to": [
+          330,
+          115
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 20,
+         "y": 80,
+         "text": "<b>wood floor</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           40.0,
+           106
+          ],
+          [
+           85.0,
+           106
+          ],
+          [
+           120.0,
+           106
+          ],
+          [
+           145.0,
+           106
+          ],
+          [
+           160.0,
+           106
+          ],
+          [
+           165.0,
+           106
+          ]
+         ],
+         "labels": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          20,
+          175
+         ],
+         "to": [
+          330,
+          175
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 20,
+         "y": 140,
+         "text": "<b>no friction at all</b>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           40.0,
+           166
+          ],
+          [
+           90.0,
+           166
+          ],
+          [
+           140.0,
+           166
+          ],
+          [
+           190.0,
+           166
+          ],
+          [
+           240.0,
+           166
+          ],
+          [
+           290.0,
+           166
+          ]
+         ],
+         "labels": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "k": "text",
+         "x": 108,
+         "y": 46,
+         "text": "stops",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 183,
+         "y": 106,
+         "text": "stops",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          298,
+          166
+         ],
+         "to": [
+          334,
+          166
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>What stopped the puck on the carpet? Friction, a force. The wood floor rubs less, so the puck goes farther. Take away <em>all</em> the friction, and nothing is left to slow it down. It never stops.</p><p>An object doesn’t need a force to keep moving. It needs a force to <b>change</b> how it moves.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Newton’s first law",
+     "html": "<p>The <b>net force</b> on an object or system is all the forces on it, added as vectors (direction counts).</p><p><b>If the net force is zero, the velocity stays constant.</b></p><ul><li>At rest? It stays at rest.</li><li>Moving? It keeps the same speed, in a straight line.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Far from every star and planet, a spaceship moving at 2,000 m/s turns off its engine. What happens over the next hour?</p>",
+     "choices": [
+      "It slows down and stops, because its push has run out",
+      "It slows down, but never stops",
+      "It keeps moving at 2,000 m/s in a straight line",
+      "It speeds up, because nothing holds it back"
+     ],
+     "answer": 2,
+     "explain": "<p><b>No force acts on it, so its velocity can’t change.</b></p><ul><li>A push isn’t stored in the ship, so it can’t run out.</li><li>Slowing down takes a force, and so does speeding up.</li></ul>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Inertia</b> is an object’s tendency to keep the velocity it has. More mass means more inertia. A full shopping cart is harder to start, and to stop, than an empty one.</p><p>Inertia isn’t a force. No object exerts it, so it never goes on a free-body diagram.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “it’s moving, so something must be pushing it”",
+     "html": "<p>Ask which object is doing the pushing. If you can’t name one, there is no push: it moves because it was already moving.</p>"
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: the card and the coin",
+     "q": "<p>A coin sits on a card on top of a glass. You flick the card away fast, and the coin drops into the glass. Why doesn’t the coin fly off with the card?</p>",
+     "choices": [
+      "The coin’s inertia pushes it down",
+      "Friction from the card acts for such a short time that the coin barely starts moving",
+      "No force at all acts on the coin",
+      "The coin is too light to have inertia"
+     ],
+     "answer": 1,
+     "explain": "<p><b>The coin was at rest, and the short, small tug from the card hardly changes that.</b> Then gravity pulls it into the glass.</p><ul><li>Inertia isn’t a force, so it can’t push.</li><li>Gravity, the card and friction do act on the coin.</li><li>Everything with mass has inertia.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "lab",
+     "title": "In the lab: does a glider keep its velocity?",
+     "html": "<p>An air track holds a glider up on a thin layer of air, so there is almost no friction.</p><ul><li><b>Set up.</b> Level the track: a glider let go at rest should stay at rest.</li><li><b>Measure.</b> Push the glider once. Two photogates (light-beam timers), 1 m apart, show how long a 5.0 cm flag on the glider takes to pass each one. Speed is 5.0 cm ÷ that time.</li><li><b>Compare.</b> With no net force, the two speeds match.</li><li><b>Errors.</b> A little friction makes the second speed slightly smaller. On a tilted track, part of gravity acts along the track. Send the glider both ways to check for that.</li></ul>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "When the forces balance",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "Two elevators hang from cables. The left one is at rest; the right one rises at a constant 3 m/s, shown by a green arrow. On each, the cable’s pull T up and the weight F g down are equally long.",
+       "caption": "Two elevators. In both, the cable’s pull <i>T</i> is exactly as big as the weight <i>F</i><sub>g</sub>.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 20,
+         "x2": 310,
+         "y": 16
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           80,
+           16
+          ],
+          [
+           80,
+           100.0
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "id": "c80",
+         "x": 52.0,
+         "y": 100.0,
+         "w": 56,
+         "h": 60
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           230,
+           16
+          ],
+          [
+           230,
+           100.0
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "id": "c230",
+         "x": 202.0,
+         "y": 100.0,
+         "w": 56,
+         "h": 60
+        },
+        {
+         "k": "forces",
+         "on": "c80",
+         "accel": 0,
+         "long": 46,
+         "list": [
+          {
+           "label": "<i>T</i>",
+           "dir": 90,
+           "size": 1
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "forces",
+         "on": "c230",
+         "accel": 0,
+         "long": 46,
+         "list": [
+          {
+           "label": "<i>T</i>",
+           "dir": 90,
+           "size": 1
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          292,
+          150
+         ],
+         "to": [
+          292,
+          110
+         ],
+         "kind": "vel",
+         "label": "3 m/s"
+        },
+        {
+         "k": "text",
+         "x": 80,
+         "y": 232,
+         "text": "at rest",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 230,
+         "y": 232,
+         "text": "rising at a constant 3 m/s",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Rising doesn’t need extra pull. The cable had to beat the weight only for a moment, to get the elevator <em>started</em>. After that the forces balance, and it keeps its 3 m/s on its own.</p><p>We write the net force as Σ<i>F</i> (Σ, sigma, means “add up”). When Σ<i>F</i> = 0, the forces balance. That is <b>translational equilibrium</b> (“translational” means moving from place to place, not spinning).</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where Σ<i>F</i><sub>x</sub> = 0 and Σ<i>F</i><sub>y</sub> = 0 come from",
+     "start": "<p>Newton’s second law (topic 2.2) says <i>a</i> = Σ<i>F</i>/<i>m</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>If the forces balance, the net force is zero.</p>",
+       "eq": "<i>a</i> = 0/<i>m</i> = 0"
+      },
+      {
+       "text": "<p>Acceleration is the change in velocity each second. So the velocity doesn’t change: the first law!</p>",
+       "eq": "<i>a</i> = Δ<i>v</i>/Δ<i>t</i> = 0  →  Δ<i>v</i> = 0"
+      },
+      {
+       "text": "<p>It works backward too. Constant velocity means <i>a</i> = 0, so the forces must balance.</p>",
+       "eq": "constant velocity  →  Σ<i>F</i> = 0"
+      },
+      {
+       "text": "<p>A push to the right can’t cancel a pull down. So balance left–right (<i>x</i>) and up–down (<i>y</i>) separately.</p>",
+       "eq": "Σ<i>F</i><sub>x</sub> = 0 and Σ<i>F</i><sub>y</sub> = 0"
+      }
+     ],
+     "result": "Σ<i>F</i><sub>x</sub> = 0 and Σ<i>F</i><sub>y</sub> = 0",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "Σ<i>F</i><sub>x</sub>",
+       "means": "left–right forces, added with signs (right +)",
+       "unit": "N"
+      },
+      {
+       "sym": "Σ<i>F</i><sub>y</sub>",
+       "means": "up–down forces, added with signs (up +)",
+       "unit": "N"
+      }
+     ],
+     "when": "<p>Whenever the velocity stays constant. Staying at rest counts.</p>",
+     "sense": "<p>Elevator: <i>T</i> − <i>mg</i> = 0, so <i>T</i> = <i>mg</i>, at rest or rising at a constant 3 m/s.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Words that tell you if Σ<i>F</i> = 0",
+     "html": "<ul><li><b>Yes:</b> “at rest,” “constant velocity,” “in equilibrium.”</li><li><b>No:</b> “constant speed” around a curve. The direction changes, so the velocity does too.</li><li><b>No:</b> stopped for only an instant, like a ball at the top of a throw. Nothing balances gravity there.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "Does the rope win?",
+     "problem": "<p>A snowmobile pulls a sled in a straight line at a constant 8 m/s. The level rope’s pull is <i>T</i> = 300 N. A student says, “It moves forward, so the rope must beat friction.” Is she right? How big is friction, <i>f</i><sub>k</sub>?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A snowmobile on the right pulls a loaded sled to the right over level snow with a level rope. A green velocity arrow points right.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 320,
+         "y": 120
+        },
+        {
+         "k": "block",
+         "x": 70,
+         "ground": 120,
+         "w": 72,
+         "h": 34,
+         "label": "sled"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           106,
+           103
+          ],
+          [
+           200,
+           103
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 242,
+         "ground": 120,
+         "w": 84,
+         "h": 38,
+         "label": "snowmobile"
+        },
+        {
+         "k": "text",
+         "x": 153,
+         "y": 91,
+         "text": "300 N",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          46,
+          66
+         ],
+         "to": [
+          94,
+          66
+         ],
+         "kind": "vel",
+         "label": "8 m/s"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Constant speed in a straight line is constant velocity, so the forces balance.</p>",
+      "<p>Forward is +: Σ<i>F</i><sub>x</sub> = <i>T</i> − <i>f</i><sub>k</sub> = 0.</p>",
+      "<p>300 N − <i>f</i><sub>k</sub> = 0, so <i>f</i><sub>k</sub> = 300 N.</p>"
+     ],
+     "answer": "<p>No. Friction is 300 N too, backward. If the rope pulled harder, the sled would speed up.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the sled: the rope’s pull, 300 N, to the right and friction, 300 N, to the left are equally long; the normal force up and the weight down are equally long.",
+       "caption": "Every arrow is matched by an equal one the other way.",
+       "accel": 0,
+       "forces": [
+        {
+         "label": "<i>T</i> = 300 N (rope)",
+         "dir": 0,
+         "size": 300
+        },
+        {
+         "label": "<i>f</i><sub>k</sub> = 300 N (snow)",
+         "dir": 180,
+         "size": 300
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> (snow)",
+         "dir": 90,
+         "size": 420
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> (Earth)",
+         "dir": 270,
+         "size": 420
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A 60 kg skydiver falls straight down at a constant 50 m/s. How hard does the air push up on her?</p>",
+     "choices": [
+      "Less than 600 N, because she is moving down",
+      "600 N",
+      "More than 600 N, to hold her speed down",
+      "0 N, because she is falling"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Constant velocity means the forces balance.</b> Her weight is (60 kg)(10 N/kg) = 600 N, so the air pushes up with 600 N.</p><ul><li>Less, or 0 N, and she would speed up.</li><li>More, and she would slow down.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "Rank the cable’s pull in four elevators (no numbers)",
+     "problem": "<p>Four identical elevators hang from cables. A is at rest. B rises at a constant 5 m/s. C moves down at a constant 2 m/s. D is rising but slowing down. Rank the cables’ pulls, largest first.</p>",
+     "steps": [
+      "<p>A, B and C all have constant velocity. So Σ<i>F</i><sub>y</sub> = 0, and each cable pulls with exactly <i>mg</i>. Their speeds and directions don’t matter.</p>",
+      "<p>D is moving up but slowing down, so its acceleration points down.</p>",
+      "<p>Its net force points down too, so the weight wins: <i>T</i> is less than <i>mg</i>.</p>"
+     ],
+     "answer": "<p>A = B = C, then D.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Balanced one way, but not the other",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "fbd",
+       "body": "box",
+       "name": "5 kg",
+       "surface": true,
+       "alt": "A 5 kg box on a floor with four forces: your push, 30 N, to the right; friction, 10 N, to the left; the normal force, 50 N, up; the weight, 50 N, down. It accelerates to the right.",
+       "caption": "You push a 5 kg box to the right across the floor.",
+       "accel": {
+        "dir": 0
+       },
+       "forces": [
+        {
+         "label": "push = 30 N",
+         "dir": 0,
+         "size": 30
+        },
+        {
+         "label": "<i>f</i><sub>k</sub> = 10 N",
+         "dir": 180,
+         "size": 10
+        },
+        {
+         "label": "<i>F</i><sub>N</sub> = 50 N",
+         "dir": 90,
+         "size": 50
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 50 N",
+         "dir": 270,
+         "size": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Up and down, the forces balance: 50 N each way. Left and right, they don’t. Your push beats friction by 20 N.</p><p>So the box speeds up to the right, but it doesn’t lift off or sink. <b>Velocity changes only along the unbalanced direction.</b></p>"
+    },
+    {
+     "kind": "demo",
+     "title": "A puck and a fan",
+     "intro": "<p>Seen from above: a 2 kg puck glides east at 3 m/s on frictionless ice. A fan pushes it north. A dot marks each second.</p>",
+     "params": [
+      {
+       "id": "F",
+       "label": "Fan’s push, north",
+       "sym": "<i>F</i>",
+       "min": 0,
+       "max": 2,
+       "step": 0.5,
+       "value": 1,
+       "unit": "N"
+      },
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 4,
+       "step": 0.5,
+       "value": 4,
+       "unit": "s"
+      }
+     ],
+     "values": [
+      {
+       "id": "vE",
+       "label": "Velocity, east part",
+       "expr": "3",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "vN",
+       "label": "Velocity, north part",
+       "sym": "(<i>F</i>/<i>m</i>)<i>t</i>",
+       "expr": "F/2*t",
+       "unit": "m/s",
+       "digits": 1
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Velocity against time from 0 to 4 s. The east part is a level line at 3 m/s. The north part is a straight line from 0; at {t|1} s it is {vN|1} m/s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Velocity (m/s)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 5,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "curves": [
+        {
+         "name": "east part",
+         "var": "s",
+         "y": "3",
+         "dash": true
+        },
+        {
+         "name": "north part",
+         "var": "s",
+         "y": "F/2*s"
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "vE",
+         "text": ""
+        },
+        {
+         "x": "t",
+         "y": "vN",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "The ice from above. The puck starts at the lower left and moves right (east); the fan’s push {F|1} N points up the page (north). After {t|1} s its velocity is 3 m/s east and {vN|1} m/s north.",
+       "caption": "Now: {vE|1} m/s east, {vN|1} m/s north.",
+       "items": [
+        {
+         "k": "rect",
+         "x": 14,
+         "y": -28,
+         "w": 306,
+         "h": 264,
+         "fill": "none"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=42 + 18*3*t*0/12",
+           "=176 - 18*0.25*F*(t*0/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*1/12",
+           "=176 - 18*0.25*F*(t*1/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*2/12",
+           "=176 - 18*0.25*F*(t*2/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*3/12",
+           "=176 - 18*0.25*F*(t*3/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*4/12",
+           "=176 - 18*0.25*F*(t*4/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*5/12",
+           "=176 - 18*0.25*F*(t*5/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*6/12",
+           "=176 - 18*0.25*F*(t*6/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*7/12",
+           "=176 - 18*0.25*F*(t*7/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*8/12",
+           "=176 - 18*0.25*F*(t*8/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*9/12",
+           "=176 - 18*0.25*F*(t*9/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*10/12",
+           "=176 - 18*0.25*F*(t*10/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*11/12",
+           "=176 - 18*0.25*F*(t*11/12)^2"
+          ],
+          [
+           "=42 + 18*3*t*12/12",
+           "=176 - 18*0.25*F*(t*12/12)^2"
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=42 + 18*3*min(0, t)",
+           "=176 - 18*0.25*F*(min(0, t))^2"
+          ],
+          [
+           "=42 + 18*3*min(1, t)",
+           "=176 - 18*0.25*F*(min(1, t))^2"
+          ],
+          [
+           "=42 + 18*3*min(2, t)",
+           "=176 - 18*0.25*F*(min(2, t))^2"
+          ],
+          [
+           "=42 + 18*3*min(3, t)",
+           "=176 - 18*0.25*F*(min(3, t))^2"
+          ],
+          [
+           "=42 + 18*3*min(4, t)",
+           "=176 - 18*0.25*F*(min(4, t))^2"
+          ]
+         ],
+         "labels": [
+          "",
+          "",
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "k": "ball",
+         "x": "=42 + 18*3*t",
+         "y": "=176 - 18*0.25*F*(t)^2",
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=42 + 18*3*t + 8",
+          "=176 - 18*0.25*F*(t)^2"
+         ],
+         "to": [
+          "=42 + 18*3*t + 8 + 30",
+          "=176 - 18*0.25*F*(t)^2"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=42 + 18*3*t",
+          "=176 - 18*0.25*F*(t)^2 - 8"
+         ],
+         "to": [
+          "=42 + 18*3*t",
+          "=176 - 18*0.25*F*(t)^2 - 8 - 10*vN"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=42 + 18*3*t",
+          "=176 - 18*0.25*F*(t)^2 + 8 + 22*F"
+         ],
+         "to": [
+          "=42 + 18*3*t",
+          "=176 - 18*0.25*F*(t)^2 + 8"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          34,
+          26
+         ],
+         "to": [
+          34,
+          4
+         ],
+         "kind": "mute",
+         "label": "north"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          34,
+          26
+         ],
+         "to": [
+          56,
+          26
+         ],
+         "kind": "mute",
+         "label": "east"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. The puck picks up velocity north, but the east part stays 3 m/s. No force acts east or west.</p>",
+      "<p>Set the push to 0 N and press Play again. Now its velocity never changes: a straight line, with evenly spaced dots.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A thrown ball flies through the air. Ignore air resistance. Why does its horizontal velocity stay constant?</p>",
+     "choices": [
+      "The throw keeps pushing it forward",
+      "Gravity and the throw’s push balance",
+      "Its inertia is a forward force",
+      "No horizontal force acts on it"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Gravity is the only force, and it points straight down.</b> So Σ<i>F</i><sub>x</sub> = 0, and only the vertical velocity changes.</p><ul><li>The throw’s push ended when the ball left the hand.</li><li>Inertia isn’t a force.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "The drone that starts to climb",
+     "problem": "<p>A 2 kg drone drifts right at a constant 4 m/s. Then its blades spin faster, and the air pushes it straight up with 26 N. Ignore air resistance. Find its velocity 2 s later, and sketch both parts of the velocity against time.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "alt": "A drone moving to the right, with a green velocity arrow of 4 m/s. The air’s push, 26 N, points up and is longer than the weight, 20 N, which points down.",
+       "caption": "Up beats down. Nothing acts left or right.",
+       "items": [
+        {
+         "k": "block",
+         "id": "d",
+         "x": 110,
+         "y": 90,
+         "w": 58,
+         "h": 18,
+         "label": "drone"
+        },
+        {
+         "k": "forces",
+         "on": "d",
+         "accel": {
+          "dir": 90
+         },
+         "long": 52,
+         "list": [
+          {
+           "label": "air: 26 N",
+           "dir": 90,
+           "size": 26
+          },
+          {
+           "label": "<i>F</i><sub>g</sub> = 20 N",
+           "dir": 270,
+           "size": 20
+          }
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          142,
+          90
+         ],
+         "to": [
+          182,
+          90
+         ],
+         "kind": "vel",
+         "label": "4 m/s"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Left–right: no forces, so Σ<i>F</i><sub>x</sub> = 0. The horizontal part stays 4 m/s.</p>",
+      "<p>Up–down: the weight is (2 kg)(10 N/kg) = 20 N. So Σ<i>F</i><sub>y</sub> = 26 N − 20 N = 6 N, upward.</p>",
+      "<p>Second law, up–down only: <i>a</i><sub>y</sub> = (6 N)/(2 kg) = 3 m/s<sup>2</sup>.</p>",
+      "<p>It starts with no upward velocity. After 2 s: <i>v</i><sub>y</sub> = 0 + (3 m/s<sup>2</sup>)(2 s) = 6 m/s.</p>"
+     ],
+     "answer": "<p>4 m/s to the right and 6 m/s up.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Velocity against time for the drone from 0 to 2 s. The horizontal part is a level line at 4 m/s. The vertical part is a straight line from 0 to 6 m/s.",
+       "caption": "Balanced direction: a flat line. Unbalanced direction: a slope.",
+       "xLabel": "Time (s)",
+       "yLabel": "Velocity (m/s)",
+       "x": {
+        "min": 0,
+        "max": 2,
+        "ticks": [
+         0,
+         1,
+         2
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 7,
+        "ticks": [
+         0,
+         2,
+         4,
+         6
+        ]
+       },
+       "series": [
+        {
+         "name": "<i>v</i><sub>x</sub>",
+         "pts": [
+          [
+           0,
+           4
+          ],
+          [
+           2,
+           4
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        },
+        {
+         "name": "<i>v</i><sub>y</sub>",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           6
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Slanted forces: hang a sign",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A shop sign hangs at rest from two ropes that rise from the middle of its top edge to the ceiling, one to the left and one to the right. Each rope makes the same angle theta above a dashed horizontal line through the point where they meet.",
+       "caption": "A sign hangs at rest. Both ropes rise at the same angle <i>θ</i> above the horizontal (the dashed level line).",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 10,
+         "x2": 290,
+         "y": 40
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           150,
+           106
+          ],
+          [
+           35.685,
+           40
+          ]
+         ]
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           150,
+           106
+          ],
+          [
+           264.315,
+           40
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          70,
+          106
+         ],
+         "to": [
+          230,
+          106
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "block",
+         "x": 150,
+         "y": 125,
+         "w": 86,
+         "h": 38,
+         "label": "OPEN"
+        },
+        {
+         "k": "angle",
+         "x": 150,
+         "y": 106,
+         "r": 60,
+         "from": 0,
+         "to": 30,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "angle",
+         "x": 150,
+         "y": 106,
+         "r": 60,
+         "from": 150,
+         "to": 180,
+         "label": "<i>θ</i>"
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A right triangle: the right rope’s pull T is the longest side, rising to the right at angle theta. Its horizontal side is T cos theta and its vertical side is T sin theta, with a small square at the right angle.",
+       "caption": "The right rope’s pull, split in two.",
+       "items": [
+        {
+         "k": "arrow",
+         "from": [
+          30,
+          104
+         ],
+         "to": [
+          133.923,
+          44.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          30,
+          104
+         ],
+         "to": [
+          133.923,
+          104
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          133.923,
+          104
+         ],
+         "to": [
+          133.923,
+          44.0
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 76,
+         "y": 62,
+         "text": "<i>T</i>",
+         "anchor": "end",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 81.962,
+         "y": 120,
+         "text": "<i>T</i> cos <i>θ</i> (sideways)",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 143.923,
+         "y": 74.0,
+         "text": "<i>T</i> sin <i>θ</i> (up)",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "angle",
+         "x": 30,
+         "y": 104,
+         "r": 34,
+         "from": 0,
+         "to": 30,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           124.923,
+           104
+          ],
+          [
+           124.923,
+           95
+          ],
+          [
+           133.923,
+           95
+          ]
+         ],
+         "muted": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Each rope pulls partly up and partly sideways. Split its pull, the tension <i>T</i>, into those two components (topic 1.5). The sideways one is next to <i>θ</i>, so it uses the cosine. The upward one is across from <i>θ</i>, so it uses the sine.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "How hard does each rope pull?",
+     "problem": "<p>The sign has weight <i>mg</i>. Draw its free-body diagram. Then derive the tension <i>T</i> in each rope, using <i>mg</i> and <i>θ</i>.</p>",
+     "steps": [
+      "<p>Two tensions and the weight act on the sign. It is at rest, so they balance.</p>",
+      "<p><b>Left–right:</b> the two sideways parts must cancel. The angles match, so the ropes must pull equally hard: Σ<i>F</i><sub>x</sub> = <i>T</i> cos <i>θ</i> − <i>T</i> cos <i>θ</i> = 0.</p>",
+      "<p><b>Up–down:</b> two ropes lift and gravity pulls down: Σ<i>F</i><sub>y</sub> = 2<i>T</i> sin <i>θ</i> − <i>mg</i> = 0.</p>",
+      "<p>Add <i>mg</i> to both sides: 2<i>T</i> sin <i>θ</i> = <i>mg</i>. Then divide by 2 sin <i>θ</i>.</p>"
+     ],
+     "answer": "<p><i>T</i> = <i>mg</i>/(2 sin <i>θ</i>)</p><p>Does it make sense? Ropes straight up: sin 90° = 1, so each holds half the weight. Nearly level: sin <i>θ</i> is tiny, so the tension is huge.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the sign: a tension T up and to the left, an equal tension T up and to the right, both at the same angle above the horizontal, and the weight mg straight down.",
+       "accel": 0,
+       "long": 70,
+       "forces": [
+        {
+         "label": "<i>T</i> (rope)",
+         "dir": 150,
+         "size": 1
+        },
+        {
+         "label": "<i>T</i> (rope)",
+         "dir": 30,
+         "size": 1
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = <i>mg</i> (Earth)",
+         "dir": 270,
+         "size": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up Σ<i>F</i> = 0",
+     "intro": "<p>Right (east) and up (north) are +.</p>",
+     "items": [
+      {
+       "title": "The sign, with numbers",
+       "situation": "<p>The sign weighs 60 N and <i>θ</i> = 30°. Find the tension. (sin 30° = 0.50)</p>",
+       "setup": [
+        "Σ<i>F</i><sub>y</sub> = 2<i>T</i>(0.50) − 60 N = 0",
+        "<i>T</i> = 60 N"
+       ],
+       "note": "<p>Each rope pulls as hard as the whole weight! Part of each pull is spent tugging against the other rope.</p>"
+      },
+      {
+       "title": "Moving, but still balanced",
+       "situation": "<p>A rope drags a crate over a level floor at constant velocity. It pulls with 100 N, 37° above the horizontal. How big is friction? (cos 37° = 0.80)</p>",
+       "setup": [
+        "Σ<i>F</i><sub>x</sub> = (100 N)(0.80) − <i>f</i><sub>k</sub> = 0",
+        "<i>f</i><sub>k</sub> = 80 N"
+       ],
+       "note": "<p>Friction only has to match the sideways part of the pull.</p>"
+      },
+      {
+       "title": "Find the missing pull",
+       "situation": "<p>Three strings pull on a ring at rest on a frictionless table. Seen from above, one pulls west with 30 N and one south with 40 N. Find the third pull, <i>F</i>.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A ring seen from above with two strings pulling on it: 30 N west (left) and 40 N south (down the page). The third string is not shown.",
+         "caption": "North is up the page.",
+         "items": [
+          {
+           "k": "ball",
+           "id": "r",
+           "x": 120,
+           "y": 50,
+           "r": 9
+          },
+          {
+           "k": "forces",
+           "on": "r",
+           "accel": "skip",
+           "long": 64.0,
+           "list": [
+            {
+             "label": "30 N",
+             "dir": 180,
+             "size": 30
+            },
+            {
+             "label": "40 N",
+             "dir": 270,
+             "size": 40
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "<i>F</i><sub>x</sub> − 30 N = 0  →  <i>F</i><sub>x</sub> = 30 N",
+        "<i>F</i><sub>y</sub> − 40 N = 0  →  <i>F</i><sub>y</sub> = 40 N",
+        "<i>F</i> = √((30 N)<sup>2</sup> + (40 N)<sup>2</sup>) = 50 N",
+        "<i>θ</i> = tan<sup>−1</sup>(40/30) = 53° north of east"
+       ],
+       "note": "<p>It cancels the other two added together.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: the best angle for two ropes",
+     "q": "<p>A picture hangs from two matching ropes. How should they hang so that the tension is smallest?</p>",
+     "choices": [
+      "Straight up and down",
+      "At 45°",
+      "Nearly level",
+      "It doesn’t matter: the weight is the same"
+     ],
+     "answer": 0,
+     "explain": "<p><b><i>T</i> = <i>mg</i>/(2 sin <i>θ</i>) is smallest when sin <i>θ</i> is biggest, at 90°.</b> Then each rope holds just half the weight.</p><ul><li>At 45°, each pulls with 0.71 of the weight.</li><li>Nearly level is the worst choice: the tension is huge.</li><li>A slanted rope has to pull harder to give the same lift.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "demo",
+     "title": "Lower the ropes",
+     "intro": "<p>The sign weighs 60 N. Change the angle of its two ropes.</p>",
+     "params": [
+      {
+       "id": "th",
+       "label": "Angle of each rope above the horizontal",
+       "sym": "<i>θ</i>",
+       "min": 10,
+       "max": 90,
+       "step": 5,
+       "value": 60,
+       "unit": "°"
+      }
+     ],
+     "values": [
+      {
+       "id": "T",
+       "label": "Tension in each rope",
+       "sym": "<i>mg</i>/(2 sin <i>θ</i>)",
+       "expr": "60/(2*sind(th))",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "up",
+       "label": "Upward part of each",
+       "sym": "<i>T</i> sin <i>θ</i>",
+       "expr": "T*sind(th)",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "lv",
+       "label": "Sideways part of each",
+       "sym": "<i>T</i> cos <i>θ</i>",
+       "expr": "T*cosd(th)",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Tension in each rope against its angle, for a 60 N sign: a curve that falls steeply from 173 N at 10 degrees and flattens to 30 N at 90 degrees. Now {T|0} N at {th|0} degrees.",
+       "xLabel": "Rope angle <i>θ</i> (°)",
+       "yLabel": "Tension (N)",
+       "x": {
+        "min": 0,
+        "max": 90,
+        "ticks": [
+         0,
+         30,
+         60,
+         90
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 180,
+        "ticks": [
+         0,
+         30,
+         60,
+         90,
+         120,
+         150,
+         180
+        ]
+       },
+       "curves": [
+        {
+         "name": "tension in each rope",
+         "var": "q",
+         "from": "10",
+         "to": "90",
+         "y": "60/(2*sind(q))"
+        }
+       ],
+       "points": [
+        {
+         "x": "th",
+         "y": "T",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "long": "=0.62*max(T, 60)",
+       "alt": "Free-body diagram of the sign: two tensions of {T|0} N, each {th|0} degrees above the horizontal, and the 60 N weight down.",
+       "caption": "Each rope: {T|0} N, and {up|0} N of it points up.",
+       "accel": 0,
+       "forces": [
+        {
+         "label": "{T|0} N",
+         "dir": "=180 - th",
+         "size": "=T"
+        },
+        {
+         "label": "{T|0} N",
+         "dir": "=th",
+         "size": "=T"
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 60 N",
+         "dir": 270,
+         "size": 60
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "th",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Drag the angle down to 10°. The tension climbs to 173 N, almost three times the weight. Each rope still lifts just 30 N.</p>",
+      "<p>Now press Play. As the ropes get steeper, the tension drops toward 30 N, half the weight.</p>"
+     ],
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "Free response: one slanted rope, one level rope",
+     "problem": "<p>A lamp of weight <i>mg</i> hangs at rest from a ring. Rope 1 runs from the ring up to the ceiling at an angle <i>θ</i> above the horizontal. Rope 2 runs level to a wall. Derive both tensions using <i>mg</i> and <i>θ</i>. Which rope pulls harder?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A lamp hangs on a short cord from a ring. Rope 1 goes from the ring up and to the right to the ceiling at angle theta above the horizontal. Rope 2 goes from the ring level to a wall on the left.",
+       "caption": "The ring is at rest.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 40,
+         "x2": 260,
+         "y": 24
+        },
+        {
+         "k": "wall",
+         "x": 40,
+         "y1": 24,
+         "y2": 150,
+         "side": "left"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           130,
+           100
+          ],
+          [
+           40,
+           100
+          ]
+         ]
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           130,
+           100
+          ],
+          [
+           206.0,
+           24
+          ]
+         ]
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           130,
+           100
+          ],
+          [
+           130,
+           128
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 130,
+         "y": 100,
+         "r": 4
+        },
+        {
+         "k": "ball",
+         "x": 130,
+         "y": 141,
+         "r": 13
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 143,
+         "text": "lamp",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          136,
+          100
+         ],
+         "to": [
+          190,
+          100
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "angle",
+         "x": 130,
+         "y": 100,
+         "r": 32,
+         "from": 0,
+         "to": 45,
+         "label": "<i>θ</i>"
+        },
+        {
+         "k": "text",
+         "x": 84,
+         "y": 88,
+         "text": "rope 2",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 152,
+         "y": 56,
+         "text": "rope 1",
+         "anchor": "end",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Three pulls act on the ring: <i>T</i><sub>1</sub>, <i>T</i><sub>2</sub> and the cord to the lamp. The lamp is at rest, so the cord pulls with <i>mg</i>.</p>",
+      "<p>Up–down first, because only one unknown is in it: <i>T</i><sub>1</sub> sin <i>θ</i> − <i>mg</i> = 0, so <i>T</i><sub>1</sub> = <i>mg</i>/sin <i>θ</i>.</p>",
+      "<p>Left–right: <i>T</i><sub>1</sub> cos <i>θ</i> − <i>T</i><sub>2</sub> = 0, so <i>T</i><sub>2</sub> = <i>T</i><sub>1</sub> cos <i>θ</i> = <i>mg</i> cos <i>θ</i>/sin <i>θ</i>.</p>",
+      "<p>Compare: <i>T</i><sub>2</sub> is <i>T</i><sub>1</sub> times cos <i>θ</i>. For a slanted rope cos <i>θ</i> is less than 1, so <i>T</i><sub>2</sub> is smaller.</p>"
+     ],
+     "answer": "<p><i>T</i><sub>1</sub> = <i>mg</i>/sin <i>θ</i> and <i>T</i><sub>2</sub> = <i>mg</i>/tan <i>θ</i>, since sin <i>θ</i>/cos <i>θ</i> is tan <i>θ</i>. Rope 1 pulls harder: it holds up all the weight <em>and</em> balances rope 2.</p>",
+     "more": true
+    },
+    {
+     "kind": "lab",
+     "title": "In the lab: test <i>T</i> = <i>mg</i>/(2 sin <i>θ</i>)",
+     "html": "<ul><li><b>Set up.</b> Hang a known 10 N load from the middle of a string. Tie each end to a spring scale at the same height.</li><li><b>Change</b> the angle by moving the scales apart. <b>Measure</b> <i>θ</i> with a protractor and <i>T</i> on a scale. Keep the load the same.</li><li><b>Graph.</b> <i>T</i> against <i>θ</i> is a curve. Plot <i>T</i> against 1/sin <i>θ</i> instead. The rule says <i>T</i> = (<i>mg</i>/2)(1/sin <i>θ</i>), so you should get a straight line through the origin with slope <i>mg</i>/2.</li><li><b>Errors.</b> At small angles, a 1° mistake in <i>θ</i> changes <i>T</i> a lot. Repeat those readings.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Tension against 1 divided by sine of the angle. Five measured points at 1.0, 1.2, 1.4, 2.0 and 2.9 lie close to a straight line through the origin with slope 5 newtons.",
+       "caption": "Measured tension for a 10 N load. Slope = (15 N)/(3.0) = 5.0 N, half the load.",
+       "xLabel": "1/sin <i>θ</i> (no unit)",
+       "yLabel": "Tension (N)",
+       "x": {
+        "min": 0,
+        "max": 3.5
+       },
+       "y": {
+        "min": 0,
+        "max": 18
+       },
+       "series": [
+        {
+         "name": "measured",
+         "pts": [
+          [
+           1.0,
+           5.1
+          ],
+          [
+           1.15,
+           5.7
+          ],
+          [
+           1.41,
+           7.1
+          ],
+          [
+           2.0,
+           9.9
+          ],
+          [
+           2.92,
+           14.7
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best-fit line",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           3.3,
+           16.5
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Where does the first law work?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two snapshots of a bus, 1 s apart, seen from the sidewalk. First: the bus and a box on its floor both move right at 10 m/s. One second later: the box still moves at 10 m/s, the bus has slowed to 6 m/s, and the box is closer to the front of the bus.",
+       "caption": "A bus brakes, with a box on its slippery (frictionless) floor. Top: just as the brakes go on. Bottom: 1 s later.",
+       "items": [
+        {
+         "k": "rect",
+         "x": 20,
+         "y": 36,
+         "w": 120,
+         "h": 50,
+         "fill": "none"
+        },
+        {
+         "k": "ball",
+         "x": 44,
+         "y": 94,
+         "r": 8
+        },
+        {
+         "k": "ball",
+         "x": 116,
+         "y": 94,
+         "r": 8
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 300,
+         "y": 102
+        },
+        {
+         "k": "block",
+         "x": 70,
+         "y": 77,
+         "w": 18,
+         "h": 18
+        },
+        {
+         "k": "arrow",
+         "from": [
+          79,
+          77
+         ],
+         "to": [
+          109,
+          77
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 74,
+         "y": 58,
+         "text": "box: 10 m/s",
+         "size": 11
+        },
+        {
+         "k": "arrow",
+         "from": [
+          70.0,
+          24
+         ],
+         "to": [
+          100.0,
+          24
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 64.0,
+         "y": 24,
+         "text": "bus: 10 m/s",
+         "anchor": "end",
+         "size": 11
+        },
+        {
+         "k": "rect",
+         "x": 100,
+         "y": 150,
+         "w": 120,
+         "h": 50,
+         "fill": "none"
+        },
+        {
+         "k": "ball",
+         "x": 124,
+         "y": 208,
+         "r": 8
+        },
+        {
+         "k": "ball",
+         "x": 196,
+         "y": 208,
+         "r": 8
+        },
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 300,
+         "y": 216
+        },
+        {
+         "k": "block",
+         "x": 170,
+         "y": 191,
+         "w": 18,
+         "h": 18
+        },
+        {
+         "k": "arrow",
+         "from": [
+          179,
+          191
+         ],
+         "to": [
+          209,
+          191
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 174,
+         "y": 172,
+         "text": "box: 10 m/s",
+         "size": 11
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150.0,
+          138
+         ],
+         "to": [
+          168.0,
+          138
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 144.0,
+         "y": 138,
+         "text": "bus: 6 m/s",
+         "anchor": "end",
+         "size": 11
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>You watch from the sidewalk.</b> Nothing pushes the box forward or back, so it keeps its 10 m/s. The first law works. Only the bus slows down.</p><p><b>You watch from a seat on the bus.</b> You see the box sit still, then slide forward with nothing pushing it. From here the first law fails, because <em>you</em> are slowing down.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Inertial reference frame",
+     "html": "<p>A <b>reference frame</b> is what you measure from (topic 1.4). It is <b>inertial</b> if the first law works in it. In this course the ground counts, and so does anything moving at constant velocity relative to it. A frame that speeds up, slows down or turns doesn’t.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Which one is an inertial reference frame?</p>",
+     "choices": [
+      "A car going around a bend at a constant 15 m/s",
+      "A bus slowing down for a red light",
+      "An elevator just starting to rise",
+      "A train going straight at a constant 60 m/s"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Only the train has a constant velocity.</b></p><ul><li>The car’s speed is constant, but its direction isn’t.</li><li>The bus and the elevator are changing speed.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Constant velocity” or “at rest”</b> is a clue. Write Σ<i>F</i><sub>x</sub> = 0 and Σ<i>F</i><sub>y</sub> = 0.</li><li><b>“Justify”:</b> give every link. “The velocity is constant, so <i>a</i> = 0, so the net force is zero, so <i>T</i> = <i>mg</i>.”</li><li><b>“Derive”:</b> draw the free-body diagram. Start from the sheet’s <i>a</i><sub>sys</sub> = Σ<i>F</i>/<i>m</i><sub>sys</sub>, with <i>a</i> = 0.</li><li><b>“Sketch”:</b> in a balanced direction, the velocity–time graph is flat. In an unbalanced one, it slopes.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: “thrown” forward in a braking car",
+     "q": "<p>A car brakes hard, and a passenger’s body moves toward the dashboard. What pushed her forward?</p>",
+     "choices": [
+      "Her inertia",
+      "Nothing: she kept her velocity while the car slowed down",
+      "The brakes",
+      "The seat"
+     ],
+     "answer": 1,
+     "explain": "<p><b>No force pushed her forward.</b> She kept moving at the old speed until the seat belt pulled her <em>back</em>.</p><ul><li>Inertia isn’t a force.</li><li>The brakes act on the wheels, not on her.</li><li>A seat back can only push her forward when the car speeds up.</li></ul>",
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<b>Newton’s first law:</b> zero net force, constant velocity. It takes a force to <b>change</b> motion, not to keep it going.",
+  "<b>Inertia</b> is an object’s tendency to keep its velocity. More mass, more inertia. It isn’t a force.",
+  "Constant velocity means Σ<i>F</i><sub>x</sub> = 0 and Σ<i>F</i><sub>y</sub> = 0: <b>translational equilibrium</b>.",
+  "Forces can balance in one direction but not another. Velocity changes only along the unbalanced one.",
+  "Slanted pull? Split it into parts, then balance each direction.",
+  "The first law works in an <b>inertial frame</b>: one that isn’t speeding up, slowing down or turning."
+ ],
+ "vocab": [
+  {
+   "term": "net force",
+   "def": "All the forces on an object, added as vectors."
+  },
+  {
+   "term": "inertia",
+   "def": "An object’s tendency to keep the velocity it has."
+  },
+  {
+   "term": "translational equilibrium",
+   "def": "When the forces on an object add up to zero."
+  },
+  {
+   "term": "inertial reference frame",
+   "def": "A frame where the first law works: the ground, or anything at constant velocity relative to it."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>A puck glides at 5 m/s on frictionless ice. What force keeps it moving?</p>",
+   "a": "<p>None. With zero net force, its velocity stays constant (Newton’s first law).</p>"
+  },
+  {
+   "q": "<p>What is inertia? Is it a force?</p>",
+   "a": "<p>An object’s tendency to keep its velocity. More mass, more inertia. It isn’t a force.</p>"
+  },
+  {
+   "q": "<p>An elevator rises at a constant 3 m/s. Is the cable’s pull bigger than the weight?</p>",
+   "a": "<p>No, they are equal. Constant velocity means the forces balance.</p>"
+  },
+  {
+   "q": "<p>Why does constant velocity mean Σ<i>F</i> = 0?</p>",
+   "a": "<p>Constant velocity means <i>a</i> = 0. Then <i>a</i> = Σ<i>F</i>/<i>m</i> makes Σ<i>F</i> zero too.</p>"
+  },
+  {
+   "q": "<p>At the top of a throw, a ball has <i>v</i> = 0 for an instant. Is it in equilibrium?</p>",
+   "a": "<p>No. Nothing balances gravity, so its velocity is changing.</p>"
+  },
+  {
+   "q": "<p>A puck slides east at 3 m/s on frictionless ice. A steady force pushes it north. What happens to its velocity?</p>",
+   "a": "<p>The north part grows. The east part stays 3 m/s, because no force acts that way.</p>"
+  },
+  {
+   "q": "<p>A sign of weight <i>mg</i> hangs from two ropes, each at angle <i>θ</i> above the horizontal. How do you find the tension?</p>",
+   "a": "<p>Balance up and down: 2<i>T</i> sin <i>θ</i> = <i>mg</i>. Then solve for <i>T</i>. Flatter ropes pull harder.</p>"
+  },
+  {
+   "q": "<p>Two strings pull on a ring: 30 N west and 40 N south. What third pull keeps it at rest?</p>",
+   "a": "<p>30 N east plus 40 N north: one pull of 50 N. It cancels the other two.</p>"
+  },
+  {
+   "q": "<p>What makes a reference frame inertial? Give one that is and one that isn’t.</p>",
+   "a": "<p>The first law works in it. A train going straight at constant speed is inertial. A braking bus isn’t.</p>"
+  }
+ ]
+}

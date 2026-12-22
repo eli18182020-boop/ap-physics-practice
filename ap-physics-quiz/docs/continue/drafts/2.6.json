@@ -1,0 +1,2386 @@
+{
+ "topic": "2.6",
+ "unit": 2,
+ "title": "Gravitational Force",
+ "v": 3,
+ "minutes": 20,
+ "intro": "<p>Astronauts on the space station float. So is there no gravity up there?</p><p>In fact, Earth still pulls on them almost 90% as hard as it pulls on you right now. Then why do they float? You need two things to answer that: a rule for how gravity fades with distance, and what “feeling your weight” really means.</p>",
+ "goals": [
+  "Find the pull between any two masses, and say which way it points.",
+  "Predict how the pull changes when a mass or the distance changes.",
+  "Show where <i>g</i> = <i>G</i><i>M</i>/<i>r</i><sup>2</sup> comes from, and find <i>g</i> on another planet.",
+  "Find what a scale reads in an elevator, and explain why astronauts float.",
+  "Say what inertial mass and gravitational mass are, and how they compare."
+ ],
+ "before": [
+  "1.2",
+  "2.2",
+  "2.3",
+  "2.5"
+ ],
+ "sections": [
+  {
+   "title": "Every mass pulls on every other mass",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two balls, a large one labeled m1 on the left and a smaller one labeled m2 on the right. From the center of each ball a force arrow points straight toward the other ball. The two arrows are equally long. A dimension line marks the distance r from center to center.",
+       "caption": "Two balls out in space. The two force arrows are the same length.",
+       "items": [
+        {
+         "k": "ball",
+         "id": "A",
+         "x": 70,
+         "y": 70,
+         "r": 36
+        },
+        {
+         "k": "ball",
+         "id": "B",
+         "x": 262,
+         "y": 70,
+         "r": 20
+        },
+        {
+         "k": "forces",
+         "on": "A",
+         "accel": "skip",
+         "from": "center",
+         "long": 72,
+         "list": [
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 0,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "forces",
+         "on": "B",
+         "accel": "skip",
+         "from": "center",
+         "long": 72,
+         "list": [
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 180,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "x": 70,
+         "y": 24,
+         "text": "<i>m</i><sub>1</sub>",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 38,
+         "text": "<i>m</i><sub>2</sub>",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          70,
+          74
+         ],
+         "to": [
+          70,
+          132
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          262,
+          74
+         ],
+         "to": [
+          262,
+          132
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          70,
+          132
+         ],
+         "to": [
+          262,
+          132
+         ],
+         "label": "<i>r</i> (center to center)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Gravity</b> is a pull between any two objects that have mass. It only pulls them together, never apart. The big one doesn’t pull harder: each pulls the other just as hard (Newton’s third law, topic 2.3).</p><p>The pull on each one acts at its center of mass and points straight at the other’s center. So we measure the distance <i>r</i> <b>from center to center</b>.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "What sets the size of the pull?",
+     "start": "<p>This law comes from measurements, not from other equations. Here is the pattern they show.</p>",
+     "steps": [
+      {
+       "text": "<p>Call the masses <i>m</i><sub>1</sub> and <i>m</i><sub>2</sub>. Double <i>m</i><sub>1</sub> and the pull doubles. (∝ means “is proportional to”.)</p>",
+       "eq": "<i>F</i><sub>g</sub> ∝ <i>m</i><sub>1</sub>"
+      },
+      {
+       "text": "<p>The same goes for <i>m</i><sub>2</sub>. So the masses multiply.</p>",
+       "eq": "<i>F</i><sub>g</sub> ∝ <i>m</i><sub>1</sub><i>m</i><sub>2</sub>"
+      },
+      {
+       "text": "<p>Go twice as far away, and the pull drops to a quarter, not a half. Think of spray paint. At twice the distance it spreads 2 times wider <em>and</em> 2 times taller, so it is 4 times as thin.</p>",
+       "eq": "<i>F</i><sub>g</sub> ∝ <i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A spray can at the left sends out a widening cone of paint. At distance r the cone covers 1 tile, at distance 2r it covers a square of 4 tiles, and at 3r a square of 9 tiles.",
+         "caption": "The same paint covers 1 tile, then 4, then 9. So each tile gets 1/4 as much, then 1/9.",
+         "items": [
+          {
+           "k": "line",
+           "from": [
+            20,
+            92
+           ],
+           "to": [
+            225.92,
+            152.48
+           ],
+           "muted": true,
+           "dash": true
+          },
+          {
+           "k": "line",
+           "from": [
+            20,
+            92
+           ],
+           "to": [
+            270.08,
+            127.52
+           ],
+           "muted": true,
+           "dash": true
+          },
+          {
+           "k": "line",
+           "from": [
+            20,
+            92
+           ],
+           "to": [
+            270.08,
+            31.52
+           ],
+           "muted": true,
+           "dash": true
+          },
+          {
+           "k": "line",
+           "from": [
+            20,
+            92
+           ],
+           "to": [
+            225.92,
+            56.48
+           ],
+           "muted": true,
+           "dash": true
+          },
+          {
+           "k": "poly",
+           "fill": "none",
+           "pts": [
+            [
+             88.64,
+             112.16
+            ],
+            [
+             103.36,
+             103.84
+            ],
+            [
+             103.36,
+             71.84
+            ],
+            [
+             88.64,
+             80.16
+            ]
+           ]
+          },
+          {
+           "k": "poly",
+           "fill": "none",
+           "pts": [
+            [
+             157.28,
+             132.32
+            ],
+            [
+             186.72,
+             115.68
+            ],
+            [
+             186.72,
+             51.68
+            ],
+            [
+             157.28,
+             68.32
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            157.28,
+            100.32
+           ],
+           "to": [
+            186.72,
+            83.68
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            172.0,
+            124.0
+           ],
+           "to": [
+            172.0,
+            60.0
+           ]
+          },
+          {
+           "k": "poly",
+           "fill": "none",
+           "pts": [
+            [
+             225.92,
+             152.48
+            ],
+            [
+             270.08,
+             127.52
+            ],
+            [
+             270.08,
+             31.52
+            ],
+            [
+             225.92,
+             56.48
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            225.92,
+            120.48
+           ],
+           "to": [
+            270.08,
+            95.52
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            240.64,
+            144.16
+           ],
+           "to": [
+            240.64,
+            48.16
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            225.92,
+            88.48
+           ],
+           "to": [
+            270.08,
+            63.52
+           ]
+          },
+          {
+           "k": "line",
+           "from": [
+            255.36,
+            135.84
+           ],
+           "to": [
+            255.36,
+            39.84
+           ]
+          },
+          {
+           "k": "block",
+           "x": 8,
+           "y": 96,
+           "w": 16,
+           "h": 26
+          },
+          {
+           "k": "text",
+           "x": 96,
+           "y": 60,
+           "text": "1 tile",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 172,
+           "y": 38,
+           "text": "4 tiles",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 248,
+           "y": 14,
+           "text": "9 tiles",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 96,
+           "y": 184,
+           "text": "<i>r</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 172,
+           "y": 184,
+           "text": "2<i>r</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 248,
+           "y": 184,
+           "text": "3<i>r</i>",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 20,
+           "y": 184,
+           "text": "can",
+           "size": 12,
+           "muted": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Multiply by a fixed number, <i>G</i>, to get newtons. It’s tiny, so you only notice gravity when one object is huge, like a planet.</p>",
+       "eq": "<i>G</i> = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>"
+      }
+     ],
+     "result": "<i>F</i><sub>g</sub> = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>g</sub>",
+       "means": "gravity’s pull on each object, toward the other one",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>m</i><sub>1</sub>, <i>m</i><sub>2</sub>",
+       "means": "the two masses",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance between their centers",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>G</i>",
+       "means": "universal gravitational constant, the same everywhere",
+       "unit": "N·m<sup>2</sup>/kg<sup>2</sup>"
+      }
+     ],
+     "when": "<p>Balls and planets, and anything else that is small compared with <i>r</i>.</p>",
+     "sense": "<p>Swap <i>m</i><sub>1</sub> and <i>m</i><sub>2</sub>: same answer. So both objects feel the same size pull.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Using the force equation",
+     "items": [
+      {
+       "title": "Put in the numbers",
+       "situation": "<p>Two 5.0 kg bowling balls have their centers 0.50 m apart. How hard do they pull on each other?</p>",
+       "setup": [
+        "<i>F</i><sub>g</sub> = (6.67 × 10<sup>−11</sup>)(5.0)(5.0)/(0.50)<sup>2</sup>",
+        "<i>F</i><sub>g</sub> = 6.7 × 10<sup>−9</sup> N"
+       ],
+       "note": "<p>Far too small to notice. Earth pulls each ball with 50 N.</p>"
+      },
+      {
+       "title": "Change everything",
+       "situation": "<p>Both masses double, and the distance doubles too.</p>",
+       "setup": [
+        "new pull = <i>G</i>(2<i>m</i><sub>1</sub>)(2<i>m</i><sub>2</sub>)/(2<i>r</i>)<sup>2</sup>",
+        "= 4<i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/(4<i>r</i><sup>2</sup>) = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup>"
+       ],
+       "note": "<p>No change at all. Square the 2 along with the <i>r</i>.</p>"
+      },
+      {
+       "title": "Find the distance",
+       "situation": "<p>You know both masses and the pull. How far apart are the centers?</p>",
+       "setup": [
+        "<i>r</i><sup>2</sup> = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>F</i><sub>g</sub>",
+        "<i>r</i> = √(<i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>F</i><sub>g</sub>)"
+       ],
+       "note": "<p><i>r</i><sup>2</sup> and <i>F</i><sub>g</sub> trade places. Then take the square root.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: the apple and Earth",
+     "q": "<p>Earth pulls a falling apple down with 1 N. How hard does the apple pull on Earth?</p>",
+     "choices": [
+      "0 N, because only huge things pull",
+      "Much less than 1 N, because the apple is small",
+      "1 N",
+      "Much more than 1 N, because Earth has more mass"
+     ],
+     "answer": 2,
+     "explain": "<p><b>One pull, shared by two objects: <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup> is the same number for both.</b></p><ul><li>Everything with mass pulls, even an apple.</li><li>The forces are equal, but the results aren’t. Earth has so much mass that 1 N hardly moves it.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "setups",
+     "title": "More ways to set up the force equation",
+     "items": [
+      {
+       "title": "Change the masses",
+       "situation": "<p>One mass doubles and the other triples. The distance stays the same.</p>",
+       "setup": [
+        "new pull = <i>G</i>(2<i>m</i><sub>1</sub>)(3<i>m</i><sub>2</sub>)/<i>r</i><sup>2</sup>",
+        "= 6 × <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup>"
+       ],
+       "note": "<p>6 times the old pull.</p>"
+      },
+      {
+       "title": "A ball between two others",
+       "situation": "<p>Find the net pull on the middle ball. Its mass is <i>m</i>.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "Three balls in a line: a large ball of mass 8m on the left, a small ball of mass m in the middle at a distance 2r, and another small ball of mass m on the right at a further distance r.",
+         "caption": "Distances are from center to center.",
+         "items": [
+          {
+           "k": "ball",
+           "x": 40,
+           "y": 50,
+           "r": 24,
+           "label": "8<i>m</i>"
+          },
+          {
+           "k": "ball",
+           "x": 200,
+           "y": 50,
+           "r": 12,
+           "label": "<i>m</i>"
+          },
+          {
+           "k": "ball",
+           "x": 280,
+           "y": 50,
+           "r": 12,
+           "label": "<i>m</i>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            40,
+            92
+           ],
+           "to": [
+            200,
+            92
+           ],
+           "label": "2<i>r</i>"
+          },
+          {
+           "k": "measure",
+           "from": [
+            200,
+            92
+           ],
+           "to": [
+            280,
+            92
+           ],
+           "label": "<i>r</i>"
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "left pull = <i>G</i>(8<i>m</i>)(<i>m</i>)/(2<i>r</i>)<sup>2</sup> = 2<i>G</i><i>m</i><sup>2</sup>/<i>r</i><sup>2</sup>",
+        "right pull = <i>G</i>(<i>m</i>)(<i>m</i>)/<i>r</i><sup>2</sup> = <i>G</i><i>m</i><sup>2</sup>/<i>r</i><sup>2</sup>",
+        "net = <i>G</i><i>m</i><sup>2</sup>/<i>r</i><sup>2</sup>, to the left"
+       ],
+       "note": "<p>Find each pull on its own. Then add them as vectors: opposite directions subtract.</p>"
+      },
+      {
+       "title": "How fast does Earth speed up?",
+       "situation": "<p>The apple pulls Earth with 1 N. Earth’s mass is 6.0 × 10<sup>24</sup> kg.</p>",
+       "setup": [
+        "<i>a</i> = Σ<i>F</i>/<i>m</i> = (1 N)/(6.0 × 10<sup>24</sup> kg)",
+        "<i>a</i> = 1.7 × 10<sup>−25</sup> m/s<sup>2</sup>"
+       ],
+       "note": "<p>Real, but far too small to measure.</p>"
+      },
+      {
+       "title": "Find the masses",
+       "situation": "<p>Two equal asteroids pull on each other with <i>F</i><sub>g</sub>. Their centers are <i>r</i> apart. Find the mass <i>m</i> of each.</p>",
+       "setup": [
+        "<i>F</i><sub>g</sub> = <i>G</i><i>m</i><sup>2</sup>/<i>r</i><sup>2</sup>",
+        "<i>m</i> = <i>r</i>√(<i>F</i><sub>g</sub>/<i>G</i>)"
+       ]
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "lab",
+     "title": "Beyond the exam: how <i>G</i> was measured",
+     "html": "<p>This story isn’t on the exam. In 1798 Henry Cavendish hung a rod from a thin wire, with a small lead ball on each end. He put big lead balls next to the small ones. Their pull twisted the wire a tiny bit.</p><p>He knew how hard that wire was to twist, so the twist told him the force. With <i>F</i><sub>g</sub>, both masses and <i>r</i> known, only <i>G</i> is left. Once you have <i>G</i>, you can find the mass of Earth itself.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Farther away: the pull fades fast",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Earth at the left with an astronaut shown at three places: on the surface, one Earth radius R from the center, then at 2R and at 3R from the center. The pull toward Earth is full at R, one quarter as strong at 2R and one ninth at 3R. Dimension lines run from Earth’s center.",
+       "caption": "One astronaut in three places. <i>R</i> is Earth’s radius, about 6,400 km.",
+       "items": [
+        {
+         "k": "ball",
+         "x": 74,
+         "y": 84,
+         "r": 68
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           142,
+           84
+          ]
+         ],
+         "labels": [
+          ""
+         ],
+         "r": 2.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          142,
+          84
+         ],
+         "to": [
+          78.0,
+          84
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 148,
+         "y": 50,
+         "text": "full pull",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "line",
+         "from": [
+          142,
+          92
+         ],
+         "to": [
+          142,
+          172
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          74,
+          172
+         ],
+         "to": [
+          142,
+          172
+         ]
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 172,
+         "text": "<i>R</i>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           210,
+           84
+          ]
+         ],
+         "labels": [
+          ""
+         ],
+         "r": 2.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          210,
+          84
+         ],
+         "to": [
+          194.0,
+          84
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 210,
+         "y": 66,
+         "text": "pull ÷ 4",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          210,
+          92
+         ],
+         "to": [
+          210,
+          190
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          74,
+          190
+         ],
+         "to": [
+          210,
+          190
+         ]
+        },
+        {
+         "k": "text",
+         "x": 218,
+         "y": 190,
+         "text": "2<i>R</i>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           278,
+           84
+          ]
+         ],
+         "labels": [
+          ""
+         ],
+         "r": 2.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          278,
+          84
+         ],
+         "to": [
+          270.889,
+          84
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 278,
+         "y": 66,
+         "text": "pull ÷ 9",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          278,
+          92
+         ],
+         "to": [
+          278,
+          208
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          74,
+          208
+         ],
+         "to": [
+          278,
+          208
+         ]
+        },
+        {
+         "k": "text",
+         "x": 286,
+         "y": 208,
+         "text": "3<i>R</i>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "line",
+         "from": [
+          74,
+          84
+         ],
+         "to": [
+          74,
+          208
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 54,
+         "y": 58,
+         "text": "Earth",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Standing on the ground, you are already one <i>R</i> from Earth’s center. To be <em>twice</em> as far away, you have to climb a whole <i>R</i>: 6,400 km up.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "The inverse-square rule",
+     "html": "<p>Multiply the distance by a number, and you divide the pull by that number <b>squared</b>.</p><ul><li>2 times as far: pull ÷ 4</li><li>3 times as far: pull ÷ 9</li><li>half as far: pull × 4</li></ul>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: using the height",
+     "html": "<p>Height starts at the ground, but <i>r</i> starts at the center. Add the planet’s radius first: <i>r</i> = <i>R</i> + height.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Fly away from Earth",
+     "intro": "<p>An astronaut weighs 600 N on the ground. Move her away from Earth. (<i>R</i> is Earth’s radius.)</p>",
+     "params": [
+      {
+       "id": "d",
+       "label": "Distance from Earth’s center",
+       "sym": "<i>r</i>",
+       "min": 1,
+       "max": 4,
+       "step": 0.5,
+       "value": 1,
+       "unit": "R"
+      }
+     ],
+     "values": [
+      {
+       "id": "h",
+       "label": "Height above the ground",
+       "expr": "d - 1",
+       "unit": "R",
+       "digits": 1
+      },
+      {
+       "id": "F",
+       "label": "Earth’s pull on her",
+       "sym": "<i>F</i><sub>g</sub>",
+       "expr": "600/d^2",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Earth’s pull on the astronaut against her distance from Earth’s center, from 1 to 4 Earth radii. The curve starts at 600 N, drops steeply at first and then flattens out, never reaching zero. At {d|1} Earth radii the pull is {F|0} N.",
+       "xLabel": "Distance from Earth’s center (in <i>R</i>)",
+       "yLabel": "Pull (N)",
+       "x": {
+        "min": 0,
+        "max": 4
+       },
+       "y": {
+        "min": 0,
+        "max": 600
+       },
+       "curves": [
+        {
+         "name": "pull",
+         "var": "q",
+         "y": "600/q^2",
+         "from": "1",
+         "to": "4"
+        }
+       ],
+       "points": [
+        {
+         "x": "d",
+         "y": "F",
+         "text": "{F|0} N"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Earth at the left and the astronaut {d|1} Earth radii from its center. The force arrow on her points toward Earth and stands for {F|0} N.",
+       "caption": "The arrow is Earth’s pull: {F|0} N.",
+       "items": [
+        {
+         "k": "ball",
+         "x": 70,
+         "y": 80,
+         "r": 60
+        },
+        {
+         "k": "text",
+         "x": 48,
+         "y": 54,
+         "text": "Earth",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          130,
+          80
+         ],
+         "to": [
+          322,
+          80
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=70+60*d",
+           80
+          ]
+         ],
+         "labels": [
+          ""
+         ],
+         "r": 2.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=70+60*d",
+          80
+         ],
+         "to": [
+          "=70+60*d-54/d^2",
+          80
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "line",
+         "from": [
+          70,
+          80
+         ],
+         "to": [
+          70,
+          158
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          "=70+60*d",
+          88
+         ],
+         "to": [
+          "=70+60*d",
+          158
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          70,
+          158
+         ],
+         "to": [
+          "=70+60*d",
+          158
+         ],
+         "label": "<i>r</i> = {d|1}<i>R</i>"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "d",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Go to 2.0 <i>R</i>. The distance doubled, and the pull fell from 600 N to 150 N, a quarter.</p>",
+      "<p>Go to 4.0 <i>R</i>. It doubled again, so the pull is a quarter of 150 N, about 38 N.</p>",
+      "<p>The curve drops steeply, then flattens. It never reaches zero.</p>"
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "How hard does Earth pull on an astronaut?",
+     "problem": "<p>An astronaut weighs 600 N on the ground. How hard does Earth pull on her in the space station, 400 km up? Earth’s radius is 6,400 km.</p>",
+     "steps": [
+      "<p>Measure from the center. On the ground, <i>r</i> = 6,400 km. In the station, <i>r</i> = 6,400 km + 400 km = 6,800 km.</p>",
+      "<p>Only <i>r</i><sup>2</sup> changes, and it sits on the bottom of the fraction. So:<br>new pull = old pull × (old <i>r</i>/new <i>r</i>)<sup>2</sup></p>",
+      "<p>6,400/6,800 = 0.94, so new pull = (600 N)(0.94)<sup>2</sup> = 530 N.</p>"
+     ],
+     "answer": "<p>530 N, almost 90% of her weight on the ground. So gravity isn’t gone up there. (Section 5 explains why she floats.)</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A probe hovers at a height <i>R</i> above Earth’s surface. It climbs to a height of 3<i>R</i>. (<i>R</i> is Earth’s radius.) What happens to Earth’s pull on it?</p>",
+     "choices": [
+      "It drops to 1/4",
+      "It drops to 1/9",
+      "It drops to 1/3",
+      "It drops to 1/2"
+     ],
+     "answer": 0,
+     "explain": "<p><b>From the center, <i>r</i> goes from 2<i>R</i> to 4<i>R</i>. That’s twice as far, so the pull is a quarter.</b></p><ul><li>1/9 and 1/3 use the height, which tripled.</li><li>1/2 forgets to square the 2.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "Turn the curve into a line, and find Earth’s mass",
+     "problem": "<p>A 100 kg probe measures Earth’s pull on it at four distances from Earth’s center. What should you graph to get a straight line? Use the line to find Earth’s mass.</p>",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Distance from Earth’s center and the pull: 10 million meters, 400 N; 15 million, 178 N; 20 million, 100 N; 30 million, 44 N.",
+       "headers": [
+        "<i>r</i> (10<sup>6</sup> m)",
+        "<i>F</i><sub>g</sub> (N)"
+       ],
+       "rows": [
+        [
+         "10",
+         "400"
+        ],
+        [
+         "15",
+         "178"
+        ],
+        [
+         "20",
+         "100"
+        ],
+        [
+         "30",
+         "44"
+        ]
+       ]
+      }
+     ],
+     "steps": [
+      "<p>Write the law so it looks like a line, <i>y</i> = (slope)<i>x</i>:<br><i>F</i><sub>g</sub> = (<i>G</i><i>M</i><i>m</i>)(1/<i>r</i><sup>2</sup>)</p>",
+      "<p>So put <i>F</i><sub>g</sub> up the side and 1/<i>r</i><sup>2</sup> along the bottom. The slope is <i>G</i><i>M</i><i>m</i>.</p>",
+      "<p>First point: 1/(10 × 10<sup>6</sup> m)<sup>2</sup> = 10 × 10<sup>−15</sup> 1/m<sup>2</sup>. Do the same for the others.</p>",
+      "<p>The line goes through zero, so the slope is (400 N)/(10 × 10<sup>−15</sup> 1/m<sup>2</sup>) = 4.0 × 10<sup>16</sup> N·m<sup>2</sup>.</p>",
+      "<p><i>M</i> = slope/(<i>G</i><i>m</i>) = (4.0 × 10<sup>16</sup>)/((6.67 × 10<sup>−11</sup>)(100)) = 6.0 × 10<sup>24</sup> kg.</p>"
+     ],
+     "answer": "<p>Graph <i>F</i><sub>g</sub> against 1/<i>r</i><sup>2</sup>. Earth’s mass is 6.0 × 10<sup>24</sup> kg.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "The pull in newtons against 1 over r squared. The four points, (1.1, 44), (2.5, 100), (4.4, 178) and (10, 400), lie on a straight line through zero.",
+       "caption": "A straight line through zero: the pull is proportional to 1/<i>r</i><sup>2</sup>.",
+       "xLabel": "1/<i>r</i><sup>2</sup> (10<sup>−15</sup> 1/m<sup>2</sup>)",
+       "yLabel": "Pull (N)",
+       "x": {
+        "min": 0,
+        "max": 12
+       },
+       "y": {
+        "min": 0,
+        "max": 500
+       },
+       "series": [
+        {
+         "name": "line",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           12,
+           480
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        },
+        {
+         "name": "data",
+         "pts": [
+          [
+           1.111,
+           44.4
+          ],
+          [
+           2.5,
+           100
+          ],
+          [
+           4.444,
+           177.8
+          ],
+          [
+           10,
+           400
+          ]
+         ],
+         "mode": "points"
+        }
+       ]
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "What <i>g</i> really is",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A planet with two rings of arrows around it. Every arrow points straight at the planet’s center. The arrows in the inner ring are long; those in the outer ring are much shorter.",
+       "caption": "A planet’s gravitational field. Each arrow shows the pull on 1 kg placed at the arrow’s tail.",
+       "items": [
+        {
+         "k": "ball",
+         "x": 160,
+         "y": 130,
+         "r": 34,
+         "label": "planet"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          232.0,
+          130.0
+         ],
+         "to": [
+          202.0,
+          130.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          210.912,
+          79.088
+         ],
+         "to": [
+          189.698,
+          100.302
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          160.0,
+          58.0
+         ],
+         "to": [
+          160.0,
+          88.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          109.088,
+          79.088
+         ],
+         "to": [
+          130.302,
+          100.302
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          88.0,
+          130.0
+         ],
+         "to": [
+          118.0,
+          130.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          109.088,
+          180.912
+         ],
+         "to": [
+          130.302,
+          159.698
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          160.0,
+          202.0
+         ],
+         "to": [
+          160.0,
+          172.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          210.912,
+          180.912
+         ],
+         "to": [
+          189.698,
+          159.698
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          267.17,
+          85.609
+         ],
+         "to": [
+          256.492,
+          90.032
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          204.391,
+          22.83
+         ],
+         "to": [
+          199.968,
+          33.508
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          115.609,
+          22.83
+         ],
+         "to": [
+          120.032,
+          33.508
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          52.83,
+          85.609
+         ],
+         "to": [
+          63.508,
+          90.032
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          52.83,
+          174.391
+         ],
+         "to": [
+          63.508,
+          169.968
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          115.609,
+          237.17
+         ],
+         "to": [
+          120.032,
+          226.492
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          204.391,
+          237.17
+         ],
+         "to": [
+          199.968,
+          226.492
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          267.17,
+          174.391
+         ],
+         "to": [
+          256.492,
+          169.968
+         ],
+         "kind": "force"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Gravity pulls without touching. To picture that, we use a <b>gravitational field</b>: a map of the pull at every point in space.</p><p>Its strength, <i>g</i>, is the pull on each kilogram you put there: <i>g</i> = <i>F</i><sub>g</sub>/<i>m</i>, in newtons per kilogram (N/kg).</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>g</i> = <i>G</i><i>M</i>/<i>r</i><sup>2</sup> comes from",
+     "start": "<p>An object of mass <i>m</i> is a distance <i>r</i> from the center of a planet. The planet’s mass is <i>M</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Start with the force equation.</p>",
+       "eq": "<i>F</i><sub>g</sub> = <i>G</i><i>M</i><i>m</i>/<i>r</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Divide by <i>m</i> to get the pull per kilogram. The two <i>m</i>’s cancel.</p>",
+       "eq": "<i>g</i> = <i>F</i><sub>g</sub>/<i>m</i> = <i>G</i><i>M</i>/<i>r</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Try it on Earth’s surface: <i>M</i> = 6.0 × 10<sup>24</sup> kg and <i>r</i> = 6.4 × 10<sup>6</sup> m.</p>",
+       "eq": "<i>g</i> = (6.67 × 10<sup>−11</sup>)(6.0 × 10<sup>24</sup>)/(6.4 × 10<sup>6</sup>)<sup>2</sup> = 9.8 N/kg"
+      }
+     ],
+     "result": "<i>g</i> = <i>G</i><i>M</i>/<i>r</i><sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>g</i>",
+       "means": "gravitational field strength",
+       "unit": "N/kg"
+      },
+      {
+       "sym": "<i>G</i>",
+       "means": "gravitational constant, 6.67 × 10<sup>−11</sup>",
+       "unit": "N·m<sup>2</sup>/kg<sup>2</sup>"
+      },
+      {
+       "sym": "<i>M</i>",
+       "means": "mass of the planet, not of the object",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance from the planet’s center",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>On the surface of a round planet, or anywhere above it.</p>",
+     "sense": "<p><i>m</i> canceled, so <i>g</i> doesn’t depend on what you drop. (We round Earth’s 9.8 to 10.)</p>"
+    },
+    {
+     "kind": "key",
+     "title": "One <i>g</i>, two jobs",
+     "html": "<ul><li><b>Weight:</b> the planet’s pull on an object is <i>F</i><sub>g</sub> = <i>mg</i>. Near Earth’s surface, <i>g</i> = 10 N/kg.</li><li><b>Free fall:</b> if gravity is the only force, <i>a</i> = <i>F</i><sub>g</sub>/<i>m</i> = <i>g</i>. So things fall at 10 m/s<sup>2</sup>.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "A new planet",
+     "problem": "<p>A planet has 2 times Earth’s mass and 2 times Earth’s radius. (a) What is <i>g</i> on its surface? (b) What would a 50 kg person weigh there?</p>",
+     "steps": [
+      "<p>On Earth: <i>g</i> = <i>G</i><i>M</i>/<i>R</i><sup>2</sup> = 10 N/kg.</p>",
+      "<p>Put in 2<i>M</i> and 2<i>R</i> instead:<br><i>g</i><sub>new</sub> = <i>G</i>(2<i>M</i>)/(2<i>R</i>)<sup>2</sup></p>",
+      "<p>(2<i>R</i>)<sup>2</sup> = 4<i>R</i><sup>2</sup>, so <i>g</i><sub>new</sub> = (2/4)(<i>G</i><i>M</i>/<i>R</i><sup>2</sup>) = ½(10 N/kg) = 5 N/kg.</p>",
+      "<p>Weight: <i>F</i><sub>g</sub> = <i>mg</i> = (50 kg)(5 N/kg) = 250 N.</p>"
+     ],
+     "answer": "<p>(a) 5 N/kg, half of Earth’s. (b) 250 N.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "<i>G</i>, <i>g</i> and other worlds",
+     "html": "<ul><li>Big <i>G</i> is the same everywhere. Little <i>g</i> depends on the planet and the distance.</li><li><b>Near the ground, <i>g</i> is constant.</b> Fly 10 km up in a jet, and <i>r</i> only goes from 6,400 km to 6,410 km. So <i>g</i> drops by just 0.3%.</li><li>On the Moon, <i>g</i> = 1.6 N/kg. A 50 kg student weighs 80 N there and 500 N here. Her <b>mass</b> is 50 kg in both places.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>You drop a 1 kg rock and a 5 kg rock together on the Moon, where there is no air. How do they compare?</p>",
+     "choices": [
+      "Same pull, same acceleration",
+      "The 5 kg rock has 5 times the pull and 5 times the acceleration",
+      "Same pull, but the 1 kg rock has more acceleration",
+      "The 5 kg rock has 5 times the pull, but the same acceleration"
+     ],
+     "answer": 3,
+     "explain": "<p><b>5 times the pull on 5 times the mass gives the same <i>a</i> = <i>F</i><sub>g</sub>/<i>m</i> = <i>g</i>.</b> They land together.</p><ul><li>The pulls can’t be the same, because <i>F</i><sub>g</sub> = <i>mg</i>.</li><li>5 times the pull doesn’t win: there is 5 times the mass to move.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "title": "Build a planet",
+     "intro": "<p>Choose a planet’s mass and radius, compared with Earth’s. What is <i>g</i> on its surface?</p>",
+     "params": [
+      {
+       "id": "M",
+       "label": "Mass",
+       "sym": "<i>M</i>",
+       "min": 1,
+       "max": 4,
+       "step": 1,
+       "value": 1,
+       "unit": "× Earth"
+      },
+      {
+       "id": "R",
+       "label": "Radius",
+       "sym": "<i>R</i>",
+       "min": 1,
+       "max": 3,
+       "step": 0.5,
+       "value": 1,
+       "unit": "× Earth"
+      }
+     ],
+     "values": [
+      {
+       "id": "gs",
+       "label": "Field strength at the surface",
+       "sym": "<i>g</i>",
+       "expr": "10*M/R^2",
+       "unit": "N/kg",
+       "digits": 1
+      },
+      {
+       "id": "w",
+       "label": "Weight of a 50 kg person",
+       "sym": "<i>mg</i>",
+       "expr": "50*gs",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Surface field strength against planet radius, from 1 to 3 Earth radii, for a planet of {M|0} Earth masses. The curve falls steeply and then flattens. At {R|1} Earth radii it is {gs|1} N/kg.",
+       "xLabel": "Planet’s radius (Earth radii)",
+       "yLabel": "<i>g</i> at the surface (N/kg)",
+       "x": {
+        "min": 0,
+        "max": 3
+       },
+       "y": {
+        "min": 0,
+        "max": 40
+       },
+       "curves": [
+        {
+         "name": "this planet",
+         "var": "q",
+         "y": "10*M/q^2",
+         "from": "1",
+         "to": "3"
+        }
+       ],
+       "points": [
+        {
+         "x": "R",
+         "y": "gs",
+         "text": "{gs|1}"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "R",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Set the mass to 4 and leave the radius at 1. <i>g</i> is 4 times Earth’s.</p>",
+      "<p>Now set the radius to 2.0. <i>g</i> is back to 10 N/kg: twice the radius cancels 4 times the mass.</p>"
+     ],
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "Same rock, twice the radius",
+     "problem": "<p>A planet is made of the same stuff as Earth (the same density, or mass per volume). Its radius is 2 times Earth’s. Find <i>g</i> at its surface.</p>",
+     "steps": [
+      "<p>The mass isn’t given, so find it first. Volume grows with the radius cubed: 2<sup>3</sup> = 8 times the volume, so 8 times the mass.</p>",
+      "<p><i>g</i><sub>new</sub> = <i>G</i>(8<i>M</i>)/(2<i>R</i>)<sup>2</sup> = (8/4)(<i>G</i><i>M</i>/<i>R</i><sup>2</sup>)</p>",
+      "<p><i>g</i><sub>new</sub> = 2(10 N/kg) = 20 N/kg.</p>"
+     ],
+     "answer": "<p>20 N/kg. For planets of the same density, <i>g</i> grows in step with the radius.</p>",
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "Where do Earth and the Moon pull equally?",
+     "problem": "<p>Earth has 81 times the Moon’s mass. A ship flies straight from Earth to the Moon. Where are the two pulls on it equal?</p>",
+     "steps": [
+      "<p>Call the Moon’s mass <i>M</i> and the ship’s mass <i>m</i>. The ship is <i>r</i><sub>E</sub> from Earth’s center and <i>r</i><sub>M</sub> from the Moon’s center.</p>",
+      "<p>Set the pulls equal: <i>G</i>(81<i>M</i>)<i>m</i>/<i>r</i><sub>E</sub><sup>2</sup> = <i>G</i><i>M</i><i>m</i>/<i>r</i><sub>M</sub><sup>2</sup></p>",
+      "<p>Cancel <i>G</i>, <i>M</i> and <i>m</i>, then cross-multiply: <i>r</i><sub>E</sub><sup>2</sup> = 81<i>r</i><sub>M</sub><sup>2</sup></p>",
+      "<p>Take the square root of both sides: <i>r</i><sub>E</sub> = 9<i>r</i><sub>M</sub></p>"
+     ],
+     "answer": "<p>Where it is 9 times as far from Earth as from the Moon. That’s 9/10 of the way there.</p>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "What you feel is the floor, not gravity",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A person stands on a scale in an elevator car that hangs from a cable. Two arrows on the person: the scale’s push F N up and Earth’s pull F g down, equally long.",
+       "caption": "An elevator at rest. The scale pushes up on you, <i>F</i><sub>N</sub>. Earth pulls down, <i>F</i><sub>g</sub> = <i>mg</i>.",
+       "items": [
+        {
+         "k": "rope",
+         "pts": [
+          [
+           125.0,
+           4
+          ],
+          [
+           125.0,
+           30
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 60,
+         "y": 30,
+         "w": 130,
+         "h": 150,
+         "fill": "none"
+        },
+        {
+         "k": "rect",
+         "x": 90,
+         "y": 172,
+         "w": 44,
+         "h": 8
+        },
+        {
+         "k": "person",
+         "id": "p",
+         "x": 112,
+         "ground": 172,
+         "h": 70
+        },
+        {
+         "k": "forces",
+         "on": "p",
+         "accel": 0,
+         "long": 52,
+         "list": [
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 90,
+           "size": 1
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "x": 162,
+         "y": 172,
+         "text": "scale",
+         "size": 12,
+         "muted": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>You can’t feel gravity itself. What you feel is the floor pushing up on you. That push, the normal force <i>F</i><sub>N</sub>, is your <b>apparent weight</b>. It’s what a scale under you reads.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "What does the scale read?",
+     "start": "<p>Two forces act on you: the scale pushes up and Earth pulls down. Call up +.</p>",
+     "steps": [
+      {
+       "text": "<p>Add them. (The Greek letter Σ, sigma, means “add up all the forces”.)</p>",
+       "eq": "Σ<i>F</i> = <i>F</i><sub>N</sub> − <i>mg</i>"
+      },
+      {
+       "text": "<p>By Newton’s second law (topic 2.5), that net force is <i>m</i><i>a</i>. You move with the elevator, so <i>a</i> is its acceleration too.</p>",
+       "eq": "<i>F</i><sub>N</sub> − <i>mg</i> = <i>m</i><i>a</i>"
+      },
+      {
+       "text": "<p>Add <i>mg</i> to both sides, then factor out the <i>m</i>.</p>",
+       "eq": "<i>F</i><sub>N</sub> = <i>mg</i> + <i>m</i><i>a</i> = <i>m</i>(<i>g</i> + <i>a</i>)"
+      }
+     ],
+     "result": "<i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>), with <i>a</i> positive when it points up",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>N</sub>",
+       "means": "apparent weight: the push from the floor or scale",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "your mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "field strength, 10 N/kg",
+       "unit": "N/kg"
+      },
+      {
+       "sym": "<i>a</i>",
+       "means": "your acceleration: + up, − down",
+       "unit": "m/s<sup>2</sup>"
+      }
+     ],
+     "when": "<p>You stand on a level floor, and nothing but the floor and Earth pushes or pulls you up or down.</p>",
+     "sense": "<p>If <i>a</i> = 0, the scale reads your real weight, <i>mg</i>.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Ride on a scale",
+     "intro": "<p>A 60 kg person stands on a scale in an elevator. Set the elevator’s acceleration: + is up, − is down.</p>",
+     "params": [
+      {
+       "id": "a",
+       "label": "Acceleration (+ up, − down)",
+       "sym": "<i>a</i>",
+       "min": -10,
+       "max": 5,
+       "step": 1,
+       "value": 0,
+       "unit": "m/s²"
+      }
+     ],
+     "values": [
+      {
+       "id": "W",
+       "label": "Weight (Earth’s pull)",
+       "sym": "<i>mg</i>",
+       "expr": "60*10",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "N",
+       "label": "Apparent weight (the scale reads)",
+       "sym": "<i>F</i><sub>N</sub>",
+       "expr": "60*(10+a)",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Scale reading against the elevator’s acceleration for a 60 kg person: a straight line from 0 at −10 m/s² up to 900 N at +5 m/s². A dashed level line shows the weight, 600 N. At {a|0} m/s² the scale reads {N|0} N.",
+       "xLabel": "Acceleration, + up (m/s<sup>2</sup>)",
+       "yLabel": "Force (N)",
+       "x": {
+        "min": -10,
+        "max": 5
+       },
+       "y": {
+        "min": 0,
+        "max": 900
+       },
+       "curves": [
+        {
+         "name": "scale reading",
+         "y": "60*(10+x)"
+        },
+        {
+         "name": "weight",
+         "y": "600",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "a",
+         "y": "N",
+         "text": "{N|0} N"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The person on the scale in the elevator. The scale’s push up is {N|0} N and Earth’s pull down is {W|0} N. The acceleration is {a|0} m/s² (positive is up).",
+       "caption": "Up: {N|0} N from the scale. Down: {W|0} N from Earth. Orange: the acceleration.",
+       "items": [
+        {
+         "k": "rect",
+         "x": 30,
+         "y": 20,
+         "w": 150,
+         "h": 160,
+         "fill": "none"
+        },
+        {
+         "k": "rect",
+         "x": 68,
+         "y": 172,
+         "w": 44,
+         "h": 8
+        },
+        {
+         "k": "person",
+         "x": 90,
+         "ground": 172,
+         "h": 70
+        },
+        {
+         "k": "arrow",
+         "from": [
+          90,
+          138
+         ],
+         "to": [
+          90,
+          "=138-N*0.085"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          90,
+          138
+         ],
+         "to": [
+          90,
+          189
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 102,
+         "y": 66,
+         "text": "<i>F</i><sub>N</sub> = {N|0} N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 102,
+         "y": 196,
+         "text": "<i>mg</i> = 600 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          222,
+          "=96+a*3"
+         ],
+         "to": [
+          222,
+          "=96-a*3"
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 222,
+         "y": 150,
+         "text": "<i>a</i> = {a|0} m/s²",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "a",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>At 0, the scale reads the real weight, 600 N. That’s true at rest and at any constant velocity, up or down.</p>",
+      "<p>Go to 5. The scale reads 900 N, so the rider feels heavy. The real weight is still 600 N.</p>",
+      "<p>Go to −10. The elevator is in free fall, and the scale reads 0.</p>"
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Slowing down on the way up",
+     "problem": "<p>A 50 kg student rides an elevator <b>up</b>. Near the top floor it slows down at 2.0 m/s<sup>2</sup>. Draw the free-body diagram of the student and find the apparent weight.</p>",
+     "steps": [
+      "<p>It moves up but slows down, so the acceleration points <b>down</b>: <i>a</i> = −2.0 m/s<sup>2</sup>.</p>",
+      "<p><i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>) = (50 kg)(10 − 2.0) m/s<sup>2</sup> = 400 N.</p>",
+      "<p>Check: the weight is <i>mg</i> = 500 N. So the net force is 100 N down, the same way as <i>a</i>.</p>"
+     ],
+     "answer": "<p>400 N, less than the 500 N weight. The student feels light for a moment.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the student as a dot: the floor’s push, 400 N, up and Earth’s pull, 500 N, down. The acceleration points down.",
+       "caption": "The down arrow is longer, because the acceleration points down.",
+       "accel": {
+        "dir": 270
+       },
+       "forces": [
+        {
+         "label": "<i>F</i><sub>N</sub> = 400 N (floor)",
+         "dir": 90,
+         "size": 400
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 500 N (Earth)",
+         "dir": 270,
+         "size": 500
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "setups",
+     "title": "More scale readings",
+     "items": [
+      {
+       "title": "Find the acceleration",
+       "situation": "<p>A 50 kg student’s scale reads 600 N in an elevator.</p>",
+       "setup": [
+        "600 N − 500 N = (50 kg)<i>a</i>",
+        "<i>a</i> = +2.0 m/s<sup>2</sup> (up)"
+       ],
+       "note": "<p>The elevator is speeding up on the way up, or slowing down on the way down. The scale can’t tell you which.</p>"
+      },
+      {
+       "title": "A bag on a hanging scale",
+       "situation": "<p>A 3.0 kg bag hangs from a scale in an elevator that accelerates down at 2.0 m/s<sup>2</sup>. The scale reads the tension <i>T</i>.</p>",
+       "setup": [
+        "<i>T</i> − <i>mg</i> = <i>m</i><i>a</i>, so <i>T</i> = <i>m</i>(<i>g</i> + <i>a</i>)",
+        "<i>T</i> = (3.0 kg)(10 − 2.0) m/s<sup>2</sup> = 24 N"
+       ],
+       "note": "<p>Tension does the floor’s job here, so the equation looks the same.</p>"
+      },
+      {
+       "title": "Only a fraction is given",
+       "situation": "<p>A scale reads 1.2 times your weight.</p>",
+       "setup": [
+        "1.2<i>mg</i> = <i>m</i>(<i>g</i> + <i>a</i>)",
+        "<i>a</i> = 0.2<i>g</i> = 2 m/s<sup>2</sup>, up"
+       ],
+       "note": "<p>The mass cancels, so you don’t need it.</p>"
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Why astronauts float",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Earth with the space station above it on a dashed circular path around Earth. A green velocity arrow points sideways along the path. A blue force arrow, Earth’s pull, points straight down toward Earth’s center.",
+       "caption": "Not to scale. Gravity, <i>F</i><sub>g</sub>, is the only force on the station.",
+       "items": [
+        {
+         "k": "ball",
+         "x": 150,
+         "y": 190,
+         "r": 74,
+         "label": "Earth"
+        },
+        {
+         "k": "circle",
+         "x": 150,
+         "y": 190,
+         "r": 104
+        },
+        {
+         "k": "block",
+         "id": "s",
+         "x": 150,
+         "y": 86,
+         "w": 30,
+         "h": 16
+        },
+        {
+         "k": "arrow",
+         "from": [
+          165,
+          86
+         ],
+         "to": [
+          225,
+          86
+         ],
+         "kind": "vel",
+         "label": "<i>v</i>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          94
+         ],
+         "to": [
+          150,
+          136
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 162,
+         "y": 128,
+         "text": "<i>F</i><sub>g</sub>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 128,
+         "y": 80,
+         "text": "space station",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 260,
+         "y": 156,
+         "text": "orbit",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The station is always falling. But it also moves sideways at nearly 8 km <em>every second</em>, so the round Earth curves away beneath it. It keeps falling and keeps missing.</p><p>The astronauts fall right along with it, with the same acceleration. So the floor never pushes on them: <i>F</i><sub>N</sub> = 0, and they feel <b>weightless</b>. You’d also be weightless with no forces on you at all.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “there’s no gravity in space”",
+     "html": "<p>Earth’s gravity is what keeps the station and the Moon going around it. Say “the normal force is zero”, not “gravity is zero”.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>An elevator’s cable snaps, and it falls freely. A 60 kg rider stands on a scale inside. What are the rider’s weight and apparent weight?</p>",
+     "choices": [
+      "Weight 0 N, apparent weight 0 N",
+      "Weight 600 N, apparent weight 0 N",
+      "Weight 600 N, apparent weight 600 N",
+      "Weight 0 N, apparent weight 600 N"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Earth still pulls with <i>mg</i> = 600 N, but <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>) = (60 kg)(10 − 10) m/s<sup>2</sup> = 0.</b></p><ul><li>Zero weight would mean Earth stopped pulling.</li><li>The scale reads 600 N only when the acceleration is zero.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Gravity or acceleration? You can’t tell",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A closed room at rest on the ground on Earth. A person stands on a scale that reads 600 N. The scale pushes up with F N and Earth pulls down with F g, equal arrows.",
+       "caption": "The scale pushes up to balance gravity. It reads 600 N.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 140,
+         "y": 150
+        },
+        {
+         "k": "rect",
+         "x": 10,
+         "y": 20,
+         "w": 120,
+         "h": 130,
+         "fill": "none"
+        },
+        {
+         "k": "rect",
+         "x": 36,
+         "y": 142,
+         "w": 44,
+         "h": 8
+        },
+        {
+         "k": "person",
+         "id": "p",
+         "x": 58,
+         "ground": 142,
+         "h": 66
+        },
+        {
+         "k": "forces",
+         "on": "p",
+         "accel": 0,
+         "long": 46,
+         "list": [
+          {
+           "label": "<i>F</i><sub>N</sub>",
+           "dir": 90,
+           "size": 1
+          },
+          {
+           "label": "<i>F</i><sub>g</sub>",
+           "dir": 270,
+           "size": 1
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "x": 70,
+         "y": 8,
+         "text": "<b>At rest on Earth</b>",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 103,
+         "y": 120,
+         "text": "reads",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 103,
+         "y": 134,
+         "text": "600 N",
+         "size": 12
+        }
+       ]
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same closed room as part of a rocket far from every planet. The rocket accelerates upward at 10 meters per second squared. The only force on the person is the scale’s push F N, up, and the scale reads 600 N.",
+       "caption": "No gravity here. The scale pushes up to speed the person up. It reads 600 N.",
+       "items": [
+        {
+         "k": "rect",
+         "x": 10,
+         "y": 20,
+         "w": 120,
+         "h": 130,
+         "fill": "none"
+        },
+        {
+         "k": "rect",
+         "x": 36,
+         "y": 142,
+         "w": 44,
+         "h": 8
+        },
+        {
+         "k": "person",
+         "id": "q",
+         "x": 58,
+         "ground": 142,
+         "h": 66
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           52,
+           150
+          ],
+          [
+           88,
+           150
+          ],
+          [
+           98,
+           168
+          ],
+          [
+           42,
+           168
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          56,
+          172
+         ],
+         "to": [
+          52,
+          188
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          70,
+          172
+         ],
+         "to": [
+          70,
+          194
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "from": [
+          84,
+          172
+         ],
+         "to": [
+          88,
+          188
+         ],
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          58,
+          111
+         ],
+         "to": [
+          58,
+          65
+         ],
+         "kind": "force",
+         "label": "<i>F</i><sub>N</sub>"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          110
+         ],
+         "to": [
+          150,
+          60
+         ],
+         "kind": "acc"
+        },
+        {
+         "k": "text",
+         "x": 158,
+         "y": 86,
+         "text": "<i>a</i> = 10 m/s<sup>2</sup>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 70,
+         "y": 8,
+         "text": "<b>A rocket far out in space</b>",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 103,
+         "y": 120,
+         "text": "reads",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 103,
+         "y": 134,
+         "text": "600 N",
+         "size": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The rooms have no windows. Which one are you in? Both scales read 600 N. Drop a ball, and it meets the floor the same way in both. No test inside can tell you.</p><p>That’s the <b>equivalence principle</b>: inside an accelerating room (a <b>noninertial</b> reference frame, topic 2.4), you can’t tell apparent weight from the real pull of gravity.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Two kinds of mass. Inertial mass says how hard an object is to speed up or slow down, and is found by pushing it with a known force and measuring its acceleration. Gravitational mass says how hard gravity pulls on it, and is found by weighing it or balancing it.",
+       "headers": [
+        "Mass",
+        "Inertial mass",
+        "Gravitational mass"
+       ],
+       "rows": [
+        [
+         "<b>What it tells you</b>",
+         "how hard it is to change the object’s motion",
+         "how hard gravity pulls on the object"
+        ],
+        [
+         "<b>How to measure it</b>",
+         "Push with a known net force and measure <i>a</i>: <i>m</i> = Σ<i>F</i>/<i>a</i>",
+         "Weigh it, or balance it against known masses: <i>m</i> = <i>F</i><sub>g</sub>/<i>g</i>"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>So “mass” answers two different questions. Yet in every experiment, <b>the two masses come out equal</b>. That’s why everything falls with the same <i>g</i>: a rock pulled 5 times as hard is also 5 times as hard to speed up.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>On the space station, everything floats. How could an astronaut find the mass of a wrench?</p>",
+     "choices": [
+      "Set it on a bathroom scale",
+      "Balance it against known masses on a two-pan balance",
+      "Push it with a known force and measure its acceleration",
+      "It can’t be done, because it has no mass there"
+     ],
+     "answer": 2,
+     "explain": "<p><b><i>m</i> = Σ<i>F</i>/<i>a</i> works anywhere. It gives the inertial mass.</b></p><ul><li>The wrench doesn’t press on a scale or a balance, because they all fall together.</li><li>The wrench is weightless, not massless.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“By what factor?”</b> Put 2<i>M</i> or 3<i>R</i> into the equation. Square the number too.</li><li><b>“Derive <i>g</i>.”</b> Start from <i>F</i><sub>g</sub> = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup>, divide by the object’s mass, and show it cancel.</li><li><b>“Apparent weight?”</b> Draw the diagram, write Σ<i>F</i> = <i>m</i><i>a</i>, and solve for <i>F</i><sub>N</sub>. Weight stays <i>mg</i>.</li><li><b>“Why do they float?”</b> Gravity is the only force, so astronaut and floor have the same acceleration, so the floor doesn’t push.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: the same push on the Moon",
+     "q": "<p>On Earth, a 6 N push gives a 2 kg cart an acceleration of 3 m/s<sup>2</sup> on a level, frictionless track. On the Moon, <i>g</i> is about 1/6 of Earth’s. What does the same push do there?</p>",
+     "choices": [
+      "0.5 m/s<sup>2</sup>, because <i>g</i> is smaller",
+      "3 m/s<sup>2</sup>",
+      "18 m/s<sup>2</sup>, because the cart weighs less",
+      "The cart floats away"
+     ],
+     "answer": 1,
+     "explain": "<p><b><i>a</i> = Σ<i>F</i>/<i>m</i> = (6 N)/(2 kg) = 3 m/s<sup>2</sup> in both places.</b> Its inertial mass hasn’t changed.</p><ul><li><i>g</i> doesn’t matter here: gravity and the track’s push balance.</li><li>The cart is lighter on the Moon, but just as hard to speed up.</li><li>The Moon still pulls it down.</li></ul>",
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Any two masses pull each other together, equally hard: <i>F</i><sub>g</sub> = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup>, with <i>r</i> from <b>center to center</b>.",
+  "Distance is <b>squared</b>: twice as far, a quarter of the pull.",
+  "<i>g</i> is the pull on each kilogram: <i>g</i> = <i>G</i><i>M</i>/<i>r</i><sup>2</sup>. The object’s own mass cancels.",
+  "Weight is <i>F</i><sub>g</sub> = <i>mg</i>. Near Earth’s surface, <i>g</i> stays at about 10 N/kg.",
+  "<b>Apparent weight</b> is the normal force: <i>F</i><sub>N</sub> = <i>m</i>(<i>g</i> + <i>a</i>), with up as +.",
+  "<b>Weightless</b> means <i>F</i><sub>N</sub> = 0, as in free fall. Gravity is still there.",
+  "In a closed room, you can’t tell gravity from acceleration. Inertial and gravitational mass are equal."
+ ],
+ "vocab": [
+  {
+   "term": "gravitational force, <i>F</i><sub>g</sub>",
+   "def": "The pull between any two masses."
+  },
+  {
+   "term": "gravitational field",
+   "def": "A map of gravity’s pull at every point in space."
+  },
+  {
+   "term": "field strength, <i>g</i>",
+   "def": "The pull on each kilogram, in N/kg."
+  },
+  {
+   "term": "weight",
+   "def": "A planet’s pull on a nearby object, <i>mg</i>."
+  },
+  {
+   "term": "apparent weight",
+   "def": "The normal force on you: what a scale reads."
+  },
+  {
+   "term": "equivalence principle",
+   "def": "In a closed, accelerating room, you can’t tell apparent weight from gravity."
+  },
+  {
+   "term": "inertial mass",
+   "def": "How hard an object is to speed up or slow down."
+  },
+  {
+   "term": "gravitational mass",
+   "def": "How hard gravity pulls on an object."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What decides how hard two masses pull on each other? Give the equation.</p>",
+   "a": "<p>Both masses and the distance between their centers: <i>F</i><sub>g</sub> = <i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i><sup>2</sup>. Each pulls the other just as hard.</p>"
+  },
+  {
+   "q": "<p>A satellite climbs from a height <i>R</i> above Earth to a height 2<i>R</i>. (<i>R</i> is Earth’s radius.) What happens to Earth’s pull on it?</p>",
+   "a": "<p>Add one <i>R</i> to get the distance from the center: 2<i>R</i>, then 3<i>R</i>. That’s 3/2 as far, so the pull is (2/3)<sup>2</sup> = 4/9 as strong.</p>"
+  },
+  {
+   "q": "<p>Where does <i>g</i> = <i>G</i><i>M</i>/<i>r</i><sup>2</sup> come from? Why doesn’t the dropped object’s mass matter?</p>",
+   "a": "<p>Divide the pull <i>G</i><i>M</i><i>m</i>/<i>r</i><sup>2</sup> by the object’s mass <i>m</i>. The <i>m</i> cancels.</p>"
+  },
+  {
+   "q": "<p><i>g</i> = 10 near Earth’s surface. What are its two meanings, and why is it constant there?</p>",
+   "a": "<p>The pull on each kilogram (N/kg) and the free-fall acceleration (m/s<sup>2</sup>). Going up a few km hardly changes the distance from Earth’s center.</p>"
+  },
+  {
+   "q": "<p>What is apparent weight? When is it more than your real weight?</p>",
+   "a": "<p>The normal force on you, which a scale reads. It’s more when your acceleration points up.</p>"
+  },
+  {
+   "q": "<p>Why do astronauts float in the space station?</p>",
+   "a": "<p>They fall together with the station, so the floor doesn’t push on them. Earth still pulls almost 90% as hard as on the ground.</p>"
+  },
+  {
+   "q": "<p>What does the equivalence principle say?</p>",
+   "a": "<p>In a closed, accelerating room, no test can tell apparent weight from the pull of gravity.</p>"
+  },
+  {
+   "q": "<p>How do inertial mass and gravitational mass differ? How do they compare?</p>",
+   "a": "<p>Inertial: how hard it is to speed up. Gravitational: how hard gravity pulls on it. Experiments find them equal.</p>"
+  }
+ ]
+}
