@@ -1,0 +1,4190 @@
+{
+ "topic": "8.1",
+ "unit": 8,
+ "title": "Internal Structure and Density",
+ "v": 3,
+ "minutes": 15,
+ "intro": "<p>Carry a full bucket of water, and your arm soon hurts. Pour it out, and the bucket is full again, this time of air. Now it’s easy.</p><p>Water and air both flow into a bucket of any shape. Why can’t ice? And what one number tells you how different water and air are?</p>",
+ "goals": [
+  "Explain why a solid keeps its shape, but liquids and gases don’t.",
+  "Find a density, a mass or a volume from the other two.",
+  "Find a density from the slope of a graph.",
+  "Find the average density of a hollow or mixed object.",
+  "Say what makes a fluid ideal."
+ ],
+ "before": [
+  "2.6",
+  "2.8",
+  "3.4"
+ ],
+ "sections": [
+  {
+   "title": "Why water flows and ice doesn’t",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three containers with balls that stand for particles. Solid: the balls sit in neat rows and make a square block that does not reach the walls. Liquid: the balls touch but are jumbled, and they fill the bottom of the container from wall to wall. Gas: a few balls are far apart, spread through the whole closed container.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           8
+          ],
+          [
+           8,
+           100
+          ],
+          [
+           96,
+           100
+          ],
+          [
+           96,
+           8
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           120,
+           8
+          ],
+          [
+           120,
+           100
+          ],
+          [
+           208,
+           100
+          ],
+          [
+           208,
+           8
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           232,
+           8
+          ],
+          [
+           232,
+           100
+          ],
+          [
+           320,
+           100
+          ],
+          [
+           320,
+           8
+          ],
+          [
+           232,
+           8
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 32.5,
+         "y": 93.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 45.5,
+         "y": 93.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 58.5,
+         "y": 93.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 71.5,
+         "y": 93.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 32.5,
+         "y": 80.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 45.5,
+         "y": 80.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 58.5,
+         "y": 80.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 71.5,
+         "y": 80.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 32.5,
+         "y": 67.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 45.5,
+         "y": 67.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 58.5,
+         "y": 67.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 71.5,
+         "y": 67.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 32.5,
+         "y": 54.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 45.5,
+         "y": 54.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 58.5,
+         "y": 54.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 71.5,
+         "y": 54.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 137.8,
+         "y": 93.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 142.5,
+         "y": 80.6,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 126.5,
+         "y": 74.1,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 201.5,
+         "y": 74.2,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 173.6,
+         "y": 82.9,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 166.3,
+         "y": 71.7,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 126.5,
+         "y": 87.1,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 126.5,
+         "y": 60.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 182.9,
+         "y": 73.2,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 182.9,
+         "y": 93.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 138.3,
+         "y": 67.3,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 173.5,
+         "y": 60.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 201.5,
+         "y": 93.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 160.1,
+         "y": 60.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 164.9,
+         "y": 93.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 151.4,
+         "y": 93.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 201.5,
+         "y": 60.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 158.1,
+         "y": 82.1,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 191.7,
+         "y": 83.2,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 187.4,
+         "y": 60.5,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 151.5,
+         "y": 70.4,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 248,
+         "y": 28,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 284,
+         "y": 20,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 306,
+         "y": 46,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 266,
+         "y": 54,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 244,
+         "y": 80,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 288,
+         "y": 74,
+         "r": 6.5
+        },
+        {
+         "k": "ball",
+         "x": 310,
+         "y": 88,
+         "r": 6.5
+        },
+        {
+         "k": "text",
+         "x": 52.0,
+         "y": 114,
+         "text": "solid",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 164.0,
+         "y": 114,
+         "text": "liquid",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 276.0,
+         "y": 114,
+         "text": "gas",
+         "size": 12
+        }
+       ],
+       "caption": "Three containers, magnified a lot. Each ball is one particle."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Everything is made of tiny particles: atoms, or groups of atoms called molecules. Solids, liquids and gases act differently because their particles hold on to each other differently.</p><ul><li><b>Solid:</b> each particle is locked in place by its neighbors. So a solid keeps its shape.</li><li><b>Liquid:</b> the particles stay close, but they slide past each other. So a liquid flows, and takes the shape of its container.</li><li><b>Gas:</b> the particles are far apart and hardly pull on each other. So a gas spreads out and fills its whole container.</li></ul>"
+    },
+    {
+     "kind": "key",
+     "title": "What is a fluid?",
+     "html": "<p>A <b>fluid</b> is any material with no fixed shape of its own. Liquids are fluids, and so are gases.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A glass holds ice cubes and water, with air above them. Which of the three are fluids?</p>",
+     "choices": [
+      "Only the water",
+      "The water and the ice",
+      "All three",
+      "The water and the air"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Water and air both flow, and neither has a shape of its own.</b></p><ul><li>“Fluid” doesn’t just mean “liquid.” Gases count too.</li><li>Ice has the same molecules as water, but they’re locked in place.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Density: the mass in each cubic meter",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three boxes of the same size, 1 meter on each side. The box of air has a mass of 1.2 kg and no small squares in it. The box of water, 1,000 kg, has 10 small squares. The box of aluminum, 2,700 kg, has 27 small squares.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           6,
+           32
+          ],
+          [
+           24,
+           18
+          ],
+          [
+           104,
+           18
+          ],
+          [
+           86,
+           32
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           86,
+           32
+          ],
+          [
+           104,
+           18
+          ],
+          [
+           104,
+           98
+          ],
+          [
+           86,
+           112
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           6,
+           32
+          ],
+          [
+           86,
+           32
+          ],
+          [
+           86,
+           112
+          ],
+          [
+           6,
+           112
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           118,
+           32
+          ],
+          [
+           136,
+           18
+          ],
+          [
+           216,
+           18
+          ],
+          [
+           198,
+           32
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           198,
+           32
+          ],
+          [
+           216,
+           18
+          ],
+          [
+           216,
+           98
+          ],
+          [
+           198,
+           112
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           118,
+           32
+          ],
+          [
+           198,
+           32
+          ],
+          [
+           198,
+           112
+          ],
+          [
+           118,
+           112
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 135.0,
+         "y": 46.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 154.0,
+         "y": 46.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 173.0,
+         "y": 46.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 125.5,
+         "y": 68.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 144.5,
+         "y": 68.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 163.5,
+         "y": 68.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 182.5,
+         "y": 68.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 135.0,
+         "y": 90.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 154.0,
+         "y": 90.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 173.0,
+         "y": 90.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           230,
+           32
+          ],
+          [
+           248,
+           18
+          ],
+          [
+           328,
+           18
+          ],
+          [
+           310,
+           32
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           310,
+           32
+          ],
+          [
+           328,
+           18
+          ],
+          [
+           328,
+           98
+          ],
+          [
+           310,
+           112
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           230,
+           32
+          ],
+          [
+           310,
+           32
+          ],
+          [
+           310,
+           112
+          ],
+          [
+           230,
+           112
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 240.8,
+         "y": 39.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 253.4,
+         "y": 39.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 266.0,
+         "y": 39.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 278.6,
+         "y": 39.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 291.2,
+         "y": 39.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 234.5,
+         "y": 53.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 247.1,
+         "y": 53.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 259.7,
+         "y": 53.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 272.3,
+         "y": 53.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 284.9,
+         "y": 53.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 297.5,
+         "y": 53.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 240.8,
+         "y": 68.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 253.4,
+         "y": 68.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 266.0,
+         "y": 68.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 278.6,
+         "y": 68.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 291.2,
+         "y": 68.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 234.5,
+         "y": 82.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 247.1,
+         "y": 82.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 259.7,
+         "y": 82.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 272.3,
+         "y": 82.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 284.9,
+         "y": 82.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 297.5,
+         "y": 82.5,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 240.8,
+         "y": 97.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 253.4,
+         "y": 97.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 266.0,
+         "y": 97.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 278.6,
+         "y": 97.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "rect",
+         "x": 291.2,
+         "y": 97.0,
+         "w": 8,
+         "h": 8
+        },
+        {
+         "k": "text",
+         "x": 46.0,
+         "y": 146,
+         "text": "air",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 46.0,
+         "y": 162,
+         "text": "1.2 kg",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 158.0,
+         "y": 146,
+         "text": "water",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 158.0,
+         "y": 162,
+         "text": "1,000 kg",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 270.0,
+         "y": 146,
+         "text": "aluminum",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 270.0,
+         "y": 162,
+         "text": "2,700 kg",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          6,
+          122
+         ],
+         "to": [
+          86,
+          122
+         ]
+        },
+        {
+         "k": "text",
+         "x": 94,
+         "y": 123,
+         "text": "1 m",
+         "size": 12,
+         "anchor": "start"
+        }
+       ],
+       "caption": "Three equal boxes, 1 m on each side. Each small square stands for 100 kg. The air has too little for even one."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The boxes have the same <b>volume</b>: the same amount of space. But air’s particles are far apart, so its box has very little mass.</p><p><b>Density</b> is how much mass there is in each cubic meter. Its unit is kg/m<sup>3</sup>, “kilograms per cubic meter.”</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two cubes, each cut into small cubes, 10 wide, 10 deep and 10 tall. The big cube is 1 meter on each side, and each of its 1,000 small cubes is 1 liter. One small cube is enlarged beside it: it is 10 centimeters on each side, and each of its 1,000 small cubes is 1 cubic centimeter.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           8,
+           50
+          ],
+          [
+           46,
+           20
+          ],
+          [
+           146,
+           20
+          ],
+          [
+           108,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           108,
+           50
+          ],
+          [
+           146,
+           20
+          ],
+          [
+           146,
+           120
+          ],
+          [
+           108,
+           150
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           8,
+           50
+          ],
+          [
+           108,
+           50
+          ],
+          [
+           108,
+           150
+          ],
+          [
+           8,
+           150
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           18.0,
+           150
+          ],
+          [
+           18.0,
+           50
+          ],
+          [
+           56.0,
+           20
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           140.0
+          ],
+          [
+           108,
+           140.0
+          ],
+          [
+           146,
+           110.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           11.8,
+           47.0
+          ],
+          [
+           111.8,
+           47.0
+          ],
+          [
+           111.8,
+           147.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           28.0,
+           150
+          ],
+          [
+           28.0,
+           50
+          ],
+          [
+           66.0,
+           20
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           130.0
+          ],
+          [
+           108,
+           130.0
+          ],
+          [
+           146,
+           100.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           15.6,
+           44.0
+          ],
+          [
+           115.6,
+           44.0
+          ],
+          [
+           115.6,
+           144.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           38.0,
+           150
+          ],
+          [
+           38.0,
+           50
+          ],
+          [
+           76.0,
+           20
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           120.0
+          ],
+          [
+           108,
+           120.0
+          ],
+          [
+           146,
+           90.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           19.4,
+           41.0
+          ],
+          [
+           119.4,
+           41.0
+          ],
+          [
+           119.4,
+           141.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           48.0,
+           150
+          ],
+          [
+           48.0,
+           50
+          ],
+          [
+           86.0,
+           20
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           110.0
+          ],
+          [
+           108,
+           110.0
+          ],
+          [
+           146,
+           80.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           23.2,
+           38.0
+          ],
+          [
+           123.2,
+           38.0
+          ],
+          [
+           123.2,
+           138.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           58.0,
+           150
+          ],
+          [
+           58.0,
+           50
+          ],
+          [
+           96.0,
+           20
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           100.0
+          ],
+          [
+           108,
+           100.0
+          ],
+          [
+           146,
+           70.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           27.0,
+           35.0
+          ],
+          [
+           127.0,
+           35.0
+          ],
+          [
+           127.0,
+           135.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           68.0,
+           150
+          ],
+          [
+           68.0,
+           50
+          ],
+          [
+           106.0,
+           20
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           90.0
+          ],
+          [
+           108,
+           90.0
+          ],
+          [
+           146,
+           60.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           30.8,
+           32.0
+          ],
+          [
+           130.8,
+           32.0
+          ],
+          [
+           130.8,
+           132.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           78.0,
+           150
+          ],
+          [
+           78.0,
+           50
+          ],
+          [
+           116.0,
+           20
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           80.0
+          ],
+          [
+           108,
+           80.0
+          ],
+          [
+           146,
+           50.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           34.6,
+           29.0
+          ],
+          [
+           134.6,
+           29.0
+          ],
+          [
+           134.6,
+           129.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           88.0,
+           150
+          ],
+          [
+           88.0,
+           50
+          ],
+          [
+           126.0,
+           20
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           70.0
+          ],
+          [
+           108,
+           70.0
+          ],
+          [
+           146,
+           40.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           38.4,
+           26.0
+          ],
+          [
+           138.4,
+           26.0
+          ],
+          [
+           138.4,
+           126.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           98.0,
+           150
+          ],
+          [
+           98.0,
+           50
+          ],
+          [
+           136.0,
+           20
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           60.0
+          ],
+          [
+           108,
+           60.0
+          ],
+          [
+           146,
+           30.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42.2,
+           23.0
+          ],
+          [
+           142.2,
+           23.0
+          ],
+          [
+           142.2,
+           123.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           216,
+           58
+          ],
+          [
+           242,
+           37
+          ],
+          [
+           312,
+           37
+          ],
+          [
+           286,
+           58
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           286,
+           58
+          ],
+          [
+           312,
+           37
+          ],
+          [
+           312,
+           107
+          ],
+          [
+           286,
+           128
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           216,
+           58
+          ],
+          [
+           286,
+           58
+          ],
+          [
+           286,
+           128
+          ],
+          [
+           216,
+           128
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           223.0,
+           128
+          ],
+          [
+           223.0,
+           58
+          ],
+          [
+           249.0,
+           37
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           121.0
+          ],
+          [
+           286,
+           121.0
+          ],
+          [
+           312,
+           100.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           218.6,
+           55.9
+          ],
+          [
+           288.6,
+           55.9
+          ],
+          [
+           288.6,
+           125.9
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           230.0,
+           128
+          ],
+          [
+           230.0,
+           58
+          ],
+          [
+           256.0,
+           37
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           114.0
+          ],
+          [
+           286,
+           114.0
+          ],
+          [
+           312,
+           93.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           221.2,
+           53.8
+          ],
+          [
+           291.2,
+           53.8
+          ],
+          [
+           291.2,
+           123.8
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           237.0,
+           128
+          ],
+          [
+           237.0,
+           58
+          ],
+          [
+           263.0,
+           37
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           107.0
+          ],
+          [
+           286,
+           107.0
+          ],
+          [
+           312,
+           86.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           223.8,
+           51.7
+          ],
+          [
+           293.8,
+           51.7
+          ],
+          [
+           293.8,
+           121.7
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           244.0,
+           128
+          ],
+          [
+           244.0,
+           58
+          ],
+          [
+           270.0,
+           37
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           100.0
+          ],
+          [
+           286,
+           100.0
+          ],
+          [
+           312,
+           79.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           226.4,
+           49.6
+          ],
+          [
+           296.4,
+           49.6
+          ],
+          [
+           296.4,
+           119.6
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           251.0,
+           128
+          ],
+          [
+           251.0,
+           58
+          ],
+          [
+           277.0,
+           37
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           93.0
+          ],
+          [
+           286,
+           93.0
+          ],
+          [
+           312,
+           72.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           229.0,
+           47.5
+          ],
+          [
+           299.0,
+           47.5
+          ],
+          [
+           299.0,
+           117.5
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           258.0,
+           128
+          ],
+          [
+           258.0,
+           58
+          ],
+          [
+           284.0,
+           37
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           86.0
+          ],
+          [
+           286,
+           86.0
+          ],
+          [
+           312,
+           65.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           231.6,
+           45.4
+          ],
+          [
+           301.6,
+           45.4
+          ],
+          [
+           301.6,
+           115.4
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           265.0,
+           128
+          ],
+          [
+           265.0,
+           58
+          ],
+          [
+           291.0,
+           37
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           79.0
+          ],
+          [
+           286,
+           79.0
+          ],
+          [
+           312,
+           58.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           234.2,
+           43.3
+          ],
+          [
+           304.2,
+           43.3
+          ],
+          [
+           304.2,
+           113.3
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           272.0,
+           128
+          ],
+          [
+           272.0,
+           58
+          ],
+          [
+           298.0,
+           37
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           72.0
+          ],
+          [
+           286,
+           72.0
+          ],
+          [
+           312,
+           51.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           236.8,
+           41.2
+          ],
+          [
+           306.8,
+           41.2
+          ],
+          [
+           306.8,
+           111.2
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           279.0,
+           128
+          ],
+          [
+           279.0,
+           58
+          ],
+          [
+           305.0,
+           37
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           216,
+           65.0
+          ],
+          [
+           286,
+           65.0
+          ],
+          [
+           312,
+           44.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           239.4,
+           39.1
+          ],
+          [
+           309.4,
+           39.1
+          ],
+          [
+           309.4,
+           109.1
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "rect",
+         "x": 98,
+         "y": 100,
+         "w": 10,
+         "h": 10
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           108,
+           100
+          ],
+          [
+           216,
+           58
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           108,
+           110
+          ],
+          [
+           216,
+           128
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          8,
+          160
+         ],
+         "to": [
+          108,
+          160
+         ]
+        },
+        {
+         "k": "text",
+         "x": 58.0,
+         "y": 172,
+         "text": "1 m",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          216,
+          138
+         ],
+         "to": [
+          286,
+          138
+         ]
+        },
+        {
+         "k": "text",
+         "x": 251.0,
+         "y": 150,
+         "text": "10 cm",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 58.0,
+         "y": 192,
+         "text": "<b>1 m<sup>3</sup> = 1,000 liters</b>",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 251.0,
+         "y": 192,
+         "text": "<b>1 liter = 1,000 cm<sup>3</sup></b>",
+         "size": 12
+        }
+       ],
+       "caption": "10 wide, 10 deep, 10 tall: each cube is cut into 1,000 small ones. The right cube is one liter from the left cube, enlarged."
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Where the density equation comes from",
+     "start": "<p>Put a tub on a scale, and set the scale to zero. Then pour in 10-liter buckets of water. There are 1,000 liters in 1 m<sup>3</sup>, so each bucket is 0.01 m<sup>3</sup>.</p>",
+     "steps": [
+      {
+       "text": "<p>Each bucket adds 10 kg. Twice the volume, twice the mass. So the mass is <b>proportional</b> to the volume (∝ means “is proportional to”).</p>",
+       "eq": "<i>m</i> ∝ <i>V</i>",
+       "figures": [
+        {
+         "type": "xy",
+         "alt": "Mass of water against its volume: points at 10, 20, 30 and 40 kg for 0.01, 0.02, 0.03 and 0.04 cubic meters, on a straight line through zero.",
+         "xLabel": "Volume (m³)",
+         "yLabel": "Mass (kg)",
+         "x": {
+          "min": 0,
+          "max": 0.04,
+          "ticks": [
+           0,
+           0.01,
+           0.02,
+           0.03,
+           0.04
+          ]
+         },
+         "y": {
+          "min": 0,
+          "max": 40,
+          "ticks": [
+           0,
+           10,
+           20,
+           30,
+           40
+          ]
+         },
+         "series": [
+          {
+           "pts": [
+            [
+             0,
+             0
+            ],
+            [
+             0.01,
+             10
+            ],
+            [
+             0.02,
+             20
+            ],
+            [
+             0.03,
+             30
+            ],
+            [
+             0.04,
+             40
+            ]
+           ],
+           "mode": "points line"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Divide any mass by its volume. For water, you always get the same number. Oil gives a different one.</p>",
+       "eq": "(10 kg)/(0.01 m<sup>3</sup>) = (20 kg)/(0.02 m<sup>3</sup>) = 1,000 kg/m<sup>3</sup>"
+      },
+      {
+       "text": "<p>That number is water’s density. Its symbol is <i>ρ</i>, the Greek letter “rho” (rhymes with “go”).</p>",
+       "eq": "<i>ρ</i> = <i>m</i>/<i>V</i>"
+      }
+     ],
+     "result": "<i>ρ</i> = <i>m</i>/<i>V</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>ρ</i>",
+       "means": "density",
+       "unit": "kg/m<sup>3</sup>"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>V</i>",
+       "means": "volume",
+       "unit": "m<sup>3</sup>"
+      }
+     ],
+     "when": "<p>For anything. If it’s hollow or mixed, use its total mass and total volume.</p>",
+     "sense": "<p>1,000 kg in 1 m<sup>3</sup>: that’s the box of water in the picture.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>You drink half the water in a bottle. What happens to the density of the water that’s left?</p>",
+     "choices": [
+      "It’s half as big",
+      "It doubles",
+      "It stays the same",
+      "You can’t tell without its mass"
+     ],
+     "answer": 2,
+     "explain": "<p><b>There’s half the mass in half the volume, so <i>m</i>/<i>V</i> is the same.</b></p><ul><li>“Half as big” forgets that the volume is halved too.</li><li>“Doubles” forgets that the mass is halved too.</li><li>You don’t need its mass. A sip and a poolful have the same density.</li></ul>"
+    },
+    {
+     "kind": "detail",
+     "title": "Units and typical densities",
+     "html": "<ul><li>Water: 1,000 kg/m<sup>3</sup>. That’s 1 kg in each liter, or 1 g in each cm<sup>3</sup> (1 g/cm<sup>3</sup>).</li><li>To go from g/cm<sup>3</sup> to kg/m<sup>3</sup>, multiply by 1,000.</li><li>Air: about 1.2 kg/m<sup>3</sup>. Steel: about 7,800 kg/m<sup>3</sup>.</li><li>The exam’s equation sheet prints <i>ρ</i> = <i>m</i>/<i>V</i>, but no densities. The question gives them.</li><li>Don’t mix up <i>ρ</i> (density) with <i>p</i> (momentum), or <i>V</i> (volume) with <i>v</i> (speed).</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>ρ</i> = <i>m</i>/<i>V</i>",
+     "intro": "<p>Multiply both sides by <i>V</i> to get <i>m</i> = <i>ρ</i><i>V</i>. Then divide by <i>ρ</i> to get <i>V</i> = <i>m</i>/<i>ρ</i>.</p>",
+     "items": [
+      {
+       "title": "The air in a room",
+       "situation": "<p>A room is 5 m long, 4 m wide and 2.5 m high. Air’s density is 1.2 kg/m<sup>3</sup>. What is the mass of the air?</p>",
+       "setup": [
+        "<i>V</i> = (5 m)(4 m)(2.5 m) = 50 m<sup>3</sup>",
+        "<i>m</i> = <i>ρ</i><i>V</i> = (1.2 kg/m<sup>3</sup>)(50 m<sup>3</sup>) = 60 kg"
+       ],
+       "note": "<p>As much as a person!</p>"
+      },
+      {
+       "title": "A block in grams and centimeters",
+       "situation": "<p>A 270 g block is 2 cm × 5 cm × 10 cm. Find its density in kg/m<sup>3</sup>.</p>",
+       "setup": [
+        "<i>V</i> = (2 cm)(5 cm)(10 cm) = 100 cm<sup>3</sup>",
+        "<i>ρ</i> = (270 g)/(100 cm<sup>3</sup>) = 2.7 g/cm<sup>3</sup>",
+        "<i>ρ</i> = 2.7 × 1,000 kg/m<sup>3</sup> = 2,700 kg/m<sup>3</sup>"
+       ],
+       "note": "<p>That matches aluminum.</p>"
+      },
+      {
+       "title": "A jug of oil",
+       "situation": "<p>Cooking oil’s density is 900 kg/m<sup>3</sup>. How many liters is 4.5 kg of oil?</p>",
+       "setup": [
+        "<i>V</i> = <i>m</i>/<i>ρ</i> = (4.5 kg)/(900 kg/m<sup>3</sup>) = 0.0050 m<sup>3</sup>",
+        "(0.0050 m<sup>3</sup>)(1,000 L per m<sup>3</sup>) = 5.0 L"
+       ]
+      },
+      {
+       "title": "How much does water weigh?",
+       "situation": "<p>Water of density <i>ρ</i> fills a tank of volume <i>V</i>. Write its weight using <i>ρ</i>, <i>V</i> and <i>g</i>.</p>",
+       "setup": [
+        "<i>F</i><sub>g</sub> = <i>m</i><i>g</i> (topic 2.6), and <i>m</i> = <i>ρ</i><i>V</i>",
+        "<i>F</i><sub>g</sub> = <i>ρ</i><i>V</i><i>g</i>"
+       ],
+       "note": "<p>You’ll use a fluid’s weight, <i>ρ</i><i>V</i><i>g</i>, all through this unit.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "more": true,
+     "title": "Mistake: “1 m = 100 cm, so 1 m<sup>3</sup> = 100 cm<sup>3</sup>”",
+     "html": "<p>A cubic meter is 100 cm wide, 100 cm deep <em>and</em> 100 cm tall. So 1 m<sup>3</sup> = 100 × 100 × 100 = 1,000,000 cm<sup>3</sup>.</p>"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "title": "Why 1 g/cm<sup>3</sup> is 1,000 kg/m<sup>3</sup>",
+     "work": true,
+     "start": "<p>Start with 1 g/cm<sup>3</sup>, and change one unit at a time.</p>",
+     "steps": [
+      {
+       "text": "<p>A gram is a thousandth of a kilogram.</p>",
+       "eq": "1 g = 0.001 kg"
+      },
+      {
+       "text": "<p>A cubic meter is 100 cm along each side.</p>",
+       "eq": "1 m<sup>3</sup> = (100 cm)(100 cm)(100 cm) = 1,000,000 cm<sup>3</sup>"
+      },
+      {
+       "text": "<p>Every cm<sup>3</sup> has 0.001 kg in it. Multiply by how many cm<sup>3</sup> fill 1 m<sup>3</sup>.</p>",
+       "eq": "(0.001 kg)(1,000,000) = 1,000 kg"
+      }
+     ],
+     "result": "1 g/cm<sup>3</sup> = 1,000 kg/m<sup>3</sup>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "g/cm<sup>3</sup>",
+       "means": "grams in each cubic centimeter"
+      },
+      {
+       "sym": "kg/m<sup>3</sup>",
+       "means": "kilograms in each cubic meter"
+      }
+     ],
+     "when": "<p>Always. To go back, divide by 1,000.</p>",
+     "sense": "<p>Aluminum: 2.7 g/cm<sup>3</sup> is 2,700 kg/m<sup>3</sup>.</p>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: a bigger cube, a rock in water, equal masses",
+     "intro": "<p>The same equation in three more situations.</p>",
+     "items": [
+      {
+       "title": "A cube twice as wide",
+       "situation": "<p>A solid cube has mass <i>m</i>. A second cube of the same material is twice as wide. What is its mass?</p>",
+       "setup": [
+        "twice as wide, twice as deep, twice as tall",
+        "volume: 2 × 2 × 2 = 8 times as big",
+        "same <i>ρ</i>, so mass = 8<i>m</i>"
+       ],
+       "note": "<p>Same material, same density. So the mass grows as much as the volume does.</p>"
+      },
+      {
+       "title": "A rock with an odd shape",
+       "situation": "<p>A measuring cup has 300 cm<sup>3</sup> of water in it. You drop in a 100 g rock. It sinks, and the water level rises to 340 cm<sup>3</sup>. Find the rock’s density.</p>",
+       "setup": [
+        "<i>V</i> = 340 cm<sup>3</sup> − 300 cm<sup>3</sup> = 40 cm<sup>3</sup>",
+        "<i>ρ</i> = (100 g)/(40 cm<sup>3</sup>) = 2.5 g/cm<sup>3</sup> = 2,500 kg/m<sup>3</sup>"
+       ],
+       "note": "<p>The rock pushes aside exactly its own volume of water. (1 mL on a measuring cup is 1 cm<sup>3</sup>.)</p>"
+      },
+      {
+       "title": "Equal masses",
+       "situation": "<p>Blocks A and B have the same mass. A is 3 times as dense as B. Compare their volumes.</p>",
+       "setup": [
+        "<i>V</i><sub>B</sub> = <i>m</i>/<i>ρ</i><sub>B</sub>",
+        "<i>V</i><sub>A</sub> = <i>m</i>/(3<i>ρ</i><sub>B</sub>) = ⅓<i>V</i><sub>B</sub>"
+       ],
+       "note": "<p>Three times as dense, so it needs only a third of the space.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Read density from a graph",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>Put mass on the vertical axis and volume on the horizontal axis. Slope is rise ÷ run: here, mass added ÷ volume added. So <b>the slope is the density</b>.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Pour, and watch the graph",
+     "intro": "<p>The scale under the tub shows only the liquid’s mass. Choose how much liquid, and which: 1,000 kg/m<sup>3</sup> is water, and 1,400 kg/m<sup>3</sup> is honey.</p>",
+     "params": [
+      {
+       "id": "L",
+       "label": "Volume of liquid",
+       "min": 5,
+       "max": 40,
+       "step": 5,
+       "value": 10,
+       "unit": "L"
+      },
+      {
+       "id": "r",
+       "label": "Density of the liquid",
+       "sym": "<i>ρ</i>",
+       "min": 800,
+       "max": 1400,
+       "step": 200,
+       "value": 1000,
+       "unit": "kg/m³"
+      }
+     ],
+     "values": [
+      {
+       "id": "V",
+       "label": "Volume",
+       "sym": "<i>V</i>",
+       "expr": "L/1000",
+       "unit": "m³",
+       "digits": 3
+      },
+      {
+       "id": "m",
+       "label": "Mass",
+       "sym": "<i>m</i>",
+       "expr": "r*V",
+       "unit": "kg",
+       "digits": 0
+      },
+      {
+       "id": "q",
+       "label": "Mass ÷ volume",
+       "sym": "<i>m</i>/<i>V</i>",
+       "expr": "m/V",
+       "unit": "kg/m³",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Mass against volume. The chosen liquid gives a straight line from zero with slope {r|0} kg/m³; a dashed line shows water. The point is at {V|3} m³ and {m|0} kg.",
+       "xLabel": "Volume (m³)",
+       "yLabel": "Mass (kg)",
+       "x": {
+        "min": 0,
+        "max": 0.04,
+        "ticks": [
+         0,
+         0.01,
+         0.02,
+         0.03,
+         0.04
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 60,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50,
+         60
+        ]
+       },
+       "curves": [
+        {
+         "name": "this liquid",
+         "y": "r*x"
+        },
+        {
+         "name": "water",
+         "y": "1000*x",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "V",
+         "y": "m",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A tub with {L|0} liters of liquid stands on a scale that reads {m|0} kg.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           14,
+           26.0
+          ],
+          [
+           14,
+           26.0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           214,
+           194
+          ],
+          [
+           214,
+           194
+          ]
+         ]
+        },
+        {
+         "k": "fluid",
+         "x": 70,
+         "y": "=150-2.4*L",
+         "w": 90,
+         "h": "=2.4*L",
+         "walls": true,
+         "rim": "=2.4*(47-L)"
+        },
+        {
+         "k": "rect",
+         "x": 52,
+         "y": 151,
+         "w": 126,
+         "h": 30,
+         "label": "{m|0} kg"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           58,
+           126.0
+          ],
+          [
+           70,
+           126.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 126.0,
+         "text": "10 L",
+         "size": 12,
+         "anchor": "end",
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           58,
+           102.0
+          ],
+          [
+           70,
+           102.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 102.0,
+         "text": "20 L",
+         "size": 12,
+         "anchor": "end",
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           58,
+           78.0
+          ],
+          [
+           70,
+           78.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 78.0,
+         "text": "30 L",
+         "size": 12,
+         "anchor": "end",
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           58,
+           54.0
+          ],
+          [
+           70,
+           54.0
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 52,
+         "y": 54.0,
+         "text": "40 L",
+         "size": 12,
+         "anchor": "end",
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "L",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. The point climbs the line. Mass and volume grow together, but mass ÷ volume never changes.</p>",
+      "<p>Press Reset, then raise <i>ρ</i> to 1,400 kg/m<sup>3</sup>. The same 10 liters now have a mass of 14 kg, not 10 kg, and the line is steeper.</p>"
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "The bucket is on the scale too",
+     "problem": "<p>A bucket stands on a scale. You pour in cooking oil and graph what the scale reads.</p><p>(a) What is the oil’s density?<br>(b) Why does the line start at 2 kg?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Scale reading against volume of oil: points on a straight line that starts at 2 kg when there is no oil, passes 11 kg at 0.01 cubic meters and reaches 20 kg at 0.02 cubic meters.",
+       "xLabel": "Volume of oil (m³)",
+       "yLabel": "Scale reading (kg)",
+       "x": {
+        "min": 0,
+        "max": 0.02,
+        "ticks": [
+         0,
+         0.005,
+         0.01,
+         0.015,
+         0.02
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 20,
+        "ticks": [
+         0,
+         2,
+         5,
+         10,
+         15,
+         20
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           2
+          ],
+          [
+           0.005,
+           6.5
+          ],
+          [
+           0.01,
+           11
+          ],
+          [
+           0.015,
+           15.5
+          ],
+          [
+           0.02,
+           20
+          ]
+         ],
+         "mode": "points line"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>(a) Read two points on the line: (0, 2 kg) and (0.020 m<sup>3</sup>, 20 kg).</p>",
+      "<p>Slope = rise ÷ run = (20 kg − 2 kg)/(0.020 m<sup>3</sup> − 0) = (18 kg)/(0.020 m<sup>3</sup>) = 900 kg/m<sup>3</sup>.</p>",
+      "<p>(b) With no oil, the scale still reads 2 kg. That’s the bucket.</p>"
+     ],
+     "answer": "<p>(a) 900 kg/m<sup>3</sup>, a little less than water.<br>(b) The empty bucket’s mass is 2 kg.</p><p>Don’t just divide 20 kg by 0.020 m<sup>3</sup>. That counts the bucket as oil.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: which blocks are the same material?",
+     "q": "<p>The graph shows the mass and volume of four solid blocks. Which two could be made of the same material?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Mass against volume for four blocks. P: 10 cubic centimeters, 40 g. Q: 20 cubic centimeters, 40 g. R: 40 cubic centimeters, 80 g. S: 40 cubic centimeters, 120 g.",
+       "xLabel": "Volume (cm³)",
+       "yLabel": "Mass (g)",
+       "x": {
+        "min": 0,
+        "max": 50,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 140,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80,
+         100,
+         120,
+         140
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           10,
+           40
+          ],
+          [
+           20,
+           40
+          ],
+          [
+           40,
+           80
+          ],
+          [
+           40,
+           120
+          ]
+         ],
+         "mode": "points"
+        }
+       ],
+       "marks": [
+        {
+         "x": 10,
+         "y": 40,
+         "text": "P"
+        },
+        {
+         "x": 20,
+         "y": 40,
+         "text": "Q"
+        },
+        {
+         "x": 40,
+         "y": 80,
+         "text": "R"
+        },
+        {
+         "x": 40,
+         "y": 120,
+         "text": "S"
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "P and Q",
+      "Q and R",
+      "R and S",
+      "None, because no two match in both mass and volume"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Q is (40 g)/(20 cm<sup>3</sup>) = 2 g/cm<sup>3</sup>, and R is (80 g)/(40 cm<sup>3</sup>) = 2 g/cm<sup>3</sup>. One straight line from zero goes through both.</b></p><ul><li>P and Q match only in mass. P is twice as dense.</li><li>R and S match only in volume.</li><li>“None” forgets that a small piece and a big piece of one material have the same density.</li></ul>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: measure a liquid’s density",
+     "html": "<ul><li><b>Set up.</b> Put an empty graduated cylinder on a scale, and write down its mass.</li><li><b>Change</b> the volume of liquid, in at least five steps. <b>Measure</b> the volume and the total mass each time.</li><li><b>Graph</b> mass (vertical) against volume (horizontal), and draw the best-fit line. Its slope is the density.</li><li><b>Forgot to subtract the cylinder?</b> The slope is still right. The line just starts higher.</li><li><b>Watch out.</b> Read the liquid’s level at eye height, at the lowest part of its curved surface. Wipe up drops: they add mass but not volume.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Hollow or mixed? Use the average",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Drawn to the same scale: a small solid cube of steel that takes up 0.04 liters, and a tall sealed steel bottle with thin walls and air inside that takes up 1.2 liters.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 260,
+         "y": 140
+        },
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           72,
+           123
+          ],
+          [
+           89,
+           123
+          ],
+          [
+           89,
+           140
+          ],
+          [
+           72,
+           140
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           168.5,
+           140
+          ],
+          [
+           168.5,
+           48.0
+          ],
+          [
+           181,
+           32.0
+          ],
+          [
+           181,
+           20
+          ],
+          [
+           199,
+           20
+          ],
+          [
+           199,
+           32.0
+          ],
+          [
+           211.5,
+           48.0
+          ],
+          [
+           211.5,
+           140
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "none",
+         "pts": [
+          [
+           171.0,
+           137.5
+          ],
+          [
+           171.0,
+           48.75
+          ],
+          [
+           183.5,
+           32.75
+          ],
+          [
+           183.5,
+           22.5
+          ],
+          [
+           196.5,
+           22.5
+          ],
+          [
+           196.5,
+           32.75
+          ],
+          [
+           209.0,
+           48.75
+          ],
+          [
+           209.0,
+           137.5
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 179,
+         "y": 13,
+         "w": 22,
+         "h": 9
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 94,
+         "text": "air",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 80.5,
+         "y": 160,
+         "text": "solid steel",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 80.5,
+         "y": 176,
+         "text": "takes up 0.04 L",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 160,
+         "text": "sealed steel bottle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 176,
+         "text": "takes up 1.2 L",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "The same 0.30 kg of steel, two ways. As a bottle, it takes up about 30 times as much space."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The bottle isn’t steel all the way through. So find its <b>average density</b>: total mass ÷ total volume. Count all the space it takes up, air and all. In topic 8.3, this number tells you what floats.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "A steel bottle, empty and part full",
+     "problem": "<p>A capped, empty steel bottle has a mass of 0.30 kg and takes up 0.0012 m<sup>3</sup> (1.2 L). The air in it has almost no mass.</p><p>(a) What is its average density?<br>(b) How much water must you put in to make its average density the same as water’s, 1,000 kg/m<sup>3</sup>?</p>",
+     "steps": [
+      "<p>(a) Total mass ÷ total volume = (0.30 kg)/(0.0012 m<sup>3</sup>) = 250 kg/m<sup>3</sup>.</p>",
+      "<p>(b) The water goes inside, so the total volume doesn’t change.</p>",
+      "<p>The total mass must be <i>m</i> = <i>ρ</i><i>V</i> = (1,000 kg/m<sup>3</sup>)(0.0012 m<sup>3</sup>) = 1.2 kg.</p>",
+      "<p>The bottle is 0.30 kg of that. The rest is water: 1.2 kg − 0.30 kg = 0.9 kg.</p>"
+     ],
+     "answer": "<p>(a) 250 kg/m<sup>3</sup>, though steel itself is about 7,800.<br>(b) 0.9 kg of water.</p>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Water on honey: the average isn’t halfway",
+     "problem": "<p>You pour 1.0 L of water (1,000 kg/m<sup>3</sup>) gently onto 3.0 L of honey (1,400 kg/m<sup>3</sup>). The water stays on top. What is the average density of everything in the jug?</p>",
+     "steps": [
+      "<p>Water: <i>m</i> = <i>ρ</i><i>V</i> = (1,000 kg/m<sup>3</sup>)(0.0010 m<sup>3</sup>) = 1.0 kg.</p>",
+      "<p>Honey: <i>m</i> = (1,400 kg/m<sup>3</sup>)(0.0030 m<sup>3</sup>) = 4.2 kg.</p>",
+      "<p>Total mass ÷ total volume = (5.2 kg)/(0.0040 m<sup>3</sup>) = 1,300 kg/m<sup>3</sup>.</p>"
+     ],
+     "answer": "<p>1,300 kg/m<sup>3</sup>. Halfway between the two densities would be 1,200. But there’s more honey than water, so the average is closer to honey’s.</p>"
+    }
+   ]
+  },
+  {
+   "title": "The ideal fluid",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two sealed syringes, each before and after the same push on its plunger. The gas is squashed to half its volume, and its particles end up closer together. The liquid keeps its volume: its particles were already touching, and its plunger has not moved.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 182,
+         "y": 61,
+         "w": 56,
+         "h": 81,
+         "surface": false
+        },
+        {
+         "k": "fluid",
+         "x": 256,
+         "y": 61,
+         "w": 56,
+         "h": 81,
+         "surface": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           36
+          ],
+          [
+           8,
+           142
+          ],
+          [
+           64,
+           142
+          ],
+          [
+           64,
+           36
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 9,
+         "y": 52,
+         "w": 54,
+         "h": 9
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           36.0,
+           52
+          ],
+          [
+           36.0,
+           21
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           22.0,
+           21
+          ],
+          [
+           50.0,
+           21
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           82,
+           36
+          ],
+          [
+           82,
+           142
+          ],
+          [
+           138,
+           142
+          ],
+          [
+           138,
+           36
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 83,
+         "y": 92.5,
+         "w": 54,
+         "h": 9
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           110.0,
+           92.5
+          ],
+          [
+           110.0,
+           61.5
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           96.0,
+           61.5
+          ],
+          [
+           124.0,
+           61.5
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "force",
+         "from": [
+          110.0,
+          23.5
+         ],
+         "to": [
+          110.0,
+          59.5
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           182,
+           36
+          ],
+          [
+           182,
+           142
+          ],
+          [
+           238,
+           142
+          ],
+          [
+           238,
+           36
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 183,
+         "y": 52,
+         "w": 54,
+         "h": 9
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           210.0,
+           52
+          ],
+          [
+           210.0,
+           21
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           196.0,
+           21
+          ],
+          [
+           224.0,
+           21
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           256,
+           36
+          ],
+          [
+           256,
+           142
+          ],
+          [
+           312,
+           142
+          ],
+          [
+           312,
+           36
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 257,
+         "y": 52,
+         "w": 54,
+         "h": 9
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           284.0,
+           52
+          ],
+          [
+           284.0,
+           21
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           270.0,
+           21
+          ],
+          [
+           298.0,
+           21
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "force",
+         "from": [
+          284.0,
+          -17
+         ],
+         "to": [
+          284.0,
+          19
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 20,
+         "y": 77.3,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 48,
+         "y": 73.8,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 36,
+         "y": 91.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 55,
+         "y": 103.8,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 18,
+         "y": 107.3,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 38,
+         "y": 117.9,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 54,
+         "y": 128.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 22,
+         "y": 130.2,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 92,
+         "y": 109.2,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 112,
+         "y": 109.2,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 129,
+         "y": 113.1,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 102,
+         "y": 119.8,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 121,
+         "y": 124.6,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 90,
+         "y": 129.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 107,
+         "y": 133.3,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 128,
+         "y": 134.3,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 232.5,
+         "y": 67.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 187.5,
+         "y": 124.8,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 232.5,
+         "y": 92.0,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 221.7,
+         "y": 120.8,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 221.3,
+         "y": 97.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 211.6,
+         "y": 136.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 200.6,
+         "y": 112.6,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 221.2,
+         "y": 67.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 232.5,
+         "y": 103.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 212.1,
+         "y": 114.1,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 187.5,
+         "y": 136.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 210.2,
+         "y": 102.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 187.5,
+         "y": 88.8,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 198.5,
+         "y": 101.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 199.6,
+         "y": 136.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 199.2,
+         "y": 124.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 198.2,
+         "y": 67.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 210.9,
+         "y": 125.2,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 232.5,
+         "y": 79.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 215.2,
+         "y": 77.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 222.6,
+         "y": 85.7,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 187.5,
+         "y": 67.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 232.5,
+         "y": 136.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 211.4,
+         "y": 90.1,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 187.5,
+         "y": 100.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 209.9,
+         "y": 67.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 199.1,
+         "y": 90.0,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 191.7,
+         "y": 77.9,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 232.5,
+         "y": 114.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 203.7,
+         "y": 78.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 222.4,
+         "y": 109.0,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 187.5,
+         "y": 112.9,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 222.2,
+         "y": 132.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 232.5,
+         "y": 125.7,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 306.5,
+         "y": 67.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 261.5,
+         "y": 124.8,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 306.5,
+         "y": 92.0,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 295.7,
+         "y": 120.8,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 295.3,
+         "y": 97.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 285.6,
+         "y": 136.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 274.6,
+         "y": 112.6,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 295.2,
+         "y": 67.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 306.5,
+         "y": 103.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 286.1,
+         "y": 114.1,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 261.5,
+         "y": 136.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 284.2,
+         "y": 102.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 261.5,
+         "y": 88.8,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 272.5,
+         "y": 101.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 273.6,
+         "y": 136.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 273.2,
+         "y": 124.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 272.2,
+         "y": 67.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 284.9,
+         "y": 125.2,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 306.5,
+         "y": 79.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 289.2,
+         "y": 77.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 296.6,
+         "y": 85.7,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 261.5,
+         "y": 67.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 306.5,
+         "y": 136.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 285.4,
+         "y": 90.1,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 261.5,
+         "y": 100.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 283.9,
+         "y": 67.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 273.1,
+         "y": 90.0,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 265.7,
+         "y": 77.9,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 306.5,
+         "y": 114.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 277.7,
+         "y": 78.5,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 296.4,
+         "y": 109.0,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 261.5,
+         "y": 112.9,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 296.2,
+         "y": 132.4,
+         "r": 5.5
+        },
+        {
+         "k": "ball",
+         "x": 306.5,
+         "y": 125.7,
+         "r": 5.5
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           64,
+           61
+          ],
+          [
+           148,
+           61
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           238,
+           61
+          ],
+          [
+           322,
+           61
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 36.0,
+         "y": 156,
+         "text": "before",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 110.0,
+         "y": 156,
+         "text": "pushed",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 210.0,
+         "y": 156,
+         "text": "before",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 284.0,
+         "y": 156,
+         "text": "pushed",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 73.0,
+         "y": 174,
+         "text": "gas",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 247.0,
+         "y": 174,
+         "text": "liquid",
+         "size": 12
+        }
+       ],
+       "caption": "The same push on two sealed syringes. Dashed line: where the plunger started. The gas squashes, because there is empty space between its particles. The liquid’s particles already touch, so it hardly changes."
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two pipes with fluid flowing to the right. In the honey, the velocity arrows are short next to the pipe’s walls and longest in the middle. In the ideal fluid, all the arrows have the same length.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 8,
+         "y": 22,
+         "w": 230,
+         "h": 64,
+         "surface": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           22
+          ],
+          [
+           238,
+           22
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           86
+          ],
+          [
+           238,
+           86
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 8,
+         "y": 11,
+         "text": "honey",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "kind": "vel",
+         "from": [
+          60,
+          28.4
+         ],
+         "to": [
+          108.6,
+          28.4
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "vel",
+         "from": [
+          60,
+          41.2
+         ],
+         "to": [
+          173.4,
+          41.2
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "vel",
+         "from": [
+          60,
+          54.0
+         ],
+         "to": [
+          195.0,
+          54.0
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "vel",
+         "from": [
+          60,
+          66.8
+         ],
+         "to": [
+          173.4,
+          66.8
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "vel",
+         "from": [
+          60,
+          79.6
+         ],
+         "to": [
+          108.6,
+          79.6
+         ]
+        },
+        {
+         "k": "fluid",
+         "x": 8,
+         "y": 116,
+         "w": 230,
+         "h": 64,
+         "surface": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           116
+          ],
+          [
+           238,
+           116
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           180
+          ],
+          [
+           238,
+           180
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 8,
+         "y": 105,
+         "text": "ideal fluid",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "kind": "vel",
+         "from": [
+          60,
+          122.4
+         ],
+         "to": [
+          151.8,
+          122.4
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "vel",
+         "from": [
+          60,
+          135.2
+         ],
+         "to": [
+          151.8,
+          135.2
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "vel",
+         "from": [
+          60,
+          148.0
+         ],
+         "to": [
+          151.8,
+          148.0
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "vel",
+         "from": [
+          60,
+          160.8
+         ],
+         "to": [
+          151.8,
+          160.8
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "vel",
+         "from": [
+          60,
+          173.6
+         ],
+         "to": [
+          151.8,
+          173.6
+         ]
+        }
+       ],
+       "caption": "Green arrows show velocity. Honey drags on the pipe and on itself, so it’s slow at the edges. An ideal fluid doesn’t drag, so it all moves together."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>An <b>ideal fluid</b> is a simple model, like the ideal spring in topic 2.8:</p><ul><li>It’s <b>incompressible</b>: you can’t squash it into less space. So its density never changes.</li><li>It has no <b>viscosity</b>. That’s friction inside a fluid, as its layers rub past each other. With none, no mechanical energy is lost to rubbing (topic 3.4).</li></ul><p>Water is close to ideal. Honey isn’t, and neither is a gas that gets squashed. On the exam, treat every fluid as ideal unless you’re told otherwise.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “thick” means dense",
+     "html": "<p>Oil pours more slowly than water, so people call it “thicker.” That’s viscosity. But oil is <em>less</em> dense: 900 kg/m<sup>3</sup> against 1,000.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A sealed syringe is full of an ideal fluid. You push the plunger harder and harder. What happens to the fluid’s volume and density?</p>",
+     "choices": [
+      "Neither one changes",
+      "The volume shrinks and the density grows",
+      "The volume stays the same and the density grows",
+      "The volume shrinks and the density stays the same"
+     ],
+     "answer": 0,
+     "explain": "<p><b>It can’t be squashed, so <i>V</i> stays the same. No fluid gets in or out, so <i>m</i> stays the same. Then <i>m</i>/<i>V</i> does too.</b></p><ul><li>Shrinking volume, growing density: that’s a gas.</li><li>A harder push doesn’t add mass.</li><li>If the volume did shrink, the density would have to grow.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Rank the densities”:</b> compare mass ÷ volume, not mass alone.</li><li><b>“Use the graph”:</b> get the slope from two points on the best-fit line. Give units.</li><li><b>“Design an experiment”:</b> measure the mass of five or more volumes of the liquid. Graph them: the slope is the density.</li><li><b>“Justify”:</b> say what stays the same. “Same material, so <i>ρ</i> is the same. The volume doubled, so the mass doubled.”</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: is cold honey a fluid?",
+     "q": "<p>You tip a jar of cold honey. At first it hardly moves. An hour later, it has spread out and has a level top. Is it a fluid?</p>",
+     "choices": [
+      "No, because it held its shape at first",
+      "Yes, because it ends up with the shape of the jar",
+      "No, because it’s too dense to be a fluid",
+      "Yes, because it’s an ideal fluid"
+     ],
+     "answer": 1,
+     "explain": "<p><b>It has no fixed shape of its own. It’s just slow, because its viscosity is high.</b></p><ul><li>It never held its shape. It was already flowing, slowly.</li><li>Density doesn’t decide what’s a fluid. Mercury, a liquid metal, is denser than steel.</li><li>An ideal fluid has <em>no</em> viscosity, and honey has a lot.</li></ul>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "A <b>fluid</b> has no fixed shape of its own. Liquids and gases are fluids: their particles aren’t locked in place.",
+  "<b>Density</b> is mass ÷ volume, <i>ρ</i> = <i>m</i>/<i>V</i>. It depends on the material, not the amount.",
+  "Water: 1,000 kg/m<sup>3</sup>, or 1 g/cm<sup>3</sup>.",
+  "On a graph of mass (vertical) against volume (horizontal), the slope is the density.",
+  "Hollow or mixed? Average density = total mass ÷ total volume.",
+  "An <b>ideal fluid</b> is incompressible (its density never changes) and has no viscosity."
+ ],
+ "vocab": [
+  {
+   "term": "fluid",
+   "def": "A liquid or a gas: any material with no fixed shape of its own."
+  },
+  {
+   "term": "density",
+   "def": "Mass ÷ volume: how much mass is in each cubic meter."
+  },
+  {
+   "term": "incompressible",
+   "def": "Can’t be squashed into a smaller volume."
+  },
+  {
+   "term": "viscosity",
+   "def": "Friction inside a fluid, as its layers rub past each other."
+  },
+  {
+   "term": "ideal fluid",
+   "def": "A model of a fluid: incompressible, with no viscosity."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What is a fluid? Is air one?</p>",
+   "a": "<p>Any material with no fixed shape of its own: liquids, and gases like air.</p>"
+  },
+  {
+   "q": "<p>Think about particles. Why does ice keep its shape, while water and air don’t?</p>",
+   "a": "<p>In ice, each particle is locked in place. In water, they slide past each other. In air, they’re far apart and hardly pull on each other.</p>"
+  },
+  {
+   "q": "<p>What is density? Give its equation and its units.</p>",
+   "a": "<p>How much mass is in each cubic meter: <i>ρ</i> = <i>m</i>/<i>V</i>, in kg/m<sup>3</sup>.</p>"
+  },
+  {
+   "q": "<p>You cut a gold bar in half. What happens to its density?</p>",
+   "a": "<p>Nothing. Half the mass in half the volume is the same density.</p>"
+  },
+  {
+   "q": "<p>What is water’s density in kg/m<sup>3</sup> and in g/cm<sup>3</sup>?</p>",
+   "a": "<p>1,000 kg/m<sup>3</sup>, which is 1 g/cm<sup>3</sup>.</p>"
+  },
+  {
+   "q": "<p>On a graph of mass (vertical) against volume (horizontal), what is the slope? What if the empty container was on the scale too?</p>",
+   "a": "<p>The slope is the density. The container moves the whole line up, but the slope stays the same.</p>"
+  },
+  {
+   "q": "<p>How do you find the average density of a sealed bottle with air inside?</p>",
+   "a": "<p>Total mass ÷ total volume. Count all the space it takes up, air and all.</p>"
+  },
+  {
+   "q": "<p>What two things make a fluid ideal?</p>",
+   "a": "<p>It’s incompressible, so its density never changes. And it has no viscosity: no friction inside it.</p>"
+  },
+  {
+   "q": "<p>Oil pours more slowly than water. Is it denser?</p>",
+   "a": "<p>No, it’s less dense. It pours slowly because it has more viscosity (friction inside it).</p>"
+  },
+  {
+   "q": "<p>A fluid has density <i>ρ</i> and volume <i>V</i>. What is its weight?</p>",
+   "a": "<p>Its mass is <i>m</i> = <i>ρ</i><i>V</i>, so its weight is <i>m</i><i>g</i> = <i>ρ</i><i>V</i><i>g</i>.</p>"
+  }
+ ]
+}

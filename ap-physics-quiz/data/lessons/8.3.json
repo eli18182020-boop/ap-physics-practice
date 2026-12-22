@@ -1,0 +1,1790 @@
+{
+ "topic": "8.3",
+ "unit": 8,
+ "title": "Fluids and Newton’s Laws",
+ "v": 3,
+ "minutes": 17,
+ "intro": "<p>Push a beach ball under water, then let go. It shoots back up. Let go of a stone, and it sinks.</p><p>So does water push up on the ball, but not on the stone? No, it pushes up on both. If they’re the same size and both under water, the pushes are even equal. Why does water push up at all? And how hard?</p>",
+ "goals": [
+  "Tell when a piece of fluid changes its velocity.",
+  "Explain why a fluid pushes objects up.",
+  "Find the buoyant force with <i>F</i><sub>b</sub> = <i>ρVg</i>.",
+  "Predict if an object floats, and how much of it is under.",
+  "Use Σ<i>F</i> = <i>ma</i> for objects in a fluid."
+ ],
+ "before": [
+  "2.2",
+  "2.4",
+  "2.5",
+  "8.1",
+  "8.2"
+ ],
+ "sections": [
+  {
+   "title": "A cube of water that stays put",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A tank of still water. Dashed lines mark out one cube of the water. Two equally long arrows act on it: 10 newtons up from the water around it, and 10 newtons down from gravity.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 10,
+         "y": 20,
+         "w": 300,
+         "h": 166,
+         "walls": true,
+         "rim": 14
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           77.0,
+           75
+          ],
+          [
+           123.0,
+           75
+          ],
+          [
+           123.0,
+           121
+          ],
+          [
+           77.0,
+           121
+          ],
+          [
+           77.0,
+           75
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 100,
+         "y": 98.0,
+         "text": "water",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          100,
+          75
+         ],
+         "to": [
+          100,
+          37
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          100,
+          121
+         ],
+         "to": [
+          100,
+          159
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 110,
+         "y": 46,
+         "text": "10 N: the water around it",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 110,
+         "y": 152,
+         "text": "10 N: gravity",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "The cube isn’t a container. It’s a piece of the water, marked with dashed lines."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Look at one cube of water inside a tank of still water. It’s 10 cm on each side. That’s 1 liter of water, with a mass of 1 kg (topic 8.1). So gravity pulls it down with 10 N. (We use <i>g</i> = 10 N/kg.)</p><p>But the cube doesn’t sink. It stays at rest, so the forces on it balance (topic 2.4). Something must push it up with 10 N. Only one thing touches it: the water around it.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Newton’s laws work inside a fluid",
+     "html": "<p>Newton’s laws work for every particle in a fluid, and for any piece of the fluid you pick:</p><ul><li>If the forces on it balance, its velocity stays the same.</li><li>If they don’t, its velocity changes.</li></ul><p>What the whole fluid does comes from its particles pushing on each other, plus forces from outside: gravity, the walls, your hand.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>For which piece of water is the net force <b>not</b> zero?</p>",
+     "choices": [
+      "One at rest at the bottom of a deep pool",
+      "One moving along a straight, level pipe at a steady speed",
+      "One speeding up as you squeeze it out of a bottle",
+      "One at rest in the middle of a glass"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Its velocity is changing, so the forces on it can’t balance.</b> The pressure behind it is greater than the pressure in front.</p><ul><li>Pool: the pressure is high, but at rest means balanced.</li><li>Pipe: it moves, but its velocity stays the same.</li><li>Glass: the water around it holds it up.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Why the push is up",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The dashed cube of water. Its top is 10 cm below the surface and its bottom is 20 cm below. Arrows show the water pushing on each face. On the top they are short and point down: 1,000 pascals. On the bottom they are twice as long and point up: 2,000 pascals. On the left and right sides they get longer with depth and match each other.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 10,
+         "y": 24,
+         "w": 310,
+         "h": 196,
+         "walls": true,
+         "rim": 14
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           140.0,
+           84
+          ],
+          [
+           200.0,
+           84
+          ],
+          [
+           200.0,
+           144
+          ],
+          [
+           140.0,
+           144
+          ],
+          [
+           140.0,
+           84
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 114.0,
+         "text": "water",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          60
+         ],
+         "to": [
+          150,
+          84
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          150,
+          192
+         ],
+         "to": [
+          150,
+          144
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          170,
+          60
+         ],
+         "to": [
+          170,
+          84
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          170,
+          192
+         ],
+         "to": [
+          170,
+          144
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          190,
+          60
+         ],
+         "to": [
+          190,
+          84
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          190,
+          192
+         ],
+         "to": [
+          190,
+          144
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          111.2,
+          96
+         ],
+         "to": [
+          140,
+          96
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          228.8,
+          96
+         ],
+         "to": [
+          200,
+          96
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          104.0,
+          114
+         ],
+         "to": [
+          140,
+          114
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          236.0,
+          114
+         ],
+         "to": [
+          200,
+          114
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          96.8,
+          132
+         ],
+         "to": [
+          140,
+          132
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          243.2,
+          132
+         ],
+         "to": [
+          200,
+          132
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           50,
+           84
+          ],
+          [
+           136,
+           84
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           24,
+           144
+          ],
+          [
+           136,
+           144
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          58,
+          24
+         ],
+         "to": [
+          58,
+          84
+         ]
+        },
+        {
+         "k": "text",
+         "x": 66,
+         "y": 54,
+         "text": "10 cm",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          32,
+          24
+         ],
+         "to": [
+          32,
+          144
+         ]
+        },
+        {
+         "k": "text",
+         "x": 40,
+         "y": 124,
+         "text": "20 cm",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 204,
+         "y": 70,
+         "text": "1,000 Pa",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 204,
+         "y": 174,
+         "text": "2,000 Pa",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "The water around the cube pushes on it from all sides. Deeper means more pressure, so longer arrows."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Where does that 10 N come from? The water’s particles keep hitting every face. Pressure is <i>ρgh</i> (topic 8.2), so it’s greater at the bottom, which is deeper. Force = pressure × area, and each face is (0.1 m)(0.1 m) = 0.01 m<sup>2</sup>.</p><ul><li>Top: (1,000 Pa)(0.01 m<sup>2</sup>) = 10 N, down</li><li>Bottom: (2,000 Pa)(0.01 m<sup>2</sup>) = 20 N, up</li><li>Sides: equal pushes from opposite sides, so they cancel</li></ul><p>Add them up: 10 N, up. It’s the same 10 N!</p>"
+    },
+    {
+     "kind": "key",
+     "title": "The buoyant force",
+     "html": "<p>A fluid’s particles push on every part of an object’s surface. Added together, those pushes make one net force, up. That’s the <b>buoyant force</b>, <i>F</i><sub>b</sub>.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Where the 1,000 Pa comes from",
+     "html": "<p>At 10 cm deep, <i>ρgh</i> = (1,000 kg/m<sup>3</sup>)(10 N/kg)(0.10 m) = 1,000 Pa. (<i>ρ</i>, “rho,” is the water’s density.) That’s <b>gauge pressure</b>: the water’s part only.</p><p>The air above adds the same extra pressure to every face, so it cancels.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Swap the water for something else",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three cubes of the same size, side by side at the same depth in one tank: a cube of the water, a wood cube and a stone cube. The arrow up is the same on all three: 10 newtons. The arrows down are different: 10 newtons for the water, 6 newtons for the wood and 25 newtons for the stone.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 8,
+         "y": 18,
+         "w": 326,
+         "h": 176,
+         "walls": true,
+         "rim": 14
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40.0,
+           58
+          ],
+          [
+           80.0,
+           58
+          ],
+          [
+           80.0,
+           98
+          ],
+          [
+           40.0,
+           98
+          ],
+          [
+           40.0,
+           58
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 78.0,
+         "text": "water",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          60,
+          58
+         ],
+         "to": [
+          60,
+          30.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          60,
+          98
+         ],
+         "to": [
+          60,
+          126.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 69,
+         "y": 43,
+         "text": "10 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 69,
+         "y": 119.0,
+         "text": "10 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "block",
+         "x": 166,
+         "y": 78.0,
+         "w": 40,
+         "h": 40
+        },
+        {
+         "k": "text",
+         "x": 166,
+         "y": 78,
+         "text": "wood",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          166,
+          58
+         ],
+         "to": [
+          166,
+          30.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          166,
+          98
+         ],
+         "to": [
+          166,
+          114.8
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 175,
+         "y": 43,
+         "text": "10 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 175,
+         "y": 107.8,
+         "text": "6 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "block",
+         "x": 272,
+         "y": 78.0,
+         "w": 40,
+         "h": 40
+        },
+        {
+         "k": "text",
+         "x": 272,
+         "y": 78,
+         "text": "stone",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          272,
+          58
+         ],
+         "to": [
+          272,
+          30.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          272,
+          98
+         ],
+         "to": [
+          272,
+          168.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 281,
+         "y": 43,
+         "text": "10 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 281,
+         "y": 161.0,
+         "text": "25 N",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "Up: the water’s push. Down: gravity."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Take that cube of water away. Put a cube of wood or stone in the same place. How hard does the water push it up?</p><p>The water around it can’t tell the difference. The water’s particles hit the same faces, at the same depths, just as hard. So the push is still 10 N: exactly enough to hold up the water that was there before.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Archimedes’ principle",
+     "html": "<p>The buoyant force on an object equals the <b>weight of the fluid it displaces</b>. (“Displaces” means pushes out of the way.)</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>F</i><sub>b</sub> = <i>ρVg</i> comes from",
+     "start": "<p>An object displaces a volume <i>V</i> of fluid. How much does that fluid weigh?</p>",
+     "steps": [
+      {
+       "text": "<p>The buoyant force is that weight: mass × <i>g</i> (topic 2.6).</p>",
+       "eq": "<i>F</i><sub>b</sub> = <i>m</i><sub>fluid</sub> <i>g</i>"
+      },
+      {
+       "text": "<p>Mass is density × volume (topic 8.1). The density here is the fluid’s.</p>",
+       "eq": "<i>m</i><sub>fluid</sub> = <i>ρV</i>"
+      },
+      {
+       "text": "<p>Put that in.</p>",
+       "eq": "<i>F</i><sub>b</sub> = <i>ρVg</i>"
+      }
+     ],
+     "result": "<i>F</i><sub>b</sub> = <i>ρVg</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>b</sub>",
+       "means": "buoyant force",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>ρ</i>",
+       "means": "density of the <b>fluid</b>",
+       "unit": "kg/m<sup>3</sup>"
+      },
+      {
+       "sym": "<i>V</i>",
+       "means": "volume of fluid displaced",
+       "unit": "m<sup>3</sup>"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "gravitational field strength",
+       "unit": "N/kg"
+      }
+     ],
+     "when": "<p>The fluid is at rest, has the same density all through it, and can get under the object.</p>",
+     "sense": "<p>Our cube: <i>V</i> = (0.1 m)<sup>3</sup> = 0.001 m<sup>3</sup>, so <i>F</i><sub>b</sub> = (1,000 kg/m<sup>3</sup>)(0.001 m<sup>3</sup>)(10 N/kg) = 10 N.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: using the object’s density",
+     "html": "<p>In <i>ρVg</i>, <i>ρ</i> is the density of the <em>fluid</em>, not the object. You’re weighing the displaced fluid.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A steel ball and a plastic ball are the same size. You hold both fully under water. On which one is the buoyant force larger?</p>",
+     "choices": [
+      "The plastic ball, because plastic floats",
+      "The steel ball, because it’s heavier",
+      "The plastic ball, because sinking objects get no push",
+      "Neither. It’s the same on both"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Same size, so they displace the same amount of water and get the same <i>F</i><sub>b</sub>.</b></p><ul><li>The plastic ball floats because it weighs less than that water, not because it’s pushed harder.</li><li>The ball’s own weight isn’t in <i>ρVg</i>.</li><li>Sinking things get a push too, just not enough.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "title": "The same rule from pressure alone",
+     "start": "<p>A block with straight sides is under the surface. Its height is <i>H</i>. Its top and bottom each have area <i>A</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>The fluid pushes up on the bottom and down on the top. The sides cancel.</p>",
+       "eq": "<i>F</i><sub>b</sub> = <i>F</i><sub>bottom</sub> − <i>F</i><sub>top</sub>"
+      },
+      {
+       "text": "<p>Force = pressure × area. (Capital <i>P</i> is pressure.)</p>",
+       "eq": "<i>F</i><sub>b</sub> = <i>P</i><sub>bottom</sub><i>A</i> − <i>P</i><sub>top</sub><i>A</i>"
+      },
+      {
+       "text": "<p>Both parts have <i>A</i>, so pull it out in front.</p>",
+       "eq": "<i>F</i><sub>b</sub> = <i>A</i>(<i>P</i><sub>bottom</sub> − <i>P</i><sub>top</sub>)"
+      },
+      {
+       "text": "<p>The bottom is deeper by <i>H</i>. So its pressure is greater by <i>ρg</i><i>H</i> (topic 8.2).</p>",
+       "eq": "<i>F</i><sub>b</sub> = <i>A</i>(<i>ρg</i><i>H</i>)"
+      },
+      {
+       "text": "<p>Area × height is the block’s volume: <i>A</i><i>H</i> = <i>V</i>.</p>",
+       "eq": "<i>F</i><sub>b</sub> = <i>ρVg</i>"
+      }
+     ],
+     "result": "<i>F</i><sub>b</sub> = <i>ρVg</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>b</sub>",
+       "means": "buoyant force",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>ρ</i>",
+       "means": "density of the fluid",
+       "unit": "kg/m<sup>3</sup>"
+      },
+      {
+       "sym": "<i>V</i>",
+       "means": "volume of the block, all of it under",
+       "unit": "m<sup>3</sup>"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "gravitational field strength",
+       "unit": "N/kg"
+      }
+     ],
+     "when": "<p>The fluid is at rest and has the same density all through it. The swap idea shows that the rule works for any shape.</p>"
+    },
+    {
+     "kind": "detail",
+     "more": true,
+     "title": "When the rule fails: stuck to the bottom",
+     "html": "<p>Press a suction cup onto the bottom of a pool, so that no water gets under it. Now no water pushes up on it from below. The water above only pushes it down.</p><p>So <i>F</i><sub>b</sub> = <i>ρVg</i> doesn’t work here. The fluid has to reach the underside.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Only the part underwater counts",
+   "blocks": [
+    {
+     "kind": "demo",
+     "title": "Lower a cube into the water",
+     "intro": "<p>You lower the stone cube on a string. It’s 10 cm tall.</p>",
+     "params": [
+      {
+       "id": "d",
+       "label": "Depth of its bottom",
+       "min": 0,
+       "max": 30,
+       "step": 1,
+       "value": 0,
+       "unit": "cm"
+      }
+     ],
+     "values": [
+      {
+       "id": "v",
+       "label": "Volume underwater",
+       "sym": "<i>V</i>",
+       "expr": "min(d,10)/10",
+       "unit": "L",
+       "digits": 1
+      },
+      {
+       "id": "F",
+       "label": "Buoyant force",
+       "sym": "<i>F</i><sub>b</sub>",
+       "expr": "10*v",
+       "unit": "N",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A stone cube on a string is lowered into a tank of water. Its bottom is {d|0} cm below the surface, so {v|1} liters of it are under water. A blue arrow stands for the buoyant force, {F|0} N up.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           4,
+           0
+          ],
+          [
+           4,
+           0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           232,
+           232
+          ],
+          [
+           232,
+           232
+          ]
+         ]
+        },
+        {
+         "k": "fluid",
+         "x": 30,
+         "y": 66,
+         "w": 190,
+         "h": 162,
+         "walls": true,
+         "rim": 14
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           110,
+           0
+          ],
+          [
+           110,
+           "=66+4*d-40"
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 110,
+         "y": "=66+4*d-20",
+         "w": 40,
+         "h": 40
+        },
+        {
+         "k": "arrow",
+         "from": [
+          121,
+          "=66+4*d-20"
+         ],
+         "to": [
+          121,
+          "=66+4*d-20-4*F"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "measure",
+         "from": [
+          170,
+          66
+         ],
+         "to": [
+          170,
+          "=66+4*d"
+         ]
+        },
+        {
+         "k": "text",
+         "x": 178,
+         "y": "=66+max(10,2*d)",
+         "text": "{d|0} cm",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "Blue: the buoyant force. Gravity and the string’s pull aren’t drawn."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Buoyant force against depth of the cube’s bottom. The line rises steadily from 0 to 10 N as the bottom goes from 0 to 10 cm deep, then stays level at 10 N. The point is now at {d|0} cm and {F|0} N.",
+       "xLabel": "Depth of its bottom (cm)",
+       "yLabel": "Buoyant force (N)",
+       "x": {
+        "min": 0,
+        "max": 30,
+        "ticks": [
+         0,
+         10,
+         20,
+         30
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 12,
+        "ticks": [
+         0,
+         5,
+         10
+        ]
+       },
+       "curves": [
+        {
+         "name": "F",
+         "y": "min(x,10)"
+        }
+       ],
+       "points": [
+        {
+         "x": "d",
+         "y": "F",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "d",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The force grows while the cube goes in. Then it stays at 10 N, no matter how deep it goes.</p>",
+      "<p>Press Reset, then drag to 5 cm. Half of the cube is under, so the force is half: 5 N.</p>"
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The part above the surface displaces no water. So <i>V</i> in <i>ρVg</i> is the volume of the part <b>below the surface</b>. Once the whole cube is under, <i>V</i> can’t grow anymore.</p><p>Why doesn’t extra depth help? The pressures on the top and the bottom both rise by the same amount. So their difference stays the same.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Units and symbols",
+     "html": "<ul><li>Change volumes to m<sup>3</sup> first. 1 L = 1,000 cm<sup>3</sup> = 0.001 m<sup>3</sup>.</li><li><i>V</i> is volume; <i>v</i> is speed. <i>P</i> is pressure; <i>p</i> is momentum; <i>ρ</i> is density.</li></ul>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: test <i>F</i><sub>b</sub> = <i>ρVg</i>",
+     "html": "<ul><li>Hang a metal cylinder from a spring scale. Read its weight in air.</li><li>Lower it into water a little at a time. Each time, write down the reading and the volume under (the area of its end × the depth it has gone in). Don’t let it touch the bottom or the sides.</li><li>The water holds up what the scale no longer does: <i>F</i><sub>b</sub> = weight in air − reading.</li><li>Graph <i>F</i><sub>b</sub> (vertical) against <i>V</i>. You get a straight line through zero with slope <i>ρg</i>. For water, that’s 10,000 N/m<sup>3</sup>.</li><li>Divide the slope by <i>g</i>, and you have the liquid’s density.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Why things float",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The wood cube twice in one tank. Left: fully under water, the buoyant force of 10 newtons up is longer than gravity, 6 newtons down. Right: floating at rest with 6 cm of its height below the surface and 4 cm above, the two forces are equal, 6 newtons each.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 8,
+         "y": 52,
+         "w": 310,
+         "h": 140,
+         "walls": true,
+         "rim": 40
+        },
+        {
+         "k": "block",
+         "x": 70,
+         "y": 132.0,
+         "w": 40,
+         "h": 40,
+         "label": "wood"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          70,
+          112
+         ],
+         "to": [
+          70,
+          77
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          70,
+          152
+         ],
+         "to": [
+          70,
+          173
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 79,
+         "y": 88,
+         "text": "<i>F</i><sub>b</sub> = 10 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 79,
+         "y": 165,
+         "text": "<i>F</i><sub>g</sub> = 6 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "block",
+         "x": 208,
+         "y": 56.0,
+         "w": 40,
+         "h": 40,
+         "label": "wood"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          208,
+          36
+         ],
+         "to": [
+          208,
+          15
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          208,
+          76
+         ],
+         "to": [
+          208,
+          97
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 217,
+         "y": 22,
+         "text": "<i>F</i><sub>b</sub> = 6 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 217,
+         "y": 89,
+         "text": "<i>F</i><sub>g</sub> = 6 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          238,
+          36
+         ],
+         "to": [
+          238,
+          52
+         ]
+        },
+        {
+         "k": "text",
+         "x": 245,
+         "y": 44,
+         "text": "4 cm",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          238,
+          52
+         ],
+         "to": [
+          238,
+          76
+         ]
+        },
+        {
+         "k": "text",
+         "x": 245,
+         "y": 64,
+         "text": "6 cm",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "Left: just after you let go. Right: later, floating at rest."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Let go of the wood cube under water. It’s pushed up with 10 N but weighs only 6 N, so it rises.</p><p>Then it breaks the surface. Less of it is under, so <i>F</i><sub>b</sub> shrinks. It bobs, then rests where <i>F</i><sub>b</sub> equals its weight, 6 N. It floats.</p><p>The stone weighs 25 N. Even fully under, it gets only 10 N, so it sinks.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Will it sink or float?",
+     "html": "<p>Fully under, an object and the fluid it displaces have the same volume. So the denser one weighs more.</p><ul><li><b>Less dense than the fluid:</b> it rises and floats.</li><li><b>Denser:</b> it sinks.</li><li><b>Equal:</b> it stays where you let go.</li></ul>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: “heavy things sink”",
+     "html": "<p>A steel ship weighs far more than a steel nail, but only the nail sinks. The ship is mostly air inside. So its <b>average density</b> (total mass ÷ total volume) is less than water’s.</p>"
+    },
+    {
+     "kind": "derive",
+     "work": true,
+     "title": "How much of a floating object is under?",
+     "start": "<p>An object floats at rest, so <i>F</i><sub>b</sub> = <i>mg</i>. Only part of its volume <i>V</i><sub>obj</sub> is under. Call that part <i>V</i><sub>under</sub>.</p>",
+     "steps": [
+      {
+       "text": "<p>Write <i>F</i><sub>b</sub> as <i>ρVg</i>, using the fluid’s density and the part that’s under.</p>",
+       "eq": "<i>ρ</i><sub>fluid</sub><i>V</i><sub>under</sub><i>g</i> = <i>mg</i>"
+      },
+      {
+       "text": "<p>The object’s mass is its own density × its whole volume.</p>",
+       "eq": "<i>ρ</i><sub>fluid</sub><i>V</i><sub>under</sub><i>g</i> = <i>ρ</i><sub>obj</sub><i>V</i><sub>obj</sub><i>g</i>"
+      },
+      {
+       "text": "<p>Divide both sides by <i>g</i>.</p>",
+       "eq": "<i>ρ</i><sub>fluid</sub><i>V</i><sub>under</sub> = <i>ρ</i><sub>obj</sub><i>V</i><sub>obj</sub>"
+      },
+      {
+       "text": "<p>Divide both sides by <i>V</i><sub>obj</sub>, then by <i>ρ</i><sub>fluid</sub>.</p>",
+       "eq": "<i>V</i><sub>under</sub>/<i>V</i><sub>obj</sub> = <i>ρ</i><sub>obj</sub>/<i>ρ</i><sub>fluid</sub>"
+      }
+     ],
+     "result": "<i>V</i><sub>under</sub>/<i>V</i><sub>obj</sub> = <i>ρ</i><sub>obj</sub>/<i>ρ</i><sub>fluid</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>V</i><sub>under</sub>/<i>V</i><sub>obj</sub>",
+       "means": "the fraction of the object that is under"
+      },
+      {
+       "sym": "<i>ρ</i><sub>obj</sub>",
+       "means": "density of the object",
+       "unit": "kg/m<sup>3</sup>"
+      },
+      {
+       "sym": "<i>ρ</i><sub>fluid</sub>",
+       "means": "density of the fluid",
+       "unit": "kg/m<sup>3</sup>"
+      }
+     ],
+     "when": "<p>The object floats at rest, with nothing else pushing or pulling on it.</p>",
+     "sense": "<p>Our wood cube: (0.6 kg)/(0.001 m<sup>3</sup>) = 600 kg/m<sup>3</sup>. So 600/1,000 = 0.6 of it is under: 6 cm of its 10 cm.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A boat floats at rest. You add a 200 N box, and it still floats. How does the buoyant force change?</p>",
+     "choices": [
+      "It grows by 200 N",
+      "It stays the same, because the boat is the same size",
+      "It shrinks, because the boat sits lower",
+      "It grows by less than 200 N, because the box isn’t in the water"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Floating at rest, <i>F</i><sub>b</sub> must hold up all the weight: 200 N more.</b></p><ul><li>Same boat, but more of it is under.</li><li>Lower means more water displaced: more force.</li><li>The water holds up the boat and everything in it.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "Change the cube and the liquid",
+     "intro": "<p>Let go of a 1-liter cube, fully under. The picture shows where it ends up.</p>",
+     "params": [
+      {
+       "id": "q",
+       "label": "Density of the cube",
+       "sym": "<i>ρ</i><sub>obj</sub>",
+       "min": 200,
+       "max": 2000,
+       "step": 100,
+       "value": 600,
+       "unit": "kg/m³"
+      },
+      {
+       "id": "w",
+       "label": "Density of the liquid",
+       "sym": "<i>ρ</i><sub>fluid</sub>",
+       "min": 800,
+       "max": 1200,
+       "step": 100,
+       "value": 1000,
+       "unit": "kg/m³"
+      }
+     ],
+     "values": [
+      {
+       "id": "G",
+       "label": "Weight of the cube",
+       "sym": "<i>F</i><sub>g</sub>",
+       "expr": "q/100",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "B",
+       "label": "Buoyant force, fully under",
+       "sym": "<i>F</i><sub>b</sub>",
+       "expr": "w/100",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "f",
+       "label": "Part under, at the end",
+       "expr": "100*min(1,q/w)",
+       "unit": "%",
+       "digits": 0
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A cube of density {q|0} in a liquid of density {w|0} kilograms per cubic meter. At the end, {f|0} percent of it is below the surface.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 20,
+         "y": 50,
+         "w": 200,
+         "h": 140,
+         "walls": true,
+         "rim": 44
+        },
+        {
+         "k": "block",
+         "x": 120,
+         "y": "=if(q<w,30+40*q/w,if(q>w,170,120))",
+         "w": 40,
+         "h": 40
+        },
+        {
+         "k": "measure",
+         "from": [
+          156,
+          "=if(q<w,50,if(q>w,150,100))"
+         ],
+         "to": [
+          156,
+          "=if(q<w,50+40*q/w,if(q>w,190,140))"
+         ]
+        },
+        {
+         "k": "text",
+         "x": 164,
+         "y": "=if(q<w,50+max(20*q/w,8),if(q>w,170,120))",
+         "text": "{f|0}%",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "The line marks the part that is under."
+      }
+     ],
+     "play": {
+      "param": "q",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>At the start, the cube is 60% as dense as the liquid. So 60% of it is under.</p>",
+      "<p>Drag the cube’s density to 1,000. The two forces match, and it stays where you let go.</p>",
+      "<p>Go to 1,100. Now it sinks. Raise the liquid’s density to 1,200, and it floats again.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "On a string: draw the forces",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A stone cube hangs at rest from a string, fully under the water in a tank. It does not touch the bottom.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 60,
+         "x2": 130,
+         "y": 8
+        },
+        {
+         "k": "fluid",
+         "x": 20,
+         "y": 44,
+         "w": 150,
+         "h": 120,
+         "walls": true,
+         "rim": 14
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           95,
+           8
+          ],
+          [
+           95,
+           74
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 95,
+         "y": 94.0,
+         "w": 40,
+         "h": 40
+        },
+        {
+         "k": "text",
+         "x": 95,
+         "y": 94,
+         "text": "stone",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "The stone cube, held at rest."
+      },
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the stone: tension T, 15 newtons up, and the buoyant force, 10 newtons up. Gravity, 25 newtons down, is as long as the other two together.",
+       "accel": 0,
+       "long": 84,
+       "forces": [
+        {
+         "label": "<i>T</i> = 15 N",
+         "dir": 90,
+         "size": 15
+        },
+        {
+         "label": "<i>F</i><sub>b</sub> = 10 N",
+         "dir": 90,
+         "size": 10
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = 25 N",
+         "dir": 270,
+         "size": 25
+        }
+       ],
+       "caption": "The forces on it. <i>T</i> (tension) is the string’s pull."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>At rest, up balances down: <i>T</i> + 10 N = 25 N. So the string pulls with only 15 N.</p><p>A scale on the string would read 15 N, the stone’s <b>apparent weight</b>. Its real weight is still 25 N. The water helps hold it up.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up Σ<i>F</i> = <i>ma</i> in a fluid",
+     "intro": "<p>Draw gravity (<i>mg</i>) down, one <i>F</i><sub>b</sub> up, then any string or floor. Up is +. Our cubes are fully under water, so <i>F</i><sub>b</sub> = 10 N.</p>",
+     "items": [
+      {
+       "title": "Tied to the bottom",
+       "situation": "<p>A string tied to the bottom holds the wood cube (6 N) under, at rest. Find the string’s pull, <i>T</i>.</p>",
+       "setup": [
+        "10 N − 6 N − <i>T</i> = 0",
+        "<i>T</i> = 4 N"
+       ],
+       "note": "<p>A string can only pull. This one pulls down.</p>"
+      },
+      {
+       "title": "The string snaps",
+       "situation": "<p>The stone cube (25 N, 2.5 kg) hangs from its string. Then the string snaps. Find its acceleration right then.</p>",
+       "setup": [
+        "10 N − 25 N = (2.5 kg)<i>a</i>",
+        "<i>a</i> = (−15 N)/(2.5 kg) = −6.0 m/s<sup>2</sup>"
+       ],
+       "note": "<p>Minus, so down.</p>"
+      },
+      {
+       "title": "Only letters",
+       "situation": "<p>An object of mass <i>m</i> and volume <i>V</i> hangs at rest from a string, fully under a fluid of density <i>ρ</i>. Find <i>T</i>.</p>",
+       "setup": [
+        "<i>T</i> + <i>ρVg</i> − <i>mg</i> = 0",
+        "<i>T</i> = <i>mg</i> − <i>ρVg</i>"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "How dense is this rock?",
+     "problem": "<p>A rock hangs from a spring scale. The scale reads 5.0 N in air and 3.0 N with the rock fully under water. Find the rock’s density.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A rock hangs from a spring scale. In air the scale reads 5.0 newtons. With the rock fully under water it reads 3.0 newtons.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 32,
+         "x2": 88,
+         "y": 8
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           60,
+           8
+          ],
+          [
+           60,
+           20
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 38,
+         "y": 20,
+         "w": 44,
+         "h": 24,
+         "label": "5.0 N"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           60,
+           44
+          ],
+          [
+           60,
+           112
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           44,
+           120
+          ],
+          [
+           54,
+           111
+          ],
+          [
+           69,
+           113
+          ],
+          [
+           78,
+           124
+          ],
+          [
+           73,
+           139
+          ],
+          [
+           56,
+           143
+          ],
+          [
+           43,
+           134
+          ]
+         ]
+        },
+        {
+         "k": "fluid",
+         "x": 140,
+         "y": 92,
+         "w": 100,
+         "h": 76,
+         "walls": true,
+         "rim": 14
+        },
+        {
+         "k": "ceiling",
+         "x1": 162,
+         "x2": 218,
+         "y": 8
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           190,
+           8
+          ],
+          [
+           190,
+           20
+          ]
+         ]
+        },
+        {
+         "k": "rect",
+         "x": 168,
+         "y": 20,
+         "w": 44,
+         "h": 24,
+         "label": "3.0 N"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           190,
+           44
+          ],
+          [
+           190,
+           112
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           174,
+           120
+          ],
+          [
+           184,
+           111
+          ],
+          [
+           199,
+           113
+          ],
+          [
+           208,
+           124
+          ],
+          [
+           203,
+           139
+          ],
+          [
+           186,
+           143
+          ],
+          [
+           173,
+           134
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 184,
+         "text": "in air",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 184,
+         "text": "in water",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>The water holds up the difference: <i>F</i><sub>b</sub> = 5.0 N − 3.0 N = 2.0 N.</p>",
+      "<p>Get <i>V</i> from <i>F</i><sub>b</sub> = <i>ρVg</i>: divide both sides by <i>ρg</i>. For water, <i>ρg</i> = (1,000 kg/m<sup>3</sup>)(10 N/kg) = 10,000 N/m<sup>3</sup>.<br><i>V</i> = (2.0 N)/(10,000 N/m<sup>3</sup>) = 0.00020 m<sup>3</sup>.</p>",
+      "<p>The reading in air gives the mass: <i>m</i> = (5.0 N)/(10 N/kg) = 0.50 kg.</p>",
+      "<p>Now the rock’s own density: <i>m</i>/<i>V</i> = (0.50 kg)/(0.00020 m<sup>3</sup>).</p>"
+     ],
+     "answer": "<p>2,500 kg/m<sup>3</sup>, 2.5 times as dense as water. This method works for any shape.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "Let go: derive the acceleration",
+     "problem": "<p>You hold a solid object (density <i>ρ</i><sub>obj</sub>) fully under a fluid (density <i>ρ</i><sub>fluid</sub>), then let go. Derive its acceleration right then from the two densities and <i>g</i>. Up is +.</p>",
+     "steps": [
+      "<p>Two forces act: <i>F</i><sub>b</sub> up and <i>mg</i> down. So Σ<i>F</i> = <i>ma</i> says<br><i>F</i><sub>b</sub> − <i>mg</i> = <i>ma</i>.</p>",
+      "<p>Put in <i>F</i><sub>b</sub> = <i>ρ</i><sub>fluid</sub><i>V</i><i>g</i> and <i>m</i> = <i>ρ</i><sub>obj</sub><i>V</i>. It’s fully under, so both have the same <i>V</i>:<br><i>ρ</i><sub>fluid</sub><i>V</i><i>g</i> − <i>ρ</i><sub>obj</sub><i>V</i><i>g</i> = <i>ρ</i><sub>obj</sub><i>V</i><i>a</i>.</p>",
+      "<p>Divide every term by <i>V</i>:<br><i>ρ</i><sub>fluid</sub><i>g</i> − <i>ρ</i><sub>obj</sub><i>g</i> = <i>ρ</i><sub>obj</sub><i>a</i>.</p>",
+      "<p>Divide both sides by <i>ρ</i><sub>obj</sub>.</p>"
+     ],
+     "answer": "<p><i>a</i> = (<i>ρ</i><sub>fluid</sub> − <i>ρ</i><sub>obj</sub>)<i>g</i>/<i>ρ</i><sub>obj</sub></p><p>Check: equal densities give <i>a</i> = 0. A denser object gives a minus: it sinks.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a sinking stone",
+     "q": "<p>The stone cube (25 N) falls off a boat. It’s now 5 m down, fully under, and still sinking. What is the buoyant force on it?</p>",
+     "choices": [
+      "Zero, because it’s sinking",
+      "10 N, up",
+      "25 N, up",
+      "More than 25 N, up, because it’s so deep"
+     ],
+     "answer": 1,
+     "explain": "<p><b>It displaces 1 liter of water, which weighs 10 N. Sinking doesn’t change that.</b></p><ul><li>It sinks because 10 N isn’t enough, not because there’s no push.</li><li>25 N is its own weight. If the push were that big, it wouldn’t sink.</li><li>Once it’s fully under, depth doesn’t matter.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Why is there an upward force?”</b> The bottom is deeper than the top, so the pressure on it is greater.</li><li><b>“Compare the buoyant forces”:</b> fully under, compare the volumes and the fluids’ densities. Floating at rest, compare the weights.</li><li><b>“Draw the forces”:</b> one arrow for <i>F</i><sub>b</sub>. It already counts the pushes on the top and bottom.</li><li><b>“Derive”:</b> start with Σ<i>F</i> = <i>ma</i>. Then put in <i>ρVg</i> for <i>F</i><sub>b</sub>.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a scale under the tank",
+     "q": "<p>A tank of water sits on a scale. You hold our stone cube (25 N) on a string and lower it in until it’s fully under. It doesn’t touch the bottom, and no water spills. What happens to the scale’s reading?</p>",
+     "choices": [
+      "Nothing, because the string holds the stone",
+      "It goes up by 25 N",
+      "It goes up by 10 N",
+      "It goes down by 10 N"
+     ],
+     "answer": 2,
+     "explain": "<p><b>The water pushes the stone up with 10 N. So the stone pushes the water down with 10 N (Newton’s third law, topic 2.3).</b> The scale feels that extra push.</p><ul><li>The string holds up only 15 N of the stone’s weight.</li><li>25 N would be right if you let go and it rested on the bottom.</li><li>The water’s push on the <em>stone</em> is up. Its partner, on the water, is down.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: on the bottom, a balloon, oil and a raft",
+     "items": [
+      {
+       "title": "Resting on the bottom",
+       "situation": "<p>Our 1-liter stone cube (25 N, <i>F</i><sub>b</sub> = 10 N) rests on the bottom, with a little water under it. Find the bottom’s push, <i>F</i><sub>N</sub>.</p>",
+       "setup": [
+        "<i>F</i><sub>N</sub> + 10 N − 25 N = 0",
+        "<i>F</i><sub>N</sub> = 15 N"
+       ],
+       "note": "<p>Less than its weight, because the water holds up part of it.</p>"
+      },
+      {
+       "title": "A helium balloon",
+       "situation": "<p>Air is a fluid too. A balloon displaces 0.010 m<sup>3</sup> of air (density 1.2 kg/m<sup>3</sup>). With its helium, it weighs 0.05 N. You hold its string, and it’s at rest. Find <i>T</i>.</p>",
+       "setup": [
+        "<i>F</i><sub>b</sub> = (1.2 kg/m<sup>3</sup>)(0.010 m<sup>3</sup>)(10 N/kg) = 0.12 N",
+        "0.12 N − 0.05 N − <i>T</i> = 0",
+        "<i>T</i> = 0.07 N"
+       ],
+       "note": "<p>The string pulls the balloon down.</p>"
+      },
+      {
+       "title": "Wood in oil",
+       "situation": "<p>Our wood cube (600 kg/m<sup>3</sup>) floats in cooking oil (900 kg/m<sup>3</sup>). What fraction is under?</p>",
+       "setup": [
+        "<i>V</i><sub>under</sub>/<i>V</i><sub>obj</sub> = 600/900 = 0.67"
+       ],
+       "note": "<p>More than in water, which was 0.6. Oil is less dense, so it takes more of it to balance the weight.</p>"
+      },
+      {
+       "title": "How much can a raft carry?",
+       "situation": "<p>A raft has a volume of 0.80 m<sup>3</sup> and a mass of 480 kg. What is the heaviest load it can carry before its top goes under?</p>",
+       "setup": [
+        "largest <i>F</i><sub>b</sub> = (1,000 kg/m<sup>3</sup>)(0.80 m<sup>3</sup>)(10 N/kg) = 8,000 N",
+        "raft’s weight = (480 kg)(10 N/kg) = 4,800 N",
+        "load = 8,000 N − 4,800 N = 3,200 N"
+       ],
+       "note": "<p>That’s a mass of 320 kg.</p>"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "A piece of fluid changes its velocity only when the forces on it don’t balance.",
+  "The <b>buoyant force</b> is a fluid’s net push on an object. It’s up, because the pressure is greater at the bottom.",
+  "<b>Archimedes’ principle:</b> <i>F</i><sub>b</sub> equals the weight of the displaced fluid, <i>ρVg</i>.",
+  "<i>ρ</i> is the fluid’s density. <i>V</i> is the volume of the part below the surface.",
+  "Once it’s fully under, extra depth doesn’t change <i>F</i><sub>b</sub>.",
+  "Floating at rest: <i>F</i><sub>b</sub> = <i>mg</i>. The fraction under is <i>ρ</i><sub>obj</sub>/<i>ρ</i><sub>fluid</sub>.",
+  "In Σ<i>F</i> = <i>ma</i>, draw one <i>F</i><sub>b</sub> up and the full weight <i>mg</i> down."
+ ],
+ "vocab": [
+  {
+   "term": "buoyant force (<i>F</i><sub>b</sub>)",
+   "def": "The net upward force that a fluid exerts on an object in it."
+  },
+  {
+   "term": "displaced fluid",
+   "def": "The fluid that an object pushes out of the way."
+  },
+  {
+   "term": "Archimedes’ principle",
+   "def": "The buoyant force on an object equals the weight of the fluid it displaces."
+  },
+  {
+   "term": "average density",
+   "def": "An object’s total mass divided by its total volume, including any air inside."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>Water flows through a pipe. When is the net force on a piece of that water zero?</p>",
+   "a": "<p>When its velocity stays the same: steady speed in a straight line, or at rest.</p>"
+  },
+  {
+   "q": "<p>Why does a fluid push an object <em>up</em>, and not down?</p>",
+   "a": "<p>Its particles push on every side, but the object’s bottom is deeper than its top. So the pressure there is greater.</p>"
+  },
+  {
+   "q": "<p>What is Archimedes’ principle? What do <i>ρ</i> and <i>V</i> stand for in its equation?</p>",
+   "a": "<p>The buoyant force equals the weight of the displaced fluid: <i>F</i><sub>b</sub> = <i>ρVg</i>. <i>ρ</i> is the fluid’s density. <i>V</i> is the object’s volume below the surface.</p>"
+  },
+  {
+   "q": "<p>A stone sinks from 1 m deep to 3 m deep. What happens to the buoyant force on it? Why?</p>",
+   "a": "<p>It stays the same. The pressures on its top and bottom rise equally.</p>"
+  },
+  {
+   "q": "<p>A block floats at rest in water. How big is the buoyant force on it? What fraction of it is under?</p>",
+   "a": "<p>It equals the block’s weight. The fraction is the block’s density ÷ the water’s.</p>"
+  },
+  {
+   "q": "<p>Why does a steel ship float when a steel nail sinks?</p>",
+   "a": "<p>The ship is mostly air inside, so its average density is less than water’s.</p>"
+  },
+  {
+   "q": "<p>An object hangs at rest from a string, fully under water. What forces do you draw? How hard does the string pull?</p>",
+   "a": "<p><i>mg</i> down; <i>T</i> and one <i>F</i><sub>b</sub> up. So <i>T</i> = <i>mg</i> − <i>ρVg</i>.</p>"
+  }
+ ]
+}

@@ -1,0 +1,2724 @@
+{
+ "topic": "8.2",
+ "unit": 8,
+ "title": "Pressure",
+ "v": 3,
+ "minutes": 16,
+ "intro": "<p>Swim down to the bottom of a pool, and your ears start to hurt. Go deeper, and they hurt more. Turn your head any way you like. It doesn’t help.</p><p>Why does water push harder down there? And why does it push from every side?</p>",
+ "goals": [
+  "Find the pressure a force makes on a surface.",
+  "Explain how a fluid pushes, and which way.",
+  "Show where <i>P</i> = <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>h</i> comes from, and use it.",
+  "Tell gauge pressure from absolute pressure.",
+  "Compare pressures, whatever the container’s shape."
+ ],
+ "before": [
+  "2.2",
+  "2.4",
+  "8.1"
+ ],
+ "sections": [
+  {
+   "title": "Pressure: push per square meter",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same rider twice. On the left she stands in deep snow in boots and has sunk in; four force arrows into the snow are crowded together under her boots. On the right she stands on a snowboard and has hardly sunk; the same four arrows are spread out along the board.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           58,
+           100
+          ],
+          [
+           58,
+           124
+          ],
+          [
+           102,
+           124
+          ],
+          [
+           102,
+           100
+          ],
+          [
+           196,
+           100
+          ],
+          [
+           196,
+           105
+          ],
+          [
+           284,
+           105
+          ],
+          [
+           284,
+           100
+          ],
+          [
+           324,
+           100
+          ],
+          [
+           324,
+           196
+          ],
+          [
+           0,
+           196
+          ]
+         ]
+        },
+        {
+         "k": "person",
+         "x": 80,
+         "ground": 118,
+         "h": 76
+        },
+        {
+         "k": "rect",
+         "x": 59,
+         "y": 117,
+         "w": 16,
+         "h": 7
+        },
+        {
+         "k": "rect",
+         "x": 85,
+         "y": 117,
+         "w": 16,
+         "h": 7
+        },
+        {
+         "k": "person",
+         "x": 240,
+         "ground": 99,
+         "h": 76
+        },
+        {
+         "k": "rect",
+         "x": 197,
+         "y": 98,
+         "w": 86,
+         "h": 7
+        },
+        {
+         "k": "arrow",
+         "from": [
+          63,
+          126
+         ],
+         "to": [
+          63,
+          170
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          71,
+          126
+         ],
+         "to": [
+          71,
+          170
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          89,
+          126
+         ],
+         "to": [
+          89,
+          170
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          97,
+          126
+         ],
+         "to": [
+          97,
+          170
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          203,
+          107
+         ],
+         "to": [
+          203,
+          151
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          227.7,
+          107
+         ],
+         "to": [
+          227.7,
+          151
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          252.3,
+          107
+         ],
+         "to": [
+          252.3,
+          151
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          277,
+          107
+         ],
+         "to": [
+          277,
+          151
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 80,
+         "y": 182,
+         "text": "boots",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 240,
+         "y": 182,
+         "text": "snowboard",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "The same rider, twice. Each arrow is 150 N of her push on the snow."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>She pushes just as hard both times. In boots, the push lands on a small area, so she sinks. The snowboard spreads it out.</p><p><b>Pressure</b> is how much push each square meter gets.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>P</i> = <i>F</i><sub>⊥</sub>/<i>A</i>",
+       "sheet": true,
+       "say": "<ul><li><i>F</i><sub>⊥</sub> (“<i>F</i> perpendicular”) is the part of the force that points straight into the surface, in N.</li><li><i>A</i> is the area it’s spread over, in m<sup>2</sup>.</li><li><i>P</i> comes out in N/m<sup>2</sup>, called <b>pascals</b> (Pa).</li></ul>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Boots or snowboard?",
+     "problem": "<p>A 60 kg rider stands still on level snow. Her boots cover 0.05 m<sup>2</sup>, and her snowboard covers 0.30 m<sup>2</sup> (ignore its weight). Find the pressure each way. Use <i>g</i> = 10 N/kg, the same as 10 m/s<sup>2</sup>.</p>",
+     "steps": [
+      "<p>At rest, she pushes straight down with her whole weight (topics 2.3 and 2.4): (60 kg)(10 N/kg) = 600 N.</p>",
+      "<p>Boots: <i>P</i> = (600 N)/(0.05 m<sup>2</sup>) = 12,000 Pa.</p>",
+      "<p>Snowboard: <i>P</i> = (600 N)/(0.30 m<sup>2</sup>) = 2,000 Pa.</p>"
+     ],
+     "answer": "<p>12,000 Pa in boots, 2,000 Pa on the board. Six times the area, one-sixth of the pressure.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Units and letters",
+     "html": "<ul><li>1 Pa is tiny: 1 N on a whole square meter. 1 kPa (kilopascal) = 1,000 Pa.</li><li>1 cm<sup>2</sup> = (0.01 m)<sup>2</sup> = 0.0001 m<sup>2</sup>.</li><li>Capital <i>P</i> is pressure here, not power (topic 3.5). Small <i>p</i> is momentum. Curly <i>ρ</i> (“rho”) is density.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>You press an eraser on a whiteboard with a slanted 50 N push. The eraser covers 0.005 m<sup>2</sup>. What pressure does it put on the board? (sin 37° = 0.60, cos 37° = 0.80)</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "An eraser pressed against a whiteboard on the right. A 50 N push comes from the lower left, 37° away from a dashed line that points straight into the board.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 200,
+         "y1": 8,
+         "y2": 140,
+         "side": "right"
+        },
+        {
+         "k": "block",
+         "x": 192.0,
+         "y": 70,
+         "w": 16,
+         "h": 58
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           80,
+           70
+          ],
+          [
+           184,
+           70
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          116.9,
+          120.6
+         ],
+         "to": [
+          184,
+          70
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 110.9146171560274,
+         "y": 124.55246194477206,
+         "text": "50 N",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "angle",
+         "x": 184,
+         "y": 70,
+         "r": 44,
+         "from": 180,
+         "to": 217,
+         "label": "37°"
+        },
+        {
+         "k": "text",
+         "x": 76,
+         "y": 70,
+         "text": "straight in",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 218,
+         "y": 70,
+         "text": "board",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 178,
+         "y": 34,
+         "text": "eraser",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "10,000 Pa",
+      "8,000 Pa",
+      "6,000 Pa",
+      "0.2 Pa"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Only the part straight into the board counts: <i>F</i><sub>⊥</sub> = (50 N)(0.80) = 40 N. So <i>P</i> = (40 N)/(0.005 m<sup>2</sup>) = 8,000 Pa.</b></p><ul><li>10,000 Pa uses the whole push.</li><li>6,000 Pa uses the part <em>along</em> the board.</li><li>0.2 Pa multiplies by the area. Divide.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: the two ends of a thumbtack",
+     "q": "<p>You press on a thumbtack stuck in a wall, and it doesn’t move. Compare its head, under your thumb, with its tip, in the wall. (Ignore its weight.)</p>",
+     "choices": [
+      "Same force, but more pressure at the tip",
+      "More force and more pressure at the tip",
+      "Same pressure, but more force at the head",
+      "Same force and same pressure"
+     ],
+     "answer": 0,
+     "explain": "<p><b>The tack is at rest, so your thumb and the wall push on it equally hard (topic 2.4). The tip’s area is tiny, so its pressure is huge.</b></p><ul><li>“More force at the tip” mixes up force and pressure.</li><li>“More force at the head” would push the tack deeper into the wall.</li><li>“Same and same” forgets the area.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "A fluid pushes from every side",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two particles bounce off a surface below them. One comes from the left, one from the right. Under each hit, a force arrow points straight into the surface.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 200,
+         "y": 96
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           14,
+           30
+          ],
+          [
+           52,
+           91
+          ],
+          [
+           90,
+           30
+          ]
+         ],
+         "arrow": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 14,
+         "y": 30,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          52,
+          99
+         ],
+         "to": [
+          52,
+          133
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           186,
+           30
+          ],
+          [
+           148,
+           91
+          ],
+          [
+           110,
+           30
+          ]
+         ],
+         "arrow": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 186,
+         "y": 30,
+         "r": 5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          148,
+          99
+         ],
+         "to": [
+          148,
+          133
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 100,
+         "y": 126,
+         "text": "pushes",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "Two of a fluid’s many particles hit a surface and bounce off."
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A small ball held under water. Eight force arrows of equal length push on it from all sides, each straight into its surface.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 10,
+         "y": 14,
+         "w": 200,
+         "h": 140,
+         "walls": true
+        },
+        {
+         "k": "ball",
+         "x": 110,
+         "y": 84,
+         "r": 13
+        },
+        {
+         "k": "arrow",
+         "from": [
+          157.0,
+          84.0
+         ],
+         "to": [
+          124.0,
+          84.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          143.2,
+          50.8
+         ],
+         "to": [
+          119.9,
+          74.1
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          110.0,
+          37.0
+         ],
+         "to": [
+          110.0,
+          70.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          76.8,
+          50.8
+         ],
+         "to": [
+          100.1,
+          74.1
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          63.0,
+          84.0
+         ],
+         "to": [
+          96.0,
+          84.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          76.8,
+          117.2
+         ],
+         "to": [
+          100.1,
+          93.9
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          110.0,
+          131.0
+         ],
+         "to": [
+          110.0,
+          98.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          143.2,
+          117.2
+         ],
+         "to": [
+          119.9,
+          93.9
+         ],
+         "kind": "force"
+        }
+       ],
+       "caption": "The water around it pushes on a small ball."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Water and air are fluids. Their particles never stop moving. They hit every surface they touch, and each hit is a tiny push. Together, the hits make one steady push.</p><p>Any sideways pushes cancel, because as many particles come from the left as from the right. So the total points <b>straight into the surface</b>. Water is all around the ball, so it’s pushed from every side.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Pressure has no direction",
+     "html": "<p>A push has a direction. Pressure doesn’t: it’s a <b>scalar</b>, just a number. At one spot in still water, it’s the same whichever way a surface faces. That’s why turning your head doesn’t help.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: which way does water push on a tile?",
+     "q": "<p>You hold a flat tile level under water. Which way does the water push on it?</p>",
+     "choices": [
+      "Down on both sides",
+      "Down on its top, and not at all on its bottom",
+      "Down on its top, and up on its bottom",
+      "It doesn’t push, because the water is still"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Water pushes straight into every surface it touches. For the tile’s bottom, that’s up.</b></p><ul><li>Only water’s <em>weight</em> always points down.</li><li>The water is still, but its particles aren’t. They keep hitting.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Deeper means more weight on top",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pool with a column of its water marked by dashed lines, from the surface down to depth h, with base area A. Air pushes down on its top with a long arrow, its weight is a short arrow down, and the water below pushes up on its base with an arrow as long as the other two together.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 10,
+         "y": 30,
+         "w": 250,
+         "h": 176,
+         "walls": true,
+         "rim": 20
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           84,
+           30
+          ],
+          [
+           84,
+           130
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           84,
+           130
+          ],
+          [
+           180,
+           130
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           180,
+           130
+          ],
+          [
+           180,
+           30
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          114,
+          -20
+         ],
+         "to": [
+          114,
+          29
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          114,
+          74
+         ],
+         "to": [
+          114,
+          84
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          114,
+          191
+         ],
+         "to": [
+          114,
+          131
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "measure",
+         "from": [
+          62,
+          30
+         ],
+         "to": [
+          62,
+          130
+         ]
+        },
+        {
+         "k": "text",
+         "x": 53,
+         "y": 80.0,
+         "text": "<i>h</i>",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 124,
+         "y": -8,
+         "text": "air pushes down",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 124,
+         "y": 80,
+         "text": "weight",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 124,
+         "y": 174,
+         "text": "water below pushes up",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 132.0,
+         "y": 119,
+         "text": "area <i>A</i>",
+         "anchor": "middle",
+         "size": 11
+        }
+       ],
+       "caption": "A column of still water in the pool. The arrows are to scale for a depth of 2 m."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The water below holds up the whole column, plus the push of the air on top. Go deeper, and there’s more to hold up, so more pressure. And squeezed water pushes harder in <em>every</em> direction, not just up.</p><p>Air has weight too, and there are kilometers of it above you. <b>Atmospheric pressure</b> is about 1.0 × 10<sup>5</sup> Pa (100,000 Pa) near sea level. That’s 1 atm.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>P</i> = <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>h</i> comes from",
+     "start": "<p>The column has height <i>h</i> and base area <i>A</i>. Water is <b>incompressible</b> (topic 8.1): squeeze it, and its volume and density stay the same. So its density <i>ρ</i> (“rho”) is the same all the way down.</p>",
+     "steps": [
+      {
+       "text": "<p>Multiply both sides of <i>P</i> = <i>F</i><sub>⊥</sub>/<i>A</i> by <i>A</i>. Force is pressure × area.</p>",
+       "eq": "<i>F</i><sub>⊥</sub> = <i>P</i><i>A</i>"
+      },
+      {
+       "text": "<p>The column is at rest, so up balances down (topic 2.4). Water pushes up with pressure <i>P</i>. Air pushes down with pressure <i>P</i><sub>0</sub> (“<i>P</i> zero”), and gravity pulls down too.</p>",
+       "eq": "<i>P</i><i>A</i> = <i>P</i><sub>0</sub><i>A</i> + <i>m</i><i>g</i>",
+       "figures": [
+        {
+         "type": "fbd",
+         "body": "dot",
+         "long": 108,
+         "alt": "Free-body diagram of the column of water: the push of the water below, PA, up; the push of the air, P0A, and the weight, mg, down. The up arrow is as long as the two down arrows together, so the acceleration is zero.",
+         "caption": "The column, at rest. (Sideways pushes from the water around it cancel.)",
+         "accel": 0,
+         "forces": [
+          {
+           "label": "<i>P</i><i>A</i> (water below)",
+           "dir": 90,
+           "size": 60
+          },
+          {
+           "label": "<i>P</i><sub>0</sub><i>A</i> (air)",
+           "dir": 270,
+           "size": 50,
+           "shift": -4
+          },
+          {
+           "label": "<i>m</i><i>g</i> (Earth)",
+           "dir": 270,
+           "size": 10,
+           "shift": 4
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Mass is density × volume (topic 8.1). A column’s volume is base × height.</p>",
+       "eq": "<i>m</i> = <i>ρ</i><i>V</i> = <i>ρ</i><i>A</i><i>h</i>"
+      },
+      {
+       "text": "<p>Put that in for <i>m</i>.</p>",
+       "eq": "<i>P</i><i>A</i> = <i>P</i><sub>0</sub><i>A</i> + <i>ρ</i><i>A</i><i>h</i><i>g</i>"
+      },
+      {
+       "text": "<p>Divide every term by <i>A</i>. The area is gone.</p>",
+       "eq": "<i>P</i> = <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>h</i>"
+      }
+     ],
+     "result": "<i>P</i> = <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>h</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>P</i>",
+       "means": "pressure at depth <i>h</i>",
+       "unit": "Pa"
+      },
+      {
+       "sym": "<i>P</i><sub>0</sub>",
+       "means": "pressure at the surface (often the air’s)",
+       "unit": "Pa"
+      },
+      {
+       "sym": "<i>ρ</i>",
+       "means": "density of the fluid",
+       "unit": "kg/m<sup>3</sup>"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "gravitational field strength",
+       "unit": "N/kg"
+      },
+      {
+       "sym": "<i>h</i>",
+       "means": "depth, straight down from the surface",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>A fluid at rest, with the same density all the way down.</p>",
+     "sense": "<p>2 m down in water, <i>ρ</i><i>g</i><i>h</i> = (1,000 kg/m<sup>3</sup>)(10 N/kg)(2 m) = 20,000 Pa. So <i>P</i> = 120,000 Pa.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a full bottle at the bottom of a pool",
+     "q": "<p>A soft plastic bottle is full of water, with no air inside and the cap on. You carry it from the surface to the bottom of a pool. What happens to the water in it?</p>",
+     "choices": [
+      "Nothing changes, because the cap is on",
+      "Its pressure rises, and it shrinks and gets denser",
+      "Its pressure stays the same, but it shrinks",
+      "Its pressure rises, but its volume and density don’t change"
+     ],
+     "answer": 3,
+     "explain": "<p><b>The pool squeezes the soft bottle harder, so the pressure inside rises too. But water is incompressible.</b></p><ul><li>A cap keeps water in. It doesn’t keep the squeeze out.</li><li>Shrinking is what <em>air</em> in the bottle would do.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Why your ears hurt: gauge pressure",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "An ear canal full of water on the left, the eardrum as an upright line in the middle, and air behind it on the right. The water pushes the eardrum right with 120,000 Pa. The air pushes it left with 100,000 Pa and has the shorter arrow.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           20,
+           14
+          ],
+          [
+           330,
+           14
+          ],
+          [
+           330,
+           40
+          ],
+          [
+           20,
+           40
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           20,
+           96
+          ],
+          [
+           330,
+           96
+          ],
+          [
+           330,
+           122
+          ],
+          [
+           20,
+           122
+          ]
+         ]
+        },
+        {
+         "k": "fluid",
+         "x": 20,
+         "y": 40,
+         "w": 156,
+         "h": 56,
+         "surface": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           176,
+           40
+          ],
+          [
+           176,
+           96
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           178,
+           40
+          ],
+          [
+           178,
+           96
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          78,
+          78.0
+         ],
+         "to": [
+          174,
+          78.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          260,
+          78.0
+         ],
+         "to": [
+          180,
+          78.0
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 122,
+         "y": 54,
+         "text": "water: 120,000 Pa",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 54,
+         "text": "air: 100,000 Pa",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 176,
+         "y": 109,
+         "text": "eardrum",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "The pushes on your eardrum, 2 m down in a pool."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The water pushes your eardrum in. The air behind it, still at 100,000 Pa from before you dived, pushes back. What you feel is the difference: 20,000 Pa.</p><p>The 120,000 Pa is the <b>absolute pressure</b>, <i>P</i>: all of it. The 20,000 Pa is the <b>gauge pressure</b>: only the extra, on top of the air’s.</p>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "<i>P</i><sub>gauge</sub> = <i>ρ</i><i>g</i><i>h</i>",
+       "sheet": true,
+       "say": "<p>This is just the fluid’s part. A tire gauge shows gauge pressure too: on a flat tire it reads 0, though the air inside is at 100,000 Pa.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "How hard is the push on your eardrum?",
+     "problem": "<p>An eardrum’s area is about 0.5 cm<sup>2</sup>, or 0.00005 m<sup>2</sup>. You’re 2 m down, and the air behind it is still at <i>P</i><sub>0</sub>. Find the net force on it.</p>",
+     "steps": [
+      "<p>Water pushes in with <i>P</i><i>A</i>, and air pushes out with <i>P</i><sub>0</sub><i>A</i>. So <i>F</i><sub>net</sub> = (<i>P</i> − <i>P</i><sub>0</sub>)<i>A</i>.</p>",
+      "<p><i>P</i> − <i>P</i><sub>0</sub> is the gauge pressure, 20,000 Pa.</p>",
+      "<p><i>F</i><sub>net</sub> = (20,000 Pa)(0.00005 m<sup>2</sup>) = 1 N.</p>"
+     ],
+     "answer": "<p>About 1 N, inward: the weight of a small apple, on something the size of a little fingernail.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Go down and watch the pressure",
+     "intro": "<p>Lower a small ball into a deep tank. The air’s pressure is 100 kPa.</p>",
+     "params": [
+      {
+       "id": "d",
+       "label": "Depth",
+       "sym": "<i>h</i>",
+       "min": 0,
+       "max": 10,
+       "step": 1,
+       "value": 2,
+       "unit": "m"
+      },
+      {
+       "id": "q",
+       "label": "Density of the liquid",
+       "sym": "<i>ρ</i>",
+       "min": 800,
+       "max": 1200,
+       "step": 200,
+       "value": 1000,
+       "unit": "kg/m³"
+      }
+     ],
+     "values": [
+      {
+       "id": "G",
+       "label": "Gauge pressure",
+       "sym": "<i>ρ</i><i>g</i><i>h</i>",
+       "expr": "q*10*d/1000",
+       "unit": "kPa",
+       "digits": 0
+      },
+      {
+       "id": "P",
+       "label": "Absolute pressure",
+       "sym": "<i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>h</i>",
+       "expr": "100+G",
+       "unit": "kPa",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Pressure against depth: two parallel straight lines. Gauge pressure starts at 0 and absolute pressure starts at 100 kPa. At {d|0} m, gauge is {G|0} kPa and absolute is {P|0} kPa.",
+       "xLabel": "Depth (m)",
+       "yLabel": "Pressure (kPa)",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 250,
+        "ticks": [
+         0,
+         50,
+         100,
+         150,
+         200,
+         250
+        ]
+       },
+       "curves": [
+        {
+         "name": "absolute",
+         "y": "100+q*10*x/1000"
+        },
+        {
+         "name": "gauge",
+         "y": "q*10*x/1000",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "d",
+         "y": "P",
+         "text": ""
+        },
+        {
+         "x": "d",
+         "y": "G",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A small ball {d|0} m below the surface. Eight equal arrows push on it from all sides. They stand for an absolute pressure of {P|0} kPa.",
+       "items": [
+        {
+         "k": "fluid",
+         "x": 10,
+         "y": 44,
+         "w": 204,
+         "h": 196,
+         "walls": true,
+         "rim": 26
+        },
+        {
+         "k": "ball",
+         "x": 112,
+         "y": "=44+14*d",
+         "r": 7
+        },
+        {
+         "k": "arrow",
+         "kind": "force",
+         "from": [
+          "=112+(1.0000)*(8+0.2*P)",
+          "=44+14*d+(-0.0000)*(8+0.2*P)"
+         ],
+         "to": [
+          "=112+(1.0000)*8",
+          "=44+14*d+(-0.0000)*8"
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "force",
+         "from": [
+          "=112+(0.7071)*(8+0.2*P)",
+          "=44+14*d+(-0.7071)*(8+0.2*P)"
+         ],
+         "to": [
+          "=112+(0.7071)*8",
+          "=44+14*d+(-0.7071)*8"
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "force",
+         "from": [
+          "=112+(0.0000)*(8+0.2*P)",
+          "=44+14*d+(-1.0000)*(8+0.2*P)"
+         ],
+         "to": [
+          "=112+(0.0000)*8",
+          "=44+14*d+(-1.0000)*8"
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "force",
+         "from": [
+          "=112+(-0.7071)*(8+0.2*P)",
+          "=44+14*d+(-0.7071)*(8+0.2*P)"
+         ],
+         "to": [
+          "=112+(-0.7071)*8",
+          "=44+14*d+(-0.7071)*8"
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "force",
+         "from": [
+          "=112+(-1.0000)*(8+0.2*P)",
+          "=44+14*d+(-0.0000)*(8+0.2*P)"
+         ],
+         "to": [
+          "=112+(-1.0000)*8",
+          "=44+14*d+(-0.0000)*8"
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "force",
+         "from": [
+          "=112+(-0.7071)*(8+0.2*P)",
+          "=44+14*d+(0.7071)*(8+0.2*P)"
+         ],
+         "to": [
+          "=112+(-0.7071)*8",
+          "=44+14*d+(0.7071)*8"
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "force",
+         "from": [
+          "=112+(-0.0000)*(8+0.2*P)",
+          "=44+14*d+(1.0000)*(8+0.2*P)"
+         ],
+         "to": [
+          "=112+(-0.0000)*8",
+          "=44+14*d+(1.0000)*8"
+         ]
+        },
+        {
+         "k": "arrow",
+         "kind": "force",
+         "from": [
+          "=112+(0.7071)*(8+0.2*P)",
+          "=44+14*d+(0.7071)*(8+0.2*P)"
+         ],
+         "to": [
+          "=112+(0.7071)*8",
+          "=44+14*d+(0.7071)*8"
+         ]
+        },
+        {
+         "k": "measure",
+         "from": [
+          30,
+          44
+         ],
+         "to": [
+          30,
+          "=44+14*d"
+         ]
+        },
+        {
+         "k": "text",
+         "x": 30,
+         "y": 30,
+         "text": "{d|0} m",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "The pushes on the ball grow with absolute pressure."
+      }
+     ],
+     "play": {
+      "param": "d",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The two dots stay 100 kPa apart. That gap is the air’s part.</p>",
+      "<p>At 10 m, the water adds 100 kPa, as much as all the air above it.</p>",
+      "<p>Lower the density to 800 kg/m<sup>3</sup> (a light oil). Both lines get less steep. Their slope is <i>ρ</i><i>g</i>.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>At a depth of 3 m in a lake, the absolute pressure is 130,000 Pa. What is it at 6 m?</p>",
+     "choices": [
+      "160,000 Pa",
+      "260,000 Pa",
+      "60,000 Pa",
+      "133,000 Pa"
+     ],
+     "answer": 0,
+     "explain": "<p><b>Only the water’s part doubles, from 30,000 to 60,000 Pa. The air’s 100,000 Pa stays.</b></p><ul><li>260,000 Pa doubles the air’s part too.</li><li>60,000 Pa leaves the air out.</li><li>133,000 Pa forgets <i>g</i> in <i>ρ</i><i>g</i><i>h</i>.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Sketch pressure against depth for water and oil",
+     "problem": "<p>Two deep tanks are open to the air. One holds water (1,000 kg/m<sup>3</sup>), the other a light oil (800 kg/m<sup>3</sup>). On one set of axes, sketch absolute pressure against depth for both, down to 10 m.</p>",
+     "steps": [
+      "<p>At the surface, <i>h</i> = 0. So both lines start at <i>P</i><sub>0</sub> = 100 kPa, not at zero.</p>",
+      "<p>In <i>P</i> = <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>h</i>, only <i>h</i> changes. So each graph is a straight line with slope <i>ρ</i><i>g</i>.</p>",
+      "<p>At 10 m, water adds (1,000 kg/m<sup>3</sup>)(10 N/kg)(10 m) = 100,000 Pa. It ends at 200 kPa.</p>",
+      "<p>Oil adds (800 kg/m<sup>3</sup>)(10 N/kg)(10 m) = 80,000 Pa. It ends at 180 kPa.</p>"
+     ],
+     "answer": "<p>Two straight lines from the same starting point. The denser liquid’s line is steeper.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Absolute pressure against depth for two liquids. Both lines start at 100 kPa. Water’s line rises to 200 kPa at 10 m. Oil’s line rises to 180 kPa.",
+       "xLabel": "Depth (m)",
+       "yLabel": "Absolute pressure (kPa)",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 250,
+        "ticks": [
+         0,
+         50,
+         100,
+         150,
+         200,
+         250
+        ]
+       },
+       "series": [
+        {
+         "name": "water",
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           10,
+           200
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "oil",
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           10,
+           180
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "caption": "Both lines start at <i>P</i><sub>0</sub>. Each slope is <i>ρ</i><i>g</i>."
+      }
+     ]
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: find a liquid’s density with a pressure sensor",
+     "html": "<ul><li><b>Measure:</b> lower a pressure sensor into the liquid. Record its depth below the surface and the absolute pressure, at five or more depths.</li><li><b>Graph:</b> pressure (vertical) against depth (horizontal). Draw the best-fit line.</li><li><b>Read it:</b> the slope is <i>ρ</i><i>g</i>. The line meets the pressure axis at <i>P</i><sub>0</sub>.</li><li><b>In the graph below:</b> slope = (104 kPa − 100 kPa)/(0.50 m) = 8 kPa/m = 8,000 Pa/m. So <i>ρ</i> = (8,000 Pa/m)/(10 N/kg) = 800 kg/m<sup>3</sup>.</li><li><b>Watch out:</b> measure straight down to the sensor, not along its cord. Wait until the liquid is still.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Absolute pressure against depth in an unknown liquid: six data points close to a straight line that starts at 100 kPa and reaches 104 kPa at 0.50 m.",
+       "xLabel": "Depth (m)",
+       "yLabel": "Absolute pressure (kPa)",
+       "x": {
+        "min": 0,
+        "max": 0.5,
+        "ticks": [
+         0,
+         0.1,
+         0.2,
+         0.3,
+         0.4,
+         0.5
+        ]
+       },
+       "y": {
+        "min": 99,
+        "max": 105,
+        "ticks": [
+         99,
+         100,
+         101,
+         102,
+         103,
+         104,
+         105
+        ]
+       },
+       "series": [
+        {
+         "name": "data",
+         "pts": [
+          [
+           0,
+           100.0
+          ],
+          [
+           0.1,
+           100.9
+          ],
+          [
+           0.2,
+           101.5
+          ],
+          [
+           0.3,
+           102.3
+          ],
+          [
+           0.4,
+           103.3
+          ],
+          [
+           0.5,
+           104.0
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best-fit line",
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           0.5,
+           104
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "caption": "The pressure axis starts at 99 kPa, not at 0."
+      }
+     ],
+     "title": "Data from the pressure sensor",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Depth counts, not shape",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A pool with a rock ledge over its right side. Point A is in the open water on the left. Point B is under the ledge, at the same level, a depth h below the surface. A dashed row of water runs from A to B. Equal arrows push on its two ends, inward.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           10,
+           26
+          ],
+          [
+           180,
+           26
+          ],
+          [
+           180,
+           104
+          ],
+          [
+           330,
+           104
+          ],
+          [
+           330,
+           166
+          ],
+          [
+           10,
+           166
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           180,
+           12
+          ],
+          [
+           344,
+           12
+          ],
+          [
+           344,
+           178
+          ],
+          [
+           -4,
+           178
+          ],
+          [
+           -4,
+           12
+          ],
+          [
+           10,
+           12
+          ],
+          [
+           10,
+           166
+          ],
+          [
+           330,
+           166
+          ],
+          [
+           330,
+           104
+          ],
+          [
+           180,
+           104
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           10,
+           26
+          ],
+          [
+           180,
+           26
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           92,
+           129
+          ],
+          [
+           262,
+           129
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           262,
+           129
+          ],
+          [
+           262,
+           147
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           262,
+           147
+          ],
+          [
+           92,
+           147
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           92,
+           147
+          ],
+          [
+           92,
+           129
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          50,
+          138
+         ],
+         "to": [
+          90,
+          138
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          304,
+          138
+         ],
+         "to": [
+          264,
+          138
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           92,
+           138
+          ],
+          [
+           262,
+           138
+          ]
+         ],
+         "r": 3.5
+        },
+        {
+         "k": "text",
+         "x": 92,
+         "y": 118,
+         "text": "<b>A</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 118,
+         "text": "<b>B</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          30,
+          26
+         ],
+         "to": [
+          30,
+          138
+         ]
+        },
+        {
+         "k": "text",
+         "x": 39,
+         "y": 74.0,
+         "text": "<i>h</i>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 262,
+         "y": 60,
+         "text": "rock ledge",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "A and B are at the same level in one pool. The dashed box is a row of water."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>There’s much less water right above B. So is the pressure lower there?</p><p>No. The water at A pushes the dashed row right, and the water at B pushes it left. If one push were bigger, the row would start to move. But the pool is still, so the pushes match. The row’s ends are the same size, so the pressures match too.</p><p>The ledge makes up for the missing water: it pushes down on the water under it.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Same level, same pressure",
+     "html": "<p>In one connected fluid at rest, every spot at the same level has the same pressure. The container’s shape and the amount of fluid don’t matter.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>All three containers are open to the air and hold water. Where is the pressure at the bottom greatest?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three containers of water, all filled to the same depth. A is wide at the top and narrow at the bottom. B is a thin straight tube. C is narrow at the top and wide at the bottom.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           8,
+           20
+          ],
+          [
+           112,
+           20
+          ],
+          [
+           84,
+           110
+          ],
+          [
+           36,
+           110
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           142,
+           20
+          ],
+          [
+           158,
+           20
+          ],
+          [
+           158,
+           110
+          ],
+          [
+           142,
+           110
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           224,
+           20
+          ],
+          [
+           248,
+           20
+          ],
+          [
+           248,
+           64
+          ],
+          [
+           284,
+           110
+          ],
+          [
+           188,
+           110
+          ],
+          [
+           224,
+           64
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           3.6,
+           6
+          ],
+          [
+           36,
+           110
+          ],
+          [
+           84,
+           110
+          ],
+          [
+           116.4,
+           6
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           142,
+           6
+          ],
+          [
+           142,
+           110
+          ],
+          [
+           158,
+           110
+          ],
+          [
+           158,
+           6
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           224,
+           6
+          ],
+          [
+           224,
+           64
+          ],
+          [
+           188,
+           110
+          ],
+          [
+           284,
+           110
+          ],
+          [
+           248,
+           64
+          ],
+          [
+           248,
+           6
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 126,
+         "text": "<b>A</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 126,
+         "text": "<b>B</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 236,
+         "y": 126,
+         "text": "<b>C</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           -14,
+           20
+          ],
+          [
+           284,
+           20
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           -14,
+           110
+          ],
+          [
+           36,
+           110
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          -8,
+          20
+         ],
+         "to": [
+          -8,
+          110
+         ]
+        }
+       ],
+       "caption": "All three are filled to the same depth."
+      }
+     ],
+     "choices": [
+      "A, because a lot of water presses on a small bottom",
+      "B, because its water is squeezed into a thin tube",
+      "C, because its bottom is the widest",
+      "It’s the same in all three"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Same air on top, same fluid, same depth. So <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>h</i> is the same.</b></p><ul><li>A’s slanted walls hold up the extra water.</li><li>B is thin, but the area isn’t in the equation.</li><li>C’s bottom gets the most <em>force</em>, <i>P</i><i>A</i>, but not more pressure.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>P</i> = <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>h</i>",
+     "intro": "<p>Start at a surface where you know the pressure. That’s <i>P</i><sub>0</sub>. Then go straight down. Water is 1,000 kg/m<sup>3</sup>.</p>",
+     "items": [
+      {
+       "title": "How deep?",
+       "situation": "<p>A sensor in a lake reads an absolute pressure of 150,000 Pa. How deep is it?</p>",
+       "setup": [
+        "150,000 Pa = 100,000 Pa + (1,000 kg/m<sup>3</sup>)(10 N/kg)<i>h</i>",
+        "<i>h</i> = (50,000 Pa)/(10,000 Pa/m) = 5 m"
+       ]
+      },
+      {
+       "title": "Top and bottom of a box",
+       "situation": "<p>How much greater is the pressure on the box’s bottom than on its top?</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A box held under water. A line shows that its top is 1.0 m below the surface. Another line shows that its bottom is 1.5 m below the surface.",
+         "items": [
+          {
+           "k": "fluid",
+           "x": 10,
+           "y": 20,
+           "w": 230,
+           "h": 150,
+           "walls": true
+          },
+          {
+           "k": "block",
+           "x": 125,
+           "y": 120.0,
+           "w": 64,
+           "h": 40.0,
+           "label": "box"
+          },
+          {
+           "k": "measure",
+           "from": [
+            78,
+            20
+           ],
+           "to": [
+            78,
+            100
+           ]
+          },
+          {
+           "k": "text",
+           "x": 70,
+           "y": 60.0,
+           "text": "1.0 m",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "measure",
+           "from": [
+            172,
+            20
+           ],
+           "to": [
+            172,
+            140.0
+           ]
+          },
+          {
+           "k": "text",
+           "x": 180,
+           "y": 60.0,
+           "text": "1.5 m",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             78,
+             100
+            ],
+            [
+             93,
+             100
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             157,
+             140.0
+            ],
+            [
+             172,
+             140.0
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "bottom: <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i>(1.5 m)",
+        "top: <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i>(1.0 m)",
+        "difference = <i>ρ</i><i>g</i>(0.5 m) = 5,000 Pa"
+       ],
+       "note": "<p><i>P</i><sub>0</sub> cancels.</p>"
+      },
+      {
+       "title": "Sip through a straw",
+       "situation": "<p>You lower the pressure in your mouth to 98,000 Pa. How high does the water rise?</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A straw stands in a glass of water. Inside the straw the water has risen a height h above the surface of the water in the glass. The pressure is 98,000 Pa at the top of the straw’s water, and air at 100,000 Pa pushes down on the surface in the glass.",
+         "items": [
+          {
+           "k": "fluid",
+           "x": 20,
+           "y": 112,
+           "w": 170,
+           "h": 66,
+           "walls": true,
+           "rim": 22
+          },
+          {
+           "k": "fluid",
+           "x": 122,
+           "y": 72,
+           "w": 16,
+           "h": 92,
+           "surface": false
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             122,
+             72
+            ],
+            [
+             138,
+             72
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             122,
+             20
+            ],
+            [
+             122,
+             164
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             138,
+             20
+            ],
+            [
+             138,
+             164
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             138,
+             72
+            ],
+            [
+             222,
+             72
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             190,
+             112
+            ],
+            [
+             222,
+             112
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            214,
+            72
+           ],
+           "to": [
+            214,
+            112
+           ]
+          },
+          {
+           "k": "text",
+           "x": 223,
+           "y": 92.0,
+           "text": "<i>h</i> = ?",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 130,
+           "y": 8,
+           "text": "your mouth: 98,000 Pa",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            66,
+            74
+           ],
+           "to": [
+            66,
+            111
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 66,
+           "y": 62,
+           "text": "air: 100,000 Pa",
+           "anchor": "middle",
+           "size": 12
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "in the straw, level with the glass’s surface: same pressure, <i>P</i> = 100,000 Pa",
+        "100,000 Pa = 98,000 Pa + (1,000 kg/m<sup>3</sup>)(10 N/kg)<i>h</i>",
+        "<i>h</i> = (2,000 Pa)/(10,000 Pa/m) = 0.20 m"
+       ],
+       "note": "<p>Here <i>P</i><sub>0</sub> is your mouth’s pressure. You don’t pull the water up. The air outside pushes it.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: measuring <i>h</i> up from the bottom",
+     "html": "<p><i>h</i> is the depth: straight down from the surface. The exam’s sheet calls it “height,” because it’s the height of the fluid <em>above</em> your spot.</p>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Compare”:</b> write “same fluid, same depth, so same pressure.”</li><li><b>“Derive”:</b> start with <i>F</i><sub>net</sub> = 0 for a column of fluid at rest: <i>P</i><i>A</i> = <i>P</i><sub>0</sub><i>A</i> + <i>m</i><i>g</i>.</li><li><b>“Sketch” <i>P</i> against <i>h</i>:</b> a straight line from <i>P</i><sub>0</sub>, with slope <i>ρ</i><i>g</i>.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: oil on water, a barometer, and a mountain",
+     "intro": "<p>Same equation, with a twist each time.</p>",
+     "items": [
+      {
+       "title": "Oil on water",
+       "situation": "<p>A tank holds 0.50 m of water with 0.30 m of cooking oil (900 kg/m<sup>3</sup>) floating on it. Find the gauge pressure at the bottom.</p>",
+       "setup": [
+        "oil: (900 kg/m<sup>3</sup>)(10 N/kg)(0.30 m) = 2,700 Pa",
+        "water: (1,000 kg/m<sup>3</sup>)(10 N/kg)(0.50 m) = 5,000 Pa",
+        "total = 7,700 Pa"
+       ],
+       "note": "<p>Add <i>ρ</i><i>g</i><i>h</i> for each layer. Each layer has its own <i>ρ</i> and its own <i>h</i>.</p>"
+      },
+      {
+       "title": "A barometer",
+       "situation": "<p>A tube of mercury (13,600 kg/m<sup>3</sup>) is closed at the top, with nothing above the mercury. Its open bottom end sits in a dish of mercury. How high does the air’s pressure hold it up?</p>",
+       "setup": [
+        "at the top, <i>P</i><sub>0</sub> = 0",
+        "100,000 Pa = 0 + (13,600 kg/m<sup>3</sup>)(10 N/kg)<i>h</i>",
+        "<i>h</i> = (100,000 Pa)/(136,000 Pa/m) = 0.74 m"
+       ],
+       "note": "<p>With water, it’s 10 m. So no straw can lift water higher than that, however hard you suck.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A tube of mercury stands in a dish of mercury. The tube is closed at the top, and the space above the mercury in it is empty. The mercury stands a height h above the surface in the dish. Air at 100,000 Pa pushes down on that surface.",
+         "items": [
+          {
+           "k": "fluid",
+           "x": 10,
+           "y": 118,
+           "w": 190,
+           "h": 46,
+           "walls": true,
+           "rim": 14
+          },
+          {
+           "k": "fluid",
+           "x": 112,
+           "y": 34,
+           "w": 16,
+           "h": 116,
+           "surface": false
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             112,
+             34
+            ],
+            [
+             128,
+             34
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             112,
+             150
+            ],
+            [
+             112,
+             8
+            ],
+            [
+             128,
+             8
+            ],
+            [
+             128,
+             150
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 136,
+           "y": 18,
+           "text": "nothing here",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             128,
+             34
+            ],
+            [
+             238,
+             34
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             200,
+             118
+            ],
+            [
+             238,
+             118
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            230,
+            34
+           ],
+           "to": [
+            230,
+            118
+           ]
+          },
+          {
+           "k": "text",
+           "x": 239,
+           "y": 76,
+           "text": "<i>h</i> = ?",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "arrow",
+           "from": [
+            56,
+            80
+           ],
+           "to": [
+            56,
+            117
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 56,
+           "y": 68,
+           "text": "air: 100,000 Pa",
+           "anchor": "middle",
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Up a mountain",
+       "situation": "<p>Air near the ground has a density of about 1.2 kg/m<sup>3</sup>. Can you use <i>ρ</i><i>g</i><i>h</i> to find how much the air’s pressure drops over 8,000 m?</p>",
+       "setup": [
+        "<i>ρ</i><i>g</i><i>h</i> = (1.2 kg/m<sup>3</sup>)(10 N/kg)(8,000 m) = 96,000 Pa",
+        "the real drop: about 65,000 Pa"
+       ],
+       "note": "<p>No. Air isn’t incompressible. It gets thinner as you go up, so one <i>ρ</i> doesn’t work.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: same pressure, different force",
+     "q": "<p>Two tanks are filled with water to the same depth. Tank 2’s bottom has 3 times the area of tank 1’s. Compare the water’s pressure and force on the bottoms.</p>",
+     "choices": [
+      "Both are 3 times as big in tank 2",
+      "Same pressure, but 3 times the force in tank 2",
+      "Both are the same",
+      "Same force, but one-third the pressure in tank 2"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Same depth, so same pressure. The force is <i>P</i><i>A</i>, so 3 times the area gets 3 times the force.</b></p><ul><li>“Both 3 times” treats pressure like force.</li><li>“Both the same” forgets the area.</li><li>“One-third” spreads one fixed force out, as on the snow. But here the force grows with the area.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "beyond": true,
+     "title": "Beyond the exam: a hydraulic lift",
+     "start": "<p>This isn’t on the exam’s list, but some classes teach it. Two pistons sit on one connected liquid. You push down on the small one, and the liquid holds up a load on the big one. Ignore the pistons’ own weights.</p>",
+     "steps": [
+      {
+       "text": "<p>Same level, same pressure. The air pushes on both pistons, so compare only the extra pressures.</p>",
+       "eq": "<i>P</i><sub>1</sub> = <i>P</i><sub>2</sub>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A narrow piston on the left and a wide piston on the right rest at the same level on one connected liquid. A short arrow, F1, pushes down on the narrow piston. A longer arrow, the load F2, pushes down on the wide one.",
+         "items": [
+          {
+           "k": "poly",
+           "fill": "fluid",
+           "pts": [
+            [
+             20,
+             78
+            ],
+            [
+             50,
+             78
+            ],
+            [
+             50,
+             120
+            ],
+            [
+             130,
+             120
+            ],
+            [
+             130,
+             78
+            ],
+            [
+             250,
+             78
+            ],
+            [
+             250,
+             150
+            ],
+            [
+             20,
+             150
+            ]
+           ]
+          },
+          {
+           "k": "rect",
+           "x": 20,
+           "y": 70,
+           "w": 30,
+           "h": 8
+          },
+          {
+           "k": "rect",
+           "x": 130,
+           "y": 70,
+           "w": 120,
+           "h": 8
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             20,
+             58
+            ],
+            [
+             20,
+             150
+            ],
+            [
+             250,
+             150
+            ],
+            [
+             250,
+             58
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             50,
+             58
+            ],
+            [
+             50,
+             120
+            ],
+            [
+             130,
+             120
+            ],
+            [
+             130,
+             58
+            ]
+           ]
+          },
+          {
+           "k": "arrow",
+           "from": [
+            35,
+            50
+           ],
+           "to": [
+            35,
+            69
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            190,
+            8
+           ],
+           "to": [
+            190,
+            69
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 44,
+           "y": 46,
+           "text": "<i>F</i><sub>1</sub>",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 200,
+           "y": 30,
+           "text": "load, <i>F</i><sub>2</sub>",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 35,
+           "y": 92,
+           "text": "<i>A</i><sub>1</sub>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 190,
+           "y": 92,
+           "text": "<i>A</i><sub>2</sub>",
+           "anchor": "middle",
+           "size": 12
+          }
+         ],
+         "caption": "Two pistons at the same level, on one connected liquid."
+        }
+       ]
+      },
+      {
+       "text": "<p>Each extra pressure is force ÷ area.</p>",
+       "eq": "<i>F</i><sub>1</sub>/<i>A</i><sub>1</sub> = <i>F</i><sub>2</sub>/<i>A</i><sub>2</sub>"
+      },
+      {
+       "text": "<p>Multiply both sides by <i>A</i><sub>2</sub>.</p>",
+       "eq": "<i>F</i><sub>2</sub> = <i>F</i><sub>1</sub>(<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)"
+      }
+     ],
+     "result": "<i>F</i><sub>2</sub> = <i>F</i><sub>1</sub>(<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>F</i><sub>1</sub>",
+       "means": "your push on the small piston",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>F</i><sub>2</sub>",
+       "means": "load that the big piston holds up",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>A</i><sub>1</sub>, <i>A</i><sub>2</sub>",
+       "means": "areas of the small and big pistons",
+       "unit": "m<sup>2</sup>"
+      }
+     ],
+     "when": "<p>One connected liquid at rest, with both pistons at the same level.</p>",
+     "sense": "<p>With 50 times the area, a 100 N push holds up 5,000 N. But to lift the load 1 cm, you push the small piston down 50 cm. The work is the same (topic 3.2).</p>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<b>Pressure</b> is push per area, <i>P</i> = <i>F</i><sub>⊥</sub>/<i>A</i>, in pascals (Pa). Only the part straight into the surface counts.",
+  "A fluid’s particles keep hitting every surface, so it pushes from every side. Pressure is a scalar: it has no direction.",
+  "Deeper water has more weight on top. For a fluid at rest, <i>P</i> = <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>h</i>.",
+  "<b>Gauge pressure</b> is the fluid’s part, <i>ρ</i><i>g</i><i>h</i>. <b>Absolute pressure</b> adds <i>P</i><sub>0</sub>, often the air’s 1.0 × 10<sup>5</sup> Pa.",
+  "Same connected fluid, same level: same pressure, whatever the shape.",
+  "Squeezing water harder raises its pressure, not its density."
+ ],
+ "vocab": [
+  {
+   "term": "pressure",
+   "def": "The force straight into a surface, divided by the area."
+  },
+  {
+   "term": "pascal (Pa)",
+   "def": "The unit of pressure: 1 N per square meter."
+  },
+  {
+   "term": "atmospheric pressure",
+   "def": "The air’s pressure, about 1.0 × 10<sup>5</sup> Pa near sea level."
+  },
+  {
+   "term": "absolute pressure",
+   "def": "The whole pressure at a spot, including the air’s part."
+  },
+  {
+   "term": "gauge pressure",
+   "def": "How far the pressure is above the air’s."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What is pressure, and what is its unit?</p>",
+   "a": "<p>The part of a force straight into a surface, divided by the area: <i>P</i> = <i>F</i><sub>⊥</sub>/<i>A</i>. Its unit is the pascal, 1 N/m<sup>2</sup>.</p>"
+  },
+  {
+   "q": "<p>Why does a still fluid push on a surface, and which way?</p>",
+   "a": "<p>Its particles keep hitting the surface. The hits add up to a steady push, straight into it.</p>"
+  },
+  {
+   "q": "<p>You turn your head at the bottom of a pool. Why doesn’t the pressure on your ear change?</p>",
+   "a": "<p>Pressure is a scalar. At one spot in still water, it’s the same whichever way a surface faces.</p>"
+  },
+  {
+   "q": "<p>Where does <i>P</i> = <i>P</i><sub>0</sub> + <i>ρ</i><i>g</i><i>h</i> come from?</p>",
+   "a": "<p>A column of fluid at rest: the push from below balances the push on top plus the column’s weight. Then divide by the area.</p>"
+  },
+  {
+   "q": "<p>You swim twice as deep. Do the gauge and absolute pressures double?</p>",
+   "a": "<p>Gauge pressure, <i>ρ</i><i>g</i><i>h</i>, does. Absolute pressure doesn’t, because the air’s part stays the same.</p>"
+  },
+  {
+   "q": "<p>A small window has water on one side and air on the other. How do you find the net force on it?</p>",
+   "a": "<p>The water’s pressure minus the air’s, times the area: <i>F</i><sub>net</sub> = (<i>P</i> − <i>P</i><sub>0</sub>)<i>A</i>.</p>"
+  },
+  {
+   "q": "<p>A wide tank and a thin tube, both open to the air, hold water to the same depth. Which has more pressure at the bottom?</p>",
+   "a": "<p>Neither. Only the depth and the density count, not the shape or the amount.</p>"
+  },
+  {
+   "q": "<p>What happens to water’s volume and density when you squeeze it harder?</p>",
+   "a": "<p>They stay the same: it’s incompressible. Only its pressure rises.</p>"
+  },
+  {
+   "q": "<p>You graph absolute pressure against depth in a lake. What are the slope and the starting value?</p>",
+   "a": "<p>The slope is <i>ρ</i><i>g</i>. The line starts at <i>P</i><sub>0</sub>, the air’s pressure.</p>"
+  }
+ ]
+}

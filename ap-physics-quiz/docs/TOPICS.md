@@ -462,25 +462,79 @@ friction or air resistance, so mechanical energy is constant. Not assessed: how 
 
 ## Unit 8 — Fluids (10–15%)
 
-**8.1 Internal Structure and Density.** Assessed: density ρ = m/V (kg/m³; water 1000 kg/m³ = 1 g/cm³); an ideal fluid
-is incompressible, has no viscosity and flows smoothly (laminar); the density of a uniform object does not depend on
-its size; comparing densities to predict sinking and floating. Not assessed: compressibility in calculations.
+**8.1 Internal Structure and Density.** Assessed: solids, liquids and gases behave differently because their atoms and
+molecules interact in different ways; a fluid has no fixed shape of its own; density, the mass of a substance divided by
+its volume, is a property that describes a fluid, ρ = m/V; an ideal fluid cannot be compressed and has no viscosity (no
+internal friction). Consequences worth teaching, though not printed by College Board: liquids and gases are both fluids;
+the unit is kg/m³, and water's density is 1000 kg/m³ = 1 g/cm³ (the exam's equation sheet does not print it, so give it
+in the question); the density of a uniform material does not depend on the size of the sample, so half a block has the
+same ρ; the slope of a graph of mass against volume is the density; the average density of a hollow or mixed object is
+its total mass over its total volume. Comparing densities to predict floating and sinking needs forces, so it belongs to
+8.3; a short preview here is enough. Caution: mass, weight, volume, size and density are five different words, so use
+each one exactly. Limits: fluids are ideal unless the question says otherwise. Not assessed: calculations with
+compressibility or viscosity; gas laws (AP Physics 2).
 
-**8.2 Pressure.** Assessed: pressure P = F/A (pascals, 1 Pa = 1 N/m²); a fluid pushes at right angles on every surface;
-pressure at depth P = P₀ + ρgh (absolute pressure) and gauge pressure ρgh; pressure depends only on depth (and the
-fluid and the surface pressure), not on the container's shape or the amount of fluid; atmospheric pressure about
-1.0 × 10⁵ Pa; Pascal's principle (a pressure change spreads through the whole fluid). Not assessed: barometers beyond
-the idea; surface tension.
+**8.2 Pressure.** Assessed: pressure is the size of the force component perpendicular to a surface divided by the area
+it is spread over, P = F⊥/A; it is a scalar, with no direction; pressing harder on an incompressible fluid changes
+neither the volume nor the density of a given amount of it; the pressure of a fluid on a surface comes from all the
+interactions of the fluid's particles with that surface; the absolute pressure at a point is a reference pressure P₀
+(often atmospheric pressure) plus the gauge pressure, P = P₀ + ρgh; the gauge pressure due to a vertical column of fluid
+is P_gauge = ρgh. Consequences worth teaching, though not printed under this topic: 1 Pa = 1 N/m², and 1 atm = 1.0 × 10⁵
+Pa (on the exam's equation sheet); h is the depth, measured straight down from the surface where the pressure is P₀, not
+the height above the bottom; in one connected fluid at rest the pressure is the same everywhere at one depth, whatever
+the container's shape or the amount of fluid; the fluid's force on a surface is perpendicular to it, F = PA if the
+pressure is uniform, and the net force on a lid or window is the pressure difference times the area; for layers of
+fluids add ρgh for each layer; doubling the depth doubles the gauge pressure but not the absolute pressure; a graph of
+absolute pressure against depth is a straight line with slope ρg and intercept P₀, which is a way to measure a liquid's
+density. Caution: P here is pressure, not power, and ρ is density, not momentum p. Limits: P = P₀ + ρgh needs a fluid at
+rest with the same density all the way down. Not on the exam's list (at most a simple optional extra): Pascal's
+principle by name and hydraulic lifts, F₁/A₁ = F₂/A₂ for pistons at the same height; barometers and manometers, only as
+uses of P = P₀ + ρgh. Not assessed: calculus (adding up the force on a wall where the pressure changes with depth).
 
-**8.3 Fluids and Newton's Laws.** Assessed: the buoyant force comes from the pressure difference between the bottom
-and top of a submerged object; Archimedes' principle F_b = ρ_fluid V_displaced g; free-body diagrams of floating,
-sinking, hanging and submerged objects; floating objects: F_b = weight, and the fraction submerged equals
-ρ_object/ρ_fluid; apparent weight in a fluid; hydraulic lifts (F₁/A₁ = F₂/A₂). Not assessed: buoyancy in gases in
-calculations beyond the same rule.
+**8.3 Fluids and Newton's Laws.** Assessed: Newton's laws hold for the particles inside a fluid, so a part of a fluid
+changes velocity only when the net force on it is not zero; what a fluid does as a whole is the result of its particles'
+interactions with each other and of the external forces on it; the buoyant force is the net upward force that a fluid
+exerts on an object; it is the combined effect of the forces from all the fluid particles that push on the object; its
+magnitude is the weight of the displaced fluid (often called Archimedes' principle), F_b = ρVg, with ρ the density of
+the **fluid** and V the volume of fluid displaced. Consequences worth teaching, though not printed under this topic: V
+is the volume of the part of the object below the surface, so all of it only when it is fully submerged; the force is
+upward because the pressure is greater on the bottom of the object than on its top; once the object is fully submerged,
+F_b does not depend on the depth; only ρ and V matter, so two objects of the same size but different mass, both fully
+submerged, feel the same F_b (a floating object that gains mass sits lower, so V grows); free-body diagrams and ΣF = ma:
+floating at rest, F_b = mg, so the fraction submerged is ρ_object/ρ_fluid; hanging from a string, T = mg − F_b; tied to
+the bottom, F_b = mg + T; resting on the bottom with fluid under it, F_N = mg − F_b; released fully submerged, a = (F_b
+− mg)/m with + upward, so it rises, stays or sinks as its average density is less than, equal to or greater than the
+fluid's; the apparent weight in a fluid (a spring scale's reading) is less than mg by F_b, which gives the volume and
+density of an odd-shaped object; the object pushes back down on the fluid with the same size of force (2.3), so a scale
+under the container reads more by F_b when an object hung from outside is lowered in and nothing spills; a graph of F_b
+against displaced volume has slope ρg; the same rule works in a gas (a helium balloon in air). Cautions: F_b is already
+the sum of the fluid's pushes, so do not also draw the pressure forces on the top and bottom; an object's weight mg does
+not change in a fluid; things float because they are less dense, not because they are "lighter". Limits: no drag; fluid
+can get under the object (F_b = ρVg fails for one sealed to the bottom). Not assessed: drag formulas and terminal speed;
+whether a floating object tips over.
 
-**8.4 Fluids and Conservation Laws.** Assessed: the continuity equation A₁v₁ = A₂v₂ (volume flow rate Av is constant
-for an incompressible fluid, conservation of mass); Bernoulli's equation P₁ + ρgy₁ + ½ρv₁² = P₂ + ρgy₂ + ½ρv₂²
-(conservation of energy per volume along a streamline); where a fluid flows faster its pressure is lower (same height);
-Torricelli's result v = √(2gh) for a hole at depth h in an open tank; flow out of a hose or tank and then projectile
-motion of the stream. Not assessed: viscosity, turbulence, Poiseuille's law.
+**8.4 Fluids and Conservation Laws.** Assessed: a pressure that differs from one place to another makes a fluid flow;
+when a tube open at both ends is full of fluid, matter leaves it at the same rate as matter enters; the rate of flow
+into a place is proportional to the cross-sectional area of the flow and to the fluid's speed, V/t = Av, with V the
+volume that passes in time t; the continuity equation A₁v₁ = A₂v₂ says that the mass flow rate of an incompressible
+fluid is conserved; in the fluid–Earth system, a difference in gravitational potential energy between two places goes
+with differences in kinetic energy and pressure, as conservation laws require; Bernoulli's equation P₁ + ρgy₁ + ½ρv₁² =
+P₂ + ρgy₂ + ½ρv₂² is conservation of mechanical energy for a flowing fluid; Torricelli's theorem v = √(2gΔy) gives the
+speed of fluid leaving an opening a height Δy below the fluid's top surface, and is derived from conservation of energy.
+The exam's equation sheet prints neither V/t = Av nor Torricelli's theorem. Consequences worth teaching, though not
+printed under this topic: V/t is in m³/s and the mass flow rate is ρAv; the area of a round pipe goes with the square of
+its radius, so half the radius means four times the speed; a falling stream of water gets narrower as it speeds up; each
+Bernoulli term is an energy per volume (1 Pa = 1 J/m³), so bar charts of P, ρgy and ½ρv² have the same total at both
+points; at the same height, where a fluid flows faster its pressure is lower, because the higher pressure behind it is
+what speeds it up into a narrow section (8.3); with v = 0, Bernoulli's equation becomes P = P₀ + ρgh; Torricelli's
+theorem is Bernoulli's equation with the same pressure at the surface and the opening and almost no speed at the surface
+(a wide tank), so v is the speed of an object dropped from rest through Δy and does not depend on ρ; a graph of v²
+against Δy has slope 2g; the stream from a hole or hose is then a projectile (1.5). Cautions: use absolute pressures on
+both sides of Bernoulli's equation or gauge pressures on both sides; a pressure difference does not always mean flow (at
+rest, the pressure rises with depth and holds up the fluid above), and a height difference can show up in the pressure
+alone (fluid at rest), the kinetic energy alone (Torricelli) or both; "faster means lower pressure" compares two points
+of the same flow at the same height; V is volume and v is speed. Limits: fluids are ideal and pipes run full unless the
+question says otherwise; the flow is steady; Torricelli's theorem does not hold for a sealed tank with extra pressure
+above the fluid (use Bernoulli's equation). Not assessed: viscosity, turbulence and Poiseuille's law; the time to drain
+a tank (calculus).
 
