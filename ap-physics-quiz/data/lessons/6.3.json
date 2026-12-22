@@ -1,0 +1,3156 @@
+{
+ "topic": "6.3",
+ "unit": 6,
+ "title": "Angular Momentum and Angular Impulse",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>Throw a ball at an open door, near the handle. The door swings. Now throw it at the hinge, just as fast. The door doesn’t turn at all.</p><p>The ball flew in a straight line both times. So what did it carry that could turn a door?</p>",
+ "goals": [
+  "Find the angular momentum of something that turns.",
+  "Find an object’s angular momentum about a point, even on a straight path.",
+  "Use angular impulse = change in angular momentum.",
+  "Read net torque and angular impulse from graphs."
+ ],
+ "before": [
+  "1.5",
+  "4.1",
+  "4.2",
+  "5.1",
+  "5.2",
+  "5.3",
+  "5.4",
+  "5.6"
+ ],
+ "sections": [
+  {
+   "title": "Angular momentum: momentum for turning",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Top: a cart of mass m rolls to the right at velocity v. Its momentum is m times v. Bottom: a wheel turns counterclockwise on a fixed axle. It has rotational inertia I and angular velocity omega. A question mark stands for its momentum.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 150,
+         "y": 52
+        },
+        {
+         "k": "cart",
+         "x": 52,
+         "ground": 52,
+         "w": 56
+        },
+        {
+         "k": "arrow",
+         "from": [
+          88,
+          30
+         ],
+         "to": [
+          136,
+          30
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 112,
+         "y": 16,
+         "text": "<i>v</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 14,
+         "text": "mass <i>m</i>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 32,
+         "text": "velocity <i>v</i>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 50,
+         "text": "momentum: <i>mv</i>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "circle",
+         "x": 76,
+         "y": 134,
+         "r": 36,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           134
+          ],
+          [
+           112,
+           134
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           76,
+           98
+          ],
+          [
+           76,
+           170
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "pivot",
+         "x": 76,
+         "y": 134,
+         "style": "pin"
+        },
+        {
+         "k": "turn",
+         "x": 76,
+         "y": 134,
+         "r": 48,
+         "from": 20,
+         "to": 115,
+         "kind": "vel",
+         "label": "<i>ω</i>"
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 114,
+         "text": "rotational inertia <i>I</i>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 132,
+         "text": "angular velocity <i>ω</i>",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 182,
+         "y": 150,
+         "text": "momentum for turning: ?",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "Green: velocity and angular velocity."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>A cart’s momentum, <i>mv</i>, tells you how hard it is to stop (topic 4.1). A wheel on an axle goes nowhere, but it can be hard to stop too.</p><p>For turning, mass becomes rotational inertia, <i>I</i> (topic 5.4). Velocity becomes angular velocity, <i>ω</i> (“omega,” topic 5.1). So is momentum for turning just <i>Iω</i>? Let’s check.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>L</i> = <i>Iω</i> comes from",
+     "start": "<p>Start a wheel from rest, like the cart in topic 4.1. A steady net torque <i>τ</i> (“tau”) turns it for a time <i>t</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Newton’s second law for rotation gives its angular acceleration, <i>α</i> (“alpha,” topic 5.6).</p>",
+       "eq": "<i>α</i> = <i>τ</i>/<i>I</i>"
+      },
+      {
+       "text": "<p>From rest, <i>ω</i> = <i>αt</i> (topic 5.1). Put in <i>τ</i>/<i>I</i> for <i>α</i>.</p>",
+       "eq": "<i>ω</i> = <i>τt</i>/<i>I</i>"
+      },
+      {
+       "text": "<p>Multiply both sides by <i>I</i>.</p>",
+       "eq": "<i>Iω</i> = <i>τt</i>"
+      },
+      {
+       "text": "<p>So <i>Iω</i> is the torque × time it takes to get something turning, or to stop it. It’s called <b>angular momentum</b>, <i>L</i>.</p>",
+       "eq": "<i>L</i> = <i>Iω</i>"
+      }
+     ],
+     "result": "<i>L</i> = <i>Iω</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>L</i>",
+       "means": "angular momentum",
+       "unit": "kg·m<sup>2</sup>/s"
+      },
+      {
+       "sym": "<i>I</i>",
+       "means": "rotational inertia",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>ω</i>",
+       "means": "angular velocity",
+       "unit": "rad/s"
+      }
+     ],
+     "when": "<p>A rigid object (one that keeps its shape), with everything about the same axis.</p>",
+     "sense": "<p>Twice the <i>ω</i> or twice the <i>I</i> gives twice the <i>L</i>.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Sign, unit and size",
+     "html": "<ul><li>You choose which way is +. In this lesson, <b>counterclockwise is +</b>. <i>L</i> has the same sign as <i>ω</i>.</li><li>The unit, kg·m<sup>2</sup>/s, is the same as N·m·s: torque × time.</li><li>A fast bike wheel has about 2 kg·m<sup>2</sup>/s about its axle.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a fan at double speed",
+     "q": "<p>You turn up a ceiling fan, and its <i>ω</i> doubles. What happens to its angular momentum <i>L</i> and its rotational kinetic energy <i>K</i> (topic 6.1)?</p>",
+     "choices": [
+      "Both double",
+      "<i>L</i> doubles, and <i>K</i> is 4 times as big",
+      "<i>L</i> is 4 times as big, and <i>K</i> doubles",
+      "Both are 4 times as big"
+     ],
+     "answer": 1,
+     "explain": "<p><b><i>L</i> = <i>Iω</i> has one <i>ω</i>. <i>K</i> = ½<i>Iω</i><sup>2</sup> has it squared, so <i>K</i> grows by 2<sup>2</sup> = 4.</b></p><ul><li>“Both double” forgets the square in <i>K</i>.</li><li>“<i>L</i> is 4 times as big, and <i>K</i> doubles” mixes up the two equations.</li><li>“Both are 4 times” puts a square in <i>L</i> too.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "A straight-moving ball has it too",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "An open door seen from above, with its hinge at the left end. The same ball is thrown at it three times, each time straight at the door and equally fast. Aimed at the hinge, the door does not turn. At 0.20 m from the hinge it turns a little. At 0.80 m it turns a lot.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           40,
+           56
+          ],
+          [
+           284,
+           56
+          ],
+          [
+           284,
+           66
+          ],
+          [
+           40,
+           66
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 40,
+         "y": 61,
+         "style": "pin"
+        },
+        {
+         "k": "ball",
+         "x": 40,
+         "y": 130,
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          40,
+          121
+         ],
+         "to": [
+          40,
+          70
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 100,
+         "y": 130,
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          100,
+          121
+         ],
+         "to": [
+          100,
+          70
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 280,
+         "y": 130,
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          280,
+          121
+         ],
+         "to": [
+          280,
+          70
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           52
+          ],
+          [
+           40,
+           8
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           100,
+           52
+          ],
+          [
+           100,
+           30
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           280,
+           52
+          ],
+          [
+           280,
+           8
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          36
+         ],
+         "to": [
+          100,
+          36
+         ]
+        },
+        {
+         "k": "text",
+         "x": 106,
+         "y": 36,
+         "text": "0.20 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          14
+         ],
+         "to": [
+          280,
+          14
+         ],
+         "label": "0.80 m"
+        },
+        {
+         "k": "text",
+         "x": 40,
+         "y": 150,
+         "text": "no turn",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 100,
+         "y": 150,
+         "text": "a little",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 280,
+         "y": 150,
+         "text": "a lot",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "An open door seen from above. The small circle is the hinge. The same ball hits it three times, equally fast."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The ball turned the door, so it brought angular momentum with it. How much? That depends on where the hinge is.</p><p>So a moving object has angular momentum <b>about a point</b>. Here, that’s the hinge.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>L</i> = <i>rmv</i> sin <i>θ</i> comes from",
+     "start": "<p>First, let a small ball go around the point, in a circle of radius <i>r</i>, at speed <i>v</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>One small object has <i>I</i> = <i>mr</i><sup>2</sup> (topic 5.4) and <i>ω</i> = <i>v</i>/<i>r</i> (topic 5.2). Put both into <i>L</i> = <i>Iω</i>.</p>",
+       "eq": "<i>L</i> = (<i>mr</i><sup>2</sup>)(<i>v</i>/<i>r</i>)",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A ball on a circle around a point, seen from above. The line r runs from the point straight right to the ball. The ball’s velocity v points straight up, along the circle, at a right angle to r.",
+         "caption": "On a circle, <i>v</i> is always at a right angle to <i>r</i>.",
+         "items": [
+          {
+           "k": "circle",
+           "x": 76,
+           "y": 72,
+           "r": 62,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             76,
+             72
+            ],
+            [
+             138,
+             72
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             122,
+             72
+            ],
+            [
+             122,
+             56
+            ],
+            [
+             138,
+             56
+            ]
+           ]
+          },
+          {
+           "k": "pivot",
+           "x": 76,
+           "y": 72,
+           "style": "pin"
+          },
+          {
+           "k": "ball",
+           "x": 138,
+           "y": 72,
+           "r": 8
+          },
+          {
+           "k": "arrow",
+           "from": [
+            138,
+            64
+           ],
+           "to": [
+            138,
+            6
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "text",
+           "x": 148,
+           "y": 32,
+           "text": "<i>v</i>",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 104,
+           "y": 86,
+           "text": "<i>r</i>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 70,
+           "y": 88,
+           "text": "point",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p>Cancel one <i>r</i>.</p>",
+       "eq": "<i>L</i> = <i>rmv</i>"
+      },
+      {
+       "text": "<p>What if <i>v</i> slants? Split it (topic 1.5) into <i>v</i><sub>∥</sub> (“v parallel”), along <i>r</i>, and <i>v</i><sub>⊥</sub> (“v perpendicular”), at a right angle to <i>r</i>.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A point on the left and a ball on the right, joined by the line r. The ball’s velocity v points up and to the right, at an angle theta from the line r. It is the longest side of a right triangle. One dashed side runs along the line r. The other dashed side stands at a right angle to r, across from theta.",
+         "items": [
+          {
+           "k": "pivot",
+           "x": 16,
+           "y": 104,
+           "style": "pin"
+          },
+          {
+           "k": "text",
+           "x": 16,
+           "y": 122,
+           "text": "point",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "arrow",
+           "from": [
+            20,
+            104
+           ],
+           "to": [
+            148,
+            104
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "text",
+           "x": 84,
+           "y": 92,
+           "text": "<i>r</i>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "ball",
+           "x": 158,
+           "y": 104,
+           "r": 9
+          },
+          {
+           "k": "arrow",
+           "from": [
+            158,
+            104
+           ],
+           "to": [
+            246.46842078321112,
+            42.05374487408703
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "text",
+           "x": 190.23421039160556,
+           "y": 63.02687243704352,
+           "text": "<i>v</i>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             167,
+             104
+            ],
+            [
+             246.46842078321112,
+             104
+            ]
+           ],
+           "dash": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             246.46842078321112,
+             104
+            ],
+            [
+             246.46842078321112,
+             47.05374487408703
+            ]
+           ],
+           "dash": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             246.46842078321112,
+             96
+            ],
+            [
+             238.46842078321112,
+             96
+            ],
+            [
+             238.46842078321112,
+             104
+            ]
+           ]
+          },
+          {
+           "k": "angle",
+           "x": 158,
+           "y": 104,
+           "r": 36,
+           "from": 0,
+           "to": 35,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "text",
+           "x": 254.46842078321112,
+           "y": 77.02687243704352,
+           "text": "<i>v</i><sub>⊥</sub>",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 212.23421039160556,
+           "y": 118,
+           "text": "<i>v</i><sub>∥</sub>",
+           "anchor": "middle",
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "<p><i>v</i><sub>∥</sub> only moves the ball closer or farther. <i>v</i><sub>⊥</sub> carries it <em>around</em> the point. In the triangle, <i>v</i><sub>⊥</sub> is opposite <i>θ</i> (“theta”), so use sine.</p>",
+       "eq": "<i>v</i><sub>⊥</sub> = <i>v</i> sin <i>θ</i>"
+      },
+      {
+       "text": "<p>In <i>L</i> = <i>rmv</i>, put <i>v</i><sub>⊥</sub> in place of <i>v</i>.</p>",
+       "eq": "<i>L</i> = <i>rmv</i> sin <i>θ</i>"
+      }
+     ],
+     "result": "<i>L</i> = <i>rmv</i> sin <i>θ</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>L</i>",
+       "means": "size of the angular momentum",
+       "unit": "kg·m<sup>2</sup>/s"
+      },
+      {
+       "sym": "<i>r</i>",
+       "means": "distance from the point to the object",
+       "unit": "m"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "speed",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "angle between <i>r</i> and the velocity",
+       "unit": "°"
+      }
+     ],
+     "when": "<p>Any small object, about any point you name.</p>",
+     "sense": "<p>Aim straight at the point, and sin <i>θ</i> = 0, so <i>L</i> = 0. That’s the ball at the hinge.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "It’s torque’s equation",
+     "html": "<p>Torque is <i>rF</i> sin <i>θ</i> (topic 5.3). Put <i>mv</i> in place of <i>F</i>, and you have angular momentum.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>L</i>",
+     "intro": "<p>Something that turns: <i>Iω</i>. A small object that passes a point: <i>rmv</i> sin <i>θ</i>.</p>",
+     "items": [
+      {
+       "title": "A merry-go-round",
+       "situation": "<p>It has <i>I</i> = 200 kg·m<sup>2</sup> about its center and turns <b>clockwise</b> at 1.5 rad/s. Find <i>L</i>.</p>",
+       "setup": [
+        "<i>ω</i> = −1.5 rad/s",
+        "<i>L</i> = (200 kg·m<sup>2</sup>)(−1.5 rad/s) = −300 kg·m<sup>2</sup>/s"
+       ]
+      },
+      {
+       "title": "The ball at the handle",
+       "situation": "<p>The ball in the door picture is 0.5 kg. It’s about to hit 0.80 m from the hinge, at 10 m/s. Find its <i>L</i> about the hinge.</p>",
+       "setup": [
+        "<i>θ</i> = 90°, so sin <i>θ</i> = 1",
+        "<i>L</i> = (0.80 m)(0.5 kg)(10 m/s)(1) = +4 kg·m<sup>2</sup>/s"
+       ],
+       "note": "<p>+, because a line from the hinge to the ball swings counterclockwise.</p>"
+      },
+      {
+       "title": "The same ball, at a slant",
+       "situation": "<p>Now its path makes 30° with the door. Find <i>L</i>.</p>",
+       "setup": [
+        "<i>L</i> = (0.80 m)(0.5 kg)(10 m/s)(sin 30°) = +2 kg·m<sup>2</sup>/s"
+       ],
+       "note": "<p><i>r</i> runs along the door, so <i>θ</i> is 30°.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "The door from above, with its hinge at the left end. The ball reaches the handle, 0.80 m from the hinge, along a slanted path. The path makes a 30 degree angle with the door.",
+         "items": [
+          {
+           "k": "poly",
+           "fill": "obj",
+           "pts": [
+            [
+             40,
+             42
+            ],
+            [
+             246,
+             42
+            ],
+            [
+             246,
+             52
+            ],
+            [
+             40,
+             52
+            ]
+           ]
+          },
+          {
+           "k": "pivot",
+           "x": 40,
+           "y": 47,
+           "style": "pin"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             40,
+             38
+            ],
+            [
+             40,
+             8
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             240,
+             38
+            ],
+            [
+             240,
+             8
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            40,
+            14
+           ],
+           "to": [
+            240,
+            14
+           ],
+           "label": "0.80 m"
+          },
+          {
+           "k": "ball",
+           "x": 143.0,
+           "y": 108.0,
+           "r": 8
+          },
+          {
+           "k": "arrow",
+           "from": [
+            150.8,
+            103.5
+           ],
+           "to": [
+            237.4,
+            53.5
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "angle",
+           "x": 240,
+           "y": 52,
+           "r": 46,
+           "from": 180,
+           "to": 210,
+           "label": "30°"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: ride twice as far out",
+     "q": "<p>A merry-go-round turns at a steady <i>ω</i>. You ride 1 m from its center, then 2 m. How does your angular momentum about the center change?</p>",
+     "choices": [
+      "It stays the same",
+      "It doubles",
+      "It’s 4 times as big",
+      "It’s half as big"
+     ],
+     "answer": 2,
+     "explain": "<p><b><i>L</i> = <i>rmv</i>, and <i>v</i> = <i>rω</i>. Twice the <i>r</i> also means twice the <i>v</i>, so <i>L</i> is 2 × 2 = 4 times as big.</b></p><ul><li>“The same” looks only at <i>ω</i>.</li><li>“Doubles” forgets that you move faster, too.</li><li>“Half” would mean that being farther out counts less. It counts more.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Past a post: <i>L</i> stays the same",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A puck on smooth ice slides to the right along a straight line past a post, seen from above. It is drawn three times. First it is 5 m from the post, then 3 m away at its closest, then 5 m away again. Its velocity arrow stays the same.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           4,
+           122
+          ],
+          [
+           344,
+           122
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           26
+          ],
+          [
+           42,
+           122
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 42,
+         "y": 122,
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          51,
+          122
+         ],
+         "to": [
+          85,
+          122
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           26
+          ],
+          [
+           170,
+           122
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 170,
+         "y": 122,
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          179,
+          122
+         ],
+         "to": [
+          213,
+          122
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           26
+          ],
+          [
+           298,
+           122
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 298,
+         "y": 122,
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          307,
+          122
+         ],
+         "to": [
+          341,
+          122
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "pivot",
+         "x": 170,
+         "y": 26,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 10,
+         "text": "post",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 96,
+         "y": 66.0,
+         "text": "5 m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 178,
+         "y": 80.4,
+         "text": "3 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 244,
+         "y": 66.0,
+         "text": "5 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           156,
+           122
+          ],
+          [
+           156,
+           108
+          ],
+          [
+           170,
+           108
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 42,
+         "y": 142,
+         "text": "first",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 142,
+         "text": "closest",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 298,
+         "y": 142,
+         "text": "later",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "A 2 kg puck slides on smooth ice, seen from above. It moves at a steady 5 m/s (green)."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The puck’s distance <i>r</i> from the post shrinks, then grows. Does its <i>L</i> about the post do that too?</p><p>No! As <i>r</i> gets longer, sin <i>θ</i> gets smaller, and the two changes cancel.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>L</i> = <i>mvr</i><sub>⊥</sub> comes from",
+     "start": "<p><i>r</i><sub>⊥</sub> (“r perpendicular”) is the shortest distance from the post to the puck’s path. Here it’s 3 m.</p>",
+     "steps": [
+      {
+       "text": "<p>It’s the lever arm’s triangle again (topic 5.3), and both angles marked <i>θ</i> are equal. <i>r</i> is the longest side, and <i>r</i><sub>⊥</sub> is opposite <i>θ</i>.</p>",
+       "eq": "<i>r</i><sub>⊥</sub> = <i>r</i> sin <i>θ</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A right triangle. Its corners are the post, the point of the path closest to the post, and the puck. The side r from the post to the puck is the longest. The side r perpendicular runs from the post straight to the path and meets it at a right angle. Theta is the angle between r, stretched past the puck, and the velocity. The same angle theta is inside the triangle at the puck.",
+         "items": [
+          {
+           "k": "line",
+           "pts": [
+            [
+             8,
+             122.80000000000001
+            ],
+            [
+             290,
+             122.80000000000001
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             36,
+             22
+            ],
+            [
+             36,
+             122.80000000000001
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             36,
+             22
+            ],
+            [
+             170.4,
+             122.80000000000001
+            ]
+           ]
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             170.4,
+             122.80000000000001
+            ],
+            [
+             215.2,
+             156.4
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "pivot",
+           "x": 36,
+           "y": 22,
+           "style": "pin"
+          },
+          {
+           "k": "text",
+           "x": 36,
+           "y": 7,
+           "text": "post",
+           "anchor": "middle",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "ball",
+           "x": 170.4,
+           "y": 122.80000000000001,
+           "r": 8
+          },
+          {
+           "k": "arrow",
+           "from": [
+            179.4,
+            122.80000000000001
+           ],
+           "to": [
+            252.4,
+            122.80000000000001
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "text",
+           "x": 216,
+           "y": 109,
+           "text": "<i>v</i>",
+           "anchor": "middle",
+           "size": 12
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             44,
+             122.80000000000001
+            ],
+            [
+             44,
+             114.80000000000001
+            ],
+            [
+             36,
+             114.80000000000001
+            ]
+           ]
+          },
+          {
+           "k": "text",
+           "x": 29,
+           "y": 72.4,
+           "text": "<i>r</i><sub>⊥</sub>",
+           "anchor": "end",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 113.2,
+           "y": 62.400000000000006,
+           "text": "<i>r</i>",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "angle",
+           "x": 170.4,
+           "y": 122.80000000000001,
+           "r": 34,
+           "from": -36.87,
+           "to": 0,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "angle",
+           "x": 170.4,
+           "y": 122.80000000000001,
+           "r": 40,
+           "from": 143.13,
+           "to": 180,
+           "label": "<i>θ</i>"
+          }
+         ],
+         "caption": "The “later” puck. The level dashed line is its path. The slanted one continues <i>r</i>."
+        }
+       ]
+      },
+      {
+       "text": "<p>In <i>L</i> = <i>rmv</i> sin <i>θ</i>, move sin <i>θ</i> next to <i>r</i>.</p>",
+       "eq": "<i>L</i> = <i>mv</i>(<i>r</i> sin <i>θ</i>)"
+      },
+      {
+       "text": "<p>The part in parentheses is <i>r</i><sub>⊥</sub>.</p>",
+       "eq": "<i>L</i> = <i>mvr</i><sub>⊥</sub>"
+      }
+     ],
+     "result": "<i>L</i> = <i>mvr</i><sub>⊥</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>L</i>",
+       "means": "size of the angular momentum",
+       "unit": "kg·m<sup>2</sup>/s"
+      },
+      {
+       "sym": "<i>m</i>",
+       "means": "mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "speed",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>r</i><sub>⊥</sub>",
+       "means": "shortest distance from the point to the path",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>A small object, about any point. At constant velocity, <i>m</i>, <i>v</i> and <i>r</i><sub>⊥</sub> never change, so <i>L</i> is constant.</p>",
+     "sense": "<p>The puck: (2 kg)(5 m/s)(3 m) = 30 kg·m<sup>2</sup>/s, all the way.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Slide a puck past a post",
+     "intro": "<p>Move the puck (2 kg, 5 m/s) along its path. Then move the path closer to the post.</p>",
+     "params": [
+      {
+       "id": "x",
+       "label": "Puck’s place on its path",
+       "sym": "<i>x</i>",
+       "min": -4,
+       "max": 4,
+       "step": 0.5,
+       "value": -4,
+       "unit": "m"
+      },
+      {
+       "id": "d",
+       "label": "Shortest distance, post to path",
+       "sym": "<i>r</i><sub>⊥</sub>",
+       "min": 0,
+       "max": 3,
+       "step": 1,
+       "value": 3,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "r",
+       "label": "Distance from the post",
+       "sym": "<i>r</i>",
+       "expr": "sqrt(x^2+d^2)",
+       "unit": "m",
+       "digits": 1
+      },
+      {
+       "id": "q",
+       "label": "Angle between r and the velocity",
+       "sym": "<i>θ</i>",
+       "expr": "if(r<0.001,0/0,atan2d(d,x))",
+       "unit": "°",
+       "digits": 0
+      },
+      {
+       "id": "A",
+       "label": "Angular momentum about the post",
+       "sym": "<i>L</i>",
+       "expr": "10*d",
+       "unit": "kg·m²/s",
+       "digits": 0
+      },
+      {
+       "id": "g",
+       "label": "angle for drawing",
+       "expr": "if(r<0.001,0,atan2d(d,x))",
+       "hide": true
+      },
+      {
+       "id": "ux",
+       "label": "ux",
+       "expr": "if(r<0.001,1,x/r)",
+       "hide": true
+      },
+      {
+       "id": "uy",
+       "label": "uy",
+       "expr": "if(r<0.001,0,d/r)",
+       "hide": true
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A puck on ice, seen from above, slides to the right along a straight path. The shortest distance from the post to the path, r perpendicular, is {d|0} m and does not change as the puck moves. The puck is {r|1} m from the post, and the angle between r and its velocity is {g|0} degrees.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           8
+          ],
+          [
+           8,
+           8
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           366,
+           178
+          ],
+          [
+           366,
+           178
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           8,
+           "=30+32*d"
+          ],
+          [
+           366,
+           "=30+32*d"
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           30
+          ],
+          [
+           "=170+32*x",
+           "=30+32*d"
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=170+32*x",
+           "=30+32*d"
+          ],
+          [
+           "=170+32*x+40*ux",
+           "=30+32*d+40*uy"
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           30
+          ],
+          [
+           170,
+           "=30+32*d"
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "pivot",
+         "x": 170,
+         "y": 30,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 170,
+         "y": 14,
+         "text": "post",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": "=170+32*x",
+         "y": "=30+32*d",
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=179+32*x",
+          "=30+32*d"
+         ],
+         "to": [
+          "=170+32*x+52",
+          "=30+32*d"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "angle",
+         "x": "=170+32*x",
+         "y": "=30+32*d",
+         "r": 22,
+         "from": "=0-max(g,1)",
+         "to": 0
+        },
+        {
+         "k": "text",
+         "x": "=170+32*x+36*cosd(g/2)",
+         "y": "=30+32*d+36*sind(max(g/2,25))",
+         "text": "<i>θ</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": "=170+if(x<0,16,-16)",
+         "y": "=30+16*d+if(d<1,16,0)",
+         "text": "<i>r</i><sub>⊥</sub>",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "Solid line: <i>r</i>. Green: velocity."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Angular momentum about the post against the puck’s place on its path: a flat line at {A|0} kilogram meters squared per second.",
+       "xLabel": "Place on the path (m)",
+       "yLabel": "<i>L</i> (kg·m²/s)",
+       "x": {
+        "min": -4,
+        "max": 4,
+        "ticks": [
+         -4,
+         -2,
+         0,
+         2,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 40,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40
+        ]
+       },
+       "curves": [
+        {
+         "name": "L",
+         "y": "10*d"
+        }
+       ],
+       "points": [
+        {
+         "x": "x",
+         "y": "A",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "x",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. <i>r</i> and <i>θ</i> keep changing. <i>r</i><sub>⊥</sub> doesn’t, so <i>L</i> stays at 30 kg·m<sup>2</sup>/s.</p>",
+      "<p>Set <i>r</i><sub>⊥</sub> to 1 m, and <i>L</i> drops to a third: 10 kg·m<sup>2</sup>/s. At 0 m, the path goes through the post, so <i>L</i> is 0.</p>"
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "Always name the point or axis",
+     "html": "<p>A new point means a new <i>r</i><sub>⊥</sub>, so the same puck has a different <i>L</i>. A wheel’s <i>L</i> depends on its axis, because <i>I</i> does (topic 5.4).</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A puck slides at a steady speed. Rank the sizes of its angular momentum about points P, Q and R.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A puck slides to the right along a dashed straight path. Point P is 1 m above the path, far ahead of the puck. Point Q is 2 m below the path, close to the puck. Point R is on the path, ahead of the puck.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           14,
+           66
+          ],
+          [
+           336,
+           66
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 34,
+         "y": 66,
+         "r": 8
+        },
+        {
+         "k": "arrow",
+         "from": [
+          43,
+          66
+         ],
+         "to": [
+          90,
+          66
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 66,
+         "y": 53,
+         "text": "<i>v</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "pivot",
+         "x": 290,
+         "y": 32,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 290,
+         "y": 16,
+         "text": "<b>P</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          290,
+          36
+         ],
+         "to": [
+          290,
+          66
+         ]
+        },
+        {
+         "k": "text",
+         "x": 298,
+         "y": 51,
+         "text": "1 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "pivot",
+         "x": 120,
+         "y": 134,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 120,
+         "y": 150,
+         "text": "<b>Q</b>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          120,
+          66
+         ],
+         "to": [
+          120,
+          130
+         ]
+        },
+        {
+         "k": "text",
+         "x": 128,
+         "y": 100,
+         "text": "2 m",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "pivot",
+         "x": 206,
+         "y": 66,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 206,
+         "y": 51,
+         "text": "<b>R</b>",
+         "anchor": "middle",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "P &gt; R &gt; Q",
+      "Q &gt; P &gt; R",
+      "P = Q = R",
+      "All three are 0"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Compare the distances to the path: 2 m for Q, 1 m for P, 0 for R.</b></p><ul><li>“P is biggest” uses the distance to the puck, not to its path.</li><li>“All equal” forgets that <i>L</i> depends on the point.</li><li>“All 0” is true only for points on the path, like R.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Torque × time changes <i>L</i>",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Partners. Moving: force F, impulse F times delta t, momentum p equals m v, and the rule F delta t equals delta p. Turning: torque tau, angular impulse tau times delta t, angular momentum L equals I omega, and the rule tau delta t equals delta L.",
+       "caption": "<i>F</i> and <i>τ</i> are the net force and the net torque. Δ (“delta”) means “change in.”",
+       "headers": [
+        "Part",
+        "Moving",
+        "Turning"
+       ],
+       "rows": [
+        [
+         "cause",
+         "force, <i>F</i>",
+         "torque, <i>τ</i>"
+        ],
+        [
+         "cause × time",
+         "impulse, <i>F</i>Δ<i>t</i>",
+         "angular impulse, <i>τ</i>Δ<i>t</i>"
+        ],
+        [
+         "what it changes",
+         "momentum, <i>p</i> = <i>mv</i>",
+         "angular momentum, <i>L</i> = <i>Iω</i>"
+        ],
+        [
+         "rule",
+         "<i>F</i>Δ<i>t</i> = Δ<i>p</i>",
+         "<i>τ</i>Δ<i>t</i> = Δ<i>L</i>"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Force × time changes momentum (topic 4.2). Torque × time changes angular momentum.</p><p>Torque × time is called <b>angular impulse</b>. It has the torque’s direction, clockwise or counterclockwise.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where Δ<i>L</i> = <i>τ</i>Δ<i>t</i> comes from",
+     "start": "<p>Newton’s second law for rotation (topic 5.6): <i>τ</i><sub>net</sub> = <i>Iα</i>, with <i>I</i> constant. <i>τ</i><sub>net</sub>, or Σ<i>τ</i>, is the <b>net external torque</b>: every torque from outside, added with signs.</p>",
+     "steps": [
+      {
+       "text": "<p><i>α</i> is the change in <i>ω</i> ÷ the time.</p>",
+       "eq": "<i>τ</i><sub>net</sub> = <i>I</i>Δ<i>ω</i>/Δ<i>t</i>"
+      },
+      {
+       "text": "<p><i>I</i>Δ<i>ω</i> is <i>Iω</i> after minus <i>Iω</i> before. That’s the change in <i>L</i>.</p>",
+       "eq": "<i>τ</i><sub>net</sub> = Δ<i>L</i>/Δ<i>t</i>"
+      },
+      {
+       "text": "<p>Multiply both sides by Δ<i>t</i>.</p>",
+       "eq": "<i>τ</i><sub>net</sub>Δ<i>t</i> = Δ<i>L</i>"
+      }
+     ],
+     "result": "Δ<i>L</i> = <i>τ</i>Δ<i>t</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "Δ<i>L</i>",
+       "means": "<i>L</i> − <i>L</i><sub>0</sub>: after minus before",
+       "unit": "kg·m<sup>2</sup>/s"
+      },
+      {
+       "sym": "<i>τ</i>",
+       "means": "net external torque (its average, if it changes)",
+       "unit": "N·m"
+      },
+      {
+       "sym": "Δ<i>t</i>",
+       "means": "time it acts",
+       "unit": "s"
+      }
+     ],
+     "when": "<p>Any object or system, even if <i>I</i> changes, with <i>L</i> and <i>τ</i> about the same axis or point.</p>",
+     "sense": "<p>No net torque, no change. The puck had none, so its <i>L</i> stayed at 30 kg·m<sup>2</sup>/s.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Push on a turning wheel",
+     "intro": "<p>A wheel (<i>I</i> = 2 kg·m<sup>2</sup>) turns counterclockwise at 3 rad/s, so <i>L</i> starts at +6 kg·m<sup>2</sup>/s. You push on its rim.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 4,
+       "step": 0.1,
+       "value": 0,
+       "unit": "s"
+      },
+      {
+       "id": "q",
+       "label": "Net torque",
+       "sym": "<i>τ</i>",
+       "min": -4,
+       "max": 2,
+       "step": 2,
+       "value": -4,
+       "unit": "N·m"
+      }
+     ],
+     "values": [
+      {
+       "id": "J",
+       "label": "Angular impulse so far",
+       "sym": "<i>τ</i>Δ<i>t</i>",
+       "expr": "q*t",
+       "unit": "N·m·s",
+       "digits": 1
+      },
+      {
+       "id": "A",
+       "label": "Angular momentum now",
+       "sym": "<i>L</i>",
+       "expr": "6+q*t",
+       "unit": "kg·m²/s",
+       "digits": 1
+      },
+      {
+       "id": "w",
+       "label": "Angular velocity now",
+       "sym": "<i>ω</i>",
+       "expr": "A/2",
+       "unit": "rad/s",
+       "digits": 1
+      },
+      {
+       "id": "f",
+       "label": "angle turned",
+       "expr": "(3*t+q*t*t/4)*180/pi+90",
+       "hide": true
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel seen from the front, at {t|1} s. The net torque from a push on its rim is {q|0} N·m. The wheel’s angular velocity is {w|1} rad/s, shown by the velocity arrow of a dot on its rim.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           30,
+           4
+          ],
+          [
+           30,
+           4
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           210,
+           176
+          ],
+          [
+           210,
+           176
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 110,
+         "y": 90,
+         "r": 50,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           110,
+           90
+          ],
+          [
+           "=110+50*cosd(f)",
+           "=90-50*sind(f)"
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 110,
+         "y": 90,
+         "style": "pin"
+        },
+        {
+         "k": "dot",
+         "x": "=110+50*cosd(f)",
+         "y": "=90-50*sind(f)"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=110+50*cosd(f)",
+          "=90-50*sind(f)"
+         ],
+         "to": [
+          "=110+50*cosd(f)-9*w*sind(f)",
+          "=90-50*sind(f)-9*w*cosd(f)"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          160,
+          90
+         ],
+         "to": [
+          160,
+          "=90-13*q"
+         ],
+         "kind": "force"
+        }
+       ],
+       "caption": "Blue: your push on the rim. Green: velocity of the dot. The wheel turns about a fixed axle."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Angular momentum against time: a straight line that starts at 6 and has a slope of {q|0} N·m. At {t|1} s it is {A|1} kilogram meters squared per second.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>L</i> (kg·m²/s)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": -12,
+        "max": 16,
+        "ticks": [
+         -12,
+         -8,
+         -4,
+         0,
+         4,
+         8,
+         12,
+         16
+        ]
+       },
+       "curves": [
+        {
+         "name": "L",
+         "y": "6+q*x"
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "A",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>Press Play. The torque is −4 N·m, so <i>L</i> drops by 4 every second. At 1.5 s the wheel stops for an instant, then turns the other way.</p>",
+      "<p>Set the torque to −2 N·m, and the line falls half as steeply. At 0, it’s flat.</p>"
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "Turn a wheel around",
+     "problem": "<p>The same wheel (<i>I</i> = 2 kg·m<sup>2</sup>) turns at +3 rad/s. You push on its rim with 8 N for 2.5 s, against the turning. What is its angular velocity then?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel of radius 0.50 m turning counterclockwise at 3 rad/s. An 8 N push acts straight down on the right edge of its rim.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 90,
+         "y": 84,
+         "r": 56,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 90,
+         "y": 84,
+         "style": "pin"
+        },
+        {
+         "k": "measure",
+         "from": [
+          90,
+          84
+         ],
+         "to": [
+          146,
+          84
+         ],
+         "label": "0.50 m"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          146,
+          84
+         ],
+         "to": [
+          146,
+          140
+         ],
+         "kind": "force",
+         "label": "8 N"
+        },
+        {
+         "k": "turn",
+         "x": 90,
+         "y": 84,
+         "r": 68,
+         "from": 100,
+         "to": 170,
+         "kind": "vel",
+         "label": "3 rad/s"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Start:</b> <i>L</i><sub>0</sub> = <i>Iω</i><sub>0</sub> = (2 kg·m<sup>2</sup>)(+3 rad/s) = +6 kg·m<sup>2</sup>/s.</p>",
+      "<p><b>Torque:</b> the push is at a right angle to the radius, and it’s clockwise. <i>τ</i> = −(0.50 m)(8 N) = −4 N·m.</p>",
+      "<p><b>Change:</b> Δ<i>L</i> = <i>τ</i>Δ<i>t</i> = (−4 N·m)(2.5 s) = −10 kg·m<sup>2</sup>/s.</p>",
+      "<p><b>End:</b> <i>L</i> = 6 − 10 = −4 kg·m<sup>2</sup>/s.<br><i>ω</i> = <i>L</i>/<i>I</i> = (−4 kg·m<sup>2</sup>/s)/(2 kg·m<sup>2</sup>) = −2 rad/s.</p>"
+     ],
+     "answer": "<p>2 rad/s, clockwise. To see it, set the demonstration above to 2.5 s.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: subtracting the sizes",
+     "html": "<p>From +6 to −4 isn’t a change of 2. It’s −4 − 6 = −10. When the direction flips, the sizes add.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Wheels A and B start from rest. B has twice the rotational inertia. The same net torque acts on each for the same time. Which ends with more angular momentum?</p>",
+     "choices": [
+      "A, because it ends up turning faster",
+      "B, because it has more rotational inertia",
+      "Neither: they end with the same",
+      "You can’t tell without the torque"
+     ],
+     "answer": 2,
+     "explain": "<p><b>Same torque × same time = same Δ<i>L</i>, and both start at 0.</b></p><ul><li>A turns twice as fast, but it has half the <i>I</i>.</li><li>B has twice the <i>I</i>, but it turns half as fast.</li><li>You don’t need the torque. “The same” is enough.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More setups: time to stop, two torques, an average, only letters",
+     "items": [
+      {
+       "title": "How long to stop?",
+       "situation": "<p>A bike wheel (<i>I</i> = 0.1 kg·m<sup>2</sup>) turns at 20 rad/s. The brake gives a torque of 0.5 N·m against the turning. How long until it stops?</p>",
+       "setup": [
+        "the way it turns is +",
+        "(−0.5 N·m)Δ<i>t</i> = 0 − (0.1 kg·m<sup>2</sup>)(20 rad/s)",
+        "Δ<i>t</i> = (−2 kg·m<sup>2</sup>/s)/(−0.5 N·m) = 4 s"
+       ],
+       "note": "<p>It stops, so <i>L</i> = 0 at the end.</p>"
+      },
+      {
+       "title": "Two torques at once",
+       "situation": "<p>A motor turns a drum (<i>I</i> = 6 kg·m<sup>2</sup>) from rest with 12 N·m. Friction pushes back with 4 N·m. Find <i>ω</i> after 3 s.</p>",
+       "setup": [
+        "<i>τ</i><sub>net</sub> = 12 N·m − 4 N·m = 8 N·m",
+        "(8 N·m)(3 s) = (6 kg·m<sup>2</sup>)<i>ω</i> − 0",
+        "<i>ω</i> = (24 kg·m<sup>2</sup>/s)/(6 kg·m<sup>2</sup>) = 4 rad/s"
+       ],
+       "note": "<p>Only the <b>net</b> torque gives Δ<i>L</i>.</p>"
+      },
+      {
+       "title": "A push that keeps changing",
+       "situation": "<p>Kids push a merry-go-round (<i>I</i> = 200 kg·m<sup>2</sup>) from rest to 1.5 rad/s in 6 s. What is the average net torque?</p>",
+       "setup": [
+        "Δ<i>L</i> = (200 kg·m<sup>2</sup>)(1.5 rad/s) − 0 = 300 kg·m<sup>2</sup>/s",
+        "<i>τ</i><sub>avg</sub> = Δ<i>L</i>/Δ<i>t</i> = (300 kg·m<sup>2</sup>/s)/(6 s) = 50 N·m"
+       ]
+      },
+      {
+       "title": "Only letters",
+       "situation": "<p>A disk of mass <i>M</i> and radius <i>R</i> has <i>I</i> = ½<i>MR</i><sup>2</sup>. It starts at rest on a smooth axle. You pull a string off its rim with a constant force <i>F</i> for a time <i>t</i>. Derive its angular velocity.</p>",
+       "setup": [
+        "<i>τ</i> = <i>RF</i>",
+        "(<i>RF</i>)<i>t</i> = (½<i>MR</i><sup>2</sup>)<i>ω</i>",
+        "<i>ω</i> = 2<i>Ft</i>/(<i>MR</i>)"
+       ],
+       "note": "<p>The string leaves the rim at a right angle to the radius, so <i>R</i> is the lever arm.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "A falling ball gains angular momentum",
+     "problem": "<p>You let go of a 1 kg ball. It falls straight down, 2 m to the right of point <i>P</i>. Find its angular momentum about <i>P</i> after 1 s in two ways: (a) from the torque, and (b) from its speed. Use <i>g</i> = 10 m/s<sup>2</sup>.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A ball falls straight down along a dashed vertical line. Point P is 2 m to the left of that line. Gravity, 10 N, pulls the ball down.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           190,
+           10
+          ],
+          [
+           190,
+           170
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 190,
+         "y": 40,
+         "r": 9
+        },
+        {
+         "k": "arrow",
+         "from": [
+          190,
+          40
+         ],
+         "to": [
+          190,
+          96
+         ],
+         "kind": "force",
+         "label": "10 N"
+        },
+        {
+         "k": "pivot",
+         "x": 60,
+         "y": 120,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 60,
+         "y": 137,
+         "text": "<i>P</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          60,
+          120
+         ],
+         "to": [
+          190,
+          120
+         ],
+         "label": "2 m"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Sign.</b> The ball moves clockwise around <i>P</i>, so its <i>L</i> will be −. Gravity’s torque is clockwise too.</p>",
+      "<p><b>(a) Torque.</b> Gravity is (1 kg)(10 m/s<sup>2</sup>) = 10 N. Its lever arm is 2 m. <i>τ</i> = −(2 m)(10 N) = −20 N·m.<br>Δ<i>L</i> = (−20 N·m)(1 s) = −20 kg·m<sup>2</sup>/s, and it started at 0.</p>",
+      "<p><b>(b) Speed.</b> After 1 s, <i>v</i> = (10 m/s<sup>2</sup>)(1 s) = 10 m/s.<br><i>mvr</i><sub>⊥</sub> = (1 kg)(10 m/s)(2 m) = 20 kg·m<sup>2</sup>/s, clockwise.</p>"
+     ],
+     "answer": "<p>−20 kg·m<sup>2</sup>/s both ways. Its path never bends, but gravity has a torque about <i>P</i>, so the size of <i>L</i> grows.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Read it from a graph",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two graphs of the same wheel, lined up. Top: the net torque is 3 N·m from 0 to 2 s, 0 from 2 to 4 s and −2 N·m from 4 to 6 s. The shaded areas are 6 and −4. Bottom: the angular momentum rises in a straight line from 0 to 6 in the first 2 s, stays at 6 until 4 s, and falls in a straight line to 2 at 6 s.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           46,
+           62
+          ],
+          [
+           46,
+           26
+          ],
+          [
+           126,
+           26
+          ],
+          [
+           126,
+           62
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           206,
+           62
+          ],
+          [
+           206,
+           86
+          ],
+          [
+           286,
+           86
+          ],
+          [
+           286,
+           62
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          96
+         ],
+         "to": [
+          46,
+          12
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          62
+         ],
+         "to": [
+          306,
+          62
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 46,
+         "y": 2,
+         "text": "net torque (N·m)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 312,
+         "y": 62,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          226
+         ],
+         "to": [
+          46,
+          132
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          226
+         ],
+         "to": [
+          306,
+          226
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 46,
+         "y": 122,
+         "text": "<i>L</i> (kg·m<sup>2</sup>/s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 312,
+         "y": 226,
+         "text": "<i>t</i> (s)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           26
+          ],
+          [
+           50,
+           26
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 26,
+         "text": "3",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           62
+          ],
+          [
+           50,
+           62
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 62,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           86
+          ],
+          [
+           50,
+           86
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 86,
+         "text": "−2",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           148
+          ],
+          [
+           50,
+           148
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 148,
+         "text": "6",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           200
+          ],
+          [
+           50,
+           200
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 200,
+         "text": "2",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           226
+          ],
+          [
+           50,
+           226
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 226,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           86,
+           223
+          ],
+          [
+           86,
+           229
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 238,
+         "text": "1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           86,
+           59
+          ],
+          [
+           86,
+           65
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           126,
+           223
+          ],
+          [
+           126,
+           229
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 126,
+         "y": 238,
+         "text": "2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           126,
+           59
+          ],
+          [
+           126,
+           65
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           166,
+           223
+          ],
+          [
+           166,
+           229
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 166,
+         "y": 238,
+         "text": "3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           166,
+           59
+          ],
+          [
+           166,
+           65
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           206,
+           223
+          ],
+          [
+           206,
+           229
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 206,
+         "y": 238,
+         "text": "4",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           206,
+           59
+          ],
+          [
+           206,
+           65
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           246,
+           223
+          ],
+          [
+           246,
+           229
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 246,
+         "y": 238,
+         "text": "5",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           246,
+           59
+          ],
+          [
+           246,
+           65
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           286,
+           223
+          ],
+          [
+           286,
+           229
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 286,
+         "y": 238,
+         "text": "6",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           286,
+           59
+          ],
+          [
+           286,
+           65
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           46,
+           26
+          ],
+          [
+           126,
+           26
+          ],
+          [
+           126,
+           62
+          ],
+          [
+           206,
+           62
+          ],
+          [
+           206,
+           86
+          ],
+          [
+           286,
+           86
+          ],
+          [
+           286,
+           62
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           46,
+           226
+          ],
+          [
+           126,
+           148
+          ],
+          [
+           206,
+           148
+          ],
+          [
+           286,
+           200
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 44.0,
+         "text": "area 6",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 246,
+         "y": 74,
+         "text": "area −4",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           126,
+           66
+          ],
+          [
+           126,
+           144
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           206,
+           90
+          ],
+          [
+           206,
+           144
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 92,
+         "y": 197,
+         "text": "up 6",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 252,
+         "y": 166,
+         "text": "down 4",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "One wheel, two graphs, lined up. The wheel starts from rest."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<ul><li><b>Slope of the <i>L</i> graph = net torque.</b> Slope is Δ<i>L</i>/Δ<i>t</i>. From 0 to 2 s, it’s (6 kg·m<sup>2</sup>/s)/(2 s) = 3 N·m. Flat means 0.</li><li><b>Area under the torque graph = angular impulse.</b> From 0 to 2 s, it’s (3 N·m)(2 s) = 6 N·m·s. This is the <em>net</em> torque, so <i>L</i> goes up by 6. Area below the axis is negative.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "From a torque graph to a final spin",
+     "problem": "<p>A wheel has <i>I</i> = 4 kg·m<sup>2</sup> and turns at +1 rad/s at 0 s. The graph shows the net torque on it. Find its angular velocity at 6 s.</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Net torque against time: flat at 4 N·m from 0 to 2 s, then a straight line down to 0 at 6 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Net torque (N·m)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         2,
+         4,
+         6
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           4
+          ],
+          [
+           2,
+           4
+          ],
+          [
+           6,
+           0
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>Area.</b> Rectangle, 0 to 2 s: (4 N·m)(2 s) = 8 N·m·s.<br>Triangle, 2 to 6 s: ½(4 s)(4 N·m) = 8 N·m·s.<br>Δ<i>L</i> = 8 + 8 = 16 kg·m<sup>2</sup>/s.</p>",
+      "<p><b>Add the start.</b> <i>L</i><sub>0</sub> = (4 kg·m<sup>2</sup>)(1 rad/s) = 4 kg·m<sup>2</sup>/s.<br><i>L</i> = 4 + 16 = 20 kg·m<sup>2</sup>/s.</p>",
+      "<p><b>Divide by <i>I</i>.</b> <i>ω</i> = (20 kg·m<sup>2</sup>/s)/(4 kg·m<sup>2</sup>) = 5 rad/s.</p>"
+     ],
+     "answer": "<p>5 rad/s, counterclockwise</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>The graph shows a wheel’s angular momentum. What is the net torque on it at 2 s?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Angular momentum against time: a straight line from 6 at 0 s, through 0 at 2 s, to −6 at 4 s. Then flat at −6 until 6 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>L</i> (kg·m²/s)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": -8,
+        "max": 8,
+        "ticks": [
+         -8,
+         -6,
+         -4,
+         -2,
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           6
+          ],
+          [
+           4,
+           -6
+          ],
+          [
+           6,
+           -6
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "0, because <i>L</i> is 0 then",
+      "−3 N·m",
+      "+3 N·m",
+      "−6 N·m"
+     ],
+     "answer": 1,
+     "explain": "<p><b>From 0 to 4 s the slope is (−6 − 6)/4 = −3 N·m, and that includes 2 s.</b></p><ul><li>“0” reads the height. The wheel stops for an instant, but <i>L</i> is still changing.</li><li>+3 N·m drops the sign.</li><li>−6 is <i>L</i> at 4 s, not a slope.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Derive”:</b> start from an equation on the sheet, like Δ<i>L</i> = <i>τ</i>Δ<i>t</i>.</li><li><b>“Justify”:</b> give every link. “Same net torque and time, so same Δ<i>L</i>. More <i>I</i>, so <i>ω</i> changes less.”</li><li><b>Graphs:</b> check the label. If it’s just <em>one</em> torque, the area isn’t the whole Δ<i>L</i>.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Draw an <i>L</i> graph from a torque graph",
+     "problem": "<p>Use the wheel and the torque graph from “From a torque graph to a final spin.” Its <i>L</i> starts at 4 kg·m<sup>2</sup>/s. Sketch <i>L</i> against time, from 0 to 6 s.</p>",
+     "steps": [
+      "<p><b>Use areas for the heights.</b> At 2 s, <i>L</i> = 4 + 8 = 12. At 6 s, <i>L</i> = 12 + 8 = 20.</p>",
+      "<p><b>Use the torque for the slope.</b> It’s a steady 4 N·m until 2 s, so the graph is a straight line.</p>",
+      "<p><b>Then the torque fades.</b> The graph still goes up, but less and less steeply. At 6 s the torque is 0, so it’s level there.</p>"
+     ],
+     "answer": "<p>A straight line, then a curve that levels off.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Angular momentum against time: a straight line from 4 at 0 s to 12 at 2 s, then a curve that gets less and less steep and is level at 20 at 6 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "<i>L</i> (kg·m²/s)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 24,
+        "ticks": [
+         0,
+         4,
+         8,
+         12,
+         16,
+         20,
+         24
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           4
+          ],
+          [
+           2,
+           12
+          ],
+          [
+           2.25,
+           12.969
+          ],
+          [
+           2.5,
+           13.875
+          ],
+          [
+           2.75,
+           14.719
+          ],
+          [
+           3.0,
+           15.5
+          ],
+          [
+           3.25,
+           16.219
+          ],
+          [
+           3.5,
+           16.875
+          ],
+          [
+           3.75,
+           17.469
+          ],
+          [
+           4.0,
+           18.0
+          ],
+          [
+           4.25,
+           18.469
+          ],
+          [
+           4.5,
+           18.875
+          ],
+          [
+           4.75,
+           19.219
+          ],
+          [
+           5.0,
+           19.5
+          ],
+          [
+           5.25,
+           19.719
+          ],
+          [
+           5.5,
+           19.875
+          ],
+          [
+           5.75,
+           19.969
+          ],
+          [
+           6.0,
+           20.0
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: test angular impulse = change in angular momentum",
+     "html": "<ul><li><b>Set up.</b> A disk turns on a smooth axle. A string is wrapped around a small pulley of radius <i>r</i> that is fixed to the disk. Tie the string to a force sensor.</li><li><b>Measure.</b> Pull the string with the force sensor for a second or two. A rotary motion sensor gives <i>ω</i> just before and just after the pull. Find <i>I</i> from the disk’s mass and radius.</li><li><b>Work out</b> the angular impulse, <i>r</i> × (area under the force–time graph), and Δ<i>L</i> = <i>Iω</i> − <i>Iω</i><sub>0</sub>.</li><li><b>Repeat</b> with at least five pulls, some harder or longer.</li><li><b>Graph</b> Δ<i>L</i> (vertical) against angular impulse. If the rule holds, the points make a straight line through zero with a slope of 1. Friction in the axle makes Δ<i>L</i> come out a little too small.</li><li><b>Watch out.</b> Use the pulley’s radius for the torque, not the disk’s.</li></ul>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Something that turns has <b>angular momentum</b> <i>L</i> = <i>Iω</i>, in kg·m<sup>2</sup>/s, with the same sign as <i>ω</i>.",
+  "A small object has <i>L</i> = <i>rmv</i> sin <i>θ</i> about a point, even on a straight path.",
+  "Also <i>L</i> = <i>mvr</i><sub>⊥</sub>, with the shortest distance to the path. So at constant velocity, <i>L</i> is constant.",
+  "<i>L</i> depends on the axis or point, so always name it.",
+  "<b>Angular impulse</b> is torque × time, in the torque’s direction. For the net external torque, Δ<i>L</i> = <i>τ</i>Δ<i>t</i>.",
+  "Δ<i>L</i> = <i>L</i> − <i>L</i><sub>0</sub>, with signs, so if the turning flips, the sizes add.",
+  "<b>Slope</b> of an <i>L</i>–time graph: net torque. <b>Area</b> under a net torque–time graph: Δ<i>L</i>."
+ ],
+ "vocab": [
+  {
+   "term": "angular momentum, <i>L</i>",
+   "def": "Momentum for turning, about an axis or a point."
+  },
+  {
+   "term": "angular impulse",
+   "def": "Torque × the time it acts."
+  },
+  {
+   "term": "net external torque",
+   "def": "All the torques from outside the system, added with signs."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What is a turning wheel’s angular momentum?</p>",
+   "a": "<p><i>L</i> = <i>Iω</i>, in kg·m<sup>2</sup>/s. It’s the turning partner of <i>p</i> = <i>mv</i>.</p>"
+  },
+  {
+   "q": "<p>Can a ball that flies in a straight line have angular momentum?</p>",
+   "a": "<p>Yes, about any point that isn’t on its path. A different point can give a different <i>L</i>, so always name it.</p>"
+  },
+  {
+   "q": "<p>In <i>L</i> = <i>rmv</i> sin <i>θ</i>, what are <i>r</i> and <i>θ</i>?</p>",
+   "a": "<p><i>r</i>: distance from the point to the object. <i>θ</i>: angle between <i>r</i> and the velocity. It’s like torque, <i>rF</i> sin <i>θ</i>.</p>"
+  },
+  {
+   "q": "<p>A puck slides past a post at constant velocity. Why does its angular momentum about the post stay the same?</p>",
+   "a": "<p><i>L</i> = <i>mvr</i><sub>⊥</sub>, and the shortest distance from the post to its path never changes.</p>"
+  },
+  {
+   "q": "<p>What is angular impulse? Give its unit and direction.</p>",
+   "a": "<p>Torque × time, in N·m·s. It has the torque’s direction.</p>"
+  },
+  {
+   "q": "<p>How do you get from <i>τ</i><sub>net</sub> = <i>Iα</i> to Δ<i>L</i> = <i>τ</i>Δ<i>t</i>?</p>",
+   "a": "<p>Write <i>α</i> as Δ<i>ω</i>/Δ<i>t</i>. With constant <i>I</i>, <i>I</i>Δ<i>ω</i> is Δ<i>L</i>. Then multiply by Δ<i>t</i>.</p>"
+  },
+  {
+   "q": "<p>A wheel’s angular momentum goes from +3 to −2 kg·m<sup>2</sup>/s. What is the change?</p>",
+   "a": "<p>−2 − 3 = −5 kg·m<sup>2</sup>/s, not −1. The direction flips, so the sizes add.</p>"
+  },
+  {
+   "q": "<p>What does the slope of an angular momentum–time graph tell you? The area under a net torque–time graph?</p>",
+   "a": "<p>The slope is the net torque. The area is the change in angular momentum.</p>"
+  }
+ ]
+}

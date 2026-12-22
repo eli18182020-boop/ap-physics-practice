@@ -1,0 +1,2424 @@
+{
+ "topic": "6.1",
+ "unit": 6,
+ "title": "Rotational Kinetic Energy",
+ "v": 3,
+ "minutes": 17,
+ "intro": "<p>Turn a bike upside down and spin its front wheel. Squeeze the brake. The wheel stops, and the brake pads get a little warmer.</p><p>That warmth is energy, and it came from the wheel. But the wheel wasn’t going anywhere! So where was the energy?</p>",
+ "goals": [
+  "Explain how something can have kinetic energy while its center of mass is at rest.",
+  "Find a turning object’s kinetic energy with <i>K</i><sub>rot</sub> = ½<i>Iω</i><sup>2</sup>, and see where that comes from.",
+  "Find the total kinetic energy of something that moves along and spins.",
+  "Use energy conservation when part of the system turns."
+ ],
+ "before": [
+  "2.1",
+  "3.1",
+  "3.4",
+  "5.2",
+  "5.4"
+ ],
+ "sections": [
+  {
+   "title": "A spinning wheel is full of moving parts",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel on a fixed axle, turning counterclockwise. Green velocity arrows start on eight bits of the wheel. The four on the rim have arrows twice as long as the four halfway out. On the right side the arrows point up, and on the left side they point down. The axle at the center is at rest.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 120,
+         "y": 104,
+         "r": 78,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           120,
+           104
+          ],
+          [
+           198.0,
+           104.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           120,
+           104
+          ],
+          [
+           120.0,
+           26.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           120,
+           104
+          ],
+          [
+           42.0,
+           104.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           120,
+           104
+          ],
+          [
+           120.0,
+           182.0
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "dot",
+         "x": 198.0,
+         "y": 104.0,
+         "r": 3.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          198.0,
+          104.0
+         ],
+         "to": [
+          198.0,
+          60.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "dot",
+         "x": 159.0,
+         "y": 104.0,
+         "r": 3.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          159.0,
+          104.0
+         ],
+         "to": [
+          159.0,
+          82.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "dot",
+         "x": 120.0,
+         "y": 26.0,
+         "r": 3.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          120.0,
+          26.0
+         ],
+         "to": [
+          76.0,
+          26.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "dot",
+         "x": 120.0,
+         "y": 65.0,
+         "r": 3.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          120.0,
+          65.0
+         ],
+         "to": [
+          98.0,
+          65.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "dot",
+         "x": 42.0,
+         "y": 104.0,
+         "r": 3.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          42.0,
+          104.0
+         ],
+         "to": [
+          42.0,
+          148.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "dot",
+         "x": 81.0,
+         "y": 104.0,
+         "r": 3.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          81.0,
+          104.0
+         ],
+         "to": [
+          81.0,
+          126.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "dot",
+         "x": 120.0,
+         "y": 182.0,
+         "r": 3.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          120.0,
+          182.0
+         ],
+         "to": [
+          164.0,
+          182.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "dot",
+         "x": 120.0,
+         "y": 143.0,
+         "r": 3.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          120.0,
+          143.0
+         ],
+         "to": [
+          142.0,
+          143.0
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "pivot",
+         "x": 120,
+         "y": 104,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 226,
+         "y": 96,
+         "text": "fastest at the rim",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 226,
+         "y": 114,
+         "text": "at rest at the axle",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "A wheel turning on a fixed axle. Green: each bit’s velocity. Longer means faster."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The wheel’s center of mass stays at the axle, at rest. But all its other bits are moving, so each one has kinetic energy, ½<i>mv</i><sup>2</sup> (topic 3.1).</p><p>Add it all up, and you get the wheel’s <b>rotational kinetic energy</b>, <i>K</i><sub>rot</sub>: the energy it has because it turns.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>The wheel’s right side moves up while its left side moves down. What does that do to its kinetic energy?</p>",
+     "choices": [
+      "The two sides cancel, so it’s zero",
+      "Only the side moving up counts",
+      "It’s zero: the center of mass is at rest",
+      "Both sides add to it"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Kinetic energy is a scalar: no direction, never negative. So every moving bit adds to it.</b></p><ul><li>Velocities can cancel. Kinetic energies can’t.</li><li>Moving down counts just as much.</li><li>The center is still, but the other bits aren’t.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "One ball: two ways to write one energy",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A light rod seen from above. It turns counterclockwise about a pin at its left end at 4 rad/s. A 2 kg ball at its right end, 0.5 m from the pin, moves up the page at 2 m/s along a dashed circle.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 40,
+         "y": 100,
+         "r": 170,
+         "from": -14,
+         "to": 32,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           100
+          ],
+          [
+           210,
+           100
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 210,
+         "y": 100,
+         "r": 11
+        },
+        {
+         "k": "pivot",
+         "x": 40,
+         "y": 100,
+         "style": "pin"
+        },
+        {
+         "k": "turn",
+         "x": 40,
+         "y": 100,
+         "r": 44,
+         "from": 6,
+         "to": 62,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 66,
+         "text": "<i>ω</i> = 4 rad/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          210,
+          89
+         ],
+         "to": [
+          210,
+          37
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 220,
+         "y": 56,
+         "text": "<i>v</i> = 2 m/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 228,
+         "y": 101,
+         "text": "2 kg",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           40,
+           106
+          ],
+          [
+           40,
+           134
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           210,
+           113
+          ],
+          [
+           210,
+           134
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          40,
+          128
+         ],
+         "to": [
+          210,
+          128
+         ],
+         "label": "<i>r</i> = 0.5 m"
+        }
+       ],
+       "caption": "A small ball on a very light rod, seen from above. The small circle is the axis."
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "From ½<i>mv</i><sup>2</sup> to ½<i>Iω</i><sup>2</sup>",
+     "start": "<p>The ball moves at <i>v</i>, so <i>K</i> = ½<i>mv</i><sup>2</sup>. Let’s write that with its <b>angular velocity</b>, <i>ω</i> (“omega”): how many radians it turns each second. Why? A wheel’s bits have different speeds, but they share one <i>ω</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>The ball’s speed is <i>v</i> = <i>rω</i> (topic 5.2). Swap that in.</p>",
+       "eq": "<i>K</i> = ½<i>m</i>(<i>rω</i>)<sup>2</sup>"
+      },
+      {
+       "text": "<p>Square both parts. Then group <i>m</i> with <i>r</i><sup>2</sup>.</p>",
+       "eq": "<i>K</i> = ½(<i>mr</i><sup>2</sup>)<i>ω</i><sup>2</sup>"
+      },
+      {
+       "text": "<p><i>mr</i><sup>2</sup> is <i>I</i>, the ball’s rotational inertia (topic 5.4).</p>",
+       "eq": "<i>K</i> = ½<i>Iω</i><sup>2</sup>"
+      }
+     ],
+     "result": "½<i>mv</i><sup>2</sup> = ½<i>Iω</i><sup>2</sup>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>m</i>",
+       "means": "mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "speed",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>I</i>",
+       "means": "rotational inertia: how hard it is to start or stop its turning",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>ω</i>",
+       "means": "angular velocity",
+       "unit": "rad/s"
+      }
+     ],
+     "when": "<p>One small object circling a fixed axis.</p>",
+     "sense": "<p>In the picture, ½(2 kg)(2 m/s)<sup>2</sup> = 4 J. And <i>I</i> = (2 kg)(0.5 m)<sup>2</sup> = 0.5 kg·m<sup>2</sup>, so ½(0.5 kg·m<sup>2</sup>)(4 rad/s)<sup>2</sup> = 4 J.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Count it once",
+     "html": "<p>For a ball on a circle, ½<i>mv</i><sup>2</sup> and ½<i>Iω</i><sup>2</sup> are <b>one energy</b>, written two ways. It’s all the kinetic energy the ball has. Never add the two.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Any shape: add up every bit",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A light rod with a 2 kg ball at each end, seen from above on smooth ice. It spins clockwise in place about its middle at 4 rad/s. The top ball moves right at 2 m/s and the bottom ball moves left at 2 m/s. Each ball is 0.5 m from the middle.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           30
+          ],
+          [
+           150,
+           150
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 150,
+         "y": 30,
+         "r": 11
+        },
+        {
+         "k": "ball",
+         "x": 150,
+         "y": 150,
+         "r": 11
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           150,
+           90
+          ]
+         ],
+         "r": 3.5
+        },
+        {
+         "k": "arrow",
+         "from": [
+          161,
+          30
+         ],
+         "to": [
+          205,
+          30
+         ],
+         "kind": "vel",
+         "label": "2 m/s"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          139,
+          150
+         ],
+         "to": [
+          95,
+          150
+         ],
+         "kind": "vel",
+         "label": "2 m/s"
+        },
+        {
+         "k": "text",
+         "x": 132,
+         "y": 31,
+         "text": "2 kg",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 168,
+         "y": 151,
+         "text": "2 kg",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "turn",
+         "x": 150,
+         "y": 90,
+         "r": 30,
+         "from": 60,
+         "to": -60,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 188,
+         "y": 90,
+         "text": "<i>ω</i> = 4 rad/s",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           144,
+           90
+          ],
+          [
+           56,
+           90
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           98,
+           30
+          ],
+          [
+           56,
+           30
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          62,
+          90
+         ],
+         "to": [
+          62,
+          30
+         ]
+        },
+        {
+         "k": "text",
+         "x": 54,
+         "y": 60,
+         "text": "0.5 m",
+         "anchor": "end",
+         "size": 12
+        }
+       ],
+       "caption": "A barbell: two balls on a very light rod. It spins in place on smooth ice, seen from above."
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>K</i><sub>rot</sub> = ½<i>Iω</i><sup>2</sup> comes from",
+     "start": "<p>Each ball has 4 J, so the barbell has 8 J. The same idea works for any <b>rigid</b> object: one that keeps its shape, so all its parts share one <i>ω</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Each part has ½(<i>mr</i><sup>2</sup>)<i>ω</i><sup>2</sup>, like the one ball. Add them all.</p>",
+       "eq": "<i>K</i><sub>rot</sub> = ½(<i>m</i><sub>1</sub><i>r</i><sub>1</sub><sup>2</sup>)<i>ω</i><sup>2</sup> + ½(<i>m</i><sub>2</sub><i>r</i><sub>2</sub><sup>2</sup>)<i>ω</i><sup>2</sup> + …"
+      },
+      {
+       "text": "<p>Every term has ½ and <i>ω</i><sup>2</sup>. Factor them out.</p>",
+       "eq": "<i>K</i><sub>rot</sub> = ½(<i>m</i><sub>1</sub><i>r</i><sub>1</sub><sup>2</sup> + <i>m</i><sub>2</sub><i>r</i><sub>2</sub><sup>2</sup> + …)<i>ω</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>The part in parentheses is the whole object’s <i>I</i> (topic 5.4).</p>",
+       "eq": "<i>K</i><sub>rot</sub> = ½<i>Iω</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>K</i><sub>rot</sub> = ½<i>Iω</i><sup>2</sup>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>K</i><sub>rot</sub>",
+       "means": "rotational kinetic energy",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>I</i>",
+       "means": "rotational inertia about the axis it turns around",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>ω</i>",
+       "means": "angular velocity",
+       "unit": "rad/s"
+      }
+     ],
+     "when": "<p>Any rigid object that turns.</p>",
+     "sense": "<p>The barbell has <i>I</i> = 2(0.5 kg·m<sup>2</sup>) = 1 kg·m<sup>2</sup>, and ½(1 kg·m<sup>2</sup>)(4 rad/s)<sup>2</sup> = 8 J.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Small things to know",
+     "html": "<ul><li>It’s ½<i>mv</i><sup>2</sup> with turning partners: <i>I</i> for <i>m</i>, and <i>ω</i> for <i>v</i>. (The equation sheet calls it just <i>K</i>.)</li><li>Twice the <i>I</i>, twice the energy. Twice the <i>ω</i>, <b>4 times</b> the energy.</li><li>It’s a scalar: turning the other way changes nothing.</li><li>Use rad/s to get joules.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "A kid on a merry-go-round",
+     "problem": "<p>A merry-go-round has <i>I</i> = 200 kg·m<sup>2</sup> about its center, without the kid. Find (a) the kid’s kinetic energy and (b) the total.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A merry-go-round seen from above, turning counterclockwise at 2.0 rad/s about its center. A 30 kg kid sits at the edge, 2.0 m from the axis.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 90,
+         "y": 84,
+         "r": 72,
+         "dash": false
+        },
+        {
+         "k": "ball",
+         "x": 162,
+         "y": 84,
+         "r": 9
+        },
+        {
+         "k": "pivot",
+         "x": 90,
+         "y": 84,
+         "style": "pin"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           96,
+           84
+          ],
+          [
+           152,
+           84
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 122,
+         "y": 74,
+         "text": "2.0 m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "turn",
+         "x": 90,
+         "y": 84,
+         "r": 34,
+         "from": 60,
+         "to": 200,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 90,
+         "y": 38,
+         "text": "2.0 rad/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 178,
+         "y": 85,
+         "text": "30 kg kid",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>The kid</b> is small next to the ride, so <i>I</i> = <i>mr</i><sup>2</sup> = (30 kg)(2.0 m)<sup>2</sup> = 120 kg·m<sup>2</sup>.</p>",
+      "<p><b>(a)</b> <i>K</i> = ½<i>Iω</i><sup>2</sup> = ½(120 kg·m<sup>2</sup>)(2.0 rad/s)<sup>2</sup> = 240 J.</p>",
+      "<p><b>(b)</b> They share one <i>ω</i>, so add their <i>I</i>’s: 200 + 120 = 320 kg·m<sup>2</sup>.<br><i>K</i> = ½(320 kg·m<sup>2</sup>)(2.0 rad/s)<sup>2</sup> = 640 J.</p>"
+     ],
+     "answer": "<p>(a) 240 J<br>(b) 640 J, with the kid’s 240 J already in it.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A fan slows down from 12 rad/s to 4 rad/s. How much of its kinetic energy is left?</p>",
+     "choices": [
+      "One ninth",
+      "One third",
+      "Two thirds",
+      "All of it"
+     ],
+     "answer": 0,
+     "explain": "<p><b><i>ω</i> is squared, so a third of the <i>ω</i> leaves a ninth of the energy.</b></p><ul><li>One third forgets to square.</li><li>Two thirds is how much <i>ω</i> it lost.</li><li>“All of it” looks only at <i>I</i>, which didn’t change.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: work backward to <i>ω</i>",
+     "q": "<p>A heavy wheel on a fixed axle has <i>I</i> = 0.25 kg·m<sup>2</sup>. How fast must it spin to hold 50 J?</p>",
+     "choices": [
+      "10 rad/s",
+      "14 rad/s",
+      "20 rad/s",
+      "400 rad/s"
+     ],
+     "answer": 2,
+     "explain": "<p><b>50 J = ½(0.25 kg·m<sup>2</sup>)<i>ω</i><sup>2</sup>, so <i>ω</i><sup>2</sup> = 400 rad<sup>2</sup>/s<sup>2</sup> and <i>ω</i> = 20 rad/s.</b></p><ul><li>10 rad/s divides by 2 instead of multiplying: <i>ω</i><sup>2</sup> = 100.</li><li>14 rad/s forgets the ½: <i>ω</i><sup>2</sup> = 200.</li><li>400 is <i>ω</i><sup>2</sup>. Take the square root.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "Spin faster, or move the balls out",
+     "intro": "<p>The barbell spins in place about its middle. Each ball is 2 kg.</p>",
+     "params": [
+      {
+       "id": "w",
+       "label": "Angular velocity",
+       "sym": "<i>ω</i>",
+       "min": 0,
+       "max": 8,
+       "step": 2,
+       "value": 4,
+       "unit": "rad/s"
+      },
+      {
+       "id": "r",
+       "label": "Distance of each ball from the axis",
+       "sym": "<i>r</i>",
+       "min": 0.25,
+       "max": 1,
+       "step": 0.25,
+       "value": 0.5,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "v",
+       "label": "Speed of each ball",
+       "sym": "<i>v</i>",
+       "expr": "r*w",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "J",
+       "label": "Rotational inertia",
+       "sym": "<i>I</i>",
+       "expr": "4*r^2",
+       "unit": "kg·m²",
+       "digits": 2
+      },
+      {
+       "id": "K",
+       "label": "Kinetic energy",
+       "sym": "<i>K</i><sub>rot</sub>",
+       "expr": "0.5*J*w^2",
+       "unit": "J",
+       "digits": 1
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A barbell seen from above, spinning counterclockwise about its middle. Each ball is {r|2} m from the axis and moves at {v|1} m/s.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           60,
+           12
+          ],
+          [
+           60,
+           12
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           280,
+           148
+          ],
+          [
+           280,
+           148
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=170-90*r",
+           80
+          ],
+          [
+           "=170+90*r",
+           80
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": "=170-90*r",
+         "y": 80,
+         "r": 6
+        },
+        {
+         "k": "ball",
+         "x": "=170+90*r",
+         "y": 80,
+         "r": 6
+        },
+        {
+         "k": "pivot",
+         "x": 170,
+         "y": 80,
+         "style": "pin"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=170+90*r",
+          80
+         ],
+         "to": [
+          "=170+90*r",
+          "=80-8*v"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=170-90*r",
+          80
+         ],
+         "to": [
+          "=170-90*r",
+          "=80+8*v"
+         ],
+         "kind": "vel"
+        }
+       ],
+       "caption": "Green: each ball’s velocity."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Rotational kinetic energy against angular velocity: a curve from zero that gets steeper. At {w|0} rad/s it is {K|1} J.",
+       "xLabel": "Angular velocity (rad/s)",
+       "yLabel": "<i>K</i><sub>rot</sub> (J)",
+       "x": {
+        "min": 0,
+        "max": 8,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 140,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80,
+         100,
+         120,
+         140
+        ]
+       },
+       "curves": [
+        {
+         "name": "K",
+         "y": "0.5*J*x^2"
+        }
+       ],
+       "points": [
+        {
+         "x": "w",
+         "y": "K",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "w",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Set <i>ω</i> to 8 rad/s, twice as fast. The energy goes from 8 J to 32 J, 4 times as much.</p>",
+      "<p>Press Reset, then set <i>r</i> to 1 m. Twice the distance makes <i>I</i> 4 times as big, so the energy is 32 J again.</p>",
+      "<p>Both times, each ball’s speed doubled. That’s why ½<i>mv</i><sup>2</sup> agrees.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Moving along and spinning at once",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The barbell seen from above, three times, with its rod pointing up the page. Sliding only: both balls move right at 3 m/s. Spinning only, clockwise: the top ball moves right at 2 m/s and the bottom ball moves left at 2 m/s. Both at once: the top ball moves right at 5 m/s and the bottom ball moves right at 1 m/s.",
+       "items": [
+        {
+         "k": "text",
+         "x": 48,
+         "y": 4,
+         "text": "sliding",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 4,
+         "text": "spinning",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 268,
+         "y": 4,
+         "text": "both at once",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           30,
+           44
+          ],
+          [
+           30,
+           128
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 30,
+         "y": 44,
+         "r": 9
+        },
+        {
+         "k": "ball",
+         "x": 30,
+         "y": 128,
+         "r": 9
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           30,
+           86
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          39,
+          44
+         ],
+         "to": [
+          75,
+          44
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 57.0,
+         "y": 27,
+         "text": "3 m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          39,
+          128
+         ],
+         "to": [
+          75,
+          128
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 57.0,
+         "y": 146,
+         "text": "3 m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 98,
+         "y": 86,
+         "text": "+",
+         "anchor": "middle",
+         "size": 16
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           150,
+           44
+          ],
+          [
+           150,
+           128
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 150,
+         "y": 44,
+         "r": 9
+        },
+        {
+         "k": "ball",
+         "x": 150,
+         "y": 128,
+         "r": 9
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           150,
+           86
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          159,
+          44
+         ],
+         "to": [
+          183,
+          44
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 171.0,
+         "y": 27,
+         "text": "2 m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          141,
+          128
+         ],
+         "to": [
+          117,
+          128
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 129.0,
+         "y": 146,
+         "text": "2 m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "turn",
+         "x": 150,
+         "y": 86,
+         "r": 20,
+         "from": 60,
+         "to": -60,
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 202,
+         "y": 86,
+         "text": "=",
+         "anchor": "middle",
+         "size": 16
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           240,
+           44
+          ],
+          [
+           240,
+           128
+          ]
+         ]
+        },
+        {
+         "k": "ball",
+         "x": 240,
+         "y": 44,
+         "r": 9
+        },
+        {
+         "k": "ball",
+         "x": 240,
+         "y": 128,
+         "r": 9
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           240,
+           86
+          ]
+         ],
+         "r": 3
+        },
+        {
+         "k": "arrow",
+         "from": [
+          249,
+          44
+         ],
+         "to": [
+          309,
+          44
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 279.0,
+         "y": 27,
+         "text": "5 m/s",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "arrow",
+         "from": [
+          249,
+          128
+         ],
+         "to": [
+          261,
+          128
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 261.0,
+         "y": 146,
+         "text": "1 m/s",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "The same barbell from above, just as its rod points straight up the page."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Now slide the barbell to the right at 3 m/s while it spins. The spin carries the top ball forward and the bottom ball backward.</p><p>So the top ball moves at 3 + 2 = 5 m/s, and the bottom one at 3 − 2 = 1 m/s.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Kinetic energy of each ball. Sliding only: 9 J for the top ball, 9 J for the bottom ball, 18 J in total. Spinning only: 4 J, 4 J, 8 J. Both at once: 25 J, 1 J, 26 J.",
+       "headers": [
+        "The barbell is…",
+        "Top ball, ½<i>mv</i>²",
+        "Bottom ball, ½<i>mv</i>²",
+        "Total"
+       ],
+       "rows": [
+        [
+         "sliding",
+         "9 J",
+         "9 J",
+         "18 J"
+        ],
+        [
+         "spinning",
+         "4 J",
+         "4 J",
+         "8 J"
+        ],
+        [
+         "doing both",
+         "25 J",
+         "1 J",
+         "<b>26 J</b>"
+        ]
+       ],
+       "caption": "Each ball has <i>m</i> = 2 kg. Look at the last column."
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Why the two energies add",
+     "start": "<p>18 J + 8 J = 26 J. Is that luck? Try it with letters. Each ball has mass <i>m</i> and is <i>r</i> from the center of mass, which moves at <i>v</i><sub>cm</sub>.</p>",
+     "steps": [
+      {
+       "text": "<p>The spin adds <i>rω</i> to the top ball’s speed and takes <i>rω</i> away from the bottom ball’s.</p>",
+       "eq": "<i>K</i> = ½<i>m</i>(<i>v</i><sub>cm</sub> + <i>rω</i>)<sup>2</sup> + ½<i>m</i>(<i>v</i><sub>cm</sub> − <i>rω</i>)<sup>2</sup>"
+      },
+      {
+       "text": "<p>Factor out ½<i>m</i>. Then multiply out both squares, as in (<i>a</i> + <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup>.</p>",
+       "eq": "<i>K</i> = ½<i>m</i>(<i>v</i><sub>cm</sub><sup>2</sup> + 2<i>v</i><sub>cm</sub><i>rω</i> + <i>r</i><sup>2</sup><i>ω</i><sup>2</sup> + <i>v</i><sub>cm</sub><sup>2</sup> − 2<i>v</i><sub>cm</sub><i>rω</i> + <i>r</i><sup>2</sup><i>ω</i><sup>2</sup>)"
+      },
+      {
+       "text": "<p>The two middle terms cancel.</p>",
+       "eq": "<i>K</i> = ½<i>m</i>(2<i>v</i><sub>cm</sub><sup>2</sup> + 2<i>r</i><sup>2</sup><i>ω</i><sup>2</sup>)"
+      },
+      {
+       "text": "<p>Multiply the ½<i>m</i> in. Keep each 2 next to its <i>m</i>.</p>",
+       "eq": "<i>K</i> = ½(2<i>m</i>)<i>v</i><sub>cm</sub><sup>2</sup> + ½(2<i>mr</i><sup>2</sup>)<i>ω</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>2<i>m</i> is the total mass, <i>M</i>. And 2<i>mr</i><sup>2</sup> is <i>I</i><sub>cm</sub>, the rotational inertia about the center of mass.</p>",
+       "eq": "<i>K</i> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>"
+      }
+     ],
+     "result": "<i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>M</i>",
+       "means": "total mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>v</i><sub>cm</sub>",
+       "means": "speed of the center of mass",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>I</i><sub>cm</sub>",
+       "means": "rotational inertia about the center of mass",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>ω</i>",
+       "means": "angular velocity",
+       "unit": "rad/s"
+      }
+     ],
+     "when": "<p>Any rigid object, at any moment (not only this barbell).</p>",
+     "sense": "<p>With no spin, only the <b>translational</b> (moving along) part is left. Spinning in place, only the rotational part is.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Slide a spinning barbell",
+     "intro": "<p>The barbell slides right on smooth ice and spins clockwise. Ball A starts at the top.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 2,
+       "step": 0.1,
+       "value": 0,
+       "unit": "s"
+      },
+      {
+       "id": "v",
+       "label": "Speed of the center of mass",
+       "sym": "<i>v</i><sub>cm</sub>",
+       "min": 0,
+       "max": 3,
+       "step": 1,
+       "value": 3,
+       "unit": "m/s"
+      },
+      {
+       "id": "w",
+       "label": "Angular velocity",
+       "sym": "<i>ω</i>",
+       "min": 0,
+       "max": 6,
+       "step": 2,
+       "value": 4,
+       "unit": "rad/s"
+      }
+     ],
+     "values": [
+      {
+       "id": "Ka",
+       "label": "Ball A",
+       "expr": "v^2 + w^2/4 + v*w*cos(w*t)",
+       "unit": "J",
+       "digits": 1
+      },
+      {
+       "id": "Kb",
+       "label": "Ball B",
+       "expr": "v^2 + w^2/4 - v*w*cos(w*t)",
+       "unit": "J",
+       "digits": 1
+      },
+      {
+       "id": "Kt",
+       "label": "Total, A + B",
+       "expr": "Ka + Kb",
+       "unit": "J",
+       "digits": 1
+      },
+      {
+       "id": "P1",
+       "label": "Sliding part",
+       "sym": "½<i>Mv</i><sub>cm</sub><sup>2</sup>",
+       "expr": "2*v^2",
+       "unit": "J",
+       "digits": 1
+      },
+      {
+       "id": "P2",
+       "label": "Spinning part",
+       "sym": "½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>",
+       "expr": "w^2/2",
+       "unit": "J",
+       "digits": 1
+      },
+      {
+       "id": "xc",
+       "label": "center",
+       "expr": "28+42*v*t",
+       "hide": true
+      },
+      {
+       "id": "sx",
+       "label": "sin",
+       "expr": "sin(w*t)",
+       "hide": true
+      },
+      {
+       "id": "cx",
+       "label": "cos",
+       "expr": "cos(w*t)",
+       "hide": true
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The barbell at {t|1} s, seen from above. Ball A has {Ka|1} J and ball B has {Kb|1} J of kinetic energy. Green arrows show their velocities.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           -20,
+           8
+          ],
+          [
+           -20,
+           8
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           350,
+           112
+          ],
+          [
+           350,
+           112
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           14,
+           60
+          ],
+          [
+           340,
+           60
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=xc+23*sx",
+           "=60-23*cx"
+          ],
+          [
+           "=xc-23*sx",
+           "=60+23*cx"
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=xc+23*sx",
+          "=60-23*cx"
+         ],
+         "to": [
+          "=xc+23*sx+13*(v+0.5*w*cx)",
+          "=60-23*cx+13*0.5*w*sx"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=xc-23*sx",
+          "=60+23*cx"
+         ],
+         "to": [
+          "=xc-23*sx+13*(v-0.5*w*cx)",
+          "=60+23*cx-13*0.5*w*sx"
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": "=xc+23*sx",
+         "y": "=60-23*cx",
+         "r": 5,
+         "label": "A"
+        },
+        {
+         "k": "ball",
+         "x": "=xc-23*sx",
+         "y": "=60+23*cx",
+         "r": 5,
+         "label": "B"
+        }
+       ],
+       "caption": "Green: each ball’s velocity. Dashed: the path of the center of mass."
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Kinetic energy against time. The curves for ball A and ball B go up and down opposite each other. Their total is a flat line at {Kt|0} J. At {t|1} s, A has {Ka|1} J and B has {Kb|1} J.",
+       "xLabel": "Time (s)",
+       "yLabel": "Kinetic energy (J)",
+       "x": {
+        "min": 0,
+        "max": 2,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 40,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40
+        ]
+       },
+       "curves": [
+        {
+         "name": "ball A",
+         "y": "v^2 + w^2/4 + v*w*cos(w*x)"
+        },
+        {
+         "name": "ball B",
+         "y": "v^2 + w^2/4 - v*w*cos(w*x)"
+        },
+        {
+         "name": "total",
+         "y": "2*v^2 + w^2/2",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "Ka",
+         "text": ""
+        },
+        {
+         "x": "t",
+         "y": "Kb",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>Press Play. The rod passes energy back and forth between A and B. The total stays at 26 J.</p>",
+      "<p>Set <i>v</i><sub>cm</sub> to 0. It only spins now, and each ball keeps 4 J.</p>",
+      "<p>Press Reset, then halve <i>ω</i> to 2 rad/s. The spinning part drops to a quarter, 2 J. The sliding part stays at 18 J.</p>"
+     ]
+    },
+    {
+     "kind": "setups",
+     "title": "One term, or two?",
+     "intro": "<p>Find each total kinetic energy. About a <b>fixed axis</b>, every bit just circles the axis, so ½<i>Iω</i><sup>2</sup> counts them all: one term. If it’s <b>free to move along</b> too, use two terms.</p>",
+     "items": [
+      {
+       "title": "A fan on a fixed axle",
+       "situation": "<p><i>I</i> = 0.50 kg·m<sup>2</sup>. It turns 60 times a minute.</p>",
+       "setup": [
+        "<i>ω</i> = (60 × 2π rad)/(60 s) = 6.28 rad/s",
+        "<i>K</i> = ½(0.50 kg·m<sup>2</sup>)(6.28 rad/s)<sup>2</sup> = 9.9 J"
+       ],
+       "note": "<p>Fixed axis, so one term. (One turn is 2π radians.)</p>"
+      },
+      {
+       "title": "A flying disc",
+       "situation": "<p><i>M</i> = 0.18 kg and <i>I</i><sub>cm</sub> = 0.0020 kg·m<sup>2</sup>. It flies at 10 m/s and spins at 50 rad/s.</p>",
+       "setup": [
+        "<i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>",
+        "½(0.18 kg)(10 m/s)<sup>2</sup> = 9.0 J",
+        "½(0.0020 kg·m<sup>2</sup>)(50 rad/s)<sup>2</sup> = 2.5 J",
+        "<i>K</i><sub>total</sub> = 9.0 J + 2.5 J = 11.5 J"
+       ],
+       "note": "<p>Nothing holds it in place, so two terms.</p>"
+      },
+      {
+       "title": "A rod on a hinge",
+       "situation": "<p><i>M</i> = 3 kg, and <i>I</i> = 4 kg·m<sup>2</sup> about the hinge. It swings at 3 rad/s.</p>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A rod 2 m long hangs from a hinge at its top end and is swinging to the right through its lowest point. Velocity arrows along it grow longer toward the bottom. Its center of mass, halfway down, moves at 3 m/s.",
+         "items": [
+          {
+           "k": "ceiling",
+           "x1": 30,
+           "x2": 100,
+           "y": 8
+          },
+          {
+           "k": "poly",
+           "fill": "obj",
+           "pts": [
+            [
+             60,
+             12
+            ],
+            [
+             70,
+             12
+            ],
+            [
+             70,
+             152
+            ],
+            [
+             60,
+             152
+            ]
+           ]
+          },
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            48.0
+           ],
+           "to": [
+            85.0,
+            48.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            82.0
+           ],
+           "to": [
+            100.0,
+            82.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            116.0
+           ],
+           "to": [
+            115.0,
+            116.0
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            70,
+            150
+           ],
+           "to": [
+            130,
+            150
+           ],
+           "kind": "vel"
+          },
+          {
+           "k": "pivot",
+           "x": 65,
+           "y": 14,
+           "style": "pin"
+          },
+          {
+           "k": "text",
+           "x": 108,
+           "y": 82,
+           "text": "center of mass, 3 m/s",
+           "anchor": "start",
+           "size": 12
+          },
+          {
+           "k": "text",
+           "x": 82,
+           "y": 20,
+           "text": "hinge",
+           "anchor": "start",
+           "size": 12,
+           "muted": true
+          },
+          {
+           "k": "measure",
+           "from": [
+            36,
+            12
+           ],
+           "to": [
+            36,
+            152
+           ]
+          },
+          {
+           "k": "text",
+           "x": 28,
+           "y": 82,
+           "text": "2 m",
+           "anchor": "end",
+           "size": 12
+          }
+         ]
+        }
+       ],
+       "setup": [
+        "<i>K</i> = ½(4 kg·m<sup>2</sup>)(3 rad/s)<sup>2</sup> = 18 J"
+       ],
+       "note": "<p>The hinge is fixed, so one term, with <i>I</i> <b>about the hinge</b>.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: counting the same motion twice",
+     "html": "<p>For the rod on the hinge, it’s tempting to add ½(3 kg)(3 m/s)<sup>2</sup> = 13.5 J for its center of mass. But ½<i>Iω</i><sup>2</sup> = 18 J, with <i>I</i> about the hinge, already includes that motion.</p>"
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "title": "Why a hinged rod needs only one term",
+     "start": "<p>Start with both parts: <i>K</i> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>. The fixed axis is a distance <i>d</i> from the center of mass.</p>",
+     "steps": [
+      {
+       "text": "<p>The center of mass circles the axis, so <i>v</i><sub>cm</sub> = <i>dω</i> (topic 5.2).</p>",
+       "eq": "<i>K</i> = ½<i>Md</i><sup>2</sup><i>ω</i><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Factor out ½ and <i>ω</i><sup>2</sup>.</p>",
+       "eq": "<i>K</i> = ½(<i>I</i><sub>cm</sub> + <i>Md</i><sup>2</sup>)<i>ω</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>The parentheses hold the parallel-axis theorem (topic 5.4). It gives <i>I</i>′, the rotational inertia about the fixed axis.</p>",
+       "eq": "<i>K</i> = ½<i>I</i>′<i>ω</i><sup>2</sup>"
+      }
+     ],
+     "result": "½<i>I</i>′<i>ω</i><sup>2</sup> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>I</i>′",
+       "means": "rotational inertia about the fixed axis",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>I</i><sub>cm</sub>",
+       "means": "rotational inertia about the center of mass",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>M</i>",
+       "means": "total mass",
+       "unit": "kg"
+      },
+      {
+       "sym": "<i>v</i><sub>cm</sub>",
+       "means": "speed of the center of mass",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>ω</i>",
+       "means": "angular velocity",
+       "unit": "rad/s"
+      }
+     ],
+     "when": "<p>A rigid object turning about a fixed axis.</p>",
+     "sense": "<p>For the 3 kg rod, <i>d</i> = 1 m. So <i>I</i><sub>cm</sub> = 4 kg·m<sup>2</sup> − (3 kg)(1 m)<sup>2</sup> = 1 kg·m<sup>2</sup>. The two parts are 13.5 J and ½(1 kg·m<sup>2</sup>)(3 rad/s)<sup>2</sup> = 4.5 J. They add up to the same 18 J.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: a swinging door",
+     "q": "<p>A door swings on its hinges. Its rotational inertia is <i>I</i><sub>H</sub> about the hinges and <i>I</i><sub>cm</sub> about its center of mass. What is its total kinetic energy?</p>",
+     "choices": [
+      "½<i>I</i><sub>H</sub><i>ω</i><sup>2</sup> + ½<i>Mv</i><sub>cm</sub><sup>2</sup>",
+      "½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>",
+      "½<i>I</i><sub>H</sub><i>ω</i><sup>2</sup>",
+      "½<i>Mv</i><sub>cm</sub><sup>2</sup>"
+     ],
+     "answer": 2,
+     "explain": "<p><b>The hinges are a fixed axis, so ½<i>I</i><sub>H</sub><i>ω</i><sup>2</sup> counts every bit of the door.</b></p><ul><li>The sum counts the center of mass’s motion twice.</li><li>The other two each leave a part out.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: slide it the other way",
+     "q": "<p>The barbell now slides <b>left</b> at 3 m/s and spins <b>counterclockwise</b> at 4 rad/s. What is its total kinetic energy?</p>",
+     "choices": [
+      "−26 J",
+      "26 J",
+      "10 J",
+      "−10 J"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Both speeds are squared, so direction doesn’t matter: 18 J + 8 J = 26 J.</b></p><ul><li>Kinetic energy is never negative.</li><li>10 J subtracts the two parts. They always add.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "When a wheel takes a share of the energy",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Start: a 1.0 kg block hangs at rest from a string wound around a wheel on a fixed axle. End: the block is 0.80 m lower and moves down with speed v, and the wheel turns clockwise with angular velocity omega.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 24,
+         "x2": 76,
+         "y": 2
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           50,
+           2
+          ],
+          [
+           50,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 50,
+         "y": 50,
+         "r": 32,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 50,
+         "y": 50,
+         "style": "pin"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           82,
+           50
+          ],
+          [
+           82,
+           99
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 82,
+         "y": 112,
+         "w": 48,
+         "h": 26,
+         "label": "1.0 kg"
+        },
+        {
+         "k": "ceiling",
+         "x1": 180,
+         "x2": 232,
+         "y": 2
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           206,
+           2
+          ],
+          [
+           206,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 206,
+         "y": 50,
+         "r": 32,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "pivot",
+         "x": 206,
+         "y": 50,
+         "style": "pin"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           238,
+           50
+          ],
+          [
+           238,
+           183
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 238,
+         "y": 196,
+         "w": 48,
+         "h": 26,
+         "label": "1.0 kg"
+        },
+        {
+         "k": "text",
+         "x": 82,
+         "y": 140,
+         "text": "start, at rest",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 238,
+         "y": 224,
+         "text": "end",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "turn",
+         "x": 206,
+         "y": 50,
+         "r": 20,
+         "from": 250,
+         "to": 110,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 166,
+         "y": 34,
+         "text": "<i>ω</i>",
+         "anchor": "end",
+         "size": 13
+        },
+        {
+         "k": "arrow",
+         "from": [
+          276,
+          180
+         ],
+         "to": [
+          276,
+          216
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 284,
+         "y": 198,
+         "text": "<i>v</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           110,
+           112
+          ],
+          [
+           174,
+           112
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           158,
+           196
+          ],
+          [
+           210,
+           196
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          166,
+          112
+         ],
+         "to": [
+          166,
+          196
+         ]
+        },
+        {
+         "k": "text",
+         "x": 158,
+         "y": 156,
+         "text": "0.80 m",
+         "anchor": "end",
+         "size": 12
+        }
+       ],
+       "caption": "A block hangs from a string wound around a wheel. (Not to scale.)"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>As the block falls, potential energy, <i>U</i><sub>g</sub>, turns into kinetic energy (topic 3.4). But the string makes the wheel spin too, so the two <b>share</b> that energy. The block ends up slower than if you just dropped it.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "How fast is the block moving?",
+     "problem": "<p>The wheel has <i>r</i> = 0.10 m and <i>I</i> = 0.030 kg·m<sup>2</sup>. The string is light and doesn’t slip. There’s no friction.</p><p>(a) Find the block’s speed after it falls 0.80 m from rest.<br>(b) Draw energy bar charts for the start and the end.</p>",
+     "steps": [
+      "<p><b>Energy.</b> With no friction, <i>K</i> + <i>U</i> stays the same for the block, the wheel and Earth. Call the end zero height. It starts as all <i>U</i> and ends as all <i>K</i>.</p><p><i>mgh</i> = ½<i>mv</i><sup>2</sup> + ½<i>Iω</i><sup>2</sup></p>",
+      "<p><b>Link.</b> The string moves with the rim, so <i>ω</i> = <i>v</i>/<i>r</i> (topic 5.2). Then ½<i>Iω</i><sup>2</sup> = ½<i>I</i>(<i>v</i>/<i>r</i>)<sup>2</sup> = ½(<i>I</i>/<i>r</i><sup>2</sup>)<i>v</i><sup>2</sup>.</p><p><i>I</i>/<i>r</i><sup>2</sup> = (0.030 kg·m<sup>2</sup>)/(0.10 m)<sup>2</sup> = 3.0 kg</p>",
+      "<p><b>(a) Solve.</b> <i>mgh</i> = (1.0 kg)(10 m/s<sup>2</sup>)(0.80 m) = 8.0 J.</p><p>8.0 J = ½(1.0 kg)<i>v</i><sup>2</sup> + ½(3.0 kg)<i>v</i><sup>2</sup> = (2.0 kg)<i>v</i><sup>2</sup></p><p><i>v</i><sup>2</sup> = 4.0 m<sup>2</sup>/s<sup>2</sup>, so <i>v</i> = 2.0 m/s.</p>",
+      "<p><b>(b) Split.</b> The block has ½(1.0 kg)(2.0 m/s)<sup>2</sup> = 2.0 J. The wheel has the other 6.0 J.</p>"
+     ],
+     "answer": "<p>(a) 2.0 m/s. If you just dropped it, it would reach 4.0 m/s.<br>(b) See the chart.</p>",
+     "answerFigures": [
+      {
+       "type": "bars",
+       "blocks": true,
+       "barWidth": 36,
+       "alt": "Energy bar chart for the block, the wheel and Earth, each block 2 J. Start: gravitational potential energy 4 blocks, both kinetic energies 0. End: the falling block has 1 block of kinetic energy, the wheel has 3, and potential energy is 0.",
+       "caption": "System: the block, the wheel and Earth. Each square is 2 J.",
+       "groups": [
+        {
+         "title": "Start",
+         "bars": [
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 4
+          },
+          {
+           "label": "<i>K</i><sub>block</sub>",
+           "value": 0
+          },
+          {
+           "label": "<i>K</i><sub>wheel</sub>",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "title": "End",
+         "bars": [
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 0
+          },
+          {
+           "label": "<i>K</i><sub>block</sub>",
+           "value": 1
+          },
+          {
+           "label": "<i>K</i><sub>wheel</sub>",
+           "value": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>You move the wheel’s mass out to its rim. The same block falls the same distance. What happens to the block’s final speed?</p>",
+     "choices": [
+      "Faster: the wheel stores more energy",
+      "Slower: the wheel takes a bigger share",
+      "The same: <i>mgh</i> didn’t change",
+      "The same: everything falls at <i>g</i>"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Mass at the rim makes <i>I</i> bigger, so the wheel takes more of the same <i>mgh</i>.</b></p><ul><li>The wheel’s extra energy comes out of the block’s share.</li><li><i>mgh</i> is the same, but the split isn’t.</li><li>The string holds the block back, so it isn’t in free fall.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Compare”:</b> compare the <i>I</i>’s and the <i>ω</i>’s, and square <i>ω</i>.</li><li><b>“Total kinetic energy”:</b> say which axis <i>I</i> is about. That decides one term or two.</li><li><b>“Derive the speed”:</b> start with conservation of energy. Then link <i>v</i> and <i>ω</i> with <i>v</i> = <i>rω</i>.</li><li><b>“Justify”:</b> “A bigger <i>I</i> takes more of the same <i>mgh</i>, so less is left for the block.”</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "The falling block, in letters",
+     "problem": "<p>A block of mass <i>m</i> hangs from a light string wound around a wheel with radius <i>r</i> and rotational inertia <i>I</i>. It falls a height <i>h</i> from rest, with no friction. Derive its speed.</p>",
+     "steps": [
+      "<p><b>Energy:</b> <i>mgh</i> = ½<i>mv</i><sup>2</sup> + ½<i>Iω</i><sup>2</sup>.</p>",
+      "<p><b>Link:</b> put in <i>ω</i> = <i>v</i>/<i>r</i>.<br><i>mgh</i> = ½<i>mv</i><sup>2</sup> + ½(<i>I</i>/<i>r</i><sup>2</sup>)<i>v</i><sup>2</sup></p>",
+      "<p><b>Multiply by 2 and factor out <i>v</i><sup>2</sup>.</b><br>2<i>mgh</i> = (<i>m</i> + <i>I</i>/<i>r</i><sup>2</sup>)<i>v</i><sup>2</sup></p>",
+      "<p><b>Divide, then take the square root.</b></p>"
+     ],
+     "answer": "<p><i>v</i> = √[2<i>mgh</i>/(<i>m</i> + <i>I</i>/<i>r</i><sup>2</sup>)]</p><p>With no wheel (<i>I</i> = 0), it’s √(2<i>gh</i>), a plain fall. With a huge <i>I</i>, it’s almost 0.</p>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "A rod swings down from level",
+     "problem": "<p>A uniform rod of mass <i>M</i> and length <i>L</i> is hinged at one end. You hold it level and let go. There’s no friction. About the hinge, <i>I</i> = (1/3)<i>ML</i><sup>2</sup>.</p><p>(a) Derive its angular velocity at the bottom.<br>(b) Find it for <i>L</i> = 1.2 m.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A uniform rod of length L is hinged at its left end and held level. A dashed outline shows it hanging straight down later. Its center of mass drops by half of L.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "obj",
+         "pts": [
+          [
+           40,
+           16
+          ],
+          [
+           200,
+           16
+          ],
+          [
+           200,
+           26
+          ],
+          [
+           40,
+           26
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           35,
+           26
+          ],
+          [
+           35,
+           181
+          ],
+          [
+           45,
+           181
+          ],
+          [
+           45,
+           26
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "pivot",
+         "x": 40,
+         "y": 21,
+         "style": "pin"
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           120,
+           21
+          ],
+          [
+           40,
+           101
+          ]
+         ],
+         "r": 4
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           52,
+           101
+          ],
+          [
+           226,
+           101
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           204,
+           21
+          ],
+          [
+           226,
+           21
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          218,
+          21
+         ],
+         "to": [
+          218,
+          101
+         ]
+        },
+        {
+         "k": "text",
+         "x": 226,
+         "y": 62,
+         "text": "<i>L</i>/2",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 120,
+         "y": 4,
+         "text": "<i>L</i>, <i>M</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 28,
+         "y": 21,
+         "text": "hinge",
+         "anchor": "end",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "The dots mark the center of mass at the start and at the end."
+      }
+     ],
+     "steps": [
+      "<p><b>How far does it fall?</b> <i>U</i><sub>g</sub> goes with the height of the center of mass. That’s the middle of the rod, and it drops <i>L</i>/2.</p>",
+      "<p><b>Energy.</b> The hinge is fixed, so one term is enough.<br><i>Mg</i>(<i>L</i>/2) = ½(1/3)(<i>ML</i><sup>2</sup>)<i>ω</i><sup>2</sup></p>",
+      "<p><b>(a) Solve.</b> <i>M</i> and one <i>L</i> cancel: ½<i>g</i> = (1/6)<i>Lω</i><sup>2</sup>. So <i>ω</i><sup>2</sup> = 3<i>g</i>/<i>L</i>.</p>",
+      "<p><b>(b)</b> <i>ω</i><sup>2</sup> = 3(10 m/s<sup>2</sup>)/(1.2 m) = 25 rad<sup>2</sup>/s<sup>2</sup>, so <i>ω</i> = 5.0 rad/s.</p>"
+     ],
+     "answer": "<p>(a) <i>ω</i> = √(3<i>g</i>/<i>L</i>)<br>(b) 5.0 rad/s</p><p>The mass cancels, so a heavier rod swings just as fast.</p>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: find a wheel’s <i>I</i> from energy",
+     "html": "<ul><li><b>Set up.</b> Wind a string around a wheel and hang a block from it. Put a motion sensor under the block.</li><li><b>Measure</b> the wheel’s radius, the block’s mass, and its speed <i>v</i> after it falls a height <i>h</i> from rest. Use at least five heights.</li><li><b>Calculate.</b> The wheel’s energy is what the block didn’t get: <i>mgh</i> − ½<i>mv</i><sup>2</sup>. Its angular velocity is <i>ω</i> = <i>v</i>/<i>r</i>.</li><li><b>Graph</b> the wheel’s energy (vertical) against ½<i>ω</i><sup>2</sup> (horizontal). It’s a straight line through zero, and its slope is <i>I</i>.</li><li><b>Watch out.</b> Friction at the axle takes some energy too. You’d count it as the wheel’s, so your <i>I</i> would come out too big.</li></ul>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "A spinning object has kinetic energy even when its center of mass is at rest: its parts are moving.",
+  "<b>Rotational kinetic energy:</b> <i>K</i><sub>rot</sub> = ½<i>Iω</i><sup>2</sup>. It’s a scalar and never negative. Twice the <i>ω</i>, 4 times the energy.",
+  "For one ball on a circle, that’s the same energy as ½<i>mv</i><sup>2</sup>. Count it once.",
+  "Free to move along and spin: <i>K</i><sub>total</sub> = ½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>.",
+  "Turning about a fixed axis: ½<i>Iω</i><sup>2</sup>, with <i>I</i> about that axis, is already the total.",
+  "A falling block that spins a wheel shares the energy with it, so the block ends up slower."
+ ],
+ "vocab": [
+  {
+   "term": "rotational kinetic energy, <i>K</i><sub>rot</sub>",
+   "def": "The energy an object has because it turns: ½<i>Iω</i><sup>2</sup>."
+  },
+  {
+   "term": "translational kinetic energy",
+   "def": "The energy an object has because its center of mass moves: ½<i>Mv</i><sub>cm</sub><sup>2</sup>."
+  },
+  {
+   "term": "rigid",
+   "def": "Keeps its shape, so all its parts share one <i>ω</i>."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>A wheel spins on a fixed axle, so its center of mass is at rest. Why does it have kinetic energy?</p>",
+   "a": "<p>Its other parts are moving, and each has ½<i>mv</i><sup>2</sup>.</p>"
+  },
+  {
+   "q": "<p>Where does <i>K</i><sub>rot</sub> = ½<i>Iω</i><sup>2</sup> come from?</p>",
+   "a": "<p>Put <i>v</i> = <i>rω</i> into each part’s ½<i>mv</i><sup>2</sup>, then add. All the <i>mr</i><sup>2</sup>’s together make <i>I</i>.</p>"
+  },
+  {
+   "q": "<p>A wheel spins twice as fast. What happens to its kinetic energy? Does the direction matter?</p>",
+   "a": "<p>It’s 4 times as big, because <i>ω</i> is squared. Direction doesn’t matter: energy is a scalar.</p>"
+  },
+  {
+   "q": "<p>A small ball circles a fixed axis. Do you add ½<i>mv</i><sup>2</sup> and ½<i>Iω</i><sup>2</sup>?</p>",
+   "a": "<p>No. They’re the same energy, written two ways.</p>"
+  },
+  {
+   "q": "<p>A thrown stick moves along and spins. What is its total kinetic energy?</p>",
+   "a": "<p>½<i>Mv</i><sub>cm</sub><sup>2</sup> + ½<i>I</i><sub>cm</sub><i>ω</i><sup>2</sup>, with <i>I</i><sub>cm</sub> about the center of mass.</p>"
+  },
+  {
+   "q": "<p>A rod swings about a fixed hinge. Why don’t you add ½<i>Mv</i><sub>cm</sub><sup>2</sup> to ½<i>Iω</i><sup>2</sup>?</p>",
+   "a": "<p>With <i>I</i> about the hinge, ½<i>Iω</i><sup>2</sup> already counts every part’s motion.</p>"
+  },
+  {
+   "q": "<p>A falling block unwinds a string from a wheel with mass. Why is it slower than a block dropped from the same height?</p>",
+   "a": "<p>The wheel takes part of the energy: <i>mgh</i> = ½<i>mv</i><sup>2</sup> + ½<i>Iω</i><sup>2</sup>.</p>"
+  }
+ ]
+}

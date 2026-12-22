@@ -1,7 +1,7 @@
 # Where the AP Physics 1 lessons stand (updated December 22, 2026)
 
 ## Done and live
-- Quick lessons (version 3) 1.1–1.5, 2.1–2.9, 3.1–3.5, 4.1–4.4 and 5.1–5.6 (all of Units 1–5); the study guides, review cards and
+- Quick lessons (version 3) 1.1–1.5, 2.1–2.9, 3.1–3.5, 4.1–4.4 and 5.1–5.6 (all of Units 1–5), 6.1–6.3; the study guides, review cards and
   formula entries for Units 1–5; the equation sheet matched to the official
   printed one. The repository holds exactly what is live, plus this folder. Unfinished lessons, when there are any, are
   saved in `drafts/` here.

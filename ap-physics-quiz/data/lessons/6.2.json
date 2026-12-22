@@ -1,0 +1,2361 @@
+{
+ "topic": "6.2",
+ "unit": 6,
+ "title": "Torque and Work",
+ "v": 3,
+ "minutes": 15,
+ "intro": "<p>Push a merry-go-round, and it turns faster. Your push did <b>work</b>: it moved energy into the ride. In topic 3.2, work was force × distance.</p><p>But when something turns, you often know a <b>torque</b> and an <b>angle</b> instead. Can you find the work from those?</p>",
+ "goals": [
+  "Find the work a torque does, using the angle in radians.",
+  "Tell if a torque puts energy in or takes it out.",
+  "Add up the work of several torques to find a final turning speed.",
+  "Read work from a graph of torque against angle."
+ ],
+ "before": [
+  "3.2",
+  "5.2",
+  "5.3",
+  "5.6",
+  "6.1"
+ ],
+ "sections": [
+  {
+   "title": "Pull a string, turn a wheel",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel seen from the side, with a string wound around it. The string leaves the top of the wheel and is pulled to the right by a force F. A knot that started at the top of the wheel has moved a distance d to the right. A spoke that started straight up has turned clockwise through the angle delta theta. The thick part of the rim, which the spoke passed, is as long as d.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 72,
+         "y": 92,
+         "r": 56,
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 72,
+         "y": 92,
+         "r": 56,
+         "from": -24.591559026164646,
+         "to": 90,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "circle",
+         "x": 72,
+         "y": 92,
+         "r": 57.4,
+         "from": -24.591559026164646,
+         "to": 90,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           72,
+           92
+          ],
+          [
+           72,
+           36
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           72,
+           92
+          ],
+          [
+           122.9,
+           115.3
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 72,
+         "y": 92,
+         "style": "pin"
+        },
+        {
+         "k": "angle",
+         "x": 72,
+         "y": 92,
+         "r": 20,
+         "from": -24.591559026164646,
+         "to": 90
+        },
+        {
+         "k": "text",
+         "x": 98.0,
+         "y": 70.1,
+         "text": "Δ<i>θ</i>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           72,
+           36
+          ],
+          [
+           210.0,
+           36
+          ]
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           184.0,
+           36
+          ]
+         ],
+         "r": 3.6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          210.0,
+          36
+         ],
+         "to": [
+          262.0,
+          36
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 238.0,
+         "y": 23,
+         "text": "<i>F</i>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "measure",
+         "from": [
+          72,
+          20
+         ],
+         "to": [
+          184.0,
+          20
+         ]
+        },
+        {
+         "k": "text",
+         "x": 128.0,
+         "y": 9,
+         "text": "<i>d</i>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 135.0,
+         "y": 66.5,
+         "text": "<i>d</i>",
+         "anchor": "start",
+         "size": 13
+        },
+        {
+         "k": "text",
+         "x": 94.5,
+         "y": 117.5,
+         "text": "<i>r</i>",
+         "anchor": "middle",
+         "size": 13
+        }
+       ],
+       "caption": "Pull a string that’s wound around a wheel. Dashed: where the solid spoke started. The dot is a knot that started right above it."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Pull the string a distance <i>d</i>. The wheel turns through an angle Δ<i>θ</i> (“delta theta”; Δ means “change in”).</p><p>Along the string, your work is force × distance. For the wheel, each part has a partner. Force becomes <b>torque</b>, <i>τ</i> (“tau,” rhymes with “cow”): how well a force turns something. Distance becomes the angle.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>W</i> = <i>τ</i>Δ<i>θ</i> comes from",
+     "start": "<p>You pull with a steady force <i>F</i>, straight along the string.</p>",
+     "steps": [
+      {
+       "text": "<p>Your pull points along the string’s motion. So its work is force × distance (topic 3.2).</p>",
+       "eq": "<i>W</i> = <i>Fd</i>"
+      },
+      {
+       "text": "<p>The string that came off is as long as the piece of rim it covered (the thick part). That’s <i>r</i> × the angle in radians (topic 5.2).</p>",
+       "eq": "<i>d</i> = <i>r</i>Δ<i>θ</i>"
+      },
+      {
+       "text": "<p>Swap that in for <i>d</i>.</p>",
+       "eq": "<i>W</i> = <i>F</i>(<i>r</i>Δ<i>θ</i>)"
+      },
+      {
+       "text": "<p>You can multiply in any order. So put <i>r</i> next to <i>F</i>.</p>",
+       "eq": "<i>W</i> = (<i>rF</i>)Δ<i>θ</i>"
+      },
+      {
+       "text": "<p>The string leaves at a right angle to the radius. So <i>rF</i> is your pull’s torque (topic 5.3).</p>",
+       "eq": "<i>W</i> = <i>τ</i>Δ<i>θ</i>"
+      }
+     ],
+     "result": "<i>W</i> = <i>τ</i>Δ<i>θ</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>W</i>",
+       "means": "work the torque does",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>τ</i>",
+       "means": "torque about the axis",
+       "unit": "N·m"
+      },
+      {
+       "sym": "Δ<i>θ</i>",
+       "means": "angular displacement: the angle turned while the torque acts",
+       "unit": "rad"
+      }
+     ],
+     "when": "<p>A constant torque on a rigid object (one that keeps its shape), with the angle in <b>radians</b>.</p>",
+     "sense": "<p>Twice the torque, or twice the angle, gives twice the work.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "One pull, two ways to find the work",
+     "intro": "<p>You pull the string with a steady 20 N.</p>",
+     "params": [
+      {
+       "id": "d",
+       "label": "String pulled",
+       "sym": "<i>d</i>",
+       "min": 0,
+       "max": 1.2,
+       "step": 0.2,
+       "value": 0,
+       "unit": "m"
+      },
+      {
+       "id": "r",
+       "label": "Wheel’s radius",
+       "sym": "<i>r</i>",
+       "min": 0.2,
+       "max": 0.4,
+       "step": 0.2,
+       "value": 0.2,
+       "unit": "m"
+      }
+     ],
+     "values": [
+      {
+       "id": "Wf",
+       "label": "Force × distance",
+       "sym": "<i>Fd</i>",
+       "expr": "20*d",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "q",
+       "label": "Torque",
+       "sym": "<i>τ</i>",
+       "expr": "20*r",
+       "unit": "N·m",
+       "digits": 0
+      },
+      {
+       "id": "g",
+       "label": "Angle turned",
+       "sym": "Δ<i>θ</i>",
+       "expr": "d/r",
+       "unit": "rad",
+       "digits": 1
+      },
+      {
+       "id": "Wt",
+       "label": "Torque × angle",
+       "sym": "<i>τ</i>Δ<i>θ</i>",
+       "expr": "q*g",
+       "unit": "J",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Work against angle turned for a torque of {q|0} N·m: a straight line through zero. At {g|1} rad the work is {Wt|0} J.",
+       "xLabel": "Angle turned (rad)",
+       "yLabel": "Work (J)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 24,
+        "ticks": [
+         0,
+         4,
+         8,
+         12,
+         16,
+         20,
+         24
+        ]
+       },
+       "curves": [
+        {
+         "name": "work",
+         "var": "x",
+         "y": "q*x",
+         "from": "0",
+         "to": "1.2/r"
+        }
+       ],
+       "points": [
+        {
+         "x": "g",
+         "y": "Wt",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel of radius {r|1} m with a string pulled {d|1} m off its top. The marked spoke has turned {g|1} radians clockwise from the dashed line. The thick part of the rim is as long as the string that came off.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           330,
+           140
+          ],
+          [
+           330,
+           140
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 62,
+         "y": 84,
+         "r": "=125*r",
+         "dash": false,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 62,
+         "y": 84,
+         "r": "=125*r",
+         "from": "=90-g*180/pi-0.5",
+         "to": 90,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "circle",
+         "x": 62,
+         "y": 84,
+         "r": "=125*r+1.4",
+         "from": "=90-g*180/pi-0.5",
+         "to": 90,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "dash": true,
+         "muted": true,
+         "pts": [
+          [
+           62,
+           84
+          ],
+          [
+           62,
+           "=84-125*r"
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           62,
+           84
+          ],
+          [
+           "=62+125*r*sin(g)",
+           "=84-125*r*cos(g)"
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 62,
+         "y": 84,
+         "style": "pin"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           62,
+           "=84-125*r"
+          ],
+          [
+           "=62+125*d+26",
+           "=84-125*r"
+          ]
+         ]
+        },
+        {
+         "k": "dots",
+         "pts": [
+          [
+           "=62+125*d",
+           "=84-125*r"
+          ]
+         ],
+         "r": 3.6
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=62+125*d+26",
+          "=84-125*r"
+         ],
+         "to": [
+          "=62+125*d+76",
+          "=84-125*r"
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": "=62+125*d+84",
+         "y": "=84-125*r",
+         "text": "20 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          62,
+          "=70-125*r"
+         ],
+         "to": [
+          "=62+125*d",
+          "=70-125*r"
+         ]
+        },
+        {
+         "k": "text",
+         "x": "=62+62.5*d",
+         "y": "=58-125*r",
+         "text": "{d|1} m",
+         "anchor": "middle",
+         "size": 12
+        }
+       ],
+       "caption": "The thick part of the rim is always as long as the string that came off."
+      }
+     ],
+     "play": {
+      "param": "d",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Press Play. Both ways of finding the work agree at every step.</p>",
+      "<p>Now switch to the 0.4 m wheel. The torque doubles, but the same string turns it through half the angle. The work is still 24 J.</p>"
+     ]
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: putting in turns or degrees",
+     "html": "<p><i>d</i> = <i>r</i>Δ<i>θ</i> needs radians, so <i>W</i> = <i>τ</i>Δ<i>θ</i> does too. For 3 turns, use 3 × 2π = 18.8 rad. For degrees, multiply by π/180°.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>W</i> = <i>τ</i>Δ<i>θ</i>",
+     "intro": "<p>First get the angle in radians.</p>",
+     "items": [
+      {
+       "title": "Turn a car’s wheel nut",
+       "situation": "<p>You turn a wheel nut a quarter turn with a steady 100 N·m. How much work do you do?</p>",
+       "setup": [
+        "Δ<i>θ</i> = ¼(2π rad) = 1.57 rad",
+        "<i>W</i> = (100 N·m)(1.57 rad) = 160 J"
+       ]
+      },
+      {
+       "title": "Push a merry-go-round",
+       "situation": "<p>You push along the edge of a merry-go-round, 2.0 m from its axis, with a steady 50 N, for one full turn. How much work do you do?</p>",
+       "setup": [
+        "<i>τ</i> = <i>rF</i> = (2.0 m)(50 N) = 100 N·m",
+        "<i>W</i> = (100 N·m)(6.28 rad) = 630 J"
+       ]
+      },
+      {
+       "title": "Find the torque",
+       "situation": "<p>A motor does 600 J of work as it turns a fan 40 rad. How big is its steady torque?</p>",
+       "setup": [
+        "600 J = <i>τ</i>(40 rad)",
+        "<i>τ</i> = 15 N·m"
+       ]
+      },
+      {
+       "title": "Only while you push",
+       "situation": "<p>You push a heavy door with a steady 20 N·m as it turns 0.50 rad. You let go, and it swings 1.0 rad more. How much work do you do?</p>",
+       "setup": [
+        "Δ<i>θ</i> = 0.50 rad, not 1.5 rad",
+        "<i>W</i> = (20 N·m)(0.50 rad) = 10 J"
+       ],
+       "note": "<p>Once you let go, your torque is gone. So you do no more work.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Units: joules",
+     "html": "<p>N·m × rad = J, because “rad” is just a label. Torque alone isn’t energy, so keep it in N·m.</p>"
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: push a door at the handle or halfway",
+     "q": "<p>You push a door open with a steady force, always at a right angle to it. You push at the handle, then halfway between the handle and the hinge. Same force, same angle turned. Compare your work.</p>",
+     "choices": [
+      "The same, because the force is the same",
+      "The same, because the angle is the same",
+      "Twice as much at the handle",
+      "Twice as much halfway"
+     ],
+     "answer": 2,
+     "explain": "<p><b>The handle is twice as far from the hinge, so the torque is twice as big. <i>W</i> = <i>τ</i>Δ<i>θ</i> is too.</b> The handle also moves twice as far, so <i>W</i> = <i>Fd</i> agrees.</p><ul><li>“Same force”: the distance your hand moves is different.</li><li>“Same angle”: the torque is different.</li><li>“Halfway”: the torque there is smaller, not bigger.</li></ul>"
+    },
+    {
+     "kind": "key",
+     "more": true,
+     "title": "What if the push is slanted?",
+     "html": "<p>A point on a turning object moves at a right angle to its <i>r</i>, the line from the axis. So only the part of your push at a right angle to <i>r</i> does work. That’s also the only part that makes torque (topic 5.3). So <i>W</i> = <i>τ</i>Δ<i>θ</i> still works: use the slanted push’s torque.</p>"
+    }
+   ]
+  },
+  {
+   "title": "Energy in, or energy out?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three pictures. Left: a wheel turns counterclockwise and the torque on it is counterclockwise; the work is plus and energy goes in. Middle: a wheel turns counterclockwise and the torque on it is clockwise; the work is minus and energy comes out. Right: a stuck wheel does not turn although a torque acts on it; the work is zero and no energy moves.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 56,
+         "y": 62,
+         "r": 34,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "turn",
+         "x": 56,
+         "y": 62,
+         "r": 44,
+         "from": 20,
+         "to": 160,
+         "kind": "vel"
+        },
+        {
+         "k": "turn",
+         "x": 56,
+         "y": 62,
+         "r": 20,
+         "from": -50,
+         "to": 200,
+         "kind": "force"
+        },
+        {
+         "k": "pivot",
+         "x": 56,
+         "y": 62,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 56,
+         "y": 124,
+         "text": "energy in",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 56,
+         "y": 141,
+         "text": "<i>W</i> is +",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 172,
+         "y": 62,
+         "r": 34,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "turn",
+         "x": 172,
+         "y": 62,
+         "r": 44,
+         "from": 20,
+         "to": 160,
+         "kind": "vel"
+        },
+        {
+         "k": "turn",
+         "x": 172,
+         "y": 62,
+         "r": 20,
+         "from": 230,
+         "to": -20,
+         "kind": "force"
+        },
+        {
+         "k": "pivot",
+         "x": 172,
+         "y": 62,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 172,
+         "y": 124,
+         "text": "energy out",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 172,
+         "y": 141,
+         "text": "<i>W</i> is −",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        },
+        {
+         "k": "circle",
+         "x": 288,
+         "y": 62,
+         "r": 34,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "turn",
+         "x": 288,
+         "y": 62,
+         "r": 20,
+         "from": -50,
+         "to": 200,
+         "kind": "force"
+        },
+        {
+         "k": "pivot",
+         "x": 288,
+         "y": 62,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 288,
+         "y": 124,
+         "text": "stuck",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 288,
+         "y": 141,
+         "text": "<i>W</i> is 0",
+         "anchor": "middle",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "Green: the way the wheel turns. Blue: the torque on it."
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "Plus, minus or zero?",
+     "html": "<p>As in topic 3.2, direction sets the sign. Here <i>τ</i> and Δ<i>θ</i> are just sizes.</p><ul><li><b>Same way as the turning:</b> <i>W</i> = +<i>τ</i>Δ<i>θ</i>. Energy goes in.</li><li><b>Opposite to the turning:</b> <i>W</i> = −<i>τ</i>Δ<i>θ</i>. Energy comes out. A brake does this, and so does friction at an axle.</li><li><b>No turning:</b> <i>W</i> = 0. Twist a stuck bolt as hard as you like. It gets no energy.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A wheel turns <b>clockwise</b> through 4 rad while a clockwise torque of 5 N·m acts on it. Counterclockwise is +. How much work does the torque do?</p>",
+     "choices": [
+      "−20 J",
+      "+1.25 J",
+      "You can’t tell without the radius",
+      "+20 J"
+     ],
+     "answer": 3,
+     "explain": "<p><b>The torque acts the way the wheel turns, so the work is +. The signs agree: (−5 N·m)(−4 rad) = +20 J.</b></p><ul><li>−20 J: clockwise doesn’t mean negative work. Here the torque <em>and</em> the angle are −.</li><li>+1.25 J divides instead of multiplying.</li><li>The radius is already in the torque.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Add up the work to get the change in <i>K</i>",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel on an axle. A rope wound around it pulls straight left at the top of the rim with 20 N, at a right angle to the radius. The radius is 0.30 m. A curved arrow around the axle shows a friction torque of 2.0 N·m, clockwise. A green curved arrow shows the wheel turns counterclockwise.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 170,
+         "y": 88,
+         "r": 64,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           24
+          ],
+          [
+           24,
+           24
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          170,
+          24
+         ],
+         "to": [
+          86,
+          24
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 128,
+         "y": 11,
+         "text": "rope, 20 N",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           88
+          ],
+          [
+           170,
+           24
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "pivot",
+         "x": 170,
+         "y": 88,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 163,
+         "y": 50,
+         "text": "0.30 m",
+         "anchor": "end",
+         "size": 12
+        },
+        {
+         "k": "turn",
+         "x": 170,
+         "y": 88,
+         "r": 20,
+         "from": 40,
+         "to": -130,
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 171,
+         "y": 122,
+         "text": "friction",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 171,
+         "y": 136,
+         "text": "2.0 N·m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "turn",
+         "x": 170,
+         "y": 88,
+         "r": 76,
+         "from": -35,
+         "to": 35,
+         "kind": "vel"
+        }
+       ],
+       "caption": "The wheel from topic 5.6. Its rotational inertia is <i>I</i> = 0.50 kg·m<sup>2</sup>. Green: the way it turns."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The wheel starts at rest and turns 9.0 rad. Find each torque’s work.</p><ul><li><b>Rope:</b> <i>τ</i> = (0.30 m)(20 N) = 6.0 N·m. <i>W</i> = +(6.0 N·m)(9.0 rad) = +54 J</li><li><b>Friction:</b> <i>W</i> = −(2.0 N·m)(9.0 rad) = −18 J</li><li><b>Its weight and the axle’s push:</b> both act at the axis. No torque, so no work.</li></ul><p>Add them up (Σ, “sigma,” means “add up”). The <b>net work</b>, Σ<i>W</i>, is +36 J. That energy is now the wheel’s <b>rotational kinetic energy</b>, <i>K</i> = ½<i>Iω</i><sup>2</sup> (topic 6.1).</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Bar chart where each block is 18 J. Start: kinetic energy 0. Work: the rope puts in 3 blocks, friction takes out 1 block. End: kinetic energy 2 blocks.",
+       "caption": "Each block is 18 J. Three go in and one comes out. Two are left as kinetic energy.",
+       "groups": [
+        {
+         "title": "Start",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "title": "Work",
+         "flow": true,
+         "bars": [
+          {
+           "label": "rope",
+           "value": 3
+          },
+          {
+           "label": "friction",
+           "value": -1
+          }
+         ]
+        },
+        {
+         "title": "End",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "derive",
+     "title": "Where Σ<i>W</i> = ½<i>Iω</i><sup>2</sup> − ½<i>Iω</i><sub>0</sub><sup>2</sup> comes from",
+     "start": "<p>Constant torques turn a rigid object about a fixed axis. The way it turns is +. <i>ω</i> (“omega”) is how fast it turns, and <i>ω</i><sub>0</sub> is how fast at the start.</p>",
+     "steps": [
+      {
+       "text": "<p>Add up every torque’s work. Each one acts through the same Δ<i>θ</i>, so pull it out. That leaves the net torque, Σ<i>τ</i>.</p>",
+       "eq": "Σ<i>W</i> = (Σ<i>τ</i>)Δ<i>θ</i>"
+      },
+      {
+       "text": "<p>The net torque is <i>Iα</i> (topic 5.6). <i>α</i> (“alpha”) is how fast <i>ω</i> changes.</p>",
+       "eq": "Σ<i>W</i> = <i>Iα</i>Δ<i>θ</i>"
+      },
+      {
+       "text": "<p>The equation without time (topic 5.1) has <i>α</i>Δ<i>θ</i> in it: <i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>Δ<i>θ</i>. Multiply every term by ½<i>I</i>.</p>",
+       "eq": "½<i>Iω</i><sup>2</sup> = ½<i>Iω</i><sub>0</sub><sup>2</sup> + <i>Iα</i>Δ<i>θ</i>"
+      },
+      {
+       "text": "<p>Subtract ½<i>Iω</i><sub>0</sub><sup>2</sup> from both sides. What’s left, <i>Iα</i>Δ<i>θ</i>, is Σ<i>W</i> (step 2). The other side is Δ<i>K</i>, the change in <i>K</i>.</p>",
+       "eq": "Σ<i>W</i> = ½<i>Iω</i><sup>2</sup> − ½<i>Iω</i><sub>0</sub><sup>2</sup>"
+      }
+     ],
+     "result": "Σ<i>W</i> = ½<i>Iω</i><sup>2</sup> − ½<i>Iω</i><sub>0</sub><sup>2</sup>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "Σ<i>W</i>",
+       "means": "net work: every torque’s work, added with signs",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>I</i>",
+       "means": "rotational inertia about the axis",
+       "unit": "kg·m<sup>2</sup>"
+      },
+      {
+       "sym": "<i>ω</i>, <i>ω</i><sub>0</sub>",
+       "means": "angular velocity at the end and at the start",
+       "unit": "rad/s"
+      }
+     ],
+     "when": "<p>A rigid object that turns about a fixed axis, even if the torques change. It’s the work–energy theorem (topic 3.2) for turning.</p>",
+     "sense": "<p>The wheel above starts at rest. So 36 J = ½(0.50 kg·m<sup>2</sup>)<i>ω</i><sup>2</sup>, which gives <i>ω</i><sup>2</sup> = 144 rad<sup>2</sup>/s<sup>2</sup> and <i>ω</i> = 12 rad/s.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Partners. Cause: force F and torque tau. How far: distance d and angle delta theta. Work: F d and tau delta theta. Kinetic energy: one half m v squared and one half I omega squared. Both: net work equals change in kinetic energy.",
+       "headers": [
+        "Part",
+        "Moving",
+        "Turning"
+       ],
+       "rows": [
+        [
+         "cause",
+         "force, <i>F</i>",
+         "torque, <i>τ</i>"
+        ],
+        [
+         "how far",
+         "distance, <i>d</i>",
+         "angle, Δ<i>θ</i>"
+        ],
+        [
+         "work",
+         "<i>W</i> = <i>Fd</i>",
+         "<i>W</i> = <i>τ</i>Δ<i>θ</i>"
+        ],
+        [
+         "kinetic energy",
+         "<i>K</i> = ½<i>mv</i><sup>2</sup>",
+         "<i>K</i> = ½<i>Iω</i><sup>2</sup>"
+        ],
+        [
+         "net work",
+         "Σ<i>W</i> = Δ<i>K</i>",
+         "Σ<i>W</i> = Δ<i>K</i>"
+        ]
+       ],
+       "caption": "Know the left side, and you know the right side."
+      }
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "How far does it coast?",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel that turns counterclockwise with angular velocity omega zero. A friction torque at its axle acts clockwise.",
+       "items": [
+        {
+         "k": "circle",
+         "x": 80,
+         "y": 72,
+         "r": 44,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "turn",
+         "x": 80,
+         "y": 72,
+         "r": 56,
+         "from": 20,
+         "to": 160,
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 80,
+         "y": 2,
+         "text": "<i>ω</i><sub>0</sub>",
+         "anchor": "middle",
+         "size": 13
+        },
+        {
+         "k": "turn",
+         "x": 80,
+         "y": 72,
+         "r": 20,
+         "from": 230,
+         "to": -20,
+         "kind": "force"
+        },
+        {
+         "k": "pivot",
+         "x": 80,
+         "y": 72,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 80,
+         "y": 105,
+         "text": "<i>τ</i><sub>f</sub>",
+         "anchor": "middle",
+         "size": 13
+        }
+       ]
+      }
+     ],
+     "problem": "<p>A wheel with rotational inertia <i>I</i> is turning at <i>ω</i><sub>0</sub> when you let go. Friction at the axle makes a constant torque of size <i>τ</i><sub>f</sub>.</p><p>(a) Derive the angle Δ<i>θ</i> it turns before it stops.<br>(b) Next time it starts twice as fast. How many times as far does it turn?</p>",
+     "steps": [
+      "<p><b>Which torques do work?</b> Only friction. It acts against the turning, so <i>W</i> = −<i>τ</i><sub>f</sub>Δ<i>θ</i>.</p>",
+      "<p><b>Use the work.</b> Σ<i>W</i> = Δ<i>K</i>, and it ends at rest:<br>−<i>τ</i><sub>f</sub>Δ<i>θ</i> = 0 − ½<i>Iω</i><sub>0</sub><sup>2</sup></p>",
+      "<p><b>Divide</b> both sides by −<i>τ</i><sub>f</sub>. The minus signs cancel:<br>Δ<i>θ</i> = ½<i>Iω</i><sub>0</sub><sup>2</sup>/<i>τ</i><sub>f</sub></p>",
+      "<p><b>(b)</b> <i>ω</i><sub>0</sub> is squared. Twice the <i>ω</i><sub>0</sub> means 2<sup>2</sup> = 4 times the energy to take out, so 4 times the angle.</p>"
+     ],
+     "answer": "<p>(a) Δ<i>θ</i> = <i>Iω</i><sub>0</sub><sup>2</sup>/(2<i>τ</i><sub>f</sub>)<br>(b) 4 times as far</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A hoop and a solid disk have the same mass and radius. From rest, the same net torque turns each one about its center through the same angle. Compare them at the end.</p>",
+     "choices": [
+      "Same <i>K</i>, same <i>ω</i>",
+      "Same <i>K</i>, but the disk has a bigger <i>ω</i>",
+      "The hoop has more <i>K</i>, because its <i>I</i> is bigger",
+      "The disk has more <i>K</i>, because it turns faster"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Same torque and angle, so same work and same <i>K</i>. The disk’s <i>I</i> is smaller (topic 5.4), so its <i>ω</i> must be bigger.</b></p><ul><li>“Same <i>ω</i>” forgets that the hoop has more <i>I</i>.</li><li>“The hoop has more <i>K</i>”: the work sets <i>K</i>, not <i>I</i>.</li><li>“The disk has more <i>K</i>”: it’s faster, but its <i>I</i> is smaller.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "A falling block turns a wheel: who gives the wheel its energy?",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A wheel of radius 0.10 m on a fixed axle. A string wound around it hangs from its right side and holds a 1.0 kg block. The string pulls down on the rim with 7.5 N. A dashed outline shows the block 0.80 m lower.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 40,
+         "x2": 156,
+         "y": 2
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           98,
+           2
+          ],
+          [
+           98,
+           60
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 98,
+         "y": 60,
+         "r": 44,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           98,
+           60
+          ],
+          [
+           142,
+           60
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 98,
+         "y": 60,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 120,
+         "y": 50,
+         "text": "0.10 m",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           142,
+           60
+          ],
+          [
+           142,
+           128
+          ]
+         ]
+        },
+        {
+         "k": "arrow",
+         "from": [
+          142,
+          60
+         ],
+         "to": [
+          142,
+          96
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 82,
+         "text": "7.5 N",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "block",
+         "x": 142,
+         "y": 142,
+         "w": 44,
+         "h": 28,
+         "label": "1.0 kg"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           120,
+           200
+          ],
+          [
+           164,
+           200
+          ],
+          [
+           164,
+           228
+          ],
+          [
+           120,
+           228
+          ],
+          [
+           120,
+           200
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          182,
+          142
+         ],
+         "to": [
+          182,
+          214
+         ]
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 178,
+         "text": "0.80 m",
+         "anchor": "start",
+         "size": 12
+        }
+       ]
+      }
+     ],
+     "problem": "<p>As in topic 6.1, a 1.0 kg block hangs from a string wound around a wheel with <i>r</i> = 0.10 m. There’s no friction. From rest, the block falls 0.80 m. The string pulls with a steady 7.5 N on each end.</p><p>(a) How much work does the string do on the wheel?<br>(b) How much work does it do on the block?</p>",
+     "steps": [
+      "<p><b>Torque:</b> <i>τ</i> = <i>rF</i> = (0.10 m)(7.5 N) = 0.75 N·m.</p>",
+      "<p><b>Angle:</b> 0.80 m of string comes off, so Δ<i>θ</i> = <i>d</i>/<i>r</i> = (0.80 m)/(0.10 m) = 8.0 rad.</p>",
+      "<p><b>(a)</b> The torque acts the way the wheel turns. <i>W</i> = +(0.75 N·m)(8.0 rad) = +6.0 J.</p>",
+      "<p><b>(b)</b> The string pulls the block up while it moves down. <i>W</i> = −(7.5 N)(0.80 m) = −6.0 J.</p>"
+     ],
+     "answer": "<p>(a) +6.0 J<br>(b) −6.0 J</p><p>The string takes 6.0 J from the block and passes it to the wheel. Gravity does (10 N)(0.80 m) = 8.0 J on the block, so the block keeps 2.0 J.</p>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: find friction’s torque by letting a wheel coast",
+     "html": "<p>Spin a bike wheel, let go, and see how far it coasts.</p><ul><li><b>Change:</b> the starting <i>ω</i><sub>0</sub>. Measure it from a video.</li><li><b>Measure:</b> the turns until it stops. Multiply by 2π to get Δ<i>θ</i>.</li><li><b>Make it a straight line.</b> The coasting example in this section gives Δ<i>θ</i> = [<i>I</i>/(2<i>τ</i><sub>f</sub>)]<i>ω</i><sub>0</sub><sup>2</sup>. So graph Δ<i>θ</i> (vertical) against <i>ω</i><sub>0</sub><sup>2</sup>.</li><li><b>Use the slope,</b> <i>I</i>/(2<i>τ</i><sub>f</sub>). Below, it’s 2.5 s<sup>2</sup>/rad, and <i>I</i> = 0.10 kg·m<sup>2</sup>. So <i>τ</i><sub>f</sub> = (0.10 kg·m<sup>2</sup>)/(2 × 2.5 s<sup>2</sup>/rad) = 0.020 N·m.</li><li><b>Do the points curve?</b> Then friction’s torque isn’t constant.</li></ul>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Angle a wheel turns before it stops, against its starting angular velocity squared. Four points lie close to a straight line through zero that reaches 250 rad at 100 rad²/s².",
+       "caption": "Points: four runs. Dashed: the best-fit line, with slope 2.5 s<sup>2</sup>/rad.",
+       "xLabel": "<i>ω</i><sub>0</sub>² (rad²/s²)",
+       "yLabel": "Angle turned (rad)",
+       "x": {
+        "min": 0,
+        "max": 120,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80,
+         100,
+         120
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 300,
+        "ticks": [
+         0,
+         50,
+         100,
+         150,
+         200,
+         250,
+         300
+        ]
+       },
+       "series": [
+        {
+         "name": "measured",
+         "pts": [
+          [
+           16,
+           42
+          ],
+          [
+           36,
+           88
+          ],
+          [
+           64,
+           163
+          ],
+          [
+           100,
+           247
+          ]
+         ],
+         "mode": "points"
+        },
+        {
+         "name": "best fit",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           112,
+           280
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ],
+     "more": true,
+     "title": "Data from the coasting wheel"
+    }
+   ]
+  },
+  {
+   "title": "When the torque changes, use the area",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Graph of torque against angle: a flat line. The rectangle under it is shaded. Its height is tau and its width is delta theta.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           30,
+           110
+          ],
+          [
+           160,
+           110
+          ],
+          [
+           160,
+           50
+          ],
+          [
+           30,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          30,
+          110
+         ],
+         "to": [
+          30,
+          14
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          30,
+          110
+         ],
+         "to": [
+          190,
+          110
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 30,
+         "y": 4,
+         "text": "torque",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           30,
+           50
+          ],
+          [
+           160,
+           50
+          ]
+         ]
+        },
+        {
+         "k": "measure",
+         "from": [
+          30,
+          122
+         ],
+         "to": [
+          160,
+          122
+         ],
+         "label": "Δ<i>θ</i>"
+        },
+        {
+         "k": "measure",
+         "from": [
+          174,
+          110
+         ],
+         "to": [
+          174,
+          50
+         ],
+         "label": "<i>τ</i>"
+        },
+        {
+         "k": "text",
+         "x": 95,
+         "y": 80,
+         "text": "area = <i>τ</i>Δ<i>θ</i>",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 196,
+         "y": 110,
+         "text": "angle",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "A constant torque."
+      },
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Graph of your torque on a toy’s key against the angle you turn it: a straight line that climbs from zero. Eight thin rectangles side by side under it fill the triangle under the line.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           30.0,
+           110
+          ],
+          [
+           46.2,
+           110
+          ],
+          [
+           46.2,
+           104.8
+          ],
+          [
+           30.0,
+           104.8
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           46.2,
+           110
+          ],
+          [
+           62.5,
+           110
+          ],
+          [
+           62.5,
+           94.2
+          ],
+          [
+           46.2,
+           94.2
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           62.5,
+           110
+          ],
+          [
+           78.8,
+           110
+          ],
+          [
+           78.8,
+           83.8
+          ],
+          [
+           62.5,
+           83.8
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           78.8,
+           110
+          ],
+          [
+           95.0,
+           110
+          ],
+          [
+           95.0,
+           73.2
+          ],
+          [
+           78.8,
+           73.2
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           95.0,
+           110
+          ],
+          [
+           111.2,
+           110
+          ],
+          [
+           111.2,
+           62.8
+          ],
+          [
+           95.0,
+           62.8
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           111.2,
+           110
+          ],
+          [
+           127.5,
+           110
+          ],
+          [
+           127.5,
+           52.2
+          ],
+          [
+           111.2,
+           52.2
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           127.5,
+           110
+          ],
+          [
+           143.8,
+           110
+          ],
+          [
+           143.8,
+           41.8
+          ],
+          [
+           127.5,
+           41.8
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           143.8,
+           110
+          ],
+          [
+           160.0,
+           110
+          ],
+          [
+           160.0,
+           31.2
+          ],
+          [
+           143.8,
+           31.2
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          30,
+          110
+         ],
+         "to": [
+          30,
+          14
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          30,
+          110
+         ],
+         "to": [
+          190,
+          110
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 30,
+         "y": 4,
+         "text": "torque",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           30,
+           110
+          ],
+          [
+           160,
+           26
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 196,
+         "y": 110,
+         "text": "angle",
+         "anchor": "start",
+         "size": 12
+        }
+       ],
+       "caption": "Your torque on a wind-up toy’s key. Each thin slice is almost a rectangle."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Constant torque:</b> the space under the line is a rectangle. It’s <i>τ</i> high and Δ<i>θ</i> wide, so its area is the work.</p><p><b>Changing torque:</b> wind up a toy, and its key gets harder to turn. So cut the turn into thin slices, as in topic 3.2. In each slice the torque barely changes, so the slice’s area is its work. Add the slices.</p><p>Either way, <b>the work is the area under the graph</b>. If + is the way it turns, area below the axis is negative work.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "From a torque graph to a speed",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Net torque against angle turned: a straight line up from 0 to 4 N·m at 2 rad, then flat at 4 N·m until 5 rad.",
+       "xLabel": "Angle turned (rad)",
+       "yLabel": "Net torque (N·m)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 5,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           4
+          ],
+          [
+           5,
+           4
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "problem": "<p>A wheel with <i>I</i> = 2.0 kg·m<sup>2</sup> is already turning at 3.0 rad/s. The graph shows the net torque on it, in the direction it turns. How fast is it turning after 5.0 rad?</p>",
+     "steps": [
+      "<p><b>Area = net work.</b> Triangle: ½(2.0 rad)(4.0 N·m) = 4.0 J. Rectangle: (3.0 rad)(4.0 N·m) = 12 J. Total: 16 J.</p>",
+      "<p><b>Starting <i>K</i>:</b> ½(2.0 kg·m<sup>2</sup>)(3.0 rad/s)<sup>2</sup> = 9.0 J. <b>Ending <i>K</i>:</b> 9.0 J + 16 J = 25 J.</p>",
+      "<p><b>Solve for <i>ω</i>:</b> ½(2.0 kg·m<sup>2</sup>)<i>ω</i><sup>2</sup> = 25 J, so <i>ω</i><sup>2</sup> = 25 rad<sup>2</sup>/s<sup>2</sup>.</p>"
+     ],
+     "answer": "<p><i>ω</i> = 5.0 rad/s. The area is only the <b>change</b> in <i>K</i>. Don’t forget the 9.0 J at the start.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>You twist a stiff spring with a wrench. The graph shows your torque. How much work do you do in these 4 rad?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Your torque on a spring against the angle turned: a straight line from 0 up to 6 N·m at 4 rad.",
+       "xLabel": "Angle turned (rad)",
+       "yLabel": "Your torque (N·m)",
+       "x": {
+        "min": 0,
+        "max": 5,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 8,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           6
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "12 J",
+      "24 J",
+      "6 J",
+      "1.5 J"
+     ],
+     "answer": 0,
+     "explain": "<p><b>The area is a triangle: ½(4 rad)(6 N·m) = 12 J.</b></p><ul><li>24 J uses the final torque for the whole turn.</li><li>6 is only the final torque.</li><li>1.5 is the line’s slope, not its area.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Calculate”:</b> write <i>W</i> = <i>τ</i>Δ<i>θ</i> first. Use radians, and give the sign.</li><li><b>“Derive”:</b> start from <i>W</i> = <i>τ</i>Δ<i>θ</i> and Δ<i>K</i> = Σ<i>W</i>. Both are on the equation sheet.</li><li><b>A graph of torque against angular position</b> (the angle): write “work = area” and show your shapes. If it’s the <em>net</em> torque, the area is Δ<i>K</i>.</li><li><b>“Justify”:</b> give each link. “The net torque is opposite to the turning, so the net work is negative. So <i>K</i> and <i>ω</i> decrease.”</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "Fill in the area as a wheel turns",
+     "intro": "<p>A wheel with <i>I</i> = 2 kg·m<sup>2</sup> starts at rest and turns counterclockwise (+). The net torque on it fades, then acts the other way.</p>",
+     "params": [
+      {
+       "id": "a",
+       "label": "Angle turned",
+       "sym": "Δ<i>θ</i>",
+       "min": 0,
+       "max": 6,
+       "step": 1,
+       "value": 0,
+       "unit": "rad"
+      }
+     ],
+     "values": [
+      {
+       "id": "q",
+       "label": "Net torque now",
+       "sym": "Σ<i>τ</i>",
+       "expr": "8-2*a",
+       "unit": "N·m",
+       "digits": 0
+      },
+      {
+       "id": "up",
+       "label": "Blue area (energy in)",
+       "expr": "8*min(a,4)-min(a,4)^2",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "dn",
+       "label": "Gray area (energy out)",
+       "expr": "0-max(a-4,0)^2",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "K",
+       "label": "Kinetic energy",
+       "sym": "<i>K</i>",
+       "expr": "up+dn",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "w",
+       "label": "Angular velocity",
+       "sym": "<i>ω</i>",
+       "expr": "sqrt(K)",
+       "unit": "rad/s",
+       "digits": 1
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Graph of the net torque on a wheel against the angle turned: a line that falls from 8 N·m at 0 to zero at 4 rad and −4 N·m at 6 rad, shaded up to {a|0} rad: {up|0} J above the axis and {dn|0} J below. Under it, the wheel has turned {a|0} rad counterclockwise from the dashed line, and its kinetic energy is {K|0} J.",
+       "items": [
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           46,
+           90
+          ],
+          [
+           46,
+           18
+          ],
+          [
+           "=46+40*min(a,4)",
+           "=90-9*(8-2*min(a,4))"
+          ],
+          [
+           "=46+40*min(a,4)",
+           90
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "ramp",
+         "pts": [
+          [
+           206,
+           90
+          ],
+          [
+           "=46+40*max(a,4)",
+           90
+          ],
+          [
+           "=46+40*max(a,4)",
+           "=90-9*(8-2*max(a,4))"
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          132
+         ],
+         "to": [
+          46,
+          2
+         ],
+         "arrow": true
+        },
+        {
+         "k": "line",
+         "from": [
+          46,
+          90
+         ],
+         "to": [
+          306,
+          90
+         ],
+         "arrow": true
+        },
+        {
+         "k": "text",
+         "x": 312,
+         "y": 90,
+         "text": "angle (rad)",
+         "anchor": "start",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 46,
+         "y": -8,
+         "text": "net torque (N·m)",
+         "anchor": "middle",
+         "size": 12
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 18,
+         "text": "8",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 90,
+         "text": "0",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 38,
+         "y": 126,
+         "text": "−4",
+         "anchor": "end",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           18
+          ],
+          [
+           50,
+           18
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           42,
+           126
+          ],
+          [
+           50,
+           126
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           86,
+           87
+          ],
+          [
+           86,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 102,
+         "text": "1",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           126,
+           87
+          ],
+          [
+           126,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 126,
+         "y": 102,
+         "text": "2",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           166,
+           87
+          ],
+          [
+           166,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 166,
+         "y": 102,
+         "text": "3",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           206,
+           87
+          ],
+          [
+           206,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 206,
+         "y": 102,
+         "text": "4",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           246,
+           87
+          ],
+          [
+           246,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 246,
+         "y": 79,
+         "text": "5",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           286,
+           87
+          ],
+          [
+           286,
+           93
+          ]
+         ]
+        },
+        {
+         "k": "text",
+         "x": 286,
+         "y": 79,
+         "text": "6",
+         "anchor": "middle",
+         "size": 11,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           46,
+           18
+          ],
+          [
+           286,
+           126
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "dash": true,
+         "muted": true,
+         "pts": [
+          [
+           "=46+40*a",
+           "=90-9*q"
+          ],
+          [
+           "=46+40*a",
+           90
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 166,
+         "y": 190,
+         "r": 38,
+         "dash": false,
+         "muted": false
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           166,
+           190
+          ],
+          [
+           204,
+           190
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           166,
+           190
+          ],
+          [
+           "=166+38*cos(a)",
+           "=190-38*sin(a)"
+          ]
+         ]
+        },
+        {
+         "k": "pivot",
+         "x": 166,
+         "y": 190,
+         "style": "pin"
+        },
+        {
+         "k": "text",
+         "x": 216,
+         "y": 190,
+         "text": "start",
+         "anchor": "start",
+         "size": 12,
+         "muted": true
+        }
+       ],
+       "caption": "The wheel’s dashed line is where its spoke started."
+      }
+     ],
+     "play": {
+      "param": "a",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. The wheel gains energy all the way to 4 rad, even though the torque is fading. Then the torque acts against the turning, and energy comes out.</p>",
+      "<p>Go back to 4 rad. <i>K</i> is largest here, where the torque is <b>zero</b>, not where the torque is largest.</p>"
+     ]
+    },
+    {
+     "kind": "derive",
+     "more": true,
+     "beyond": true,
+     "title": "Beyond the exam: power from a torque, <i>P</i> = <i>τω</i>",
+     "start": "<p>This isn’t on the exam’s list for this topic. Power is work ÷ time (topic 3.5).</p>",
+     "steps": [
+      {
+       "text": "<p>In a tiny time Δ<i>t</i>, a torque does work <i>τ</i>Δ<i>θ</i>.</p>",
+       "eq": "<i>P</i> = <i>τ</i>Δ<i>θ</i>/Δ<i>t</i>"
+      },
+      {
+       "text": "<p>The angle turned ÷ the time is the angular velocity, <i>ω</i>.</p>",
+       "eq": "<i>P</i> = <i>τω</i>"
+      }
+     ],
+     "result": "<i>P</i> = <i>τω</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>P</i>",
+       "means": "power from the torque",
+       "unit": "W"
+      },
+      {
+       "sym": "<i>τ</i>",
+       "means": "torque",
+       "unit": "N·m"
+      },
+      {
+       "sym": "<i>ω</i>",
+       "means": "angular velocity",
+       "unit": "rad/s"
+      }
+     ],
+     "when": "<p>At any moment, when the torque acts the way the object turns.</p>",
+     "sense": "<p>Its partner is <i>P</i> = <i>Fv</i>. A car engine with 200 N·m at 300 rad/s gives 60,000 W.</p>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "A torque that acts while something turns does work: <i>W</i> = <i>τ</i>Δ<i>θ</i>, with the angle in <b>radians</b>. It’s the partner of <i>W</i> = <i>Fd</i>.",
+  "Torque the same way as the turning: energy goes in (+). Opposite: energy comes out (−). No turning: no work.",
+  "Add up every torque’s work. For a rigid object on a fixed axis, that’s the change in ½<i>Iω</i><sup>2</sup>: Σ<i>W</i> = Δ<i>K</i>.",
+  "If a torque changes, its work is the <b>area</b> under a graph of torque against angle."
+ ],
+ "vocab": [
+  {
+   "term": "torque, <i>τ</i>",
+   "def": "How well a force turns something about an axis, in N·m."
+  },
+  {
+   "term": "angular displacement, Δ<i>θ</i>",
+   "def": "The angle something turns through: the change in its angular position."
+  },
+  {
+   "term": "net work, Σ<i>W</i>",
+   "def": "The work of every torque, added with signs."
+  },
+  {
+   "term": "rotational kinetic energy",
+   "def": "Energy an object has because it turns: ½<i>Iω</i><sup>2</sup>."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>How do you find the work a constant torque does? Where does that come from?</p>",
+   "a": "<p><i>W</i> = <i>τ</i>Δ<i>θ</i>. Pull a string off a wheel with a force <i>F</i>. Then <i>W</i> = <i>Fd</i> and <i>d</i> = <i>r</i>Δ<i>θ</i>, so <i>W</i> = (<i>rF</i>)Δ<i>θ</i>. And <i>rF</i> is the torque.</p>"
+  },
+  {
+   "q": "<p>A torque of 10 N·m acts for 2 full turns. What angle goes into <i>W</i> = <i>τ</i>Δ<i>θ</i>?</p>",
+   "a": "<p>2 × 2π = 12.6 rad. The equation needs radians.</p>"
+  },
+  {
+   "q": "<p>When is the work done by a torque positive? Negative? Zero?</p>",
+   "a": "<p>Positive if it acts the way the object turns. Negative if it acts the opposite way. Zero if nothing turns.</p>"
+  },
+  {
+   "q": "<p>Several torques act on a turning wheel. How do you find its change in kinetic energy?</p>",
+   "a": "<p>Add up the work of every torque, with signs. Σ<i>W</i> = Δ<i>K</i>.</p>"
+  },
+  {
+   "q": "<p>For a turning wheel, where does Σ<i>W</i> = ½<i>Iω</i><sup>2</sup> − ½<i>Iω</i><sub>0</sub><sup>2</sup> come from?</p>",
+   "a": "<p>The net work is (Σ<i>τ</i>)Δ<i>θ</i> = <i>Iα</i>Δ<i>θ</i>. Multiply <i>ω</i><sup>2</sup> = <i>ω</i><sub>0</sub><sup>2</sup> + 2<i>α</i>Δ<i>θ</i> by ½<i>I</i>. It shows that <i>Iα</i>Δ<i>θ</i> is the change in ½<i>Iω</i><sup>2</sup>.</p>"
+  },
+  {
+   "q": "<p>A wheel coasts to a stop with constant friction. If it starts twice as fast, how many times as far does it turn?</p>",
+   "a": "<p>4 times. It has 4 times the kinetic energy, and friction takes out the same amount every turn.</p>"
+  },
+  {
+   "q": "<p>A torque changes as a wheel turns. How do you find its work?</p>",
+   "a": "<p>It’s the area under a graph of torque against angle. If + is the way it turns, area below the axis is negative work.</p>"
+  }
+ ]
+}

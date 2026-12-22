@@ -296,38 +296,99 @@ momentum (Unit 6).
 
 ## Unit 6 — Energy and Momentum of Rotating Systems (5–8%)
 
-**6.1 Rotational Kinetic Energy.** Assessed: K_rot = ½Iω²; an object can have rotational kinetic energy while its
-center of mass is at rest; total kinetic energy of an object that moves and spins is ½Mv_cm² + ½Iω²; energy
-conservation including rotating parts (a falling mass turning a pulley). Not assessed: energy in three-dimensional
-rotation.
+**6.1 Rotational Kinetic Energy.** Assessed: K_rot = ½Iω² for an object or rigid system with rotational inertia I and
+angular velocity ω (so it is never negative, and doubling ω gives four times the energy); for one object circling a
+fixed axis at distance r, I = mr² and v = rω turn ½Iω² into ½mv²: the same energy written in two ways, and all the
+kinetic energy the object has, so it is counted once; the total kinetic energy of a rigid system is ½I_cm ω² for its
+rotation about its center of mass plus ½Mv_cm² for the motion of its center of mass; a rigid system can have rotational
+kinetic energy while its center of mass is at rest, because its separate points are moving (a wheel spinning on a fixed
+axle); it is a scalar, with no direction. Consequences worth teaching, though not printed by College Board: when a
+rigid system turns about a fixed axis, ½Iω² with I taken about **that** axis is already its total kinetic energy (a rod
+swinging about one end), so do not add ½Mv_cm² again; mechanical energy (3.4) with rotating parts (a falling mass that
+unwinds a string from a wheel, a pulley with mass, a rod falling about a pivot). Limits: ω in rad/s; I of an extended
+shape is always given (5.4); rotation in one plane at a time (5.5). Not assessed here: rolling (6.5).
 
-**6.2 Torque and Work.** Assessed: work done by a torque W = τΔθ (θ in radians); work as the area under a
-torque–angular position graph; net work done by torques = ΔK_rot (rotational work–energy theorem). Not assessed:
-calculus.
+**6.2 Torque and Work.** Assessed: a torque exerted while an object or rigid system turns through an angle can transfer
+energy into it or out of it; the work depends on the size of the torque and on the angular displacement while that
+torque is exerted, W = τΔθ for a constant torque; for a collection of torques, find the work of each one and add; work
+is the area under a graph of torque against angular position. Consequences worth teaching, though not printed by
+College Board: the work is positive when the torque acts in the direction of the rotation and negative when it acts
+against it (friction stopping a wheel), and a torque does no work if nothing turns; for a rigid system turning about a
+fixed axis, the work–energy theorem (3.2) becomes W_net = ΔK_rot = ½Iω² − ½Iω₀²; a force F pulling a length d of string
+off a wheel of radius r does W = Fd = FrΔθ = τΔθ, one amount of work written in two ways. Limits: Δθ in radians, so
+that W comes out in joules. Not on the exam's list (at most a simple optional extra): power from a torque, P = τω. Not
+assessed: calculus.
 
-**6.3 Angular Momentum and Angular Impulse.** Assessed: angular momentum of a rigid object L = Iω; angular momentum of a
-point object moving in a straight line relative to an axis L = mvr⊥ (= rmv sin θ); angular impulse τΔt = ΔL; angular
-impulse as the area under a torque–time graph; sign by sense of rotation. Not assessed: angular momentum as a cross
-product or vector in three dimensions.
+**6.3 Angular Momentum and Angular Impulse.** Assessed: the angular momentum of a rigid system about a stated axis has
+magnitude L = Iω; that of an object about a stated point is L = rmv sin θ, with r the distance from the point to the
+object and θ the angle between that line and the velocity; an object moving in a straight line has angular momentum
+too, set by r, m, v and θ; the choice of axis or point changes the value, so every question must name it; angular
+impulse is torque times the time it is exerted, τΔt, in the same direction (clockwise or counterclockwise) as the
+torque; the area under a torque–time graph is the angular impulse of that torque; ΔL = L − L₀, final minus initial; the
+rotational impulse–momentum theorem ΔL = τΔt: the angular impulse (of the net external torque) equals the change in
+angular momentum; for constant I it comes straight from Newton's second law for rotation, τ_net = ΔL/Δt = IΔω/Δt = Iα;
+the slope of an angular momentum–time graph is the net torque; the area under a graph of net external torque against
+time is the total angular impulse delivered. Consequences worth teaching, though not printed by College Board: r sin θ
+is r⊥, the perpendicular distance from the point to the line of motion, so L = mvr⊥ stays the same for an object moving
+at constant velocity, is zero if its path passes through the point, and is mvr for motion in a circle about its center;
+the unit is 1 kg·m²/s = 1 N·m·s; when the torque varies, ΔL = τ_avg Δt. Limits: angular momentum is handled like a
+one-dimensional vector, + for one turning direction and − for the other, so going from +3 to −2 kg·m²/s is a change of
+−5, not −1. Not assessed: the direction of angular momentum or angular impulse as a vector in space (the right-hand
+rule, cross products).
 
-**6.4 Conservation of Angular Momentum.** Assessed: the angular momentum of a system stays constant when the net
-external torque on it is zero; changing rotational inertia changes ω (skaters, divers, people on rotating platforms,
-a collapsing star); a moving object that sticks to or hits a rotating object (L of the particle mvr⊥ before equals
-total Iω after); rotational kinetic energy is not conserved in these interactions (it can go up when a skater pulls
-in, from the skater's work, or down in a sticking collision). Not assessed: precession, gyroscopes.
+**6.4 Conservation of Angular Momentum.** Assessed: a system's total angular momentum about an axis is the sum of the
+angular momenta of its parts about that same axis; it changes only through an interaction with the surroundings, and
+the change equals the angular impulse exerted on the system; two interacting objects or systems give each other equal
+and opposite angular impulses (from Newton's third law); a nonrigid system that moves mass closer to the axis or
+farther from it can change its angular speed while its angular momentum stays the same (a skater pulling in her arms);
+angular momentum is conserved in every interaction, but the choice of system decides whether **that system's** angular
+momentum is constant: it is if the net external torque is zero, and if not, angular momentum passes between it and its
+environment; a system can be chosen so that its total angular momentum is constant. Consequences worth teaching, though
+not printed by College Board: I₁ω₁ = I₂ω₂ when one system changes shape, so half the rotational inertia means twice the
+angular speed (skaters, divers, a person walking inward on a freely turning platform, a collapsing star); rotational
+collisions, total L before = total L after (a disk dropped onto a spinning disk; clay or a child that lands on a rod or
+a platform), counting rmv sin θ for the moving object, any Iω the target already has, and the object's own L afterwards
+if it bounces off; the force from a fixed axle has no torque about that axle, so angular momentum about it can be
+constant even though linear momentum is not; kinetic energy need not be constant: with L fixed, K_rot = L²/(2I) goes up
+when a skater pulls in (her muscles do the work), and the total kinetic energy goes down when objects collide and
+stick. Limits: every L and torque about the same axis, with + and − for the two turning directions (6.3). Not assessed:
+precession and gyroscopes, which need the direction of L in space.
 
-**6.5 Rolling.** Assessed: rolling without slipping, v_cm = rω and a_cm = rα; the contact point is momentarily at rest;
-static friction on a rolling object does no work, so mechanical energy is conserved when it rolls without slipping;
-objects rolling down a ramp (the one with the smallest I/(MR²) reaches the bottom first, whatever its mass or radius);
-kinetic energy split between translation and rotation; rolling with slipping (kinetic friction, v_cm ≠ rω, energy is
-lost). Not assessed: rolling resistance.
+**6.5 Rolling.** Assessed: total kinetic energy is translational plus rotational, K_tot = K_trans + K_rot = ½Mv_cm² +
+½I_cm ω²; rolling without slipping ties the motion of the center of mass to the rotation: Δx_cm = rΔθ, v_cm = rω, a_cm
+= rα (angles in radians); in ideal rolling without slipping, friction dissipates none of the system's energy; while a
+rolling system slips, those three equations do not hold, so v_cm and ω cannot be found from each other; when it slips,
+the place where kinetic friction is exerted slides along the surface, so that friction dissipates energy; explaining in
+words how v_cm and ω change during slipping (a ball sent off sliding without spin slows down while friction makes it
+spin faster; a spinning wheel set down on the floor turns more and more slowly while friction speeds it up along the
+floor; both until v_cm = rω). Consequences worth teaching, though not printed by College Board: in rolling without
+slipping the contact point is at rest for an instant, so the friction is static and does no work on a surface at rest,
+and mechanical energy is constant; static friction can still exert a torque, and on a ramp it points up the slope
+whether the object rolls up or down; for round objects released from rest at the same height h on a ramp, the speed at
+the bottom is v_cm = √(2gh/(1 + I/(Mr²))), so the smallest I/(Mr²) arrives first whatever the mass or radius (solid
+sphere, then disk, then hoop), and a block sliding without friction beats them all; K_rot/K_trans = I/(Mr²) at every
+moment; the acceleration from ΣF = ma together with Στ = Iα about the center of mass (5.6). Limits: rolling **with**
+slipping is qualitative only, so no question may calculate a relationship between v_cm and ω (or a_cm and α) while the
+object slips. Not assessed: rolling friction (rolling resistance).
 
-**6.6 Motion of Orbiting Satellites.** Assessed: circular orbits (gravity supplies the centripetal force,
-v = √(GM/r), period from T = 2πr/v, T² proportional to r³); elliptical orbits: the satellite's angular momentum about
-the central body is conserved (it moves fastest at the closest point), and the mechanical energy of the
-satellite–planet system is conserved, using U_G = −GMm/r; escape speed from energy conservation, v_esc = √(2GM/r);
-the total energy of a bound orbit is negative. Not assessed: Kepler's laws by name beyond these ideas; orbital
-transfers in calculations.
+**6.6 Motion of Orbiting Satellites.** Assessed: when a satellite's mass is negligible next to that of the central
+object, the central object's own motion is negligible, so treat it as at rest; conservation laws limit how a satellite
+can move; in a circular orbit the system's total mechanical energy and gravitational potential energy and the
+satellite's kinetic energy and angular momentum are all constant; in an elliptical orbit the system's total mechanical
+energy and the satellite's angular momentum are constant, while the potential energy and the kinetic energy each
+change; the potential energy belongs to the satellite–central object system, is zero when they are infinitely far
+apart, and is U_G = −Gm₁m₂/r; escape velocity is the speed that makes the system's mechanical energy zero; with gravity
+from the central object as the only force, a satellite with that speed keeps moving away, and its speed falls to zero
+only at an infinite distance; deriving v_esc = √(2GM/r) from ½mv² − GMm/r = 0, with r measured from the center of the
+central body (the exam's equation sheet does not print it). Circular orbits held by gravity, v = √(GM/r) and Kepler's
+third law T² = 4π²r³/(GM) are listed under 2.9 and may be used here. Consequences worth teaching, though not printed by
+College Board: gravity pulls along the line to the central object, so it has no torque about it, which is why L is
+constant; the satellite is fastest, with the most K and the least U_G, at its closest point and slowest at its
+farthest; at those two points only, the velocity is perpendicular to r, so r₁v₁ = r₂v₂; a bound orbit has negative
+total energy, and a circular one has K = GMm/(2r) and E = −GMm/(2r); escape speed does not depend on the satellite's
+mass and is √2 times the circular-orbit speed at the same r. Caution: use U_G = −Gm₁m₂/r for orbits, not mgΔy, because
+g changes with r. Not assessed: Kepler's first and second laws by name; calculations of moving from one orbit to
+another; two bodies of similar mass circling each other.
 
 ## Unit 7 — Oscillations (5–8%)
 
