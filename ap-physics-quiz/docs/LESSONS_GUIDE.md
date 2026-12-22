@@ -8,9 +8,62 @@ small things teachers mention once (units, signs, notation, vocabulary, how answ
 Each lesson is one file, `data/lessons/<topic>.json` (for example `data/lessons/3.2.json`).
 `node tools/check-lessons.js APPDIR` checks every lesson and writes `data/lessons/index.json`, the list the tab reads.
 
-New lessons are **version 2** (`"v": 2`, see "Version 2: teach from the ground up" below): besides everything here
-they show where every equation comes from, how it gets set up in different problems, a demonstration to play with,
-and Test yourself cards that the review sessions reuse for long-term memory.
+**New lessons are version 3, quick lessons (`"v": 3`). Read "Version 3" next: where it differs from the rest of this
+file, it wins.** The rest of the file describes the block formats, the markup rules, and the older, longer version 2.
+
+## Version 3: quick lessons
+
+The student asked for lessons that are quick and efficient to learn from, in words a high school student understands
+right away: summarized enough to get the point across, while still explaining exactly how it works, building up from
+the foundations, and helping them picture it. So a quick lesson keeps the version 2 idea (picture, idea, where the
+equation comes from, how it gets set up, a demonstration, a check) and drops the length.
+
+**The core** is what the page shows: 15–20 minutes, about 2,000–2,600 words in all (3,000 is the limit), 3–6 sections.
+Everything on the topic's "Assessed" line is in the core, once.
+
+**Go deeper** is everything else worth having: mark a block `"more": true` and the page keeps it in a closed box at the
+end of its section, listed by title. Use it for extra setups and examples, a second derivation, lab methods, unusual
+cases, and anything beyond the exam (say so in its first sentence). The core must make full sense without it. Aim for
+at most 1,200 words of it in a new lesson; a lesson shortened from a version 2 one may keep more of the old, already
+checked blocks (up to 6,000 words).
+
+### One section
+
+1. One picture (a figure) and one or two sentences that say what is happening in it.
+2. The idea in plain words: 2–4 short sentences. One idea per section.
+3. The equation, if there is one: a `derive` of 2–5 steps, each step one short move (one sentence and one equation line).
+4. One use of it: a short worked example **or** a few setups, not both.
+5. A quick check when the idea has a common wrong answer.
+
+### How it reads
+
+- Write the way a good teacher talks to a 15- or 16-year-old. Short sentences (about 12 words), everyday words, "you".
+  If a simpler word works, use it. Explain a physics word in the same sentence where it first appears.
+- Say each thing once. No "as we saw", no restating the figure in words, no lists of every special case.
+- No text block over 90 words, and never two text blocks in a row: put a picture, an equation or a question between.
+- Numbers that are easy to follow in your head (g = 10 m/s², masses like 2 kg and 5 kg), so the idea is what stands out.
+- Explanations of checks: one sentence on why the answer is right, then a few words for each wrong choice.
+
+### Counts for the core
+
+| Part | How many |
+| --- | --- |
+| `intro` | at most 90 words: one familiar situation and the question it raises |
+| `goals` | 3–5 |
+| `derive` | 1–5, one for each equation the exam gives or expects, `when` and `sense` one sentence each |
+| `setups` | 1–2 blocks, 3–6 items in each, chosen to be different from each other |
+| `example` | 2–3, with 3–5 short steps |
+| `demo` | 1–2, each showing one relationship; `notice` has 2–3 points |
+| `check` | 3–5, spread through the lesson |
+| figures | at least 3, beside the idea they show |
+| `trap` | 1–3, two sentences each: the mistake, the fix |
+| `detail` | 1–2: units, signs, notation and typical values, as a short list |
+| `exam` | exactly 1, at the end: how AP asks it and what earns the points, as 3–5 bullets |
+| `summary` | 4–8 bullets, one sentence each |
+| `vocab` | 3–10 terms |
+| `recall` | 6–10 cards |
+
+`minutes` is honest time for the core only (at most 25). Reviews and the recap page use only the core.
 
 ## Format
 

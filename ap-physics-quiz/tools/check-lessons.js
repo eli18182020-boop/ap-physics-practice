@@ -35,6 +35,11 @@ const FIGTYPES = ['fbd', 'scene', 'bars', 'xy', 'table']
 const MIN = { sections: 5, maxSections: 10, examples: 3, checks: 4, figures: 4, traps: 2, details: 2, exams: 1, words: 2500, maxWords: 7000, vocab: 5, maxVocab: 18, summary: 6, maxSummary: 14, goals: 3 }
 // version 2 lessons teach from the ground up: where each equation comes from, how it gets set up, a demonstration to play with
 const MIN2 = { maxSections: 12, maxWords: 11000, derives: 1, setups: 1, setupItems: 3, demos: 1, recall: 8, maxRecall: 16 }
+// version 3 lessons are quick lessons: a short core (one idea, one picture, one short derivation at a time), with anything
+// extra marked "more": true, which the page keeps closed under "Go deeper". Counts and limits are for the core.
+const MIN3 = { sections: 3, maxSections: 6, words: 1200, aim: 2600, maxWords: 3000, maxMore: 6000, minutes: 25, intro: 90, text: 90, steps: 5, stepWords: 45, setupItems: 3, maxSetupItems: 6, maxGrade: 9, maxSentence: 17,
+  min: { examples: 2, checks: 3, figures: 3, traps: 1, details: 1, exams: 1, derives: 1, setups: 1, demos: 1 }, max: { examples: 3, checks: 5, traps: 3, details: 2, exams: 1, derives: 5, setups: 2, demos: 2 },
+  summary: [4, 8], vocab: [3, 10], recall: [6, 10], goals: [3, 5] }
 let Expr = null
 for (const p of [path.join(__dirname, '../expr.js'), path.join(__dirname, '../../phys/expr.js')]) { if (fs.existsSync(p)) { Expr = require(p); break } }
 const RESERVED = new Set(['pi', 'e', 'if'].concat(Expr ? Expr.functions : []))
@@ -46,6 +51,16 @@ const dir = path.join(app, 'data/lessons')
 
 function plain(s) { return String(s).replace(/<[^>]*>/g, ' ').replace(/&(lt|gt|amp|nbsp);/g, ' ') }
 function words(s) { const t = plain(s).trim(); return t ? t.split(/\s+/).length : 0 }
+
+/** Reading level of plain teaching text: average sentence length and Flesch-Kincaid grade (equations and numbers left out). */
+function reading(parts) {
+  const txt = parts.map(s => String(s).replace(/<(sub|sup)>.*?<\/\1>/g, '').replace(/<\/(p|li)>|<br>/g, '. ').replace(/<[^>]*>/g, '')).join(' ')
+  const sents = txt.split(/[.!?]+(?:\s|$)/).map(x => x.match(/[A-Za-z][A-Za-z'’-]+/g) || []).filter(x => x.length > 2), ws = [].concat(...sents)
+  if (!ws.length) return null
+  const syl = w => { w = w.toLowerCase().replace(/[^a-z]/g, ''); let k = (w.match(/[aeiouy]+/g) || []).length; if (/[^l]e$/.test(w) && k > 1) k--; return Math.max(1, k) }
+  const per = ws.length / sents.length
+  return { sentence: per, grade: 0.39 * per + 11.8 * ws.reduce((a, w) => a + syl(w), 0) / ws.length - 15.59 }
+}
 
 /** Markup rules for one rich-text field. */
 function markup(where, s, inline, errs) {
@@ -89,8 +104,10 @@ function lessonCheck(file, topicId) {
   if (!Array.isArray(L.before)) errs.push('before must be a list of topic ids (may be empty)')
   else L.before.forEach(b => { if (!byId[b]) errs.push('before: unknown topic ' + b); else if (t && byId[b].order >= t.order) errs.push('before: ' + b + ' is not an earlier topic') })
   const n = { examples: 0, checks: 0, figures: 0, traps: 0, details: 0, exams: 0, labs: 0, keys: 0, derives: 0, setups: 0, setupItems: 0, demos: 0 }
-  const v2 = L.v === 2
-  if (L.v !== undefined && L.v !== 2) errs.push('v must be 2 (or left out for a first-version lesson)')
+  const v3 = L.v === 3, v2 = L.v === 2 || v3
+  if (L.v !== undefined && !v2) errs.push('v must be 3 (a quick lesson), 2 (or left out for a first-version lesson)')
+  let wcMore = 0
+  const teach = [L.intro || ''] // teaching text of the core, for the reading level
   const addFigs = (where, list) => {
     if (!Array.isArray(list) || !list.length) { errs.push(where + ': figures must be a non-empty list'); return }
     if (list.length > 3) warns.push(where + ': more than 3 figures in one place')
@@ -115,8 +132,8 @@ function lessonCheck(file, topicId) {
     })
     figs[topicId + ' ' + where] = list
   }
-  const maxSec = v2 ? MIN2.maxSections : MIN.maxSections
-  if (!Array.isArray(L.sections) || L.sections.length < MIN.sections || L.sections.length > maxSec) errs.push('needs ' + MIN.sections + '–' + maxSec + ' sections (has ' + (L.sections ? L.sections.length : 0) + ')')
+  const maxSec = v3 ? MIN3.maxSections : v2 ? MIN2.maxSections : MIN.maxSections, minSec = v3 ? MIN3.sections : MIN.sections
+  if (!Array.isArray(L.sections) || L.sections.length < minSec || L.sections.length > maxSec) errs.push('needs ' + minSec + '–' + maxSec + ' sections (has ' + (L.sections ? L.sections.length : 0) + ')')
   const opt = (where, v, inline) => { if (v !== undefined && v !== null) { markup(where, v, inline, errs); wc += words(v) } }
   ;(L.sections || []).forEach((s, si) => {
     const sw = 'section ' + (si + 1)
@@ -126,6 +143,8 @@ function lessonCheck(file, topicId) {
     s.blocks.forEach((b, bi) => {
       const w = sw + ' block ' + (bi + 1) + (b && b.kind ? ' (' + b.kind + ')' : '')
       if (!b || !KINDS.includes(b.kind)) { errs.push(w + ': kind must be ' + KINDS.join(', ')); return }
+      if (b.more !== undefined && (typeof b.more !== 'boolean' || !v3)) errs.push(w + ': more is true or left out, in version 3 lessons only')
+      const wc0 = wc, n0 = Object.assign({}, n)
       if (b.title !== undefined) { markup(w + ' title', b.title, true, errs); wc += words(b.title) }
       switch (b.kind) {
         case 'text': case 'key': case 'trap': case 'detail': case 'exam': case 'lab':
@@ -204,6 +223,14 @@ function lessonCheck(file, topicId) {
           opt(w + ' intro', b.intro, false)
           demoCheck(w, b)
           break
+      }
+      if (b.more) { wcMore += wc - wc0; wc = wc0; Object.assign(n, n0) } // extras do not count toward the core
+      else if (v3) {
+        if (b.kind === 'text' && words(b.html || '') > MIN3.text) errs.push(w + ': ' + words(b.html) + ' words in one text block (at most ' + MIN3.text + ': split it with a picture, or cut it)')
+        if (b.kind === 'derive' && (b.steps || []).length > MIN3.steps) errs.push(w + ': ' + b.steps.length + ' steps (at most ' + MIN3.steps + ' in the core)')
+        if (b.kind === 'derive') (b.steps || []).forEach((st, k) => { if (st && words(st.text || '') > MIN3.stepWords) warns.push(w + ' step ' + (k + 1) + ': ' + words(st.text) + ' words (aim for one short move, at most ' + MIN3.stepWords + ')') })
+        if (b.kind === 'setups' && (b.items || []).length > MIN3.maxSetupItems) errs.push(w + ': ' + b.items.length + ' items (at most ' + MIN3.maxSetupItems + ' in the core)')
+        ;[b.html, b.problem, b.explain, b.start, b.when].concat(b.steps ? b.steps.map(x => x && (x.text || x)) : [], (b.items || []).map(x => x && (x.note || x.say))).forEach(x => { if (typeof x === 'string') teach.push(x) })
       }
     })
   })
@@ -315,14 +342,17 @@ function lessonCheck(file, topicId) {
   }
   // Test yourself: short questions to answer from memory (the review sessions use them too)
   if (L.recall !== undefined || v2) {
-    if (!Array.isArray(L.recall) || L.recall.length < (v2 ? MIN2.recall : 1) || L.recall.length > MIN2.maxRecall) errs.push('recall needs ' + (v2 ? MIN2.recall : 1) + '–' + MIN2.maxRecall + ' cards { q, a }')
+    const rr = v3 ? MIN3.recall : [v2 ? MIN2.recall : 1, MIN2.maxRecall]
+    if (!Array.isArray(L.recall) || L.recall.length < rr[0] || L.recall.length > rr[1]) errs.push('recall needs ' + rr[0] + '–' + rr[1] + ' cards { q, a }')
     else L.recall.forEach((c, i) => { if (!c || !c.q || !c.a) errs.push('recall ' + (i + 1) + ': needs q and a'); else { markup('recall ' + (i + 1) + ' q', c.q, false, errs); markup('recall ' + (i + 1) + ' a', c.a, false, errs); wc += words(c.q) + words(c.a) } })
   }
-  if (!Array.isArray(L.summary) || L.summary.length < MIN.summary || L.summary.length > MIN.maxSummary) errs.push('summary needs ' + MIN.summary + '–' + MIN.maxSummary + ' bullets')
+  const sr = v3 ? MIN3.summary : [MIN.summary, MIN.maxSummary], vr = v3 ? MIN3.vocab : [MIN.vocab, MIN.maxVocab]
+  if (!Array.isArray(L.summary) || L.summary.length < sr[0] || L.summary.length > sr[1]) errs.push('summary needs ' + sr[0] + '–' + sr[1] + ' bullets')
   else L.summary.forEach((x, i) => { markup('summary ' + (i + 1), x, true, errs); wc += words(x) })
-  if (!Array.isArray(L.vocab) || L.vocab.length < MIN.vocab || L.vocab.length > MIN.maxVocab) errs.push('vocab needs ' + MIN.vocab + '–' + MIN.maxVocab + ' terms')
+  if (!Array.isArray(L.vocab) || L.vocab.length < vr[0] || L.vocab.length > vr[1]) errs.push('vocab needs ' + vr[0] + '–' + vr[1] + ' terms')
   else L.vocab.forEach((v, i) => { if (!v || !v.term || !v.def) errs.push('vocab ' + (i + 1) + ': needs term and def'); else { markup('vocab ' + (i + 1) + ' term', v.term, true, errs); markup('vocab ' + (i + 1) + ' def', v.def, true, errs); wc += words(v.def) } })
   const need = [['examples', 'worked examples'], ['checks', 'check questions'], ['figures', 'figures'], ['traps', 'trap blocks'], ['details', 'detail blocks'], ['exams', 'exam blocks']]
+  if (v3) return finish3()
   need.forEach(([k, name]) => { if (n[k] < MIN[k]) errs.push('needs at least ' + MIN[k] + ' ' + name + ' (has ' + n[k] + ')') })
   if (wc < MIN.words) errs.push('too short: ' + wc + ' words (at least ' + MIN.words + ')')
   if (wc > (v2 ? MIN2.maxWords : MIN.maxWords)) warns.push('long: ' + wc + ' words (aim for at most ' + (v2 ? MIN2.maxWords : MIN.maxWords) + ')')
@@ -340,6 +370,29 @@ function lessonCheck(file, topicId) {
   const ans = []; (L.sections || []).forEach(s => (s.blocks || []).forEach(b => { if (b && b.kind === 'check') ans.push(b.answer) }))
   if (ans.length >= 4 && new Set(ans).size === 1) warns.push('every check has the same answer position')
   return { errs, warns, figs, L, wc, n }
+
+  /** The limits of a quick lesson (its core, without the "more" blocks). */
+  function finish3() {
+    const all = need.concat([['derives', 'derivations'], ['setups', 'setups blocks'], ['demos', 'demonstrations']])
+    all.forEach(([k, name]) => {
+      if (n[k] < MIN3.min[k]) errs.push('the core needs at least ' + MIN3.min[k] + ' ' + name + ' (has ' + n[k] + ')')
+      if (MIN3.max[k] && n[k] > MIN3.max[k]) errs.push('the core has ' + n[k] + ' ' + name + ' (at most ' + MIN3.max[k] + ': keep the best and mark the rest "more": true)')
+    })
+    if (n.setupItems < MIN3.setupItems) errs.push('the core needs at least ' + MIN3.setupItems + ' setups (has ' + n.setupItems + ')')
+    if (L.goals && L.goals.length > MIN3.goals[1]) errs.push('at most ' + MIN3.goals[1] + ' goals')
+    if (words(L.intro || '') > MIN3.intro) errs.push('intro: ' + words(L.intro) + ' words (at most ' + MIN3.intro + ')')
+    if (L.minutes > MIN3.minutes) errs.push('minutes: ' + L.minutes + ' (a quick lesson takes at most ' + MIN3.minutes + ')')
+    if (wc < MIN3.words) errs.push('too short: ' + wc + ' words in the core (at least ' + MIN3.words + ')')
+    if (wc > MIN3.maxWords) errs.push('too long: ' + wc + ' words in the core (at most ' + MIN3.maxWords + ', aim for ' + MIN3.aim + ')')
+    else if (wc > MIN3.aim) warns.push('core is ' + wc + ' words (aim for ' + MIN3.aim + ' or fewer)')
+    if (wcMore > MIN3.maxMore) errs.push('too much under Go deeper: ' + wcMore + ' words (at most ' + MIN3.maxMore + ')')
+    const rd = reading(teach)
+    if (rd && (rd.grade > MIN3.maxGrade || rd.sentence > MIN3.maxSentence)) warns.push('hard to read: grade ' + rd.grade.toFixed(1) + ', ' + rd.sentence.toFixed(1) + ' words a sentence (aim for grade ' + MIN3.maxGrade + ' and ' + MIN3.maxSentence + ' words or fewer)')
+    ;(L.sections || []).forEach((s, i) => { if ((s.blocks || []).length && s.blocks.every(b => b && b.more)) errs.push('section ' + (i + 1) + ': every block is "more"; move them into another section') })
+    const as = []; (L.sections || []).forEach(s => (s.blocks || []).forEach(b => { if (b && b.kind === 'check') as.push(b.answer) }))
+    if (as.length >= 3 && new Set(as).size === 1) warns.push('every check has the same answer position')
+    return { errs, warns, figs, L, wc, n, wcMore, reading: rd }
+  }
 }
 
 const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^\d+\.\d+\.json$/.test(f)) : []
@@ -354,8 +407,8 @@ want.forEach(id => {
   r.errs.forEach(e => console.log('PROBLEM ' + id + ' ' + e))
   if (!quiet) r.warns.forEach(e => console.log('note ' + id + ' ' + e))
   if (r.errs.length) bad++
-  else if (!quiet) console.log('ok ' + id + (r.L.v === 2 ? ' (v2)' : '') + ': ' + r.wc + ' words, ' + r.L.sections.length + ' sections, ' + r.n.examples + ' examples, ' + r.n.checks + ' checks, ' + r.n.figures + ' figures' + (r.L.v === 2 ? ', ' + r.n.derives + ' derivations, ' + r.n.setupItems + ' setups, ' + r.n.demos + ' demonstrations, ' + r.L.recall.length + ' recall cards' : ''))
-  if (r.L && !r.errs.length && (!approved || approved.includes(id))) index.push(Object.assign({ topic: id, unit: r.L.unit, title: r.L.title, minutes: r.L.minutes, words: r.wc, sections: r.L.sections.map(s => s.title), checks: r.n.checks, examples: r.n.examples }, r.L.v === 2 ? { v: 2, derives: r.n.derives, demos: r.n.demos } : {}))
+  else if (!quiet) console.log('ok ' + id + (r.L.v ? ' (v' + r.L.v + ')' : '') + ': ' + r.wc + ' words' + (r.wcMore ? ' (+' + r.wcMore + ' under Go deeper)' : '') + (r.reading ? ', reading grade ' + r.reading.grade.toFixed(1) : '') + ', ' + r.L.sections.length + ' sections, ' + r.n.examples + ' examples, ' + r.n.checks + ' checks, ' + r.n.figures + ' figures' + (r.L.v >= 2 ? ', ' + r.n.derives + ' derivations, ' + r.n.setupItems + ' setups, ' + r.n.demos + ' demonstrations, ' + r.L.recall.length + ' recall cards' : ''))
+  if (r.L && !r.errs.length && (!approved || approved.includes(id))) index.push(Object.assign({ topic: id, unit: r.L.unit, title: r.L.title, minutes: r.L.minutes, words: r.wc, sections: r.L.sections.map(s => s.title), checks: r.n.checks, examples: r.n.examples }, r.L.v >= 2 ? { v: r.L.v, derives: r.n.derives, demos: r.n.demos } : {}))
 })
 if (figOut) fs.writeFileSync(figOut, JSON.stringify(allFigs))
 if (!only.length && !noIndex && fs.existsSync(dir)) {

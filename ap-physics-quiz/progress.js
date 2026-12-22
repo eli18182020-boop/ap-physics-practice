@@ -268,7 +268,7 @@
   function buildItems(id, L) {
     var x = topic(id), n = x.review ? x.review.n : 0, items = []
     var checks = []
-    if (L) L.sections.forEach(function (sec) { sec.blocks.forEach(function (b) { if (b.kind === 'check') checks.push(b) }) })
+    if (L) L.sections.forEach(function (sec) { sec.blocks.forEach(function (b) { if (b.kind === 'check' && !b.more) checks.push(b) }) })
     if (!L && B().notes[id]) items.push({ type: 'note' })
     if (L && L.recall && L.recall.length) {
       var k = Math.min(3, L.recall.length)

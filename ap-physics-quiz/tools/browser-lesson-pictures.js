@@ -28,7 +28,10 @@ const lessonText = () => fs.readFileSync(path.join(lessonDir, id + '.json'), 'ut
   await p.goto(base + '#learn-' + id)
   try { await p.waitForSelector('.lesson .lx-sec', { timeout: 20000 }) } catch (e) { console.log('PROBLEM the lesson did not open: ' + errs.join(' | ')); await b.close(); process.exit(1) }
   await p.waitForTimeout(500)
-  const out = []
+  await p.locator('.lesson').screenshot({ path: path.join(outDir, 'whole' + tag + '.png') }) // the page as the student first sees it
+  const out = [path.join(outDir, 'whole' + tag + '.png')]
+  await p.evaluate(() => document.querySelectorAll('details.lx-more').forEach(d => { d.open = true })) // optional extras
+  await p.waitForTimeout(300)
   const shot = async (loc, name) => { const f = path.join(outDir, name + tag + '.png'); await loc.scrollIntoViewIfNeeded(); await loc.screenshot({ path: f }); out.push(f) }
   // derivations: every step shown
   const ders = p.locator('.lesson .lx-derive')

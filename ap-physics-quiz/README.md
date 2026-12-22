@@ -22,7 +22,7 @@ Tabs: Multiple choice (exam or study mode; full practice final, half-length exam
 | `exam.js` | the exam player (multiple choice and free response) |
 | `results.js` | the full review of one finished test |
 | `tabs.js` | Adaptive practice, Free-body diagrams, Free response gallery, Study guide (unit sections from `data/guide.json`) |
-| `learn.js` | the Learn tab: course map, lessons (loaded from `data/lessons/` when opened), quick checks, derivations, setups, demonstrations, Test yourself cards, the one-page recap (`#recap-1.2`) |
+| `learn.js` | the Learn tab: course map, lessons (loaded from `data/lessons/` when opened), quick checks, derivations, setups, demonstrations, Test yourself cards, optional extras under Go deeper, the one-page recap (`#recap-1.2`) |
 | `progress.js` | My progress (`#progress`: every unit and topic, learned or mastered, from lessons, practice and tests) and Reviews (`#reviews`, `#reviews-1.2`: spaced review sessions, each topic coming back after 1, 3, 7, 14, 30, 60, 120 and 180 days as it is remembered) |
 | `expr.js` | the formula reader for demonstrations (safe: only arithmetic and a fixed list of functions) |
 | `ai.js` | optional Claude help (needs the artifact's `sample` capability) |
@@ -64,6 +64,7 @@ node tools/browser-test-formulas.js  # Formula sheet: filters, search, quiz your
 node tools/browser-test-forms.js     # written answers on forms (tick boxes, agree or disagree, ranking table or one of the Or boxes) and graph paper: saved as text, back after a reload, fit a phone
 node tools/browser-test-learn.js     # Learn tab: course map, a lesson, steps, checks, finished mark after a reload, links, phone width
 node tools/browser-test-learn-v2.js  # derivations, setups, a demonstration, Test yourself, the recap, My progress, a review session, phone width
+node tools/browser-test-quick-lessons.js # quick lessons: extras stay closed under Go deeper, and out of the header, recap and reviews
 node tools/browser-test-review-fixes.js  # review sessions and progress after a fresh load, review days in local time, keyboard focus, sliders without a step, live readouts
 node tools/test-expr.js              # the demonstrations' formula reader
 node tools/browser-lesson-pictures.js 1.2 OUTDIR [--dark]   # pictures of a lesson's derivations, setups, demonstrations (start, lowest, highest) and recap, for checking a lesson by eye

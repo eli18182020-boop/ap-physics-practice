@@ -143,10 +143,10 @@
     App.pref('learnLast', t.id) // saves state too
     var u = unitOf(t.unit), page = h('div', { class: 'page fade-in learn lesson' }), h1 = h('h1', { rich: L.title || t.name })
     var nChecks = 0, nEx = 0, nDer = 0, nDemo = 0
-    L.sections.forEach(function (s) { s.blocks.forEach(function (b) { if (b.kind === 'check') nChecks++; if (b.kind === 'example') nEx++; if (b.kind === 'derive') nDer++; if (b.kind === 'demo') nDemo++ }) })
+    L.sections.forEach(function (s) { s.blocks.forEach(function (b) { if (b.more) return; if (b.kind === 'check') nChecks++; if (b.kind === 'example') nEx++; if (b.kind === 'derive') nDer++; if (b.kind === 'demo') nDemo++ }) })
     page.appendChild(h('nav', { class: 'crumbs', 'aria-label': 'Where you are' }, h('a', { href: '#learn', text: 'All lessons' }), h('span', { 'aria-hidden': 'true', text: ' › ' }), h('span', { text: 'Unit ' + u.unit + ': ' + u.name })))
     page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Unit ' + u.unit + ' · Topic ' + t.id }), h1,
-      h('p', { class: 'fine lesson-meta' }, 'About ' + (L.minutes || 20) + ' minutes · ' + L.sections.length + ' sections · ' + (nDer ? nDer + (nDer === 1 ? ' derivation · ' : ' derivations · ') : '') + nEx + ' worked examples · ' + (nDemo ? nDemo + (nDemo === 1 ? ' demonstration · ' : ' demonstrations · ') : '') + nChecks + ' quick checks ',
+      h('p', { class: 'fine lesson-meta' }, 'About ' + (L.minutes || 20) + ' minutes · ' + L.sections.length + ' sections · ' + (nDer ? nDer + (nDer === 1 ? ' derivation · ' : ' derivations · ') : '') + nEx + (nEx === 1 ? ' worked example · ' : ' worked examples · ') + (nDemo ? nDemo + (nDemo === 1 ? ' demonstration · ' : ' demonstrations · ') : '') + nChecks + (nChecks === 1 ? ' quick check ' : ' quick checks '),
         FINAL_UNITS.indexOf(t.unit) >= 0 ? h('span', { class: 'chip chip-warn', text: 'On your final' }) : null, ' ', statusChip(t.id), ' ', App.Progress ? progressChips(t.id) : null),
       h('p', { class: 'row lesson-links' }, h('a', { class: 'btn btn-sm', href: '#recap-' + t.id }, UI.icon('list'), h('span', { text: 'One-page recap' })),
         App.Progress ? h('a', { class: 'btn btn-sm btn-ghost', href: '#reviews-' + t.id }, UI.icon('refresh'), h('span', { text: 'Review this topic' })) : null)))
@@ -163,7 +163,9 @@
     L.sections.forEach(function (s, si) {
       var sec = h('section', { class: 'lx-sec', id: 'lx-sec-' + si, 'data-si': String(si), 'aria-labelledby': 'lx-h-' + si })
       sec.appendChild(h('h2', { id: 'lx-h-' + si, class: 'lx-h2' }, h('span', { class: 'lx-num', text: (si + 1) + '' }), h('span', { rich: s.title })))
-      s.blocks.forEach(function (b, bi) { var n = block(b, t.id, 's' + si + 'b' + bi); if (n) sec.appendChild(n) })
+      var extra = []
+      s.blocks.forEach(function (b, bi) { var k = 's' + si + 'b' + bi; if (b.more) { extra.push([b, k]); return } var n = block(b, t.id, k); if (n) sec.appendChild(n) })
+      if (extra.length) sec.appendChild(goDeeper(extra, t.id))
       page.appendChild(sec)
     })
     if (L.summary && L.summary.length) page.appendChild(h('section', { class: 'lx-sec', 'aria-labelledby': 'lx-sum' }, h('div', { class: 'card lx-summary' },
@@ -233,6 +235,17 @@
         next ? h('a', { class: 'btn', href: '#learn-' + next.id }, h('span', { text: next.id + ' ' + next.name }), UI.icon('right')) : null)))
   }
 
+  /** The optional extras of a section (blocks with more: true), closed until the student opens them. */
+  var EXTRA = { derive: 'where an equation comes from', setups: 'more setups', example: 'worked example', check: 'quick check', demo: 'demonstration', lab: 'in the lab', detail: 'details', trap: 'a mistake to avoid', exam: 'exam tip' }
+  function goDeeper(list, id) {
+    var names = [], body = h('div', { class: 'disclose-body lx-more-body' }), drawn = false
+    list.forEach(function (x) { var n = x[0].title ? null : EXTRA[x[0].kind]; if (x[0].title) names.push(h('span', { rich: x[0].title })); else if (n) names.push(n) })
+    return h('details', { class: 'disclose lx-more', ontoggle: function (e) {
+      if (drawn || !e.currentTarget.open) return
+      drawn = true
+      list.forEach(function (x) { var n = block(x[0], id, x[1]); if (n) body.appendChild(n) })
+    } }, h('summary', null, h('b', { text: 'Go deeper' }), h('span', { class: 'fine lx-more-what' }, ' optional' + (names.length ? ': ' : ''), names.map(function (n, i) { return [i ? '; ' : '', n] }))), body)
+  }
   function figs(list) { var d = Fig.renderAll(list || []); d.className = 'figs lx-figs'; return d }
 
   function block(b, id, key) {
@@ -502,6 +515,7 @@
     var found = { key: [], eq: [], der: [], set: [], trap: [], detail: [], exam: [], lab: [] }
     L.sections.forEach(function (sec, si) {
       sec.blocks.forEach(function (b) {
+        if (b.more) return // the recap keeps to the core of the lesson
         var at = { b: b, si: si, title: sec.title }
         if (b.kind === 'key') found.key.push(at)
         else if (b.kind === 'equation') (b.items || []).forEach(function (it) { found.eq.push({ b: it, si: si }) })
