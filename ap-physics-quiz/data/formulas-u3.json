@@ -1,0 +1,227 @@
+[
+ {
+  "t": "3.1",
+  "name": "Translational kinetic energy",
+  "sheet": true,
+  "f": "<i>K</i> = ½<i>mv</i><sup>2</sup>",
+  "sym": "<i>K</i> = kinetic energy (J), <i>m</i> = mass (kg), <i>v</i> = speed (m/s); 1 J = 1 N·m = 1 kg·m<sup>2</sup>/s<sup>2</sup>",
+  "use": "Any object that moves from place to place. Twice the mass gives 2 times <i>K</i>; twice the speed gives 4 times.",
+  "trap": "Only <i>v</i> is squared. <i>K</i> has no direction and is never negative."
+ },
+ {
+  "t": "3.1",
+  "name": "Change in kinetic energy",
+  "sheet": false,
+  "f": "Δ<i>K</i> = ½<i>mv</i><sup>2</sup> − ½<i>m</i><i>v</i><sub>0</sub><sup>2</sup>",
+  "sym": "<i>v</i> = final speed, <i>v</i><sub>0</sub> = starting speed (m/s); Δ<i>K</i> is negative when the object slows down (J)",
+  "use": "Speeding up or slowing down, often together with Δ<i>K</i> = Σ<i>W</i>.",
+  "trap": "Do not square the change in speed. Find <i>K</i> at each speed, then subtract."
+ },
+ {
+  "t": "3.1",
+  "name": "Speed from kinetic energy",
+  "sheet": false,
+  "f": "<i>v</i> = √(2<i>K</i> / <i>m</i>)",
+  "sym": "<i>K</i> in J and <i>m</i> in kg give <i>v</i> in m/s",
+  "use": "The last step of many energy problems: you know <i>K</i> and want the speed.",
+  "trap": "To double <i>K</i>, multiply the speed by √2, not by 2."
+ },
+ {
+  "t": "3.2",
+  "name": "Work done by a constant force",
+  "sheet": true,
+  "f": "<i>W</i> = <i>F</i><sub>∥</sub><i>d</i> = <i>Fd</i> cos <i>θ</i>",
+  "sym": "<i>W</i> = work (J), <i>F</i><sub>∥</sub> = part of the force along the displacement (N), <i>d</i> = size of the displacement of the point where the force acts (m), <i>θ</i> = angle between the force and the displacement",
+  "use": "A force that stays the same while the object moves in a straight line. Positive work adds energy; negative work takes it out; at 90° the work is zero.",
+  "trap": "<i>θ</i> is not always the angle in the picture. For gravity on a block sliding down a 30° ramp, <i>θ</i> = 60°."
+ },
+ {
+  "t": "3.2",
+  "name": "Work–energy theorem",
+  "sheet": true,
+  "f": "Δ<i>K</i> = Σ<i>W</i><sub>i</sub> = Σ<i>F</i><sub>∥,i</sub><i>d</i><sub>i</sub>",
+  "sym": "Σ<i>W</i><sub>i</sub> = net work: the work of every force on the object, added with signs (J)",
+  "use": "Finding a speed, a distance or a force without the time, for one object that moves as a whole.",
+  "trap": "Use every force, not just the one you are asked about. At constant speed the net work is zero, even if each force does work."
+ },
+ {
+  "t": "3.2",
+  "name": "Work from a force graph",
+  "sheet": false,
+  "f": "<i>W</i> = area under a graph of <i>F</i><sub>∥</sub> against displacement",
+  "sym": "force in N × displacement in m = J; area below the axis is negative",
+  "use": "Any force that changes, such as a spring’s. Split the area into rectangles and triangles.",
+  "trap": "If the graph shows the net force, the area is Δ<i>K</i>, not <i>K</i>. Add the starting <i>K</i>."
+ },
+ {
+  "t": "3.2",
+  "name": "Work done by gravity",
+  "sheet": false,
+  "f": "<i>W</i><sub>g</sub> = −<i>mg</i>Δ<i>y</i>",
+  "sym": "Δ<i>y</i> = change in height (m), + going up and − going down; <i>mg</i> = weight (N)",
+  "use": "Near a planet’s surface, along any path: gravity is conservative, so only the change in height counts.",
+  "trap": "Going up, gravity’s work is negative. Do not use the length of a ramp in place of the height."
+ },
+ {
+  "t": "3.2",
+  "name": "Mechanical energy dissipated by friction",
+  "sheet": false,
+  "f": "Δ<i>E</i><sub>mech</sub> = −<i>F</i><sub>f</sub><i>d</i>",
+  "sym": "<i>F</i><sub>f</sub> = kinetic friction force (N), called <i>f</i><sub>k</sub> in the lessons; <i>d</i> = length of the path (m), straight or curved; the − comes from cos 180°",
+  "use": "Sliding with friction. The mechanical energy becomes thermal energy and sound.",
+  "trap": "Use the whole path length, not the straight-line displacement: friction takes energy out on the way back too."
+ },
+ {
+  "t": "3.2",
+  "name": "Distance to stop",
+  "sheet": false,
+  "f": "<i>d</i> = ½<i>m</i><i>v</i><sub>0</sub><sup>2</sup> / <i>F</i>",
+  "sym": "<i>v</i><sub>0</sub> = starting speed (m/s), <i>F</i> = size of the constant net force against the motion (N)",
+  "use": "Braking cars, sliding boxes and catching a ball: the force must take out all of the <i>K</i>.",
+  "trap": "Twice the speed needs 4 times the distance, not 2 times."
+ },
+ {
+  "t": "3.3",
+  "name": "Gravitational potential energy near a surface",
+  "sheet": true,
+  "f": "Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i>",
+  "sym": "Δ<i>U</i><sub>g</sub> = change in potential energy of the object–Earth system (J), <i>m</i> = mass (kg), <i>g</i> = 10 N/kg, Δ<i>y</i> = change in height (m)",
+  "use": "Going up or down near a planet’s surface, where <i>g</i> hardly changes. If you choose a zero height, <i>U</i><sub>g</sub> = <i>mgy</i> with <i>y</i> measured from it.",
+  "trap": "Δ<i>y</i> is vertical, not the distance along a ramp. Only the change matters, so <i>U</i><sub>g</sub> itself can be negative."
+ },
+ {
+  "t": "3.3",
+  "name": "Elastic potential energy of a spring",
+  "sheet": true,
+  "f": "<i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>",
+  "sym": "<i>k</i> = spring constant (N/m), Δ<i>x</i> = stretch or squeeze from the relaxed length (m)",
+  "use": "Any ideal spring. The same stretch or squeeze stores the same energy.",
+  "trap": "Twice the stretch stores 4 times the energy. For a change between two stretches, find <i>U</i><sub>s</sub> at each one and subtract."
+ },
+ {
+  "t": "3.3",
+  "name": "Gravitational potential energy at any distance",
+  "sheet": true,
+  "f": "<i>U</i><sub>G</sub> = −<i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub> / <i>r</i>",
+  "sym": "<i>G</i> = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>, <i>r</i> = distance between the centers (m); zero when they are infinitely far apart",
+  "use": "Planets, moons and stars, or an object far above a planet, where <i>g</i> is not constant.",
+  "trap": "It has <i>r</i>, not <i>r</i><sup>2</sup>: that is the force. Moving apart makes <i>U</i><sub>G</sub> less negative, which is an increase."
+ },
+ {
+  "t": "3.3",
+  "name": "Potential energy and work",
+  "sheet": false,
+  "f": "Δ<i>U</i> = −<i>W</i>",
+  "sym": "<i>W</i> = work done by the conservative force itself, gravity or an ideal spring (J)",
+  "use": "Deciding whether <i>U</i> goes up or down: if the force pulls or pushes the way the object moves, <i>U</i> drops.",
+  "trap": "<i>W</i> here is not your work. Lifting a book, you do + work, gravity does − work, and <i>U</i> rises."
+ },
+ {
+  "t": "3.3",
+  "name": "Three or more objects",
+  "sheet": false,
+  "f": "<i>U</i><sub>total</sub> = <i>U</i><sub>12</sub> + <i>U</i><sub>13</sub> + <i>U</i><sub>23</sub>",
+  "sym": "one term for each pair of objects that interact; for equal masses <i>m</i> all <i>d</i> apart, <i>U</i><sub>total</sub> = −3<i>G</i><i>m</i><sup>2</sup> / <i>d</i>",
+  "use": "Groups of stars or planets, or a block on a hanging spring (<i>U</i><sub>g</sub> for block and Earth, plus <i>U</i><sub>s</sub> for block and spring).",
+  "trap": "Count pairs, not objects: 3 objects make 3 pairs, but 4 objects make 6."
+ },
+ {
+  "t": "3.3",
+  "name": "Height of a swing or pendulum",
+  "sheet": false,
+  "f": "<i>h</i> = <i>L</i> − <i>L</i> cos <i>θ</i>",
+  "sym": "<i>h</i> = height above the lowest point (m), <i>L</i> = length of the string (m), <i>θ</i> = angle of the string from the vertical",
+  "use": "Swings and pendulums: find <i>h</i> first, then use <i>mgh</i>.",
+  "trap": "<i>L</i> cos <i>θ</i> is how far the ball is below the support, not how far it has risen."
+ },
+ {
+  "t": "3.4",
+  "name": "Mechanical energy",
+  "sheet": false,
+  "f": "<i>E</i><sub>mech</sub> = <i>K</i> + <i>U</i>",
+  "sym": "<i>U</i> = <i>U</i><sub>g</sub> + <i>U</i><sub>s</sub>, for whichever of Earth and a spring are in the system (J)",
+  "use": "Adding up the energy of a system at one moment.",
+  "trap": "One object alone has no <i>U</i>. Put Earth or the spring in the system before you use <i>U</i><sub>g</sub> or <i>U</i><sub>s</sub>."
+ },
+ {
+  "t": "3.4",
+  "name": "Conservation of mechanical energy",
+  "sheet": false,
+  "f": "<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>",
+  "sym": "1 = start, 2 = end (J)",
+  "use": "When outside forces do no net work on the system and nothing inside it, such as friction, dissipates energy: falls, smooth ramps, swings, spring launches.",
+  "trap": "Check both conditions first. Do not also add gravity’s work: <i>U</i><sub>g</sub> already counts it."
+ },
+ {
+  "t": "3.4",
+  "name": "Energy of a system and outside work",
+  "sheet": false,
+  "f": "Δ<i>E</i><sub>system</sub> = <i>W</i>",
+  "sym": "Δ<i>E</i><sub>system</sub> = change in all of the system’s energy, thermal energy included (J); <i>W</i> = work done on it by outside forces (J)",
+  "use": "Pushes, pulls and motors from outside the system. If <i>W</i> = 0, the total energy is constant.",
+  "trap": "Only outside forces count in <i>W</i>. If Earth is in the system, gravity is inside."
+ },
+ {
+  "t": "3.4",
+  "name": "Energy with friction",
+  "sheet": false,
+  "f": "<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub> + <i>F</i><sub>f</sub><i>d</i>",
+  "sym": "<i>F</i><sub>f</sub> = kinetic friction force (N), called <i>f</i><sub>k</sub> in the lessons; <i>d</i> = length of the path (m); add <i>W</i> on the left if outside forces also do work",
+  "use": "Rough ramps and floors, with both sliding surfaces inside the system.",
+  "trap": "Friction uses the length of the path; <i>mg</i>Δ<i>y</i> uses the change in height."
+ },
+ {
+  "t": "3.4",
+  "name": "Speed after going down a height",
+  "sheet": false,
+  "f": "<i>v</i> = √(<i>v</i><sub>0</sub><sup>2</sup> + 2<i>gh</i>)",
+  "sym": "<i>v</i><sub>0</sub> = starting speed (m/s), <i>h</i> = drop in height (m); from rest, <i>v</i> = √(2<i>gh</i>)",
+  "use": "Falls, projectiles, frictionless ramps and swings: any path where only gravity does work.",
+  "trap": "The mass and the shape of the path do not change the speed, but the shape does change the time."
+ },
+ {
+  "t": "3.4",
+  "name": "Spring launch",
+  "sheet": false,
+  "f": "½<i>k</i>(Δ<i>x</i>)<sup>2</sup> = ½<i>mv</i><sup>2</sup>, so <i>v</i> = Δ<i>x</i>√(<i>k</i> / <i>m</i>)",
+  "sym": "Δ<i>x</i> = squeeze before release (m), <i>v</i> = speed when the spring reaches its relaxed length (m/s)",
+  "use": "A block pushed from rest by a spring on a level, frictionless surface.",
+  "trap": "If the launch goes upward or up a ramp, some energy becomes <i>U</i><sub>g</sub>, so include <i>mg</i>Δ<i>y</i>."
+ },
+ {
+  "t": "3.5",
+  "name": "Average power",
+  "sheet": true,
+  "f": "<i>P</i><sub>avg</sub> = <i>W</i> / Δ<i>t</i> = Δ<i>E</i> / Δ<i>t</i>",
+  "sym": "<i>P</i><sub>avg</sub> = average power (W), <i>W</i> = work (J), Δ<i>E</i> = energy transferred or changed in type (J), Δ<i>t</i> = time (s); 1 W = 1 J/s",
+  "use": "Over any time interval: climbing stairs, a car speeding up, a motor lifting a load.",
+  "trap": "Less time means more power, not more work. Change minutes to seconds."
+ },
+ {
+  "t": "3.5",
+  "name": "Instantaneous power",
+  "sheet": true,
+  "f": "<i>P</i><sub>inst</sub> = <i>F</i><sub>∥</sub><i>v</i> = <i>Fv</i> cos <i>θ</i>",
+  "sym": "<i>F</i><sub>∥</sub> = part of the force along the velocity (N), <i>v</i> = speed at that moment (m/s), <i>θ</i> = angle between the force and the velocity",
+  "use": "The power of one force at one moment, or all the time if the force and the speed are constant.",
+  "trap": "Do not use the final speed to find the average power. A force at 90° to the velocity has zero power."
+ },
+ {
+  "t": "3.5",
+  "name": "Lifting at constant speed",
+  "sheet": false,
+  "f": "<i>P</i> = <i>mgv</i>",
+  "sym": "<i>m</i> = mass of the load (kg), <i>v</i> = its constant upward speed (m/s)",
+  "use": "Motors, cranes and elevators lifting straight up: at constant speed the upward force equals <i>mg</i>.",
+  "trap": "If the load speeds up, the force is more than <i>mg</i>. Find it with Newton’s second law first."
+ },
+ {
+  "t": "3.5",
+  "name": "Power on a graph",
+  "sheet": false,
+  "f": "slope of <i>W</i>–<i>t</i> = power; area under <i>P</i>–<i>t</i> = work",
+  "sym": "work in J against time in s: J/s = W; power in W × time in s = J",
+  "use": "Reading power from a graph of work (or energy transferred) against time, or energy from a graph of power.",
+  "trap": "A high point on a work–time graph is a lot of work, not a lot of power. Look for the steepest part."
+ }
+]

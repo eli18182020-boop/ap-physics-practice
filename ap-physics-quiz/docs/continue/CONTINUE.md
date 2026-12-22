@@ -1,12 +1,13 @@
 # Where the AP Physics 1 lessons stand (updated December 22, 2026)
 
 ## Done and live
-- Quick lessons (version 3) 1.1–1.5, 2.1–2.9 (all of Units 1 and 2) and 3.1–3.3; the Unit 1 and Unit 2 study guides; the equation sheet matched to the official
+- Quick lessons (version 3) 1.1–1.5, 2.1–2.9 and 3.1–3.5 (all of Units 1, 2 and 3); the study guides, review cards and
+  formula entries for Units 1–3; the equation sheet matched to the official
   printed one. The repository holds exactly what is live, plus this folder. Unfinished lessons, when there are any, are
   saved in `drafts/` here.
 
-## Next, in this order (the owner's order: Unit 3, then 4–8)
-1. For each of Units 3–8: check its outline in `docs/TOPICS.md` against College Board's course document (Units 1–3 are
+## Next, in this order (the owner's order: Units 4–8)
+1. For each of Units 4–8: check its outline in `docs/TOPICS.md` against College Board's course document (Units 1–3 are
    checked, 4–8 are not), write and review its lessons, then its guide, review cards and formula entries.
 2. Practice questions for Units 3–8 (`questions-workflow.js`, then `merge-questions.js`). Use g = 10 m/s².
 Publish in small batches as reviews finish. The owner pays in usage: run one workflow at a time.
@@ -14,7 +15,7 @@ Publish in small batches as reviews finish. The owner pays in usage: run one wor
 ## How to restart
 - Format: `docs/LESSONS_GUIDE.md`, "Version 3". Model lessons: `data/lessons/1.2.json` and `2.2.json`.
 - `scripts/quick-lessons-workflow.js` is the writer-and-reviewer workflow. Arguments for the next run:
-  `{"topics": ["3.1","3.2","3.3","3.4","3.5"], "scope": [3], "guides": [3], "written": [], "model": "2.5 and 2.8", "feedback": "..."}`
+  `{"topics": ["4.1","4.2","4.3","4.4"], "scope": [4], "guides": [4], "written": [], "model": "2.8 and 3.2", "feedback": "..."}`
   (`written`: complete drafts that only need a review), then the same for each later unit.
 - The scripts expect the scratch folder of the original session (`S` in each file): `S/phys` is a working copy of this app
   (put the drafts in its `data/lessons/`), `S/conv` the browser tests (they are in `tools/` here as `browser-*.js`),

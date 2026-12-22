@@ -1,0 +1,1919 @@
+{
+ "topic": "3.5",
+ "unit": 3,
+ "title": "Power",
+ "v": 3,
+ "minutes": 15,
+ "intro": "<p>Walk up a flight of stairs. Then sprint up it. Both times you end up just as high, so you and Earth gain the same potential energy (topic 3.3).</p><p>But the sprint is much harder. What changed? Only the time. Power is about how <em>fast</em> energy moves.</p>",
+ "goals": [
+  "Find average power from energy or work.",
+  "Tell when energy moves in or out, and when it only changes type.",
+  "Find the power at one moment from force and speed.",
+  "Explain why a steady push can deliver more and more power."
+ ],
+ "before": [
+  "3.1",
+  "3.2",
+  "3.3",
+  "3.4"
+ ],
+ "sections": [
+  {
+   "title": "How fast, not how much",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Two motors on a ceiling, side by side. Each has lifted a 20 kg box 3 m up from the ground with a rope. Motor A takes 3 s and motor B takes 12 s.",
+       "caption": "Two motors lift identical boxes at constant speed.",
+       "items": [
+        {
+         "k": "ceiling",
+         "x1": 10,
+         "x2": 320,
+         "y": 14
+        },
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 320,
+         "y": 200
+        },
+        {
+         "k": "block",
+         "x": 75,
+         "y": 27,
+         "w": 64,
+         "h": 26,
+         "label": "motor A"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           75,
+           40
+          ],
+          [
+           75,
+           80
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 75,
+         "y": 95,
+         "w": 48,
+         "h": 30,
+         "label": "20 kg"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           51,
+           200
+          ],
+          [
+           51,
+           170
+          ],
+          [
+           99,
+           170
+          ],
+          [
+           99,
+           200
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 75,
+         "y": 185,
+         "text": "start",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          119,
+          200
+         ],
+         "to": [
+          119,
+          110
+         ],
+         "label": "3 m"
+        },
+        {
+         "k": "text",
+         "x": 75,
+         "y": 224,
+         "text": "takes 3 s",
+         "size": 13,
+         "anchor": "middle"
+        },
+        {
+         "k": "block",
+         "x": 235,
+         "y": 27,
+         "w": 64,
+         "h": 26,
+         "label": "motor B"
+        },
+        {
+         "k": "rope",
+         "pts": [
+          [
+           235,
+           40
+          ],
+          [
+           235,
+           80
+          ]
+         ]
+        },
+        {
+         "k": "block",
+         "x": 235,
+         "y": 95,
+         "w": 48,
+         "h": 30,
+         "label": "20 kg"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           211,
+           200
+          ],
+          [
+           211,
+           170
+          ],
+          [
+           259,
+           170
+          ],
+          [
+           259,
+           200
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 235,
+         "y": 185,
+         "text": "start",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          279,
+          200
+         ],
+         "to": [
+          279,
+          110
+         ],
+         "label": "3 m"
+        },
+        {
+         "k": "text",
+         "x": 235,
+         "y": 224,
+         "text": "takes 12 s",
+         "size": 13,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Each motor gives its box and Earth the same energy: <i>mg</i>Δ<i>y</i> = (20 kg)(10 m/s<sup>2</sup>)(3 m) = 600 J.</p><p>Motor A takes a quarter of the time. So each second, it moves 4 times as much energy.</p><p><b>Power</b>, <i>P</i>, is the <b>rate</b> at which energy moves or changes type: how much each second.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>P</i><sub>avg</sub> = <i>W</i>/Δ<i>t</i> comes from",
+     "start": "<p>“Each second” tells you what to do: divide by the time. That gives the <b>average power</b> (“avg”).</p>",
+     "steps": [
+      {
+       "text": "<p>Δ<i>E</i> is the energy that moved or changed type. Δ<i>t</i> is how long that took. For motor A:</p>",
+       "eq": "<i>P</i><sub>avg</sub> = Δ<i>E</i>/Δ<i>t</i> = (600 J)/(3 s) = 200 J/s"
+      },
+      {
+       "text": "<p>A force moves energy by doing work, <i>W</i> (topic 3.2). So the energy it moves is its work.</p>",
+       "eq": "Δ<i>E</i> = <i>W</i>, so <i>P</i><sub>avg</sub> = <i>W</i>/Δ<i>t</i>"
+      }
+     ],
+     "result": "<i>P</i><sub>avg</sub> = <i>W</i>/Δ<i>t</i> = Δ<i>E</i>/Δ<i>t</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>P</i><sub>avg</sub>",
+       "means": "average power",
+       "unit": "W"
+      },
+      {
+       "sym": "Δ<i>E</i>",
+       "means": "energy moved or changed in type",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>W</i>",
+       "means": "total work done in that time",
+       "unit": "J"
+      },
+      {
+       "sym": "Δ<i>t</i>",
+       "means": "time it took",
+       "unit": "s"
+      }
+     ],
+     "when": "<p>Any stretch of time, whether the power is steady or not.</p>",
+     "sense": "<p>The same energy in half the time means twice the power.</p>"
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Energy given to the box and Earth against time. Motor A is a steep straight line from zero to 600 J at 3 s. Motor B is a shallow straight line from zero to 600 J at 12 s.",
+       "caption": "The slope is energy ÷ time, so <b>the slope is the power</b>: 200 J/s for A, 50 J/s for B. Steeper means more. Flat means none.",
+       "xLabel": "Time (s)",
+       "yLabel": "Energy given (J)",
+       "x": {
+        "min": 0,
+        "max": 12,
+        "ticks": [
+         0,
+         3,
+         6,
+         9,
+         12
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 600,
+        "ticks": [
+         0,
+         200,
+         400,
+         600
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           3,
+           600
+          ]
+         ],
+         "mode": "line",
+         "name": "motor A"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           12,
+           600
+          ]
+         ],
+         "mode": "line",
+         "name": "motor B",
+         "dash": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "title": "Units and typical sizes",
+     "html": "<ul><li>1 <b>watt</b> (W) = 1 joule each second: 1 W = 1 J/s. A kilowatt (kW) is 1,000 W.</li><li>Slanted <i>W</i> is work. Plain W is watts.</li><li>An LED bulb: about 10 W. Running up stairs: a few hundred. A car speeding up: tens of thousands.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>Motor X lifts 100 kg up 2 m in 4 s. Motor Y lifts 50 kg up 3 m in 2 s. Each load starts and ends at rest. Which motor has more average power?</p>",
+     "choices": [
+      "X, because it lifts more mass",
+      "Y, because it moves more energy each second",
+      "X, because it does more work",
+      "Y, because it lifts its load higher"
+     ],
+     "answer": 1,
+     "explain": "<p><b>X: (2,000 J)/(4 s) = 500 W. Y: (1,500 J)/(2 s) = 750 W.</b></p><ul><li>X lifts more mass and does more work, but it takes twice as long.</li><li>Height alone isn’t enough. Mass and time count too.</li></ul>"
+    },
+    {
+     "kind": "lab",
+     "more": true,
+     "title": "In the lab: find a motor’s power",
+     "html": "<p><b>Do:</b> a small motor winds up a string and lifts a weight. Stand a meterstick beside it and film the lift. Measure the mass, <i>m</i>, with a balance. From the video, read the height, <i>y</i>, once a second.</p><p><b>Graph:</b> put the energy gained, <i>mgy</i>, on the vertical axis and time on the horizontal axis. The slope of the best-fit line is the power that goes into lifting.</p><p><b>Watch out:</b> start your readings after the weight is moving steadily. While it speeds up, some of the motor’s work becomes kinetic energy.</p>"
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Graph the data from the motor lab",
+     "problem": "<p>A motor lifts a 0.50 kg weight. The table shows how high it is above its starting mark. Graph the potential energy gained against time. Then find the power.</p>",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Height against time: 0 m at 0 s, 0.19 m at 1 s, 0.41 m at 2 s, 0.60 m at 3 s and 0.80 m at 4 s.",
+       "headers": [
+        "Time (s)",
+        "Height (m)"
+       ],
+       "rows": [
+        [
+         "0",
+         "0"
+        ],
+        [
+         "1.0",
+         "0.19"
+        ],
+        [
+         "2.0",
+         "0.41"
+        ],
+        [
+         "3.0",
+         "0.60"
+        ],
+        [
+         "4.0",
+         "0.80"
+        ]
+       ]
+      }
+     ],
+     "steps": [
+      "<p>The weight is <i>mg</i> = (0.50 kg)(10 m/s<sup>2</sup>) = 5.0 N.</p>",
+      "<p>Multiply each height by 5.0 N to get the energy: 0, 0.95 J, 2.05 J, 3.0 J and 4.0 J.</p>",
+      "<p>Plot the points. Label both axes with units, then draw the best-fit line.</p>",
+      "<p>Pick two points on the line: (0, 0) and (4.0 s, 4.0 J). Slope = (4.0 J)/(4.0 s) = 1.0 J/s.</p>"
+     ],
+     "answer": "<p>About 1.0 W. The line is straight, so the power is steady.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Energy gained against time: points at 0, 0.95, 2.05, 3.0 and 4.0 joules for 0, 1, 2, 3 and 4 seconds, close to a straight best-fit line from zero to 4 J at 4 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Energy gained (J)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           0.95
+          ],
+          [
+           2,
+           2.05
+          ],
+          [
+           3,
+           3.0
+          ],
+          [
+           4,
+           4.0
+          ]
+         ],
+         "mode": "points",
+         "name": "data"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           4
+          ]
+         ],
+         "mode": "line",
+         "name": "best-fit line"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "In, out, or changing type",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three systems, each inside a dashed line. In: you push a cart, and an energy arrow goes from you into the cart. Out: you stop a cart, and an energy arrow goes from the cart to you. Inside: a ball falls toward Earth, and gravitational potential energy turns into kinetic energy within the dashed line.",
+       "caption": "Dashed line: the system. Gray arrows: energy moving or changing type. Green: motion.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 176,
+         "y": 76
+        },
+        {
+         "k": "person",
+         "x": 32,
+         "ground": 76,
+         "h": 56,
+         "arms": "right",
+         "reach": 30
+        },
+        {
+         "k": "cart",
+         "x": 94,
+         "ground": 76,
+         "w": 64
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           54,
+           14
+          ],
+          [
+           136,
+           14
+          ],
+          [
+           136,
+           84
+          ],
+          [
+           54,
+           84
+          ],
+          [
+           54,
+           14
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          42,
+          28
+         ],
+         "to": [
+          98,
+          28
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 40,
+         "text": "<b>In</b>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 57,
+         "text": "You push a cart.",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 176,
+         "y": 176
+        },
+        {
+         "k": "cart",
+         "x": 60,
+         "ground": 176,
+         "w": 64
+        },
+        {
+         "k": "person",
+         "x": 122,
+         "ground": 176,
+         "h": 56,
+         "arms": "left",
+         "reach": 30
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           18,
+           114
+          ],
+          [
+           100,
+           114
+          ],
+          [
+           100,
+           184
+          ],
+          [
+           18,
+           184
+          ],
+          [
+           18,
+           114
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          56,
+          128
+         ],
+         "to": [
+          112,
+          128
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 140,
+         "text": "<b>Out</b>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 157,
+         "text": "You stop a cart.",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 176,
+         "y": 286
+        },
+        {
+         "k": "ball",
+         "x": 50,
+         "y": 236,
+         "r": 10
+        },
+        {
+         "k": "arrow",
+         "from": [
+          50,
+          246
+         ],
+         "to": [
+          50,
+          274
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           18,
+           214
+          ],
+          [
+           166,
+           214
+          ],
+          [
+           166,
+           296
+          ],
+          [
+           18,
+           296
+          ],
+          [
+           18,
+           214
+          ]
+         ],
+         "dash": true
+        },
+        {
+         "k": "text",
+         "x": 76,
+         "y": 232,
+         "text": "<i>U</i><sub>g</sub>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          96,
+          232
+         ],
+         "to": [
+          128,
+          232
+         ],
+         "kind": "mute"
+        },
+        {
+         "k": "text",
+         "x": 136,
+         "y": 232,
+         "text": "<i>K</i>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 246,
+         "text": "<b>Inside</b>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 263,
+         "text": "A ball falls.",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>For the carts, your force moves energy across the dashed line.</p><p>For the ball, no energy crosses the line, so the ball–Earth total stays the same. But energy still <em>changes type</em>, and that counts as power too.</p><p>In topic 3.4, a 2 kg ball fell 5 m and turned 100 J of <i>U</i><sub>g</sub> into <i>K</i>. That fall takes 1 s (5 m = ½<i>gt</i><sup>2</sup>), so the average power is 100 W.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>P</i><sub>avg</sub>",
+     "intro": "<p>Ask two questions. How much energy? How many seconds?</p>",
+     "items": [
+      {
+       "title": "A force is given",
+       "situation": "<p>You push a box 6 m across the floor with a level 100 N push. It takes 3 s. What is the average power of your push?</p>",
+       "setup": [
+        "<i>W</i> = <i>Fd</i> = (100 N)(6 m) = 600 J",
+        "<i>P</i><sub>avg</sub> = <i>W</i>/Δ<i>t</i> = (600 J)/(3 s) = 200 W"
+       ]
+      },
+      {
+       "title": "Hit the brakes",
+       "situation": "<p>A 1,000 kg car at 10 m/s brakes to a stop on a level road in 2 s. On average, how many joules of kinetic energy turn into thermal energy each second?</p>",
+       "setup": [
+        "<i>K</i> = ½(1,000 kg)(10 m/s)<sup>2</sup> = 50,000 J",
+        "<i>P</i><sub>avg</sub> = (50,000 J)/(2 s) = 25,000 W"
+       ],
+       "note": "<p>For the car and road together, energy only changes type.</p>"
+      },
+      {
+       "title": "Only letters",
+       "situation": "<p>A motor with average power <i>P</i> lifts a box of mass <i>m</i> up a height <i>h</i>. The box starts and ends at rest. How long does it take?</p>",
+       "setup": [
+        "<i>P</i> = <i>mgh</i>/Δ<i>t</i>",
+        "Δ<i>t</i> = <i>mgh</i>/<i>P</i>"
+       ],
+       "note": "<p>The motor’s work becomes <i>U</i><sub>g</sub>. Multiply by Δ<i>t</i>, then divide by <i>P</i>.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More <i>P</i><sub>avg</sub>: stairs, a lift with a stop, a light bulb",
+     "items": [
+      {
+       "title": "Climb the stairs",
+       "situation": "<p>A 50 kg student climbs stairs that are 4 m high in 5 s. At what average rate does the student–Earth system gain potential energy?</p>",
+       "setup": [
+        "Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i> = (50 kg)(10 m/s<sup>2</sup>)(4 m) = 2,000 J",
+        "<i>P</i><sub>avg</sub> = Δ<i>E</i>/Δ<i>t</i> = (2,000 J)/(5 s) = 400 W"
+       ],
+       "note": "<p>Use the height, not the slanted length.</p>"
+      },
+      {
+       "title": "A lift with a stop",
+       "situation": "<p>A motor gives a box 800 J in 4 s. It holds the box still for 2 s. Then it gives it 400 J more in 4 s. What is the motor’s average power for the whole trip?</p>",
+       "setup": [
+        "total energy = 800 J + 0 + 400 J = 1,200 J",
+        "total time = 4 s + 2 s + 4 s = 10 s",
+        "<i>P</i><sub>avg</sub> = (1,200 J)/(10 s) = 120 W"
+       ],
+       "note": "<p>Don’t average the three powers (200 W, 0 and 100 W). Use the total energy and the total time.</p>"
+      },
+      {
+       "title": "Work backward to the energy",
+       "situation": "<p>How much energy does a 10 W bulb use in 1 minute?</p>",
+       "setup": [
+        "1 minute = 60 s",
+        "Δ<i>E</i> = <i>P</i><sub>avg</sub>Δ<i>t</i> = (10 J/s)(60 s) = 600 J"
+       ],
+       "note": "<p>Multiply both sides by Δ<i>t</i>. Always change minutes to seconds.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "detail",
+     "more": true,
+     "title": "Beyond the exam: efficiency and kilowatt-hours",
+     "html": "<p>The AP exam doesn’t ask about these, but you’ll meet them in real life.</p><ul><li><b>Efficiency</b> is the useful share of the power. A motor takes in 500 W and lifts with 400 W. It is 400/500 = 80% efficient. The rest becomes thermal energy and sound.</li><li>A <b>kilowatt-hour</b> (kWh) is energy, not power. It’s 1,000 W for 1 hour: (1,000 J/s)(3,600 s) = 3,600,000 J. Electric bills count these.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Power at one moment: force × speed",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A box pushed along the floor, shown at 0 s, 1 s and 2 s. Each time a 100 N push acts on it to the right. It moves 2 m between one picture and the next.",
+       "caption": "One box, drawn once a second. Your push balances friction, so it moves at a constant 2 m/s.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 320,
+         "y": 84
+        },
+        {
+         "k": "block",
+         "x": 80,
+         "ground": 84,
+         "w": 40,
+         "h": 30
+        },
+        {
+         "k": "arrow",
+         "from": [
+          24,
+          69
+         ],
+         "to": [
+          60,
+          69
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 80,
+         "y": 42,
+         "text": "0 s",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "block",
+         "x": 180,
+         "ground": 84,
+         "w": 40,
+         "h": 30
+        },
+        {
+         "k": "arrow",
+         "from": [
+          124,
+          69
+         ],
+         "to": [
+          160,
+          69
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 180,
+         "y": 42,
+         "text": "1 s",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "block",
+         "x": 280,
+         "ground": 84,
+         "w": 40,
+         "h": 30
+        },
+        {
+         "k": "arrow",
+         "from": [
+          224,
+          69
+         ],
+         "to": [
+          260,
+          69
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 280,
+         "y": 42,
+         "text": "2 s",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 36,
+         "y": 52,
+         "text": "100 N",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           80,
+           92
+          ],
+          [
+           80,
+           112
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           180,
+           92
+          ],
+          [
+           180,
+           112
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           280,
+           92
+          ],
+          [
+           280,
+           112
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          80,
+          108
+         ],
+         "to": [
+          180,
+          108
+         ]
+        },
+        {
+         "k": "text",
+         "x": 130,
+         "y": 123,
+         "text": "2 m",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "measure",
+         "from": [
+          180,
+          108
+         ],
+         "to": [
+          280,
+          108
+         ]
+        },
+        {
+         "k": "text",
+         "x": 230,
+         "y": 123,
+         "text": "2 m",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Each second, your push moves the box 2 m. So each second it does (100 N)(2 m) = 200 J of work. That’s (100 N)(2 m/s) = 200 W: <b>force times speed</b>.</p><p>If the speed changes, so does the power. So we need the power at one moment: the <b>instantaneous power</b> (“inst”).</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Where <i>P</i><sub>inst</sub> = <i>Fv</i> cos <i>θ</i> comes from",
+     "start": "<p>Start from <i>P</i><sub>avg</sub> = <i>W</i>/Δ<i>t</i>. A constant force <i>F</i> acts while an object moves a distance <i>d</i>.</p>",
+     "steps": [
+      {
+       "text": "<p>Only the part of the force along the motion does work: <i>F</i><sub>∥</sub> (topic 3.2).</p>",
+       "eq": "<i>P</i><sub>avg</sub> = <i>W</i>/Δ<i>t</i> = <i>F</i><sub>∥</sub><i>d</i>/Δ<i>t</i>"
+      },
+      {
+       "text": "<p><i>d</i>/Δ<i>t</i> is distance ÷ time: the speed. Make Δ<i>t</i> tiny, and you get the speed and the power right now.</p>",
+       "eq": "<i>P</i><sub>inst</sub> = <i>F</i><sub>∥</sub><i>v</i>"
+      },
+      {
+       "text": "<p>Say the force makes an angle <i>θ</i> with the velocity. <i>F</i><sub>∥</sub> is the side next to <i>θ</i>, so it takes the cosine.</p>",
+       "eq": "<i>F</i><sub>∥</sub> = <i>F</i> cos <i>θ</i>, so <i>P</i><sub>inst</sub> = <i>Fv</i> cos <i>θ</i>",
+       "figures": [
+        {
+         "type": "scene",
+         "legend": false,
+         "alt": "A force F slants up to the right at angle theta above the velocity, which points right. F, the part along the velocity, and a dashed side make a right triangle. The part along the velocity is next to theta and is F cosine theta.",
+         "items": [
+          {
+           "k": "arrow",
+           "from": [
+            30,
+            90
+           ],
+           "to": [
+            110.0,
+            30.0
+           ],
+           "kind": "force"
+          },
+          {
+           "k": "text",
+           "x": 60,
+           "y": 52,
+           "text": "<i>F</i>",
+           "size": 13,
+           "anchor": "end"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            30,
+            90
+           ],
+           "to": [
+            110.0,
+            90
+           ],
+           "kind": "mute"
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             110,
+             90
+            ],
+            [
+             110,
+             30
+            ]
+           ],
+           "dash": true,
+           "muted": true
+          },
+          {
+           "k": "line",
+           "pts": [
+            [
+             102,
+             90
+            ],
+            [
+             102,
+             82
+            ],
+            [
+             110,
+             82
+            ]
+           ],
+           "muted": true
+          },
+          {
+           "k": "angle",
+           "x": 30,
+           "y": 90,
+           "r": 30,
+           "from": 0,
+           "to": 37,
+           "label": "<i>θ</i>"
+          },
+          {
+           "k": "text",
+           "x": 30,
+           "y": 108,
+           "text": "<i>F</i><sub>∥</sub> = <i>F</i> cos <i>θ</i>",
+           "size": 13,
+           "anchor": "start"
+          },
+          {
+           "k": "arrow",
+           "from": [
+            150,
+            90
+           ],
+           "to": [
+            214,
+            90
+           ],
+           "kind": "vel",
+           "label": "<i>v</i>"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "result": "<i>P</i><sub>inst</sub> = <i>F</i><sub>∥</sub><i>v</i> = <i>Fv</i> cos <i>θ</i>",
+     "sheet": true,
+     "symbols": [
+      {
+       "sym": "<i>P</i><sub>inst</sub>",
+       "means": "power of the force at one moment",
+       "unit": "W"
+      },
+      {
+       "sym": "<i>F</i><sub>∥</sub>",
+       "means": "part of the force along the velocity",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>F</i>",
+       "means": "size of the force",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>v</i>",
+       "means": "speed at that moment",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>θ</i>",
+       "means": "angle between the force and the velocity",
+       "unit": "degrees"
+      }
+     ],
+     "when": "<p>The force is constant. Use the speed at the moment you care about.</p>",
+     "sense": "<p>Along the motion, cos 0° = 1, so <i>P</i> = <i>Fv</i>. At 90°, cos 90° = 0: no work, so no power.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "A motor lifts a crate",
+     "problem": "<p>A motor’s rope lifts a crate of mass <i>m</i> straight up at constant speed <i>v</i>.</p><p>(a) Draw the forces on the crate. Derive the power of the rope’s pull.<br>(b) Find it for a 50 kg crate at 2 m/s.</p>",
+     "steps": [
+      "<p>Two forces act: the rope’s pull, <i>T</i>, up and gravity, <i>mg</i>, down. The velocity is constant, so they balance: <i>T</i> = <i>mg</i>.</p>",
+      "<p>The pull and the velocity both point up. So <i>θ</i> = 0° and cos 0° = 1.</p>",
+      "<p><i>P</i> = <i>Fv</i> cos <i>θ</i> = <i>Tv</i> = <i>mgv</i></p>",
+      "<p>(50 kg)(10 m/s<sup>2</sup>)(2 m/s) = 1,000 W</p>"
+     ],
+     "answer": "<p>(a) <i>P</i> = <i>mgv</i> (b) 1,000 W</p><p>Check: each second the crate rises 2 m, so the pull does (500 N)(2 m) = 1,000 J of work.</p>",
+     "answerFigures": [
+      {
+       "type": "fbd",
+       "body": "dot",
+       "alt": "Free-body diagram of the crate: the rope’s pull T up and the weight F g down, equally long. The acceleration is zero.",
+       "caption": "Constant speed: two equal arrows.",
+       "accel": 0,
+       "long": 56,
+       "forces": [
+        {
+         "label": "<i>T</i> (rope)",
+         "dir": 90,
+         "size": 1
+        },
+        {
+         "label": "<i>F</i><sub>g</sub> = <i>mg</i> (Earth)",
+         "dir": 270,
+         "size": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>You pull a sled with 50 N, at 37° above the ground. It moves at 2 m/s. What is the power of your pull? (cos 37° = 0.8, sin 37° = 0.6)</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A sled on level snow is pulled by a rope with 50 N at 37 degrees above the ground. A velocity arrow of 2 m/s points right.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 290,
+         "y": 110
+        },
+        {
+         "k": "block",
+         "x": 70,
+         "ground": 110,
+         "w": 60,
+         "h": 28,
+         "label": "sled"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          100,
+          96
+         ],
+         "to": [
+          180,
+          36
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 132,
+         "y": 54,
+         "text": "50 N",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           100,
+           96
+          ],
+          [
+           176,
+           96
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "angle",
+         "x": 100,
+         "y": 96,
+         "r": 36,
+         "from": 0,
+         "to": 37,
+         "label": "37°"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          200,
+          96
+         ],
+         "to": [
+          256,
+          96
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 228,
+         "y": 80,
+         "text": "2 m/s",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "80 W",
+      "100 W",
+      "60 W",
+      "25 W"
+     ],
+     "answer": 0,
+     "explain": "<p><b>(50 N)(2 m/s)(0.8) = 80 W.</b></p><ul><li>100 W uses the whole pull, but part of it points up.</li><li>60 W uses the sine: the part at 90° to the motion, which does no work.</li><li>25 W divides by the speed.</li></ul>"
+    },
+    {
+     "kind": "setups",
+     "more": true,
+     "title": "More <i>P</i><sub>inst</sub>: friction, a ramp, a tugboat, a ball on a string",
+     "intro": "<p>Find the force. Then find its angle with the velocity.</p>",
+     "items": [
+      {
+       "title": "Friction’s power is negative",
+       "situation": "<p>A box slides at 2 m/s. Friction on it is 30 N. What is friction’s power?</p>",
+       "setup": [
+        "<i>θ</i> = 180°, and cos 180° = −1",
+        "<i>P</i> = (30 N)(2 m/s)(−1) = −60 W"
+       ],
+       "note": "<p>The minus sign means friction takes energy <em>away</em> from the box: 60 J each second.</p>"
+      },
+      {
+       "title": "Up a ramp at constant speed",
+       "situation": "<p>A rope pulls a 20 kg crate up a frictionless 30° ramp at a constant 3 m/s. The rope is parallel to the ramp. What is the power of its pull? (sin 30° = 0.5)</p>",
+       "setup": [
+        "<i>T</i> = <i>mg</i> sin 30° = (200 N)(0.5) = 100 N",
+        "<i>P</i> = <i>Tv</i> = (100 N)(3 m/s) = 300 W"
+       ],
+       "note": "<p>The pull balances the part of gravity down the ramp (topic 2.2). It points along the velocity, so <i>P</i> = <i>Tv</i>.</p>"
+      },
+      {
+       "title": "A tugboat at constant speed",
+       "situation": "<p>A tugboat pulls a barge with a level rope at a constant 3 m/s. The water drags back on the barge with 2,000 N. What is the power of the rope’s pull?</p>",
+       "setup": [
+        "constant velocity: pull = drag = 2,000 N",
+        "<i>P</i> = (2,000 N)(3 m/s) = 6,000 W"
+       ],
+       "note": "<p>The barge isn’t speeding up, but the pull still needs power, because the drag keeps taking energy away.</p>"
+      },
+      {
+       "title": "A ball on a string",
+       "situation": "<p>A string whirls a ball in a level circle at constant speed. What is the power of its pull?</p>",
+       "setup": [
+        "pull: toward the center.  velocity: along the circle",
+        "<i>θ</i> = 90°, so <i>P</i> = 0"
+       ],
+       "note": "<p>No power, so the ball’s speed doesn’t change (topic 3.2).</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Same push, more and more power",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same cart at three moments. Each time the push on it is the same 10 N to the right. Its speed is 2 m/s, then 4 m/s, then 6 m/s.",
+       "caption": "One cart, three moments. The push stays 10 N. There is no friction.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 300,
+         "y": 40
+        },
+        {
+         "k": "cart",
+         "x": 90,
+         "ground": 40,
+         "w": 56
+        },
+        {
+         "k": "arrow",
+         "from": [
+          20,
+          18
+         ],
+         "to": [
+          62,
+          18
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          126,
+          18
+         ],
+         "to": [
+          154,
+          18
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 162,
+         "y": 18,
+         "text": "2 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 300,
+         "y": 100
+        },
+        {
+         "k": "cart",
+         "x": 90,
+         "ground": 100,
+         "w": 56
+        },
+        {
+         "k": "arrow",
+         "from": [
+          20,
+          78
+         ],
+         "to": [
+          62,
+          78
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          126,
+          78
+         ],
+         "to": [
+          182,
+          78
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 190,
+         "y": 78,
+         "text": "4 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "ground",
+         "x1": 10,
+         "x2": 300,
+         "y": 160
+        },
+        {
+         "k": "cart",
+         "x": 90,
+         "ground": 160,
+         "w": 56
+        },
+        {
+         "k": "arrow",
+         "from": [
+          20,
+          138
+         ],
+         "to": [
+          62,
+          138
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          126,
+          138
+         ],
+         "to": [
+          210,
+          138
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 218,
+         "y": 138,
+         "text": "6 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 4,
+         "text": "10 N",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 64,
+         "text": "10 N",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 41,
+         "y": 124,
+         "text": "10 N",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>The cart speeds up, so each second it covers more meters. The same push then does more work each second.</p><p>Multiply 10 N by each speed: 20 W, then 40 W, then 60 W.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Keep pushing",
+     "intro": "<p>A 5 kg cart starts from rest. There is no friction. The dashed line is the average power from the start until now.</p>",
+     "params": [
+      {
+       "id": "t",
+       "label": "Time",
+       "sym": "<i>t</i>",
+       "min": 0,
+       "max": 4,
+       "step": 0.4,
+       "value": 0,
+       "unit": "s"
+      },
+      {
+       "id": "F",
+       "label": "Your push",
+       "sym": "<i>F</i>",
+       "min": 0,
+       "max": 10,
+       "step": 5,
+       "value": 10,
+       "unit": "N"
+      }
+     ],
+     "values": [
+      {
+       "id": "v",
+       "label": "Speed now",
+       "sym": "<i>v</i>",
+       "expr": "F*t/5",
+       "unit": "m/s",
+       "digits": 1
+      },
+      {
+       "id": "p",
+       "label": "Power now",
+       "sym": "<i>Fv</i>",
+       "expr": "F*v",
+       "unit": "W",
+       "digits": 0
+      },
+      {
+       "id": "avg",
+       "label": "Average power so far",
+       "sym": "<i>P</i><sub>avg</sub>",
+       "expr": "p/2",
+       "unit": "W",
+       "digits": 0
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Power against time: a straight line that starts at zero and rises. At {t|1} s the power is {p|0} W. A dashed level line marks the average power so far.",
+       "xLabel": "Time (s)",
+       "yLabel": "Power (W)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 80,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80
+        ]
+       },
+       "curves": [
+        {
+         "name": "power now",
+         "var": "s",
+         "y": "F*F*s/5"
+        },
+        {
+         "name": "average so far",
+         "var": "s",
+         "y": "F*F*t/10",
+         "from": "0",
+         "to": "t",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "t",
+         "y": "p",
+         "text": "now"
+        }
+       ]
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": true,
+       "alt": "A cart on a level track at {t|1} s. The push arrow stands for {F|0} N. The velocity arrow stands for {v|1} m/s and grows with time.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 360,
+         "y": 60
+        },
+        {
+         "k": "cart",
+         "x": "=76+9*F*t*t/10",
+         "ground": 60,
+         "w": 56
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=48+9*F*t*t/10-4*F",
+          38
+         ],
+         "to": [
+          "=48+9*F*t*t/10",
+          38
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          "=112+9*F*t*t/10",
+          38
+         ],
+         "to": [
+          "=112+9*F*t*t/10+10*v",
+          38
+         ],
+         "kind": "vel"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "t",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>At 0 s you push, but nothing moves yet. So the power is zero.</p>",
+      "<p>Press Play. The power climbs to 80 W, but the average is only 40 W.</p>",
+      "<p>Stay at 4 s and cut the push to 5 N. Half the push and half the speed make a quarter of the power: 20 W.</p>"
+     ]
+    },
+    {
+     "kind": "example",
+     "title": "A car speeds up",
+     "problem": "<p>A constant net force takes a 1,000 kg car from rest to 20 m/s in 5 s. Find that force’s (a) average power and (b) power at 5 s.</p>",
+     "steps": [
+      "<p><b>Average:</b> the net force’s work is the <i>K</i> the car gains (topic 3.2). <i>W</i> = ½(1,000 kg)(20 m/s)<sup>2</sup> = 200,000 J.</p>",
+      "<p><i>P</i><sub>avg</sub> = <i>W</i>/Δ<i>t</i> = (200,000 J)/(5 s) = 40,000 W</p>",
+      "<p><b>At 5 s:</b> you need the force. <i>a</i> = (20 m/s)/(5 s) = 4 m/s<sup>2</sup>, so <i>F</i> = <i>ma</i> = (1,000 kg)(4 m/s<sup>2</sup>) = 4,000 N.</p>",
+      "<p><i>P</i><sub>inst</sub> = <i>Fv</i> = (4,000 N)(20 m/s) = 80,000 W</p>"
+     ],
+     "answer": "<p>(a) 40,000 W (b) 80,000 W</p><p>The average is half, because the average speed was half the final speed.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: using the final speed for average power",
+     "html": "<p><i>Fv</i> with the final speed gives the power at the <em>end</em>. For the average, divide total energy by total time.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A constant push speeds up a cart. There is no friction. At speed <i>v</i>, the push’s power is <i>P</i>. What is its power at speed 2<i>v</i>?</p>",
+     "choices": [
+      "<i>P</i>, because the push is constant",
+      "4<i>P</i>, because the speed is squared",
+      "2<i>P</i>, because power is force × speed",
+      "<i>P</i>/2, because it covers each meter faster"
+     ],
+     "answer": 2,
+     "explain": "<p><b>In <i>P</i> = <i>Fv</i>, the force is the same and the speed doubled. So the power doubled.</b></p><ul><li><i>P</i>: a constant push doesn’t mean constant power.</li><li>4<i>P</i> mixes this up with kinetic energy, ½<i>mv</i><sup>2</sup>.</li><li><i>P</i>/2: less time for each meter means <em>more</em> power.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Calculate”:</b> A stretch of time? Use <i>P</i><sub>avg</sub> = Δ<i>E</i>/Δ<i>t</i>. One moment? Use <i>P</i><sub>inst</sub> = <i>Fv</i> cos <i>θ</i>.</li><li><b>“Derive”:</b> start from an equation on the sheet. Say why you replace the force: “constant speed, so <i>T</i> = <i>mg</i>.”</li><li><b>“Compare”:</b> talk about energy <em>and</em> time. “Same work in half the time, so twice the average power.”</li><li><b>Graphs:</b> the slope of energy against time is the power.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "more": true,
+     "title": "Same power: heavy and slow, or light and fast",
+     "intro": "<p>A <b>winch</b> is a motor that winds up a rope. This one lifts at constant speed, so it pulls with <i>mg</i>. Its power is <i>P</i> = <i>mgv</i>.</p>",
+     "params": [
+      {
+       "id": "m",
+       "label": "Load",
+       "sym": "<i>m</i>",
+       "min": 20,
+       "max": 100,
+       "step": 20,
+       "value": 20,
+       "unit": "kg"
+      },
+      {
+       "id": "P",
+       "label": "Power of the winch",
+       "sym": "<i>P</i>",
+       "min": 600,
+       "max": 1800,
+       "step": 600,
+       "value": 600,
+       "unit": "W"
+      }
+     ],
+     "values": [
+      {
+       "id": "T",
+       "label": "Pull on the load",
+       "sym": "<i>mg</i>",
+       "expr": "10*m",
+       "unit": "N",
+       "digits": 0
+      },
+      {
+       "id": "v",
+       "label": "Lifting speed",
+       "sym": "<i>P</i>/(<i>mg</i>)",
+       "expr": "P/T",
+       "unit": "m/s",
+       "digits": 2
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Lifting speed against load for a {P|0} W winch: a curve that falls as the load grows. At {m|0} kg the speed is {v|2} m/s.",
+       "xLabel": "Load (kg)",
+       "yLabel": "Lifting speed (m/s)",
+       "x": {
+        "min": 0,
+        "max": 100,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80,
+         100
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 9,
+        "ticks": [
+         0,
+         3,
+         6,
+         9
+        ]
+       },
+       "curves": [
+        {
+         "name": "this power",
+         "y": "P/(10*x)",
+         "from": "20",
+         "to": "100"
+        }
+       ],
+       "points": [
+        {
+         "x": "m",
+         "y": "v",
+         "text": "now"
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "m",
+      "seconds": 4
+     },
+     "notice": [
+      "<p>Go from 20 kg to 40 kg. The pull doubles, so the speed is cut in half: 3 m/s, then 1.5 m/s.</p>",
+      "<p>Stay at 40 kg and raise the power to 1,200 W. The speed doubles, back to 3 m/s.</p>"
+     ]
+    },
+    {
+     "kind": "example",
+     "more": true,
+     "title": "Energy from a power graph: use the area",
+     "problem": "<p>This is the 5 kg cart from the demonstration, pushed from rest with 10 N. How much energy does the push give it in 4 s?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Power against time: a straight line from zero at 0 s to 80 W at 4 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "Power (W)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 80,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           80
+          ]
+         ],
+         "mode": "line"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>If power is steady, energy = power × time: height × width, an area. The area also works when power changes.</p>",
+      "<p>The shape under the line is a triangle: ½ × base × height = ½(4 s)(80 W) = 160 J.</p>",
+      "<p><b>Check:</b> at 4 s the cart’s speed is 8 m/s. <i>K</i> = ½(5 kg)(8 m/s)<sup>2</sup> = 160 J. It matches.</p>"
+     ],
+     "answer": "<p>160 J. The area under a power–time graph is the energy.</p>"
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<b>Power</b> is how fast energy moves in, moves out or changes type. 1 watt = 1 joule each second.",
+  "Over a stretch of time: <i>P</i><sub>avg</sub> = Δ<i>E</i>/Δ<i>t</i> = <i>W</i>/Δ<i>t</i>.",
+  "The slope of an energy–time graph is the power.",
+  "At one moment: <i>P</i><sub>inst</sub> = <i>F</i><sub>∥</sub><i>v</i> = <i>Fv</i> cos <i>θ</i>.",
+  "Lifting at constant speed, the pull is <i>mg</i>, so <i>P</i> = <i>mgv</i>.",
+  "Same push, more speed: more power."
+ ],
+ "vocab": [
+  {
+   "term": "power",
+   "def": "The rate at which energy moves in, moves out or changes type."
+  },
+  {
+   "term": "average power",
+   "def": "Energy ÷ time, over a whole stretch of time."
+  },
+  {
+   "term": "instantaneous power",
+   "def": "The power at one moment."
+  },
+  {
+   "term": "watt (W)",
+   "def": "The unit of power: 1 joule each second."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What does power tell you? How do you find the average, and in what unit?</p>",
+   "a": "<p>How fast energy moves or changes type. <i>P</i><sub>avg</sub> = Δ<i>E</i>/Δ<i>t</i> = <i>W</i>/Δ<i>t</i>, in watts (1 W = 1 J/s).</p>"
+  },
+  {
+   "q": "<p>Two motors lift the same box to the same height at constant speed. One takes half the time. Compare their work and power.</p>",
+   "a": "<p>Same work, <i>mgh</i>. The faster one has twice the power: the same energy in half the time.</p>"
+  },
+  {
+   "q": "<p>A ball falls. The ball–Earth system keeps the same total energy. Is there still power?</p>",
+   "a": "<p>Yes. Potential energy turns into kinetic energy, and energy changing type counts.</p>"
+  },
+  {
+   "q": "<p>Why is a constant force’s power equal to <i>F</i><sub>∥</sub><i>v</i>? What if the force is at 90° to the velocity?</p>",
+   "a": "<p>Its work is <i>F</i><sub>∥</sub><i>d</i>. Divide by time, and <i>d</i>/Δ<i>t</i> is the speed. At 90°, <i>F</i><sub>∥</sub> = 0, so the power is zero.</p>"
+  },
+  {
+   "q": "<p>A motor lifts a load of mass <i>m</i> at constant speed <i>v</i>. What is its power, and why?</p>",
+   "a": "<p><i>P</i> = <i>mgv</i>. At constant speed the forces balance, so the pull is <i>mg</i>.</p>"
+  },
+  {
+   "q": "<p>A constant force <i>F</i> speeds up a cart from rest, with no friction. How does the force’s power change? Is its average <i>F</i> times the final speed?</p>",
+   "a": "<p>It grows steadily from zero, because <i>P</i> = <i>Fv</i> and the speed grows steadily. So no: the average is only half the final power.</p>"
+  },
+  {
+   "q": "<p>On a graph of energy against time, how do you read the power?</p>",
+   "a": "<p>It’s the slope. Steeper means more power, and flat means zero.</p>"
+  }
+ ]
+}

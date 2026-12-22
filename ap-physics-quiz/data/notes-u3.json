@@ -1,0 +1,156 @@
+[
+ {
+  "topic": "3.1",
+  "unit": 3,
+  "summary": "Translational kinetic energy is the energy an object has because it moves from place to place. Exam questions change the speed or the mass and ask what happens to <i>K</i>, compare two objects, or ask what different observers measure. It is also the first step in most energy problems.",
+  "mustKnow": [
+   "<i>K</i> = ½<i>mv</i><sup>2</sup>. Mass in kilograms and speed in m/s give joules: 1 J = 1 N·m = 1 kg·m<sup>2</sup>/s<sup>2</sup>. Square the speed first, then multiply.",
+   "Where it comes from: a net force <i>F</i> = <i>ma</i> pushes an object from rest over a distance <i>d</i>. With <i>v</i><sup>2</sup> = 2<i>ad</i>, the energy put in is <i>Fd</i> = ½<i>mv</i><sup>2</sup>. So the same net force over the same distance gives a light cart and a heavy cart the same <i>K</i>; the light one is just faster.",
+   "The speed is squared; the mass is not. Twice the mass gives 2 times <i>K</i>. Twice the speed gives 4 times <i>K</i>, so with the same braking force a car needs 4 times the distance to stop.",
+   "<i>K</i> is a scalar: no direction, and never negative. It is zero only when the object is at rest. The total for several objects is the plain sum, even if they move in opposite directions.",
+   "Use the whole speed, <i>v</i><sup>2</sup> = <i>v</i><sub>x</sub><sup>2</sup> + <i>v</i><sub>y</sub><sup>2</sup>. A ball thrown at an angle still moves sideways at the top of its path, so its <i>K</i> there is not zero.",
+   "Speed depends on the reference frame, so <i>K</i> does too. A bag on your lap in a moving bus has zero <i>K</i> measured from the bus, but not from the sidewalk. Both answers are right. If no frame is named, use the ground.",
+   "Example: a 1,000 kg car speeds up from 20 m/s to 30 m/s. <i>K</i> goes from ½(1,000 kg)(20 m/s)<sup>2</sup> = 200,000 J to ½(1,000 kg)(30 m/s)<sup>2</sup> = 450,000 J, so Δ<i>K</i> = 250,000 J.",
+   "Example: a 0.40 kg ball is thrown at 10 m/s, 37° above the horizontal (cos 37° = 0.80). At launch, <i>K</i> = ½(0.40 kg)(10 m/s)<sup>2</sup> = 20 J. At the top only <i>v</i><sub>x</sub> = 8.0 m/s is left, so <i>K</i> = ½(0.40 kg)(8.0 m/s)<sup>2</sup> = 13 J."
+  ],
+  "formulas": [
+   "<i>K</i> = ½<i>mv</i><sup>2</sup> (any object moving at speed <i>v</i>; on the equation sheet)",
+   "Δ<i>K</i> = ½<i>mv</i><sup>2</sup> − ½<i>m</i><i>v</i><sub>0</sub><sup>2</sup> (find each <i>K</i>, then subtract; negative if the object slows down)",
+   "<i>v</i> = √(2<i>K</i>/<i>m</i>) (working backward from the energy to the speed)",
+   "<i>K</i><sub>2</sub>/<i>K</i><sub>1</sub> = (<i>m</i><sub>2</sub>/<i>m</i><sub>1</sub>)(<i>v</i><sub>2</sub>/<i>v</i><sub>1</sub>)<sup>2</sup> (comparing two objects, or one object before and after)"
+  ],
+  "traps": [
+   "Saying twice the speed gives twice the <i>K</i>. Fix: square the factor. 2 times the speed is 4 times the <i>K</i>, and 1.10 times the speed is 1.21 times the <i>K</i>.",
+   "Squaring the change in speed to find Δ<i>K</i>. Fix: find ½<i>mv</i><sup>2</sup> at each speed, then subtract.",
+   "Giving <i>K</i> a minus sign or a direction for an object moving left. Fix: the square removes the sign; <i>K</i> is only an amount.",
+   "Saying <i>K</i> is zero at the top of every throw. Fix: that is true only for a ball thrown straight up. Otherwise <i>v</i><sub>x</sub> is left.",
+   "Leaving the mass in grams or the speed in km/h. Fix: convert first (150 g = 0.150 kg; 72 km/h = 20 m/s)."
+  ],
+  "tip": "To justify a comparison, say what stays the same and what is squared: “The mass is the same and the speed doubled. In <i>K</i> = ½<i>mv</i><sup>2</sup> the speed is squared, so <i>K</i> is 4 times as large.” For a sketch, <i>K</i> against <i>v</i> is a curve that starts at zero and gets steeper; <i>K</i> against <i>m</i>, at one speed, is a straight line through zero."
+ },
+ {
+  "topic": "3.2",
+  "unit": 3,
+  "summary": "Work is energy that a force moves into or out of a system. Exam questions ask for the work of one force or of all of them, read work from a force graph, use the work–energy theorem to find a speed or a distance, and ask which forces’ work depends on the path.",
+  "mustKnow": [
+   "Work is a scalar, in joules, and its sign tells which way the energy goes. Positive: the force has a part along the motion and adds energy. Negative: it has a part against the motion and takes energy out.",
+   "<i>W</i> = <i>F</i><sub>∥</sub><i>d</i> = <i>Fd</i> cos <i>θ</i>, where <i>θ</i> is the angle between the force and the displacement. Only <i>F</i><sub>∥</sub>, the part along the displacement, does work.",
+   "A force at 90° to the motion does zero work. It can turn an object without changing its <i>K</i>: the tension on a ball in uniform circular motion never changes its speed.",
+   "Work–energy theorem: Δ<i>K</i> = Σ<i>W</i>. Find the work of every force on the object and add with signs. Positive net work: it speeds up. Negative: it slows down. Zero: the starting and final speeds are the same.",
+   "When the force changes, the work is the area under a graph of <i>F</i><sub>∥</sub> against displacement; area below the axis is negative. A pull that rises steadily from 0 to 20 N over 0.20 m does ½(0.20 m)(20 N) = 2.0 J.",
+   "Gravity and ideal springs are conservative: their work depends only on the start and the end, so it is zero for a round trip. Friction and air resistance are nonconservative: their work depends on the path. Sliding friction turns <i>f</i><sub>k</sub> × (path length) of mechanical energy into thermal energy and sound.",
+   "Measure <i>d</i> at the point where the force acts. If the object keeps its shape, that point and the center of mass move the same distance. If you squeeze a spring against a wall, use the distance your hand moves; your work is then stored, not turned into <i>K</i>.",
+   "Example: a 50 N rope at 37° above the floor pulls a 10 kg box 4.0 m from rest, against 20 N of friction (cos 37° = 0.80). Rope: (50 N)(4.0 m)(0.80) = 160 J. Friction: −(20 N)(4.0 m) = −80 J. Gravity and the normal force: 0. So Δ<i>K</i> = 80 J and <i>v</i> = 4.0 m/s."
+  ],
+  "formulas": [
+   "<i>W</i> = <i>F</i><sub>∥</sub><i>d</i> = <i>Fd</i> cos <i>θ</i> (constant force; <i>θ</i> between force and displacement; on the equation sheet)",
+   "Δ<i>K</i> = Σ<i>W</i> (work–energy theorem: every force on one object that moves as a whole; on the equation sheet)",
+   "<i>W</i> = area under a graph of <i>F</i><sub>∥</sub> against displacement (any force, constant or changing)",
+   "<i>W</i><sub>g</sub> = −<i>mg</i>Δ<i>y</i> (gravity’s work near a planet’s surface, for any path; positive when the object goes down)",
+   "Δ<i>E</i><sub>mech</sub> = −<i>f</i><sub>k</sub><i>d</i> (mechanical energy dissipated by sliding friction; <i>d</i> is the length of the path, straight or curved)",
+   "<i>d</i> = ½<i>m</i><i>v</i><sub>0</sub><sup>2</sup>/<i>F</i> (distance to stop when a constant net force <i>F</i> acts against the motion)"
+  ],
+  "traps": [
+   "Using a ramp’s angle as <i>θ</i>. Fix: <i>θ</i> is between the force and the displacement. For gravity on a block sliding down a 30° ramp it is 60°. Check: the work must equal <i>mg</i> × the drop in height.",
+   "Setting Δ<i>K</i> equal to the work of one force. Fix: Δ<i>K</i> is the net work, so list every force first. A crate lifted at constant speed has zero net work.",
+   "Leaving out the minus sign for friction. Fix: sliding friction on the box points against its motion, so <i>θ</i> = 180° and <i>W</i> = −<i>f</i><sub>k</sub><i>d</i>.",
+   "Saying you do work on a bag you carry across a level floor at constant velocity. Fix: your force is up and the motion is sideways, so <i>W</i> = 0.",
+   "Taking the area under a net-force graph as the final <i>K</i>. Fix: the area is the change; add the <i>K</i> it started with.",
+   "Saying friction does zero work over a round trip. Fix: that is true only for conservative forces. Friction points against the motion both ways, so its work adds up."
+  ],
+  "tip": "Start a derivation with Δ<i>K</i> = Σ<i>W</i>, then say which forces do no work and why (“the normal force is perpendicular to the displacement”). To justify a change in speed, give every link: “The net work is negative, so <i>K</i> decreases, so the block slows down.” For a graph, write “work = area” and show the shapes you used."
+ },
+ {
+  "topic": "3.3",
+  "unit": 3,
+  "summary": "Potential energy is stored in how the objects of a system are arranged: a ball above Earth, a squeezed spring, two planets. Exam questions ask for the change in <i>U</i>, what doubling a stretch or a distance does to it, why <i>U</i><sub>G</sub> is negative, and what a graph of <i>U</i> looks like.",
+  "mustKnow": [
+   "Potential energy belongs to a system of two or more objects that interact only through conservative forces (gravity, ideal springs). It is a scalar that depends only on the objects’ positions. One object alone has none, and friction has no potential energy.",
+   "Δ<i>U</i> = −<i>W</i>, where <i>W</i> is the work done by the conservative force. When gravity or a spring does positive work, <i>U</i> drops. When you lift a book, gravity does negative work and <i>U</i> rises.",
+   "Near a planet’s surface, Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i>, where Δ<i>y</i> is the change in height: + up, − down. The path does not matter. You choose the height where <i>U</i><sub>g</sub> is zero, so <i>U</i><sub>g</sub> can be negative; every choice gives the same Δ<i>U</i><sub>g</sub>.",
+   "An ideal spring stores <i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>, with Δ<i>x</i> measured from the relaxed length. Stretching and squeezing by the same amount store the same energy. The ½ comes from the triangle under the graph of force against stretch.",
+   "Two roughly spherical masses at any distance: <i>U</i><sub>G</sub> = −<i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i>, with <i>r</i> between their centers. Zero is infinitely far apart, so <i>U</i><sub>G</sub> is negative anywhere closer. Moving them apart raises <i>U</i><sub>G</sub> toward zero.",
+   "With three or more objects, find <i>U</i> for every pair and add: three stars make three pairs. A block on a hanging spring has <i>U</i><sub>g</sub> (block and Earth) and <i>U</i><sub>s</sub> (block and spring).",
+   "Example: a relaxed spring has <i>k</i> = 500 N/m. Stretching it 0.10 m stores ½(500 N/m)(0.10 m)<sup>2</sup> = 2.5 J. At 0.20 m it stores 10 J. So the second 0.10 m takes 7.5 J, three times as much as the first.",
+   "Example: a probe–planet system has <i>U</i><sub>G</sub> = −8.0 × 10<sup>9</sup> J when the centers are <i>r</i> apart. At 2<i>r</i> it is half as negative: −4.0 × 10<sup>9</sup> J. So Δ<i>U</i><sub>G</sub> = +4.0 × 10<sup>9</sup> J, and gravity did −4.0 × 10<sup>9</sup> J of work."
+  ],
+  "formulas": [
+   "Δ<i>U</i><sub>g</sub> = <i>mg</i>Δ<i>y</i> (near a planet’s surface, where <i>g</i> hardly changes; on the equation sheet)",
+   "<i>U</i><sub>g</sub> = <i>mgy</i> (<i>y</i> is the height above the zero you chose)",
+   "<i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup> (ideal spring, Δ<i>x</i> from the relaxed length; on the equation sheet)",
+   "<i>U</i><sub>G</sub> = −<i>G</i><i>m</i><sub>1</sub><i>m</i><sub>2</sub>/<i>r</i> (two spheres at any distance, center to center; on the equation sheet)",
+   "Δ<i>U</i> = −<i>W</i> (<i>W</i> is the work done by the conservative force itself)",
+   "<i>U</i><sub>total</sub> = <i>U</i><sub>12</sub> + <i>U</i><sub>13</sub> + <i>U</i><sub>23</sub> (three objects: one term for each pair)"
+  ],
+  "traps": [
+   "Writing “the ball has potential energy”. Fix: name the system: “the ball–Earth system has 40 J of potential energy.”",
+   "Using the length of a ramp as Δ<i>y</i>. Fix: use the change in height. 4.0 m along a 30° ramp is only (4.0 m) sin 30° = 2.0 m up.",
+   "Saying twice the stretch stores twice the energy. Fix: Δ<i>x</i> is squared, so it stores 4 times as much.",
+   "Squaring the extra stretch when a spring goes from one stretch to another. Fix: find ½<i>k</i>(Δ<i>x</i>)<sup>2</sup> at the start and at the end, each from the relaxed length, then subtract.",
+   "Thinking −12 J is more than −6 J. Fix: it is less. As two planets move apart, <i>U</i><sub>G</sub> goes up toward zero.",
+   "Using <i>mg</i>Δ<i>y</i> far from a planet, or <i>r</i><sup>2</sup> in <i>U</i><sub>G</sub>. Fix: far away <i>g</i> is weaker, so use <i>U</i><sub>G</sub>, which has <i>r</i>, not <i>r</i><sup>2</sup>. Double <i>r</i> and <i>U</i><sub>G</sub> is half as negative; the force is a quarter."
+  ],
+  "tip": "To justify a change in <i>U</i>, go from force to work to energy: “The ball moves the way gravity pulls, so gravity does positive work, so the potential energy of the ball–Earth system decreases.” Know the three sketches: <i>U</i><sub>g</sub> against height is a straight line, <i>U</i><sub>s</sub> against stretch is a bowl that touches zero at the relaxed length, and <i>U</i><sub>G</sub> against <i>r</i> climbs toward zero but stays negative."
+ },
+ {
+  "topic": "3.4",
+  "unit": 3,
+  "summary": "Energy is never created or destroyed: it changes from one type to another, or it moves into or out of a system. Exam questions ask you to choose a system, decide whether its mechanical energy is constant, and then find a speed, a height or a spring’s squeeze, often with bar charts or graphs of <i>K</i> and <i>U</i>.",
+  "mustKnow": [
+   "Choose the system first. Its total energy changes only by the energy that crosses its boundary: Δ<i>E</i><sub>system</sub> = <i>W</i>, the work done on it by outside forces. If you include every object that matters, <i>W</i> is zero and the total stays the same.",
+   "The system decides which energies you may use. An object alone can have only <i>K</i>. With Earth in the system there is <i>U</i><sub>g</sub>; with a spring in it there is <i>U</i><sub>s</sub>. Gravity or a spring force inside the system goes in as <i>U</i>, not as work.",
+   "Mechanical energy <i>K</i> + <i>U</i> is constant when two things are true: outside forces do no net work on the system, and no nonconservative forces, such as friction, act inside it. Then <i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>.",
+   "You can skip the middle. Without friction, a block sliding from rest down a height <i>h</i> reaches √(2<i>gh</i>) on any shape of ramp, whatever its mass. The normal force and the string of a swing do no work, because they are at 90° to the motion.",
+   "Sliding friction inside the system turns mechanical energy into thermal energy and sound: <i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub> + <i>f</i><sub>k</sub><i>d</i>, where <i>d</i> is the length of the path. The total energy is still constant; the mechanical part is smaller.",
+   "Energy and circular motion work together: energy gives the speed, then Σ<i>F</i> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i> gives a force. A small block that just makes it around a loop of radius <i>r</i> has <i>v</i><sup>2</sup> = <i>gr</i> at the top. So on a frictionless track, from rest, it must start at least 2.5<i>r</i> above the bottom of the loop.",
+   "Example: a 2.0 kg block slides from rest down an 8.0 m ramp that is 3.0 m high, with 3.0 N of friction (<i>g</i> = 10 m/s<sup>2</sup>). <i>U</i><sub>g</sub> at the top is (2.0 kg)(10 N/kg)(3.0 m) = 60 J. Friction takes (3.0 N)(8.0 m) = 24 J. That leaves <i>K</i> = 36 J, so <i>v</i> = 6.0 m/s. Without friction it would be 7.7 m/s.",
+   "Example: a spring (<i>k</i> = 400 N/m) is squeezed 0.20 m, so it stores ½(400 N/m)(0.20 m)<sup>2</sup> = 8.0 J. It launches a 1.0 kg block along a frictionless, level floor: ½(1.0 kg)<i>v</i><sup>2</sup> = 8.0 J, so <i>v</i> = 4.0 m/s. The block then climbs a frictionless ramp until <i>mgh</i> = 8.0 J, so <i>h</i> = 0.80 m (<i>g</i> = 10 m/s<sup>2</sup>)."
+  ],
+  "formulas": [
+   "<i>E</i><sub>mech</sub> = <i>K</i> + <i>U</i> (mechanical energy; <i>U</i> includes <i>U</i><sub>g</sub> and <i>U</i><sub>s</sub> if Earth and a spring are in the system)",
+   "<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub> (no net outside work, and no friction or other nonconservative forces inside)",
+   "<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> + <i>W</i> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub> + <i>f</i><sub>k</sub><i>d</i> (<i>W</i> is the work of outside forces; <i>f</i><sub>k</sub><i>d</i> is for surfaces that slide inside the system)",
+   "Δ<i>E</i><sub>system</sub> = <i>W</i> (all the energy in the system, thermal energy included)",
+   "<i>v</i> = √(<i>v</i><sub>0</sub><sup>2</sup> + 2<i>gh</i>) (no friction, after going down a height <i>h</i>; √(2<i>gh</i>) from rest)",
+   "½<i>k</i>(Δ<i>x</i>)<sup>2</sup> = ½<i>mv</i><sup>2</sup> (a spring launches a block from rest on a level, frictionless surface, so <i>v</i> = Δ<i>x</i>√(<i>k</i>/<i>m</i>))"
+  ],
+  "traps": [
+   "Writing <i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub> without checking. Fix: first look for friction, air resistance and outside pushes or pulls. If you find one, put its energy in.",
+   "Counting gravity as work and as <i>U</i><sub>g</sub> in the same equation. Fix: Earth inside the system means <i>U</i><sub>g</sub>; Earth outside means work.",
+   "Using the height for friction, or the ramp’s length for <i>U</i><sub>g</sub>. Fix: <i>mg</i>Δ<i>y</i> takes the change in height; <i>f</i><sub>k</sub><i>d</i> takes the length of the path.",
+   "Saying a heavier block is faster at the bottom of a frictionless ramp. Fix: <i>mgh</i> = ½<i>mv</i><sup>2</sup>, and <i>m</i> cancels.",
+   "Saying energy is “used up” by friction. Fix: say where it went: “mechanical energy became thermal energy and sound; the total is the same.”",
+   "Leaving out a type of energy. Fix: at the start and at the end, ask three questions: is it moving (<i>K</i>), is it above my zero (<i>U</i><sub>g</sub>), is a spring stretched or squeezed (<i>U</i><sub>s</sub>)?"
+  ],
+  "tip": "Name the system and both moments before you write an equation: “System: block, spring and Earth. Start: spring squeezed. End: highest point.” Then give the reason: “No outside force does work on the system and there is no friction, so its mechanical energy is constant.” In a bar chart, the starting bars plus the work must add up to the ending bars."
+ },
+ {
+  "topic": "3.5",
+  "unit": 3,
+  "summary": "Power is the rate at which energy is transferred or changes type. Exam questions compare the same job done in different times, find the power of a motor lifting at constant speed, and use <i>P</i> = <i>Fv</i> at one moment.",
+  "mustKnow": [
+   "Power says how fast, not how much. It is the energy that moves into or out of a system, or changes type inside it, each second. It is a scalar, in watts: 1 W = 1 J/s.",
+   "Average power is the energy divided by the time: <i>P</i><sub>avg</sub> = Δ<i>E</i>/Δ<i>t</i> = <i>W</i>/Δ<i>t</i>. Do the same work in half the time and the power doubles, but the work does not change.",
+   "Power at one moment: <i>P</i><sub>inst</sub> = <i>F</i><sub>∥</sub><i>v</i> = <i>Fv</i> cos <i>θ</i>, where <i>θ</i> is between the force and the velocity. Along the motion it is <i>Fv</i>; at 90° it is zero; against the motion it is negative, because the force takes energy out.",
+   "At constant velocity the forces balance. A motor lifting a load at constant speed pulls with <i>mg</i>, so <i>P</i> = <i>mgv</i>. A car at constant speed on a level road needs a forward force equal to the forces that resist it.",
+   "Under a constant net force, an object speeds up, so the net force’s power grows too. Starting from rest, the power begins at zero and is largest at the end, where it is twice the average.",
+   "Example: a 50 kg student climbs stairs 3.0 m high in 5.0 s (<i>g</i> = 10 m/s<sup>2</sup>). Δ<i>U</i><sub>g</sub> = (50 kg)(10 N/kg)(3.0 m) = 1,500 J, so <i>P</i><sub>avg</sub> = (1,500 J)/(5.0 s) = 300 W. In 2.5 s it is the same 1,500 J, but 600 W.",
+   "Example: a constant net force takes a 1,200 kg car from rest to 20 m/s in 8.0 s. <i>K</i> = ½(1,200 kg)(20 m/s)<sup>2</sup> = 240,000 J, so the average power is 30,000 W. The net force is <i>ma</i> = (1,200 kg)(2.5 m/s<sup>2</sup>) = 3,000 N, so at the end the power is (3,000 N)(20 m/s) = 60,000 W."
+  ],
+  "formulas": [
+   "<i>P</i><sub>avg</sub> = <i>W</i>/Δ<i>t</i> = Δ<i>E</i>/Δ<i>t</i> (over a time interval; on the equation sheet)",
+   "<i>P</i><sub>inst</sub> = <i>F</i><sub>∥</sub><i>v</i> = <i>Fv</i> cos <i>θ</i> (at one moment, or the whole time if <i>F</i> and <i>v</i> are constant; on the equation sheet)",
+   "<i>P</i> = <i>mgv</i> (lifting straight up at constant speed)",
+   "<i>W</i> = <i>P</i>Δ<i>t</i> (constant or average power; energy delivered in a time Δ<i>t</i>)"
+  ],
+  "traps": [
+   "Saying the more powerful motor does more work. Fix: compare the work and the time separately. For the same lift, both motors do the same work; the more powerful one takes less time.",
+   "Using the final speed in <i>Fv</i> to get the average power. Fix: <i>Fv</i> is the power at that moment. For an average, use the total work divided by the time.",
+   "Using the whole force when it is slanted. Fix: use the part along the velocity. A 50 N pull at 37° on a sled moving at 2.0 m/s gives (50 N)(0.80)(2.0 m/s) = 80 W, not 100 W.",
+   "Using <i>P</i> = <i>mgv</i> while the load speeds up. Fix: then the pull is more than <i>mg</i>. Find it from Σ<i>F</i> = <i>ma</i> first.",
+   "Leaving minutes or kilowatts in the numbers. Fix: change to seconds and watts first (1 min = 60 s, 1 kW = 1,000 W).",
+   "Mixing up the two W’s. Fix: italic <i>W</i> is work, in joules; plain W is the unit watt."
+  ],
+  "tip": "First decide whether the question wants an average (you know a time) or one moment (you know a speed). To compare two motors, write one sentence about the work and one about the time: “Both raise the same load by the same height at constant speed, so they do the same work. Motor A takes half the time, so its power is twice as large.”"
+ }
+]

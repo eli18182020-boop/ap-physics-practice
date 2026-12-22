@@ -1,0 +1,3242 @@
+{
+ "topic": "3.4",
+ "unit": 3,
+ "title": "Conservation of Energy",
+ "v": 3,
+ "minutes": 18,
+ "intro": "<p>At the top of its first hill, a roller coaster barely moves. Seconds later, it’s flying. There’s no engine on board.</p><p>So where does the speed come from? And why is the first hill the tallest? One idea answers both.</p>",
+ "goals": [
+  "Name the kinds of energy a system can have.",
+  "Use energy to find a speed, a height or a spring’s squeeze.",
+  "Choose a system, and tell whether its energy changes.",
+  "Draw and read energy bar charts and graphs.",
+  "Say where the energy goes when there’s friction."
+ ],
+ "before": [
+  "2.8",
+  "3.1",
+  "3.2",
+  "3.3"
+ ],
+ "sections": [
+  {
+   "title": "What energy can a system have?",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three systems, each with a dashed outline. Left: a falling ball alone; the ground is outside the outline. Middle: a falling ball and Earth, both inside the outline. Right: a sliding block and the spring behind it, inside one outline; the wall is outside.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 4,
+         "x2": 104,
+         "y": 118
+        },
+        {
+         "k": "ball",
+         "x": 54,
+         "y": 32,
+         "r": 11
+        },
+        {
+         "k": "arrow",
+         "from": [
+          54,
+          43
+         ],
+         "to": [
+          54,
+          70
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           28,
+           12
+          ],
+          [
+           80,
+           12
+          ],
+          [
+           80,
+           80
+          ],
+          [
+           28,
+           80
+          ],
+          [
+           28,
+           12
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 54,
+         "y": 138,
+         "text": "Earth",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 120,
+         "x2": 216,
+         "y": 118
+        },
+        {
+         "k": "ball",
+         "x": 168,
+         "y": 32,
+         "r": 11
+        },
+        {
+         "k": "arrow",
+         "from": [
+          168,
+          43
+         ],
+         "to": [
+          168,
+          70
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           114,
+           12
+          ],
+          [
+           222,
+           12
+          ],
+          [
+           222,
+           150
+          ],
+          [
+           114,
+           150
+          ],
+          [
+           114,
+           12
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 168,
+         "y": 138,
+         "text": "Earth",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 236,
+         "y1": 76,
+         "y2": 118,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 236,
+         "x2": 344,
+         "y": 118
+        },
+        {
+         "k": "spring",
+         "from": [
+          236,
+          102
+         ],
+         "to": [
+          280,
+          102
+         ],
+         "coils": 6,
+         "width": 7
+        },
+        {
+         "k": "block",
+         "x": 296,
+         "ground": 118,
+         "w": 32,
+         "h": 32
+        },
+        {
+         "k": "arrow",
+         "from": [
+          312,
+          102
+         ],
+         "to": [
+          338,
+          102
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           240,
+           72
+          ],
+          [
+           342,
+           72
+          ],
+          [
+           342,
+           126
+          ],
+          [
+           240,
+           126
+          ],
+          [
+           240,
+           72
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 54,
+         "y": 172,
+         "text": "<b>ball alone</b>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 168,
+         "y": 172,
+         "text": "<b>ball and Earth</b>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 290,
+         "y": 172,
+         "text": "<b>block and spring</b>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 54,
+         "y": 190,
+         "text": "only <i>K</i>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 168,
+         "y": 190,
+         "text": "<i>K</i> and <i>U</i><sub>g</sub>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 290,
+         "y": 190,
+         "text": "<i>K</i> and <i>U</i><sub>s</sub>",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ],
+       "caption": "Each dashed line marks a <b>system</b>: what you choose to study. Green arrows show motion."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>What’s in your system decides which energies you count.</p><ul><li><b>Ball alone:</b> one object can have only kinetic energy, <i>K</i>, however high it is.</li><li><b>Ball and Earth:</b> gravity acts between them. So they can also store potential energy, <i>U</i><sub>g</sub>.</li><li><b>Block and spring:</b> the spring can change shape and then spring back. So they can also store spring energy, <i>U</i><sub>s</sub>.</li></ul>"
+    },
+    {
+     "kind": "equation",
+     "items": [
+      {
+       "eq": "mechanical energy = <i>K</i> + <i>U</i>",
+       "sheet": false,
+       "say": "<p>Add up every kind your system has.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "more": true,
+     "title": "Quick check: which system can’t store energy?",
+     "q": "<p>Which of these systems can have <b>only</b> kinetic energy?</p>",
+     "choices": [
+      "A ball in the air and Earth",
+      "The moon and Earth",
+      "A roller coaster car alone, at the top of a hill",
+      "A toy car and the squeezed spring behind it"
+     ],
+     "answer": 2,
+     "explain": "<p><b>One object alone has no potential energy, however high it is.</b></p><ul><li>Ball and Earth, moon and Earth: gravity acts between the two, so they share potential energy.</li><li>Car and spring: a squeezed spring stores energy.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Energy trades places",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A 2 kg ball at three moments of a fall. Top: at rest, 5 m above the floor. Halfway: 2.5 m above the floor, moving down. Just before landing: moving down at 10 m/s, with a longer arrow.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 330,
+         "y": 176
+        },
+        {
+         "k": "ball",
+         "x": 50,
+         "y": 36,
+         "r": 10
+        },
+        {
+         "k": "measure",
+         "from": [
+          50,
+          176
+         ],
+         "to": [
+          50,
+          46
+         ]
+        },
+        {
+         "k": "text",
+         "x": 58,
+         "y": 111,
+         "text": "5 m",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 68,
+         "y": 36,
+         "text": "at rest",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 160,
+         "y": 101,
+         "r": 10
+        },
+        {
+         "k": "measure",
+         "from": [
+          160,
+          176
+         ],
+         "to": [
+          160,
+          111
+         ]
+        },
+        {
+         "k": "text",
+         "x": 168,
+         "y": 143,
+         "text": "2.5 m",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          182,
+          88
+         ],
+         "to": [
+          182,
+          116
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "ball",
+         "x": 264,
+         "y": 166,
+         "r": 10
+        },
+        {
+         "k": "arrow",
+         "from": [
+          290,
+          132
+         ],
+         "to": [
+          290,
+          172
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": 298,
+         "y": 152,
+         "text": "10 m/s",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 50,
+         "y": 10,
+         "text": "top",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 160,
+         "y": 75,
+         "text": "halfway",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 256,
+         "y": 142,
+         "text": "landing",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ],
+       "caption": "A 2 kg ball falls 5 m, with no air resistance."
+      },
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar chart for the ball and Earth, each block 25 J. Top: K 0, U g 4 blocks. Halfway: K 2, U g 2. Landing: K 4, U g 0.",
+       "caption": "The ball and Earth. Each block is 25 J.",
+       "groups": [
+        {
+         "title": "Top",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 0
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 4
+          }
+         ]
+        },
+        {
+         "title": "Halfway",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 2
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 2
+          }
+         ]
+        },
+        {
+         "title": "Landing",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 4
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Call the floor zero height. At the top, all the energy is stored: <i>U</i><sub>g</sub> = <i>mgy</i> = (2 kg)(10 N/kg)(5 m) = 100 J.</p><p>As the ball falls, <i>U</i><sub>g</sub> turns into <i>K</i>, joule for joule. So the total stays at 100 J. A coaster gets its speed the same way.</p>"
+    },
+    {
+     "kind": "key",
+     "title": "Conservation of energy",
+     "html": "<p>Energy is never made or destroyed, whatever happens. It can only change form inside a system, or move into or out of it.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Why the total stays the same",
+     "start": "<p>The ball falls, and only gravity does work.</p>",
+     "steps": [
+      {
+       "text": "<p>Gravity’s work, <i>W</i>, is the net work on the ball, so it changes <i>K</i> (topic 3.2).</p>",
+       "eq": "Δ<i>K</i> = <i>W</i>"
+      },
+      {
+       "text": "<p>The same work drains the stored energy (topic 3.3). A spring’s work does too.</p>",
+       "eq": "Δ<i>U</i> = −<i>W</i>"
+      },
+      {
+       "text": "<p>Add the two lines. <i>W</i> and −<i>W</i> cancel.</p>",
+       "eq": "Δ<i>K</i> + Δ<i>U</i> = 0"
+      },
+      {
+       "text": "<p>A change is end (small 2) minus start (small 1).</p>",
+       "eq": "(<i>K</i><sub>2</sub> − <i>K</i><sub>1</sub>) + (<i>U</i><sub>2</sub> − <i>U</i><sub>1</sub>) = 0"
+      },
+      {
+       "text": "<p>Move the start to the other side.</p>",
+       "eq": "<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>"
+      }
+     ],
+     "result": "<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>K</i><sub>1</sub>, <i>K</i><sub>2</sub>",
+       "means": "kinetic energy, start and end",
+       "unit": "J"
+      },
+      {
+       "sym": "<i>U</i><sub>1</sub>, <i>U</i><sub>2</sub>",
+       "means": "potential energy (<i>U</i><sub>g</sub> and <i>U</i><sub>s</sub>), start and end",
+       "unit": "J"
+      }
+     ],
+     "when": "<p>Outside forces do zero work on the system, <b>and</b> there’s no sliding friction or air resistance (nonconservative forces) inside it.</p>",
+     "sense": "<p>Our ball: 0 + 100 J = ½(2 kg)<i>v</i><sup>2</sup> + 0, so <i>v</i> = 10 m/s. Free fall (topic 1.2) agrees.</p>"
+    },
+    {
+     "kind": "demo",
+     "title": "Ride the bowl",
+     "intro": "<p>A skater starts from rest at the left edge, 3.2 m up. There’s no friction. (Play ignores her real speed.)</p>",
+     "params": [
+      {
+       "id": "q",
+       "label": "Position (0 is the middle)",
+       "min": -4,
+       "max": 4,
+       "step": 0.5,
+       "value": -4,
+       "unit": "m"
+      },
+      {
+       "id": "m",
+       "label": "Mass",
+       "sym": "<i>m</i>",
+       "min": 25,
+       "max": 75,
+       "step": 25,
+       "value": 50,
+       "unit": "kg"
+      }
+     ],
+     "values": [
+      {
+       "id": "Up",
+       "label": "Potential energy",
+       "sym": "<i>U</i><sub>g</sub>",
+       "expr": "2*m*q^2",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "Ki",
+       "label": "Kinetic energy",
+       "sym": "<i>K</i>",
+       "expr": "32*m - 2*m*q^2",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "Et",
+       "label": "Total",
+       "sym": "<i>K</i> + <i>U</i><sub>g</sub>",
+       "expr": "Up + Ki",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "sp",
+       "label": "Speed",
+       "sym": "<i>v</i>",
+       "expr": "sqrt(max(0, 64 - 4*q^2))",
+       "unit": "m/s",
+       "digits": 1
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A skater in a bowl, {q|1} m from the middle. Beside it, two bars: K is {Ki|0} J and U g is {Up|0} J. A dashed line marks the total, {Et|0} J.",
+       "items": [
+        {
+         "k": "poly",
+         "pts": [
+          [
+           18.0,
+           13.8
+          ],
+          [
+           34.5,
+           41.1
+          ],
+          [
+           51.0,
+           64.7
+          ],
+          [
+           67.5,
+           84.6
+          ],
+          [
+           84.0,
+           101.0
+          ],
+          [
+           100.5,
+           113.7
+          ],
+          [
+           117.0,
+           122.7
+          ],
+          [
+           133.5,
+           128.2
+          ],
+          [
+           150.0,
+           130.0
+          ],
+          [
+           166.5,
+           128.2
+          ],
+          [
+           183.0,
+           122.7
+          ],
+          [
+           199.5,
+           113.7
+          ],
+          [
+           216.0,
+           101.0
+          ],
+          [
+           232.5,
+           84.6
+          ],
+          [
+           249.0,
+           64.7
+          ],
+          [
+           265.5,
+           41.1
+          ],
+          [
+           282.0,
+           13.8
+          ],
+          [
+           282,
+           146
+          ],
+          [
+           18,
+           146
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           18.0,
+           13.8
+          ],
+          [
+           34.5,
+           41.1
+          ],
+          [
+           51.0,
+           64.7
+          ],
+          [
+           67.5,
+           84.6
+          ],
+          [
+           84.0,
+           101.0
+          ],
+          [
+           100.5,
+           113.7
+          ],
+          [
+           117.0,
+           122.7
+          ],
+          [
+           133.5,
+           128.2
+          ],
+          [
+           150.0,
+           130.0
+          ],
+          [
+           166.5,
+           128.2
+          ],
+          [
+           183.0,
+           122.7
+          ],
+          [
+           199.5,
+           113.7
+          ],
+          [
+           216.0,
+           101.0
+          ],
+          [
+           232.5,
+           84.6
+          ],
+          [
+           249.0,
+           64.7
+          ],
+          [
+           265.5,
+           41.1
+          ],
+          [
+           282.0,
+           13.8
+          ]
+         ]
+        },
+        {
+         "k": "person",
+         "x": "=150+30*q",
+         "ground": "=130-6*q*q",
+         "h": 32
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           300,
+           146
+          ],
+          [
+           372,
+           146
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           308,
+           146
+          ],
+          [
+           330,
+           146
+          ],
+          [
+           330,
+           "=146-max(0.5, Ki/20)"
+          ],
+          [
+           308,
+           "=146-max(0.5, Ki/20)"
+          ]
+         ]
+        },
+        {
+         "k": "poly",
+         "fill": "fluid",
+         "pts": [
+          [
+           342,
+           146
+          ],
+          [
+           364,
+           146
+          ],
+          [
+           364,
+           "=146-max(0.5, Up/20)"
+          ],
+          [
+           342,
+           "=146-max(0.5, Up/20)"
+          ]
+         ]
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           300,
+           "=146-Et/20"
+          ],
+          [
+           372,
+           "=146-Et/20"
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 336,
+         "y": "=146-Et/20-10",
+         "text": "total",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 319,
+         "y": 160,
+         "text": "<i>K</i>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 353,
+         "y": 160,
+         "text": "<i>U</i><sub>g</sub>",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Energy against position. The potential energy curve is shaped like the bowl, the kinetic energy curve is the same shape upside down, and the total is a flat line at {Et|0} J. At {q|1} m, U g is {Up|0} J and K is {Ki|0} J.",
+       "xLabel": "Position (m)",
+       "yLabel": "Energy (J)",
+       "x": {
+        "min": -4,
+        "max": 4,
+        "ticks": [
+         -4,
+         -2,
+         0,
+         2,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 2400,
+        "ticks": [
+         0,
+         800,
+         1600,
+         2400
+        ]
+       },
+       "curves": [
+        {
+         "name": "<i>U</i><sub>g</sub>",
+         "y": "2*m*x^2"
+        },
+        {
+         "name": "<i>K</i>",
+         "y": "32*m - 2*m*x^2"
+        },
+        {
+         "name": "total",
+         "y": "32*m",
+         "dash": true
+        }
+       ],
+       "points": [
+        {
+         "x": "q",
+         "y": "Up",
+         "text": ""
+        },
+        {
+         "x": "q",
+         "y": "Ki",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "q",
+      "seconds": 6
+     },
+     "notice": [
+      "<p>Press Play. <i>U</i><sub>g</sub> turns into <i>K</i>, then back. The total never moves.</p>",
+      "<p>She ends as high as she started, never higher: all the energy is stored again. So a coaster’s first hill is the tallest.</p>",
+      "<p>Set the position to 0, then change her mass. The energies change, but her speed stays 8 m/s.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>A cart starts <b>from rest</b> at A and coasts along a frictionless track. The graph is for the cart and Earth. What is <i>K</i> at C?</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Gravitational potential energy against position along a track. The curve starts at 40 J at point A (0 m), dips to 10 J at point B (4 m), and rises to 25 J at point C (8 m).",
+       "xLabel": "Position along the track (m)",
+       "yLabel": "<i>U</i><sub>g</sub> (J)",
+       "x": {
+        "min": 0,
+        "max": 8,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 50,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.0,
+           40.0
+          ],
+          [
+           0.5,
+           32.97
+          ],
+          [
+           1.0,
+           26.88
+          ],
+          [
+           1.5,
+           21.72
+          ],
+          [
+           2.0,
+           17.5
+          ],
+          [
+           2.5,
+           14.22
+          ],
+          [
+           3.0,
+           11.88
+          ],
+          [
+           3.5,
+           10.47
+          ],
+          [
+           4.0,
+           10.0
+          ],
+          [
+           4.5,
+           10.57
+          ],
+          [
+           5.0,
+           12.2
+          ],
+          [
+           5.5,
+           14.63
+          ],
+          [
+           6.0,
+           17.5
+          ],
+          [
+           6.5,
+           20.37
+          ],
+          [
+           7.0,
+           22.8
+          ],
+          [
+           7.5,
+           24.43
+          ],
+          [
+           8.0,
+           25.0
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 0,
+         "y": 40,
+         "text": "A"
+        },
+        {
+         "x": 4,
+         "y": 10,
+         "text": "B"
+        },
+        {
+         "x": 8,
+         "y": 25,
+         "text": "C"
+        }
+       ]
+      }
+     ],
+     "choices": [
+      "15 J",
+      "25 J",
+      "40 J",
+      "65 J"
+     ],
+     "answer": 0,
+     "explain": "<p><b>At A it’s at rest, so the total is 40 J. At C, 25 J is stored, which leaves 15 J.</b></p><ul><li>25 J is <i>U</i><sub>g</sub> at C.</li><li>40 J is the total.</li><li>65 J adds instead of subtracting.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "Sketch the energies of a falling ball",
+     "problem": "<p>A 2 kg ball falls from rest, from 5 m up. The fall takes 1 s. Sketch <i>U</i><sub>g</sub>, <i>K</i> and the total for the ball and Earth (a) against height and (b) against time.</p>",
+     "steps": [
+      "<p>(a) <i>U</i><sub>g</sub> = <i>mgy</i> has no square, so it’s a straight line. It is 0 at the floor and 100 J at 5 m.</p>",
+      "<p>The total is flat at 100 J. <i>K</i> is whatever is left, so it’s a straight line the other way.</p>",
+      "<p>(b) The ball starts slowly. So the energies change slowly at first, then quickly. After half the time, it has fallen only ½(10 m/s<sup>2</sup>)(0.5 s)<sup>2</sup> = 1.25 m, so <i>K</i> is only 25 J.</p>"
+     ],
+     "answer": "<p>Straight lines against height, curves against time. Both totals are flat.</p>",
+     "answerFigures": [
+      {
+       "type": "xy",
+       "alt": "Energy against height for the falling ball: U g is a straight line from 0 J at the floor to 100 J at 5 m, K is a straight line from 100 J at the floor to 0 at 5 m, and the total is flat at 100 J.",
+       "caption": "<b>(a)</b> Against height. The ball starts at the right end, at 5 m.",
+       "xLabel": "Height (m)",
+       "yLabel": "Energy (J)",
+       "x": {
+        "min": 0,
+        "max": 5,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 120,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80,
+         100,
+         120
+        ]
+       },
+       "series": [
+        {
+         "name": "<i>U</i><sub>g</sub>",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           5,
+           100
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "<i>K</i>",
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "total",
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           5,
+           100
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      },
+      {
+       "type": "xy",
+       "alt": "Energy against time: U g curves down from 100 J to 0 at 1 s, slowly at first; K curves up from 0 to 100 J; the total is flat at 100 J.",
+       "caption": "<b>(b)</b> Against time.",
+       "xLabel": "Time (s)",
+       "yLabel": "Energy (J)",
+       "x": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+         0,
+         0.25,
+         0.5,
+         0.75,
+         1
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 120,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80,
+         100,
+         120
+        ]
+       },
+       "series": [
+        {
+         "name": "<i>U</i><sub>g</sub>",
+         "pts": [
+          [
+           0.0,
+           100.0
+          ],
+          [
+           0.0625,
+           99.61
+          ],
+          [
+           0.125,
+           98.44
+          ],
+          [
+           0.1875,
+           96.48
+          ],
+          [
+           0.25,
+           93.75
+          ],
+          [
+           0.3125,
+           90.23
+          ],
+          [
+           0.375,
+           85.94
+          ],
+          [
+           0.4375,
+           80.86
+          ],
+          [
+           0.5,
+           75.0
+          ],
+          [
+           0.5625,
+           68.36
+          ],
+          [
+           0.625,
+           60.94
+          ],
+          [
+           0.6875,
+           52.73
+          ],
+          [
+           0.75,
+           43.75
+          ],
+          [
+           0.8125,
+           33.98
+          ],
+          [
+           0.875,
+           23.44
+          ],
+          [
+           0.9375,
+           12.11
+          ],
+          [
+           1.0,
+           0.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "<i>K</i>",
+         "pts": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           0.0625,
+           0.39
+          ],
+          [
+           0.125,
+           1.56
+          ],
+          [
+           0.1875,
+           3.52
+          ],
+          [
+           0.25,
+           6.25
+          ],
+          [
+           0.3125,
+           9.77
+          ],
+          [
+           0.375,
+           14.06
+          ],
+          [
+           0.4375,
+           19.14
+          ],
+          [
+           0.5,
+           25.0
+          ],
+          [
+           0.5625,
+           31.64
+          ],
+          [
+           0.625,
+           39.06
+          ],
+          [
+           0.6875,
+           47.27
+          ],
+          [
+           0.75,
+           56.25
+          ],
+          [
+           0.8125,
+           66.02
+          ],
+          [
+           0.875,
+           76.56
+          ],
+          [
+           0.9375,
+           87.89
+          ],
+          [
+           1.0,
+           100.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "total",
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           1,
+           100
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ],
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Find a speed, a height or a squeeze",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Three frictionless slides that start at the same height h and end at the ground. A is steep and short, B is a long gentle straight line, and C has a dip and a bump. A rider sits at the top of each one.",
+       "items": [
+        {
+         "k": "line",
+         "pts": [
+          [
+           14,
+           34
+          ],
+          [
+           340,
+           34
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "ground",
+         "x1": 14,
+         "x2": 344,
+         "y": 134
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           34,
+           34
+          ],
+          [
+           46,
+           34
+          ],
+          [
+           48.4,
+           45.0
+          ],
+          [
+           50.8,
+           55.4
+          ],
+          [
+           53.1,
+           65.2
+          ],
+          [
+           55.5,
+           74.4
+          ],
+          [
+           57.9,
+           83.1
+          ],
+          [
+           60.2,
+           91.1
+          ],
+          [
+           62.6,
+           98.5
+          ],
+          [
+           65.0,
+           105.3
+          ],
+          [
+           67.4,
+           111.4
+          ],
+          [
+           69.8,
+           116.9
+          ],
+          [
+           72.1,
+           121.7
+          ],
+          [
+           74.5,
+           125.8
+          ],
+          [
+           76.9,
+           129.1
+          ],
+          [
+           79.2,
+           131.6
+          ],
+          [
+           81.6,
+           133.3
+          ],
+          [
+           84.0,
+           134.0
+          ],
+          [
+           34,
+           134
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           112,
+           34
+          ],
+          [
+           124,
+           34
+          ],
+          [
+           212.0,
+           134.0
+          ],
+          [
+           112,
+           134
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "poly",
+         "pts": [
+          [
+           236,
+           34
+          ],
+          [
+           248,
+           34
+          ],
+          [
+           251.7,
+           40.1
+          ],
+          [
+           255.3,
+           46.5
+          ],
+          [
+           259.0,
+           52.7
+          ],
+          [
+           262.7,
+           58.3
+          ],
+          [
+           266.3,
+           62.8
+          ],
+          [
+           270.0,
+           67.1
+          ],
+          [
+           273.7,
+           70.9
+          ],
+          [
+           277.3,
+           73.5
+          ],
+          [
+           281.0,
+           73.8
+          ],
+          [
+           284.7,
+           71.2
+          ],
+          [
+           288.3,
+           67.3
+          ],
+          [
+           292.0,
+           64.0
+          ],
+          [
+           295.7,
+           61.3
+          ],
+          [
+           299.3,
+           60.0
+          ],
+          [
+           303.0,
+           62.3
+          ],
+          [
+           306.7,
+           66.8
+          ],
+          [
+           310.3,
+           75.2
+          ],
+          [
+           314.0,
+           86.6
+          ],
+          [
+           317.7,
+           98.0
+          ],
+          [
+           321.3,
+           108.0
+          ],
+          [
+           325.0,
+           117.5
+          ],
+          [
+           328.7,
+           124.7
+          ],
+          [
+           332.3,
+           131.1
+          ],
+          [
+           336.0,
+           134.0
+          ],
+          [
+           236,
+           134
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "ball",
+         "x": 40,
+         "y": 27,
+         "r": 7
+        },
+        {
+         "k": "ball",
+         "x": 118,
+         "y": 27,
+         "r": 7
+        },
+        {
+         "k": "ball",
+         "x": 242,
+         "y": 27,
+         "r": 7
+        },
+        {
+         "k": "measure",
+         "from": [
+          22,
+          134
+         ],
+         "to": [
+          22,
+          34
+         ]
+        },
+        {
+         "k": "text",
+         "x": 14,
+         "y": 84,
+         "text": "<i>h</i>",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "text",
+         "x": 59,
+         "y": 158,
+         "text": "<b>A</b>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 162,
+         "y": 158,
+         "text": "<b>B</b>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 290,
+         "y": 158,
+         "text": "<b>C</b>",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ],
+       "caption": "Three slides with no friction. Each rider starts from rest at the same height, <i>h</i>."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Who is fastest at the bottom? Take a guess.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "How fast at the bottom of a slide?",
+     "start": "<p>The system is the rider and Earth. The bottom is zero height. The slide’s push is at a right angle to the motion, so it does no work.</p>",
+     "steps": [
+      {
+       "text": "<p>At the top it’s at rest, so <i>K</i> is 0. At the bottom, <i>U</i> is 0.</p>",
+       "eq": "0 + <i>mgh</i> = ½<i>mv</i><sup>2</sup> + 0"
+      },
+      {
+       "text": "<p><i>m</i> is on both sides, so it cancels. Multiply by 2.</p>",
+       "eq": "2<i>gh</i> = <i>v</i><sup>2</sup>"
+      },
+      {
+       "text": "<p>Take the square root.</p>",
+       "eq": "<i>v</i> = √(2<i>gh</i>)"
+      }
+     ],
+     "result": "<i>v</i> = √(2<i>gh</i>)",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>v</i>",
+       "means": "speed at the bottom",
+       "unit": "m/s"
+      },
+      {
+       "sym": "<i>g</i>",
+       "means": "10 m/s<sup>2</sup> on Earth",
+       "unit": "m/s<sup>2</sup>"
+      },
+      {
+       "sym": "<i>h</i>",
+       "means": "height it drops",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>It starts from rest, and only gravity does work.</p>",
+     "sense": "<p>No mass, no slope: all three riders reach the <b>same speed</b>.</p>"
+    },
+    {
+     "kind": "setups",
+     "title": "Setting up <i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>",
+     "intro": "<p>Pick a start and an end. Cross out what’s zero. (No friction or air resistance here.)</p>",
+     "items": [
+      {
+       "title": "How high does it go?",
+       "situation": "<p>You throw a ball straight up at 20 m/s. How high does it rise?</p>",
+       "setup": [
+        "½<i>mv</i><sup>2</sup> = <i>mgh</i>",
+        "<i>m</i> cancels: <i>h</i> = <i>v</i><sup>2</sup>/(2<i>g</i>)",
+        "<i>h</i> = (20 m/s)<sup>2</sup>/(20 m/s<sup>2</sup>) = 20 m"
+       ],
+       "note": "<p>At the top it stops for an instant, so <i>K</i><sub>2</sub> = 0.</p>"
+      },
+      {
+       "title": "It’s already moving",
+       "situation": "<p>A coaster car coasts into a 3.2 m hill at 10 m/s. How fast is it at the top?</p>",
+       "setup": [
+        "½<i>m</i><i>v</i><sub>1</sub><sup>2</sup> = ½<i>m</i><i>v</i><sub>2</sub><sup>2</sup> + <i>mgh</i>",
+        "<i>m</i> cancels: ½(10 m/s)<sup>2</sup> = ½<i>v</i><sub>2</sub><sup>2</sup> + (10 m/s<sup>2</sup>)(3.2 m)",
+        "<i>v</i><sub>2</sub><sup>2</sup> = 2(50 − 32) m<sup>2</sup>/s<sup>2</sup> = 36 m<sup>2</sup>/s<sup>2</sup>",
+        "<i>v</i><sub>2</sub> = 6 m/s"
+       ],
+       "note": "<p>It moves at both ends, so keep both <i>K</i>s.</p>"
+      },
+      {
+       "title": "How far does it squeeze?",
+       "situation": "<p>A 2 kg cart rolls into a spring (<i>k</i> = 200 N/m) at 3 m/s. What is the biggest squeeze?</p>",
+       "setup": [
+        "½<i>mv</i><sup>2</sup> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>",
+        "½(2 kg)(3 m/s)<sup>2</sup> = 9 J = ½(200 N/m)(Δ<i>x</i>)<sup>2</sup>",
+        "(Δ<i>x</i>)<sup>2</sup> = 0.09 m<sup>2</sup>, so Δ<i>x</i> = 0.3 m"
+       ],
+       "note": "<p>At the biggest squeeze, it stops for an instant.</p>"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "q": "<p>You go down a frictionless slide from rest. Then you try one <b>4 times</b> as tall. How does your speed at the bottom compare?</p>",
+     "choices": [
+      "The same",
+      "2 times as fast",
+      "4 times as fast",
+      "16 times as fast"
+     ],
+     "answer": 1,
+     "explain": "<p><b>Speed goes with the square root of the height, and √4 = 2.</b></p><ul><li>“The same” fits a new shape, not a new height.</li><li>4 times is for <i>K</i>, not <i>v</i>.</li><li>16 times squares the 4.</li></ul>"
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: halfway down, half the speed?",
+     "q": "<p>A ball falls from rest with no air resistance. Halfway down, how does its speed compare with its speed just before it lands?</p>",
+     "choices": [
+      "Half as fast",
+      "One quarter as fast",
+      "The same",
+      "About 0.7 times as fast"
+     ],
+     "answer": 3,
+     "explain": "<p><b>Halfway down, half of <i>U</i><sub>g</sub> has become <i>K</i>. So <i>v</i><sup>2</sup> is half its final value, and <i>v</i> is √½ ≈ 0.7 times.</b></p><ul><li>Half is right for <i>K</i>, not for <i>v</i>.</li><li>One quarter squares the ½ instead of taking its root.</li><li>It keeps speeding up until it lands.</li></ul>",
+     "more": true
+    },
+    {
+     "kind": "setups",
+     "title": "More setups: springs that launch, a swing, two blocks, a falling rock",
+     "items": [
+      {
+       "title": "A spring launches a block",
+       "situation": "<p>A spring (<i>k</i> = 200 N/m) is squeezed 0.10 m. It launches a 0.5 kg block across a level floor. How fast does the block leave?</p>",
+       "setup": [
+        "½<i>k</i>(Δ<i>x</i>)<sup>2</sup> = ½<i>mv</i><sup>2</sup>",
+        "½(200 N/m)(0.10 m)<sup>2</sup> = 1 J",
+        "1 J = ½(0.5 kg)<i>v</i><sup>2</sup>, so <i>v</i> = 2 m/s"
+       ],
+       "note": "<p>The height never changes, so leave <i>U</i><sub>g</sub> out.</p>"
+      },
+      {
+       "title": "A swing",
+       "situation": "<p>A ball on a 2.5 m string is let go from rest with the string at 60° from straight down. How fast is it at the bottom? (cos 60° = 0.5)</p>",
+       "setup": [
+        "<i>h</i> = <i>L</i> − <i>L</i> cos 60° = 2.5 m − 1.25 m = 1.25 m",
+        "<i>v</i> = √(2<i>gh</i>) = √(25 m<sup>2</sup>/s<sup>2</sup>) = 5 m/s"
+       ],
+       "note": "<p>The string’s pull does no work: it’s always at a right angle to the motion. <i>L</i> cos 60° is the side next to the angle: how far below the pivot the ball starts.</p>"
+      },
+      {
+       "title": "Two blocks on a pulley",
+       "situation": "<p>A 3 kg and a 1 kg block hang from a light string over a light, frictionless pulley. Let go. How fast are they after each moves 0.4 m?</p>",
+       "setup": [
+        "system: both blocks and Earth",
+        "3 kg block, down: Δ<i>U</i><sub>g</sub> = −(30 N)(0.4 m) = −12 J",
+        "1 kg block, up: Δ<i>U</i><sub>g</sub> = +(10 N)(0.4 m) = +4 J",
+        "<i>K</i> gains 8 J = ½(4 kg)<i>v</i><sup>2</sup>, so <i>v</i> = 2 m/s"
+       ],
+       "note": "<p>The string is inside the system. It takes from one block what it gives the other. Both have the same speed, so use the total mass.</p>"
+      },
+      {
+       "title": "A spring shoots a ball up",
+       "situation": "<p>A spring (<i>k</i> = 800 N/m) is squeezed 0.05 m under a 0.1 kg ball. How high does the ball go, measured from where it starts?</p>",
+       "setup": [
+        "½<i>k</i>(Δ<i>x</i>)<sup>2</sup> = <i>mgh</i>",
+        "½(800 N/m)(0.05 m)<sup>2</sup> = 1 J",
+        "1 J = (0.1 kg)(10 N/kg)<i>h</i>, so <i>h</i> = 1 m"
+       ],
+       "note": "<p><i>K</i> = 0 at both ends, so skip the middle.</p>"
+      },
+      {
+       "title": "A rock falls to a planet",
+       "situation": "<p>Far from the ground, use <i>U</i><sub>G</sub> (topic 3.3). A rock is two planet radii from a planet’s center. It has <i>U</i><sub>G</sub> = −6 MJ and <i>K</i> = 1 MJ. At the surface, <i>U</i><sub>G</sub> = −12 MJ. Find <i>K</i> there. (No air. 1 MJ is a million joules.)</p>",
+       "setup": [
+        "1 MJ + (−6 MJ) = <i>K</i><sub>2</sub> + (−12 MJ)",
+        "<i>K</i><sub>2</sub> = −5 MJ + 12 MJ = 7 MJ"
+       ],
+       "note": "<p>The total can be negative. It still stays the same.</p>"
+      }
+     ],
+     "more": true
+    },
+    {
+     "kind": "example",
+     "title": "How high must it start to make it around a loop?",
+     "problem": "<p>A small block slides from rest down a frictionless track and around the inside of a loop of radius <i>r</i>. Derive the lowest starting height <i>h</i>, measured from the bottom of the loop, that keeps it on the track at the top.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A frictionless track starts at height h, drops to the ground, goes once around the inside of a vertical loop of radius r, and leaves to the right. The top of the loop is 2r above the ground.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 330,
+         "y": 152
+        },
+        {
+         "k": "path",
+         "pts": [
+          [
+           40,
+           52
+          ],
+          [
+           60,
+           54
+          ],
+          [
+           84,
+           74
+          ],
+          [
+           106,
+           106
+          ],
+          [
+           130,
+           136
+          ],
+          [
+           156,
+           149
+          ],
+          [
+           190,
+           152
+          ]
+         ],
+         "smooth": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           190,
+           152
+          ],
+          [
+           326,
+           152
+          ]
+         ]
+        },
+        {
+         "k": "circle",
+         "x": 200,
+         "y": 112,
+         "r": 40,
+         "dash": false,
+         "center": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           200,
+           112
+          ],
+          [
+           172,
+           84
+          ]
+         ],
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 180,
+         "y": 104,
+         "text": "<i>r</i>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "block",
+         "x": 44,
+         "y": 45,
+         "w": 16,
+         "h": 12
+        },
+        {
+         "k": "measure",
+         "from": [
+          20,
+          152
+         ],
+         "to": [
+          20,
+          52
+         ]
+        },
+        {
+         "k": "text",
+         "x": 12,
+         "y": 102,
+         "text": "<i>h</i>",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           14,
+           52
+          ],
+          [
+           36,
+           52
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           204,
+           72
+          ],
+          [
+           268,
+           72
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          260,
+          152
+         ],
+         "to": [
+          260,
+          72
+         ]
+        },
+        {
+         "k": "text",
+         "x": 269,
+         "y": 112,
+         "text": "2<i>r</i>",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p>At the lowest height, the block only just makes it: at the top, the track doesn’t push at all. Gravity alone turns it (topic 2.9).<br><i>mg</i> = <i>m</i><i>v</i><sup>2</sup>/<i>r</i>, so <i>v</i><sup>2</sup> = <i>gr</i></p>",
+      "<p>Now use energy, from the start to the top of the loop, which is 2<i>r</i> high.<br><i>mgh</i> = ½<i>mv</i><sup>2</sup> + <i>mg</i>(2<i>r</i>)</p>",
+      "<p>Put <i>gr</i> in place of <i>v</i><sup>2</sup>:<br><i>mgh</i> = ½<i>mgr</i> + 2<i>mgr</i></p>",
+      "<p>Divide every term by <i>mg</i>.</p>"
+     ],
+     "answer": "<p><i>h</i> = 2.5<i>r</i>. Starting level with the top of the loop (2<i>r</i>) isn’t enough, because the block must still be moving there.</p>",
+     "more": true
+    },
+    {
+     "kind": "lab",
+     "title": "In the lab: test <i>v</i> = √(2<i>gh</i>)",
+     "html": "<ul><li><b>Measure:</b> let a cart go from rest at different heights on a ramp. Measure each drop <i>h</i> with a ruler. Measure the speed at the bottom with a photogate or motion sensor.</li><li><b>Graph:</b> <i>v</i><sup>2</sup> against <i>h</i>. The points should make a straight line through zero.</li><li><b>Slope:</b> <i>v</i><sup>2</sup>/<i>h</i> = 2<i>g</i>, about 20 m/s<sup>2</sup>. The mass shouldn’t matter, so repeat with a heavier cart.</li><li><b>If the slope is smaller,</b> friction took some of the energy.</li></ul>",
+     "more": true
+    }
+   ]
+  },
+  {
+   "title": "Your system decides what changes",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "The same falling ball drawn twice. Left: the dashed outline is around the ball alone, and an arrow for gravity’s pull starts on the ball and crosses the outline toward Earth. Right: the outline is around both the ball and Earth, and nothing crosses it.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 16,
+         "x2": 140,
+         "y": 132
+        },
+        {
+         "k": "text",
+         "x": 78,
+         "y": 152,
+         "text": "Earth",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 78,
+         "y": 44,
+         "r": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           54,
+           20
+          ],
+          [
+           102,
+           20
+          ],
+          [
+           102,
+           68
+          ],
+          [
+           54,
+           68
+          ],
+          [
+           54,
+           20
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          78,
+          56
+         ],
+         "to": [
+          78,
+          106
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 86,
+         "y": 90,
+         "text": "gravity",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "ground",
+         "x1": 194,
+         "x2": 318,
+         "y": 132
+        },
+        {
+         "k": "text",
+         "x": 256,
+         "y": 152,
+         "text": "Earth",
+         "size": 12,
+         "anchor": "middle",
+         "muted": true
+        },
+        {
+         "k": "ball",
+         "x": 256,
+         "y": 44,
+         "r": 12
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           180,
+           20
+          ],
+          [
+           332,
+           20
+          ],
+          [
+           332,
+           164
+          ],
+          [
+           180,
+           164
+          ],
+          [
+           180,
+           20
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "arrow",
+         "from": [
+          256,
+          56
+         ],
+         "to": [
+          256,
+          106
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 264,
+         "y": 90,
+         "text": "gravity",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 78,
+         "y": 4,
+         "text": "<b>ball alone</b>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 256,
+         "y": 4,
+         "text": "<b>ball and Earth</b>",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 78,
+         "y": 184,
+         "text": "100 J of work comes in",
+         "size": 12,
+         "anchor": "middle"
+        },
+        {
+         "k": "text",
+         "x": 256,
+         "y": 184,
+         "text": "no work comes in",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ],
+       "caption": "The same ball, falling 5 m."
+      }
+     ]
+    },
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar chart for the ball alone, each block 25 J. Start: K 0. Work by gravity: 4 blocks in. End: K 4.",
+       "caption": "<b>Ball alone.</b> The dashed blocks are work coming in. Each block is 25 J.",
+       "groups": [
+        {
+         "title": "Start",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "title": "Work",
+         "bars": [
+          {
+           "label": "gravity",
+           "value": 4
+          }
+         ],
+         "flow": true
+        },
+        {
+         "title": "End",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 4
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar chart for the ball and Earth, each block 25 J. Start: K 0, U g 4. Work: 0. End: K 4, U g 0.",
+       "caption": "<b>Ball and Earth.</b> 4 blocks before, 4 after.",
+       "groups": [
+        {
+         "title": "Start",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 0
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 4
+          }
+         ]
+        },
+        {
+         "title": "Work",
+         "bars": [
+          {
+           "label": "<i>W</i>",
+           "value": 0
+          }
+         ],
+         "flow": true
+        },
+        {
+         "title": "End",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 4
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>Does the energy change? That depends on where you draw the line.</p><ul><li><b>Ball alone:</b> Earth is outside, in the <b>surroundings</b> (or <b>environment</b>). Its pull does 100 J of work, so the ball gains 100 J.</li><li><b>Ball and Earth:</b> gravity is inside now. No work comes in, so the total stays the same.</li></ul>"
+    },
+    {
+     "kind": "derive",
+     "title": "When an outside force does work",
+     "start": "<p>A cable lifts a crate. The system is the crate and Earth.</p>",
+     "steps": [
+      {
+       "text": "<p>The cable and gravity both do work, so both change <i>K</i>.</p>",
+       "eq": "Δ<i>K</i> = <i>W</i><sub>cable</sub> + <i>W</i><sub>gravity</sub>"
+      },
+      {
+       "text": "<p>Gravity is inside, and its work is −Δ<i>U</i> (topic 3.3). Put that in, then add Δ<i>U</i> to both sides.</p>",
+       "eq": "Δ<i>K</i> + Δ<i>U</i> = <i>W</i><sub>cable</sub>"
+      },
+      {
+       "text": "<p>The cable is outside. Call its work <i>W</i>, and write out each change.</p>",
+       "eq": "<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> + <i>W</i> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>"
+      }
+     ],
+     "result": "<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> + <i>W</i> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>W</i>",
+       "means": "work by <b>outside</b> forces: + brings energy in, − takes it out",
+       "unit": "J"
+      }
+     ],
+     "when": "<p>There’s no sliding friction or air resistance inside the system.</p>",
+     "sense": "<p>If <i>W</i> = 0, it’s the old equation again.</p>"
+    },
+    {
+     "kind": "trap",
+     "title": "Mistake: counting gravity twice",
+     "html": "<p>If Earth is in your system, gravity is already in <i>U</i><sub>g</sub>. Don’t add its work too.</p>"
+    },
+    {
+     "kind": "detail",
+     "title": "Drawing an energy bar chart",
+     "html": "<ul><li>Name the system first. One object alone gets no <i>U</i> bar.</li><li>Start + work = end, block for block.</li></ul>"
+    },
+    {
+     "kind": "example",
+     "title": "One crate, two charts",
+     "problem": "<p>A cable pulls a 5 kg crate up with 60 N. It starts at rest and rises 4 m. Draw the bar chart and find the final speed for (a) the crate and Earth, (b) the crate alone.</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A 5 kg crate is lifted straight up 4 m by a cable that pulls up with 60 N. A dashed outline shows where the crate started, at rest.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 60,
+         "x2": 230,
+         "y": 176
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           118,
+           176
+          ],
+          [
+           118,
+           136
+          ],
+          [
+           166,
+           136
+          ],
+          [
+           166,
+           176
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": 110,
+         "y": 157,
+         "text": "start, at rest",
+         "size": 12,
+         "anchor": "end",
+         "muted": true
+        },
+        {
+         "k": "block",
+         "x": 142,
+         "y": 76,
+         "w": 48,
+         "h": 40,
+         "label": "5 kg"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          142,
+          56
+         ],
+         "to": [
+          142,
+          8
+         ],
+         "kind": "force"
+        },
+        {
+         "k": "text",
+         "x": 150,
+         "y": 24,
+         "text": "60 N",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           170,
+           96
+          ],
+          [
+           206,
+           96
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          198,
+          176
+         ],
+         "to": [
+          198,
+          96
+         ]
+        },
+        {
+         "k": "text",
+         "x": 207,
+         "y": 136,
+         "text": "4 m",
+         "size": 12,
+         "anchor": "start"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "<p><b>(a) Only the cable is outside.</b> <i>W</i> = (60 N)(4 m) = 240 J.</p>",
+      "<p>With zero height at the start, the final <i>U</i><sub>g</sub> is <i>mgy</i> = (5 kg)(10 N/kg)(4 m) = 200 J. That leaves <i>K</i> = 240 J − 200 J = 40 J.</p>",
+      "<p><b>(b) Now gravity is outside too.</b> The cable does +240 J. Gravity does −(50 N)(4 m) = −200 J. So <i>K</i> = 40 J again.</p>",
+      "<p>½(5 kg)<i>v</i><sup>2</sup> = 40 J, so <i>v</i><sup>2</sup> = 16 m<sup>2</sup>/s<sup>2</sup>.</p>"
+     ],
+     "answer": "<p><i>v</i> = 4 m/s, both ways. A new system changes how you count, not what the crate does.</p>",
+     "answerFigures": [
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar chart for the crate and Earth, each block 40 J. Start: K 0, U g 0. Work by the cable: 6 blocks in. End: K 1, U g 5.",
+       "caption": "<b>(a) Crate and Earth.</b> Each block is 40 J.",
+       "groups": [
+        {
+         "title": "Start",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 0
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "title": "Work",
+         "bars": [
+          {
+           "label": "cable",
+           "value": 6
+          }
+         ],
+         "flow": true
+        },
+        {
+         "title": "End",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 1
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 5
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar chart for the crate alone, each block 40 J. Start: K 0. Work: the cable puts in 6 blocks and gravity takes out 5. End: K 1.",
+       "caption": "<b>(b) Crate alone.</b> No <i>U</i><sub>g</sub> bar.",
+       "groups": [
+        {
+         "title": "Start",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "title": "Work",
+         "bars": [
+          {
+           "label": "cable",
+           "value": 6
+          },
+          {
+           "label": "gravity",
+           "value": -5
+          }
+         ],
+         "flow": true
+        },
+        {
+         "title": "End",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "key",
+     "title": "Want a constant total? Draw a bigger line",
+     "html": "<p>Put everything that does work <b>inside</b>. For the crate, that’s the cable, its motor and the battery. Now nothing crosses the line, so the total can’t change. The crate’s energy came from the battery.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>You pull a wagon from rest across a level, frictionless floor. For which system does the <b>total</b> energy stay the same?</p>",
+     "choices": [
+      "The wagon",
+      "The wagon and Earth",
+      "No system, because energy was made",
+      "The wagon, Earth and you"
+     ],
+     "answer": 3,
+     "explain": "<p><b>With you inside, no outside force does work.</b></p><ul><li>Wagon, or wagon and Earth: your pull does work from outside.</li><li>Energy is never made.</li></ul>"
+    }
+   ]
+  },
+  {
+   "title": "Friction: where the missing energy goes",
+   "blocks": [
+    {
+     "kind": "figures",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A 5 kg box slides down a ramp that rises to the right. It starts at rest near the top. It moves 4 m along the ramp, which is 2 m lower, and ends at 4 m/s.",
+       "items": [
+        {
+         "k": "poly",
+         "pts": [
+          [
+           20,
+           150
+          ],
+          [
+           220,
+           150
+          ],
+          [
+           220,
+           34.5
+          ]
+         ],
+         "fill": "ramp"
+        },
+        {
+         "k": "block",
+         "x": 188.5,
+         "y": 35.4,
+         "rot": 30,
+         "w": 44,
+         "h": 30,
+         "label": "5 kg"
+        },
+        {
+         "k": "block",
+         "x": 36.5,
+         "y": 123.2,
+         "rot": 30,
+         "w": 44,
+         "h": 30,
+         "label": "5 kg"
+        },
+        {
+         "k": "measure",
+         "from": [
+          22.0,
+          98.0
+         ],
+         "to": [
+          174.0,
+          10.3
+         ]
+        },
+        {
+         "k": "text",
+         "x": 91.0,
+         "y": 42.0,
+         "text": "4 m",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "arrow",
+         "from": [
+          17.4,
+          134.2
+         ],
+         "to": [
+          -10.3,
+          150.2
+         ],
+         "kind": "vel"
+        },
+        {
+         "k": "text",
+         "x": -13.5,
+         "y": 121.2,
+         "text": "4 m/s",
+         "size": 12,
+         "anchor": "end"
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           200.0,
+           48.4
+          ],
+          [
+           262,
+           48.4
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           48.0,
+           136.1
+          ],
+          [
+           262,
+           136.1
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          254,
+          136.1
+         ],
+         "to": [
+          254,
+          48.4
+         ]
+        },
+        {
+         "k": "text",
+         "x": 263,
+         "y": 92.2,
+         "text": "2 m",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "text",
+         "x": 216.5,
+         "y": 21.4,
+         "text": "at rest",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        }
+       ],
+       "caption": "A 5 kg box slides down a rough ramp. Friction on it is 15 N."
+      },
+      {
+       "type": "bars",
+       "blocks": true,
+       "alt": "Energy bar chart for the box, the ramp and Earth, each block 20 J. Start: K 0, U g 5. End: K 2, U g 0, dissipated 3.",
+       "caption": "The box, the ramp and Earth. Each block is 20 J.",
+       "groups": [
+        {
+         "title": "Start",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 0
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 5
+          }
+         ]
+        },
+        {
+         "title": "End",
+         "bars": [
+          {
+           "label": "<i>K</i>",
+           "value": 2
+          },
+          {
+           "label": "<i>U</i><sub>g</sub>",
+           "value": 0
+          },
+          {
+           "label": "dissipated",
+           "value": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "html": "<p>No outside force does work on the box, ramp and Earth. Yet they start with 5 blocks and end with only 2 of <i>K</i>.</p><p>Friction <b>dissipated</b> the other 3: it turned them into thermal energy (the box and ramp get warmer) and some sound. That energy still exists, but it’s no longer mechanical energy.</p>"
+    },
+    {
+     "kind": "derive",
+     "title": "Adding friction to the equation",
+     "start": "<p>A box slides a distance <i>d</i> against friction, <i>f</i><sub>k</sub>. Both surfaces are inside the system.</p>",
+     "steps": [
+      {
+       "text": "<p>The total can’t change, so count the dissipated part at the end.</p>",
+       "eq": "<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub> + dissipated energy"
+      },
+      {
+       "text": "<p>Friction dissipates force × path length (topic 3.2).</p>",
+       "eq": "dissipated energy = <i>f</i><sub>k</sub><i>d</i>"
+      }
+     ],
+     "result": "<i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub> + <i>f</i><sub>k</sub><i>d</i>",
+     "sheet": false,
+     "symbols": [
+      {
+       "sym": "<i>f</i><sub>k</sub>",
+       "means": "sliding friction force",
+       "unit": "N"
+      },
+      {
+       "sym": "<i>d</i>",
+       "means": "length of the whole path it slides",
+       "unit": "m"
+      }
+     ],
+     "when": "<p>Constant friction, and no outside work (if there is some, add <i>W</i> on the left).</p>",
+     "sense": "<p>Our box: 100 J = 40 J + (15 N)(4 m) = 40 J + 60 J.</p>"
+    },
+    {
+     "kind": "example",
+     "title": "A spring and a rough floor",
+     "problem": "<p>A spring with constant <i>k</i> is squeezed by Δ<i>x</i>. It launches a block across a level floor. Friction, <i>f</i><sub>k</sub>, acts the whole way until the block stops.</p><p>(a) Derive the distance <i>d</i> it slides, from where you let go.<br>(b) Squeeze it twice as far. What happens to <i>d</i>?</p>",
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "Top: a block pressed against a spring that is squeezed a distance delta x against a wall. Bottom: the block has slid across the floor and stopped; the spring is back at its relaxed length. The block moved a total distance d.",
+       "items": [
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 10,
+         "y2": 58,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 330,
+         "y": 58
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          40
+         ],
+         "to": [
+          72,
+          40
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "x": 92,
+         "ground": 58,
+         "w": 40,
+         "h": 36
+        },
+        {
+         "k": "text",
+         "x": 126,
+         "y": 30,
+         "text": "let go",
+         "size": 12,
+         "anchor": "start",
+         "muted": true
+        },
+        {
+         "k": "wall",
+         "x": 20,
+         "y1": 112,
+         "y2": 160,
+         "side": "left"
+        },
+        {
+         "k": "ground",
+         "x1": 20,
+         "x2": 330,
+         "y": 160
+        },
+        {
+         "k": "spring",
+         "from": [
+          20,
+          142
+         ],
+         "to": [
+          116,
+          142
+         ],
+         "coils": 8,
+         "width": 8
+        },
+        {
+         "k": "block",
+         "x": 300,
+         "ground": 160,
+         "w": 40,
+         "h": 36
+        },
+        {
+         "k": "text",
+         "x": 272,
+         "y": 134,
+         "text": "stopped",
+         "size": 12,
+         "anchor": "end",
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           72,
+           60
+          ],
+          [
+           72,
+           186
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           116,
+           60
+          ],
+          [
+           116,
+           120
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           280,
+           162
+          ],
+          [
+           280,
+           186
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "measure",
+         "from": [
+          72,
+          82
+         ],
+         "to": [
+          116,
+          82
+         ]
+        },
+        {
+         "k": "text",
+         "x": 124,
+         "y": 83,
+         "text": "Δ<i>x</i>",
+         "size": 12,
+         "anchor": "start"
+        },
+        {
+         "k": "measure",
+         "from": [
+          72,
+          180
+         ],
+         "to": [
+          280,
+          180
+         ]
+        },
+        {
+         "k": "text",
+         "x": 176,
+         "y": 194,
+         "text": "<i>d</i>",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ],
+       "caption": "Before and after. Δ<i>x</i> is the squeeze, and <i>d</i> is the whole slide."
+      }
+     ],
+     "steps": [
+      "<p><b>System:</b> block, spring, floor and Earth. No outside force does work. The height stays the same, so skip <i>U</i><sub>g</sub>.</p>",
+      "<p><b>Start:</b> at rest, with <i>U</i><sub>s</sub> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>. <b>End:</b> at rest, spring relaxed, so <i>K</i> and <i>U</i><sub>s</sub> are 0.</p>",
+      "<p><b>Friction dissipates it all:</b><br>½<i>k</i>(Δ<i>x</i>)<sup>2</sup> = <i>f</i><sub>k</sub><i>d</i><br>Divide both sides by <i>f</i><sub>k</sub>.</p>"
+     ],
+     "answer": "<p>(a) <i>d</i> = <i>k</i>(Δ<i>x</i>)<sup>2</sup>/(2<i>f</i><sub>k</sub>)</p><p>(b) Δ<i>x</i> is squared, so <i>d</i> is 4 times as long.</p>"
+    },
+    {
+     "kind": "check",
+     "q": "<p>A box slides down a rough ramp at <b>constant speed</b>. A friend says, “<i>U</i><sub>g</sub> dropped, but <i>K</i> didn’t grow. So energy wasn’t conserved.” What’s the best reply?</p>",
+     "choices": [
+      "“Right. Friction destroyed some.”",
+      "“Wrong. The lost <i>U</i><sub>g</sub> became thermal energy and sound.”",
+      "“Wrong. The lost <i>U</i><sub>g</sub> became kinetic energy.”",
+      "“Right. Friction is the exception.”"
+     ],
+     "answer": 1,
+     "explain": "<p><b><i>K</i> stayed the same, so all the lost <i>U</i><sub>g</sub> was dissipated.</b></p><ul><li>Nothing destroys energy.</li><li>More <i>K</i> would mean more speed.</li><li>No exceptions: only <em>mechanical</em> energy drops.</li></ul>"
+    },
+    {
+     "kind": "exam",
+     "title": "How the AP exam asks this",
+     "html": "<ul><li><b>“Derive”:</b> name the system, then start from <i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>. Add <i>W</i> or <i>f</i><sub>k</sub><i>d</i> only if you need it.</li><li><b>“Justify”:</b> “No outside force does work on the ball–Earth system, and there’s no friction. So its mechanical energy is constant. <i>U</i><sub>g</sub> decreases, so <i>K</i> increases.”</li><li><b>“Is energy conserved?”:</b> always. Say where it went.</li></ul>"
+    },
+    {
+     "kind": "demo",
+     "title": "Watch friction turn motion into thermal energy",
+     "more": true,
+     "intro": "<p>A 2 kg box slides onto a rough floor at 10 m/s, so it starts with <i>K</i> = 100 J. Slide it along.</p>",
+     "params": [
+      {
+       "id": "s",
+       "label": "Distance along the floor",
+       "min": 0,
+       "max": 20,
+       "step": 1,
+       "value": 0,
+       "unit": "m"
+      },
+      {
+       "id": "F",
+       "label": "Friction force",
+       "sym": "<i>f</i><sub>k</sub>",
+       "min": 5,
+       "max": 20,
+       "step": 5,
+       "value": 10,
+       "unit": "N"
+      }
+     ],
+     "values": [
+      {
+       "id": "di",
+       "label": "Dissipated",
+       "expr": "min(100, F*s)",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "Kr",
+       "label": "Kinetic energy left",
+       "sym": "<i>K</i>",
+       "expr": "100-di",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "tt",
+       "label": "Total",
+       "expr": "di+Kr",
+       "unit": "J",
+       "digits": 0
+      },
+      {
+       "id": "xb",
+       "label": "Box",
+       "expr": "min(s, 100/F)",
+       "hide": true
+      }
+     ],
+     "figures": [
+      {
+       "type": "scene",
+       "legend": false,
+       "alt": "A box on a rough floor, {xb|1} m from where it entered. A dashed line marks where it stops, at {100/F|1} m.",
+       "items": [
+        {
+         "k": "ground",
+         "x1": 0,
+         "x2": 330,
+         "y": 60
+        },
+        {
+         "k": "block",
+         "x": "=20+14*xb",
+         "ground": 60,
+         "w": 28,
+         "h": 22
+        },
+        {
+         "k": "line",
+         "pts": [
+          [
+           "=20+14*100/F",
+           20
+          ],
+          [
+           "=20+14*100/F",
+           60
+          ]
+         ],
+         "dash": true,
+         "muted": true
+        },
+        {
+         "k": "text",
+         "x": "=20+14*100/F",
+         "y": 10,
+         "text": "stops at {100/F|1} m",
+         "size": 12,
+         "anchor": "middle"
+        }
+       ]
+      }
+     ],
+     "plots": [
+      {
+       "alt": "Energy against distance. Kinetic energy falls in a straight line from 100 J to 0 at {100/F|1} m. Dissipated energy rises in a straight line to 100 J. At {xb|1} m, K is {Kr|0} J.",
+       "xLabel": "Distance (m)",
+       "yLabel": "Energy (J)",
+       "x": {
+        "min": 0,
+        "max": 20,
+        "ticks": [
+         0,
+         5,
+         10,
+         15,
+         20
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 120,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80,
+         100,
+         120
+        ]
+       },
+       "curves": [
+        {
+         "name": "<i>K</i>",
+         "y": "100-F*x",
+         "to": "100/F"
+        },
+        {
+         "name": "dissipated",
+         "y": "F*x",
+         "dash": true,
+         "to": "100/F"
+        }
+       ],
+       "points": [
+        {
+         "x": "xb",
+         "y": "Kr",
+         "text": ""
+        },
+        {
+         "x": "xb",
+         "y": "di",
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "play": {
+      "param": "s",
+      "seconds": 5
+     },
+     "notice": [
+      "<p>Press Play. Each meter takes another 10 J. At 10 m, <i>K</i> runs out and the box stays put.</p>",
+      "<p>Press Reset, then set friction to 20 N. The line is twice as steep, so the box stops in half the distance: 5 m.</p>"
+     ]
+    },
+    {
+     "kind": "check",
+     "title": "Quick check: a skydiver at constant speed",
+     "q": "<p>A skydiver falls at a constant 5 m/s with her parachute open. What happens to the mechanical energy of the skydiver–Earth system?</p>",
+     "choices": [
+      "It stays the same, because her speed does",
+      "It increases, because gravity does work on her",
+      "It decreases",
+      "It is zero"
+     ],
+     "answer": 2,
+     "explain": "<p><b><i>K</i> is constant, but <i>U</i><sub>g</sub> keeps dropping. So <i>K</i> + <i>U</i><sub>g</sub> drops.</b> Air resistance dissipates it: the air is stirred up and warms.</p><ul><li>Constant speed keeps only <i>K</i> the same.</li><li>Gravity is inside this system, so it only trades <i>U</i><sub>g</sub> for <i>K</i>.</li><li>She’s moving, so <i>K</i> isn’t zero.</li></ul>",
+     "more": true
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "<b>Mechanical energy</b> is <i>K</i> + <i>U</i>. One object alone can have only <i>K</i>.",
+  "<b>Energy is never made or destroyed.</b> It changes form or moves.",
+  "With no friction or air resistance, <i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> + <i>W</i> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>. <i>W</i> is work from outside. If it’s zero, <i>K</i> + <i>U</i> stays the same.",
+  "From rest, with only gravity doing work: <i>v</i> = √(2<i>gh</i>). Mass and path don’t matter.",
+  "Gravity counts in <i>U</i><sub>g</sub> (Earth inside) <b>or</b> in <i>W</i> (Earth outside), never both.",
+  "Friction turns <i>f</i><sub>k</sub><i>d</i> of mechanical energy into thermal energy and sound."
+ ],
+ "vocab": [
+  {
+   "term": "mechanical energy",
+   "def": "All the kinetic and potential energy in a system: <i>K</i> + <i>U</i>."
+  },
+  {
+   "term": "surroundings (environment)",
+   "def": "Everything outside your system."
+  },
+  {
+   "term": "dissipated energy",
+   "def": "Mechanical energy that friction or air resistance turned into thermal energy or sound."
+  }
+ ],
+ "recall": [
+  {
+   "q": "<p>What is mechanical energy? Is it always conserved?</p>",
+   "a": "<p>A system’s <i>K</i> + <i>U</i>. No: friction can lower it. Only <b>total</b> energy is always conserved.</p>"
+  },
+  {
+   "q": "<p>When can you use <i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>?</p>",
+   "a": "<p>When no outside force does work on the system, and there’s no sliding friction or air resistance inside it.</p>"
+  },
+  {
+   "q": "<p>Where does <i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub> come from?</p>",
+   "a": "<p>Gravity’s work <i>W</i> raises <i>K</i> by <i>W</i> and lowers <i>U</i> by <i>W</i>. So the sum can’t change.</p>"
+  },
+  {
+   "q": "<p>Something slides from rest down a frictionless ramp of height <i>h</i>. How fast is it at the bottom?</p>",
+   "a": "<p><i>v</i> = √(2<i>gh</i>). Mass and slope don’t matter.</p>"
+  },
+  {
+   "q": "<p>A cart rolls into a spring, with no friction. What equation gives the biggest squeeze?</p>",
+   "a": "<p>½<i>mv</i><sup>2</sup> = ½<i>k</i>(Δ<i>x</i>)<sup>2</sup>. The cart stops for an instant, so all its <i>K</i> is stored.</p>"
+  },
+  {
+   "q": "<p>A ball falls with no air resistance. Is the energy constant for the ball alone? For the ball and Earth?</p>",
+   "a": "<p>Ball alone: no. It has only <i>K</i>, and Earth’s pull does work from outside. Ball and Earth: yes. <i>U</i><sub>g</sub> just turns into <i>K</i>.</p>"
+  },
+  {
+   "q": "<p>A cable lifts a crate. Write the energy equation for the crate and Earth.</p>",
+   "a": "<p><i>K</i><sub>1</sub> + <i>U</i><sub>1</sub> + <i>W</i> = <i>K</i><sub>2</sub> + <i>U</i><sub>2</sub>, where <i>W</i> is the cable’s work. Gravity’s work is already in <i>U</i><sub>g</sub>.</p>"
+  },
+  {
+   "q": "<p>A box slides a distance <i>d</i> against friction <i>f</i><sub>k</sub>. How much mechanical energy is lost, and where does it go?</p>",
+   "a": "<p><i>f</i><sub>k</sub><i>d</i>. It becomes thermal energy and sound.</p>"
+  },
+  {
+   "q": "<p>How do you choose a system whose total energy stays the same?</p>",
+   "a": "<p>Put everything that does work inside it.</p>"
+  }
+ ]
+}
